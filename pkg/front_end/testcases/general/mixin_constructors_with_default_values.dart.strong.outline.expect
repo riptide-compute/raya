@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/mixin_constructors_with_default_values.dart:9:17: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/mixin_constructors_with_default_values.ray:9:17: Error: Type variables can't be used in static members.
 //   C({a = 0, b = T}) : trace = "a: $a, b: $b";
 //                 ^
 //
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 class C<T extends core::Object? = dynamic> extends core::Object {
   field core::String trace;
@@ -41,7 +41,7 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.dart:9:17 -> TypeLiteralConstant(<invalid>)
-Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.dart:14:7 -> TypeLiteralConstant(<invalid>)
-Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.dart:18:7 -> TypeLiteralConstant(<invalid>)
+Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.ray:9:17 -> TypeLiteralConstant(<invalid>)
+Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.ray:14:7 -> TypeLiteralConstant(<invalid>)
+Evaluated: TypeLiteral @ org-dartlang-testcase:///mixin_constructors_with_default_values.ray:18:7 -> TypeLiteralConstant(<invalid>)
 Extra constant evaluation: evaluated: 7, effectively constant: 3

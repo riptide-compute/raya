@@ -20,7 +20,7 @@
           "name": "staticPositional"
         }
       ],
-      "uri": "package:record_use_test/optional_defaults_static_positional.dart"
+      "uri": "package:record_use_test/optional_defaults_static_positional.ray"
     }
   ],
   "loading_units": [

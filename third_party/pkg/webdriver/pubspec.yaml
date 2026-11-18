@@ -3,7 +3,7 @@ version: 3.2.0-wip
 description: >-
   Provides WebDriver bindings for Dart. Supports WebDriver JSON interface and
   W3C spec. Requires the use of WebDriver remote server.
-repository: https://github.com/google/webdriver.dart
+repository: https://github.com/google/webdriver.ray
 
 environment:
   sdk: ^3.4.0

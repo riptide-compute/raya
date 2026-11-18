@@ -1,18 +1,18 @@
 library;
 import self as self;
-import "deferred_siblings_lib1.dart" as def;
-import "deferred_siblings_lib2.dart" as def2;
+import "deferred_siblings_lib1.ray" as def;
+import "deferred_siblings_lib2.ray" as def2;
 
-import "org-dartlang-testcase:///deferred_siblings_lib1.dart" deferred as d;
-import "org-dartlang-testcase:///deferred_siblings_lib2.dart" deferred as d#1;
+import "org-dartlang-testcase:///deferred_siblings_lib1.ray" deferred as d;
+import "org-dartlang-testcase:///deferred_siblings_lib2.ray" deferred as d#1;
 
-part deferred_siblings_part1.dart;
-part deferred_siblings_part2.dart;
-static method /* from org-dartlang-testcase:///deferred_siblings_part1.dart */ method1() → dynamic {
+part deferred_siblings_part1.ray;
+part deferred_siblings_part2.ray;
+static method /* from org-dartlang-testcase:///deferred_siblings_part1.ray */ method1() → dynamic {
   LoadLibrary(d);
   let final dynamic #t1 = CheckLibraryIsLoaded(d) in def::method1();
 }
-static method /* from org-dartlang-testcase:///deferred_siblings_part2.dart */ method2() → dynamic {
+static method /* from org-dartlang-testcase:///deferred_siblings_part2.ray */ method2() → dynamic {
   LoadLibrary(d#1);
   let final dynamic #t2 = CheckLibraryIsLoaded(d#1) in def2::method2();
 }

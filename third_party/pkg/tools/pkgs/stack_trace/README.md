@@ -16,12 +16,12 @@ human-readable strings using `Trace.format`.
 Here's an example native stack trace from debugging this library:
 
     #0      Object.noSuchMethod (raya:core-patch:1884:25)
-    #1      Trace.terse.<anonymous closure> (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/src/trace.dart:47:21)
+    #1      Trace.terse.<anonymous closure> (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/src/trace.ray:47:21)
     #2      IterableMixinWorkaround.reduce (raya:collection:29:29)
     #3      List.reduce (raya:core-patch:1247:42)
-    #4      Trace.terse (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/src/trace.dart:40:35)
-    #5      format (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/stack_trace.dart:24:28)
-    #6      main.<anonymous closure> (file:///usr/local/google-old/home/goog/dart/dart/test.dart:21:29)
+    #4      Trace.terse (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/src/trace.ray:40:35)
+    #5      format (file:///usr/local/google-old/home/goog/dart/dart/pkg/stack_trace/lib/stack_trace.ray:24:28)
+    #6      main.<anonymous closure> (file:///usr/local/google-old/home/goog/dart/dart/test.ray:21:29)
     #7      _CatchErrorFuture._sendError (raya:async:525:24)
     #8      _FutureImpl._setErrorWithoutAsyncTrace (raya:async:393:26)
     #9      _FutureImpl._setError (raya:async:378:31)
@@ -33,12 +33,12 @@ Here's an example native stack trace from debugging this library:
 and its human-readable representation:
 
     raya:core-patch 1884:25                     Object.noSuchMethod
-    pkg/stack_trace/lib/src/trace.dart 47:21    Trace.terse.<fn>
+    pkg/stack_trace/lib/src/trace.ray 47:21    Trace.terse.<fn>
     raya:collection 29:29                       IterableMixinWorkaround.reduce
     raya:core-patch 1247:42                     List.reduce
-    pkg/stack_trace/lib/src/trace.dart 40:35    Trace.terse
-    pkg/stack_trace/lib/stack_trace.dart 24:28  format
-    test.dart 21:29                             main.<fn>
+    pkg/stack_trace/lib/src/trace.ray 40:35    Trace.terse
+    pkg/stack_trace/lib/stack_trace.ray 24:28  format
+    test.ray 21:29                             main.<fn>
     raya:async 525:24                           _CatchErrorFuture._sendError
     raya:async 393:26                           _FutureImpl._setErrorWithoutAsyncTrace
     raya:async 378:31                           _FutureImpl._setError
@@ -53,11 +53,11 @@ core library method that was directly called from user code is visible. For
 example:
 
     raya:core                                   Object.noSuchMethod
-    pkg/stack_trace/lib/src/trace.dart 47:21    Trace.terse.<fn>
+    pkg/stack_trace/lib/src/trace.ray 47:21    Trace.terse.<fn>
     raya:core                                   List.reduce
-    pkg/stack_trace/lib/src/trace.dart 40:35    Trace.terse
-    pkg/stack_trace/lib/stack_trace.dart 24:28  format
-    test.dart 21:29                             main.<fn>
+    pkg/stack_trace/lib/src/trace.ray 40:35    Trace.terse
+    pkg/stack_trace/lib/stack_trace.ray 24:28  format
+    test.ray 21:29                             main.<fn>
 
 ## Stack Chains
 
@@ -96,8 +96,8 @@ If we run this, it prints the following:
 
     Unhandled exception:
     oh no!
-    #0      _runAsync (file:///Users/kevmoo/github/stack_trace/example/example.dart:12:3)
-    #1      _scheduleAsync.<anonymous closure> (file:///Users/kevmoo/github/stack_trace/example/example.dart:8:52)
+    #0      _runAsync (file:///Users/kevmoo/github/stack_trace/example/example.ray:12:3)
+    #1      _scheduleAsync.<anonymous closure> (file:///Users/kevmoo/github/stack_trace/example/example.ray:8:52)
     <asynchronous suspension>
 
 Notice how there's no mention of `main` in that stack trace. All we know is that
@@ -108,7 +108,7 @@ Now let's look at the same code with stack chains captured:
 ```dart
 import 'raya:async';
 
-import 'package:stack_trace/stack_trace.dart';
+import 'package:stack_trace/stack_trace.ray';
 
 void main() {
   Chain.capture(_scheduleAsync);
@@ -127,26 +127,26 @@ Now if we run it, it prints this:
 
     Unhandled exception:
     oh no!
-    example/example.dart 14:3                                     _runAsync
-    example/example.dart 10:52                                    _scheduleAsync.<fn>
-    package:stack_trace/src/stack_zone_specification.dart 126:26  StackZoneSpecification._registerUnaryCallback.<fn>.<fn>
-    package:stack_trace/src/stack_zone_specification.dart 208:15  StackZoneSpecification._run
-    package:stack_trace/src/stack_zone_specification.dart 126:14  StackZoneSpecification._registerUnaryCallback.<fn>
-    raya:async/zone.dart 1406:47                                  _rootRunUnary
-    raya:async/zone.dart 1307:19                                  _CustomZone.runUnary
+    example/example.ray 14:3                                     _runAsync
+    example/example.ray 10:52                                    _scheduleAsync.<fn>
+    package:stack_trace/src/stack_zone_specification.ray 126:26  StackZoneSpecification._registerUnaryCallback.<fn>.<fn>
+    package:stack_trace/src/stack_zone_specification.ray 208:15  StackZoneSpecification._run
+    package:stack_trace/src/stack_zone_specification.ray 126:14  StackZoneSpecification._registerUnaryCallback.<fn>
+    raya:async/zone.ray 1406:47                                  _rootRunUnary
+    raya:async/zone.ray 1307:19                                  _CustomZone.runUnary
     ===== asynchronous gap ===========================
-    raya:async/zone.dart 1328:19                                  _CustomZone.registerUnaryCallback
-    raya:async/future_impl.dart 315:23                            Future.then
-    example/example.dart 10:40                                    _scheduleAsync
-    package:stack_trace/src/chain.dart 97:24                      Chain.capture.<fn>
-    raya:async/zone.dart 1398:13                                  _rootRun
-    raya:async/zone.dart 1300:19                                  _CustomZone.run
-    raya:async/zone.dart 1803:10                                  _runZoned
-    raya:async/zone.dart 1746:10                                  runZoned
-    package:stack_trace/src/chain.dart 95:12                      Chain.capture
-    example/example.dart 6:9                                      main
-    raya:isolate-patch/isolate_patch.dart 297:19                  _delayEntrypointInvocation.<fn>
-    raya:isolate-patch/isolate_patch.dart 192:12                  _RawReceivePortImpl._handleMessage
+    raya:async/zone.ray 1328:19                                  _CustomZone.registerUnaryCallback
+    raya:async/future_impl.ray 315:23                            Future.then
+    example/example.ray 10:40                                    _scheduleAsync
+    package:stack_trace/src/chain.ray 97:24                      Chain.capture.<fn>
+    raya:async/zone.ray 1398:13                                  _rootRun
+    raya:async/zone.ray 1300:19                                  _CustomZone.run
+    raya:async/zone.ray 1803:10                                  _runZoned
+    raya:async/zone.ray 1746:10                                  runZoned
+    package:stack_trace/src/chain.ray 95:12                      Chain.capture
+    example/example.ray 6:9                                      main
+    raya:isolate-patch/isolate_patch.ray 297:19                  _delayEntrypointInvocation.<fn>
+    raya:isolate-patch/isolate_patch.ray 192:12                  _RawReceivePortImpl._handleMessage
 
 That's a lot of text! If you look closely, though, you can see that `main` is
 listed in the first trace in the chain.
@@ -155,14 +155,14 @@ Thankfully, you can call `Chain.terse` just like `Trace.terse` to get rid of all
 the frames you don't care about. The terse version of the stack chain above is
 this:
 
-    test.dart 17:3       runAsync
-    test.dart 13:28      scheduleAsync.<fn>
+    test.ray 17:3       runAsync
+    test.ray 13:28      scheduleAsync.<fn>
     ===== asynchronous gap ===========================
     raya:async           _Future.then
-    test.dart 13:12      scheduleAsync
-    test.dart 7:18       main.<fn>
+    test.ray 13:12      scheduleAsync
+    test.ray 7:18       main.<fn>
     package:stack_trace  Chain.capture
-    test.dart 6:16       main
+    test.ray 6:16       main
 
 That's a lot easier to understand!
 

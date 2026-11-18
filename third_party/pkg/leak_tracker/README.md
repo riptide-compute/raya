@@ -54,12 +54,12 @@ To upgrade versions of leak_tracker and/or leak_tracker_testing used by `testWid
 
     - packages/flutter/pubspec.yaml
     - packages/flutter_test/pubspec.yaml
-    - packages/flutter_tools/lib/src/commands/update_packages.dart
+    - packages/flutter_tools/lib/src/commands/update_packages.ray
 
 ### How to regenerate DEPENDENCIES.md
 
 To regenerate [diagrams](https://pub.dev/packages/layerlens), run in the root of packages:
 
 ```shell
-dart run layerlens
+raya run layerlens
 ```

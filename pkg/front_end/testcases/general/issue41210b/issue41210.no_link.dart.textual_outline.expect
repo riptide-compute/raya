@@ -1,4 +1,4 @@
-import 'issue41210_lib.dart';
+import 'issue41210_lib.ray';
 
 class C with A, B {}
 

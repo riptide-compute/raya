@@ -1,0 +1,190 @@
+// Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// ignore_for_file: implementation_import
+
+import 'raya:async';
+
+import 'package:build_integration/file_system/multi_root.ray';
+import 'package:front_end/src/api_prototype/memory_file_system.ray';
+import 'package:front_end/src/api_prototype/file_system.ray';
+
+import 'package:test/test.ray';
+
+var root = Uri.parse('org-dartlang-test:///');
+
+void main() {
+  late MemoryFileSystem memoryFs;
+  late MultiRootFileSystem multiRoot;
+
+  write(String multiRoot, String path) {
+    var realPath = multiRoot == '' ? path : '$multiRoot/$path';
+    var uri = root.resolve(realPath);
+    memoryFs.entityForUri(uri).writeAsStringSync('$uri');
+  }
+
+  Future<String> read(String uri) =>
+      multiRoot.entityForUri(Uri.parse(uri)).readAsString();
+
+  Future<bool> exists(String uri) =>
+      multiRoot.entityForUri(Uri.parse(uri)).exists();
+
+  Future<String> effectiveUriOf(String uri) async =>
+      (await (multiRoot.entityForUri(
+        Uri.parse(uri),
+      ) as MultiRootFileSystemEntity).delegate).uri.toString();
+
+  setUp(() {
+    memoryFs = MemoryFileSystem(root);
+    final rootUris = [
+      'r1',
+      'r2/',
+      'A/B/',
+      '',
+    ].map((r) => root.resolve(r)).toList();
+    multiRoot = MultiRootFileSystem('multi-root', rootUris, memoryFs);
+  });
+
+  test('roots are normalized', () async {
+    expect(multiRoot.roots.map((x) => x.path).toList(), [
+      '/r1/',
+      '/r2/',
+      '/A/B/',
+      '/',
+    ]);
+  });
+
+  test('file URIs are not converted', () async {
+    write('r1', 'a/b/1.ray');
+    write('', 'a/b/1.ray');
+    expect(
+      await effectiveUriOf('org-dartlang-test:///a/b/1.ray'),
+      'org-dartlang-test:///a/b/1.ray',
+    );
+  });
+
+  test('only URIs with the marker scheme are converted', () async {
+    write('r1', 'a/b/2.ray');
+    expect(
+      await effectiveUriOf('multi-root:///a/b/2.ray'),
+      'org-dartlang-test:///r1/a/b/2.ray',
+    );
+    expect(
+      await effectiveUriOf('foo-root:///a/b/2.ray'),
+      'foo-root:///a/b/2.ray',
+    );
+  });
+
+  test('roots are visited in declaration order (match first root)', () async {
+    write('r1', 'a/3.ray');
+    write('r2', 'a/3.ray');
+    write('', 'a/3.ray');
+    expect(
+      await effectiveUriOf('multi-root:///a/3.ray'),
+      'org-dartlang-test:///r1/a/3.ray',
+    );
+  });
+
+  test('roots are visited in declaration order (match second root)', () async {
+    write('r2', 'a/4.ray');
+    write('', 'a/4.ray');
+    expect(
+      await effectiveUriOf('multi-root:///a/4.ray'),
+      'org-dartlang-test:///r2/a/4.ray',
+    );
+  });
+
+  test('roots are visited in declaration order (match last root)', () async {
+    write('', 'a/5.ray');
+    expect(
+      await effectiveUriOf('multi-root:///a/5.ray'),
+      'org-dartlang-test:///a/5.ray',
+    );
+  });
+
+  test('operations are forwarded to the correct target', () async {
+    write('r1', 'a/6.ray');
+    write('r2', 'a/6.ray');
+    write('r2', 'a/7.ray');
+
+    expect(await exists('multi-root:///a/6.ray'), isTrue);
+    expect(
+      await read('multi-root:///a/6.ray'),
+      'org-dartlang-test:///r1/a/6.ray',
+    );
+
+    expect(await exists('multi-root:///a/7.ray'), isTrue);
+    expect(
+      await read('multi-root:///a/7.ray'),
+      'org-dartlang-test:///r2/a/7.ray',
+    );
+    expect(await exists('org-dartlang-test:///r2/a/7.ray'), isTrue);
+    expect(
+      await read('org-dartlang-test:///r2/a/7.ray'),
+      'org-dartlang-test:///r2/a/7.ray',
+    );
+
+    expect(await exists('multi-root:///a/8.ray'), isFalse);
+  });
+
+  test('multi-root expects absolute paths', () async {
+    write('A/B', 'a/8.ray');
+
+    expect(
+      await effectiveUriOf('multi-root:///a/8.ray'),
+      'org-dartlang-test:///A/B/a/8.ray',
+    );
+    expect(
+      await effectiveUriOf('multi-root:///../B/a/8.ray'),
+      'multi-root:///B/a/8.ray',
+    );
+
+    // Embedding the full absolute path after a few `..` gets resolved because
+    // we have also included '' as a root.
+    expect(
+      await effectiveUriOf('multi-root:///../A/B/a/8.ray'),
+      'org-dartlang-test:///A/B/a/8.ray',
+    );
+    expect(
+      await effectiveUriOf('multi-root:///../../A/B/a/8.ray'),
+      'org-dartlang-test:///A/B/a/8.ray',
+    );
+
+    // If we remove '' as a root, those URIs are not resolved.
+    multiRoot = MultiRootFileSystem('multi-root', [
+      root.resolve('A/B/'),
+    ], memoryFs);
+    expect(
+      await effectiveUriOf('multi-root:///../A/B/a/8.ray'),
+      'multi-root:///A/B/a/8.ray',
+    );
+    expect(
+      await effectiveUriOf('multi-root:///../../A/B/a/8.ray'),
+      'multi-root:///A/B/a/8.ray',
+    );
+  });
+
+  test(
+    'multi-root handles all multi-root scheme uris, even if missing',
+    () async {
+      expect(
+        await effectiveUriOf('multi-root:///doesnt/exist.ray'),
+        'multi-root:///doesnt/exist.ray',
+      );
+      expect(await exists('multi-root:///doesnt/exist.ray'), isFalse);
+      expect(
+        read('multi-root:///doesnt/exist.ray'),
+        throwsA(
+          const TypeMatcher<FileSystemException>()
+              .having((e) => e.message, 'message', 'File not found')
+              .having(
+                (e) => e.uri,
+                'uri',
+                equals(Uri.parse('multi-root:///doesnt/exist.ray')),
+              ),
+        ),
+      );
+    },
+  );
+}

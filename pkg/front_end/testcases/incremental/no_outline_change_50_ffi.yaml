@@ -7,19 +7,19 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         import "raya:ffi";
-        import 'lib.dart';
+        import 'lib.ray';
         final class X extends Struct {
           external Y x1;
           external Y x2;
           @Uint8()
           external int x3;
         }
-      lib.dart: |
-        import 'lib2.dart';
+      lib.ray: |
+        import 'lib2.ray';
         final class Y extends Struct {
           @Uint8()
           external int y1;
@@ -28,20 +28,20 @@ worlds:
           @Uint64()
           external int y3;
         }
-      lib2.dart: |
-        export 'lib3.dart';
-      lib3.dart: |
+      lib2.ray: |
+        export 'lib3.ray';
+      lib3.ray: |
         export 'raya:ffi';
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
-        import 'lib2.dart';
+      lib.ray: |
+        import 'lib2.ray';
         final class Y extends Struct {
           @Uint8()
           external int y1;

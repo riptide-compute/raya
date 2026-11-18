@@ -14,13 +14,13 @@
 namespace dart {
 namespace kernel {
 
-// Keep in sync with package:kernel/lib/binary/tag.dart,
+// Keep in sync with package:kernel/lib/binary/tag.ray,
 // package:kernel/binary.md.
 
 static const uint32_t kMagicProgramFile = 0x90ABCDEFu;
 static const uint32_t kSupportedKernelFormatVersion = 138;
 
-// Keep in sync with package:kernel/lib/binary/tag.dart
+// Keep in sync with package:kernel/lib/binary/tag.ray
 #define KERNEL_TAG_LIST(V)                                                     \
   V(Nothing, 0)                                                                \
   V(Something, 1)                                                              \
@@ -198,7 +198,7 @@ enum Tag {
 #undef DECLARE
 };
 
-// Keep in sync with package:kernel/lib/binary/tag.dart
+// Keep in sync with package:kernel/lib/binary/tag.ray
 enum ConstantTag {
   kNullConstant = 0,
   kBoolConstant = 1,
@@ -222,14 +222,14 @@ enum ConstantTag {
   kRecordConstant = 17,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum class KernelNullability : int8_t {
   kUndetermined = 0,
   kNullable = 1,
   kNonNullable = 2,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum Variance {
   kUnrelated = 0,
   kCovariant = 1,
@@ -238,7 +238,7 @@ enum Variance {
   kLegacyCovariant = 4,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum AsExpressionFlags {
   kAsExpressionFlagTypeError = 1 << 0,
   kAsExpressionFlagCovarianceCheck = 1 << 1,
@@ -246,33 +246,33 @@ enum AsExpressionFlags {
   kAsExpressionFlagUnchecked = 1 << 3,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum InstanceInvocationFlags {
   kInstanceInvocationFlagInvariant = 1 << 0,
   kInstanceInvocationFlagBoundsSafe = 1 << 1,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum DynamicInvocationFlags {
   kDynamicInvocationFlagImplicitCall = 1 << 0,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum ThrowFlags {
   kThrowForErrorHandling = 1 << 0,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum YieldStatementFlags {
   kYieldStatementFlagYieldStar = 1 << 0,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum class NamedTypeFlags : uint8_t {
   kIsRequired = 1 << 0,
 };
 
-// Keep in sync with package:kernel/lib/ast.dart
+// Keep in sync with package:kernel/lib/ast.ray
 enum class FunctionAccessKind {
   kFunction,
   kFunctionType,

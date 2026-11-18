@@ -31,6 +31,6 @@ type_defaults: []
 method: "main"
 static: true
 offset: 64 # at the start of the 'print(f.value);' line.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   f.value

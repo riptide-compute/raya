@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
   class Foo extends dart.core::Object {
     synthetic constructor •() → foo::Foo

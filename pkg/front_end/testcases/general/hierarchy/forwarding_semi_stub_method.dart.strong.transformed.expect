@@ -2,38 +2,38 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:24:23: Error: The parameter 'i' of the method 'Class.method2' has type 'String', which does not match the corresponding type, 'num', in the overridden method, 'Super.method2'.
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:24:23: Error: The parameter 'i' of the method 'Class.method2' has type 'String', which does not match the corresponding type, 'num', in the overridden method, 'Super.method2'.
 // Change to a supertype of 'num', or, for a covariant parameter, a subtype.
 //   void method2(String i);
 //                       ^
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:7:8: Context: This is the overridden method ('method2').
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:7:8: Context: This is the overridden method ('method2').
 //   void method2(num n) {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:24:23: Error: The parameter 'i' of the method 'Class.method2' has type 'String', which does not match the corresponding type, 'int', in the overridden method, 'Interface.method2'.
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:24:23: Error: The parameter 'i' of the method 'Class.method2' has type 'String', which does not match the corresponding type, 'int', in the overridden method, 'Interface.method2'.
 // Change to a supertype of 'int', or, for a covariant parameter, a subtype.
 //   void method2(String i);
 //                       ^
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:16:8: Context: This is the overridden method ('method2').
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:16:8: Context: This is the overridden method ('method2').
 //   void method2(covariant int i) {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:25:20: Error: The parameter 'i' of the method 'Class.method3' has type 'int', which does not match the corresponding type, 'num', in the overridden method, 'Super.method3'.
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:25:20: Error: The parameter 'i' of the method 'Class.method3' has type 'int', which does not match the corresponding type, 'num', in the overridden method, 'Super.method3'.
 // Change to a supertype of 'num', or, for a covariant parameter, a subtype.
 //   void method3(int i);
 //                    ^
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:8:8: Context: This is the overridden method ('method3').
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:8:8: Context: This is the overridden method ('method3').
 //   void method3(num n) {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:22:7: Error: The implementation of 'method2' in the non-abstract class 'Class' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:22:7: Error: The implementation of 'method2' in the non-abstract class 'Class' does not conform to its interface.
 // class Class extends Super implements Interface {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:7:20: Context: The parameter 'n' of the method 'Super.method2' has type 'num', which does not match the corresponding type, 'String', in the overridden method, 'Class.method2'.
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:7:20: Context: The parameter 'n' of the method 'Super.method2' has type 'num', which does not match the corresponding type, 'String', in the overridden method, 'Class.method2'.
 // Change to a supertype of 'String', or, for a covariant parameter, a subtype.
 //   void method2(num n) {}
 //                    ^
-// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.dart:24:8: Context: This is the overridden method ('method2').
+// pkg/front_end/testcases/general/hierarchy/forwarding_semi_stub_method.ray:24:8: Context: This is the overridden method ('method2').
 //   void method2(String i);
 //        ^
 //

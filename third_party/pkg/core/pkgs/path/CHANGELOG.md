@@ -6,7 +6,7 @@
   Recognize `#` and `?` as ending an authority or path. Remove
   queries and fragments when when normalizing, include them 
   in/as the last segment when splitting.
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 - Centralize join logic in `Context` and eliminate redundant validation in `absolute()`.
 - Avoid list allocation in `join()` and `absolute()` argument validation for improved performance.
 

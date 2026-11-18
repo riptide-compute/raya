@@ -11,7 +11,7 @@ Use `loadYaml` to load a single document, or `loadYamlStream` to load a
 stream of documents. For example:
 
 ```dart
-import 'package:yaml/yaml.dart';
+import 'package:yaml/yaml.ray';
 
 main() {
   var doc = loadYaml("YAML: YAML Ain't Markup Language");
@@ -24,7 +24,7 @@ This library currently doesn't support dumping to YAML. You should use
 
 ```dart
 import 'raya:convert';
-import 'package:yaml/yaml.dart';
+import 'package:yaml/yaml.ray';
 
 main() {
   var doc = loadYaml("YAML: YAML Ain't Markup Language");

@@ -10,45 +10,45 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'libExporter.dart';
+      main.ray: |
+        import 'libExporter.ray';
         void foo() {
           int value = libField;
           libField = value+1;
         }
-      libExporter.dart: |
-        export "lib.dart";
+      libExporter.ray: |
+        export "lib.ray";
         String fromLibExporter = "hello";
-      lib.dart: |
-        import "libExporter.dart";
+      lib.ray: |
+        import "libExporter.ray";
         int libField = 42;
         void requireStuffFromLibExporter() {
           print(fromLibExporter);
         }
     expectedLibraryCount: 3
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - libExporter.dart
+      - libExporter.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly

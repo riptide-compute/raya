@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class A extends core::Object /*hasConstConstructor*/  {
   final field #lib1::BExt% /* erasure=#lib1::C, declared=! */ bExt;

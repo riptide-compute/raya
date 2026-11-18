@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "org-dartlang-test:///a.dart" as a {
+library from "org-dartlang-test:///a.ray" as a {
 
-  import "org-dartlang-test:///b.dart";
+  import "org-dartlang-test:///b.ray";
 
   static method foo(dart.core::String s) → void {
     #L1:
@@ -19,7 +19,7 @@ library from "org-dartlang-test:///a.dart" as a {
     }
   }
 }
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
   class Bar extends dart.core::Object {
     final field dart.core::String bar;

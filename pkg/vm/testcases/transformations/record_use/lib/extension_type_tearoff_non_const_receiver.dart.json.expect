@@ -19,7 +19,7 @@
           "name": "foo"
         }
       ],
-      "uri": "package:record_use_test/extension_type_tearoff_non_const_receiver.dart"
+      "uri": "package:record_use_test/extension_type_tearoff_non_const_receiver.ray"
     }
   ],
   "loading_units": [

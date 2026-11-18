@@ -1,10 +1,10 @@
-# Run with `dart run ffigen --config ffigen.yaml`.
+# Run with `raya run ffigen --config ffigen.yaml`.
 name: AddBindings
 description: |
   Bindings for `src/add.h`.
 
-  Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
-output: 'lib/add.dart'
+  Regenerate bindings with `raya run ffigen --config ffigen.yaml`.
+output: 'lib/add.ray'
 headers:
   entry-points:
     - 'src/add.h'

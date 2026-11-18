@@ -33,8 +33,8 @@ This size of the [example application][] APK file using different packages:
 **Example Usage of `OkHttpWebSocket`:**
 
 ```dart
-import 'package:ok_http/ok_http.dart';
-import 'package:web_socket/web_socket.dart';
+import 'package:ok_http/ok_http.ray';
+import 'package:web_socket/web_socket.ray';
 void main() async {
   final socket = await OkHttpWebSocket.connect(
       Uri.parse('wss://ws.postman-echo.com/raw'));

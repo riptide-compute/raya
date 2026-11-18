@@ -8,10 +8,10 @@
 
 type: newworld
 worlds:
-  - entry: a.dart
+  - entry: a.ray
     sources:
-      a.dart: |
-        import "b.dart";
+      a.ray: |
+        import "b.ray";
         void foo(String s) {
           switch (Bar(s).bar) {
             case "hello":
@@ -20,17 +20,17 @@ worlds:
               print("hello");
           }
         }
-      b.dart: |
+      b.ray: |
         class Bar {
           final String bar;
           Bar(this.bar);
         }
     expectedLibraryCount: 2
 
-  - entry: a.dart
+  - entry: a.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - b.dart
+      - b.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

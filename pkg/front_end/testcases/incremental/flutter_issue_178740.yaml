@@ -6,9 +6,9 @@
 
 type: newworld
 worlds:
-  - entry: foo.dart
+  - entry: foo.ray
     sources:
-      foo.dart: |
+      foo.ray: |
         class Foo {
           Foo getThing() { return new Bar(); }
         }
@@ -17,17 +17,17 @@ worlds:
         }
     expectedLibraryCount: 1
     expressionCompilation:
-      - uri: foo.dart
+      - uri: foo.ray
         expression: (new Foo()).getThing()._getNum()
         errors: false
-  - entry: foo.dart
+  - entry: foo.ray
     worldType: updated
     invalidate:
-      - foo.dart
+      - foo.ray
     expectInitializeFromDill: false
     advancedInvalidation: bodiesOnly
     sources:
-      foo.dart: |
+      foo.ray: |
         class Foo {
           Foo getThing() { return new Bar(); }
         }
@@ -36,6 +36,6 @@ worlds:
         }
     expectedLibraryCount: 1
     expressionCompilation:
-      - uri: foo.dart
+      - uri: foo.ray
         expression: (new Foo()).getThing()._getNum()
         errors: false

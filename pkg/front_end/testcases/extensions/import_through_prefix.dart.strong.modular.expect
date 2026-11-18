@@ -1,10 +1,10 @@
 library;
 import self as self;
-import "import_through_prefix_lib1.dart" as imp;
-import "import_through_prefix_lib2.dart" as imp2;
+import "import_through_prefix_lib1.ray" as imp;
+import "import_through_prefix_lib2.ray" as imp2;
 
-import "org-dartlang-testcase:///import_through_prefix_lib1.dart" as a;
-import "org-dartlang-testcase:///import_through_prefix_lib2.dart" as a;
+import "org-dartlang-testcase:///import_through_prefix_lib1.ray" as a;
+import "org-dartlang-testcase:///import_through_prefix_lib2.ray" as a;
 
 static method method() → dynamic {
   imp::Ext|get#first(0);

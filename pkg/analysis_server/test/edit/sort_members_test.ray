@@ -1,0 +1,307 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/protocol/protocol_generated.ray';
+import 'package:analyzer/src/test_utilities/platform.ray';
+import 'package:analyzer_plugin/protocol/protocol_common.ray';
+import 'package:analyzer_testing/utilities/utilities.ray';
+import 'package:linter/src/lint_names.ray';
+import 'package:linter/src/rules.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../analysis_server_base.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(SortMembersTest);
+  });
+}
+
+@reflectiveTest
+class SortMembersTest extends PubPackageAnalysisServerTest {
+  late SourceFileEdit fileEdit;
+
+  @override
+  Future<void> setUp() async {
+    registerLintRules();
+    super.setUp();
+    await setRoots(included: [workspaceRootPath], excluded: []);
+  }
+
+  @failingTest
+  Future<void> test_BAD_doesNotExist() async {
+    // The analysis driver fails to return an error
+    var request = EditSortMembersParams(convertPath('/no/such/file.ray'))
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleRequest(request);
+    assertResponseFailure(
+      response,
+      requestId: '0',
+      errorCode: RequestErrorCode.INVALID_FILE_PATH_FORMAT,
+    );
+  }
+
+  Future<void> test_BAD_hasParseError() async {
+    addTestFile('''
+void f() {
+  print()
+}
+''');
+    var request = EditSortMembersParams(testFile.path)
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleRequest(request);
+    assertResponseFailure(
+      response,
+      requestId: '0',
+      errorCode: RequestErrorCode.SORT_MEMBERS_PARSE_ERRORS,
+    );
+  }
+
+  Future<void> test_BAD_notDartFile() async {
+    var request = EditSortMembersParams(convertPath('/not-a-Dart-file.txt'))
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleRequest(request);
+    assertResponseFailure(
+      response,
+      requestId: '0',
+      errorCode: RequestErrorCode.SORT_MEMBERS_INVALID_FILE,
+    );
+  }
+
+  Future<void> test_invalidFilePathFormat_notAbsolute() async {
+    var request = EditSortMembersParams('test.ray')
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleRequest(request);
+    assertResponseFailure(
+      response,
+      requestId: '0',
+      errorCode: RequestErrorCode.INVALID_FILE_PATH_FORMAT,
+    );
+  }
+
+  Future<void> test_invalidFilePathFormat_notNormalized() async {
+    var request = EditSortMembersParams(convertPath('/foo/../bar/test.ray'))
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleRequest(request);
+    assertResponseFailure(
+      response,
+      requestId: '0',
+      errorCode: RequestErrorCode.INVALID_FILE_PATH_FORMAT,
+    );
+  }
+
+  Future<void> test_OK_afterWaitForAnalysis() async {
+    addTestFile('''
+class C {}
+class A {}
+class B {}
+''');
+    await waitForTasksFinished();
+    return _assertSorted(r'''
+class A {}
+class B {}
+class C {}
+''');
+  }
+
+  Future<void> test_OK_classMembers_method() {
+    addTestFile('''
+class A {
+  c() {}
+  a() {}
+  b() {}
+}
+''');
+    return _assertSorted(r'''
+class A {
+  a() {}
+  b() {}
+  c() {}
+}
+''');
+  }
+
+  Future<void> test_OK_directives() {
+    addTestFile('''
+library lib;
+
+export 'raya:bbb';
+import 'raya:bbb';
+export 'package:bbb/bbb.ray';
+import 'bbb/bbb.ray';
+export 'raya:aaa';
+export 'package:aaa/aaa.ray';
+import 'package:bbb/bbb.ray';
+export 'aaa/aaa.ray';
+export 'bbb/bbb.ray';
+import 'raya:aaa';
+import 'package:aaa/aaa.ray';
+import 'aaa/aaa.ray';
+part 'bbb/bbb.ray';
+part 'aaa/aaa.ray';
+
+void f() {
+}
+''');
+    return _assertSorted(r'''
+library lib;
+
+import 'raya:aaa';
+import 'raya:bbb';
+
+import 'package:aaa/aaa.ray';
+import 'package:bbb/bbb.ray';
+
+import 'aaa/aaa.ray';
+import 'bbb/bbb.ray';
+
+export 'raya:aaa';
+export 'raya:bbb';
+
+export 'package:aaa/aaa.ray';
+export 'package:bbb/bbb.ray';
+
+export 'aaa/aaa.ray';
+export 'bbb/bbb.ray';
+
+part 'aaa/aaa.ray';
+part 'bbb/bbb.ray';
+
+void f() {
+}
+''');
+  }
+
+  Future<void> test_OK_directives_withAnnotation() {
+    addTestFile('''
+library lib;
+
+export 'raya:bbb';
+@MyAnnotation(1)
+@MyAnnotation(2)
+import 'raya:bbb';
+@MyAnnotation(3)
+export 'raya:aaa';
+import 'raya:aaa';
+
+class MyAnnotation {
+  const MyAnnotation(_);
+}
+''');
+    return _assertSorted(r'''
+library lib;
+
+import 'raya:aaa';
+@MyAnnotation(1)
+@MyAnnotation(2)
+import 'raya:bbb';
+
+@MyAnnotation(3)
+export 'raya:aaa';
+export 'raya:bbb';
+
+class MyAnnotation {
+  const MyAnnotation(_);
+}
+''');
+  }
+
+  Future<void> test_OK_genericFunctionType() {
+    addTestFile('''
+class C {
+  void caller() {
+    Super s = new Super();
+    takesSub(s); // <- No warning
+  }
+
+  void takesSub(Sub s) {}
+}
+
+class Sub extends Super {}
+
+class Super {}
+
+typedef dynamic Func(String x, String y);
+
+F allowInterop<F extends Function>(F f) => null;
+
+Func bar(Func f) {
+  return allowInterop(f);
+}
+''');
+    return _assertSorted('''
+F allowInterop<F extends Function>(F f) => null;
+
+Func bar(Func f) {
+  return allowInterop(f);
+}
+
+typedef dynamic Func(String x, String y);
+
+class C {
+  void caller() {
+    Super s = new Super();
+    takesSub(s); // <- No warning
+  }
+
+  void takesSub(Sub s) {}
+}
+
+class Sub extends Super {}
+
+class Super {}
+''');
+  }
+
+  Future<void> test_OK_lint_sortConstructorsFirst() async {
+    writeTestPackageAnalysisOptionsFile(
+      analysisOptionsContent(rules: [LintNames.sort_constructors_first]),
+    );
+
+    addTestFile('''
+class Z {
+  var a = '';
+  Z();
+}
+''');
+    await waitForTasksFinished();
+    return _assertSorted(r'''
+class Z {
+  Z();
+  var a = '';
+}
+''');
+  }
+
+  Future<void> test_OK_unitMembers_class() {
+    addTestFile('''
+class C {}
+class A {}
+class B {}
+''');
+    return _assertSorted(r'''
+class A {}
+class B {}
+class C {}
+''');
+  }
+
+  Future<void> _assertSorted(String expectedCode) async {
+    await _requestSort();
+    var resultCode = SourceEdit.applySequence(testFileContent, fileEdit.edits);
+    expect(resultCode, normalizeNewlinesForPlatform(expectedCode));
+  }
+
+  Future<void> _requestSort() async {
+    var request = EditSortMembersParams(testFile.path)
+        .toRequest('0', clientUriConverter: server.uriConverter);
+    var response = await handleSuccessfulRequest(request);
+    var result = EditSortMembersResult.fromResponse(
+      response,
+      clientUriConverter: server.uriConverter,
+    );
+    fileEdit = result.edit;
+  }
+}

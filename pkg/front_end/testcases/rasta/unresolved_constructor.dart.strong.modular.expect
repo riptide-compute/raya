@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/unresolved_constructor.dart:10:10: Error: Too few positional arguments: 2 required, 0 given.
+// pkg/front_end/testcases/rasta/unresolved_constructor.ray:10:10: Error: Too few positional arguments: 2 required, 0 given.
 //   new Foo();
 //          ^
-// pkg/front_end/testcases/rasta/unresolved_constructor.dart:6:3: Context: Found this candidate, but the arguments don't match.
+// pkg/front_end/testcases/rasta/unresolved_constructor.ray:6:3: Context: Found this candidate, but the arguments don't match.
 //   Foo(x, y);
 //   ^^^
 //
-// pkg/front_end/testcases/rasta/unresolved_constructor.dart:11:11: Error: Couldn't find constructor 'Foo.notHere'.
+// pkg/front_end/testcases/rasta/unresolved_constructor.ray:11:11: Error: Couldn't find constructor 'Foo.notHere'.
 //   new Foo.notHere();
 //           ^^^^^^^
 //
@@ -22,10 +22,10 @@ class Foo extends core::Object {
     ;
 }
 static method main() → dynamic {
-  invalid-expression "pkg/front_end/testcases/rasta/unresolved_constructor.dart:10:10: Error: Too few positional arguments: 2 required, 0 given.
+  invalid-expression "pkg/front_end/testcases/rasta/unresolved_constructor.ray:10:10: Error: Too few positional arguments: 2 required, 0 given.
   new Foo();
          ^";
-  invalid-expression "pkg/front_end/testcases/rasta/unresolved_constructor.dart:11:11: Error: Couldn't find constructor 'Foo.notHere'.
+  invalid-expression "pkg/front_end/testcases/rasta/unresolved_constructor.ray:11:11: Error: Couldn't find constructor 'Foo.notHere'.
   new Foo.notHere();
           ^^^^^^^";
 }

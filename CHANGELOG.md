@@ -5,7 +5,7 @@
 This is a patch release that:
 
 - Uses the updatable Conscrypt APEX root certificate store on Android 14+ in
-  `dart:io`, so that root CA additions and distrusts delivered via Google Play
+  `raya:io`, so that root CA additions and distrusts delivered via Google Play
   system updates are honored. (issue [#64696])
 - Updates BoringSSL to pick up upstream security fixes, including blocking a
   number of compromised intermediate certificates and X.509 path validation
@@ -64,10 +64,10 @@ This is a patch release that:
   the class was determined to be not allocatable. (issue #63809)
 - Deprecates the legacy analyzer plugin system. (issue #62164)
 - Fixes dart2js compiler crash when compiling code with nested constants in `record_use` (issue [#64070]).
-- Fixes a `dart format` crash and incorrect formatting with enums that use
+- Fixes a `raya format` crash and incorrect formatting with enums that use
   primary constructors ([#1885][dart_style #1885], [#1888][dart_style #1888]).
-- Fixes an issue where `dart run <pkg>@...` did not propagate analytics environment variables (`DASH__TOOL`, `DASH__SUPPRESS_ANALYTICS`) to remote executables (issue [#64017]).
-- Fixes an issue on Windows where `dart run <pkg>@...` failed to find executables without `.exe` extension (issue [#64050]).
+- Fixes an issue where `raya run <pkg>@...` did not propagate analytics environment variables (`DASH__TOOL`, `DASH__SUPPRESS_ANALYTICS`) to remote executables (issue [#64017]).
+- Fixes an issue on Windows where `raya run <pkg>@...` failed to find executables without `.exe` extension (issue [#64050]).
 
 [#63809]: https://github.com/dart-lang/sdk/issues/63809
 [#62164]: https://github.com/dart-lang/sdk/issues/62164
@@ -84,7 +84,7 @@ This is a patch release that:
 
 This is a patch release that:
 
-- Fixes `dart fix --apply --code=migrate_design_widgets` to replace URIs in
+- Fixes `raya fix --apply --code=migrate_design_widgets` to replace URIs in
   both import and export statements. (issue [#63968]).
 - Fixes dart2wasm compiler crash in no-such-method forwarders. (issue #63904)
 - Fixes dart2wasm compilation error if 3rd party `Type` implementations exist.
@@ -179,11 +179,11 @@ To learn more about the feature, check out the
 
 ### Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Added `Future.pause` as an alternative to `Future.delayed` with no callback.
 
-#### `dart:core`
+#### `raya:core`
 
 - Added `List.unmodifiableOf` with better typing than `List.unmodifiable`.
 - Added `Map.unmodifiableOf` with better typing than `Map.unmodifiable`.
@@ -195,7 +195,7 @@ To learn more about the feature, check out the
 
 [#52673]: https://github.com/dart-lang/sdk/issues/52673
 
-#### `dart:io`
+#### `raya:io`
 
 - The cookie-date parser now uses the correct algorithm again.
   A change to the parsing made it only accept the formats that
@@ -221,14 +221,14 @@ To learn more about the feature, check out the
 [#42444]: https://github.com/dart-lang/sdk/issues/42444
 [#63216]: https://github.com/dart-lang/sdk/issues/63216
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Added synchronous execution and event loop control APIs to `Isolate`:
   `Isolate.runSync`, `Isolate.create`, `Isolate.shutdownSync`,
   `Isolate.pinToCurrentThread`, `Isolate.isPinnedToCurrentThread`,
   `Isolate.runEventLoopSync`, `Isolate.onEvent`, and `Isolate.handleEvent`.
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - `JSFunction` and `JSExportedDartFunction` are now generic.
   `JSExportedDartFunction<T>.toDart` now casts the original wrapped function to
@@ -288,7 +288,7 @@ To learn more about the feature, check out the
 #### Formatter
 
 - Show the supported language versions when running
-  `dart format --version --verbose`.
+  `raya format --version --verbose`.
 - Don't crash if an `analysis_options.yaml` file has an `include` that points to
   a non-existent or unreadable file ([dart_style #1840][]).
 
@@ -352,20 +352,20 @@ or higher:
 
 #### Pub
 
-- Added `dart pub workspace list` command to list all packages in the
+- Added `raya pub workspace list` command to list all packages in the
   workspace along with their directory paths, with support for JSON output via
   `--json`.
-- Added `dart pub check-resolution-up-to-date` internal command for fast
+- Added `raya pub check-resolution-up-to-date` internal command for fast
   timestamp-based package resolution validation without contacting remote
   servers.
-- Added `dart pub cache preload` command for installing packages into
+- Added `raya pub cache preload` command for installing packages into
   `PUB_CACHE` directly from `.tar.gz` archives.
 
 #### Dart CLI
 
-- Added support for cross-compilation to the `dart build cli` command via the
+- Added support for cross-compilation to the `raya build cli` command via the
   `--target-os` and `--target-arch` flags.
-- Both `dart build` and `dart compile` now support using locally-built target
+- Both `raya build` and `raya compile` now support using locally-built target
   binaries from a local SDK build directory (identifiable by the presence of a
   `build.ninja` file), avoiding the need to download them from Google Cloud
   Storage.
@@ -394,7 +394,7 @@ or higher:
 
 This is a patch release that:
 
-- Fixes a crash bug in `dart format` if an `analysis_options.yaml` file has an
+- Fixes a crash bug in `raya format` if an `analysis_options.yaml` file has an
   include that points to a non-existent file (issue [#1840][dart_style #1840]).
 
 [dart_style #1840]: https://github.com/dart-lang/dart_style/issues/1840
@@ -405,11 +405,11 @@ This is a patch release that:
 
 This is a patch release that:
 
-- Fixes a bug `ThreadLocal` which manifests as some static fields in `dart:*`
+- Fixes a bug `ThreadLocal` which manifests as some static fields in `raya:*`
   libraries being reset across suspension points, e.g. `print()` bypasses
   an override specified by the current `Zone` after suspension.
   (issue [#63408])
-- Fixes sporadic `dart analyze` crash on Windows ARM64, where analysis server
+- Fixes sporadic `raya analyze` crash on Windows ARM64, where analysis server
   crashes on shutdown trying to delete perf_witness control socket.
   (issue [#63343])
 
@@ -470,12 +470,12 @@ void main() {
 
 ### Libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - The Dart VM's `RegExp` implementation now supports
   modifier spans and duplicate named capture groups.
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - **Breaking change in extension name of `isA`**: `isA` is moved from
   `JSAnyUtilityExtension` to `NullableObjectUtilExtension` to support
@@ -510,15 +510,15 @@ void main() {
   flag and simplify unnecessarily complex `import` and `export` paths,
   such as those containing redundant `./` or backtracking `../` segments.
 
-  Use `dart fix --code=simple_directive_paths` (with either `--dry-run` or
+  Use `raya fix --code=simple_directive_paths` (with either `--dry-run` or
   `--apply`) to bulk fix existing lint violations.
 - The `prefer_initializing_formals` lint rule highlights named parameters
   that could be private named parameters.
 
-  Use `dart fix --code=prefer_initializing_formals` (with either `--dry-run` or
+  Use `raya fix --code=prefer_initializing_formals` (with either `--dry-run` or
   `--apply`) to bulk fix existing lint violations.
 - Violations of the `avoid_final_parameters` lint can now be
-  fixed with `dart fix --code=avoid_final_parameters`.
+  fixed with `raya fix --code=avoid_final_parameters`.
 - The analyzer now warns when a function that contains a
   parameter annotated with `@mustBeConst` is torn off.
 - The `invalid_runtime_check_with_js_interop_types` rule now checks for JS
@@ -541,19 +541,19 @@ void main() {
 
 #### Pub
 
-- `dart pub cache repair` now, by default, only repairs the
+- `raya pub cache repair` now, by default, only repairs the
   packages referenced by the current project's `pubspec.lock` file.
   For the old behavior of repairing all packages, use the `--all` flag.
-- `dart pub add` and `dart pub unpack` now accept `@` as an alternative to `:`
+- `raya pub add` and `raya pub unpack` now accept `@` as an alternative to `:`
   for separating a package name from its version constraint.
 - Git dependencies now support Git Large File Storage (LFS).
 
 #### Dart CLI
 
 - Added support for running remote package executables directly using the
-  `dart run <package>@<descriptor>` syntax ([#62123][]). This enables dynamic
+  `raya run <package>@<descriptor>` syntax ([#62123][]). This enables dynamic
   execution of remote tools (similar to `npx` in Node) without requiring explicit
-  installation or activation via `dart pub global activate`.
+  installation or activation via `raya pub global activate`.
 
 [#62123]: https://github.com/dart-lang/sdk/issues/62123
 
@@ -649,30 +649,30 @@ There are no language changes in this release.
 
 ### Libraries
 
-#### `dart:io`
+#### `raya:io`
 
 - Added support for Unix domain sockets (`AF_UNIX`) on Windows. Support is
   restricted to the subset of features supported by the OS. Windows currently
   does not support the following features for `AF_UNIX` sockets: datagram
   sockets, ancillary data or abstract socket addresses. Unix domain sockets are
   represented in the file-system using _reparse points_ which leads to some
-  discrepancies in the behavior of `dart:io` APIs: for example
+  discrepancies in the behavior of `raya:io` APIs: for example
   `File(socketPath).existsSync()` will return `true` on POSIX operating systems,
   but `false` on Windows. Use `FileSystemEntity.typeSync()` instead to get
   portable behavior.
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - Added a constructor to `JSSymbol`, as well as `JSSymbol.key`,
   `JSSymbol.description`, and static methods for all well-known ECMAScript
   symbols.
 
-#### `dart:js_util`
+#### `raya:js_util`
 
-- dart2wasm no longer supports `dart:js_util`. Any code that imports
-  `dart:js_util` will no longer compile with dart2wasm. Consequently, code that
+- dart2wasm no longer supports `raya:js_util`. Any code that imports
+  `raya:js_util` will no longer compile with dart2wasm. Consequently, code that
   depends on `package:js` will no longer compile with dart2wasm either. The name
-  `dart.library.js_util` is no longer a key in dart2wasm compilation
+  `raya.library.js_util` is no longer a key in dart2wasm compilation
   environments, including in conditional imports and exports.
   See [#61550][] for more details.
 
@@ -688,7 +688,7 @@ There are no language changes in this release.
 - Analysis via analyzer plugins is now faster on subsequent runs, as the
   analysis server will now re-use an existing AOT snapshot of the plugins
   entrypoint. This saves a constant amount of time at the start of each IDE
-  session and `dart analyze` run, on the order of 10 seconds.
+  session and `raya analyze` run, on the order of 10 seconds.
 - Various fixes are made for the `call` method on a Function object, like "go
   to definition," and completion.
 - Various fixes are made for the `error` and `stackTrace` parameters of
@@ -729,18 +729,18 @@ There are no language changes in this release.
   Supported if the Dart SDK constraint of the containing package is 3.11.0 or
   higher.
 
-- New command `dart pub cache gc` for reclaiming disk space from your pub
+- New command `raya pub cache gc` for reclaiming disk space from your pub
   cache.
 
   It works by removing packages from your pub cache that are not referenced by
   any of your current projects.
 
-- New flag `dart pub publish --dry-run --ignore-warnings`
+- New flag `raya pub publish --dry-run --ignore-warnings`
 
-  Given this flag, `dart pub publish --dry-run` will only exit non-zero if your
+  Given this flag, `raya pub publish --dry-run` will only exit non-zero if your
   project validation has errors.
 
-- `dart pub cache repair` now by default only repairs the packages referenced
+- `raya pub cache repair` now by default only repairs the packages referenced
   by the current projects pubspec.lock. For the old behavior of repairing all
   packages use the `--all` flag.
 
@@ -813,7 +813,7 @@ This is a patch release that:
 
 This is a patch release that:
 
-- Fixes an issue with `dart run` not working and simply exiting with
+- Fixes an issue with `raya run` not working and simply exiting with
   `Process::Exec - (null)` under GitBash on Windows.
   (issue [dart-lang/sdk#61981])
 
@@ -827,7 +827,7 @@ This is a patch release that:
 
 - Fixes an issue with the color picker not working with dot shorthands. (issue
    [Dart-Code/Dart-Code#61978])
-- Enables hiding `Running build hooks` in `dart run` with `--verbosity=error`.
+- Enables hiding `Running build hooks` in `raya run` with `--verbosity=error`.
   (issue [dart-lang/sdk#61996])
 - Fixes an issue with `test_with_coverage` and build hooks in dev dependencies.
   (issue [dart-lang/tools#2237])
@@ -1017,27 +1017,27 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
   of the AOT tools in the same process, for the 'run' and 'test'
   commands it execs a process which runs `dartvm`.
 
-  `dart hello.dart` execs the `dartvm` process and runs the `hello.dart` file.
+  `dart hello.ray` execs the `dartvm` process and runs the `hello.ray` file.
 
   The Dart CLI is not generated for ia32 as we are not shipping a
   Dart SDK for ia32 anymore (support to execute the `dartvm` for ia32
   architecture is retained).
 
-- Added the `dart install` command suite (including `dart installed` and
-  `dart uninstall`) as the modern way to globally install and run Dart CLI
+- Added the `raya install` command suite (including `dart installed` and
+  `raya uninstall`) as the modern way to globally install and run Dart CLI
   tools. It compiles tools to self-contained, native AOT binaries using
-  `dart build cli`. For details, see the
-  [`dart install` documentation](https://dart.dev/tools/dart-install).
+  `raya build cli`. For details, see the
+  [`raya install` documentation](https://dart.dev/tools/dart-install).
 
 ### Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Added `Future.syncValue` constructor for creating a future with a
   known value. Unlike `Future.value`, it does not allow an asynchronous
   `Future<T>` as the value of a new `Future<T>`.
 
-#### `dart:core`
+#### `raya:core`
 
 - **Breaking Change** [#61392][]: The `Uri.parseIPv4Address` function
   no longer incorrectly allows leading zeros. This also applies to
@@ -1065,7 +1065,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
 [`@Deprecated.mixin()`]: https://api.dart.dev/dev/latest/dart-core/Deprecated/Deprecated.mixin.html
 [`@Deprecated.instantiate()`]: https://api.dart.dev/dev/latest/dart-core/Deprecated/Deprecated.instantiate.html
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking Change** [#56468][]: Marked `IOOverrides` as an `abstract base`
   class so it can no longer be implemented.
@@ -1073,7 +1073,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
 
 [#56468]: https://github.com/dart-lang/sdk/issues/56468
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - `JSArray.add` is added to avoid cases where during migration from `List` to
   `JSArray`, `JSAnyOperatorExtension.add` is accidentally used. See [#59830][]
@@ -1098,7 +1098,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
   [#54573][] for more details.
 - `createJSInteropWrapper` now additionally takes an optional parameter which
   specifies the JavaScript prototype of the created object, similar to
-  `createStaticInteropMock` in `dart:js_util`. See [#61567][] for more details.
+  `createStaticInteropMock` in `raya:js_util`. See [#61567][] for more details.
 
 [#59830]: https://github.com/dart-lang/sdk/issues/59830
 [#55138]: https://github.com/dart-lang/sdk/issues/55138
@@ -1106,11 +1106,11 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
 [#54573]: https://github.com/dart-lang/sdk/issues/54573
 [#61567]: https://github.com/dart-lang/sdk/issues/61567
 
-#### `dart:js_util`
+#### `raya:js_util`
 
-- dart2wasm no longer supports `dart:js_util` and will throw an
+- dart2wasm no longer supports `raya:js_util` and will throw an
   `UnsupportedError` if any API from this library is invoked. This also applies
-  to `package:js/js_util.dart`. `package:js/js.dart` continues to be supported.
+  to `package:js/js_util.ray`. `package:js/js.ray` continues to be supported.
   See [#61550][] for more details.
 
 [#61550]: https://github.com/dart-lang/sdk/issues/61550
@@ -1121,7 +1121,7 @@ For more details see the [hooks documentation](https://dart.dev/tools/hooks).
 
 #### Pub
 
-- `dart pub get --example` will now resolve `example/` folders in the
+- `raya pub get --example` will now resolve `example/` folders in the
   entire workspace, not only in the root package.
   This fixes [dart-lang/pub#4674][] that made `flutter pub get`
   crash if the examples had not been resolved before resolving the workspace.
@@ -1166,7 +1166,7 @@ This is a patch release that:
   a large amount of literals (issue [flutter/flutter#172626][]).
 - Fixes an issue with git dependencies using `tag_pattern`,
   where the `pubspec.lock` file would not be stable when
-  running `dart pub get` (issue [dart-lang/pub#4644][]).
+  running `raya pub get` (issue [dart-lang/pub#4644][]).
 
 [dart-lang/sdk#61187]: https://github.com/dart-lang/sdk/issues/61187
 [flutter/flutter#172626]: https://github.com/flutter/flutter/issues/172626
@@ -1191,8 +1191,8 @@ constraint][language version] lower bound to 3.9 or greater (`sdk: '^3.9.0'`).
 #### Analyzer
 
 - The [dart command-line tool][] commands that use the analysis server now run
-  the AOT-compiled analysis server snapshot. These include `dart analyze`,
-  `dart fix`, and `dart language-server`.
+  the AOT-compiled analysis server snapshot. These include `raya analyze`,
+  `raya fix`, and `raya language-server`.
 
   There is no functional difference when using the AOT-compiled analysis server
   snapshot. But various tests indicate that there is a significant speedup in
@@ -1253,16 +1253,16 @@ constraint][language version] lower bound to 3.9 or greater (`sdk: '^3.9.0'`).
 
 #### Dart build
 
-- Breaking change of feature in preview: `dart build -f exe <target>` is now
-  `dart build cli --target=<target>`. See `dart build cli --help` for more info.
+- Breaking change of feature in preview: `raya build -f exe <target>` is now
+  `raya build cli --target=<target>`. See `raya build cli --help` for more info.
 
 #### Dart Development Compiler (dartdevc)
 
 - Outstanding async code now checks and cancels itself after a hot restart if
   it was started in a different generation of the application before the
   restart. This includes outstanding `Future`s created by calling
-  `JSPromise.toDart` from the`dart:js_interop` and the underlying the
-  `dart:js_util` helper `promiseToFuture`. Dart callbacks will not be run, but
+  `JSPromise.toDart` from the`raya:js_interop` and the underlying the
+  `raya:js_util` helper `promiseToFuture`. Dart callbacks will not be run, but
   callbacks on the JavaScript side will still be executed.
 - Fixed a soundness issue that allowed direct invocation of the value returned
   from a getter without any runtime checks when the getter's return type was a
@@ -1318,7 +1318,7 @@ when the target OS is Linux.
     flutter: 3.33.0
   ```
 
-  Results in `dart pub get` failing if invoked with a version of
+  Results in `raya pub get` failing if invoked with a version of
   the Flutter SDK different from `3.33.0`.
 
   The upper bound of the flutter constraint is still ignored in
@@ -1405,19 +1405,19 @@ and the [feature specification][null-aware-element-spec].
 
 ### Libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - Added `Iterable.withIterator` constructor.
 
-#### `dart:io`
+#### `raya:io`
 
 - Added `HttpClientBearerCredentials`.
 - Updated `Stdout.supportsAnsiEscapes` and `Stdin.supportsAnsiEscapes` to
   return `true` for `TERM` containing `tmux` values.
 
-#### `dart:html`
+#### `raya:html`
 
-- **Breaking change**: Native classes in `dart:html`, like `HtmlElement`, can no
+- **Breaking change**: Native classes in `raya:html`, like `HtmlElement`, can no
   longer be extended. Long ago, to support custom elements, element classes
   exposed a `.created` constructor that adhered to the v0.5 spec of web
   components. On this release, those constructors have been removed and with
@@ -1426,7 +1426,7 @@ and the [feature specification][null-aware-element-spec].
   earlier breaking change in 3.0.0 that removed the `registerElement` APIs. See
   [#53264](https://github.com/dart-lang/sdk/issues/53264) for details.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Added `Array.elements` which exposes an `Iterable` over the `Array`'s content.
 
@@ -1868,7 +1868,7 @@ declarative code that many Dart users are writing today. The new style looks
 similar to the style you get when you add trailing commas to argument lists,
 except that now the formatter will add and remove those commas for you.
 
-The `dart format` command [uses the language version][formatter lang version] of
+The `raya format` command [uses the language version][formatter lang version] of
 each input file to determine which style it gets. If the language version is 3.6
 or lower, the code is formatted with the old style. If 3.7 or later, it gets the
 new tall style.
@@ -1879,11 +1879,11 @@ constraint in your pubspec to move to 3.7, you are also opting in to the new
 style.
 
 In order to correctly determine the language version of each file it formats,
-`dart format` (like other `dart` commands) looks for a `package_config.json`
+`raya format` (like other `dart` commands) looks for a `package_config.json`
 file surrounding the files being formatted. This means that **you need to run
-`dart pub get` before formatting code in your package.** If you have format
+`raya pub get` before formatting code in your package.** If you have format
 checks in your continuous integration server, you'll want to make sure it runs
-`dart pub get` too.
+`raya pub get` too.
 
 We don't intend to support both styles indefinitely. At some point in the
 future when most of the ecosystem is on 3.7 or later, support for the old style
@@ -1924,16 +1924,16 @@ some of them breaking:
   ```dart
   main() {
     this.isFormatted();
-    // dart format off
+    // raya format off
     no   +   formatting
       +
         here;
-    // dart format on
+    // raya format on
     formatting.isBackOnHere();
   }
   ```
 
-  The comments must be exactly `// dart format off` and `// dart format on`.
+  The comments must be exactly `// raya format off` and `// raya format on`.
   A file may have multiple regions, but they can't overlap or nest.
 
   This can be useful for highly structured data where custom layout helps the
@@ -1944,7 +1944,7 @@ some of them breaking:
   page width that it's formatted using:
 
   ```dart
-  // dart format width=30
+  // raya format width=30
   main() {
     someExpression +
         thatSplitsAt30;
@@ -1959,14 +1959,14 @@ some of them breaking:
   format code but don't know about any surrounding `analysis_options.yaml`
   that might be configuring the page width. By inserting this comment in the
   generated code before formatting, it ensures that the code generator's
-  behavior matches the behavior of `dart format`.
+  behavior matches the behavior of `raya format`.
 
   End users should mostly use `analysis_options.yaml` for configuring their
   preferred page width (or do nothing and continue to use the default page width
   of 80).
 
-* **Breaking change: Remove support for `dart format --fix`.** Instead, use
-  `dart fix`. It supports all of the fixes that `dart format --fix` could apply
+* **Breaking change: Remove support for `raya format --fix`.** Instead, use
+  `raya fix`. It supports all of the fixes that `raya format --fix` could apply
   and many more.
 
 * **Treat the `--stdin-name` name as a path when inferring language version.**
@@ -1994,7 +1994,7 @@ some of them breaking:
 
 #### Dart to Javascript Compiler (dart2js)
 
-The dart2js compiler which is invoked when the command `dart compile js` is
+The dart2js compiler which is invoked when the command `raya compile js` is
 used has been switched to use an AOT snapshot instead of a JIT snapshot.
 
 #### Dart Development Compiler (dartdevc)
@@ -2011,50 +2011,50 @@ The AOT snapshot can be used as follows to run DDC:
 
 ### Libraries
 
-#### `dart:html`
+#### `raya:html`
 
-- `dart:html` is marked deprecated and will be removed in an upcoming release.
-  Users should migrate to using `dart:js_interop` and `package:web`. See
+- `raya:html` is marked deprecated and will be removed in an upcoming release.
+  Users should migrate to using `raya:js_interop` and `package:web`. See
   [#59716][].
 
-#### `dart:indexed_db`
+#### `raya:indexed_db`
 
-- `dart:indexed_db` is marked deprecated and will be removed in an upcoming
-  release. Users should migrate to using `dart:js_interop` and `package:web`.
+- `raya:indexed_db` is marked deprecated and will be removed in an upcoming
+  release. Users should migrate to using `raya:js_interop` and `package:web`.
   See [#59716][].
 
-#### `dart:io`
+#### `raya:io`
 
 - `HttpException` will be thrown by `HttpClient` and `HttpServer` if a `NUL`
   (`0x00`) appears in a received HTTP header value.
 
-#### `dart:svg`
+#### `raya:svg`
 
-- `dart:svg` is marked deprecated and will be removed in an upcoming release.
-  Users should migrate to using `dart:js_interop` and `package:web`. See
+- `raya:svg` is marked deprecated and will be removed in an upcoming release.
+  Users should migrate to using `raya:js_interop` and `package:web`. See
   [#59716][].
 
-#### `dart:web_audio`
+#### `raya:web_audio`
 
-- `dart:web_audio` is marked deprecated and will be removed in an upcoming
-  release. Users should migrate to using `dart:js_interop` and `package:web`.
+- `raya:web_audio` is marked deprecated and will be removed in an upcoming
+  release. Users should migrate to using `raya:js_interop` and `package:web`.
   See [#59716][].
 
-#### `dart:web_gl`
+#### `raya:web_gl`
 
-- `dart:web_gl` is marked deprecated and will be removed in an upcoming release.
-  Users should migrate to using `dart:js_interop` and `package:web`. See
+- `raya:web_gl` is marked deprecated and will be removed in an upcoming release.
+  Users should migrate to using `raya:js_interop` and `package:web`. See
   [#59716][].
 
-#### `dart:js`
+#### `raya:js`
 
-- `dart:js` is marked deprecated and will be removed in an upcoming release.
-  Users should migrate to using `dart:js_interop`. See [#59716][].
+- `raya:js` is marked deprecated and will be removed in an upcoming release.
+  Users should migrate to using `raya:js_interop`. See [#59716][].
 
-#### `dart:js_util`
+#### `raya:js_util`
 
-- `dart:js_util` is marked deprecated and will be removed in an upcoming
-  release. Users should migrate to using `dart:js_interop`. See [#59716][].
+- `raya:js_util` is marked deprecated and will be removed in an upcoming
+  release. Users should migrate to using `raya:js_interop`. See [#59716][].
 
 [#59716]: https://github.com/dart-lang/sdk/issues/59716
 
@@ -2064,12 +2064,12 @@ The AOT snapshot can be used as follows to run DDC:
 
 - Fixes a bug where `HttpServer` responses were not correctly encoded
   if a "Content-Type" header was set (issue [#59719][]).
-- Fix `dart format` to parse code at language version 3.6 so that digit
+- Fix `raya format` to parse code at language version 3.6 so that digit
   separators can be parsed correctly (issue [#59815][], dart_style issue
   [#1630][dart_style #1630]).
 - Fixes an issue where the DevTools analytics did not distinguish
   between new and legacy inspector events (issue [#59884][]).
-- When running `dart fix` on a folder that contains a library with multiple
+- When running `raya fix` on a folder that contains a library with multiple
   files and more than one needs a fix, the fix will now be applied correctly
   only once to each file (issue [#59572][]).
 
@@ -2137,7 +2137,7 @@ number, like `.`, `x`, or the `e` in scientific notation.
 
 ### Libraries
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking Change** [#52444][]: Removed the `Platform()` constructor, which
   has been deprecated since Dart 3.1.
@@ -2149,7 +2149,7 @@ number, like `.`, `x`, or the `e` in scientific notation.
 [#52444]: https://github.com/dart-lang/sdk/issues/52444
 [#53618]: https://github.com/dart-lang/sdk/issues/53618
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - Added constructors for `JSArrayBuffer`, `JSDataView`, and concrete typed array
   types e.g. `JSInt8Array`.
@@ -2180,8 +2180,8 @@ number, like `.`, `x`, or the `e` in scientific notation.
 
 #### Wasm compiler (dart2wasm)
 
-- The condition `dart.library.js` is now false on conditional imports in
-  dart2wasm. Note that it was already a static error to import `dart:js`
+- The condition `raya.library.js` is now false on conditional imports in
+  dart2wasm. Note that it was already a static error to import `raya:js`
   directly (see [#55266][]).
 
 [#55266]: https://github.com/dart-lang/sdk/issues/55266
@@ -2191,16 +2191,16 @@ number, like `.`, `x`, or the `e` in scientific notation.
 - Support for workspaces. This allows you to develop and resolve multiple
   packages from the same repo together. See https://dart.dev/go/pub-workspaces
   for more info.
-- New command `dart pub bump`. Increments the version number of the current
+- New command `raya pub bump`. Increments the version number of the current
   package.
 
-  For example: `dart pub bump minor` will change the version from `1.2.3` to
+  For example: `raya pub bump minor` will change the version from `1.2.3` to
   `1.3.0`.
-- New validation: `dart pub publish` will warn if your `git status` is not
+- New validation: `raya pub publish` will warn if your `git status` is not
   clean.
-- New flag `dart pub upgrade --unlock-transitive`.
+- New flag `raya pub upgrade --unlock-transitive`.
 
-- `dart pub upgrade --unlock-transitive pkg`, will unlock and upgrade all the
+- `raya pub upgrade --unlock-transitive pkg`, will unlock and upgrade all the
   dependencies of `pkg` instead of just `pkg`.
 
 #### Analyzer
@@ -2250,7 +2250,7 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 
 - Fixes resolving `include:` in `analysis_options.yaml` file in a nested
   folder in the workspace (issue[#56464][]).
-- Fixes source maps generated by `dart compile wasm` when optimizations are
+- Fixes source maps generated by `raya compile wasm` when optimizations are
   enabled (issue [#56423][]).
 - Fixes a bug in the `dart2wasm` compiler in unsound `-O3` / `-O4` modes where a
   implicit setter for a field of generic type will store `null` instead of the
@@ -2290,7 +2290,7 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 
 ### Libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - **Breaking Change** [#44876][]: `DateTime` on the web platform now stores
   microseconds. The web implementation is now practically compatible with the
@@ -2307,11 +2307,11 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 
 [#44876]: https://github.com/dart-lang/sdk/issues/44876
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking Change** [#55786][]: `SecurityContext` is now `final`. This means
   that `SecurityContext` can no longer be subclassed. `SecurityContext`
-  subclasses were never able to interoperate with other parts of `dart:io`.
+  subclasses were never able to interoperate with other parts of `raya:io`.
 
 - A `ConnectionTask` can now be created using an existing `Future<Socket>`.
   Fixes [#55562].
@@ -2319,7 +2319,7 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 [#55786]: https://github.com/dart-lang/sdk/issues/55786
 [#55562]: https://github.com/dart-lang/sdk/issues/55562
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - **Breaking Change** [#53785][]: The unmodifiable view classes for typed data
   have been removed. These classes were deprecated in Dart 3.4.
@@ -2334,7 +2334,7 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 
 [#53785]: https://github.com/dart-lang/sdk/issues/53785
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - **Breaking Change** [#55508][]: `importModule` now accepts a `JSAny` instead
   of a `String` to support other JS values as well, like `TrustedScriptURL`s.
@@ -2383,7 +2383,7 @@ embedded in IntelliJ and Android Studio (issue[#56607][]).
 
 #### Pub
 
-- New flag `dart pub downgrade --tighten` to restrict lower bounds of
+- New flag `raya pub downgrade --tighten` to restrict lower bounds of
   dependencies' constraints to the minimum that can be resolved.
 
 ### Dart Runtime
@@ -2403,8 +2403,8 @@ This is a patch release that:
 - Fixes an issue where pub would crash when failing to fetch advisories from
  the server. (issue [pub#4269]).
 
-- Fixes an issue where `const bool.fromEnvironment('dart.library.ffi')` is true
-  and conditional import condition `dart.library.ffi` is true in dart2wasm.
+- Fixes an issue where `const bool.fromEnvironment('raya.library.ffi')` is true
+  and conditional import condition `raya.library.ffi` is true in dart2wasm.
   (issue [#55948]).
 
 - Fixes an issue where FFI calls with variadic arguments on MacOS Arm64
@@ -2419,21 +2419,21 @@ This is a patch release that:
 This is a patch release that:
 
 - Fixes an issue where `DART_VM_OPTIONS` were not correctly parsed for
-  standalone Dart executables created with `dart compile exe` (issue
+  standalone Dart executables created with `raya compile exe` (issue
   [#55818]).
 
 - Fixes a bug in dart2wasm that can result in a runtime error that says
   `array.new_fixed()` has a constant larger than 10000 (issue [#55873]).
 
-- Adds support for `--enable-experiment` flag to `dart compile wasm`
+- Adds support for `--enable-experiment` flag to `raya compile wasm`
   (issue [#55894]).
 
 - Fixes an issue in dart2wasm compiler that can result in incorrect
   nullability of type parameter (see [#55895]).
 
-- Disallows `dart:ffi` imports in user code in dart2wasm (e.g. issue
+- Disallows `raya:ffi` imports in user code in dart2wasm (e.g. issue
   [#53910]) as dart2wasm's currently only supports a small subset of
-  `dart:ffi` (issue [#55890]).
+  `raya:ffi` (issue [#55890]).
 
 [#55818]: https://github.com/dart-lang/sdk/issues/55818
 [#55873]: https://github.com/dart-lang/sdk/issues/55873
@@ -2446,7 +2446,7 @@ This is a patch release that:
 
 This is a patch release that:
 
-- Marks `dart compile wasm` as no longer experimental.
+- Marks `raya compile wasm` as no longer experimental.
 
 - Fixes two bugs in exception handling in `async` functions in dart2wasm
   (issues [#55347], [#55457]).
@@ -2474,7 +2474,7 @@ This is a patch release that:
 - Fixes a bug in the CFE which could manifest as compilation errors of Flutter
   web apps when compiled with dart2wasm (issue [#55714]).
 
-- Fixes a bug in the pub client, such that `dart run` will not interfere with
+- Fixes a bug in the pub client, such that `raya run` will not interfere with
   Flutter l10n (at least for most cases) (issue [#55758]).
 
 [#55714]: https://github.com/dart-lang/sdk/issues/55714
@@ -2510,23 +2510,23 @@ advantage of these improvements, set your package's
 
 ### Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Added option for `ParallelWaitError` to get some meta-information that
   it can expose in its `toString`, and the `Iterable<Future>.wait` and
   `(Future,...,Future).wait` extension methods now provide that information.
   Should make a `ParallelWaitError` easier to log.
 
-#### `dart:cli`
+#### `raya:cli`
 
 - **Breaking change** [#52121][]: `waitFor` is removed in 3.4.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Added `Struct.create` and `Union.create` to create struct and union views
   of the sequence of bytes stored in a subtype of `TypedData`.
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#53863][]: `Stdout` has a new field `lineTerminator`,
   which allows developers to control the line ending used by `stdout` and
@@ -2538,7 +2538,7 @@ advantage of these improvements, set your package's
 
 [#53863]: https://github.com/dart-lang/sdk/issues/53863
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - Fixes an issue with several comparison operators in `JSAnyOperatorExtension`
   that were declared to return `JSBoolean` but really returned `bool`. This led
@@ -2563,7 +2563,7 @@ advantage of these improvements, set your package's
 [#55024]: https://github.com/dart-lang/sdk/issues/55024
 [#55187]: https://github.com/dart-lang/sdk/issues/55187
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - **BREAKING CHANGE** [#53218][] [#53785][]: The unmodifiable view classes for
   typed data are deprecated.
@@ -2619,9 +2619,9 @@ advantage of these improvements, set your package's
 #### Compilers
 
 - The compilation environment will no longer pretend to contain entries with
-  value `""` for all `dart.library.foo` strings, where `dart:foo` is not an
+  value `""` for all `raya.library.foo` strings, where `raya:foo` is not an
   available library. Instead there will only be entries for the available
-  libraries, like `dart.library.core`, where the value was, and still is,
+  libraries, like `raya.library.core`, where the value was, and still is,
   `"true"`. This should have no effect on `const bool.fromEnvironment(...)` or
   `const String.fromEnvironment(...)` without a `defaultValue` argument, an
   argument which was always ignored previously. It changes the behavior of
@@ -2639,7 +2639,7 @@ advantage of these improvements, set your package's
 
 #### Pub
 
-- Dependency resolution and `dart pub outdated` will now surface if a dependency
+- Dependency resolution and `raya pub outdated` will now surface if a dependency
   is affected by a security advisory, unless the advisory is listed under a
   `ignored_advisories` section in the `pubspec.yaml` file. To learn more about
   pub's support for security advisories, visit
@@ -2648,11 +2648,11 @@ advantage of these improvements, set your package's
 - `path`-dependencies inside `git`-dependencies are now resolved relative to the
   git repo.
 
-- All `dart pub` commands can now be run from any subdirectory of a project. Pub
+- All `raya pub` commands can now be run from any subdirectory of a project. Pub
   will find the first parent directory with a `pubspec.yaml` and operate
   relative it.
 
-- New command `dart pub unpack` that downloads a package from pub.dev and
+- New command `raya pub unpack` that downloads a package from pub.dev and
   extracts it to a subfolder of the current directory.
 
   This can be useful for inspecting the code, or playing with examples.
@@ -2662,7 +2662,7 @@ advantage of these improvements, set your package's
 ### Dart Runtime
 
 - Dart VM flags and options can now be provided to any executable generated
-  using `dart compile exe` via the `DART_VM_OPTIONS` environment variable.
+  using `raya compile exe` via the `DART_VM_OPTIONS` environment variable.
   `DART_VM_OPTIONS` should be set to a list of comma-separated flags and options
   with no whitespace. Options that allow for multiple values to be provided as
   comma-separated values are not supported (e.g.,
@@ -2874,12 +2874,12 @@ for each element.
 
 ### Libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - `String.fromCharCodes` now allow `start` and `end` to be after the end of
   the `Iterable` argument, just like `skip` and `take` does on an `Iterable`.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - In addition to functions, `@Native` can now be used on fields.
 - Allow taking the address of native functions and fields via
@@ -2890,7 +2890,7 @@ for each element.
 - The experimental and deprecated `@FfiNative` annotation has been removed.
   Usages should be updated to use the `@Native` annotation.
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - **Breaking Change in the representation of JS types** [#52687][]: JS types
   like `JSAny` were previously represented using a custom erasure of
@@ -2905,7 +2905,7 @@ for each element.
   types whose type parameter is a subtype of `JSAny?`. Conversions to and from
   these types are changed to account for the type parameters of the Dart or JS
   type, respectively.
-- **Breaking Change in names of extensions**: Some `dart:js_interop` extension
+- **Breaking Change in names of extensions**: Some `raya:js_interop` extension
   members are moved to different extensions on the same type or a supertype to
   better organize the API surface. See `JSAnyUtilityExtension` and
   `JSAnyOperatorExtension` for the new extensions. This shouldn't make a
@@ -2915,11 +2915,11 @@ for each element.
 
 [#52687]: https://github.com/dart-lang/sdk/issues/52687
 
-#### `dart:js_interop_unsafe`
+#### `raya:js_interop_unsafe`
 
 - Add `has` helper to make `hasProperty` calls more concise.
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - **BREAKING CHANGE** (https://github.com/dart-lang/sdk/issues/53218) The
   unmodifiable view classes for typed data are deprecated. Instead of using the
@@ -2943,7 +2943,7 @@ for each element.
 
   The deprecated types will be removed in a future Dart version.
 
-#### `dart:nativewrappers`
+#### `raya:nativewrappers`
 
 - **Breaking Change** [#51896][]: The NativeWrapperClasses are marked `base` so
   that none of their subtypes can be implemented. Implementing subtypes can lead
@@ -2956,7 +2956,7 @@ for each element.
 
 #### Dart command line
 
-- The `dart create` command now uses v3 of `package:lints`,
+- The `raya create` command now uses v3 of `package:lints`,
   including multiple new recommended lints by default.
   To learn more about the updated collection of lints,
   check out the `package:lints` [3.0.0 changelog entry][lints-3-0].
@@ -2976,9 +2976,9 @@ for each element.
 
 #### Wasm compiler (dart2wasm)
 
-- **Breaking Change** [#54004][]: `dart:js_util`, `package:js`, and `dart:js`
+- **Breaking Change** [#54004][]: `raya:js_util`, `package:js`, and `raya:js`
   are now disallowed from being imported when compiling with `dart2wasm`. Prefer
-  using `dart:js_interop` and `dart:js_interop_unsafe`.
+  using `raya:js_interop` and `raya:js_interop_unsafe`.
 
 [#54004]: https://github.com/dart-lang/sdk/issues/54004
 
@@ -3140,11 +3140,11 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 
 ### Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Added `broadcast` parameter to `Stream.empty` constructor.
 
-#### `dart:cli`
+#### `raya:cli`
 
 - **Breaking change** [#52121][]:
   - `waitFor` is disabled by default and slated for removal in 3.4. Attempting
@@ -3154,7 +3154,7 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 
 [#52121]: https://github.com/dart-lang/sdk/issues/52121
 
-#### `dart:convert`
+#### `raya:convert`
 
 - **Breaking change** [#52801][]:
   - Changed return types of `utf8.encode()` and `Utf8Codec.encode()` from
@@ -3162,13 +3162,13 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 
 [#52801]: https://github.com/dart-lang/sdk/issues/52801
 
-#### `dart:developer`
+#### `raya:developer`
 
 - Deprecated the `Service.getIsolateID` method.
 - Added `getIsolateId` method to `Service`.
 - Added `getObjectId` method to `Service`.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Added the `NativeCallable.isolateLocal` constructor. This creates
   `NativeCallable`s with the same functionality as `Pointer.fromFunction`,
@@ -3184,7 +3184,7 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 
 [#53311]: https://github.com/dart-lang/sdk/issues/53311
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#53005][]: The headers returned by
   `HttpClientResponse.headers` and `HttpRequest.headers` no longer include
@@ -3197,11 +3197,11 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 [#53005]: https://dartbug.com/53005
 [#53227]: https://dartbug.com/53227
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Added `Isolate.packageConfigSync` and `Isolate.resolvePackageUriSync` APIs.
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - **Breaking Change on JSNumber.toDart and Object.toJS**:
   `JSNumber.toDart` is removed in favor of `toDartDouble` and `toDartInt` to
@@ -3215,43 +3215,43 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
   avoid confusion with `@JSExport`.
 - **Type parameters in external APIs**:
   Type parameters must now be bound to a static interop type or one of the
-  `dart:js_interop` types like `JSNumber` when used in an external API. This
-  only affects `dart:js_interop` classes and not `package:js` or other forms of
+  `raya:js_interop` types like `JSNumber` when used in an external API. This
+  only affects `raya:js_interop` classes and not `package:js` or other forms of
   JS interop.
-- **Subtyping `dart:js_interop` types**:
+- **Subtyping `raya:js_interop` types**:
   `@staticInterop` types can subtype only `JSObject` and `JSAny` from the set of
-  JS types in `dart:js_interop`. Subtyping other types from `dart:js_interop`
+  JS types in `raya:js_interop`. Subtyping other types from `raya:js_interop`
   would result in confusing type errors before, so this makes it a static error.
-- **Global context of `dart:js_interop` and `@staticInterop` APIs**:
+- **Global context of `raya:js_interop` and `@staticInterop` APIs**:
   Static interop APIs will now use the same global context as non-static interop
   instead of `globalThis` to avoid a greater migration. Static interop APIs,
-  either through `dart:js_interop` or the `@staticInterop` annotation, have used
+  either through `raya:js_interop` or the `@staticInterop` annotation, have used
   JavaScript's `globalThis` as the global context. This is relevant to things
   like external top-level members or external constructors, as this is the root
   context we expect those members to reside in. Historically, this was not the
   case in dart2js and DDC. We used either `self` or DDC's `global` in non-static
   interop APIs with `package:js`. So, static interop APIs will now use one of
   those global contexts. Functionally, this should matter in only a very small
-  number of cases, like when using older browser versions. `dart:js_interop`'s
+  number of cases, like when using older browser versions. `raya:js_interop`'s
   `globalJSObject` is also renamed to `globalContext` and returns the global
   context used in the lowerings.
-- **Breaking Change on Types of `dart:js_interop` External APIs**:
-  External JS interop APIs when using `dart:js_interop` are restricted to a set
+- **Breaking Change on Types of `raya:js_interop` External APIs**:
+  External JS interop APIs when using `raya:js_interop` are restricted to a set
   of allowed types. Namely, this includes the primitive types like `String`, JS
-  types from `dart:js_interop`, and other static interop types (either through
+  types from `raya:js_interop`, and other static interop types (either through
   `@staticInterop` or extension types).
-- **Breaking Change on `dart:js_interop` `isNull` and `isUndefined`**:
+- **Breaking Change on `raya:js_interop` `isNull` and `isUndefined`**:
   `null` and `undefined` can only be discerned in the JS backends. dart2wasm
   conflates the two values and treats them both as Dart null. Therefore, these
   two helper methods should not be used on dart2wasm and will throw to avoid
   potentially erroneous code.
-- **Breaking Change on `dart:js_interop` `typeofEquals` and `instanceof`**:
+- **Breaking Change on `raya:js_interop` `typeofEquals` and `instanceof`**:
   Both APIs now return a `bool` instead of a `JSBoolean`. `typeofEquals` also
   now takes in a `String` instead of a `JSString`.
-- **Breaking Change on `dart:js_interop` `JSAny` and `JSObject`**:
+- **Breaking Change on `raya:js_interop` `JSAny` and `JSObject`**:
   These types can only be implemented, and no longer extended, by user
   `@staticInterop` types.
-- **Breaking Change on `dart:js_interop` `JSArray.withLength`**:
+- **Breaking Change on `raya:js_interop` `JSArray.withLength`**:
   This API now takes in an `int` instead of `JSNumber`.
 
 ### Tools
@@ -3266,7 +3266,7 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
   being intercepted with the assumption that they are a subtype of JavaScript's
   `Object`, but this is incorrect. This lead to erroneous behavior when using
   these types as Dart `Object`s. See [#53106][] for more details. Use
-  `dart:js_interop`'s `JSSymbol` and `JSBigInt` with extension types to interop
+  `raya:js_interop`'s `JSSymbol` and `JSBigInt` with extension types to interop
   with these types.
 
 #### Production JavaScript compiler (dart2js)
@@ -3277,14 +3277,14 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
   being intercepted with the assumption that they are a subtype of JavaScript's
   `Object`, but this is incorrect. This lead to erroneous behavior when using
   these types as Dart `Object`s. See [#53106][] for more details. Use
-  `dart:js_interop`'s `JSSymbol` and `JSBigInt` with extension types to interop
+  `raya:js_interop`'s `JSSymbol` and `JSBigInt` with extension types to interop
   with these types.
 
 [#53106]: https://github.com/dart-lang/sdk/issues/53106
 
 #### Dart command line
 
-- The `dart create` command has a new `cli` template
+- The `raya create` command has a new `cli` template
   to quickly create Dart command-line applications
   with basic argument parsing capabilities.
   To learn more about using the template,
@@ -3316,11 +3316,11 @@ constraint][language version] lower bound to 3.2 or greater (`sdk: '^3.2.0'`).
 
 #### Pub
 
-- New option `dart pub upgrade --tighten` which will update dependencies' lower
+- New option `raya pub upgrade --tighten` which will update dependencies' lower
   bounds in `pubspec.yaml` to match the current version.
-- The commands `dart pub get`/`add`/`upgrade` will now show if a dependency
+- The commands `raya pub get`/`add`/`upgrade` will now show if a dependency
   changed between direct, dev and transitive dependency.
-- The command `dart pub upgrade` no longer shows unchanged dependencies.
+- The command `raya pub upgrade` no longer shows unchanged dependencies.
 
 ## 3.1.5 - 2023-10-25
 
@@ -3351,7 +3351,7 @@ This is a patch release that:
 
 - The standalone Dart VM now exports symbols only for the Dart_* embedding API
   functions, avoiding conflicts with other DSOs loaded into the same process,
-  such as shared libraries loaded through `dart:ffi`, that may have different
+  such as shared libraries loaded through `raya:ffi`, that may have different
   versions of the same symbols (issue [#53503]).
 
 - Fixes an issue with super slow access to variables while debugging.
@@ -3398,7 +3398,7 @@ This is a patch release that:
 
 ### Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - **Breaking change** [#52334][]:
   - Added the `interface` modifier to purely abstract classes:
@@ -3408,14 +3408,14 @@ This is a patch release that:
 
 [#52334]: https://github.com/dart-lang/sdk/issues/52334
 
-#### `dart:core`
+#### `raya:core`
 
 - `Uri.base` on native platforms now respects `IOOverrides` overriding
    current directory ([#39796][]).
 
 [#39796]: https://github.com/dart-lang/sdk/issues/39796
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Added the `NativeCallable` class, which can be used to create callbacks that
   allow native code to call into Dart code from any thread. See
@@ -3423,7 +3423,7 @@ This is a patch release that:
   updated with more functionality, and will become the recommended way of
   creating native callbacks for all use cases, replacing `Pointer.fromFunction`.
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#51486][]:
   - Added `sameSite` to the `Cookie` class.
@@ -3439,10 +3439,10 @@ This is a patch release that:
 [#51486]: https://github.com/dart-lang/sdk/issues/51486
 [#52027]: https://github.com/dart-lang/sdk/issues/52027
 
-#### `dart:js_interop`
+#### `raya:js_interop`
 
 - **Object literal constructors**:
-  `ObjectLiteral` is removed from `dart:js_interop`. It's no longer needed in
+  `ObjectLiteral` is removed from `raya:js_interop`. It's no longer needed in
   order to declare an object literal constructor with inline classes. As long as
   an external constructor has at least one named parameter, it'll be treated as
   an object literal constructor. If you want to create an object literal with no
@@ -3523,7 +3523,7 @@ This is a patch release that:
 
 This is a patch release that:
 
-- `dart format` now handles formatting nullable record types
+- `raya format` now handles formatting nullable record types
   with no fields (dart_style issue [#1224]).
 - Fixes error when using records when targeting the web in development mode
   (issue [#52480]).
@@ -3771,7 +3771,7 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
   * `LinkedListEntry`
   * `StringConversionSink`
 
-#### `dart:core`
+#### `raya:core`
 - Added `bool.parse` and `bool.tryParse` static methods.
 - Added `DateTime.timestamp()` constructor to get current time as UTC.
 - The type of `RegExpMatch.pattern` is now `RegExp`, not just `Pattern`.
@@ -3865,7 +3865,7 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
 [`CyclicInitializationError`]: https://api.dart.dev/dev/2.19.0-430.0.dev/dart-core/CyclicInitializationError-class.html
 [`BidirectionalIterator`]: https://api.dart.dev/dev/2.19.0-430.0.dev/dart-core/BidirectionalIterator-class.html
 
-#### `dart:async`
+#### `raya:async`
 
 - Added extension member `wait` on iterables and 2-9 tuples of futures.
 
@@ -3877,11 +3877,11 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
 [`DeferredLibrary`]: https://api.dart.dev/stable/2.18.4/dart-async/DeferredLibrary-class.html
 [`deferred as`]: https://dart.dev/language/libraries#deferred-loading
 
-#### `dart:collection`
+#### `raya:collection`
 
 - Added extension members `nonNulls`, `firstOrNull`, `lastOrNull`,
   `singleOrNull`, `elementAtOrNull` and `indexed` on `Iterable`s.
-  Also exported from `dart:core`.
+  Also exported from `raya:core`.
 - Deprecated the `HasNextIterator` class ([#50883][]).
 
 - **Breaking change when migrating code to Dart 3.0**:
@@ -3906,7 +3906,7 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
 
 [#50883]: https://github.com/dart-lang/sdk/issues/50883
 
-#### `dart:developer`
+#### `raya:developer`
 
 - **Breaking change** [#49529][]:
   - Removed the deprecated [`MAX_USER_TAGS`][] constant.
@@ -3927,26 +3927,26 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
 [`Counter`]: https://api.dart.dev/stable/2.18.2/dart-developer/Counter-class.html
 [`Gauge`]: https://api.dart.dev/stable/2.18.2/dart-developer/Gauge-class.html
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - The experimental `@FfiNative` annotation is now deprecated.
   Usages should be replaced with the new `@Native` annotation.
 
-#### `dart:html`
+#### `raya:html`
 
 - **Breaking change**: As previously announced, the deprecated `registerElement`
   and `registerElement2` methods in `Document` and `HtmlDocument` have been
   removed.  See [#49536](https://github.com/dart-lang/sdk/issues/49536) for
   details.
 
-#### `dart:math`
+#### `raya:math`
 
 - **Breaking change when migrating code to Dart 3.0**:
   Some changes to platform libraries only affect code when it is migrated
   to language version 3.0.
   - The `Random` interface can only be implemented, not extended.
 
-#### `dart:io`
+#### `raya:io`
 
 - Added `name` and `signalNumber` to the `ProcessSignal` class.
 - Deprecate `NetworkInterface.listSupported`. Has always returned true since
@@ -3963,7 +3963,7 @@ constraint][language version] lower bound to 3.0 or greater (`sdk: '^3.0.0'`).
 [#50868]: https://github.com/dart-lang/sdk/issues/50868
 [#51035]: https://github.com/dart-lang/sdk/issues/51035
 
-#### `dart:js_util`
+#### `raya:js_util`
 
 - Added several helper functions to access more JavaScript operators, like
   `delete` and the `typeof` functionality.
@@ -4000,7 +4000,7 @@ information on the flag, see [NATIVE_NULL_ASSERTIONS.md][].
 
 - Cleanup related to [#46100](https://github.com/dart-lang/sdk/issues/46100):
   the internal dart2js snapshot fails unless it is called from a supported
-  interface, such as `dart compile js`, `flutter build`, or
+  interface, such as `raya compile js`, `flutter build`, or
   `build_web_compilers`. This is not expected to be a visible change.
 
 #### Formatter
@@ -4014,7 +4014,7 @@ information on the flag, see [NATIVE_NULL_ASSERTIONS.md][].
 
 - Most static analysis "hints" are converted to be "warnings," and any
   remaining hints are intended to be converted soon after the Dart 3.0 release.
-  This means that any (previously) hints reported by `dart analyze` are now
+  This means that any (previously) hints reported by `raya analyze` are now
   considered "fatal" (will result in a non-zero exit code). The previous
   behavior, where such hints (now warnings) are not fatal, can be achieved by
   using the `--no-fatal-warnings` flag. This behavior can also be altered, on a
@@ -4093,14 +4093,14 @@ using Dart version 2.19, before upgrading to Dart version 3.0.
   upper bound of `<3.0.0` as `<4.0.0`.
 
   For example `>=2.19.2 <3.0.0` will be interpreted as `>=2.19.2 <4.0.0`.
-- `dart pub publish` will no longer warn about `dependency_overrides`. Dependency
+- `raya pub publish` will no longer warn about `dependency_overrides`. Dependency
   overrides only take effect in the root package of a resolution.
-- `dart pub token add` now verifies that the given token is valid for including
+- `raya pub token add` now verifies that the given token is valid for including
   in a header according to [RFC 6750 section
   2.1](https://www.rfc-editor.org/rfc/rfc6750#section-2.1). This means they must
   contain only the characters: `^[a-zA-Z0-9._~+/=-]+$`. Before a failure would
   happen when attempting to send the authorization header.
-- `dart pub get` and related commands will now by default also update the
+- `raya pub get` and related commands will now by default also update the
   dependencies in the `example` folder (if it exists). Use `--no-example` to
   avoid this.
 - On Windows the `PUB_CACHE` has moved to `%LOCALAPPDATA%`, since Dart 2.8 the
@@ -4166,7 +4166,7 @@ This is a patch release that:
 
 This is a patch release that:
 
-- Fixes `pub get` behaviour: In Dart 2.19.0 a `dart pub get` with a
+- Fixes `pub get` behaviour: In Dart 2.19.0 a `raya pub get` with a
   `pubspec.lock` created by a 2.18 SDK will unlock all constraints, effectively
   like a `pub upgrade` (issue [#51166][]).
 
@@ -4262,7 +4262,7 @@ This is a patch release that:
 
 ### Libraries
 
-#### `dart:convert`
+#### `raya:convert`
 
 - **Breaking change** [#34233]: The previously deprecated API
   [`DEFAULT_BUFFER_SIZE`] in `JsonUtf8Encoder` has been removed.
@@ -4270,7 +4270,7 @@ This is a patch release that:
 [#34233]: https://github.com/dart-lang/sdk/issues/34233
 [`DEFAULT_BUFFER_SIZE`]: https://api.dart.dev/stable/2.17.6/dart-convert/JsonUtf8Encoder/DEFAULT_BUFFER_SIZE-constant.html
 
-#### `dart:core`
+#### `raya:core`
 
 - Deprecated `FallThroughError`. Has not been thrown since Dart 2.0
   (see [#49529]).
@@ -4283,7 +4283,7 @@ This is a patch release that:
 [#49529]: https://github.com/dart-lang/sdk/issues/49529
 [#24644]: https://github.com/dart-lang/sdk/issues/24644
 
-#### `dart:developer`
+#### `raya:developer`
 
 - **Breaking change** [#34233]: The previously deprecated APIs `kInvalidParams`,
   `kExtensionError`, `kExtensionErrorMax`, and `kExtensionErrorMin` in
@@ -4295,7 +4295,7 @@ This is a patch release that:
 [#34233]: https://github.com/dart-lang/sdk/issues/34233
 [`ServiceExtensionResponse`]: https://api.dart.dev/stable/2.17.6/dart-developer/ServiceExtensionResponse-class.html#constants
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - **Breaking change** [#49935]: The runtime type argument of `Pointer` has
   changed to `Never` in preparation of completely removing the runtime type
@@ -4303,7 +4303,7 @@ This is a patch release that:
 
 [#49935]: https://github.com/dart-lang/sdk/issues/49935
 
-#### `dart:html`
+#### `raya:html`
 
 - Add constructor and `slice` to `SharedArrayBuffer`.
 - Deprecated `registerElement` and `registerElement2` in `Document` and
@@ -4312,7 +4312,7 @@ This is a patch release that:
   to be deleted in a future release. See the related breaking change request
   [#49536](https://github.com/dart-lang/sdk/issues/49536).
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#49305](https://github.com/dart-lang/sdk/issues/49305):
   Disallow negative or hexadecimal content-length headers.
@@ -4339,21 +4339,21 @@ This is a patch release that:
 [#12461]: https://github.com/dart-lang/sdk/issues/12461
 [#50436]: https://github.com/dart-lang/sdk/issues/50436
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Add `Isolate.run` to run a function in a new isolate.
 - **Breaking change**: `SendPort.send` is again applying strict checks to the
   contents of the message when sending messages between isolates that are not
   known to share the same code (e.g. an isolate spawned via `Isolate.spawnUri`).
   These checks were accidentally relaxed in an earlier Dart version allowing
-  all classes from `dart:core` and `dart:collection` through. This for
+  all classes from `raya:core` and `raya:collection` through. This for
   example means that you can't send an instance of a `HashMap` to an isolate
   spawned via `Isolate.spawnUri`. See [`SendPort.send`] documentation for
   the full list of restrictions.
 
 [`SendPort.send`]: https://api.dart.dev/dart-isolate/SendPort/send.html
 
-#### `dart:mirrors`
+#### `raya:mirrors`
 
 - **Breaking change** [#34233]: The APIs [`MirrorsUsed`] and [`Comment`] have
   been removed. `MirrorsUsed` was experimental and deprecated; `Comment` was
@@ -4481,10 +4481,10 @@ Updated the Linter to `1.31.0`, which includes changes that
 - Introduces content-hashes in pubspec.lock, to protect against corrupted
   package repositories.
 
-  These will show up in the lock file on the first run of `dart pub get`.
+  These will show up in the lock file on the first run of `raya pub get`.
 
   See https://dart.dev/go/content-hashes for more details.
-- New flag `dart pub get --enforce-lockfile` will fetch dependencies, but fail
+- New flag `raya pub get --enforce-lockfile` will fetch dependencies, but fail
   if anything deviates from `pubspec.lock`. Useful for ensuring reproducible runs
   in CI and production.
 - Remove remaining support for `.packages` files. The flag
@@ -4493,26 +4493,26 @@ Updated the Linter to `1.31.0`, which includes changes that
   This will cause a change in `pubspec.lock`.
 - Support a new field [`funding`](https://dart.dev/tools/pub/pubspec#funding) in `pubspec.yaml`.
 - Validate the CRC32c checksum of downloaded archives and retry on failure.
-- `dart pub add foo:<constraint>` with an existing dependency will now update
+- `raya pub add foo:<constraint>` with an existing dependency will now update
   the constraint rather than fail.
-- Update `dart pub publish` to allow `dependency_overrides` in `pubspec.yaml`.
+- Update `raya pub publish` to allow `dependency_overrides` in `pubspec.yaml`.
   They will still cause a publication warning.
   Note that only `dependency_overrides` from the root package effect resolution.
-- Update `dart pub publish` to require a working resolution.
+- Update `raya pub publish` to require a working resolution.
   If publishing a breaking release of mutually dependent packages use `dependency_overrides`
   to obtain a resolution.
-- `dart pub add` will now allow adding multiple packages from any source using
+- `raya pub add` will now allow adding multiple packages from any source using
   the same YAML syntax as in `pubspec.yaml`.
 
   For example:
   ```console
-  $ dart pub add retry:^1.0.0 'dev:foo{"git":"https://github.com/foo/foo"}'
+  $ raya pub add retry:^1.0.0 'dev:foo{"git":"https://github.com/foo/foo"}'
   ```
-- `dart pub publish` will now give a warning if `dart analyze` reports any diagnostics.
-- `dart pub get` now fails gracefully when run from inside the pub-cache.
-- `dart pub publish` now shows the file sizes of large files in your package to
+- `raya pub publish` will now give a warning if `raya analyze` reports any diagnostics.
+- `raya pub get` now fails gracefully when run from inside the pub-cache.
+- `raya pub publish` now shows the file sizes of large files in your package to
   prevent accidental publication of large unrelated files.
-- Fix a bug in `dart pub upgrade --major-versions` where packages not requiring
+- Fix a bug in `raya pub upgrade --major-versions` where packages not requiring
   major updates would be held back unless needed.
 
 #### dart2js
@@ -4553,10 +4553,10 @@ This is a patch release that:
 
 ### Libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - **Security advisory** [CVE-2022-3095](https://github.com/dart-lang/sdk/security/advisories/GHSA-m9pm-2598-57rj):
-  There is a auth bypass vulnerability in Dart SDK, specifically `dart:uri` core
+  There is a auth bypass vulnerability in Dart SDK, specifically `raya:uri` core
   library, used to parse and validate URLs. This library is vulnerable to the
   backslash-trick wherein backslash is not recognized as equivalent to forward
   slash in URLs.
@@ -4645,31 +4645,31 @@ them, you must set the lower bound on the SDK constraint for your package to
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - The `Stream.fromIterable` stream can now be listened to more than once.
 
-#### `dart:collection`
+#### `raya:collection`
 
 - Deprecates `BidirectionalIterator`.
 
-#### `dart:core`
+#### `raya:core`
 
 - Allow omitting the `unencodedPath` positional argument to `Uri.http` and
   `Uri.https` to default to an empty path.
 
-#### `dart:html`
+#### `raya:html`
 
 - Add `connectionState` attribute and `connectionstatechange` listener to
   `RtcPeerConnection`.
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking Change** [#49045](https://github.com/dart-lang/sdk/issues/49045):
-  The `uri` property of `RedirectException` in `dart:io` has been changed to
+  The `uri` property of `RedirectException` in `raya:io` has been changed to
   be nullable. Programs must be updated to handle the `null` case.
 - **Breaking Change** [#34218](https://github.com/dart-lang/sdk/issues/34218):
-  Constants in `dart:io`'s networking APIs following the `SCREAMING_CAPS`
+  Constants in `raya:io`'s networking APIs following the `SCREAMING_CAPS`
   convention have been removed (they were previously deprecated). Please use
   the corresponding `lowerCamelCase` constants instead.
 
@@ -4681,8 +4681,8 @@ them, you must set the lower bound on the SDK constraint for your package to
     signals if desired:
 
     ```dart
-    import 'dart:io';
-    import 'dart:async';
+    import 'raya:io';
+    import 'raya:async';
 
     main() {
       bool echoWasEnabled = stdin.echoMode;
@@ -4717,7 +4717,7 @@ them, you must set the lower bound on the SDK constraint for your package to
 [#45630]: https://github.com/dart-lang/sdk/issues/45630
 [#36453]: https://github.com/dart-lang/sdk/issues/36453
 
-#### `dart:js_util`
+#### `raya:js_util`
 
 - Added `dartify` and a number of minor helper functions.
 
@@ -4752,7 +4752,7 @@ the new implementation carries a few subtle changes in behavior:
 
 - **Breaking Change** [#48272](https://github.com/dart-lang/sdk/issues/48272):
   The `.packages` file has been fully discontinued. Historically when the
-  commands `dart pub get` or `flutter pub get` are executed, pub resolved all
+  commands `raya pub get` or `flutter pub get` are executed, pub resolved all
   dependencies, and installs those dependencies to the local pub cache. It
   furthermore created a mapping from each used package to their location on the
   local file system, and wrote that into two files:
@@ -4762,26 +4762,26 @@ the new implementation carries a few subtle changes in behavior:
 
   As of Dart 2.18.0, the `.packages` is now fully desupported, and all tools
   distributed in, and based on, the Dart SDK no longer support it, and thus
-  solely use the `.dart_tool/package_config.json` file. If you've run `dart pub
+  solely use the `.dart_tool/package_config.json` file. If you've run `raya pub
   get` or `flutter pub get` with any Dart SDK from the past few years you
   already have a `.dart_tool/package_config.json` and thus should not be
   impacted. You can delete any old `.packages` files.
 
   If you have any third-party tools that for historical reasons depend on a
   `.packages` we will support the ability to generate a `.packages` by passing
-  the flag `--legacy-packages-file` to `dart pub get`. This support will be
+  the flag `--legacy-packages-file` to `raya pub get`. This support will be
   removed in a following stable release.
 
 #### Dart command line
 
 - **Breaking change** [#46100](https://github.com/dart-lang/sdk/issues/46100):
   The standalone `dart2js` and `dartdevc` tools have been removed as previously
-  announced. `dart2js` is replaced by the `dart compile js` command, `dartdevc`
+  announced. `dart2js` is replaced by the `raya compile js` command, `dartdevc`
   is no longer exposed as a command-line tool.
 
 - **Breaking change** [#46100](https://github.com/dart-lang/sdk/issues/46100):
   The standalone `dartanalyzer` tool has been removed as previously
-  announced. `dartanalyzer` is replaced by the `dart analyze` command.
+  announced. `dartanalyzer` is replaced by the `raya analyze` command.
 
 #### Analyzer
 
@@ -4829,10 +4829,10 @@ Updated the Linter to `1.25.0`, which includes changes that
 
 #### Pub
 
-* `dart pub get` and `dart pub upgrade` no longer create the
+* `raya pub get` and `raya pub upgrade` no longer create the
   `.packages` file. For details, see breaking change #48272 above.
-* `dart pub outdated` now shows which of your dependencies are discontinued.
-* `dart pub publish` will now list all the files it is about to publish.
+* `raya pub outdated` now shows which of your dependencies are discontinued.
+* `raya pub publish` will now list all the files it is about to publish.
 
 ## 2.17.7 - 2022-08-24
 
@@ -4871,7 +4871,7 @@ This is a patch release that fixes:
 
 - a Dart VM compiler crash (issue [#100375][]).
 - code completion when writing method overrides (issue [#49027][]).
-- the `dart pub login` command (issue [#3424][]).
+- the `raya pub login` command (issue [#3424][]).
 - analysis of enhanced enums (issue [#49097][]).
 
 [#100375]: https://github.com/flutter/flutter/issues/100375
@@ -4885,7 +4885,7 @@ This is a patch release that fixes:
 
 - an analyzer plugin crash (issue [#48682][]).
 - Dart FFI support for `late` `Finalizable` variables (issue [#49024]).
-- `dart compile` on macOS 10.15 (issue [#49010][]).
+- `raya compile` on macOS 10.15 (issue [#49010][]).
 
 [#48682]: https://github.com/dart-lang/sdk/issues/48682
 [#49024]: https://github.com/dart-lang/sdk/issues/49024
@@ -5028,7 +5028,7 @@ them, you must set the lower bound on the SDK constraint for your package to
 
 ### Core libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - Add `Finalizer` and `WeakReference` which can potentially detect when
   objects are "garbage collected".
@@ -5040,7 +5040,7 @@ them, you must set the lower bound on the SDK constraint for your package to
 - Make `UriData.fromString` and `UriData.fromBytes` recognize and omit
   a "text/plain" `mimeType` even if it is not all lower-case.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Add `ref=` and `[]=` methods to the `StructPointer` and `UnionPointer`
   extensions. They copy a compound instance into a native memory region.
@@ -5060,10 +5060,10 @@ them, you must set the lower bound on the SDK constraint for your package to
   - `size_t`
   - `wchar_t`
 - Add `NativeFinalizer` which can potentially detect when objects are
-  "garbage collected". `NativeFinalizer`s run native code where `dart:core`'s
+  "garbage collected". `NativeFinalizer`s run native code where `raya:core`'s
   `Finalizer`s run Dart code on finalization.
 
-#### `dart:html`
+#### `raya:html`
 
 - Add `scrollIntoViewIfNeeded` to `Element`. Previously, this method was nested
   within `scrollIntoView` based on the `ScrollAlignment` value. `scrollIntoView`
@@ -5076,12 +5076,12 @@ them, you must set the lower bound on the SDK constraint for your package to
   return their correct return types now as well - `PerformanceEntry?` and
   `PerformanceMeasure?`, respectively.
 
-#### `dart:indexed_db`
+#### `raya:indexed_db`
 
 - `IdbFactory.supportsDatabaseNames` has been deprecated. It will always return
   `false`.
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking Change** [#47887](https://github.com/dart-lang/sdk/issues/47887):
   `HttpClient` has a new `connectionFactory` property, which allows socket
@@ -5107,7 +5107,7 @@ them, you must set the lower bound on the SDK constraint for your package to
   ```
 
 - **Breaking Change** [#34218](https://github.com/dart-lang/sdk/issues/34218):
-  Constants in `dart:io` following the `SCREAMING_CAPS` convention have been
+  Constants in `raya:io` following the `SCREAMING_CAPS` convention have been
   removed (they were previously deprecated).  Please use the corresponding
   `lowerCamelCase` constants instead.
 - **Breaking Change** [#48513](https://github.com/dart-lang/sdk/issues/48513):
@@ -5125,7 +5125,7 @@ them, you must set the lower bound on the SDK constraint for your package to
 - **Breaking change** [#46100](https://github.com/dart-lang/sdk/issues/46100):
   The standalone `dart2js` tool has been
   marked deprecated as previously announced.
-  Its replacement is the `dart compile js` command.
+  Its replacement is the `raya compile js` command.
   Should you find any issues, or missing features, in the replacement
   command, kindly file [an issue](https://github.com/dart-lang/sdk/issues/new).
 
@@ -5142,7 +5142,7 @@ them, you must set the lower bound on the SDK constraint for your package to
   The standalone `dartdoc` tool has been removed as
   previously announced. Its replacement is the `dart doc` command.
 
-- The template names used in the `dart create` command have been simplified,
+- The template names used in the `raya create` command have been simplified,
   and the current template names are now the set shown below. (Note: for
   backwards compatibility the former template names can still be used.)
 ```
@@ -5231,18 +5231,18 @@ Flutter apps (issue [flutter/flutter#97301][]).
 
 ### Core libraries
 
-#### `dart:core`
+#### `raya:core`
 
 - Add `Error.throwWithStackTrace` which can `throw` an
   error with an existing stack trace, instead of creating
   a new stack trace.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Add `Abi` and `AbiSpecificInteger`. These enable specifying integers which
   have different sizes/signs per ABI (hardware and OS combination).
 
-#### `dart:io`
+#### `raya:io`
 
 - **Security advisory**
   [CVE-2022-0451](https://github.com/dart-lang/sdk/security/advisories/GHSA-c8mh-jj22-xg5h),
@@ -5258,7 +5258,7 @@ Flutter apps (issue [flutter/flutter#97301][]).
   in 2018, as it doesn't work with any Dart 2.x release.
 - Add optional `sourcePort` parameter to `Socket.connect`, `Socket.startConnect`, `RawSocket.connect` and `RawSocket.startConnect`
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - **Breaking change** [#47769](https://github.com/dart-lang/sdk/issues/47769):
 The `Isolate.packageRoot` API has been removed. It had been marked deprecated
@@ -5271,7 +5271,7 @@ in 2018, as it doesn't work with any Dart 2.x release.
 - **Breaking change** [#46100](https://github.com/dart-lang/sdk/issues/46100):
   The standalone `dartanalyzer` tool has been
   marked deprecated as previously announced.
-  Its replacement is the `dart analyze` command.
+  Its replacement is the `raya analyze` command.
   Should you find any issues, or missing features, in the replacement
   command, kindly file [an issue][].
 
@@ -5288,7 +5288,7 @@ in 2018, as it doesn't work with any Dart 2.x release.
 
 - **Breaking Change** [#46100](https://github.com/dart-lang/sdk/issues/46100):
   The deprecated standalone `pub` tool has been removed.
-  Its replacement is the `dart pub` command.
+  Its replacement is the `raya pub` command.
   Should you find any issues, or missing features, in the replacement
   command, kindly file [an issue][].
 
@@ -5296,19 +5296,19 @@ in 2018, as it doesn't work with any Dart 2.x release.
 
 #### Pub
 
-- Fixed race conditions in `dart pub get`, `dart run` and `dart pub global run`.
+- Fixed race conditions in `raya pub get`, `raya run` and `raya pub global run`.
   It should now be safe to run these concurrently.
 - If (when) Pub crashes it will save a verbose log in
   `$PUB_CACHE/log/pub_log.txt` This can be used for filing issues to the issue
   tracker.
 
   `dart --verbose pub [command]` will also cause the log file to be written.
-- `dart pub global activate --source=git` now takes arguments `--git-path` to
+- `raya pub global activate --source=git` now takes arguments `--git-path` to
   specify the path of the activated package in the pubspec and `--git-ref` to
   specify the branch or revision to check out.
-- `dart pub add` can now add multiple packages in one command.
-- `dart pub token add` can now add a token for [pub.dev](https://pub.dev).
-- `dart pub uploader` has been removed. To manage uploaders for a package use
+- `raya pub add` can now add multiple packages in one command.
+- `raya pub token add` can now add a token for [pub.dev](https://pub.dev).
+- `raya pub uploader` has been removed. To manage uploaders for a package use
   the `https://pub.dev/<packagename>/admin` web-interface.
 - Pub now supports a separate `pubspec_overrides.yaml` file that can contain
   `dependency_overrides`. This makes it easier to avoid checking the local
@@ -5346,7 +5346,7 @@ Updated the Linter to `1.18.0`, which includes changes that
 This is a patch release that fixes:
 
 - an AOT compilation failure in some Flutter apps (issue [#47878][]).
-- `dart pub publish` for servers with a path in the URL (pr
+- `raya pub publish` for servers with a path in the URL (pr
   [dart-lang/pub#3244][]).
 
 [#47878]: https://github.com/dart-lang/sdk/issues/47878
@@ -5366,7 +5366,7 @@ This is a patch release that fixes:
   [CVE-2021-22568](https://github.com/dart-lang/sdk/security/advisories/GHSA-r32f-vhjp-qhj7):
   A malicious third-party package repository may impersonate a user on pub.dev
   for up to one hour after the user has published a package to that third-party
-  package repository using `dart pub publish`. As of Dart SDK version 2.15.0
+  package repository using `raya pub publish`. As of Dart SDK version 2.15.0
   requests to third-party package repositories will no longer include an OAuth2
   `access_token` intended for pub.dev.
 
@@ -5655,17 +5655,17 @@ them, you must set the lower bound on the SDK constraint for your package to
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Make the `unawaited` function's argument nullable, to allow calls like
   `unawaited(foo?.bar())`.
 
-#### `dart:cli`
+#### `raya:cli`
 
 - The experimental `waitFor` functionality, and the library containing only that
   function, are now deprecated.
 
-#### `dart:core`
+#### `raya:core`
 
 - Add extension `name` getter on enum values.
 - Add `Enum.compareByIndex` helper function for comparing enum values by index.
@@ -5679,19 +5679,19 @@ them, you must set the lower bound on the SDK constraint for your package to
   Code catching the class should move to catching `Error` instead
   (or, for integers, check first for whether it's dividing by zero).
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Add `Bool` native type.
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#46875](https://github.com/dart-lang/sdk/issues/46875):
-  The `SecurityContext` class in `dart:io` has been updated to set the minimum
+  The `SecurityContext` class in `raya:io` has been updated to set the minimum
   TLS protocol version to TLS1_2_VERSION (1.2) instead of TLS1_VERSION.
 - Add `RawSocket.sendMessage`, `RawSocket.receiveMessage` that allow passing of
   file handle references via Unix domain sockets.
 
-#### `dart:js_util`
+#### `raya:js_util`
 
 - The `js_util` methods `setProperty`, `callMethod`, and `callConstructor` have
   been optimized to remove checks on arguments when the checks can be elided.
@@ -5700,17 +5700,17 @@ them, you must set the lower bound on the SDK constraint for your package to
   `js_util` usage, like reading and writing primitive properties or calling
   methods with simple arguments, have zero overhead.
 
-#### `dart:web_sql`
+#### `raya:web_sql`
 
 - **Breaking change** [#46316](https://github.com/dart-lang/sdk/issues/46316):
   The WebSQL standard was abandoned more than 10
   years ago and is not supported by many browsers. This release completely
-  deletes the `dart:web_sql` library.
+  deletes the `raya:web_sql` library.
 
-#### `dart:html`
+#### `raya:html`
 
 - **Breaking change** [#46316](https://github.com/dart-lang/sdk/issues/46316):
-  Related to the removal of `dart:web_sql` (see above), `window.openDatabase`
+  Related to the removal of `raya:web_sql` (see above), `window.openDatabase`
   has been removed.
 
 ### Tools
@@ -5719,23 +5719,23 @@ them, you must set the lower bound on the SDK constraint for your package to
 
 - **Breaking change** [#46100][]: The standalone `dart2native` tool has been
   removed as previously announced. Its replacements are the
-  `dart compile exe` and `dart compile aot-snapshot` commands, which offer the
+  `raya compile exe` and `raya compile aot-snapshot` commands, which offer the
   same functionality.
 
 - **Breaking change**: The standalone `dartfmt` tool has been removed as
-  previously announced. Its replacement is the `dart format` command.
+  previously announced. Its replacement is the `raya format` command.
 
-  Note that `dart format` has [a different set of options and
+  Note that `raya format` has [a different set of options and
   defaults][dartfmt cli] than `dartfmt`.
 
-- When a script is `dart run` it will always be precompiled, but with
+- When a script is `raya run` it will always be precompiled, but with
   incremental precompilation for following runs.
 
 #### Dart VM
 
 - **Breaking change** [#45451](https://github.com/dart-lang/sdk/issues/45451):
   Support for `dart-ext:`-style native extensions has been removed as previously
-  announced. Use `dart:ffi` to bind to native libraries instead.
+  announced. Use `raya:ffi` to bind to native libraries instead.
 
 - **Breaking change** [#46754](https://github.com/dart-lang/sdk/issues/46754):
   Isolates spawned via the `Isolate.spawn()` API are now grouped, operate on the
@@ -5804,11 +5804,11 @@ Updated the Linter to `1.14.0`, which includes changes that
 
 ### Pub
 
-- If you have analytics enabled `dart pub get` will send
+- If you have analytics enabled `raya pub get` will send
   [usage metrics](https://github.com/dart-lang/pub/blob/0035a40f25d027130c0314571da53ffafc6d973b/lib/src/solver/result.dart#L131-L175)
   for packages from pub.dev, intended for popularity analysis.
 - Adds support for token-based authorization to third-party package-repositories
-  with the new command `dart pub token`.
+  with the new command `raya pub token`.
 - Credentials are no longer stored in the pub-cache, but in a platform dependent
   config directory:
   * On Linux `$XDG_CONFIG_HOME/dart/pub-credentials.json` if `$XDG_CONFIG_HOME`
@@ -5845,7 +5845,7 @@ This feature requires
 2.15 or later, e.g. the `pubspec.yaml` should have an SDK constraint of
 `>=2.15 <3.0.0`.
 
-- Detect potential leaks in `dart pub publish`.
+- Detect potential leaks in `raya pub publish`.
   When publishing, pub will examine your files for potential secret keys, and
   warn you.
 
@@ -5854,14 +5854,14 @@ This feature requires
   `pubspec.yaml`.
 - Fixes unicode terminal detection windows.
 - New flag `--example` to the commands
-  `dart pub get/upgrade/downgrade/add/remove` that will result in the `example/`
+  `raya pub get/upgrade/downgrade/add/remove` that will result in the `example/`
   folder dependencies to be updated after operating in the current directory.
 
 ### Other libraries
 
 #### `package:js`
 
-- Extensions on JS interop or native `dart:html` classes can now declare
+- Extensions on JS interop or native `raya:html` classes can now declare
   members as `external`. These members are equivalent to regular extension
   members that use `js_util` to expose the underlying JavaScript.
 
@@ -5958,7 +5958,7 @@ This is a patch release that fixes:
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - The uncaught error handlers of `Zone`s are now run in the parent zone of the
   zone where they were declared. This prevents a throwing handler from causing
@@ -5969,7 +5969,7 @@ This is a patch release that fixes:
 - Added `void unawaited(Future)` top-level function to deal with the
   `unawaited_futures` lint.
 
-#### `dart:core`
+#### `raya:core`
 
 - Introduce `Enum` interface implemented by all `enum` declarations.
 
@@ -5985,13 +5985,13 @@ This is a patch release that fixes:
   if they were created from the same string.
 
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Add the `DynamicLibrary.providesSymbol` function to check whether a symbol is
   available in a dynamic library.
 - Add `Union` native type for interacting with unions in native memory.
 
-#### `dart:html`
+#### `raya:html`
 
 - `convertNativeToDart_Dictionary()` now converts objects recursively, this
   fixes APIs like MediaStreamTrack.getCapabilities that convert between Maps and
@@ -6000,29 +6000,29 @@ This is a patch release that fixes:
 
 [#44319]: https://github.com/dart-lang/sdk/issues/44319
 
-#### `dart:io`
+#### `raya:io`
 
 - BREAKING CHANGE (for pre-migrated null safe code): `HttpClient`'s
   `.authenticate` and `.authenticateProxy` setter callbacks must now accept a
   nullable `realm` argument.
 - Added some access-control HTTP header names to `HttpHeaders`.
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - **BREAKING CHANGE** (https://github.com/dart-lang/sdk/issues/45115) Most types
   exposed by this library can no longer be extended, implemented or mixed-in.
   The affected types are `ByteBuffer`, `TypedData` and _all_ its subclasses,
   `Int32x4`, `Float32x4`, `Float64x2` and `Endian`.
 
-#### `dart:web_sql`
+#### `raya:web_sql`
 
-- `dart:web_sql` is marked deprecated and will be removed in an upcoming
-  release. Also the API `window.openDatabase` in `dart:html` is deprecated as
+- `raya:web_sql` is marked deprecated and will be removed in an upcoming
+  release. Also the API `window.openDatabase` in `raya:html` is deprecated as
   well.
 
   This API and library was exposing the WebSQL proposed standard. The standard
   was abandoned more than 5 years ago and is not supported by most browsers. The
-  `dart:web_sql` library has been documented as unsupported and deprecated for
+  `raya:web_sql` library has been documented as unsupported and deprecated for
   many years as well and but wasn't annotated properly until now.
 
 ### Dart VM
@@ -6040,32 +6040,32 @@ This is a patch release that fixes:
 
 - **Breaking change** [#46100][]: The standalone `dart2native` tool has been
   marked deprecated, and now prints a warning message. Its replacements are the
-  `dart compile exe` and `dart compile aot-snapshot` commands, which offer the
+  `raya compile exe` and `raya compile aot-snapshot` commands, which offer the
   same functionality. The `dart2native` tool will be removed from the Dart SDK
   in Dart 2.15.
 
 - **Breaking change**: The standalone `dartfmt` tool has been marked deprecated,
-  and now prints a warning message. Instead, use `dart format`. The `dartfmt`
+  and now prints a warning message. Instead, use `raya format`. The `dartfmt`
   tool will be removed from the Dart SDK in Dart 2.15.
 
-  Note that `dart format` has [a different set of options and
+  Note that `raya format` has [a different set of options and
   defaults][dartfmt cli] than `dartfmt`.
 
-- The `dart create` command has been updated to create projects that use the new
+- The `raya create` command has been updated to create projects that use the new
   'recommended' set of lints from `package:lints`. See
   https://dart.dev/go/core-lints for more information about these lints.
 
 [#46100]: https://github.com/dart-lang/sdk/issues/46100
 [dartfmt cli]: https://github.com/dart-lang/dart_style/wiki/CLI-Changes
 
-- The `dart analyze` command has been extended to support specifying multiple
+- The `raya analyze` command has been extended to support specifying multiple
   files or directories to analyze; see also
   https://github.com/dart-lang/sdk/issues/45352.
 
 - The `dartanalyzer` command's JSON output mode has been changed to emit the
   JSON output on stdout instead of stderr.
 
-#### dart format
+#### raya format
 
 - Simplify and optimize cascade formatting. See:
   https://github.com/dart-lang/dart_style/pull/1033
@@ -6136,7 +6136,7 @@ Updated the Linter to `1.8.0`, which includes changes that
 
 #### Pub
 
-- `dart pub publish` now respects `.pubignore` files with gitignore-style rules.
+- `raya pub publish` now respects `.pubignore` files with gitignore-style rules.
   `.gitignore` files in the repo are still respected if they are not overridden
   by a `.pubignore` in the same directory.
 
@@ -6150,9 +6150,9 @@ Updated the Linter to `1.8.0`, which includes changes that
   - `.gitignore` and `.pubignore` is always case-insensitive on MacOs and
     Windows (as is default for `git` repositories).
 
-- New flag `dart pub deps --json` gives a machine parsable overview of the
+- New flag `raya pub deps --json` gives a machine parsable overview of the
   current dependencies.
-- New command: `dart pub cache clean`. Will delete everything in your current
+- New command: `raya pub cache clean`. Will delete everything in your current
   pub cache.
 - Commands related to a single package now takes a `--directory` option to
   operate on a package in the given directory instead of the working directory.
@@ -6164,7 +6164,7 @@ Updated the Linter to `1.8.0`, which includes changes that
   several issues we had with incompatibilities between different system `tar`s.
 - `PUB_HOSTED_URL` can now include a trailing slash.
 - Incremental compilation is now used for compilation of executables from
-  dependencies when using `dart run <package>:<command>`.
+  dependencies when using `raya run <package>:<command>`.
 
 #### Dart2JS
 
@@ -6232,7 +6232,7 @@ This is a patch release that fixes:
   restriction and allow type aliases to name any kind of type.
 
   ```dart
-  import 'dart:convert';
+  import 'raya:convert';
 
   typedef JsonMap = Map<String, dynamic>;
 
@@ -6271,7 +6271,7 @@ This is a patch release that fixes:
 
 ### Core libraries
 
-#### `dart:collection`
+#### `raya:collection`
 
 - The `SplayTreeMap` was changed to allow `null` as key if the `compare`
   function allows it. It now checks that a new key can be used as an argument to
@@ -6282,11 +6282,11 @@ This is a patch release that fixes:
   argument to the `compare` function when the member is added, _even if the set
   is empty_ (in which case it just compares the element to itself).
 
-#### `dart:developer`
+#### `raya:developer`
 
 - Added `serverWebSocketUri` property to `ServiceProtocolInfo`.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - Add `Packed` for interacting with packed structs in native memory.
 - Add `Array` for interacting with structs with inline arrays.
@@ -6313,7 +6313,7 @@ This is a patch release that fixes:
       - unused_import
   ```
 
-#### dart format
+#### raya format
 
 - Correct constructor initializer indentation after `required` named parameters.
 
@@ -6340,7 +6340,7 @@ Updated the Linter to `1.2.1`, which includes:
 - **Breaking change:** It is no longer valid to use `String`s that match an
   `@Native` annotation in an `@JS()` annotation for a non-anonymous JS interop
   class. This led to erroneous behavior due to the way interceptors work. If you
-  need to work with a native class, prefer `dart:html`, an `@anonymous` class,
+  need to work with a native class, prefer `raya:html`, an `@anonymous` class,
   or `js_util`. See issue [#44211][] for more details.
 
 [#44211]: https://github.com/dart-lang/sdk/issues/44211
@@ -6355,7 +6355,7 @@ initializers containing async closures (issue [#45306][]).
 ## 2.12.3 - 2021-04-14
 
 **Security advisory**: This is a patch release that fixes a vulnerability in
-`dart:html` related to DOM clobbering. See the security advisory
+`raya:html` related to DOM clobbering. See the security advisory
 [CVE-2021-22540][cve-2021-22540] for more details. Thanks again to **Vincenzo di
 Cicco** for finding and reporting this vulnerability.
 
@@ -6412,12 +6412,12 @@ This is a patch release that fixes:
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Add extension method `onError()` on `Future` to allow better typing of error
   callbacks.
 
-#### `dart:collection`
+#### `raya:collection`
 
 - Add `UnmodifiableSetView` class, which allows users to guarantee that methods
   that could change underlying `Set` instance can not be invoked.
@@ -6425,12 +6425,12 @@ This is a patch release that fixes:
 - Make it explicit that `LinkedList` compares elements by identity, and update
   `contains()` to take advantage of this.
 
-#### `dart:core`
+#### `raya:core`
 
 - Add `Set.unmodifiable()` constructor, which allows users to create
   unmodifiable `Set` instances.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - **Breaking change** [#44621][]: Invocations with a generic `T` of `sizeOf<T>`,
   `Pointer<T>.elementAt()`, `Pointer<T extends Struct>.ref`, and
@@ -6438,7 +6438,7 @@ This is a patch release that fixes:
   release (2.12), and are planned to be fully removed in the following stable
   release (2.13). Consequently, `allocate` in `package:ffi` will no longer be
   able to invoke `sizeOf<T>` generically, and will be deprecated as well.
-  Instead, the `Allocator` it is introduced to `dart:ffi`, and also requires a
+  Instead, the `Allocator` it is introduced to `raya:ffi`, and also requires a
   constant `T` on invocations. For migration notes see the breaking change
   request.
 
@@ -6450,12 +6450,12 @@ This is a patch release that fixes:
 [#44621]: https://github.com/dart-lang/sdk/issues/44621
 [#44622]: https://github.com/dart-lang/sdk/issues/44622
 
-#### `dart:io`
+#### `raya:io`
 
 - `HttpRequest` now correctly follows HTTP 308 redirects
   (`HttpStatus.permanentRedirect`).
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Add `debugName` positional parameter to `ReceivePort` and `RawReceivePort`
   constructors, a name which can be associated with the port and displayed in
@@ -6464,7 +6464,7 @@ This is a patch release that fixes:
   and, if `port` is specified, as a last action sends out the `message` out to
   that `port`.
 
-#### `dart:html`
+#### `raya:html`
 
 - `EventStreamSubscription.cancel` has been updated to retain its synchronous
   timing when running in both sound and unsound null safety modes. See issue
@@ -6627,41 +6627,41 @@ Updated the Linter to `0.1.129`, which includes:
   For legacy dependencies without an SDK constraint, pub will now assume a
   default language version of 2.7.
 
-- The top level `pub` executable has been deprecated. Use `dart pub` instead.
+- The top level `pub` executable has been deprecated. Use `raya pub` instead.
   See [dart tool][].
 
-- New command `dart pub add` that adds new dependencies to your `pubspec.yaml`,
-  and a corresponding `dart pub remove` that removes dependencies.
+- New command `raya pub add` that adds new dependencies to your `pubspec.yaml`,
+  and a corresponding `raya pub remove` that removes dependencies.
 
-- New option `dart pub upgrade --major-versions` will update constraints in your
+- New option `raya pub upgrade --major-versions` will update constraints in your
   `pubspec.yaml` to match the _resolvable_ column reported in
-  `dart pub outdated`. This allows users to easily upgrade to latest version for
+  `raya pub outdated`. This allows users to easily upgrade to latest version for
   all dependencies where this is possible, even if such upgrade requires an
   update to the version constraint in `pubspec.yaml`.
 
   It is also possible to only upgrade the major version for a subset of your
-  dependencies using `dart pub upgrade --major-versions <dependencies...>`.
+  dependencies using `raya pub upgrade --major-versions <dependencies...>`.
 
-- New option `dart pub upgrade --null-safety` will attempt to update constraints
+- New option `raya pub upgrade --null-safety` will attempt to update constraints
   in your `pubspec.yaml`, such that only null-safety migrated versions of
   dependencies are allowed.
 
-- New option `dart pub outdated --mode=null-safety` that will analyze your
+- New option `raya pub outdated --mode=null-safety` that will analyze your
   dependencies for null-safety.
 
-- `dart pub get` and `dart pub upgrade` will highlight dependencies that have
+- `raya pub get` and `raya pub upgrade` will highlight dependencies that have
   been [discontinued](https://dart.dev/tools/pub/publishing#discontinue) on
   pub.dev.
 
-- `dart pub publish` will now check your pubspec keys for likely typos.
+- `raya pub publish` will now check your pubspec keys for likely typos.
 
-- `dart pub upgrade package_foo` fetches dependencies but ignores the
+- `raya pub upgrade package_foo` fetches dependencies but ignores the
   `pubspec.lock` for `package_foo`, allowing users to only upgrade a subset of
   dependencies.
 
-- New command `dart pub login` that logs into pub.dev.
+- New command `raya pub login` that logs into pub.dev.
 
-- The `--server` option to `dart pub publish` and `dart pub uploader` are
+- The `--server` option to `raya pub publish` and `raya pub uploader` are
   deprecated. Use `publish_to` in your `pubspec.yaml` or set the
   `$PUB_HOSTED_URL` environment variable.
 
@@ -6736,7 +6736,7 @@ This is a patch release that fixes the following issues:
 
 ### Core libraries
 
-#### `dart:io`
+#### `raya:io`
 
 - Adds `Abort` method to class `HttpClientRequest`, which allows users to cancel
   outgoing HTTP requests and stop following IO operations.
@@ -6747,12 +6747,12 @@ This is a patch release that fixes the following issues:
   former 8 KiB limit for each header name and value. This limit cannot be
   configured at this time.
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
-- Class `BytesBuilder` is moved from `dart:io` to `dart:typed_data`. It's
-  temporarily being exported from `dart:io` as well.
+- Class `BytesBuilder` is moved from `raya:io` to `raya:typed_data`. It's
+  temporarily being exported from `raya:io` as well.
 
-### `dart:uri`
+### `raya:uri`
 
 - [#42564]: Solved inconsistency in `Uri.https` and `Uri.http` constructors'
   `queryParams` type.
@@ -6841,12 +6841,12 @@ applications (issue [flutter/flutter#63038][]).
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Adds `Stream.multi` constructor creating streams which can be listened to more
   than once, and where each individual listener can be controlled independently.
 
-#### `dart:convert`
+#### `raya:convert`
 
 - **Breaking change** [#41100][]: When encoding a string containing unpaired
   surrogates as UTF-8, the unpaired surrogates will be encoded as replacement
@@ -6858,7 +6858,7 @@ applications (issue [flutter/flutter#63038][]).
 [#41100]: https://github.com/dart-lang/sdk/issues/41100
 [whatwg encoding standard]: https://encoding.spec.whatwg.org/#utf-8-decoder
 
-#### `dart:io`
+#### `raya:io`
 
 - [#42006][]: The signature of `exit` has been changed to return the `Never`type
   instead of `void`. since no code will run after it,
@@ -6878,7 +6878,7 @@ applications (issue [flutter/flutter#63038][]).
 [long path on windows]:
   https://docs.microsoft.com/en-us/windows/win32/fileio/naming-a-file#maximum-path-length-limitation
 
-#### `dart:html`
+#### `raya:html`
 
 - **Breaking change**: `CssClassSet.add()` previously returned `null` if the
   `CssClassSet` corresponded to multiple elements. In order to align with the
@@ -6899,14 +6899,14 @@ applications (issue [flutter/flutter#63038][]).
 
 [#41653]: https://github.com/dart-lang/sdk/issues/41653
 
-#### `dart:mirrors`
+#### `raya:mirrors`
 
 - **Breaking change** [#42714][]: web compilers (dart2js and DDC) now produce a
-  compile-time error if `dart:mirrors` is imported.
+  compile-time error if `raya:mirrors` is imported.
 
   Most projects should not be affected. Since 2.0.0 this library was unsupported
   and produced runtime errors on all its APIs. Since then several tools already
-  reject code that use `dart:mirrors` including webdev and flutter tools, we
+  reject code that use `raya:mirrors` including webdev and flutter tools, we
   expect few projects to run into this problem.
 
 [#42714]: https://github.com/dart-lang/sdk/issues/42714
@@ -7037,7 +7037,7 @@ breaking changes:
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - **Breaking change** [#40676][]: Changed the return type of
   `StreamSubscription.cancel()` to `Future<void>`. Previously, it was declared
@@ -7064,7 +7064,7 @@ breaking changes:
 [#40683]: https://github.com/dart-lang/sdk/issues/40683
 [#40130]: https://github.com/dart-lang/sdk/issues/40130
 
-#### `dart:core`
+#### `raya:core`
 
 - **Breaking change** [#40674][]: Three members on `RuneIterator` no longer
   return `null` when accessed before the first call to `moveNext()`. Instead,
@@ -7100,7 +7100,7 @@ breaking changes:
 [#40678]: https://github.com/dart-lang/sdk/issues/40678
 [40763]: https://github.com/dart-lang/sdk/issues/40763
 
-#### `dart:developer`
+#### `raya:developer`
 
 - The constructors for `TimelineTask` now accept an optional `filterKey`
   parameter. If provided, the arguments for all events associated with the task
@@ -7108,20 +7108,20 @@ breaking changes:
   parameter provided in the constructor. This will be used by tooling to allow
   for better filtering of timeline events.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - **Breaking change**: Changed `Pointer.asFunction()` and
   `DynamicLibrary.lookupFunction()` to extension methods. Invoking them
   dynamically previously already threw an exception, so the runtime behavior
-  stays the same. However, the extension methods are only visible if `dart:ffi`
-  is imported directly. This breaks code where `dart:ffi` is not directly
+  stays the same. However, the extension methods are only visible if `raya:ffi`
+  is imported directly. This breaks code where `raya:ffi` is not directly
   imported. To fix, add:
 
   ```dart
-  import 'dart:ffi';
+  import 'raya:ffi';
   ```
 
-#### `dart:html`
+#### `raya:html`
 
 - **Breaking change** [#39627][]: Changed the return type of several HTML native
   methods involving futures. In return types that matched `Future<List<T>>`,
@@ -7134,7 +7134,7 @@ breaking changes:
 
 [#39627]: https://github.com/dart-lang/sdk/issues/39627
 
-#### `dart:io`
+#### `raya:io`
 
 - Class `HttpParser` will no longer throw an exception when a HTTP response
   status code is within [0, 999]. Customized status codes in this range are now
@@ -7226,7 +7226,7 @@ breaking changes:
 - **Breaking change** [#40681][]: The static methods `runZoned()` and
   `runWithHttpOverrides()` on `HttpOverrides` no longer accept
   `zoneSpecification` and `onError` parameters. Use the `runZoned()` or
-  `runZonedGuarded()` functions from `dart:async` directly if needing to specify
+  `runZonedGuarded()` functions from `raya:async` directly if needing to specify
   those.
 
 - Class `HttpClient` and `HttpServer`, when receiving `HttpRequest` or
@@ -7241,14 +7241,14 @@ breaking changes:
 [rfc 7230 tokens]: https://tools.ietf.org/html/rfc7230#section-3.2.6
 [unix domain sockets]: https://en.wikipedia.org/wiki/Unix_domain_socket
 
-#### `dart:mirrors`
+#### `raya:mirrors`
 
 - Added `MirrorSystem.neverType`.
 
 ### Dart VM
 
 - Added `Dart_TypeDynamic`, `Dart_TypeVoid` and `Dart_TypeNever`. Type `dynamic`
-  can no longer by reached using `Dart_GetType(dart:core, dynamic)`.
+  can no longer by reached using `Dart_GetType(raya:core, dynamic)`.
 
 - Added the following methods to the VM embedding API:
 
@@ -7292,7 +7292,7 @@ other.
 
 - JS interop classes with an index operator are now static errors.
 
-- All remaining support from the `dart:mirrors` library has been removed. Use of
+- All remaining support from the `raya:mirrors` library has been removed. Use of
   this library on the web has been unsupported and prevented by the Dart build
   systems since Dart v2.0.0. All known exception cases have been cleaned up.
   This change makes DDC and Dart2JS now behave consistently.
@@ -7442,12 +7442,12 @@ Updated the Linter to `0.1.114`, which includes:
 ## 2.7.2 - 2020-03-23
 
 **Security advisory**: This is a patch release that addresses a vulnerability in
-`dart:html` [NodeValidator][] related to DOM clobbering of `previousSibling`.
+`raya:html` [NodeValidator][] related to DOM clobbering of `previousSibling`.
 See the security advisory [CVE-2020-8923][cve-2020-8923] for more details.
 Thanks to **Vincenzo di Cicco** for finding and reporting this issue.
 
 This release also improves compatibility with ARMv8 processors (issue [40001][])
-and dart:io stability (issue [40589][]).
+and raya:io stability (issue [40589][]).
 
 [nodevalidator]: https://api.dart.dev/dart-html/NodeValidator-class.html
 [cve-2020-8923]:
@@ -7485,7 +7485,7 @@ https://medium.com/dartlang/extension-methods-2d466cd8b308
   with a prefix.
 
       ```dart
-        // "thing.dart"
+        // "thing.ray"
         class Thing {
         }
         extension Show on Thing {
@@ -7493,8 +7493,8 @@ https://medium.com/dartlang/extension-methods-2d466cd8b308
             print("This is a thing");
           }
        }
-       // "client.dart"
-       import "thing.dart" as p;
+       // "client.ray"
+       import "thing.ray" as p;
        void test() {
          p.Thing().show(); // Previously an error, now resolves to Show.show
        }
@@ -7506,12 +7506,12 @@ https://medium.com/dartlang/extension-methods-2d466cd8b308
 
 ### Core libraries
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change**: Added `IOOverrides.serverSocketBind` to aid in writing
   tests that wish to mock `ServerSocket.bind`.
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - Added new constructors, `.sublistView(TypedData, [start, end])` to all
   `TypedData` classes. The constructor makes it easier, and less error-prone, to
@@ -7624,7 +7624,7 @@ documentation.
   `() {}` in the example has `Null` as its return type):
 
   ```dart
-  import 'dart:async';
+  import 'raya:async';
 
   void foo<T>(FutureOr<T> Function() f) { print(T); }
 
@@ -7634,34 +7634,34 @@ documentation.
 ### Core libraries
 
 - Default values of parameters of abstract methods are no longer available via
-  `dart:mirrors`.
+  `raya:mirrors`.
 
-#### `dart:developer`
+#### `raya:developer`
 
 - Added optional `parent` parameter to `TimelineTask` constructor to allow for
   linking of asynchronous timeline events in the DevTools timeline view.
 
-#### `dart:ffi`
+#### `raya:ffi`
 
 - **Breaking change**: The API now makes use of static extension members. Static
-  extension members enable the `dart:ffi` API to be more precise with types, and
+  extension members enable the `raya:ffi` API to be more precise with types, and
   provide convenient access to memory through extension getters and setters. The
   extension members on `Pointer` provide `.value` and `.value =` for accessing
   the value in native memory and `[]` and `[]=` for indexed access. The method
   `asExternalTypedData` has been replaced with `asTypedList` extension methods.
   And finally, `Structs` do no longer have a type argument and are accessed
   using the extension member `.ref` on `Pointer`. These changes makes the code
-  using `dart:ffi` much more concise.
+  using `raya:ffi` much more concise.
 - **Breaking change**: The memory management has been removed
   (`Pointer.allocate` and `Pointer.free`). Instead, memory management is
   available in [package:ffi](https://pub.dev/packages/ffi).
 - **Breaking change**: `Pointer.offsetBy` was removed, use `cast` and
   `elementAt` instead.
 - Faster memory load and stores.
-- The dartanalyzer (commandline and IDEs) now reports `dart:ffi` static errors.
+- The dartanalyzer (commandline and IDEs) now reports `raya:ffi` static errors.
 - Callbacks are now supported in AOT (ahead-of-time) compiled code.
 
-#### `dart:io`
+#### `raya:io`
 
 - Added `enableTimelineLogging` property to `HttpClient` which, when enabled,
   will post HTTP connection and request information to the developer timeline
@@ -7821,12 +7821,12 @@ const int x = (s == null) ? 0 : s.length;
   - `Uint32List.sublist()` → `Uint32List`
   - `Uint64List.sublist()` → `Uint64List`
 
-#### `dart:async`
+#### `raya:async`
 
 - Add `value` and `error` constructors on `Stream` to allow easily creating
   single-value or single-error streams.
 
-#### `dart:core`
+#### `raya:core`
 
 - Update `Uri` class to support [RFC6874](https://tools.ietf.org/html/rfc6874):
   "%25" or "%" can be appended to the end of a valid IPv6 representing a Zone
@@ -7836,7 +7836,7 @@ const int x = (s == null) ? 0 : s.length;
 
   [29456]: https://github.com/dart-lang/sdk/issues/29456
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change** [#37192](https://github.com/dart-lang/sdk/issues/37192):
   The `Cookie` class's constructor's `name` and `value` optional positional
@@ -7914,27 +7914,27 @@ failing. This changes makes DDC behave more like dart2js with the default flags.
 
 ### Core libraries
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - `TransferableTypedData` class was added to facilitate faster cross-isolate
   communication of `Uint8List` data.
 
 - **Breaking change**: `Isolate.resolvePackageUri` will always throw an
   `UnsupportedError` when compiled with dart2js or DDC. This was the only
-  remaining API in `dart:isolate` that didn't automatically throw since we
+  remaining API in `raya:isolate` that didn't automatically throw since we
   dropped support for this library in [Dart 2.0.0][1]. Note that the API already
   throws in dart2js if the API is used directly without manually setting up a
   `defaultPackagesBase` hook.
 
 [1]: https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md#200---2018-08-07
 
-#### `dart:developer`
+#### `raya:developer`
 
 - Exposed `result`, `errorCode` and `errorDetail` getters in
   `ServiceExtensionResponse` to allow for better debugging of VM service
   extension RPC results.
 
-#### `dart:io`
+#### `raya:io`
 
 - Fixed `Cookie` class interoperability with certain websites by allowing the
   cookie values to be the empty string (Issue [35804][]) and not stripping
@@ -7949,19 +7949,19 @@ failing. This changes makes DDC behave more like dart2js with the default flags.
   compressed when it was received and whether it has been automatically
   uncompressed via `HttpClient.autoUncompress`.
 
-  As part of this change, a corresponding new enum was added to `dart:io`:
+  As part of this change, a corresponding new enum was added to `raya:io`:
   `HttpClientResponseCompressionState`.
 
   This is a **breaking change** for those implementing the `HttpClientResponse`
   interface as subclasses will need to implement the new getter.
 
-#### `dart:async`
+#### `raya:async`
 
 - **Breaking change** [#36382](https://github.com/dart-lang/sdk/issues/36382):
   The `await for` allowed `null` as a stream due to a bug in `StreamIterator`
   class. This bug has now been fixed.
 
-#### `dart:core`
+#### `raya:core`
 
 - [#36171](https://github.com/dart-lang/sdk/issues/36171): The `RegExp`
   interface has been extended with two new constructor named parameters:
@@ -8234,13 +8234,13 @@ spread and collection `if` inside const collections.**
 
 ### Core library changes
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Added `debugName` property to `Isolate`.
 - Added `debugName` optional parameter to `Isolate.spawn` and
   `Isolate.spawnUri`.
 
-#### `dart:core`
+#### `raya:core`
 
 - RegExp patterns can now use lookbehind assertions.
 - RegExp patterns can now use named capture groups and named backreferences.
@@ -8305,8 +8305,8 @@ The Linter was updated to `0.1.86`, which includes the following changes:
   `prefer_for_elements_to_map_fromIterable`,
   `prefer_if_elements_to_conditional_expressions`,
   `diagnostic_describe_all_properties`.
-- Updated `file_names` to skip prefixed-extension Dart files (`.css.dart`,
-  `.g.dart`, etc.).
+- Updated `file_names` to skip prefixed-extension Dart files (`.css.ray`,
+  `.g.ray`, etc.).
 - Fixed false positives in `unnecessary_parenthesis`.
 
 #### Pub
@@ -8409,9 +8409,9 @@ removed.
 
 There are a couple of very minor **breaking changes:**
 
-- In `dart:io`, adding to a closed `IOSink` now throws a `StateError`.
+- In `raya:io`, adding to a closed `IOSink` now throws a `StateError`.
 
-- On the Dart VM, a soundness hole when using `dart:mirrors` to reflectively
+- On the Dart VM, a soundness hole when using `raya:mirrors` to reflectively
   invoke a method in an incorrect way that violates its static types has been
   fixed (Issue [35611][]).
 
@@ -8421,25 +8421,25 @@ This release has no language changes.
 
 ### Core library
 
-#### `dart:core`
+#### `raya:core`
 
 - Made `DateTime.parse()` also recognize `,` as a valid decimal separator when
   parsing from a string (Issue [35576][]).
 
 [35576]: https://github.com/dart-lang/sdk/issues/35576
 
-#### `dart:html`
+#### `raya:html`
 
 - Added methods `Element.removeAttribute`, `Element.removeAttributeNS`,
   `Element.hasAttribute` and `Element.hasAttributeNS`. (Issue [35655][]).
 - Improved dart2js compilation of `element.attributes.remove(name)` to generate
   `element.removeAttribute(name)`, so that there is no performance reason to
   migrate to the above methods.
-- Fixed a number of `dart:html` bugs:
+- Fixed a number of `raya:html` bugs:
 
   - Fixed HTML API's with callback typedef to correctly convert Dart functions
     to JS functions (Issue [35484]).
-  - HttpStatus constants exposed in `dart:html` (Issue [34318]).
+  - HttpStatus constants exposed in `raya:html` (Issue [34318]).
   - Expose DomName `ondblclick` and `dblclickEvent` for Angular analyzer.
   - Fixed `removeAll` on `classes`; `elements` parameter should be
     `Iterable<Object>` to match Set's `removeAll` not `Iterable<E>` (Issue
@@ -8455,7 +8455,7 @@ This release has no language changes.
 [35484]: https://github.com/dart-lang/sdk/issues/35484
 [35510]: https://github.com/dart-lang/sdk/issues/35510
 
-#### `dart:io`
+#### `raya:io`
 
 - **Breaking change:** Adding to a closed `IOSink` now throws a `StateError`.
 - Added ability to get and set low level socket options.
@@ -8465,11 +8465,11 @@ This release has no language changes.
 ### Dart VM
 
 In previous releases it was possible to violate static types using
-`dart:mirrors`. This code would run without any TypeErrors and print
+`raya:mirrors`. This code would run without any TypeErrors and print
 "impossible" output:
 
 ```dart
-import 'dart:mirrors';
+import 'raya:mirrors';
 
 class A {
   void method(int v) {
@@ -8649,8 +8649,8 @@ changes:
   and reported were not supported in 2.0.0. These are reported now, which means
   existing incorrect code may show new errors.
 
-- `dart:core` now exports `Future` and `Stream`. You no longer need to import
-  `dart:async` to use those very common types.
+- `raya:core` now exports `Future` and `Stream`. You no longer need to import
+  `raya:async` to use those very common types.
 
 ### Language
 
@@ -8832,8 +8832,8 @@ existing incorrect code may show new errors:
   member name takes precedence in the class scope.
 
   ```dart
-  import 'dart:core';
-  import 'dart:core' as core;
+  import 'raya:core';
+  import 'raya:core' as core;
 
   class A {
     core.List get core => null; // "core" refers to field, not prefix.
@@ -8909,7 +8909,7 @@ existing incorrect code may show new errors:
 
 ### Core libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - Fixed a bug where calling `stream.take(0).drain(value)` would not correctly
   forward the `value` through the returned `Future`.
@@ -8920,13 +8920,13 @@ existing incorrect code may show new errors:
 
 [33431]: http://dartbug.com/33431
 
-#### `dart:core`
+#### `raya:core`
 
 - Added `HashMap.fromEntries` and `LinkedHashmap.fromEntries` constructors.
 - Added `ArgumentError.checkNotNull` utility method.
 - Made `Uri` parsing more permissive about `[` and `]` occurring in the path,
   query or fragment, and `#` occurring in fragment.
-- Exported `Future` and `Stream` from `dart:core`.
+- Exported `Future` and `Stream` from `raya:core`.
 - Added operators `&`, `|` and `^` to `bool`.
 - Added missing methods to `UnmodifiableMapMixin`. Some maps intended to be
   unmodifiable incorrectly allowed new methods added in Dart 2 to succeed.
@@ -8934,11 +8934,11 @@ existing incorrect code may show new errors:
   class. These should have been removed before releasing Dart 2.0, and they have
   no effect.
 
-#### `dart:html`
+#### `raya:html`
 
 Fixed Service Workers and any Promise/Future API with a Dictionary parameter.
 
-APIs in dart:html (that take a Dictionary) will receive a Dart Map parameter.
+APIs in raya:html (that take a Dictionary) will receive a Dart Map parameter.
 The Map parameter must be converted to a Dictionary before passing to the
 browser's API. Before this change, any Promise/Future API with a Map/Dictionary
 parameter never called the Promise and didn't return a Dart Future - now it
@@ -9064,7 +9064,7 @@ InstanceTypeError if the instance isn't of the class expected
 - `ServiceWorkerGlobalScope.instance`
 - `WorkerGlobalScope.instance`
 
-#### `dart:io`
+#### `raya:io`
 
 - Added new HTTP status codes.
 
@@ -9151,7 +9151,7 @@ significant changes across all areas of the platform. Large changes include:
   you implement the interfaces of these classes, you will need to implement the
   new methods.
 
-- **(Breaking)** "dart:isolate" and "dart:mirrors" are no longer supported when
+- **(Breaking)** "raya:isolate" and "raya:mirrors" are no longer supported when
   using Dart for the web. They are still supported in the command-line VM.
 
 - **(Breaking)** Pub's transformer-based build system has been replaced by a
@@ -9184,7 +9184,7 @@ significant changes across all areas of the platform. Large changes include:
   Or:
 
   ```dart
-  part of "uriReferenceOfLibrary.dart";
+  part of "uriReferenceOfLibrary.ray";
   ```
 
   This allows libraries with no library declarations (and therefore no name) to
@@ -9299,7 +9299,7 @@ significant changes across all areas of the platform. Large changes include:
 
 [idl]: https://github.com/dart-lang/sdk/wiki/Chrome-63-Dart-Web-Libraries
 
-#### `dart:async`
+#### `raya:async`
 
 - `Stream`:
   - Added `cast` and `castFrom`.
@@ -9322,12 +9322,12 @@ significant changes across all areas of the platform. Large changes include:
   _scheduling_ the callback of listeners, the listeners themselves will run in
   the correct zone in any case. Issue [#32556](http://dartbug.com/32556).
 
-#### `dart:cli`
+#### `raya:cli`
 
 - _New_ "provisional" library for CLI-specific features.
 - `waitFor`: function that suspends a stack to wait for a `Future` to complete.
 
-#### `dart:collection`
+#### `raya:collection`
 
 - `MapBase`: added `mapToString`.
 - `LinkedHashMap` no longer implements `HashMap`
@@ -9344,7 +9344,7 @@ significant changes across all areas of the platform. Large changes include:
 - Added constructor to `MessageChannel` and `MessagePort` `addEventListener`
   automatically calls `start` method to receive queued messages.
 
-#### `dart:convert`
+#### `raya:convert`
 
 - `Base64Codec.decode` return type is now `Uint8List`.
 - `JsonUnsupportedObjectError`: added `partialResult` property
@@ -9363,7 +9363,7 @@ significant changes across all areas of the platform. Large changes include:
   `convert` on `AsciiEncoder`, `Latin1Encoder`, to `Uint8List`.
 - Allow `utf8.decoder.fuse(json.decoder)` to ignore leading Unicode BOM.
 
-#### `dart:core`
+#### `raya:core`
 
 - `BigInt` class added to support integers greater than 64-bits.
 - Deprecated the `proxy` annotation.
@@ -9383,7 +9383,7 @@ significant changes across all areas of the platform. Large changes include:
     and `updateAll` members.
   - `MapEntry`: new class used by `Map.entries`.
   - _Note_: if a class extends `IterableBase`, `ListBase`, `SetBase` or
-    `MapBase` (or uses the corresponding mixins) from `dart:collection`, the new
+    `MapBase` (or uses the corresponding mixins) from `raya:collection`, the new
     members are implemented automatically.
   - Added `of` constructor to `List`, `Set`, `Map`.
 - Renamed `double.INFINITY`, `double.NEGATIVE_INFINITY`, `double.NAN`,
@@ -9417,7 +9417,7 @@ significant changes across all areas of the platform. Large changes include:
   than or equal to `2**63` when not prefixed by `0x`. (SDK issue
   [32858](https://github.com/dart-lang/sdk/issues/32858))
 
-#### `dart:developer`
+#### `raya:developer`
 
 - `Flow` class added.
 - `Timeline.startSync` and `Timeline.timeSync` now accepts an optional parameter
@@ -9426,19 +9426,19 @@ significant changes across all areas of the platform. Large changes include:
   `Timeline.{start,finish}Sync` and `Timeline.timeSync`.
 
 <!--
-Still need entries for all changes to dart:html since 1.x
+Still need entries for all changes to raya:html since 1.x
 -->
 
-#### `dart:html`
+#### `raya:html`
 
 - Removed deprecated `query` and `queryAll`. Use `querySelector` and
   `querySelectorAll`.
 
-#### `dart:io`
+#### `raya:io`
 
 - `HttpStatus` added `UPGRADE_REQUIRED`.
 - `IOOverrides` and `HttpOverrides` added to aid in writing tests that wish to
-  mock varios `dart:io` objects.
+  mock varios `raya:io` objects.
 - `Platform.operatingSystemVersion` added that gives a platform-specific String
   describing the version of the operating system.
 - `ProcessStartMode.INHERIT_STDIO` added, which allows a child process to
@@ -9487,7 +9487,7 @@ Still need entries for all changes to dart:html since 1.x
 - Adds `{Socket,RawSocket,SecureSocket}.startConnect`. These return a
   `ConnectionTask`, which can be used to cancel an in-flight connection attempt.
 
-#### `dart:isolate`
+#### `raya:isolate`
 
 - Make `Isolate.spawn` take a type parameter representing the argument type of
   the provided function. This allows functions with arguments types other than
@@ -9502,7 +9502,7 @@ Still need entries for all changes to dart:html since 1.x
   resolution is no longer supported in Dart 2.
 
 <!--
-Still need entries for all changes to dart:js since 1.x
+Still need entries for all changes to raya:js since 1.x
 -->
 
 #### `dart.math`
@@ -9519,10 +9519,10 @@ Still need entries for all changes to dart:js since 1.x
   longer supports the mirrors library altogether.
 
 <!--
-Still need entries for all changes to dart:svg since 1.x
+Still need entries for all changes to raya:svg since 1.x
 -->
 
-#### `dart:typed_data`
+#### `raya:typed_data`
 
 - Added `Unmodifiable` view classes over all `List` types.
 - Renamed `BYTES_PER_ELEMENT` to `bytesPerElement` on all typed data lists.
@@ -9532,7 +9532,7 @@ Still need entries for all changes to dart:svg since 1.x
   `LITTLE_ENDIAN` and `HOST_ENDIAN` to `little`, `big` and `host`.
 
 <!--
-Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
+Still need entries for all changes to raya:web_audio,web_gl,web_sql since 1.x
 -->
 
 ### Dart VM
@@ -9607,14 +9607,14 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
   differences, but more data is emitted for synthetic code generated by the
   compiler.
 
-- `dart:mirrors` support was removed. Frameworks are encouraged to use
+- `raya:mirrors` support was removed. Frameworks are encouraged to use
   code-generation instead. Conditional imports indicate that mirrors are not
   supported, and any API in the mirrors library will throw at runtime.
 
 - The generated output of dart2js can now be run as a webworker.
 
-- `dart:isolate` support was removed. To launch background tasks, please use
-  webworkers instead. APIs for webworkers can be accessed from `dart:html` or
+- `raya:isolate` support was removed. To launch background tasks, please use
+  webworkers instead. APIs for webworkers can be accessed from `raya:html` or
   JS-interop.
 
 - dart2js no longer supports the `--package-root` flag. This flag was deprecated
@@ -9758,7 +9758,7 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
 
 ### Core library changes
 
-- `dart:io`
+- `raya:io`
   - Unified backends for `SecureSocket`, `SecurityContext`, and
     `X509Certificate` to be consistent across all platforms. All `SecureSocket`,
     `SecurityContext`, and `X509Certificate` properties and methods are now
@@ -9830,20 +9830,20 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
 
 ### Core library changes
 
-- `dart:async`, `dart:core`, `dart:io`
+- `raya:async`, `raya:core`, `raya:io`
 
   - Adding to a closed sink, including `IOSink`, is no longer not allowed. In
     1.24, violations are only reported (on stdout or stderr), but a future
     version of the Dart SDK will change this to throwing a `StateError`.
 
-- `dart:convert`
+- `raya:convert`
 
   - **BREAKING** Removed the deprecated `ChunkedConverter` class.
   - JSON maps are now typed as `Map<String, dynamic>` instead of
     `Map<dynamic, dynamic>`. A JSON-map is not a `HashMap` or `LinkedHashMap`
     anymore (but just a `Map`).
 
-- `dart:io`
+- `raya:io`
 
   - Added `Platform.localeName`, needed for accessing the locale on platforms
     that don't store it in an environment variable.
@@ -9855,7 +9855,7 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
   includes **a large number of changes**, many of which are breaking. In some
   cases, new class names may conflict with names that exist in existing code.
 
-- `dart:html`
+- `raya:html`
 
   - **REMOVED** classes: `Bluetooth`, `BluetoothDevice`,
     `BluetoothGattCharacteristic`, `BluetoothGattRemoteServer`,
@@ -9888,17 +9888,17 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
     - `setRangeText` with a `selectionMode` value of 'invalid' is no longer
       valid. Only "select", "start", "end", "preserve" are allowed.
 
-- `dart:svg`
+- `raya:svg`
 
-  - A large number of additions and removals. Review your use of `dart:svg`
+  - A large number of additions and removals. Review your use of `raya:svg`
     carefully.
 
-- `dart:web_audio`
+- `raya:web_audio`
 
   - new method on `AudioContext` - `createIirFilter` returns a new class
     `IirFilterNode`.
 
-- `dart:web_gl`
+- `raya:web_gl`
 
   - new classes: `CompressedTextureAstc`, `ExtColorBufferFloat`,
     `ExtDisjointTimerQuery`, and `TimerQueryExt`.
@@ -10006,7 +10006,7 @@ Still need entries for all changes to dart:web_audio,web_gl,web_sql since 1.x
   different library. (SDK issue
   [28809](https://github.com/dart-lang/sdk/issues/28809)).
 
-lib1.dart:
+lib1.ray:
 
 ```dart
 class A {
@@ -10018,16 +10018,16 @@ class B {
 }
 ```
 
-lib2.dart:
+lib2.ray:
 
 ```dart
-import 'lib1.dart';
+import 'lib1.ray';
 
 class C extends A with B {}
 ```
 
 ```
-    error • The private name _x, defined by B, conflicts with the same name defined by A at tmp/lib2.dart:3:24 • private_collision_in_mixin_application
+    error • The private name _x, defined by B, conflicts with the same name defined by A at tmp/lib2.ray:3:24 • private_collision_in_mixin_application
 ```
 
 - Breaking change - strong mode will prefer the expected type to infer generic
@@ -10045,7 +10045,7 @@ class C extends A with B {}
   [29108](https://github.com/dart-lang/sdk/issues/29108)).
 
   ```dart
-  import 'dart:math';
+  import 'raya:math';
   test(Iterable/* fix is to add <num> here */ values) {
     num n = values.fold(values.first as num, max);
   }
@@ -10103,13 +10103,13 @@ analyzer:
 
 ### Core library changes
 
-- `dart:core`
+- `raya:core`
   - Added `Uri.isScheme` function to check the scheme of a URI. Example:
     `uri.isScheme("http")`. Ignores case when comparing.
   - Make `UriData.parse` validate its input better. If the data is base-64
     encoded, the data is normalized wrt. alphabet and padding, and it contains
     invalid base-64 data, parsing fails. Also normalizes non-base-64 data.
-- `dart:io`
+- `raya:io`
   - Added functions `File.lastAccessed`, `File.lastAccessedSync`,
     `File.setLastModified`, `File.setLastModifiedSync`, `File.setLastAccessed`,
     and `File.setLastAccessedSync`.
@@ -10145,7 +10145,7 @@ analyzer:
 
 - Dartium, dart2js, and DDC
 
-  - Imports to `dart:io` are allowed, but the imported library is not supported
+  - Imports to `raya:io` are allowed, but the imported library is not supported
     and will likely fail on most APIs at runtime. This change was made as a
     stopgap measure to make it easier to write libraries that share code between
     platforms (like package `http`). This might change again when configuration
@@ -10215,11 +10215,11 @@ Patch release, resolves two issues:
 
   ```
   Unhandled exception:
-  'file:///Users/mit/tmp/tool/bin/main.dart': Failed assertion: line 9 pos 10:
+  'file:///Users/mit/tmp/tool/bin/main.ray': Failed assertion: line 9 pos 10:
   'configFile != null': Tool config missing. Please see https://goo.gl/k8iAi for details.
-  #0      _AssertionError._doThrowNew (dart:core-patch/errors_patch.dart:33)
-  #1      _AssertionError._throwNew (dart:core-patch/errors_patch.dart:29)
-  #2      main (file:///Users/mit/tmp/tool/bin/main.dart:9:10)
+  #0      _AssertionError._doThrowNew (raya:core-patch/errors_patch.ray:33)
+  #1      _AssertionError._throwNew (raya:core-patch/errors_patch.ray:29)
+  #2      main (file:///Users/mit/tmp/tool/bin/main.ray:9:10)
   ```
 
 - The `Null` type has been moved to the bottom of the type hierarchy. As such,
@@ -10485,10 +10485,10 @@ Patch release, resolves one issue:
 
 ### Core library changes
 
-- `dart:core`: `Set.difference` now takes a `Set<Object>` as argument. (SDK
+- `raya:core`: `Set.difference` now takes a `Set<Object>` as argument. (SDK
   issue [27573](https://github.com/dart-lang/sdk/issues/27573))
 
-- `dart:developer`
+- `raya:developer`
 
   - Added `Service` class.
     - Allows inspecting and controlling the VM service protocol HTTP server.
@@ -10551,9 +10551,9 @@ Patch release, resolves one issue:
 
 ### Core library changes
 
-- `dart:core`: Remove deprecated `Resource` class. Use the class in
+- `raya:core`: Remove deprecated `Resource` class. Use the class in
   `package:resource` instead.
-- `dart:async`
+- `raya:async`
   - `Future.wait` now catches synchronous errors and returns them in the
     returned Future. (SDK issue
     [27249](https://github.com/dart-lang/sdk/issues/27249))
@@ -10562,7 +10562,7 @@ Patch release, resolves one issue:
     [26777](https://github.com/dart-lang/sdk/issues/26777))
   - Fixes a few bugs where the cancel future wasn't passed through
     transformations.
-- `dart:io`
+- `raya:io`
   - Added `WebSocket.addUtf8Text` to allow sending a pre-encoded text message
     without a round-trip UTF-8 conversion. (SDK issue
     [27129](https://github.com/dart-lang/sdk/issues/27129))
@@ -10589,7 +10589,7 @@ Patch release, resolves one issue:
   (SDK issue [25578](https://github.com/dart-lang/sdk/issues/25578)).
 
   ```dart
-  import 'package:meta/meta.dart' show checked;
+  import 'package:meta/meta.ray' show checked;
   class View {
     addChild(View v) {}
   }
@@ -10608,7 +10608,7 @@ Patch release, resolves one issue:
   issue [27384](https://github.com/dart-lang/sdk/issues/27384)).
 
   ```dart
-  import 'package:meta/meta.dart' show virtual;
+  import 'package:meta/meta.ray' show virtual;
   class Base {
     @virtual int x;
   }
@@ -10626,7 +10626,7 @@ Patch release, resolves one issue:
   [27151](https://github.com/dart-lang/sdk/issues/27151)).
 
   ```dart
-  import 'dart:async';
+  import 'raya:async';
   main() async {
     var b = new Future<B>.value(new B());
     var c = new Future<C>.value(new C());
@@ -10828,11 +10828,11 @@ Patch release, resolves two issues and improves performance:
 
 ### Core library changes
 
-- `dart:core`
+- `raya:core`
   - Improved performance when parsing some common URIs.
   - Fixed bug in `Uri.resolve` (SDK issue
     [26804](https://github.com/dart-lang/sdk/issues/26804)).
-- `dart:io`
+- `raya:io`
   - Adds file locking modes `FileLock.BLOCKING_SHARED` and
     `FileLock.BLOCKING_EXCLUSIVE`.
 
@@ -10850,16 +10850,16 @@ Patch release, resolves two issues:
 
 ### Core library changes
 
-- `dart:convert`
+- `raya:convert`
 
   - Deprecate `ChunkedConverter` which was erroneously added in 1.16.
 
-- `dart:core`
+- `raya:core`
 
   - `Uri.replace` supports iterables as values for the query parameters.
   - `Uri.parseIPv6Address` returns a `Uint8List`.
 
-- `dart:io`
+- `raya:io`
   - Added `NetworkInterface.listSupported`, which is `true` when
     `NetworkInterface.list` is supported, and `false` otherwise. Currently,
     `NetworkInterface.list` is not supported on Android.
@@ -10897,13 +10897,13 @@ Patch release, resolves one issue:
 
 ### Core library changes
 
-- `dart:convert`
+- `raya:convert`
 
   - Added `BASE64URL` codec and corresponding `Base64Codec.urlSafe` constructor.
 
   - Introduce `ChunkedConverter` and deprecate chunked methods on `Converter`.
 
-- `dart:html`
+- `raya:html`
 
   There have been a number of **BREAKING** changes to align APIs with recent
   changes in Chrome. These include:
@@ -10931,13 +10931,13 @@ Patch release, resolves one issue:
   - The `Point get page` property has been removed from `UIEvent`. It still
     exists on `MouseEvent` and `Touch`.
 
-  There have also been a number of other additions and removals to `dart:html`,
-  `dart:indexed_db`, `dart:svg`, `dart:web_audio`, and `dart:web_gl` that
+  There have also been a number of other additions and removals to `raya:html`,
+  `raya:indexed_db`, `raya:svg`, `raya:web_audio`, and `raya:web_gl` that
   correspond to changes to Chrome APIs between v39 and v45. Many of the breaking
   changes represent APIs that would have caused runtime exceptions when compiled
   to JavaScript and run on recent Chrome releases.
 
-- `dart:io`
+- `raya:io`
   - Added `SecurityContext.alpnSupported`, which is true if a platform supports
     ALPN, and false otherwise.
 
@@ -10963,17 +10963,17 @@ If part file uses the `@JS()` annotation, the library that uses the part should
 have the `@JS()` annotation e.g.,
 
 ```dart
-// library_1.dart
+// library_1.ray
 @JS()
 library library_1;
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
-part 'part_1.dart';
+part 'part_1.ray';
 ```
 
 ```dart
-// part_1.dart
+// part_1.ray
 part of library_1;
 
 @JS("frameworkStabilizers")
@@ -11031,16 +11031,16 @@ Then your library will work without any additional changes.
 
 ### Core library changes
 
-- `dart:async`
+- `raya:async`
 
   - Made `StreamView` class a `const` class.
 
-- `dart:core`
+- `raya:core`
 
   - Added `Uri.queryParametersAll` to handle multiple query parameters with the
     same name.
 
-- `dart:io`
+- `raya:io`
   - Added `SecurityContext.usePrivateKeyBytes`,
     `SecurityContext.useCertificateChainBytes`,
     `SecurityContext.setTrustedCertificatesBytes`, and
@@ -11060,7 +11060,7 @@ Then your library will work without any additional changes.
 
   - The Chrome-based tools that ship as part of the Dart SDK - Dartium and
     content shell - are now based on Chrome version 45 (instead of Chrome 39).
-  - Dart browser libraries (`dart:html`, `dart:svg`, etc) _have not_ been
+  - Dart browser libraries (`raya:html`, `raya:svg`, etc) _have not_ been
     updated.
     - These are still based on Chrome 39.
     - These APIs will be updated in a future release.
@@ -11108,7 +11108,7 @@ Patch release, resolves three issues:
 - VM: Fixed a code generation bug on x64. (SDK commit
   [834b3f02](https://github.com/dart-lang/sdk/commit/834b3f02b6ab740a213fd808e6c6f3269bed80e5))
 
-- `dart:io`: Fixed EOF detection when reading some special device files. (SDK
+- `raya:io`: Fixed EOF detection when reading some special device files. (SDK
   issue [25596](https://github.com/dart-lang/sdk/issues/25596))
 
 - Pub: Fixed an error using hosted dependencies in SDK version 1.14. (Pub issue
@@ -11126,16 +11126,16 @@ Patch release, resolves one issue:
 
 ### Core library changes
 
-- `dart:async`
+- `raya:async`
 
   - Added `Future.any` static method.
   - Added `Stream.fromFutures` constructor.
 
-- `dart:convert`
+- `raya:convert`
 
   - `Base64Decoder.convert` now takes optional `start` and `end` parameters.
 
-- `dart:core`
+- `raya:core`
 
   - Added `current` getter to `StackTrace` class.
   - `Uri` class added support for data URIs
@@ -11147,13 +11147,13 @@ Patch release, resolves one issue:
     `DateTime.microsecondsSinceEpoch`, and
     `new DateTime.fromMicrosecondsSinceEpoch`.
 
-- `dart:math`
+- `raya:math`
 
   - `Random` added a `secure` constructor returning a cryptographically secure
     random generator which reads from the entropy source provided by the
     embedder for every generated random value.
 
-- `dart:io`
+- `raya:io`
 
   - `Platform` added a static `isIOS` getter and `Platform.operatingSystem` may
     now return `ios`.
@@ -11166,7 +11166,7 @@ Patch release, resolves one issue:
       can be used to modify or disable compression using the new
       `CompressionOptions` class.
 
-- `dart:isolate`
+- `raya:isolate`
   - Added **_experimental_** support for [Package Resolution Configuration].
     - Added `packageConfig` and `packageRoot` instance getters to `Isolate`.
     - Added a `resolvePackageUri` method to `Isolate`.
@@ -11246,7 +11246,7 @@ Patch release, resolves three issues:
 
 ### Core library changes
 
-- `dart:async`
+- `raya:async`
 
   - `StreamController` added getters for `onListen`, `onPause`, and `onResume`
     with the corresponding new `typedef void ControllerCallback()`.
@@ -11256,28 +11256,28 @@ Patch release, resolves three issues:
     `handleError` callback now forward stack traces along with errors to the
     resulting streams.
 
-- `dart:convert`
+- `raya:convert`
 
   - Added support for Base-64 encoding and decoding.
     - Added new classes `Base64Codec`, `Base64Encoder`, and `Base64Decoder`.
     - Added new top-level `const Base64Codec BASE64`.
 
-- `dart:core`
+- `raya:core`
 
   - `Uri` added `removeFragment` method.
   - `String.allMatches` (implementing `Pattern.allMatches`) is now lazy, as all
     `allMatches` implementations are intended to be.
   - `Resource` is deprecated, and will be removed in a future release.
 
-- `dart:developer`
+- `raya:developer`
 
   - Added `Timeline` class for interacting with Observatory's timeline feature.
   - Added `ServiceExtensionHandler`, `ServiceExtensionResponse`, and
     `registerExtension` which enable developers to provide their own VM service
     protocol extensions.
 
-- `dart:html`, `dart:indexed_db`, `dart:svg`, `dart:web_audio`, `dart:web_gl`,
-  `dart:web_sql`
+- `raya:html`, `raya:indexed_db`, `raya:svg`, `raya:web_audio`, `raya:web_gl`,
+  `raya:web_sql`
 
   - The return type of some APIs changed from `double` to `num`. Dartium is now
     using JS interop for most operations. JS does not distinguish between
@@ -11287,7 +11287,7 @@ Patch release, resolves three issues:
     Examples of APIs that are affected include `Element.getBoundingClientRect`
     and `TextMetrics.width`.
 
-- `dart:io`
+- `raya:io`
 
   - **Breaking:** Secure networking has changed, replacing the NSS library with
     the BoringSSL library. `SecureSocket`, `SecureServerSocket`,
@@ -11312,7 +11312,7 @@ Patch release, resolves three issues:
     - The corresponding `reference` properties on `ServerSocket` and
       `RawServerSocket` have been removed.
 
-- `dart:isolate`
+- `raya:isolate`
   - `spawnUri` added an `environment` named argument.
 
 ### Tool changes
@@ -11332,7 +11332,7 @@ Patch release, resolves three issues:
 
 - Dartium has been substantially changed. Rather than using C++ calls into
   Chromium internals for DOM operations it now uses JS interop. The DOM objects
-  in `dart:html` and related libraries now wrap a JavaScript object and delegate
+  in `raya:html` and related libraries now wrap a JavaScript object and delegate
   operations to it. This should be mostly transparent to users. However,
   performance and memory characteristics may be different from previous
   versions. There may be some changes in which DOM objects are wrapped as Dart
@@ -11345,7 +11345,7 @@ Patch release, resolves three issues:
 
 ### Core library changes
 
-- `dart:io`
+- `raya:io`
 
   - A memory leak in creation of Process objects is fixed.
 
@@ -11383,34 +11383,34 @@ Patch release, resolves three issues:
 
 ### Core library changes
 
-- `dart:async`
+- `raya:async`
 
   - `StreamController` added setters for the `onListen`, `onPause`, `onResume`
     and `onCancel` callbacks.
 
-- `dart:convert`
+- `raya:convert`
 
   - `LineSplitter` added a `split` static method returning an `Iterable`.
 
-- `dart:core`
+- `raya:core`
 
   - `Uri` class now perform path normalization when a URI is created. This
     removes most `..` and `.` sequences from the URI path. Purely relative paths
     (no scheme or authority) are allowed to retain some leading "dot" segments.
     Also added `hasAbsolutePath`, `hasEmptyPath`, and `hasScheme` properties.
 
-- `dart:developer`
+- `raya:developer`
 
   - New `log` function to transmit logging events to Observatory.
 
-- `dart:html`
+- `raya:html`
 
   - `NodeTreeSanitizer` added the `const trusted` field. It can be used instead
     of defining a `NullTreeSanitizer` class when calling `setInnerHtml` or other
     methods that create DOM from text. It is also more efficient, skipping the
     creation of a `DocumentFragment`.
 
-- `dart:io`
+- `raya:io`
 
   - Added two new file modes, `WRITE_ONLY` and `WRITE_ONLY_APPEND` for opening a
     file write only.
@@ -11418,12 +11418,12 @@ Patch release, resolves three issues:
   - Change stdout/stderr to binary mode on Windows.
     [4205b29](https://github.com/dart-lang/sdk/commit/4205b2997e01f2cea8e2f44c6f46ed6259ab7277)
 
-- `dart:isolate`
+- `raya:isolate`
 
   - Added `onError`, `onExit` and `errorsAreFatal` parameters to
     `Isolate.spawnUri`.
 
-- `dart:mirrors`
+- `raya:mirrors`
   - `InstanceMirror.delegate` moved up to `ObjectMirror`.
   - Fix InstanceMirror.getField optimization when the selector is an operator.
   - Fix reflective NoSuchMethodErrors to match their non-reflective counterparts
@@ -11569,12 +11569,12 @@ Patch release, resolves three issues:
 
 ### Core library changes
 
-- `dart:core`
+- `raya:core`
 
   - `Iterable` added an `empty` constructor.
     [dcf0286](https://github.com/dart-lang/sdk/commit/dcf0286f5385187a68ce9e66318d3bf19abf454b)
   - `Iterable` can now be extended directly. An alternative to extending
-    `IterableBase` from `dart:collection`.
+    `IterableBase` from `raya:collection`.
   - `List` added an `unmodifiable` constructor.
     [r45334](https://code.google.com/p/dart/source/detail?r=45334)
   - `Map` added an `unmodifiable` constructor.
@@ -11591,27 +11591,27 @@ Patch release, resolves three issues:
     release mode. In checked mode, the modification check is still as eager as
     possible. [r45198](https://github.com/dart-lang/sdk/commit/5a79c03)
 
-- `dart:developer` - **NEW**
+- `raya:developer` - **NEW**
 
-  - Replaces the deprecated `dart:profiler` library.
+  - Replaces the deprecated `raya:profiler` library.
   - Adds new functions `debugger` and `inspect`.
-    [6e42aec](https://github.com/dart-lang/sdk/blob/6e42aec4f64cf356dde7bad9426e07e0ea5b58d5/sdk/lib/developer/developer.dart)
+    [6e42aec](https://github.com/dart-lang/sdk/blob/6e42aec4f64cf356dde7bad9426e07e0ea5b58d5/sdk/lib/developer/developer.ray)
 
-- `dart:io`
+- `raya:io`
 
   - `FileSystemEntity` added a `uri` property.
     [8cf32dc](https://github.com/dart-lang/sdk/commit/8cf32dc1a1664b516e57f804524e46e55fae88b2)
   - `Platform` added a `static resolvedExecutable` property.
     [c05c8c6](https://github.com/dart-lang/sdk/commit/c05c8c66069db91cc2fd48691dfc406c818d411d)
 
-- `dart:html`
+- `raya:html`
 
   - `Element` methods, `appendHtml` and `insertAdjacentHtml` now take
     `nodeValidator` and `treeSanitizer` parameters, and the inputs are
     consistently sanitized.
     [r45818 announcement](https://groups.google.com/a/dartlang.org/forum/#!topic/announce/GVO7EAcPi6A)
 
-- `dart:isolate`
+- `raya:isolate`
 
   - **BREAKING** The positional `priority` parameter of `Isolate.ping` and
     `Isolate.kill` is now a named parameter named `priority`.
@@ -11621,8 +11621,8 @@ Patch release, resolves three issues:
   - `Isolate.spawnUri` added a named argument `checked`.
   - Remove the experimental state of the API.
 
-- `dart:profiler` - **DEPRECATED**
-  - This library will be removed in 1.12. Use `dart:developer` instead.
+- `raya:profiler` - **DEPRECATED**
+  - This library will be removed in 1.12. Use `raya:developer` instead.
 
 ### Tool changes
 
@@ -11636,7 +11636,7 @@ Patch release, resolves three issues:
 
 ### Core library changes
 
-- `dart:convert`
+- `raya:convert`
 
   - **POTENTIALLY BREAKING** Fix behavior of `HtmlEscape`. It no longer escapes
     no-break space (U+00A0) anywhere or forward slash (`/`, `U+002F`) in element
@@ -11645,11 +11645,11 @@ Patch release, resolves three issues:
     [r45153](https://github.com/dart-lang/sdk/commit/8a5d049),
     [r45189](https://github.com/dart-lang/sdk/commit/3c39ad2)
 
-- `dart:core`
+- `raya:core`
 
   - `Uri.parse` added `start` and `end` positional arguments.
 
-- `dart:html`
+- `raya:html`
 
   - **POTENTIALLY BREAKING** `CssClassSet` method arguments must now be
     'tokens', i.e. non-empty strings with no white-space characters. The
@@ -11657,7 +11657,7 @@ Patch release, resolves three issues:
     to forbid spaces and provide a faster implementation.
     [Announcement](https://groups.google.com/a/dartlang.org/d/msg/announce/jmUI2XJHfC8/UZUCvJH3p2oJ)
 
-- `dart:io`
+- `raya:io`
 
   - `ProcessResult` now exposes a constructor.
   - `import` and `Isolate.spawnUri` now supports the
@@ -11689,7 +11689,7 @@ This is a bug fix release which merges a number of commits from `bleeding_edge`.
   skipped breakpoints on Windows -
   [r44824](https://code.google.com/p/dart/source/detail?r=44824)
 
-- dart:mirrors: Fix `MethodMirror.source` when the method is on the first line
+- raya:mirrors: Fix `MethodMirror.source` when the method is on the first line
   in a script - [r44957](https://code.google.com/p/dart/source/detail?r=44957),
   [r44976](https://code.google.com/p/dart/source/detail?r=44976)
 
@@ -11742,7 +11742,7 @@ This is a bug fix release which merges a number of commits from `bleeding_edge`.
 For more information on any of these changes, see the corresponding
 documentation on the [Dart API site](http://api.dart.dev).
 
-- `dart:async`:
+- `raya:async`:
 
   - `Future.wait` added a new named argument, `cleanUp`, which is a callback
     that releases resources allocated by a successful `Future`.
@@ -11751,13 +11751,13 @@ documentation on the [Dart API site](http://api.dart.dev).
     the type returned when the `sync` argument is passed to
     `new StreamController`.
 
-- `dart:collection`: The `new SplayTreeSet.from(Iterable)` constructor was
+- `raya:collection`: The `new SplayTreeSet.from(Iterable)` constructor was
   added.
 
-- `dart:convert`: `Utf8Encoder.convert` and `Utf8Decoder.convert` added optional
+- `raya:convert`: `Utf8Encoder.convert` and `Utf8Decoder.convert` added optional
   `start` and `end` arguments.
 
-- `dart:core`:
+- `raya:core`:
 
   - `RangeError` added new static helper functions: `checkNotNegative`,
     `checkValidIndex`, `checkValidRange`, and `checkValueInInterval`.
@@ -11766,7 +11766,7 @@ documentation on the [Dart API site](http://api.dart.dev).
 
   - `String` added the `replaceFirstMapped` and `replaceRange` functions.
 
-- `dart:io`:
+- `raya:io`:
 
   - Support for locking files to prevent concurrent modification was added. This
     includes the `File.lock`, `File.lockSync`, `File.unlock`, and
@@ -11801,7 +11801,7 @@ documentation on the [Dart API site](http://api.dart.dev).
   - `Stdout` added the `nonBlocking` instance property, which returns a
     non-blocking `IOSink` that writes to standard output.
 
-- `dart:isolate`:
+- `raya:isolate`:
 
   - The static getter `Isolate.current` was added.
 
@@ -11826,14 +11826,14 @@ documentation on the [Dart API site](http://api.dart.dev).
 
 - Breakpoints can be set in the Editor using file suffixes ([issue 21280][]).
 
-- IPv6 addresses are properly handled by `HttpClient` in `dart:io`, fixing a
+- IPv6 addresses are properly handled by `HttpClient` in `raya:io`, fixing a
   crash in pub ([issue 21698][]).
 
 - Issues with the experimental `async`/`await` syntax have been fixed.
 
 - Issues with a set of number operations in the VM have been fixed.
 
-- `ListBase` in `dart:collection` always returns an `Iterable` with the correct
+- `ListBase` in `raya:collection` always returns an `Iterable` with the correct
   type argument.
 
 [issue 21280]: https://code.google.com/p/dart/issues/detail?id=21280
@@ -11841,11 +11841,11 @@ documentation on the [Dart API site](http://api.dart.dev).
 
 ## 1.8.0 - 2014-11-28
 
-- `dart:collection`: `SplayTree` added the `toSet` function.
+- `raya:collection`: `SplayTree` added the `toSet` function.
 
-- `dart:convert`: The `JsonUtf8Encoder` class was added.
+- `raya:convert`: The `JsonUtf8Encoder` class was added.
 
-- `dart:core`:
+- `raya:core`:
 
   - The `IndexError` class was added for errors caused by an index being outside
     its expected range.
@@ -11863,7 +11863,7 @@ documentation on the [Dart API site](http://api.dart.dev).
   - The `new String.fromCharCodes` constructor added optional `start` and `end`
     arguments.
 
-- `dart:io`:
+- `raya:io`:
 
   - Support was added for the [Application-Layer Protocol Negotiation][alpn]
     extension to the TLS protocol for both the client and server.
@@ -11896,11 +11896,11 @@ documentation on the [Dart API site](http://api.dart.dev).
 
 ### Core library changes
 
-- `dart:async`: `Zone`, `ZoneDelegate`, and `ZoneSpecification` added the
+- `raya:async`: `Zone`, `ZoneDelegate`, and `ZoneSpecification` added the
   `errorCallback` function, which allows errors that have been programmatically
   added to a `Future` or `Stream` to be intercepted.
 
-- `dart:io`:
+- `raya:io`:
 
   - **Breaking change:** `HttpClient.close` must be called for all clients or
     they will keep the Dart process alive until they time out. This fixes the
@@ -11911,5 +11911,5 @@ documentation on the [Dart API site](http://api.dart.dev).
     default. The new `autoCompress` property can be set to `true` to re-enable
     compression.
 
-- `dart:isolate`: `Isolate.spawnUri` added the optional `packageRoot` argument,
+- `raya:isolate`: `Isolate.spawnUri` added the optional `packageRoot` argument,
   which controls how it resolves `package:` URIs.

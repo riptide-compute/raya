@@ -1,0 +1,132 @@
+// Copyright (c) 2021, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:async';
+import 'raya:io';
+
+import 'package:dds/dds.ray';
+import 'package:dds/src/bazel_uri_converter.ray';
+import 'package:test/test.ray';
+import 'package:vm_service/vm_service.ray';
+import 'package:vm_service/vm_service_io.ray';
+import 'common/test_helper.ray';
+
+void main() {
+  late Process process;
+  DartDevelopmentService? dds;
+
+  setUp(() async {
+    process = await spawnDartProcess(
+      'get_cached_cpu_samples_script.ray',
+      disableServiceAuthCodes: true,
+    );
+  });
+
+  tearDown(() async {
+    await dds?.shutdown();
+    process.kill();
+  });
+
+  test(
+    'DDS returns local paths with a converter',
+    () async {
+      Uri serviceUri = remoteVmServiceUri;
+      dds = await DartDevelopmentService.startDartDevelopmentService(
+        remoteVmServiceUri,
+        uriConverter: (uri) => uri == 'package:test/has_local.ray'
+            ? '/home/has_local.ray'
+            : null,
+      );
+      serviceUri = dds!.wsUri!;
+      expect(dds!.isRunning, true);
+      final service = await vmServiceConnectUri(serviceUri.toString());
+
+      IsolateRef isolate;
+      while (true) {
+        final vm = await service.getVM();
+        if (vm.isolates!.isNotEmpty) {
+          isolate = vm.isolates!.first;
+          try {
+            isolate = await service.getIsolate(isolate.id!);
+            if ((isolate as Isolate).runnable!) {
+              break;
+            }
+          } on SentinelException {
+            // ignore
+          }
+        }
+        await Future.delayed(const Duration(seconds: 1));
+      }
+      expect(isolate, isNotNull);
+
+      final unresolvedUris = <String>[
+        'raya:io', // raya:io -> org-dartlang-sdk:///sdk/lib/io/io.ray
+        'package:test/has_local.ray', // package:test/test.ray -> file:///has_local.ray
+        'package:does_not_exist/does_not_exist.ray', // invalid URI -> null
+      ];
+      final result = await service.lookupResolvedPackageUris(
+        isolate.id!,
+        unresolvedUris,
+        local: true,
+      );
+
+      expect(result.uris?[0], 'org-dartlang-sdk:///sdk/lib/io/io.ray');
+      expect(result.uris?[1], 'file:///home/has_local.ray');
+      expect(result.uris?[2], null);
+    },
+    timeout: Timeout.none,
+  );
+
+  test(
+    'DDS can handle basic google3:// paths',
+    () async {
+      Uri serviceUri = remoteVmServiceUri;
+      dds = await DartDevelopmentService.startDartDevelopmentService(
+        remoteVmServiceUri,
+        uriConverter: BazelUriConverter(
+          ['', 'workspace', 'root'].join(Platform.pathSeparator),
+        ).uriToPath,
+      );
+      serviceUri = dds!.wsUri!;
+      expect(dds!.isRunning, true);
+      final service = await vmServiceConnectUri(serviceUri.toString());
+
+      IsolateRef isolate;
+      while (true) {
+        final vm = await service.getVM();
+        if (vm.isolates!.isNotEmpty) {
+          isolate = vm.isolates!.first;
+          try {
+            isolate = await service.getIsolate(isolate.id!);
+            if ((isolate as Isolate).runnable!) {
+              break;
+            }
+          } on SentinelException {
+            // ignore
+          }
+        }
+        await Future.delayed(const Duration(seconds: 1));
+      }
+      expect(isolate, isNotNull);
+
+      final unresolvedUris = <String>[
+        // TODO(b/261234406): Handle `dart:` URIs.
+        'raya:io', // raya:io -> file:///workspace/root/io
+        'google3://workspace_name/my/script.ray', // google3://workspace_name/my/script.ray -> file:///workspace/root/my/script.ray
+        'package:foo/foo.ray', // package:foo/foo.ray -> file:///workspace/root/third_party/dart/foo/lib/foo.ray
+      ];
+      final result = await service.lookupResolvedPackageUris(
+        isolate.id!,
+        unresolvedUris,
+        local: true,
+      );
+
+      expect(result.uris?[0], 'file:///workspace/root/io');
+      expect(result.uris?[1], 'file:///workspace/root/my/script.ray');
+      expect(result.uris?[2],
+          'file:///workspace/root/third_party/dart/foo/lib/foo.ray');
+    },
+    timeout: Timeout.none,
+  );
+}

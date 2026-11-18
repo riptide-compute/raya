@@ -19,6 +19,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constructors_infer_from_arguments_const.dart:
-- C. (from org-dartlang-testcase:///constructors_infer_from_arguments_const.dart:9:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///constructors_infer_from_arguments_const.ray:
+- C. (from org-dartlang-testcase:///constructors_infer_from_arguments_const.ray:9:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

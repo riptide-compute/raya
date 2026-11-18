@@ -2,6 +2,6 @@ analyzer:
   plugins:
     my_plugin1:
       version: any
-      library_uri: 'package:my_plugin/my_plugin.dart'
+      library_uri: 'package:my_plugin/my_plugin.ray'
       class_name: MyPlugin
     

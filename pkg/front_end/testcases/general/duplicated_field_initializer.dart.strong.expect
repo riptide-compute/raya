@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/duplicated_field_initializer.dart:7:7: Error: 'a' is already declared in this scope.
+// pkg/front_end/testcases/general/duplicated_field_initializer.ray:7:7: Error: 'a' is already declared in this scope.
 //   int a;
 //       ^
-// pkg/front_end/testcases/general/duplicated_field_initializer.dart:6:7: Context: Previous declaration of 'a'.
+// pkg/front_end/testcases/general/duplicated_field_initializer.ray:6:7: Context: Previous declaration of 'a'.
 //   int a;
 //       ^
 //
@@ -15,7 +15,7 @@ import "raya:core" as core;
 class A extends core::Object {
   field core::int a;
   constructor •(initializing-formal core::int a) → self::A
-    : invalid-initializer "pkg/front_end/testcases/general/duplicated_field_initializer.dart:8:10: Error: Can't use 'a' because it is declared more than once.
+    : invalid-initializer "pkg/front_end/testcases/general/duplicated_field_initializer.ray:8:10: Error: Can't use 'a' because it is declared more than once.
   A(this.a);
          ^"
     ;

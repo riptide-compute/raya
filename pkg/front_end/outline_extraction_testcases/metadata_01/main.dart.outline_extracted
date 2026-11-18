@@ -1,18 +1,18 @@
-org-dartlang-testcase:///main.dart:
-import "a.dart";
-import "b.dart";
+org-dartlang-testcase:///main.ray:
+import "a.ray";
+import "b.ray";
 @AbcX
 void foo() {}
 
 
 
 
-org-dartlang-testcase:///a.dart:
+org-dartlang-testcase:///a.ray:
 
 
 
 
-org-dartlang-testcase:///b.dart:
+org-dartlang-testcase:///b.ray:
 const AbcX = const _AbcX();
 class _AbcX {
   const _AbcX();

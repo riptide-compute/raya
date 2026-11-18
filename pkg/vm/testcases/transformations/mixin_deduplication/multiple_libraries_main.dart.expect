@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
-import "multiple_libraries_helper1.dart" as mul;
-import "multiple_libraries_helper2.dart" as mul2;
+import "multiple_libraries_helper1.ray" as mul;
+import "multiple_libraries_helper2.ray" as mul2;
 
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.dart";
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper2.dart";
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.ray";
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper2.ray";
 
 static method main() → dynamic {
   new mul::SA1::•();
@@ -16,7 +16,7 @@ library;
 import self as self;
 import "raya:mixin_deduplication" as mix;
 
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart";
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray";
 import "raya:mixin_deduplication";
 
 class SA1 extends mix::_MixinApplication0&B1&M1 {
@@ -37,7 +37,7 @@ library;
 import self as self;
 import "raya:mixin_deduplication" as mix;
 
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart";
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray";
 import "raya:mixin_deduplication";
 
 class SA2 extends mix::_MixinApplication0&B1&M1 {
@@ -64,21 +64,21 @@ abstract class M1<T extends core::Object? = dynamic> extends core::Object /*isMi
 
 library /*!conditionalImportSupported*/;
 import self as self;
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart" as mul;
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray" as mul;
 import "raya:core" as core;
 
-import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart";
+import "file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray";
 import "raya:core";
 
-abstract class _MixinApplication0&B1&M1 extends mul::B1 implements mul::M1<core::int> /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.dart
+abstract class _MixinApplication0&B1&M1 extends mul::B1 implements mul::M1<core::int> /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.ray
   synthetic constructor •() → self::_MixinApplication0&B1&M1
     : super mul::B1::•()
     ;
-  method /* from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart */ foo() → void {}
+  method /* from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray */ foo() → void {}
 }
-abstract class _MixinApplication1&B1&M1 extends mul::B1 implements mul::M1<core::String> /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.dart
+abstract class _MixinApplication1&B1&M1 extends mul::B1 implements mul::M1<core::String> /*isAnonymousMixin,isEliminatedMixin*/  { // from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_helper1.ray
   synthetic constructor •() → self::_MixinApplication1&B1&M1
     : super mul::B1::•()
     ;
-  method /* from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.dart */ foo() → void {}
+  method /* from file:pkg/vm/testcases/transformations/mixin_deduplication/multiple_libraries_shared_helper.ray */ foo() → void {}
 }

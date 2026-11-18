@@ -15,7 +15,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/tearoff.dart"
+      "uri": "package:record_use_test/tearoff.ray"
     }
   ],
   "loading_units": [

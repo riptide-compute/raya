@@ -3,7 +3,7 @@ import self as self;
 import "raya:async" as asy;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue_39682_lib.dart" deferred as foo;
+import "org-dartlang-testcase:///issue_39682_lib.ray" deferred as foo;
 
 static method main() → dynamic {
   () → asy::Future<dynamic> f = #C1;

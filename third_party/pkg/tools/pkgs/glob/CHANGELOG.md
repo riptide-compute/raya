@@ -35,13 +35,13 @@
 The `list*` apis on `Glob` have been renamed to `listFileSystem*` and they now
 require a `FileSystem` object from `package:file`.
 
-There is a new convenience import, `package:glob/list_local_fs.dart` which
+There is a new convenience import, `package:glob/list_local_fs.ray` which
 provides the old methods as extensions, and automatically passes a
 `LocalFileSystem`.
 
 ## 1.2.1
 
-- Add an empty list_local_fs.dart to ease upgrade from 1x to 2x
+- Add an empty list_local_fs.ray to ease upgrade from 1x to 2x
 
 ## 1.2.0
 

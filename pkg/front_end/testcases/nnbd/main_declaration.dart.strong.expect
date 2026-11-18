@@ -1,22 +1,22 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_declaration_class_lib.dart" as class_lib;
-import "org-dartlang-testcase:///main_declaration_extension_lib.dart" as extension_lib;
-import "org-dartlang-testcase:///main_declaration_field_lib.dart" as field_lib;
-import "org-dartlang-testcase:///main_declaration_getter_lib.dart" as getter_lib;
-import "org-dartlang-testcase:///main_declaration_method_extra_optional_parameters_lib.dart" as method_extra_optional_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_named_parameters_lib.dart" as method_named_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_one_optional_parameter_lib.dart" as method_one_optional_parameter_lib;
-import "org-dartlang-testcase:///main_declaration_method_one_parameter_lib.dart" as method_one_parameter_lib;
-import "org-dartlang-testcase:///main_declaration_method_one_required_optional_lib.dart" as method_one_required_optional_lib;
-import "org-dartlang-testcase:///main_declaration_method_required_named_parameters_lib.dart" as method_required_named_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_too_many_parameters_lib.dart" as method_too_many_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_two_optional_parameters_lib.dart" as method_two_optional_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_two_parameters_lib.dart" as method_two_parameters_lib;
-import "org-dartlang-testcase:///main_declaration_method_wrong_parameter_type_lib.dart" as method_wrong_parameter_type_lib;
-import "org-dartlang-testcase:///main_declaration_setter_lib.dart" as setter_lib;
-import "org-dartlang-testcase:///main_declaration_typedef_lib.dart" as typedef_lib;
+import "org-dartlang-testcase:///main_declaration_class_lib.ray" as class_lib;
+import "org-dartlang-testcase:///main_declaration_extension_lib.ray" as extension_lib;
+import "org-dartlang-testcase:///main_declaration_field_lib.ray" as field_lib;
+import "org-dartlang-testcase:///main_declaration_getter_lib.ray" as getter_lib;
+import "org-dartlang-testcase:///main_declaration_method_extra_optional_parameters_lib.ray" as method_extra_optional_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_named_parameters_lib.ray" as method_named_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_one_optional_parameter_lib.ray" as method_one_optional_parameter_lib;
+import "org-dartlang-testcase:///main_declaration_method_one_parameter_lib.ray" as method_one_parameter_lib;
+import "org-dartlang-testcase:///main_declaration_method_one_required_optional_lib.ray" as method_one_required_optional_lib;
+import "org-dartlang-testcase:///main_declaration_method_required_named_parameters_lib.ray" as method_required_named_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_too_many_parameters_lib.ray" as method_too_many_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_two_optional_parameters_lib.ray" as method_two_optional_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_two_parameters_lib.ray" as method_two_parameters_lib;
+import "org-dartlang-testcase:///main_declaration_method_wrong_parameter_type_lib.ray" as method_wrong_parameter_type_lib;
+import "org-dartlang-testcase:///main_declaration_setter_lib.ray" as setter_lib;
+import "org-dartlang-testcase:///main_declaration_typedef_lib.ray" as typedef_lib;
 
 static method main() → dynamic {}
 
@@ -24,7 +24,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_class_lib.dart:5:7: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_class_lib.ray:5:7: Error: The 'main' declaration must be a function declaration.
 // class main /* error */ {}
 //       ^
 //
@@ -41,7 +41,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_extension_lib.dart:5:11: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_extension_lib.ray:5:11: Error: The 'main' declaration must be a function declaration.
 // extension main /* error */ on Object {}
 //           ^
 //
@@ -55,7 +55,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_field_lib.dart:5:17: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_field_lib.ray:5:17: Error: The 'main' declaration must be a function declaration.
 // void Function() main /* error */ = () {};
 //                 ^^^^
 //
@@ -67,7 +67,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_getter_lib.dart:5:21: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_getter_lib.ray:5:21: Error: The 'main' declaration must be a function declaration.
 // void Function() get main /* error */ => () {};
 //                     ^^^^
 //
@@ -110,7 +110,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_method_required_named_parameters_lib.dart:5:6: Error: The 'main' method cannot have required named parameters.
+// pkg/front_end/testcases/nnbd/main_declaration_method_required_named_parameters_lib.ray:5:6: Error: The 'main' method cannot have required named parameters.
 // void main({required List<String> args}) /* error */ {}
 //      ^^^^
 //
@@ -123,7 +123,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_method_too_many_parameters_lib.dart:5:6: Error: The 'main' method must have at most 2 required parameters.
+// pkg/front_end/testcases/nnbd/main_declaration_method_too_many_parameters_lib.ray:5:6: Error: The 'main' method must have at most 2 required parameters.
 // void main(List<String> args, a, b) /* error */ {}
 //      ^^^^
 //
@@ -148,7 +148,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_method_wrong_parameter_type_lib.dart:5:6: Error: The type 'Set<String>' of the first parameter of the 'main' method is not a supertype of 'List<String>'.
+// pkg/front_end/testcases/nnbd/main_declaration_method_wrong_parameter_type_lib.ray:5:6: Error: The type 'Set<String>' of the first parameter of the 'main' method is not a supertype of 'List<String>'.
 //  - 'Set' is from 'raya:core'.
 //  - 'List' is from 'raya:core'.
 // void main(Set<String> args) /* error */ {}
@@ -163,7 +163,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_setter_lib.dart:5:10: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_setter_lib.ray:5:10: Error: The 'main' declaration must be a function declaration.
 // void set main(void Function() f) /* error */ {}
 //          ^^^^
 //
@@ -175,7 +175,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/main_declaration_typedef_lib.dart:5:9: Error: The 'main' declaration must be a function declaration.
+// pkg/front_end/testcases/nnbd/main_declaration_typedef_lib.ray:5:9: Error: The 'main' declaration must be a function declaration.
 // typedef main /* error */ = void Function();
 //         ^
 //

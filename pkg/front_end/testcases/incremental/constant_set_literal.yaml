@@ -6,26 +6,26 @@
 
 type: newworld
 worlds:
-  - entry: "main.dart"
+  - entry: "main.ray"
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
 
         const Set<String> foo = {};
         main() {
           print(foo);
           print(bar);
         }
-      lib.dart: |
+      lib.ray: |
         const Set<String> bar = {"hello", "world"};
     expectedLibraryCount: 2
-  - entry: "main.dart"
+  - entry: "main.ray"
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
+      lib.ray: |
         const Set<int> bar = {42};
     expectedLibraryCount: 2
     advancedInvalidation: outlineChange

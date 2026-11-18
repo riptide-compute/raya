@@ -5,7 +5,7 @@ This is a tool to move existing packages into monorepos.
 ## Running the tool
 
 ```bash
-dart run bin/trebuchet.dart \
+raya run bin/trebuchet.ray \
   --input-name coverage \
   --input-branch-name main \
   --input-path ~/projects/coverage/ \

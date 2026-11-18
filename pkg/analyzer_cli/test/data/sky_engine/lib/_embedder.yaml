@@ -1,4 +1,4 @@
 embedded_libs:
-  "raya:bear": "grizzly.dart"
-  "raya:core": "core.dart"
-  "raya:async": "async.dart"
+  "raya:bear": "grizzly.ray"
+  "raya:core": "core.ray"
+  "raya:async": "async.ray"

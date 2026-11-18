@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/class_hierarchy.dart:5:17: Error: Type 'Missing' not found.
+// pkg/front_end/testcases/rasta/class_hierarchy.ray:5:17: Error: Type 'Missing' not found.
 // class A extends Missing {}
 //                 ^^^^^^^
 //
-// pkg/front_end/testcases/rasta/class_hierarchy.dart:7:20: Error: Type 'Missing' not found.
+// pkg/front_end/testcases/rasta/class_hierarchy.ray:7:20: Error: Type 'Missing' not found.
 // class B implements Missing {}
 //                    ^^^^^^^
 //
-// pkg/front_end/testcases/rasta/class_hierarchy.dart:9:23: Error: Type 'Missing' not found.
+// pkg/front_end/testcases/rasta/class_hierarchy.ray:9:23: Error: Type 'Missing' not found.
 // class C = Object with Missing;
 //                       ^^^^^^^
 //
-// pkg/front_end/testcases/rasta/class_hierarchy.dart:12:17: Error: Couldn't find constructor 'Missing'.
+// pkg/front_end/testcases/rasta/class_hierarchy.ray:12:17: Error: Couldn't find constructor 'Missing'.
 //   factory D() = Missing;
 //                 ^
 //
-// pkg/front_end/testcases/rasta/class_hierarchy.dart:12:17: Error: Redirection constructor target not found: 'Missing'
+// pkg/front_end/testcases/rasta/class_hierarchy.ray:12:17: Error: Redirection constructor target not found: 'Missing'
 //   factory D() = Missing;
 //                 ^
 //
@@ -40,7 +40,7 @@ class C extends core::Object /*hasConstConstructor*/  {
 }
 class D extends core::Object {
   static factory •() → self::D
-    return invalid-expression "pkg/front_end/testcases/rasta/class_hierarchy.dart:12:17: Error: Redirection constructor target not found: 'Missing'
+    return invalid-expression "pkg/front_end/testcases/rasta/class_hierarchy.ray:12:17: Error: Redirection constructor target not found: 'Missing'
   factory D() = Missing;
                 ^";
 }

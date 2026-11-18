@@ -173,6 +173,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///late_annotations.dart:
-- Annotation. (from org-dartlang-testcase:///late_annotations.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///late_annotations.ray:
+- Annotation. (from org-dartlang-testcase:///late_annotations.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -3,5 +3,5 @@
 # BSD-style license that can be found in the LICENSE file.
 
 indexed_db_sdk_sources = [
-    "dart2js/indexed_db_dart2js.dart",
+    "dart2js/indexed_db_dart2js.ray",
 ]

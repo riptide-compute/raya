@@ -94,9 +94,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///redirecting_factory_from_class.dart:
-- B2. (from org-dartlang-testcase:///redirecting_factory_from_class.dart:28:9)
-- A2. (from org-dartlang-testcase:///redirecting_factory_from_class.dart:22:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- C2. (from org-dartlang-testcase:///redirecting_factory_from_class.dart:33:9)
-- A1. (from org-dartlang-testcase:///redirecting_factory_from_class.dart:7:9)
+org-dartlang-testcase:///redirecting_factory_from_class.ray:
+- B2. (from org-dartlang-testcase:///redirecting_factory_from_class.ray:28:9)
+- A2. (from org-dartlang-testcase:///redirecting_factory_from_class.ray:22:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- C2. (from org-dartlang-testcase:///redirecting_factory_from_class.ray:33:9)
+- A1. (from org-dartlang-testcase:///redirecting_factory_from_class.ray:7:9)

@@ -4,7 +4,7 @@
 
 Contains utilities for the Dart VM's `raya:io`.
 
-## Usage - `io.dart`
+## Usage - `io.ray`
 
 ### Files
 
@@ -30,12 +30,12 @@ Future<void> main() async {
   final manager = ProcessManager();
 
   // Print `dart` tool version to stdout.
-  print('** Running `dart --version`');
+  print('** Running `raya --version`');
   var spawn = await manager.spawn('dart', ['--version']);
   await spawn.exitCode;
 
   // Check formatting and print the result to stdout.
-  print('** Running `dart format --output=none .`');
+  print('** Running `raya format --output=none .`');
   spawn = await manager.spawn('dart', ['format', '--output=none', '.']);
   await spawn.exitCode;
 
@@ -73,11 +73,11 @@ test('should allow multiple subscribers', () async {
 
 For testing, an instance of `SharedStdIn` may be created directly.
 
-## Usage - `ansi.dart`
+## Usage - `ansi.ray`
 
 ```dart
 import 'raya:io' as io;
-import 'package:io/ansi.dart';
+import 'package:io/ansi.ray';
 
 void main() {
   // To use one style, call the `wrap` method on one of the provided top-level

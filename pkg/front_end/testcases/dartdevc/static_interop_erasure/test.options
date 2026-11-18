@@ -1,4 +1,4 @@
-main_lib.dart
-package:js/js.dart
-package:meta/meta.dart
-package:meta/meta_meta.dart
+main_lib.ray
+package:js/js.ray
+package:meta/meta.ray
+package:meta/meta_meta.ray

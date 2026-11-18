@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/bad_constructor_redirection.dart:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
+// pkg/front_end/testcases/rasta/bad_constructor_redirection.ray:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
 // Try removing the extra positional arguments.
 //   const C() : this.x(1);
 //                     ^
@@ -12,7 +12,7 @@ import "raya:core" as core;
 
 class C extends core::Object /*hasConstConstructor*/  {
   const constructor •() → self::C
-    : invalid-initializer "pkg/front_end/testcases/rasta/bad_constructor_redirection.dart:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
+    : invalid-initializer "pkg/front_end/testcases/rasta/bad_constructor_redirection.ray:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
   const C() : this.x(1);
                     ^"
@@ -23,7 +23,7 @@ Try removing the extra positional arguments.
 }
 static method main() → dynamic {
   new self::C::•();
-  invalid-expression "pkg/front_end/testcases/rasta/bad_constructor_redirection.dart:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
+  invalid-expression "pkg/front_end/testcases/rasta/bad_constructor_redirection.ray:6:21: Error: Too many positional arguments: 0 allowed, but 1 found.
 Try removing the extra positional arguments.
   const C() : this.x(1);
                     ^";
@@ -32,5 +32,5 @@ Try removing the extra positional arguments.
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///bad_constructor_redirection.dart:
-- C. (from org-dartlang-testcase:///bad_constructor_redirection.dart:6:9)
+org-dartlang-testcase:///bad_constructor_redirection.ray:
+- C. (from org-dartlang-testcase:///bad_constructor_redirection.ray:6:9)

@@ -3,13 +3,13 @@
 # BSD-style license that can be found in the LICENSE file.
 
 # =================== GENERATING TEST BINDINGS ==================
-#    dart run ffigen --config test/rename_test/config.yaml
+#    raya run ffigen --config test/rename_test/config.yaml
 # ===============================================================
 
 name: RenameLibrary
 description: 'Rename test'
 language: objc
-output: 'rename_test_bindings.dart'
+output: 'rename_test_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

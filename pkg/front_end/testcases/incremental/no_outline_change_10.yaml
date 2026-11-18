@@ -7,46 +7,46 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
-        import "lib2.dart";
-        import "lib3.dart";
+      main.ray: |
+        import "lib1.ray";
+        import "lib2.ray";
+        import "lib3.ray";
 
         main() {
           Foo foo = new Bar();
           lib3Method(foo);
         }
-      lib1.dart: |
+      lib1.ray: |
         class Foo {
           void fooMethod() {
             // Not filled out.
           }
         }
-      lib2.dart: |
-        import "lib1.dart";
+      lib2.ray: |
+        import "lib1.ray";
         class Bar extends Foo {
           void barMethod() {
             // Not filled out.
           }
         }
-      lib3.dart: |
-        import "lib1.dart";
-        import "lib2.dart";
+      lib3.ray: |
+        import "lib1.ray";
+        import "lib2.ray";
         void lib3Method(Foo foo) {
           Foo bar = new Bar();
           bool equal = foo == bar;
           print("foo == bar = $equal");
         }
     expectedLibraryCount: 4
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     sources:
-      lib1.dart: |
+      lib1.ray: |
         class Foo {
           void fooMethod() {
             print("fooMethod");
@@ -54,15 +54,15 @@ worlds:
         }
     expectedLibraryCount: 4
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib3.dart
+      - lib3.ray
     sources:
-      lib3.dart: |
-        import "lib1.dart";
-        import "lib2.dart";
+      lib3.ray: |
+        import "lib1.ray";
+        import "lib2.ray";
         void lib3Method(Foo foo) {
           Foo bar = new Bar();
           bool equal = foo == bar;

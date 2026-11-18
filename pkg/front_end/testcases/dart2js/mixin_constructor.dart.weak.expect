@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dart2js/mixin_constructor.dart:8:3: Error: Mixins can't declare constructors.
+// pkg/front_end/testcases/dart2js/mixin_constructor.ray:8:3: Error: Mixins can't declare constructors.
 //   M.baz();
 //   ^
 //
-// pkg/front_end/testcases/dart2js/mixin_constructor.dart:11:7: Error: Can't use 'M' as a mixin because it has constructors.
+// pkg/front_end/testcases/dart2js/mixin_constructor.ray:11:7: Error: Can't use 'M' as a mixin because it has constructors.
 // class MA extends A with M {}
 //       ^
-// pkg/front_end/testcases/dart2js/mixin_constructor.dart:8:3: Context: This constructor prevents using 'M' as a mixin.
+// pkg/front_end/testcases/dart2js/mixin_constructor.ray:8:3: Context: This constructor prevents using 'M' as a mixin.
 //   M.baz();
 //   ^
 //

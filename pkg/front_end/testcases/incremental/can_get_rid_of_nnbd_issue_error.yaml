@@ -7,7 +7,7 @@
 
 type: newworld
 worlds:
-  - entry: package:baz/main.dart
+  - entry: package:baz/main.ray
     errors: true
     sources:
       .dart_tool/package_config.json: |
@@ -33,16 +33,16 @@ worlds:
             }
           ]
         }
-      foo/lib/foo.dart: |
+      foo/lib/foo.ray: |
         // This file is in weak mode.
         int x = null;
-      bar/lib/bar.dart: |
+      bar/lib/bar.ray: |
         // This file is in weak mode.
         int y = null;
-      baz/main.dart: |
+      baz/main.ray: |
         // This file wants to be strong.
-        import "package:foo/foo.dart" as foo;
-        import "package:bar/bar.dart" as bar;
+        import "package:foo/foo.ray" as foo;
+        import "package:bar/bar.ray" as bar;
         main() {
           print(foo.x);
           print(bar.y);
@@ -50,17 +50,17 @@ worlds:
     expectedLibraryCount: 3
 
   # Update "nothing" so we still want the error.
-  - entry: package:baz/main.dart
+  - entry: package:baz/main.ray
     worldType: updated
     expectInitializeFromDill: false
     errors: true
     invalidate:
-      - baz/main.dart
+      - baz/main.ray
     sources:
-      baz/main.dart: |
+      baz/main.ray: |
         // This file wants to be strong.
-        import "package:foo/foo.dart" as foo;
-        import "package:bar/bar.dart" as bar;
+        import "package:foo/foo.ray" as foo;
+        import "package:bar/bar.ray" as bar;
         main() {
           print(foo.x);
           print(bar.y);
@@ -70,13 +70,13 @@ worlds:
     advancedInvalidation: bodiesOnly
 
   # Update ONE package to be strong.
-  - entry: package:baz/main.dart
+  - entry: package:baz/main.ray
     worldType: updated
     expectInitializeFromDill: false
     errors: true
     invalidate:
       - .dart_tool/package_config.json
-      - foo/lib/foo.dart
+      - foo/lib/foo.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -100,20 +100,20 @@ worlds:
             }
           ]
         }
-      foo/lib/foo.dart: |
+      foo/lib/foo.ray: |
         // This file is in strong mode.
         int x = 42;
     expectedLibraryCount: 3
     advancedInvalidation: problemsInLibrary
 
   # Update the last package to be strong.
-  - entry: package:baz/main.dart
+  - entry: package:baz/main.ray
     worldType: updated
     expectInitializeFromDill: false
     errors: false
     invalidate:
       - .dart_tool/package_config.json
-      - bar/lib/bar.dart
+      - bar/lib/bar.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -136,7 +136,7 @@ worlds:
             }
           ]
         }
-      bar/lib/bar.dart: |
+      bar/lib/bar.ray: |
         // This file is in strong mode.
         int y = 42;
     expectedLibraryCount: 3

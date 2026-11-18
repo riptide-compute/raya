@@ -6,33 +6,33 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A extends B {}
-      lib.dart: |
+      lib.ray: |
         class B {
           void bMethod() {}
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: true
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A extends B {}
-      lib.dart: |
+      lib.ray: |
         class B {
           void bMethod() {}
         }
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     badSdk: true
     errors: true
     expectInitializeFromDill: false
@@ -51,12 +51,12 @@ worlds:
     checkConstantCoverageReferences: false
 
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class A extends B {}
-      lib.dart: |
+      lib.ray: |
         class B {
           void bMethod() {}
         }

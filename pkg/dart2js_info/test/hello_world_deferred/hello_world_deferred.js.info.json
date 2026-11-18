@@ -389,15 +389,15 @@
         ],
         "canonicalUri": "raya:core"
       },
-      "hello_world_deferred.dart::": {
-        "id": "library/hello_world_deferred.dart::",
+      "hello_world_deferred.ray::": {
+        "id": "library/hello_world_deferred.ray::",
         "kind": "library",
         "name": "<unnamed>",
         "size": 872,
         "children": [
-          "function/hello_world_deferred.dart::main"
+          "function/hello_world_deferred.ray::main"
         ],
-        "canonicalUri": "file:///Users/markzipan/Projects/dart-sdk/sdk/pkg/dart2js_info/test/hello_world_deferred/hello_world_deferred.dart"
+        "canonicalUri": "file:///Users/markzipan/Projects/dart-sdk/sdk/pkg/dart2js_info/test/hello_world_deferred/hello_world_deferred.ray"
       }
     },
     "class": {
@@ -22535,13 +22535,13 @@
         "type": "void Function(Object?)",
         "functionKind": 0
       },
-      "hello_world_deferred.dart::main": {
-        "id": "function/hello_world_deferred.dart::main",
+      "hello_world_deferred.ray::main": {
+        "id": "function/hello_world_deferred.ray::main",
         "kind": "function",
         "name": "main",
         "size": 872,
         "outputUnit": "outputUnit/main",
-        "parent": "library/hello_world_deferred.dart::",
+        "parent": "library/hello_world_deferred.ray::",
         "children": [],
         "modifiers": {
           "static": false,
@@ -67320,7 +67320,7 @@
         "mask": "inlined"
       }
     ],
-    "function/hello_world_deferred.dart::main": [
+    "function/hello_world_deferred.ray::main": [
       {
         "id": "function/raya:_internal::printToConsole",
         "mask": null
@@ -67402,7 +67402,7 @@
   ],
   "dump_version": 5,
   "deferredFiles": {
-    "hello_world_deferred.dart": {
+    "hello_world_deferred.ray": {
       "name": "<unnamed>",
       "imports": {
         "deferred_import": [
@@ -67413,7 +67413,7 @@
   },
   "dump_minor_version": 1,
   "program": {
-    "entrypoint": "function/hello_world_deferred.dart::main",
+    "entrypoint": "function/hello_world_deferred.ray::main",
     "size": 188757,
     "ramUsage": "222.625 MB",
     "dart2jsVersion": null,

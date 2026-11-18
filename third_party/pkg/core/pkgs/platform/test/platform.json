@@ -10,7 +10,7 @@
   },
   "executable": "/bin/dart",
   "resolvedExecutable": "/bin/dart",
-  "script": "file:///platform/test/fake_platform_test.dart",
+  "script": "file:///platform/test/fake_platform_test.ray",
   "executableArguments": [
     "--checked"
   ],

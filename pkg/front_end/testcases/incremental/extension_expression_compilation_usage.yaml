@@ -6,9 +6,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         extension NumberParsing on String {
           int parseInt() {
             return int.parse(this);
@@ -16,5 +16,5 @@ worlds:
         }
     expectedLibraryCount: 1
     expressionCompilation:
-      uri: main.dart
+      uri: main.ray
       expression: print("1234".parseInt())

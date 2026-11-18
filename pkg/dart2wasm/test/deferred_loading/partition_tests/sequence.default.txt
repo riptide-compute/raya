@@ -1,18 +1,18 @@
 Part 0
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::d1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMain
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD1D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD1D2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD1D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByMainD3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::d1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMain
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD1D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD1D2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD1D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByMainD3
   Constants
      - StringConstant("d1")
      - StringConstant("usedByMain")
@@ -26,14 +26,14 @@ Part 0
 
 Part 1
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::d2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD1D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD1D2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD1D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::d2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD1D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD1D2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD1D3
   Constants
      - StringConstant("d2")
      - StringConstant("usedByD1")
@@ -43,12 +43,12 @@ Part 1
 
 Part 2
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::d3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD2D3
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.dart::@methods::usedByD3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::d3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD2D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/sequence.ray::@methods::usedByD3
   Constants
      - StringConstant("d3")
      - StringConstant("usedByD2")

@@ -135,7 +135,7 @@ class PerfCodeObserver : public CodeObserver {
 //
 // Usage:
 //
-//   $ perf record -k mono dart --generate-perf-jitdump benchmark.dart
+//   $ perf record -k mono dart --generate-perf-jitdump benchmark.ray
 //   $ perf inject -j -i perf.data -o perf.data.jitted
 //   $ perf report -i perf.data.jitted
 //

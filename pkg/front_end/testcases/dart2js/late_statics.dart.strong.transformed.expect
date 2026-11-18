@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 import "raya:_late_helper" as _la;
-import "late_statics_lib.dart" as lat;
+import "late_statics_lib.ray" as lat;
 additionalExports = (lat::a,
   lat::a,
   lat::b,
@@ -11,8 +11,8 @@ additionalExports = (lat::a,
   lat::c,
   lat::d)
 
-import "org-dartlang-testcase:///late_statics_lib.dart" as lib;
-export "org-dartlang-testcase:///late_statics_lib.dart";
+import "org-dartlang-testcase:///late_statics_lib.ray" as lib;
+export "org-dartlang-testcase:///late_statics_lib.ray";
 
 class Statics extends core::Object {
   static final field _la::_Cell _#a = new _la::_Cell::named("a");
@@ -100,8 +100,8 @@ static set b(synthesized core::int value) → void
 
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics.dart:22:23 -> DoubleConstant(-1.0)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics.dart:23:29 -> DoubleConstant(-1.0)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics_lib.dart:7:14 -> DoubleConstant(-1.0)
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics_lib.dart:8:20 -> DoubleConstant(-1.0)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics.ray:22:23 -> DoubleConstant(-1.0)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics.ray:23:29 -> DoubleConstant(-1.0)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics_lib.ray:7:14 -> DoubleConstant(-1.0)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///late_statics_lib.ray:8:20 -> DoubleConstant(-1.0)
 Extra constant evaluation: evaluated: 71, effectively constant: 4

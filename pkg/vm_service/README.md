@@ -6,7 +6,7 @@ A library to access the VM Service Protocol.
 ## Usage
 
 See the
-[example](https://github.com/dart-lang/sdk/blob/main/pkg/vm_service/example/vm_service_tester.dart)
+[example](https://github.com/dart-lang/sdk/blob/main/pkg/vm_service/example/vm_service_tester.ray)
 for a simple use of the library's API.
 
 The VM Service Protocol specification can be found at

@@ -1,8 +1,8 @@
 main = lib::main;
-library libFoo from "org-dartlang-test:///main.dart" as lib {
+library libFoo from "org-dartlang-test:///main.ray" as lib {
 
-  part c.dart;
-  static method /* from org-dartlang-test:///c.dart */ c() → dynamic {}
+  part c.ray;
+  static method /* from org-dartlang-test:///c.ray */ c() → dynamic {}
   static method main() → dynamic {
     lib::c();
   }

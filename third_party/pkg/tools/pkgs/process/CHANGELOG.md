@@ -25,7 +25,7 @@
 
 ## 5.0.1
 
-* Transfers the package source from https://github.com/google/process.dart to
+* Transfers the package source from https://github.com/google/process.ray to
   https://github.com/flutter/packages.
 
 ## 5.0.0

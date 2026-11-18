@@ -1,4 +1,4 @@
-import 'issue_34403_lib.dart' as p;
+import 'issue_34403_lib.ray' as p;
 
 class C<T> {
   C.bar();

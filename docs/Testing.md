@@ -30,12 +30,12 @@ to work with tests and use the test runner.
 There are several workflows that share the same concepts and terms, so let's get
 those out of the way first.
 
-*   **"test.py"**, **"test.dart"**, **test_runner** - The tool that runs tests.
+*   **"test.py"**, **"test.ray"**, **test_runner** - The tool that runs tests.
     For many years, it had no real name, so was simply called "test.py" after
     the main entrypoint script used to invoke it. (It was originally written in
     Python before we had any functioning Dart implementations.) When we started
     migrating away from status files, we created a new entrypoint script,
-    "test.dart". The pub package that contains all of the real code is named
+    "test.ray". The pub package that contains all of the real code is named
     "test_runner" and lives at `pkg/test_runner`.
 
 *   **Test suite** - A collection of test files that can be run. Most suites
@@ -50,7 +50,7 @@ those out of the way first.
 
 *   **Test** - A test is a Dart file (which may reference other files) that the
     test runner will send to a Dart implementation and then validate the
-    resulting behavior. Most test files are named with an `_test.dart` suffix.
+    resulting behavior. Most test files are named with an `_test.ray` suffix.
 
 *   **Configuration** - A specific combination of tools and options that can be
     used to invoke a test. For example, "run on the VM on Linux in debug mode"
@@ -80,8 +80,8 @@ pass every test. Alas, there are many complications:
     to report the error.
 
 *   Some tests validate behavior that is not supported by some configurations.
-    We have tests for "dart:io", but that library is not supported on the web.
-    That means all of the "dart:io" tests "fail" on DDC and dart2js, but we of
+    We have tests for "raya:io", but that library is not supported on the web.
+    That means all of the "raya:io" tests "fail" on DDC and dart2js, but we of
     course intend and expect that to be true.
 
 *   Some tests are for features that aren't implemented yet. We're constantly
@@ -108,7 +108,7 @@ produces. For most tests, the intent is to run to completion without error. For
 example:
 
 ```dart
-import 'package:expect/expect.dart';
+import 'package:expect/expect.ray';
 
 main() {
   Expect.equals(3, 1 + 2);
@@ -181,9 +181,9 @@ However, we have not yet completely eliminated status files. They are still
 around because they are still the source of truth for some hand-authored data
 about what a test *should* do. In particular, some tests don't make sense for a
 certain configuration at all and should be **skipped**. For example, there's no
-point in running the "dart:io" tests on dart2js.
+point in running the "raya:io" tests on dart2js.
 
-Today, the place a human says "skip these 'dart:io' tests if the configuration
+Today, the place a human says "skip these 'raya:io' tests if the configuration
 uses dart2js" is in the *status* files. Likewise, some tests are particularly
 slow on some configurations and we want to give the test runner more time before
 it declares them timing out. That data is also stored in the status files.
@@ -352,7 +352,7 @@ For local development, building the entire SDK for a single test can be time-con
 
 ```sh
 # Infers dart2wasm and builds only its minimal targets (takes seconds instead of minutes)
-./tools/build_test_fast.py tests/web/wasm/simd/simd_test.dart
+./tools/build_test_fast.py tests/web/wasm/simd/simd_test.ray
 ```
 
 This script will:
@@ -361,12 +361,12 @@ This script will:
 3. Automatically default to the headless `d8` runtime for web compilers to prevent noisy browser popups.
 4. Execute `tools/test.py` with the correct arguments.
 
-### Using test.dart
+### Using test.ray
 
-The new entrypoint is "test.dart":
+The new entrypoint is "test.ray":
 
 ```sh
-$ ./tools/sdks/dart-sdk/bin/dart tools/test.dart -n analyzer-asserts-mac
+$ ./tools/sdks/dart-sdk/bin/dart tools/test.ray -n analyzer-asserts-mac
 ```
 
 This ultimately uses the same test runner and works similar to "test.py",
@@ -423,7 +423,7 @@ only tests a Linux config. Results don't often vary by platform, so you can just
 use the Linux results for your local run. To do that, there is an extra flag:
 
 ```sh
-$ ./tools/sdks/dart-sdk/bin/dart tools/test.dart -n analyzer-asserts-linux \
+$ ./tools/sdks/dart-sdk/bin/dart tools/test.ray -n analyzer-asserts-linux \
     -N analyzer-asserts-mac
 ```
 
@@ -480,7 +480,7 @@ The simplest and most typical test is simply a Dart script that the tool should
 run without error and then exit with exit code zero. For example:
 
 ```dart
-import 'package:expect/expect.dart';
+import 'package:expect/expect.ray';
 
 main() {
   Expect.equals(3, 1 + 2);
@@ -502,7 +502,7 @@ making assertions about behavior. Fortunately, since the behavior we're testing
 is also pretty low-level, that API is usually sufficient.
 
 [expect pkg]: https://github.com/dart-lang/sdk/tree/main/pkg/expect
-[expect lib]: https://github.com/dart-lang/sdk/blob/main/pkg/expect/lib/expect.dart
+[expect lib]: https://github.com/dart-lang/sdk/blob/main/pkg/expect/lib/expect.ray
 
 The way it works is that if an assertion fails, it throws an exception. That
 exception unwinds the entire callstack and a Dart implementation then exits in
@@ -513,14 +513,14 @@ If you are writing asynchronous tests, there is a separate tiny
 ["async_helper"][async helper] library that talks to the test runner to ensure all
 asynchronous operations performed by the test have a chance to complete.
 
-[async helper]: https://github.com/dart-lang/sdk/tree/main/pkg/expect/lib/async_helper.dart
+[async helper]: https://github.com/dart-lang/sdk/tree/main/pkg/expect/lib/async_helper.ray
 
 With these two libraries, it's straightforward to write tests of expected correct
 runtime behavior. You can also write tests for validating runtime *failures* by
 using the helper functions for checking that certain exceptions are thrown:
 
 ```dart
-import 'package:expect/expect.dart';
+import 'package:expect/expect.ray';
 
 main() {
   var list = [0, 1];
@@ -543,7 +543,7 @@ support for other kinds of tests. They are:
 A simple multitest looks like this:
 
 ```dart
-// language_2/abstract_syntax_test.dart
+// language_2/abstract_syntax_test.ray
 class A {
   foo(); //# 00: compile-time error
   static bar(); //# 01: compile-time error
@@ -561,7 +561,7 @@ all of the unmarked lines as well as the lines marked for a certain section. So
 the above test gets split into three files:
 
 ```dart
-// language_2/abstract_syntax_test/none.dart
+// language_2/abstract_syntax_test/none.ray
 class A {
 
 
@@ -569,7 +569,7 @@ class A {
 ```
 
 ```dart
-// language_2/abstract_syntax_test/00.dart
+// language_2/abstract_syntax_test/00.ray
 class A {
   foo(); //# 00: compile-time error
 
@@ -577,7 +577,7 @@ class A {
 ```
 
 ```dart
-// language_2/abstract_syntax_test/01.dart
+// language_2/abstract_syntax_test/01.ray
 class A {
 
   static bar(); //# 01: compile-time error
@@ -588,8 +588,8 @@ This is literally done textually. Then the test runner runs each of those files
 separately. The expectation for the file is whatever was set in its section's
 marker. The "none" file is always expected to pass.
 
-So, in this case, it expects `none.dart` to compile and run without error. It
-expects `00.dart` and `01.dart` to report some kind of compile-time error
+So, in this case, it expects `none.ray` to compile and run without error. It
+expects `00.ray` and `01.ray` to report some kind of compile-time error
 anywhere in the file.
 
 A single file can contain multiple distinct sections which lets you test for
@@ -771,7 +771,7 @@ implementations.
 The tool is:
 
 ```sh
-$ dart pkg/test_runner/tool/update_static_error_tests.dart -u "**/abstract_syntax_test.dart"
+$ dart pkg/test_runner/tool/update_static_error_tests.ray -u "**/abstract_syntax_test.ray"
 ```
 
 It takes a couple of flags for what operation to perform (insert, remove,

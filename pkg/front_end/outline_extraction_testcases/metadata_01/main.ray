@@ -1,0 +1,5 @@
+import "a.ray";
+import "b.ray";
+
+@AbcX
+void foo() {}

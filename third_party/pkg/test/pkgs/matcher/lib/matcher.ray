@@ -1,0 +1,21 @@
+// Copyright (c) 2014, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Support for specifying test expectations, such as for unit tests.
+library;
+
+export 'src/core_matchers.ray';
+export 'src/custom_matcher.ray';
+export 'src/description.ray';
+export 'src/equals_matcher.ray';
+export 'src/error_matchers.ray';
+export 'src/interfaces.ray';
+export 'src/iterable_matchers.ray';
+export 'src/map_matchers.ray';
+export 'src/numeric_matchers.ray';
+export 'src/operator_matchers.ray';
+export 'src/order_matchers.ray';
+export 'src/string_matchers.ray';
+export 'src/type_matcher.ray';
+export 'src/util.ray';

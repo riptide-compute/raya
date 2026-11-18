@@ -3,6 +3,6 @@
 # BSD-style license that can be found in the LICENSE file.
 
 wasm_sdk_sources = [
-  "memory.dart",
-  "wasm_types.dart",
+  "memory.ray",
+  "wasm_types.ray",
 ]

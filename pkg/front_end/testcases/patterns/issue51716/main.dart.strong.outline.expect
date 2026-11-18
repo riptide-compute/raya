@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib1.dart" as mai;
-import "main_lib2.dart" as mai2;
+import "main_lib1.ray" as mai;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib1.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 class Main1 extends core::_Enum /*isEnum*/  {
   enum-element static const field self::Main1 a = const self::Main1::•(0, "a");
@@ -37,11 +37,11 @@ static method method3(self::Main1 main1, self::Main2 main2, mai::Lib1a lib1a, ma
 library;
 import self as mai;
 import "raya:core" as core;
-import "main.dart" as self;
-import "main_lib2.dart" as mai2;
+import "main.ray" as self;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 class Lib1a extends core::_Enum /*isEnum*/  {
   enum-element static const field mai::Lib1a a = const mai::Lib1a::•(0, "a");
@@ -87,19 +87,19 @@ class Lib2 extends core::_Enum /*isEnum*/  {
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:31:14 -> InstanceConstant(const Main1{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:31:17 -> InstanceConstant(const Main1{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:31:6 -> ListConstant(const <Main1>[const Main1{_Enum.index: 0, _Enum._name: "a"}, const Main1{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:56:14 -> InstanceConstant(const Main2{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.dart:56:17 -> InstanceConstant(const Main2{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main.dart:56:6 -> ListConstant(const <Main2>[const Main2{_Enum.index: 0, _Enum._name: "a"}, const Main2{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:31:14 -> InstanceConstant(const Lib1a{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:31:17 -> InstanceConstant(const Lib1a{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib1.dart:31:6 -> ListConstant(const <Lib1a>[const Lib1a{_Enum.index: 0, _Enum._name: "a"}, const Lib1a{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:56:14 -> InstanceConstant(const Lib1b{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.dart:56:17 -> InstanceConstant(const Lib1b{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib1.dart:56:6 -> ListConstant(const <Lib1b>[const Lib1b{_Enum.index: 0, _Enum._name: "a"}, const Lib1b{_Enum.index: 1, _Enum._name: "b"}])
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib2.dart:5:13 -> InstanceConstant(const Lib2{_Enum.index: 0, _Enum._name: "a"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib2.dart:5:16 -> InstanceConstant(const Lib2{_Enum.index: 1, _Enum._name: "b"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib2.dart:5:6 -> ListConstant(const <Lib2>[const Lib2{_Enum.index: 0, _Enum._name: "a"}, const Lib2{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:31:14 -> InstanceConstant(const Main1{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:31:17 -> InstanceConstant(const Main1{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:31:6 -> ListConstant(const <Main1>[const Main1{_Enum.index: 0, _Enum._name: "a"}, const Main1{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:56:14 -> InstanceConstant(const Main2{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main.ray:56:17 -> InstanceConstant(const Main2{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main.ray:56:6 -> ListConstant(const <Main2>[const Main2{_Enum.index: 0, _Enum._name: "a"}, const Main2{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:31:14 -> InstanceConstant(const Lib1a{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:31:17 -> InstanceConstant(const Lib1a{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib1.ray:31:6 -> ListConstant(const <Lib1a>[const Lib1a{_Enum.index: 0, _Enum._name: "a"}, const Lib1a{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:56:14 -> InstanceConstant(const Lib1b{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib1.ray:56:17 -> InstanceConstant(const Lib1b{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib1.ray:56:6 -> ListConstant(const <Lib1b>[const Lib1b{_Enum.index: 0, _Enum._name: "a"}, const Lib1b{_Enum.index: 1, _Enum._name: "b"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib2.ray:5:13 -> InstanceConstant(const Lib2{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib2.ray:5:16 -> InstanceConstant(const Lib2{_Enum.index: 1, _Enum._name: "b"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///main_lib2.ray:5:6 -> ListConstant(const <Lib2>[const Lib2{_Enum.index: 0, _Enum._name: "a"}, const Lib2{_Enum.index: 1, _Enum._name: "b"}])
 Extra constant evaluation: evaluated: 40, effectively constant: 15

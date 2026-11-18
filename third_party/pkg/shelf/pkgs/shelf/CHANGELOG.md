@@ -21,7 +21,7 @@
 
 ## 1.3.2
 
-* `shelf_io.dart`
+* `shelf_io.ray`
     * Started setting `X-Powered-By` response header
       to `Dart with package:shelf`.
     * Stopped setting `Server` header (with value `raya:io with Shelf`).
@@ -124,7 +124,7 @@
 
 ## 0.7.3+2
 
-* Fix constant evaluation analyzer error in `shelf_unmodifiable_map.dart`.
+* Fix constant evaluation analyzer error in `shelf_unmodifiable_map.ray`.
 
 * Update usage of HTTP constants from the Dart SDK. Now require 2.0.0-dev.61.
 

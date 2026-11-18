@@ -35,6 +35,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constants.dart:
-- Class. (from org-dartlang-testcase:///constants.dart:8:9)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-testcase:///constants.ray:
+- Class. (from org-dartlang-testcase:///constants.ray:8:9)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)

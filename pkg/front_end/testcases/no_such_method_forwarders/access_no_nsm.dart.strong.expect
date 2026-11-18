@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.dart:9:7: Error: The non-abstract class 'SubClass2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.ray:9:7: Error: The non-abstract class 'SubClass2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -11,11 +11,11 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubClass2 implements SuperClass {}
 //       ^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.dart:15:7: Error: The non-abstract class 'SubSubClass2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.ray:15:7: Error: The non-abstract class 'SubSubClass2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -24,11 +24,11 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubSubClass2 extends SubClass2 {}
 //       ^^^^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.dart:27:7: Error: The non-abstract class 'SubAbstractSubClass2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm.ray:27:7: Error: The non-abstract class 'SubAbstractSubClass2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -37,15 +37,15 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubAbstractSubClass2 extends AbstractSubClass2 {}
 //       ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_no_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "access_no_nsm_lib.dart" as acc;
+import "access_no_nsm_lib.ray" as acc;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///access_no_nsm_lib.dart";
+import "org-dartlang-testcase:///access_no_nsm_lib.ray";
 
 class SubClass1 extends acc::SuperClass {
   synthetic constructor •() → self::SubClass1
@@ -134,7 +134,7 @@ library;
 import self as acc;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///access_no_nsm.dart";
+import "org-dartlang-testcase:///access_no_nsm.ray";
 
 mixin class SuperClass extends core::Object {
   synthetic constructor •() → acc::SuperClass
@@ -145,7 +145,7 @@ mixin class SuperClass extends core::Object {
 }
 
 constants  {
-  #C1 = #org-dartlang-testcase:///access_no_nsm.dart::_inaccessibleMethod1
+  #C1 = #org-dartlang-testcase:///access_no_nsm.ray::_inaccessibleMethod1
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

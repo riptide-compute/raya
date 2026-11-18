@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/crashes/crash_02/main.dart:5:15: Error: Type 'E' not found.
+// pkg/front_end/testcases/general/crashes/crash_02/main.ray:5:15: Error: Type 'E' not found.
 // mixin A on D, E {}
 //               ^
 //
-// pkg/front_end/testcases/general/crashes/crash_02/main.dart:7:7: Error: 'C' doesn't implement '_A&D&E' so it can't be used with 'A'.
-//  - 'C' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.dart'.
-//  - 'D with E' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.dart'.
-//  - 'A' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.dart'.
+// pkg/front_end/testcases/general/crashes/crash_02/main.ray:7:7: Error: 'C' doesn't implement '_A&D&E' so it can't be used with 'A'.
+//  - 'C' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.ray'.
+//  - 'D with E' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.ray'.
+//  - 'A' is from 'pkg/front_end/testcases/general/crashes/crash_02/main.ray'.
 // class B extends C with A {}
 //       ^
 //

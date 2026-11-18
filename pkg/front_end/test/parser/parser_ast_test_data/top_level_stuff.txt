@@ -3,12 +3,12 @@
 
 library top_level_stuff;
 
-import "top_level_stuff_helper.dart";
-export "top_level_stuff_helper.dart";
-import "top_level_stuff_helper.dart" show a, b, c hide d, e, f show foo;
-export "top_level_stuff_helper.dart" show a, b, c hide d, e, f show foo;
+import "top_level_stuff_helper.ray";
+export "top_level_stuff_helper.ray";
+import "top_level_stuff_helper.ray" show a, b, c hide d, e, f show foo;
+export "top_level_stuff_helper.ray" show a, b, c hide d, e, f show foo;
 
-part 'top_level_stuff_helper.dart';
+part 'top_level_stuff_helper.ray';
 
 @metadataOneOnThisOne("bla")
 @metadataTwoOnThisOne

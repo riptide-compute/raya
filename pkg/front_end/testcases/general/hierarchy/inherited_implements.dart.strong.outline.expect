@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:34:7: Error: The non-abstract class 'ClassImplements' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:34:7: Error: The non-abstract class 'ClassImplements' is missing implementations for these members:
 //  - Interface2.extendedMethod
 //  - Interface2.mixedInMethod
 //  - Mixin.mixedInMethod
@@ -15,107 +15,107 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassImplements implements Interface2 {}
 //       ^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:19:7: Context: 'Interface2.extendedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:19:7: Context: 'Interface2.extendedMethod' is defined here.
 //   int extendedMethod();
 //       ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:20:7: Context: 'Interface2.mixedInMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:20:7: Context: 'Interface2.mixedInMethod' is defined here.
 //   int mixedInMethod();
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:10:7: Context: 'Mixin.mixedInMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:10:7: Context: 'Mixin.mixedInMethod' is defined here.
 //   num mixedInMethod() => 0;
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:10:7: Context: 'Super with Mixin.mixedInMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:10:7: Context: 'Super with Mixin.mixedInMethod' is defined here.
 //   num mixedInMethod() => 0;
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:6:7: Context: 'Super.extendedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:6:7: Context: 'Super.extendedMethod' is defined here.
 //   num extendedMethod() => 0;
 //       ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:23:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassExtends' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:23:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassExtends' does not conform to its interface.
 // class ClassExtends extends Super with Mixin implements Interface1 {}
 //       ^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:23:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.mixedInMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:23:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.mixedInMethod'.
 // Change to a subtype of 'int'.
 // class ClassExtends extends Super with Mixin implements Interface1 {}
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:15:7: Context: This is the overridden method ('mixedInMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:15:7: Context: This is the overridden method ('mixedInMethod').
 //   int mixedInMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:23:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassExtends' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:23:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassExtends' does not conform to its interface.
 // class ClassExtends extends Super with Mixin implements Interface1 {}
 //       ^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.extendedMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.extendedMethod'.
 // Change to a subtype of 'int'.
 //   num extendedMethod() => 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:14:7: Context: This is the overridden method ('extendedMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:14:7: Context: This is the overridden method ('extendedMethod').
 //   int extendedMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:25:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassExtendsWithNoSuchMethod' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:25:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassExtendsWithNoSuchMethod' does not conform to its interface.
 // class ClassExtendsWithNoSuchMethod extends Super
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:25:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.mixedInMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:25:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.mixedInMethod'.
 // Change to a subtype of 'int'.
 // class ClassExtendsWithNoSuchMethod extends Super
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:15:7: Context: This is the overridden method ('mixedInMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:15:7: Context: This is the overridden method ('mixedInMethod').
 //   int mixedInMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:25:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassExtendsWithNoSuchMethod' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:25:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassExtendsWithNoSuchMethod' does not conform to its interface.
 // class ClassExtendsWithNoSuchMethod extends Super
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.extendedMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'Interface1.extendedMethod'.
 // Change to a subtype of 'int'.
 //   num extendedMethod() => 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:14:7: Context: This is the overridden method ('extendedMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:14:7: Context: This is the overridden method ('extendedMethod').
 //   int extendedMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:43:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassDeclaresExtends' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:43:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassDeclaresExtends' does not conform to its interface.
 // class ClassDeclaresExtends extends Super with Mixin {
 //       ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtends.extendedMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtends.extendedMethod'.
 // Change to a subtype of 'int'.
 //   num extendedMethod() => 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:44:7: Context: This is the overridden method ('extendedMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:44:7: Context: This is the overridden method ('extendedMethod').
 //   int extendedMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:43:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassDeclaresExtends' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:43:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassDeclaresExtends' does not conform to its interface.
 // class ClassDeclaresExtends extends Super with Mixin {
 //       ^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:43:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtends.mixedInMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:43:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtends.mixedInMethod'.
 // Change to a subtype of 'int'.
 // class ClassDeclaresExtends extends Super with Mixin {
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:45:7: Context: This is the overridden method ('mixedInMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:45:7: Context: This is the overridden method ('mixedInMethod').
 //   int mixedInMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:48:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassDeclaresExtendsWithNoSuchMethod' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:48:7: Error: The implementation of 'extendedMethod' in the non-abstract class 'ClassDeclaresExtendsWithNoSuchMethod' does not conform to its interface.
 // class ClassDeclaresExtendsWithNoSuchMethod extends Super with Mixin {
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtendsWithNoSuchMethod.extendedMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:6:7: Context: The return type of the method 'Super.extendedMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtendsWithNoSuchMethod.extendedMethod'.
 // Change to a subtype of 'int'.
 //   num extendedMethod() => 0;
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:54:7: Context: This is the overridden method ('extendedMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:54:7: Context: This is the overridden method ('extendedMethod').
 //   int extendedMethod();
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:48:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassDeclaresExtendsWithNoSuchMethod' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:48:7: Error: The implementation of 'mixedInMethod' in the non-abstract class 'ClassDeclaresExtendsWithNoSuchMethod' does not conform to its interface.
 // class ClassDeclaresExtendsWithNoSuchMethod extends Super with Mixin {
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:48:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtendsWithNoSuchMethod.mixedInMethod'.
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:48:7: Context: The return type of the method 'Super with Mixin.mixedInMethod' is 'num', which does not match the return type, 'int', of the overridden method, 'ClassDeclaresExtendsWithNoSuchMethod.mixedInMethod'.
 // Change to a subtype of 'int'.
 // class ClassDeclaresExtendsWithNoSuchMethod extends Super with Mixin {
 //       ^
-// pkg/front_end/testcases/general/hierarchy/inherited_implements.dart:55:7: Context: This is the overridden method ('mixedInMethod').
+// pkg/front_end/testcases/general/hierarchy/inherited_implements.ray:55:7: Context: This is the overridden method ('mixedInMethod').
 //   int mixedInMethod();
 //       ^
 //
@@ -240,24 +240,24 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.dart:28:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.dart:37:4 -> InstanceConstant(const _Override{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> SymbolConstant(#extendedMethod)
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> SymbolConstant(#mixedInMethod)
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.dart:36:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.dart:49:4 -> InstanceConstant(const _Override{})
-Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.dart:59:4 -> InstanceConstant(const _Override{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.dart:64:7 -> SymbolConstant(#extendedMethod)
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:64:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:64:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.dart:64:7 -> MapConstant(const <Symbol, dynamic>{})
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.dart:65:7 -> SymbolConstant(#mixedInMethod)
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:65:7 -> ListConstant(const <Type>[])
-Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.dart:65:7 -> ListConstant(const <dynamic>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.dart:65:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.ray:28:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.ray:37:4 -> InstanceConstant(const _Override{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> SymbolConstant(#extendedMethod)
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> SymbolConstant(#mixedInMethod)
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.ray:36:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.ray:49:4 -> InstanceConstant(const _Override{})
+Evaluated: StaticGet @ org-dartlang-testcase:///inherited_implements.ray:59:4 -> InstanceConstant(const _Override{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.ray:64:7 -> SymbolConstant(#extendedMethod)
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:64:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:64:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.ray:64:7 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///inherited_implements.ray:65:7 -> SymbolConstant(#mixedInMethod)
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:65:7 -> ListConstant(const <Type>[])
+Evaluated: ListLiteral @ org-dartlang-testcase:///inherited_implements.ray:65:7 -> ListConstant(const <dynamic>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///inherited_implements.ray:65:7 -> MapConstant(const <Symbol, dynamic>{})
 Extra constant evaluation: evaluated: 50, effectively constant: 20

@@ -18,8 +18,8 @@ static method main() → void
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.dart:7:14 -> InstanceConstant(const Color{_Enum.index: 0, _Enum._name: "red"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.dart:7:19 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.dart:7:25 -> InstanceConstant(const Color{_Enum.index: 2, _Enum._name: "green"})
-Evaluated: ListLiteral @ org-dartlang-testcase:///feature_disabled.dart:7:6 -> ListConstant(const <Color>[const Color{_Enum.index: 0, _Enum._name: "red"}, const Color{_Enum.index: 1, _Enum._name: "blue"}, const Color{_Enum.index: 2, _Enum._name: "green"}])
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.ray:7:14 -> InstanceConstant(const Color{_Enum.index: 0, _Enum._name: "red"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.ray:7:19 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "blue"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///feature_disabled.ray:7:25 -> InstanceConstant(const Color{_Enum.index: 2, _Enum._name: "green"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///feature_disabled.ray:7:6 -> ListConstant(const <Color>[const Color{_Enum.index: 0, _Enum._name: "red"}, const Color{_Enum.index: 1, _Enum._name: "blue"}, const Color{_Enum.index: 2, _Enum._name: "green"}])
 Extra constant evaluation: evaluated: 9, effectively constant: 4

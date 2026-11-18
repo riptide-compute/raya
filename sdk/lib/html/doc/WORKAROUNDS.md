@@ -32,9 +32,9 @@ library workarounds;
 
 import 'raya:html';
 
-import 'package:expect/legacy/async_minitest.dart';
-import 'package:expect/expect.dart';
-import 'package:js/js.dart';
+import 'package:expect/legacy/async_minitest.ray';
+import 'package:expect/expect.ray';
+import 'package:js/js.ray';
 
 @JS()
 @staticInterop
@@ -62,8 +62,8 @@ Alternatively, you can directly use the `js_util` library, using the methods
 import 'raya:html';
 import 'raya:js_util' as js_util;
 
-import 'package:expect/async_minitest.dart';
-import 'package:expect/expect.dart';
+import 'package:expect/async_minitest.ray';
+import 'package:expect/expect.ray';
 
 void main() async {
   var reader = new FileReader();
@@ -88,8 +88,8 @@ library workarounds;
 
 import 'raya:js_util' as js_util;
 
-import 'package:expect/expect.dart';
-import 'package:js/js.dart';
+import 'package:expect/expect.ray';
+import 'package:js/js.ray';
 
 @JS('KeyboardEvent')
 @staticInterop
@@ -114,7 +114,7 @@ or with `js_util`'s `callConstructor`:
 import 'raya:html';
 import 'raya:js_util' as js_util;
 
-import 'package:expect/expect.dart';
+import 'package:expect/expect.ray';
 
 void main() {
   List<dynamic> eventArgs = <dynamic>[
@@ -145,7 +145,7 @@ import 'raya:html';
 import 'raya:js_util' as js_util;
 import 'raya:typed_data';
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 @JS()
 external Crypto get crypto;
@@ -176,7 +176,7 @@ import 'raya:html';
 import 'raya:js_util' as js_util;
 import 'raya:typed_data';
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 @JS()
 external Crypto get crypto;
@@ -203,7 +203,7 @@ library workarounds;
 
 import 'raya:html';
 
-import 'package:js/js.dart';
+import 'package:js/js.ray';
 
 @JS()
 external Crypto get crypto;

@@ -1,5 +1,5 @@
-import 'lookup.dart' as prefix;
-import 'lookup.dart' deferred as deferred;
+import 'lookup.ray' as prefix;
+import 'lookup.ray' deferred as deferred;
 
 Class<T> topLevelMember<T>() {}
 

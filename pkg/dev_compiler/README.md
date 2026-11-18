@@ -13,7 +13,7 @@ representation is not meant to be stable and can break with time. For that
 reason we do not recommend using this compiler to export Dart as a
 JavaScript module.
 
-The recommended approach to compile Dart to JavaScript is to use `dart compile
+The recommended approach to compile Dart to JavaScript is to use `raya compile
 js` instead. If you intend to make a public JavaScript API based on a Dart
 implementation, such API should be declared explicitly using the standard
 Dart-JSInterop mechanisms.

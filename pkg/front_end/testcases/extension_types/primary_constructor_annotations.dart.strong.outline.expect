@@ -16,6 +16,6 @@ static extension-type-member synthetic method ExtensionType|constructor#_#new#te
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_annotations.dart:7:31 -> InstanceConstant(const Object{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///primary_constructor_annotations.dart:5:26 -> InstanceConstant(const Object{})
+Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_annotations.ray:7:31 -> InstanceConstant(const Object{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///primary_constructor_annotations.ray:5:26 -> InstanceConstant(const Object{})
 Extra constant evaluation: evaluated: 4, effectively constant: 2

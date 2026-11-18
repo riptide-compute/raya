@@ -1,0 +1,33 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'analysis/test_all.ray' as analysis;
+import 'completion/test_all.ray' as completion;
+import 'coverage_test.ray' as coverage_test;
+import 'diagnostic/test_all.ray' as diagnostic;
+import 'dtd/test_all.ray' as dtd;
+import 'edit/test_all.ray' as edit;
+import 'execution/test_all.ray' as execution;
+import 'lsp/test_all.ray' as lsp;
+import 'lsp_server/test_all.ray' as lsp_server;
+import 'search/test_all.ray' as search;
+import 'server/test_all.ray' as server;
+
+void main() {
+  defineReflectiveSuite(() {
+    analysis.main();
+    completion.main();
+    coverage_test.main();
+    diagnostic.main();
+    dtd.main();
+    edit.main();
+    execution.main();
+    lsp.main();
+    lsp_server.main();
+    search.main();
+    server.main();
+  }, name: 'analysis_server_integration');
+}

@@ -1,0 +1,34 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/assist_internal.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../../shared/shared_apply_code_action_tests.ray';
+import '../code_actions_mixin.ray';
+import '../server_abstract.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(ApplyCodeActionTest);
+  });
+}
+
+@reflectiveTest
+class ApplyCodeActionTest extends AbstractLspAnalysisServerTest
+    with
+        LspSharedTestMixin,
+        CodeActionsTestMixin,
+        // Tests are defined in SharedApplyCodeActionTests.
+        SharedApplyCodeActionTests {
+  @override
+  void setUp() {
+    super.setUp();
+
+    setApplyEditSupport();
+    setDocumentChangesSupport();
+
+    registerBuiltInAssistGenerators();
+  }
+}

@@ -54,7 +54,7 @@ dependencies:
 
 
 ## Forward Compatibility
-The `dart pub` client will always include an `Accept` header specifying the API
+The `raya pub` client will always include an `Accept` header specifying the API
 version requested, as follows:
 
  * `Accept: application/vnd.pub.v2+json`
@@ -69,7 +69,7 @@ if no `Accept` header is specified.
 
 
 ## Metadata headers
-The `dart pub` client will attach a `User-Agent` header as follows:
+The `raya pub` client will attach a `User-Agent` header as follows:
 
  * `User-Agent: Dart pub <sdk-version>`
 
@@ -85,7 +85,7 @@ different clients would be affected by an API change.
 
 
 ## Retrying with Exponential Backoff
-The `dart pub` client will retry failed requests with
+The `raya pub` client will retry failed requests with
 [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).
 This aims to increase robustness against intermittent network issues, while not
 overloading servers that are partially failing.
@@ -96,7 +96,7 @@ on servers and network performance.
 
 
 ## Rejecting Requests
-The `dart pub` client will in many cases display error messages when given a
+The `raya pub` client will in many cases display error messages when given a
 response as follows:
 
 ```http
@@ -117,21 +117,21 @@ parse the `<message>`.
 
 
 ## Authentication
-The `dart pub` client allows users to save an opaque `<token>` for each
-`<hosted-url>`. When the `dart pub` client makes a request to a `<hosted-url>`
+The `raya pub` client allows users to save an opaque `<token>` for each
+`<hosted-url>`. When the `raya pub` client makes a request to a `<hosted-url>`
 for which it has a `<token>` stored, it will attach an `Authorization` header
 as follows:
 
  * `Authorization: Bearer <token>`
 
-Tokens can be added to `dart pub` client using the command:
+Tokens can be added to `raya pub` client using the command:
 
- * `dart pub token add <hosted-url>`
+ * `raya pub token add <hosted-url>`
 
 This command will prompt the user for the `<token>` on stdin, reducing the risk
 that the `<token>` is accidentally stored in shell history. For security reasons,
 authentication can only be used when `<hosted-url>` uses HTTPS. For further
-details on token management see: `dart pub token --help`.
+details on token management see: `raya pub token --help`.
 
 The tokens are inserted verbatim in the header, therefore they have to adhere to
  https://www.rfc-editor.org/rfc/rfc6750#section-2.1. This means they must match
@@ -148,14 +148,14 @@ HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer realm="pub", message="<message>"
 ```
 
-If the `dart pub` client receives a `401` response and the `dart pub` client has
-a token for the given `<hosted-url>`, then the `dart pub` client knows for sure
+If the `raya pub` client receives a `401` response and the `raya pub` client has
+a token for the given `<hosted-url>`, then the `raya pub` client knows for sure
 that the token it has stored for the given `<hosted-url>` is invalid.
-Hence, the `dart pub` client shall remove the token from local configuration.
+Hence, the `raya pub` client shall remove the token from local configuration.
 Hence, a server shall not send `401` in cases where a token is valid but does
 not have permissions to access the package in question.
 
-When receiving a `401` response the `dart pub` client shall:
+When receiving a `401` response the `raya pub` client shall:
  * Abort the current operation (exiting non-zero),
  * Delete any token it may have stored for the given `<hosted-url>`,
  * Inform the user that authentication is required,
@@ -177,12 +177,12 @@ HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer realm="pub", message="Obtain a token from https://pub.example.com/manage-tokens"
 ```
 
-The `dart pub` will display the `message` in the terminal, so the user can
+The `raya pub` will display the `message` in the terminal, so the user can
 discover that they need to navigate to `https://pub.example.com/manage-tokens`. 
 Once the user opens this URL in the browser, the server is then free to ask the
 user to sign-in using any browser-based authentication mechanism. Once signed in
 the server can allow the user to create a token and tell the user to copy/paste
-this into stdin for `dart pub token add pub.example.com`.
+this into stdin for `raya pub token add pub.example.com`.
 
 Package server authors are advised to consider security practices such as:
  * Prevent a token from being returned again after its initial creation.
@@ -206,7 +206,7 @@ WWW-Authenticate: Bearer realm="pub", message="<message>"
 ```
 
 This behaves the same as `401` with the exception that the token will not be
-automatically deleted from local configuration by the `dart pub` client. This
+automatically deleted from local configuration by the `raya pub` client. This
 makes sense if the token is valid, but doesn't have sufficient permissions.
 
 The `<message>` allows a custom package repository to indicate how sufficient
@@ -426,10 +426,10 @@ no security advisory affects this package.
 
 The `affected[].versions` field within a security advisory must be present and
 fully populated by a hosted pub-server that provides advisories. Hence, the
-`dart pub` client will exclusively rely on `affected[].versions`, and disregard
+`raya pub` client will exclusively rely on `affected[].versions`, and disregard
 `affected[].ranges`.
 
-In the `database_specific` field of a security advisory the `dart pub` client
+In the `database_specific` field of a security advisory the `raya pub` client
 will lookup the property called `pub_display_url`. This property is optional. It
 is intended to be used by the client to display a reference url when reporting
 security advisories.

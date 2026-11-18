@@ -1,6 +1,6 @@
 ## 3.1.7-wip
 
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 
 ## 3.1.6
 
@@ -28,7 +28,7 @@
 
 ## 3.1.1
 
-* Transfers the package source from https://github.com/google/platform.dart to
+* Transfers the package source from https://github.com/google/platform.ray to
   https://github.com/flutter/packages.
 
 ## 3.1.0

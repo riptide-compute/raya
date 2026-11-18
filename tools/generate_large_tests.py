@@ -31,9 +31,9 @@ def checked_in_sdk_executable():
 
 
 def generate_test(file, tools_dir, tests_dir):
-    # Create each xyz_test.dart as the output of xyz_generator.dart.
+    # Create each xyz_test.ray as the output of xyz_generator.dart.
     gen_file = os.path.join(tests_dir, file)
-    test_file = gen_file.replace('_generator.dart', '_test.dart')
+    test_file = gen_file.replace('_generator.ray', '_test.ray')
     process = subprocess.run([
         checked_in_sdk_executable(),
         '--packages=%s' % os.path.join(tools_dir, 'empty_package_config.json'),
@@ -57,13 +57,13 @@ def generate_tests(tools_dir, tests_dir):
     # Remove all previously existing tests in case the corresponding generator
     # is deleted or renamed.
     for file in os.listdir(tests_dir):
-        if file.endswith('_test.dart'):
+        if file.endswith('_test.ray'):
             os.remove(os.path.join(tests_dir, file))
 
     # Run all the generators concurrently
     generator_threads = []
     for file in os.listdir(tests_dir):
-        if not file.endswith('_generator.dart'):
+        if not file.endswith('_generator.ray'):
             continue
 
         generator_threads.append(

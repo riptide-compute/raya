@@ -2,63 +2,63 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:10:14: Error: Constructors can't have type parameters.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:10:14: Error: Constructors can't have type parameters.
 // Try removing the type parameters.
 //   FooBad1.bar<T>(T theFoo) : foo = theFoo as int;
 //              ^^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:14:14: Error: Constructors can't have type parameters.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:14:14: Error: Constructors can't have type parameters.
 // Try removing the type parameters.
 //   FooBad2.bar<T2>(T1 theFoo1, T2 theFoo2) : foo = (theFoo1 as int) + (theFoo2 as int);
 //              ^^^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:18:14: Error: Constructors can't have type parameters.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:18:14: Error: Constructors can't have type parameters.
 // Try removing the type parameters.
 //   FooBad3.bar<T2, T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //              ^^^^^^^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:22:14: Error: Constructors can't have type parameters.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:22:14: Error: Constructors can't have type parameters.
 // Try removing the type parameters.
 //   FooBad4.bar<T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //              ^^^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:10:18: Error: Type 'T' not found.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:10:18: Error: Type 'T' not found.
 //   FooBad1.bar<T>(T theFoo) : foo = theFoo as int;
 //                  ^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:14:31: Error: Type 'T2' not found.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:14:31: Error: Type 'T2' not found.
 //   FooBad2.bar<T2>(T1 theFoo1, T2 theFoo2) : foo = (theFoo1 as int) + (theFoo2 as int);
 //                               ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:18:35: Error: Type 'T2' not found.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:18:35: Error: Type 'T2' not found.
 //   FooBad3.bar<T2, T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                   ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:18:47: Error: Type 'T3' not found.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:18:47: Error: Type 'T3' not found.
 //   FooBad3.bar<T2, T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                               ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:22:43: Error: Type 'T3' not found.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:22:43: Error: Type 'T3' not found.
 //   FooBad4.bar<T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                           ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:10:18: Error: 'T' isn't a type.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:10:18: Error: 'T' isn't a type.
 //   FooBad1.bar<T>(T theFoo) : foo = theFoo as int;
 //                  ^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:14:31: Error: 'T2' isn't a type.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:14:31: Error: 'T2' isn't a type.
 //   FooBad2.bar<T2>(T1 theFoo1, T2 theFoo2) : foo = (theFoo1 as int) + (theFoo2 as int);
 //                               ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:18:35: Error: 'T2' isn't a type.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:18:35: Error: 'T2' isn't a type.
 //   FooBad3.bar<T2, T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                   ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:18:47: Error: 'T3' isn't a type.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:18:47: Error: 'T3' isn't a type.
 //   FooBad3.bar<T2, T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                               ^^
 //
-// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.dart:22:43: Error: 'T3' isn't a type.
+// pkg/front_end/testcases/regress/annotation_on_type_parameter_name_extension_type_constructor.ray:22:43: Error: 'T3' isn't a type.
 //   FooBad4.bar<T3>(T1 theFoo1, T2 theFoo2, T3 theFoo3) : foo = (theFoo1 as int) + (theFoo2 as int) + (theFoo3 as int);
 //                                           ^^
 //

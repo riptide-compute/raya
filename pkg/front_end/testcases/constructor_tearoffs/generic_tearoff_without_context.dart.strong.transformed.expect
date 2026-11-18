@@ -2,32 +2,32 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:18:23: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:18:23: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 // testFooExtraArgs() => A<int, String>.foo; // Error.
 //                       ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:19:23: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:19:23: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 // testNewExtraArgs() => A<int, String>.new; // Error.
 //                       ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:20:23: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:20:23: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 // testBarExtraArgs() => A<int, String>.bar; // Error.
 //                       ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:30:22: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:30:22: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 //   var fooExtraArgs = A<int, String>.foo; // Error.
 //                      ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:31:22: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:31:22: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 //   var newExtraArgs = A<int, String>.new; // Error.
 //                      ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:32:22: Error: Too many type arguments: 1 allowed, but 2 found.
+// pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:32:22: Error: Too many type arguments: 1 allowed, but 2 found.
 // Try removing the extra type arguments.
 //   var barExtraArgs = A<int, String>.bar; // Error.
 //                      ^
@@ -56,17 +56,17 @@ static method testBar() → dynamic
 static method testBarArgs() → dynamic
   return #C6;
 static method testFooExtraArgs() → dynamic
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:18:23: Error: Too many type arguments: 1 allowed, but 2 found.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:18:23: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
 testFooExtraArgs() => A<int, String>.foo; // Error.
                       ^";
 static method testNewExtraArgs() → dynamic
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:19:23: Error: Too many type arguments: 1 allowed, but 2 found.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:19:23: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
 testNewExtraArgs() => A<int, String>.new; // Error.
                       ^";
 static method testBarExtraArgs() → dynamic
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:20:23: Error: Too many type arguments: 1 allowed, but 2 found.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:20:23: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
 testBarExtraArgs() => A<int, String>.bar; // Error.
                       ^";
@@ -77,15 +77,15 @@ static method method() → dynamic {
   () → self::A<core::int> newArgs = #C4;
   <X extends core::Object? = dynamic>() → self::A<X%> bar = #C5;
   () → self::A<core::int> barArgs = #C6;
-  invalid-type fooExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:30:22: Error: Too many type arguments: 1 allowed, but 2 found.
+  invalid-type fooExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:30:22: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
   var fooExtraArgs = A<int, String>.foo; // Error.
                      ^";
-  invalid-type newExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:31:22: Error: Too many type arguments: 1 allowed, but 2 found.
+  invalid-type newExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:31:22: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
   var newExtraArgs = A<int, String>.new; // Error.
                      ^";
-  invalid-type barExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.dart:32:22: Error: Too many type arguments: 1 allowed, but 2 found.
+  invalid-type barExtraArgs = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/generic_tearoff_without_context.ray:32:22: Error: Too many type arguments: 1 allowed, but 2 found.
 Try removing the extra type arguments.
   var barExtraArgs = A<int, String>.bar; // Error.
                      ^";

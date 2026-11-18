@@ -1,0 +1,292 @@
+// Copyright (c) 2026, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/fix.ray';
+import 'package:analyzer_plugin/utilities/fixes/fixes.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'fix_processor.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(SimplifyDirectivePathBulkTest);
+    defineReflectiveTests(SimplifyDirectivePathTest);
+  });
+}
+
+@reflectiveTest
+class SimplifyDirectivePathBulkTest extends BulkFixProcessorTest {
+  @override
+  String get lintCode => 'simple_directive_paths';
+
+  Future<void> test_bulk() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/test.ray');
+
+    await resolveTestCode('''
+export './a.ray';
+export './b.ray';
+''');
+    await assertHasFix('''
+export 'a.ray';
+export 'b.ray';
+''');
+  }
+}
+
+@reflectiveTest
+class SimplifyDirectivePathTest extends FixProcessorLintTest {
+  @override
+  FixKind get kind => DartFixKind.simplifyDirectivePath;
+
+  @override
+  String get lintCode => 'simple_directive_paths';
+
+  Future<void> test_absolute_backtracking() async {
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export '/src/../a.ray';
+''');
+
+    await assertHasFix(
+      '''
+export '/a.ray';
+''',
+      filter: (error) =>
+          error.diagnosticCode.lowerCaseName == 'simple_directive_paths',
+    );
+  }
+
+  Future<void> test_absolute_unnormalized() async {
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export '/./a.ray';
+''');
+
+    await assertHasFix(
+      '''
+export '/a.ray';
+''',
+      filter: (error) =>
+          error.diagnosticCode.lowerCaseName == 'simple_directive_paths',
+    );
+  }
+
+  Future<void> test_adjacentStrings() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export './' 'a.ray';
+''');
+
+    await assertHasFix('''
+export 'a.ray';
+''');
+  }
+
+  Future<void> test_conditional() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/test.ray');
+    await resolveTestCode('''
+export 'a.ray' if (raya.library.io) './b.ray';
+''');
+
+    await assertHasFix('''
+export 'a.ray' if (raya.library.io) 'b.ray';
+''');
+  }
+
+  Future<void> test_escape() async {
+    newFile('$testPackageLibPath/A.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export '%41.ray';
+''');
+
+    await assertHasFix('''
+export 'A.ray';
+''');
+  }
+
+  Future<void> test_export_nonMinimal() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export './a.ray';
+''');
+
+    await assertHasFix('''
+export 'a.ray';
+''');
+  }
+
+  Future<void> test_export_nonMinimal_backtracking() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/src/b.ray');
+    await resolveTestCode('''
+export '../src/../a.ray';
+''');
+
+    await assertHasFix('''
+export '../a.ray';
+''');
+  }
+
+  Future<void> test_export_nonMinimal_sameDirectory() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export './a.ray';
+''');
+
+    await assertHasFix('''
+export 'a.ray';
+''');
+  }
+
+  Future<void> test_export_package_nonMinimal() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export 'package:test/./a.ray';
+''');
+
+    await assertHasFix('''
+export 'package:test/a.ray';
+''');
+  }
+
+  Future<void> test_fragment() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export 'a.dart#frag';
+''');
+
+    await assertHasFix(
+      '''
+export 'a.ray';
+''',
+      filter: (error) =>
+          error.diagnosticCode.lowerCaseName == 'simple_directive_paths',
+    );
+  }
+
+  Future<void> test_import_nonMinimal() async {
+    newFile('$testPackageLibPath/a.ray', 'class A {}');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+import './a.ray';
+A? a;
+''');
+
+    await assertHasFix('''
+import 'a.ray';
+A? a;
+''');
+  }
+
+  Future<void> test_in_part_relative_nonMinimal() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/src/lib.ray', "part 'part.ray';");
+    testFilePath = convertPath('$testPackageLibPath/src/part.ray');
+    await resolveTestCode(r'''
+part of 'lib.ray';
+export './../a.ray';
+''');
+
+    await assertHasFix(r'''
+part of 'lib.ray';
+export '../a.ray';
+''');
+  }
+
+  Future<void> test_inTest_relative_nonMinimal() async {
+    newFile('$testPackageRootPath/test/a.ray', 'class A {}');
+    testFilePath = convertPath('$testPackageRootPath/test/b.ray');
+    await resolveTestCode('''
+import './a.ray';
+A? a;
+''');
+
+    await assertHasFix('''
+import 'a.ray';
+A? a;
+''');
+  }
+
+  Future<void> test_package_backtracking() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export 'package:test/src/../a.ray';
+''');
+
+    await assertHasFix('''
+export 'package:test/a.ray';
+''');
+  }
+
+  Future<void> test_part() async {
+    newFile('$testPackageLibPath/a.ray', 'part of "test.ray";');
+    testFilePath = convertPath('$testPackageLibPath/test.ray');
+    await resolveTestCode('''
+part './a.ray';
+''');
+
+    await assertHasFix('''
+part 'a.ray';
+''');
+  }
+
+  Future<void> test_partOf() async {
+    newFile('$testPackageLibPath/test.ray', 'part "a.ray";');
+    testFilePath = convertPath('$testPackageLibPath/a.ray');
+    await resolveTestCode('''
+part of './test.ray';
+''');
+
+    await assertHasFix('''
+part of 'test.ray';
+''');
+  }
+
+  Future<void> test_query() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export 'a.dart?key=val';
+''');
+
+    await assertHasFix('''
+export 'a.ray';
+''');
+  }
+
+  Future<void> test_raw_string() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export r'./a.ray';
+''');
+
+    await assertHasFix('''
+export r'a.ray';
+''');
+  }
+
+  Future<void> test_triple_quotes() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    testFilePath = convertPath('$testPackageLibPath/b.ray');
+    await resolveTestCode('''
+export \'\'\'./a.ray\'\'\';
+''');
+
+    await assertHasFix('''
+export \'\'\'a.ray\'\'\';
+''');
+  }
+}

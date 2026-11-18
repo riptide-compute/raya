@@ -7,6 +7,6 @@
 for i in $(git log --oneline | grep -- '\[vm/fuzzer\]' | awk '{print $1}')
 do
   echo $i
-  git show $i:runtime/tools/dartfuzz/dartfuzz.dart | grep 'const String version = ' | awk '{print $NF}'
+  git show $i:runtime/tools/dartfuzz/dartfuzz.ray | grep 'const String version = ' | awk '{print $NF}'
 done
 

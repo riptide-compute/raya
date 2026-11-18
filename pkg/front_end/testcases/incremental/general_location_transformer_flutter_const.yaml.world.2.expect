@@ -1,5 +1,5 @@
 main = <No Member>;
-library from "package:flutter/src/widgets/framework.dart" as fra {
+library from "package:flutter/src/widgets/framework.ray" as fra {
 
   abstract class Bar extends dart.core::Object /*hasConstConstructor*/  {
     const constructor •() → fra::Bar
@@ -14,9 +14,9 @@ library from "package:flutter/src/widgets/framework.dart" as fra {
       ;
   }
 }
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 
-  import "package:flutter/src/widgets/framework.dart";
+  import "package:flutter/src/widgets/framework.ray";
 
   class Foo extends fra::Widget /*hasConstConstructor*/  {
     const constructor _({dart.developer::CreationLocation? $creationLocationd_0dea112b090073317d4 = #C2}) → foo::Foo
@@ -73,16 +73,16 @@ library from "org-dartlang-test:///foo.dart" as foo {
       return new foo::Boz::_($creationLocationd_0dea112b090073317d4: #C37);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
 }
 constants  {
   #C1 = "track-creation-locations"
   #C2 = null
   #C3 = dart.core::pragma {name:#C1, options:#C2}
-  #C4 = "org-dartlang-test:///foo.dart"
+  #C4 = "org-dartlang-test:///foo.ray"
   #C5 = 4.0
   #C6 = 26.0
   #C7 = "Foo"
@@ -120,16 +120,16 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///foo.dart:
-- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
-- Foo._ (from org-dartlang-test:///foo.dart:6:9)
-- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:6:9)
-- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.dart:2:9)
-- Baz.__ (from org-dartlang-test:///foo.dart:20:9)
-- Boz._ (from org-dartlang-test:///foo.dart:32:9)
+org-dartlang-test:///foo.ray:
+- CreationLocation._ (from org-dartlang-sdk:///lib/developer/creation_tracking.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
+- Foo._ (from org-dartlang-test:///foo.ray:6:9)
+- Widget. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:6:9)
+- Bar. (from org-dartlang-test:///flutter/lib/src/widgets/framework.ray:2:9)
+- Baz.__ (from org-dartlang-test:///foo.ray:20:9)
+- Boz._ (from org-dartlang-test:///foo.ray:32:9)
 
-org-dartlang-test:///flutter/lib/src/widgets/framework.dart:
-- pragma._ (from org-dartlang-sdk:///lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///lib/core/object.dart)
+org-dartlang-test:///flutter/lib/src/widgets/framework.ray:
+- pragma._ (from org-dartlang-sdk:///lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///lib/core/object.ray)
 

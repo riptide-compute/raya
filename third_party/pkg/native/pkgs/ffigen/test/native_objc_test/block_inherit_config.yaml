@@ -1,7 +1,7 @@
 name: BlockInheritTestObjCLibrary
 description: 'Tests inheritance rules for blocks.'
 language: objc
-output: 'block_inherit_test_bindings.dart'
+output: 'block_inherit_test_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

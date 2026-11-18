@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static method test1(dynamic stringList) → dynamic
   ;

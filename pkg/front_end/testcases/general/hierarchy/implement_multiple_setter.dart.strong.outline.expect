@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:21:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:21:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - ConcreteClass.declareAbstractImplementMultipleSetter=
 //  - Interface1.implementMultipleSetter=
 //  - Interface2.implementMultipleSetter=
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass implements Interface1, Interface2 {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:24:12: Context: 'ConcreteClass.declareAbstractImplementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:24:12: Context: 'ConcreteClass.declareAbstractImplementMultipleSetter=' is defined here.
 //   void set declareAbstractImplementMultipleSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:6:12: Context: 'Interface1.implementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:6:12: Context: 'Interface1.implementMultipleSetter=' is defined here.
 //   void set implementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:14:12: Context: 'Interface2.implementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:14:12: Context: 'Interface2.implementMultipleSetter=' is defined here.
 //   void set implementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:33:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:33:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - AbstractClass.declareAbstractImplementMultipleSetter=
 //  - Interface1.declareAbstractImplementMultipleSetter=
 //  - Interface1.implementMultipleSetter=
@@ -36,19 +36,19 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:30:12: Context: 'AbstractClass.declareAbstractImplementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:30:12: Context: 'AbstractClass.declareAbstractImplementMultipleSetter=' is defined here.
 //   void set declareAbstractImplementMultipleSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:10:12: Context: 'Interface1.declareAbstractImplementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:10:12: Context: 'Interface1.declareAbstractImplementMultipleSetter=' is defined here.
 //   void set declareAbstractImplementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:6:12: Context: 'Interface1.implementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:6:12: Context: 'Interface1.implementMultipleSetter=' is defined here.
 //   void set implementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:18:12: Context: 'Interface2.declareAbstractImplementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:18:12: Context: 'Interface2.declareAbstractImplementMultipleSetter=' is defined here.
 //   void set declareAbstractImplementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.dart:14:12: Context: 'Interface2.implementMultipleSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/implement_multiple_setter.ray:14:12: Context: 'Interface2.implementMultipleSetter=' is defined here.
 //   void set implementMultipleSetter(int i) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
 //

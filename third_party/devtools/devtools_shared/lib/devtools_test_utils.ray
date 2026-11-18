@@ -1,0 +1,10 @@
+// Copyright 2022 The Flutter Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file or at https://developers.google.com/open-source/licenses/bsd.
+
+export 'src/test/chrome.ray';
+export 'src/test/chrome_driver.ray';
+export 'src/test/cli_test_driver.ray';
+export 'src/test/integration_test_runner.ray';
+export 'src/test/io_utils.ray';
+export 'src/test/test_utils.ray';

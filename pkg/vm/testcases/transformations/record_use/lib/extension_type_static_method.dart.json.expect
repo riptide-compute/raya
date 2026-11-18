@@ -20,7 +20,7 @@
           "name": "staticMethod"
         }
       ],
-      "uri": "package:record_use_test/extension_type_static_method.dart"
+      "uri": "package:record_use_test/extension_type_static_method.ray"
     }
   ],
   "loading_units": [

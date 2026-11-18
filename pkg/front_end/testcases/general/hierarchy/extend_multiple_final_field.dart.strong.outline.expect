@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:37:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedField
 //  - Interface1.extendedAbstractImplementedMultipleField
 //  - Interface2.extendedAbstractImplementedMultipleField
@@ -16,26 +16,26 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:22:13: Context: 'Interface1.extendedAbstractImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:22:13: Context: 'Interface1.extendedAbstractImplementedField' is defined here.
 //   final int extendedAbstractImplementedField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:26:13: Context: 'Interface1.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:26:13: Context: 'Interface1.extendedAbstractImplementedMultipleField' is defined here.
 //   final int extendedAbstractImplementedMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:32:13: Context: 'Interface2.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:32:13: Context: 'Interface2.extendedAbstractImplementedMultipleField' is defined here.
 //   final int extendedAbstractImplementedMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:8:22: Context: 'Super.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:8:22: Context: 'Super.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:12:22: Context: 'Super.extendedAbstractImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:12:22: Context: 'Super.extendedAbstractImplementedField' is defined here.
 //   abstract final int extendedAbstractImplementedField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:16:22: Context: 'Super.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:16:22: Context: 'Super.extendedAbstractImplementedMultipleField' is defined here.
 //   abstract final int extendedAbstractImplementedMultipleField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:39:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - Interface1.extendedAbstractImplementedField
 //  - Interface1.extendedAbstractImplementedMultipleField
 //  - Interface2.extendedAbstractImplementedMultipleField
@@ -49,22 +49,22 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends Super implements Interface1, Interface2 {}
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:22:13: Context: 'Interface1.extendedAbstractImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:22:13: Context: 'Interface1.extendedAbstractImplementedField' is defined here.
 //   final int extendedAbstractImplementedField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:26:13: Context: 'Interface1.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:26:13: Context: 'Interface1.extendedAbstractImplementedMultipleField' is defined here.
 //   final int extendedAbstractImplementedMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:32:13: Context: 'Interface2.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:32:13: Context: 'Interface2.extendedAbstractImplementedMultipleField' is defined here.
 //   final int extendedAbstractImplementedMultipleField = 0;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:8:22: Context: 'Super.extendedAbstractField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:8:22: Context: 'Super.extendedAbstractField' is defined here.
 //   abstract final int extendedAbstractField;
 //                      ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:12:22: Context: 'Super.extendedAbstractImplementedField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:12:22: Context: 'Super.extendedAbstractImplementedField' is defined here.
 //   abstract final int extendedAbstractImplementedField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.dart:16:22: Context: 'Super.extendedAbstractImplementedMultipleField' is defined here.
+// pkg/front_end/testcases/general/hierarchy/extend_multiple_final_field.ray:16:22: Context: 'Super.extendedAbstractImplementedMultipleField' is defined here.
 //   abstract final int extendedAbstractImplementedMultipleField;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

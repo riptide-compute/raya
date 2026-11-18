@@ -1,6 +1,6 @@
 files:
-  - keyword_named_formal_parameter.dart
-  - keyword_named_formal_parameter_prime.dart
+  - keyword_named_formal_parameter.ray
+  - keyword_named_formal_parameter_prime.ray
 filters:
   - ignoreListenerArguments
 ignored:

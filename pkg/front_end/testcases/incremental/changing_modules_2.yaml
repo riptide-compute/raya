@@ -8,7 +8,7 @@
 type: newworld
 modules:
   example_1:
-    example_1/a.dart: |
+    example_1/a.ray: |
       a() {}
       var example = true;
     example_1/.dart_tool/package_config.json: |
@@ -22,7 +22,7 @@ modules:
         ]
       }
   example_2:
-    example_2/a.dart: |
+    example_2/a.ray: |
       a() {}
       var example = true;
     example_2/.dart_tool/package_config.json: |
@@ -36,8 +36,8 @@ modules:
         ]
       }
   foo:
-    foo/foo.dart: |
-      export "package:example/a.dart";
+    foo/foo.ray: |
+      export "package:example/a.ray";
       var foo = true;
     foo/.dart_tool/package_config.json: |
       {
@@ -54,11 +54,11 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import "package:foo/foo.dart";
+      main.ray: |
+        import "package:foo/foo.ray";
         main() {
           print("hello");
           a();
@@ -82,19 +82,19 @@ worlds:
       - example_1
     expectedLibraryCount: 3
     neededDillLibraries:
-      - package:foo/foo.dart
-      - package:example/a.dart
+      - package:foo/foo.ray
+      - package:example/a.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Field foo
-      package:example/a.dart:
+      package:example/a.ray:
         - Procedure a
         - Field example
     advancedInvalidation: modulesToLoad
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     sources:
@@ -117,14 +117,14 @@ worlds:
       - example_2
     expectedLibraryCount: 3
     neededDillLibraries:
-      - package:foo/foo.dart
-      - package:example/a.dart
+      - package:foo/foo.ray
+      - package:example/a.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Field foo
-      package:example/a.dart:
+      package:example/a.ray:
         - Procedure a
         - Field example
     advancedInvalidation: modulesToLoad

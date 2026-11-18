@@ -1,0 +1,54 @@
+// Copyright (c) 2022, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'class_member_test.ray' as class_member;
+import 'class_test.ray' as class_;
+import 'closure_test.ray' as closure;
+import 'constructor_test.ray' as constructor_;
+import 'declaring_parameter_test.ray' as declaring_parameter;
+import 'documentation_test.ray' as documentation;
+import 'enum_test.ray' as enum_;
+import 'extension_member_test.ray' as extension_member;
+import 'imported_reference_test.ray' as imported_reference;
+import 'label_test.ray' as label;
+import 'library_member_test.ray' as library_member;
+import 'library_prefix_test.ray' as library_prefix;
+import 'library_test.ray' as library_;
+import 'local_library_test.ray' as local_library;
+import 'local_reference_test.ray' as local_reference;
+import 'pattern_variable_test.ray' as pattern_variable;
+import 'record_type_test.ray' as record_type;
+import 'type_member_test.ray' as type_member;
+import 'uri_test.ray' as uri;
+import 'variable_name_test.ray' as variable_name;
+import 'wildcard_variables_test.ray' as wildcard_variables;
+
+/// Tests suggestions produced for various kinds of declarations.
+void main() {
+  defineReflectiveSuite(() {
+    class_member.main();
+    class_.main();
+    closure.main();
+    constructor_.main();
+    declaring_parameter.main();
+    documentation.main();
+    enum_.main();
+    extension_member.main();
+    imported_reference.main();
+    label.main();
+    library_member.main();
+    library_prefix.main();
+    library_.main();
+    local_library.main();
+    local_reference.main();
+    pattern_variable.main();
+    record_type.main();
+    type_member.main();
+    uri.main();
+    variable_name.main();
+    wildcard_variables.main();
+  });
+}

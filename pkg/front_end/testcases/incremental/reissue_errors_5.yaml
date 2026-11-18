@@ -8,7 +8,7 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
       .dart_tool/package_config.json: |
         {
@@ -20,40 +20,40 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        import "package:mypackage/a.dart" as a;
+      main.ray: |
+        import "package:mypackage/a.ray" as a;
 
         main() {
           a.main();
         }
-      mypackage/a.dart: |
-        import "package:mypackage/b.dart";
+      mypackage/a.ray: |
+        import "package:mypackage/b.ray";
 
         main() {
           foo();
         }
-      mypackage/b.dart: |
+      mypackage/b.ray: |
         foo() {
           bar();
         }
     expectedLibraryCount: 3
     errors: true
 
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     expectedLibraryCount: 3
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - package:mypackage/a.dart
+      - package:mypackage/a.ray
     sources:
-      mypackage/a.dart: |
-        import "package:mypackage/b.dart";
+      mypackage/a.ray: |
+        import "package:mypackage/b.ray";
 
         main() {
           foo();
@@ -63,13 +63,13 @@ worlds:
     errors: true
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - package:mypackage/a.dart
+      - package:mypackage/a.ray
     sources:
-      mypackage/a.dart: |
+      mypackage/a.ray: |
         main() {
           foo();
           foo();

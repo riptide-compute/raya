@@ -2,28 +2,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue54267a.dart:8:3: Error: Expected an identifier, but got 'final'.
+// pkg/front_end/testcases/general/issue54267a.ray:8:3: Error: Expected an identifier, but got 'final'.
 // Try inserting an identifier before 'final'.
 //   final int value;
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/issue54267a.dart:8:3: Error: Expected '}' before this.
+// pkg/front_end/testcases/general/issue54267a.ray:8:3: Error: Expected '}' before this.
 //   final int value;
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/issue54267a.dart:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+// pkg/front_end/testcases/general/issue54267a.ray:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 // Try removing the extra positional arguments.
 //   a(0),
 //    ^
-// pkg/front_end/testcases/general/issue54267a.dart:5:6: Context: The class 'A' has a constructor that takes no arguments.
+// pkg/front_end/testcases/general/issue54267a.ray:5:6: Context: The class 'A' has a constructor that takes no arguments.
 // enum A {
 //      ^
 //
-// pkg/front_end/testcases/general/issue54267a.dart:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+// pkg/front_end/testcases/general/issue54267a.ray:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 // Try removing the extra positional arguments.
 //   b(1),
 //    ^
-// pkg/front_end/testcases/general/issue54267a.dart:5:6: Context: The class 'A' has a constructor that takes no arguments.
+// pkg/front_end/testcases/general/issue54267a.ray:5:6: Context: The class 'A' has a constructor that takes no arguments.
 // enum A {
 //      ^
 //
@@ -31,15 +31,15 @@ import self as self;
 import "raya:core" as core;
 
 class A extends core::_Enum /*isEnum*/  {
-  enum-element static const field invalid-type a = invalid-expression "pkg/front_end/testcases/general/issue54267a.dart:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+  enum-element static const field invalid-type a = invalid-expression "pkg/front_end/testcases/general/issue54267a.ray:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 Try removing the extra positional arguments.
   a(0),
    ^";
-  enum-element static const field invalid-type b = invalid-expression "pkg/front_end/testcases/general/issue54267a.dart:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+  enum-element static const field invalid-type b = invalid-expression "pkg/front_end/testcases/general/issue54267a.ray:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 Try removing the extra positional arguments.
   b(1),
    ^";
-  static const field core::List<self::A> values = invalid-expression "pkg/front_end/testcases/general/issue54267a.dart:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+  static const field core::List<self::A> values = invalid-expression "pkg/front_end/testcases/general/issue54267a.ray:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 Try removing the extra positional arguments.
   a(0),
    ^";
@@ -55,7 +55,7 @@ static method fn(self::A a) → core::int
     #L1:
     switch(a) /* isExplicitlyExhaustive, self::A */ {
       #L2:
-      case invalid-expression "pkg/front_end/testcases/general/issue54267a.dart:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+      case invalid-expression "pkg/front_end/testcases/general/issue54267a.ray:6:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 Try removing the extra positional arguments.
   a(0),
    ^":
@@ -64,7 +64,7 @@ Try removing the extra positional arguments.
           break #L1;
         }
       #L3:
-      case invalid-expression "pkg/front_end/testcases/general/issue54267a.dart:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
+      case invalid-expression "pkg/front_end/testcases/general/issue54267a.ray:7:4: Error: Too many positional arguments: 2 allowed, but 3 found.
 Try removing the extra positional arguments.
   b(1),
    ^":

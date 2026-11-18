@@ -1,2 +1,2 @@
-spec=pkg/compiler/test/closure/closure_test.dart
-prod=pkg/compiler/test/closure/closure_test.dart
+spec=pkg/compiler/test/closure/closure_test.ray
+prod=pkg/compiler/test/closure/closure_test.ray

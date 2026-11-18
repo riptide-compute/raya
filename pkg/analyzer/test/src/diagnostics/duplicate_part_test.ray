@@ -1,0 +1,76 @@
+// Copyright (c) 2019, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(DuplicatePartTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class DuplicatePartTest extends PubPackageResolutionTest {
+  test_library_sameSource() async {
+    newFile('$testPackageLibPath/part.ray', r'''
+part of 'test.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part 'part.ray';
+part 'foo/../part.ray';
+//   ^^^^^^^^^^^^^^^^^^
+// [diag.duplicatePart] The library already contains a part with the URI 'package:test/part.ray'.
+''');
+  }
+
+  test_library_sameUri() async {
+    newFile('$testPackageLibPath/part.ray', r'''
+part of 'test.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part 'part.ray';
+part 'part.ray';
+//   ^^^^^^^^^^^
+// [diag.duplicatePart] The library already contains a part with the URI 'package:test/part.ray'.
+''');
+  }
+
+  test_no_duplicates() async {
+    newFile('$testPackageLibPath/part1.ray', '''
+part of 'test.ray';
+''');
+
+    newFile('$testPackageLibPath/part2.ray', '''
+part of 'test.ray';
+''');
+
+    await resolveTestCodeWithDiagnostics(r'''
+part 'part1.ray';
+part 'part2.ray';
+''');
+  }
+
+  test_part_includesSelf() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+part 'b.ray';
+//   ^^^^^^^^
+// [diag.duplicatePart] The library already contains a part with the URI 'package:test/b.ray'.
+''',
+    });
+  }
+}

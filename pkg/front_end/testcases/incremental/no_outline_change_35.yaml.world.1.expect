@@ -1,5 +1,5 @@
 main = main::main;
-library from "org-dartlang-test:///lib.dart" as lib {
+library from "org-dartlang-test:///lib.ray" as lib {
 
   import "raya:ffi";
 
@@ -52,9 +52,9 @@ library from "org-dartlang-test:///lib.dart" as lib {
       return #C21.{dart.core::List::[]}(dart.ffi::_abi()){(dart.core::int) → dart.core::int};
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib.dart";
+  import "org-dartlang-test:///lib.ray";
 
   static method main() → dynamic {
     lib::Coordinate coordinate = lib::Coordinate::allocate(42.0, 42.0, null);
@@ -89,7 +89,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-test:///lib.dart:
-- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-test:///lib.ray:
+- Double. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
 

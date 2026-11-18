@@ -198,7 +198,7 @@ of code.
 - Everything else can be safely ignored. Its purpose is to simply let you know
   what FFIgen is doing.
 - The verbosity of the logs can be changed by adding a flag with
-  the log level, e.g. `dart run ffigen --verbose <level>`.
+  the log level, e.g. `raya run ffigen --verbose <level>`.
   Level options are `[all, fine, info (default), warning, severe]`.
   The `all` and `fine` will print a ton of logs are meant for debugging
   purposes only.

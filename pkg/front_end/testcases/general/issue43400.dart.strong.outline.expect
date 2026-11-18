@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue43400.dart:8:18: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/issue43400.ray:8:18: Error: Type variables can't be used in static members.
 //   static Generic<A> field = null;
 //                  ^
 //

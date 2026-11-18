@@ -2,14 +2,14 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue41495.dart:14:6: Error: Property 'c1' cannot be accessed on 'A?' because it is potentially null.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.dart'.
+// pkg/front_end/testcases/nnbd/issue41495.ray:14:6: Error: Property 'c1' cannot be accessed on 'A?' because it is potentially null.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.ray'.
 // Try accessing using ?. instead.
 //   a1.c1;
 //      ^^
 //
-// pkg/front_end/testcases/nnbd/issue41495.dart:15:6: Error: Property 'test' cannot be accessed on 'A?' because it is potentially null.
-//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.dart'.
+// pkg/front_end/testcases/nnbd/issue41495.ray:15:6: Error: Property 'test' cannot be accessed on 'A?' because it is potentially null.
+//  - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.ray'.
 // Try accessing using ?. instead.
 //   a1.test;
 //      ^^^^
@@ -28,13 +28,13 @@ class A extends core::Object {
 static method main() → dynamic {}
 static method errors() → dynamic {
   self::A? a1 = new self::A::•() as self::A?;
-  invalid-expression "pkg/front_end/testcases/nnbd/issue41495.dart:14:6: Error: Property 'c1' cannot be accessed on 'A?' because it is potentially null.
- - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.dart'.
+  invalid-expression "pkg/front_end/testcases/nnbd/issue41495.ray:14:6: Error: Property 'c1' cannot be accessed on 'A?' because it is potentially null.
+ - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.ray'.
 Try accessing using ?. instead.
   a1.c1;
      ^^" in a1.{self::A::c1}{<nullable>}.{core::int};
-  invalid-expression "pkg/front_end/testcases/nnbd/issue41495.dart:15:6: Error: Property 'test' cannot be accessed on 'A?' because it is potentially null.
- - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.dart'.
+  invalid-expression "pkg/front_end/testcases/nnbd/issue41495.ray:15:6: Error: Property 'test' cannot be accessed on 'A?' because it is potentially null.
+ - 'A' is from 'pkg/front_end/testcases/nnbd/issue41495.ray'.
 Try accessing using ?. instead.
   a1.test;
      ^^^^" in a1.{self::A::test}{<nullable>}.{() → core::int};

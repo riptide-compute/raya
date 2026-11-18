@@ -1,0 +1,23 @@
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+
+final widgetsMediaQueryLibrary = MockLibraryUnit(
+  'lib/src/widgets/media_query.ray',
+  r'''
+class MediaQuery extends InheritedWidget {
+  final MediaQueryData data;
+
+  const MediaQuery({
+    super.key,
+    required this.data,
+    required super.child,
+  });
+
+  static MediaQueryData of(BuildContext context) =>
+      throw UnimplementedError();
+}
+
+class MediaQueryData {
+  const MediaQueryData();
+}
+''',
+);

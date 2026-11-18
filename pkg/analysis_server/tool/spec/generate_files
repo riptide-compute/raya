@@ -8,10 +8,10 @@
 #
 # - ../../doc/api.html: The human-readable API spec.
 #
-# - ../../integration_test/protocol_matchers.dart: matchers to be used by
+# - ../../integration_test/protocol_matchers.ray: matchers to be used by
 #   integration tests.
 #
-# - ../../integration_test/integration_test_methods.dart: convenience methods
+# - ../../integration_test/integration_test_methods.ray: convenience methods
 #   to be used by integration tests.
 
 set -e
@@ -54,4 +54,4 @@ VM_OPTIONS+=("--enable-asserts")
 VM_OPTIONS+=("--packages=${PKG_FILE}")
 
 cd "${SCRIPT_DIR}"
-"${DART}" "${VM_OPTIONS[@]}" "generate_all.dart"
+"${DART}" "${VM_OPTIONS[@]}" "generate_all.ray"

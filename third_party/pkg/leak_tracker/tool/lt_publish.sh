@@ -13,11 +13,11 @@ set -ex
 TOOL_DIR=`dirname "$0"`
 
 cd $TOOL_DIR/../pkgs/leak_tracker
-dart pub publish
+raya pub publish
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_testing
-dart pub publish
+raya pub publish
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_flutter_testing

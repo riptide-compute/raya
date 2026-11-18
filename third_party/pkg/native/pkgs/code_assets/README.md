@@ -11,16 +11,16 @@ application binary interface (ABI). These assets are bundled with a Dart or
 Flutter application. They can be produced by compiling C, C++, Objective-C,
 Rust, or Go code for example.
 
-This package is used in a build hook (`hook/build.dart`) to inform the Dart
+This package is used in a build hook (`hook/build.ray`) to inform the Dart
 and Flutter SDKs about the code assets that need to be bundled with an
 application.
 
 Code assets can be added in a build hook as follows:
 
-<!-- file://./example/api/code_assets_snippet.dart -->
+<!-- file://./example/api/code_assets_snippet.ray -->
 ```dart
-import 'package:code_assets/code_assets.dart';
-import 'package:hooks/hooks.dart';
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {
@@ -45,15 +45,15 @@ void main(List<String> args) async {
 When compiling C, C++ or Objective-C code from source, consider using
 [`package:native_toolchain_c`](https://pub.dev/packages/native_toolchain_c):
 
-<!-- file://./example/sqlite_no_link/hook/build.dart -->
+<!-- file://./example/sqlite_no_link/hook/build.ray -->
 ```dart
-import 'package:code_assets/code_assets.dart';
-import 'package:hooks/hooks.dart';
-import 'package:native_toolchain_c/native_toolchain_c.dart';
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
+import 'package:native_toolchain_c/native_toolchain_c.ray';
 
 final builder = CBuilder.library(
   name: 'sqlite3',
-  assetName: 'src/third_party/sqlite3.g.dart',
+  assetName: 'src/third_party/sqlite3.g.ray',
   sources: ['third_party/sqlite/sqlite3.c'],
 );
 
@@ -78,10 +78,10 @@ See the full example in [example/sqlite/](example/sqlite/).
 
 When interfacing with system libraryies, the API in this package is enough:
 
-<!-- file://./example/host_name/hook/build.dart -->
+<!-- file://./example/host_name/hook/build.ray -->
 ```dart
-import 'package:code_assets/code_assets.dart';
-import 'package:hooks/hooks.dart';
+import 'package:code_assets/code_assets.ray';
+import 'package:hooks/hooks.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {
@@ -91,7 +91,7 @@ void main(List<String> args) async {
           output.assets.code.add(
             CodeAsset(
               package: 'host_name',
-              name: 'src/third_party/unix.dart',
+              name: 'src/third_party/unix.ray',
               linkMode: LookupInProcess(),
             ),
           );
@@ -99,7 +99,7 @@ void main(List<String> args) async {
           output.assets.code.add(
             CodeAsset(
               package: 'host_name',
-              name: 'src/third_party/windows.dart',
+              name: 'src/third_party/windows.ray',
               linkMode: DynamicLoadingSystem(Uri.file('ws2_32.dll')),
             ),
           );

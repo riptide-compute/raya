@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.dart:10:28: Error: Type argument 'String' doesn't conform to the bound 'int' of the type variable 'X' on 'C'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.ray:10:28: Error: Type argument 'String' doesn't conform to the bound 'int' of the type variable 'X' on 'C'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef B<X extends int> = C<String>;
 //                            ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.dart:11:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.ray:11:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef C<X extends int> = X;
 //           ^
 //
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.dart:9:28: Error: Type argument 'String' doesn't conform to the bound 'int' of the type variable 'X' on 'B'.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.ray:9:28: Error: Type argument 'String' doesn't conform to the bound 'int' of the type variable 'X' on 'B'.
 // Try changing type arguments so that they conform to the bounds.
 // typedef A<X extends int> = B<String>;
 //                            ^
-// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.dart:10:11: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/nonfunction_type_aliases/aliased_checks_in_typedef.ray:10:11: Context: This is the type variable whose bound isn't conformed to.
 // typedef B<X extends int> = C<String>;
 //           ^
 //
@@ -28,15 +28,15 @@ static method foo() → dynamic
   ;
 static method main() → dynamic
   ;
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#A#fromCharCodes#tearOff<unrelated X extends core::int>(core::Iterable<core::int> charCodes, [has-declared-initializer core::int start, core::int? end]) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#A#fromCharCodes#tearOff<unrelated X extends core::int>(core::Iterable<core::int> charCodes, [has-declared-initializer core::int start, core::int? end]) → core::String
   return core::String::fromCharCodes(charCodes, start, end);
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#A#fromCharCode#tearOff<unrelated X extends core::int>(core::int charCode) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#A#fromCharCode#tearOff<unrelated X extends core::int>(core::int charCode) → core::String
   return core::String::fromCharCode(charCode);
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#A#fromEnvironment#tearOff<unrelated X extends core::int>(core::String name, {has-declared-initializer core::String defaultValue}) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#A#fromEnvironment#tearOff<unrelated X extends core::int>(core::String name, {has-declared-initializer core::String defaultValue}) → core::String
   return core::String::fromEnvironment(name, defaultValue: defaultValue);
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#B#fromCharCodes#tearOff<unrelated X extends core::int>(core::Iterable<core::int> charCodes, [has-declared-initializer core::int start, core::int? end]) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#B#fromCharCodes#tearOff<unrelated X extends core::int>(core::Iterable<core::int> charCodes, [has-declared-initializer core::int start, core::int? end]) → core::String
   return core::String::fromCharCodes(charCodes, start, end);
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#B#fromCharCode#tearOff<unrelated X extends core::int>(core::int charCode) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#B#fromCharCode#tearOff<unrelated X extends core::int>(core::int charCode) → core::String
   return core::String::fromCharCode(charCode);
-static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.dart */ _#B#fromEnvironment#tearOff<unrelated X extends core::int>(core::String name, {has-declared-initializer core::String defaultValue}) → core::String
+static synthetic method /* from org-dartlang-sdk:///sdk/lib/_internal/vm/lib/string_patch.ray */ _#B#fromEnvironment#tearOff<unrelated X extends core::int>(core::String name, {has-declared-initializer core::String defaultValue}) → core::String
   return core::String::fromEnvironment(name, defaultValue: defaultValue);

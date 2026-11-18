@@ -316,7 +316,7 @@ class DataHandler(webapp.RequestHandler):
             self.response.out.write(content)
         elif name == 'user.data':
             self.response.out.write(self.getUserData())
-        elif name == 'CannedData.dart':
+        elif name == 'CannedData.ray':
             self.canData()
         elif name == 'CannedData.zip':
             self.canDataZip()

@@ -3,7 +3,7 @@ import self as self;
 import "raya:ffi" as ffi;
 
 import "raya:ffi";
-import "package:ffi/ffi.dart";
+import "package:ffi/ffi.ray";
 
 final class StructInlineArray extends ffi::Struct {
   synthetic constructor •() → self::StructInlineArray
@@ -24,6 +24,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///ffi_struct_inline_array.dart:
-- _ArraySize. (from org-dartlang-sdk:///sdk/lib/ffi/ffi.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///ffi_struct_inline_array.ray:
+- _ArraySize. (from org-dartlang-sdk:///sdk/lib/ffi/ffi.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

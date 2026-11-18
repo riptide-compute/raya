@@ -37,10 +37,10 @@ jobs:
       - id: install
         name: Install dependencies
         run: |
-          dart pub get
+          raya pub get
           cd ios_test && flutter pub get
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
       - name: Analyze code
         run: flutter analyze --fatal-infos
@@ -63,9 +63,9 @@ jobs:
           sdk: ${{ matrix.sdk }}
       - id: install
         name: Install dependencies
-        run: dart pub get
+        run: raya pub get
       - name: Run tests
-        run: dart test --test-randomize-ordering-seed=random
+        run: raya test --test-randomize-ordering-seed=random
   ios:
     name: "iOS: Test"
     runs-on: macos-latest
@@ -95,4 +95,4 @@ jobs:
         run: |
           cd ios_test
           flutter pub get
-          flutter test integration_test/combined_test.dart --test-randomize-ordering-seed=random
+          flutter test integration_test/combined_test.ray --test-randomize-ordering-seed=random

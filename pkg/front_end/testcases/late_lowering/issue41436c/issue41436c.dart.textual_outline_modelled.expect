@@ -1,4 +1,4 @@
-import 'issue41436c_lib.dart';
+import 'issue41436c_lib.ray';
 
 class C extends B {}
 

@@ -27,7 +27,7 @@ To get logging output in real time, run `tail -f /tmp/dds.log`.
 From the `$DART_SDK_ROOT` directory, run:
 
 ```shell
- dart --packages=.dart_tool/package_config.json pkg/dds/test/path/to/your_test.dart
+ dart --packages=.dart_tool/package_config.json pkg/dds/test/path/to/your_test.ray
 ```
 
 ## Making changes to `package:dds` and `package:devtools_shared`

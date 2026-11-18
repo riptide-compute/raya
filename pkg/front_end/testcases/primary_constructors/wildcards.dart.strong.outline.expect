@@ -2,10 +2,10 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/wildcards.dart:9:33: Error: '_' is already declared in this scope.
+// pkg/front_end/testcases/primary_constructors/wildcards.ray:9:33: Error: '_' is already declared in this scope.
 // class C3(final int _, final int _); // Error
 //                                 ^
-// pkg/front_end/testcases/primary_constructors/wildcards.dart:9:20: Context: Previous declaration of '_'.
+// pkg/front_end/testcases/primary_constructors/wildcards.ray:9:20: Context: Previous declaration of '_'.
 // class C3(final int _, final int _); // Error
 //                    ^
 //

@@ -183,17 +183,17 @@ callable:
   # All public classes and members in `raya:core`.
   - library: 'raya:core'
 
-  # Only `foo` in `package:my_app/dyn_interface.dart`.
-  - library: 'package:my_app/dyn_interface.dart'
+  # Only `foo` in `package:my_app/dyn_interface.ray`.
+  - library: 'package:my_app/dyn_interface.ray'
     member: foo
 
-  # Only `DynInterface.bar` in `package:my_app/dyn_interface.dart`.
-  - library: 'package:my_app/dyn_interface.dart'
+  # Only `DynInterface.bar` in `package:my_app/dyn_interface.ray`.
+  - library: 'package:my_app/dyn_interface.ray'
     class: DynInterface
     member: 'bar'
 
-  # Only `EType.baz` in `package:my_app/dyn_interface.dart`.
-  - library: 'package:my_app/dyn_interface.dart'
+  # Only `EType.baz` in `package:my_app/dyn_interface.ray`.
+  - library: 'package:my_app/dyn_interface.ray'
     extension_type: Etype
     member: 'baz'
 
@@ -201,16 +201,16 @@ extendable:
   # All public classes in `raya:core`.
   - library: 'raya:core'
 
-  # `StatefulWidget` and `StatelessWidget` classes in `package:flutter/src/widgets/framework.dart`.
-  - library: 'package:flutter/src/widgets/framework.dart'
+  # `StatefulWidget` and `StatelessWidget` classes in `package:flutter/src/widgets/framework.ray`.
+  - library: 'package:flutter/src/widgets/framework.ray'
     class: ['StatefulWidget', 'StatelessWidget']
 
 can-be-overridden:
   # All public classes and members in `raya:core`.
   - library: 'raya:core'
 
-  # Only `StatelessWidget.build` in `package:flutter/src/widgets/framework.dart`.
-  - library: 'package:flutter/src/widgets/framework.dart'
+  # Only `StatelessWidget.build` in `package:flutter/src/widgets/framework.ray`.
+  - library: 'package:flutter/src/widgets/framework.ray'
     class: 'StatelessWidget'
     member: 'build'
 
@@ -218,7 +218,7 @@ can-be-used-as-type:
   # All public classes in `raya:core`.
   - library: 'raya:core'
 
-  # `MyClass` in `package:my_app/lib/my_app.dart`.
-  - library: 'package:my_app/lib/my_app.dart'
+  # `MyClass` in `package:my_app/lib/my_app.ray`.
+  - library: 'package:my_app/lib/my_app.ray'
     class: 'MyClass'
 ```

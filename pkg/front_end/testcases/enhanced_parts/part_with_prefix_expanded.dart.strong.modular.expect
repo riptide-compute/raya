@@ -2,92 +2,92 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:12:7: Error: Method not found: 'method2'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:12:7: Error: Method not found: 'method2'.
 //   foo.method2(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:13:7: Error: Method not found: 'method3'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:13:7: Error: Method not found: 'method3'.
 //   foo.method3(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:16:7: Error: Method not found: 'method2'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:16:7: Error: Method not found: 'method2'.
 //   bar.method2(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:17:7: Error: Method not found: 'method3'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:17:7: Error: Method not found: 'method3'.
 //   bar.method3(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:14:7: Error: Method not found: 'method3'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:14:7: Error: Method not found: 'method3'.
 //   foo.method3(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:17:7: Error: Method not found: 'method2'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:17:7: Error: Method not found: 'method2'.
 //   bar.method2(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:18:7: Error: Method not found: 'method3'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:18:7: Error: Method not found: 'method3'.
 //   bar.method3(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.dart:12:7: Error: Method not found: 'method3'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.ray:12:7: Error: Method not found: 'method3'.
 //   foo.method3(); // Error
 //       ^^^^^^^
 //
-// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.dart:15:7: Error: Method not found: 'method2'.
+// pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.ray:15:7: Error: Method not found: 'method2'.
 //   bar.method2(); // Error
 //       ^^^^^^^
 //
 import self as self;
-import "part_with_prefix_expanded_lib1.dart" as par;
-import "part_with_prefix_expanded_lib2.dart" as par2;
-import "part_with_prefix_expanded_lib3.dart" as par3;
+import "part_with_prefix_expanded_lib1.ray" as par;
+import "part_with_prefix_expanded_lib2.ray" as par2;
+import "part_with_prefix_expanded_lib3.ray" as par3;
 
-import "org-dartlang-testcase:///part_with_prefix_expanded_lib1.dart" as foo;
-import "org-dartlang-testcase:///part_with_prefix_expanded_lib1.dart" as bar;
-import "org-dartlang-testcase:///part_with_prefix_expanded_lib2.dart" as foo;
-import "org-dartlang-testcase:///part_with_prefix_expanded_lib3.dart" as bar;
+import "org-dartlang-testcase:///part_with_prefix_expanded_lib1.ray" as foo;
+import "org-dartlang-testcase:///part_with_prefix_expanded_lib1.ray" as bar;
+import "org-dartlang-testcase:///part_with_prefix_expanded_lib2.ray" as foo;
+import "org-dartlang-testcase:///part_with_prefix_expanded_lib3.ray" as bar;
 
-part part_with_prefix_expanded_part1.dart;
-part part_with_prefix_expanded_part2.dart;
+part part_with_prefix_expanded_part1.ray;
+part part_with_prefix_expanded_part2.ray;
 static method method1() → dynamic {
   par::method1();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:12:7: Error: Method not found: 'method2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:12:7: Error: Method not found: 'method2'.
   foo.method2(); // Error
       ^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:13:7: Error: Method not found: 'method3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:13:7: Error: Method not found: 'method3'.
   foo.method3(); // Error
       ^^^^^^^";
   par::method1();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:16:7: Error: Method not found: 'method2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:16:7: Error: Method not found: 'method2'.
   bar.method2(); // Error
       ^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.dart:17:7: Error: Method not found: 'method3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded.ray:17:7: Error: Method not found: 'method3'.
   bar.method3(); // Error
       ^^^^^^^";
 }
-static method /* from org-dartlang-testcase:///part_with_prefix_expanded_part1.dart */ method2() → dynamic {
+static method /* from org-dartlang-testcase:///part_with_prefix_expanded_part1.ray */ method2() → dynamic {
   par::method1();
   par2::method2();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:14:7: Error: Method not found: 'method3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:14:7: Error: Method not found: 'method3'.
   foo.method3(); // Error
       ^^^^^^^";
   par::method1();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:17:7: Error: Method not found: 'method2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:17:7: Error: Method not found: 'method2'.
   bar.method2(); // Error
       ^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.dart:18:7: Error: Method not found: 'method3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part1.ray:18:7: Error: Method not found: 'method3'.
   bar.method3(); // Error
       ^^^^^^^";
 }
-static method /* from org-dartlang-testcase:///part_with_prefix_expanded_part2.dart */ method3() → dynamic {
+static method /* from org-dartlang-testcase:///part_with_prefix_expanded_part2.ray */ method3() → dynamic {
   par::method1();
   par2::method2();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.dart:12:7: Error: Method not found: 'method3'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.ray:12:7: Error: Method not found: 'method3'.
   foo.method3(); // Error
       ^^^^^^^";
   par::method1();
-  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.dart:15:7: Error: Method not found: 'method2'.
+  invalid-expression "pkg/front_end/testcases/enhanced_parts/part_with_prefix_expanded_part2.ray:15:7: Error: Method not found: 'method2'.
   bar.method2(); // Error
       ^^^^^^^";
   par3::method3();

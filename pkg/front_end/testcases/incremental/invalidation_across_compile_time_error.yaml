@@ -12,40 +12,40 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("hello");
           b();
         }
-      b.dart: |
+      b.ray: |
         b() {
           print("hello from b");
         }
-      c.dart: |
+      c.ray: |
         c() {
           print("hello from c");
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     checkInvalidatedFiles: false
     invalidate:
-      - b.dart
-      - main.dart
+      - b.ray
+      - main.ray
     sources:
-      main.dart: |
-        import "b.dart";
-        import "nonexisting.dart";
+      main.ray: |
+        import "b.ray";
+        import "nonexisting.ray";
         main() {
           print("hello");
           b();
         }
-      b.dart: |
-        import "c.dart";
+      b.ray: |
+        import "c.ray";
         b() {
           print("hello from b");
           c();
@@ -53,15 +53,15 @@ worlds:
     errors: true
     expectedLibraryCount: 3
     advancedInvalidation: outlineChange
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     checkInvalidatedFiles: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           print("hello");
           b();

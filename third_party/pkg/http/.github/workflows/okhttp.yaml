@@ -41,7 +41,7 @@ jobs:
         run: flutter pub get
       - name: Check formatting
         if: always() && steps.install.outcome == 'success'
-        run: dart format --output=none --set-exit-if-changed .
+        run: raya format --output=none --set-exit-if-changed .
       - name: Analyze code
         if: always() && steps.install.outcome == 'success'
         run: flutter analyze --fatal-infos

@@ -1,0 +1,96 @@
+// Copyright (c) 2015, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer/analysis_rule/analysis_rule.ray';
+import 'package:analyzer/analysis_rule/rule_context.ray';
+import 'package:analyzer/analysis_rule/rule_visitor_registry.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer/dart/ast/token.ray';
+import 'package:analyzer/dart/ast/visitor.ray';
+import 'package:analyzer/error/error.ray';
+
+import '../analyzer.ray';
+import '../diagnostic.ray' as diag;
+import '../extensions.ray';
+import '../utils.ray';
+
+const _desc = r'Name types using UpperCamelCase.';
+
+class CamelCaseTypes extends AnalysisRule {
+  new() : super(name: LintNames.camel_case_types, description: _desc);
+
+  @override
+  DiagnosticCode get diagnosticCode => diag.camelCaseTypes;
+
+  @override
+  void registerNodeProcessors(
+    RuleVisitorRegistry registry,
+    RuleContext context,
+  ) {
+    var visitor = _Visitor(this);
+    registry.addGenericTypeAlias(this, visitor);
+    registry.addClassDeclaration(this, visitor);
+    registry.addClassTypeAlias(this, visitor);
+    registry.addFunctionTypeAlias(this, visitor);
+    registry.addEnumDeclaration(this, visitor);
+    registry.addExtensionTypeDeclaration(this, visitor);
+    registry.addMixinDeclaration(this, visitor);
+  }
+}
+
+class _Visitor extends SimpleAstVisitor<void> {
+  final AnalysisRule rule;
+
+  new(this.rule);
+
+  void check(Token name) {
+    var lexeme = name.lexeme;
+    if (!isCamelCase(lexeme)) {
+      rule.reportAtToken(name, arguments: [lexeme]);
+    }
+  }
+
+  @override
+  void visitClassDeclaration(ClassDeclaration node) {
+    if (node.isAugmentation) return;
+
+    check(node.namePart.typeName);
+  }
+
+  @override
+  void visitClassTypeAlias(ClassTypeAlias node) {
+    check(node.name);
+  }
+
+  @override
+  void visitEnumDeclaration(EnumDeclaration node) {
+    if (node.isAugmentation) return;
+
+    check(node.namePart.typeName);
+  }
+
+  @override
+  void visitExtensionTypeDeclaration(ExtensionTypeDeclaration node) {
+    if (node.isAugmentation) return;
+
+    check(node.namePart.typeName);
+  }
+
+  @override
+  void visitFunctionTypeAlias(FunctionTypeAlias node) {
+    check(node.name);
+  }
+
+  @override
+  void visitGenericTypeAlias(GenericTypeAlias node) {
+    check(node.name);
+  }
+
+  @override
+  void visitMixinDeclaration(MixinDeclaration node) {
+    if (node.isAugmentation) return;
+
+    check(node.name);
+  }
+}

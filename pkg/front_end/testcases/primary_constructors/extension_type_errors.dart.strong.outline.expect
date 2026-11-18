@@ -2,68 +2,68 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:5:24: Error: Representation fields can't have modifiers.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:5:24: Error: Representation fields can't have modifiers.
 // extension type ET0(var a); // Error
 //                        ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:7:29: Error: Representation fields can't have modifiers.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:7:29: Error: Representation fields can't have modifiers.
 // extension type ET1(var bool a); // Error
 //                             ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:9:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:9:19: Error: Each extension type should have exactly one representation field.
 // extension type ET2(final int a, int b); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:11:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:11:19: Error: Each extension type should have exactly one representation field.
 // extension type ET3(final int a, [bool? b]); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:13:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:13:19: Error: Each extension type should have exactly one representation field.
 // extension type ET4([final int it = 42, bool? b]); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:15:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:15:19: Error: Each extension type should have exactly one representation field.
 // extension type ET5(final int? a, {bool? b}); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:17:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:17:19: Error: Each extension type should have exactly one representation field.
 // extension type ET6({final int? a, bool? b}); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:19:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:19:19: Error: Each extension type should have exactly one representation field.
 // extension type ET7({final int a = 42, bool b = true}); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:21:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:21:19: Error: Each extension type should have exactly one representation field.
 // extension type ET8({required final int a, required int b}); // Error
 //                   ^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:23:20: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:23:20: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
 // Try removing 'covariant'.
 // extension type ET9(covariant int a); // Error
 //                    ^^^^^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:25:21: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:25:21: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 // extension type ET10(late int a); // Error
 //                     ^^^^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:27:21: Error: Can't have modifier 'external' here.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:27:21: Error: Can't have modifier 'external' here.
 // Try removing 'external'.
 // extension type ET11(external int a); // Error
 //                     ^^^^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:29:21: Error: Can't have modifier 'const' here.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:29:21: Error: Can't have modifier 'const' here.
 // Try removing 'const'.
 // extension type ET12(const int a); // Error
 //                     ^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:31:21: Error: Can't have modifier 'required' here.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:31:21: Error: Can't have modifier 'required' here.
 // Try removing 'required'.
 // extension type ET13(required int a); // Error
 //                     ^^^^^^^^
 //
-// pkg/front_end/testcases/primary_constructors/extension_type_errors.dart:33:20: Error: Expected a representation field.
+// pkg/front_end/testcases/primary_constructors/extension_type_errors.ray:33:20: Error: Expected a representation field.
 // extension type ET14(); // Error
 //                    ^
 //

@@ -3900,7 +3900,7 @@ sdk_version_since:
   status: needsFix
   notes: |-
     The fix would be to update the SDK constraints. The user would still need to
-    run `dart pub` before the diagnostic would go away, and there's a question
+    run `raya pub` before the diagnostic would go away, and there's a question
     whether a fix that doesn't actually fix the problem is something we want.
 strict_raw_type:
   status: needsFix

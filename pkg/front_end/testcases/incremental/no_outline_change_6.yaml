@@ -6,11 +6,11 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         class Foo {
           final message;
@@ -27,21 +27,21 @@ worlds:
         }
 
         enum CompilationStrategy { direct, toKernel, toData, fromData }
-      libA.dart: |
-        import 'main.dart';
+      libA.ray: |
+        import 'main.ray';
         whatever(Foo foo) {
           print(foo);
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         class Foo {
           final message;
@@ -60,14 +60,14 @@ worlds:
         enum CompilationStrategy { direct, toKernel, toData, fromData }
     expectedLibraryCount: 2
     advancedInvalidation: problemsInLibrary # For now, libraries with errors cannot have bodies rebuild.
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'libA.dart';
+      main.ray: |
+        import 'libA.ray';
 
         class Foo {
           final message;

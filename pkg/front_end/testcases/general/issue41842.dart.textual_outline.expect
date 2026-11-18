@@ -1,4 +1,4 @@
-import './issue41842_lib.dart' as lib;
+import './issue41842_lib.ray' as lib;
 
 class A<T> {
   A();

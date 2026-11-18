@@ -45,7 +45,7 @@
 ## 1.0.0
 
 * Improve `AsyncMessageGrouper` performance.
-* Add `benchmark/benchmark.dart` measuring `AsyncMessageGrouper` performance.
+* Add `benchmark/benchmark.ray` measuring `AsyncMessageGrouper` performance.
 
 ## 1.0.0-nullsafety.0
 
@@ -113,12 +113,12 @@
 
 ## 0.1.16
 
-* Update the worker_protocol.pb.dart file with the latest proto generator.
+* Update the worker_protocol.pb.ray file with the latest proto generator.
 * Require protobuf 0.11.0.
 
 ## 0.1.15
 
-* Update the worker_protocol.pb.dart file with the latest proto generator.
+* Update the worker_protocol.pb.ray file with the latest proto generator.
 * Require protobuf 0.10.4.
 
 ## 0.1.14
@@ -147,7 +147,7 @@
 
 ## 0.1.9
 
-* Update the worker_protocol.pb.dart file with the latest proto generator.
+* Update the worker_protocol.pb.ray file with the latest proto generator.
 
 ## 0.1.8
 
@@ -164,7 +164,7 @@
 
 ## 0.1.6
 
-* Update the worker_protocol.pb.dart file with the latest proto generator.
+* Update the worker_protocol.pb.ray file with the latest proto generator.
 * Add support for package:async 2.x and package:protobuf 6.x.
 
 ## 0.1.5

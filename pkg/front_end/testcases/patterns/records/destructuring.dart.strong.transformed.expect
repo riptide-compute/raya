@@ -29,6 +29,6 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///destructuring.dart:7:12 -> RecordConstant(const (56.1629, 10.2039))
-Evaluated: RecordLiteral @ org-dartlang-testcase:///destructuring.dart:9:12 -> RecordConstant(const (0.0, 0.0))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///destructuring.ray:7:12 -> RecordConstant(const (56.1629, 10.2039))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///destructuring.ray:9:12 -> RecordConstant(const (0.0, 0.0))
 Extra constant evaluation: evaluated: 27, effectively constant: 2

@@ -1,7 +1,7 @@
 main = <No Member>;
-library from "org-dartlang-test:///bar.dart" as bar {
+library from "org-dartlang-test:///bar.ray" as bar {
 
-  import "org-dartlang-test:///foo.dart";
+  import "org-dartlang-test:///foo.ray";
 
   extension type Baz(dart.core::String qux) {
     abstract extension-type-member representation-field get qux() → dart.core::String;
@@ -15,9 +15,9 @@ library from "org-dartlang-test:///bar.dart" as bar {
   static extension-type-member synthetic method Baz|constructor#_#new#tearOff(dart.core::String qux) → bar::Baz% /* erasure=dart.core::String, declared=! */
     return bar::Baz|constructor#(qux);
 }
-library from "org-dartlang-test:///foo.dart" as foo {
+library from "org-dartlang-test:///foo.ray" as foo {
 additionalExports = (bar::Baz)
 
-  export "org-dartlang-test:///bar.dart";
+  export "org-dartlang-test:///bar.ray";
 
 }

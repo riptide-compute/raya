@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "issue52302_lib.dart" as iss;
+import "issue52302_lib.ray" as iss;
 import "raya:_internal" as _in;
 import "raya:collection" as col;
 
-import "org-dartlang-testcase:///issue52302_lib.dart";
+import "org-dartlang-testcase:///issue52302_lib.ray";
 
 abstract base class MixesInMixesInMixin extends self::_MixesInMixesInMixin&Object&MixesInMixin {
   synthetic constructor •() → self::MixesInMixesInMixin
@@ -16,25 +16,25 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
   const synthetic constructor •() → self::_MixesInMixesInMixin&Object&MixesInMixin
     : super core::Object::•()
     ;
-  abstract get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ iterator() → core::Iterator<core::int>;
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ cast<R extends core::Object? = dynamic>() → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::cast::R%>
+  abstract get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ iterator() → core::Iterator<core::int>;
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ cast<R extends core::Object? = dynamic>() → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::cast::R%>
     return _in::CastIterable::•<core::int, self::_MixesInMixesInMixin&Object&MixesInMixin::cast::R%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ followedBy(covariant-by-class core::Iterable<core::int> other) → core::Iterable<core::int> {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ followedBy(covariant-by-class core::Iterable<core::int> other) → core::Iterable<core::int> {
     core::Iterable<core::int> self = this;
     if(self is _in::EfficientLengthIterable<core::int>) {
       return _in::FollowedByIterable::firstEfficient<core::int>(self{_in::EfficientLengthIterable<core::int>}, other);
     }
     return new _in::FollowedByIterable::•<core::int>(this, other);
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ map<T extends core::Object? = dynamic>((core::int) → self::_MixesInMixesInMixin&Object&MixesInMixin::map::T% toElement) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::map::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ map<T extends core::Object? = dynamic>((core::int) → self::_MixesInMixesInMixin&Object&MixesInMixin::map::T% toElement) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::map::T%>
     return _in::MappedIterable::•<core::int, self::_MixesInMixesInMixin&Object&MixesInMixin::map::T%>(this, toElement);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ where((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ where((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::WhereIterable::•<core::int>(this, test);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ whereType<T extends core::Object? = dynamic>() → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::whereType::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ whereType<T extends core::Object? = dynamic>() → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::whereType::T%>
     return new _in::WhereTypeIterable::•<self::_MixesInMixesInMixin&Object&MixesInMixin::whereType::T%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ expand<T extends core::Object? = dynamic>((core::int) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::expand::T%> toElements) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::expand::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ expand<T extends core::Object? = dynamic>((core::int) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::expand::T%> toElements) → core::Iterable<self::_MixesInMixesInMixin&Object&MixesInMixin::expand::T%>
     return new _in::ExpandIterable::•<core::int, self::_MixesInMixesInMixin&Object&MixesInMixin::expand::T%>(this, toElements);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ contains(core::Object? element) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ contains(core::Object? element) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -47,7 +47,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ forEach((core::int) → void action) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ forEach((core::int) → void action) → void {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -56,7 +56,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
       }
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ reduce(covariant-by-class (core::int, core::int) → core::int combine) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ reduce(covariant-by-class (core::int, core::int) → core::int combine) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!iterator.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
@@ -67,7 +67,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ fold<T extends core::Object? = dynamic>(self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% initialValue, (self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T%, core::int) → self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% combine) → self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ fold<T extends core::Object? = dynamic>(self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% initialValue, (self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T%, core::int) → self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% combine) → self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% {
     self::_MixesInMixesInMixin&Object&MixesInMixin::fold::T% value = initialValue;
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
@@ -78,7 +78,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ every((core::int) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ every((core::int) → core::bool test) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -91,7 +91,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return true;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ join([core::String separator = #C1]) → core::String {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ join([core::String separator = #C1]) → core::String {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!iterator.{core::Iterator::moveNext}(){() → core::bool})
       return "";
@@ -116,7 +116,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return buffer.{core::StringBuffer::toString}(){() → core::String};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ any((core::int) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ any((core::int) → core::bool test) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -129,11 +129,11 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toList({core::bool growable = #C2}) → core::List<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toList({core::bool growable = #C2}) → core::List<core::int>
     return core::List::of<core::int>(this, growable: growable);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toSet() → core::Set<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toSet() → core::Set<core::int>
     return col::LinkedHashSet::of<core::int>(this);
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ length() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ length() → core::int {
     assert(!(this is _in::EfficientLengthIterable<dynamic>));
     core::int count = 0;
     core::Iterator<core::Object?> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
@@ -142,26 +142,26 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return count;
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ isEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ isEmpty() → core::bool
     return !this.{core::Iterable::iterator}{core::Iterator<core::int>}.{core::Iterator::moveNext}(){() → core::bool};
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ isNotEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ isNotEmpty() → core::bool
     return !this.{core::Iterable::isEmpty}{core::bool};
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ take(core::int count) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ take(core::int count) → core::Iterable<core::int>
     return _in::TakeIterable::•<core::int>(this, count);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ takeWhile((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ takeWhile((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::TakeWhileIterable::•<core::int>(this, test);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ skip(core::int count) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ skip(core::int count) → core::Iterable<core::int>
     return _in::SkipIterable::•<core::int>(this, count);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ skipWhile((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ skipWhile((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::SkipWhileIterable::•<core::int>(this, test);
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ first() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ first() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
     }
     return it.{core::Iterator::current}{core::int};
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ last() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ last() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
@@ -173,7 +173,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     while (it.{core::Iterator::moveNext}(){() → core::bool})
     return result;
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ single() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ single() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool})
       throw _in::IterableElementError::noElement();
@@ -182,7 +182,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
       throw _in::IterableElementError::tooMany();
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ firstWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ firstWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -197,7 +197,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
       return orElse{() → core::int}(){() → core::int};
     throw _in::IterableElementError::noElement();
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ lastWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ lastWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int result;
     do {
@@ -216,7 +216,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ singleWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ singleWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int result;
     do {
@@ -234,7 +234,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ elementAt(core::int index) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ elementAt(core::int index) → core::int {
     core::RangeError::checkNotNegative(index, "index");
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int skipCount = index;
@@ -245,7 +245,7 @@ abstract class _MixesInMixesInMixin&Object&MixesInMixin extends core::Object imp
     }
     throw new core::IndexError::withLength(index, index.{core::num::-}(skipCount){(core::num) → core::int}, indexable: this, name: "index");
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toString() → core::String
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toString() → core::String
     return core::Iterable::iterableToShortString(this, "(", ")");
 }
 static method main() → void {}
@@ -260,25 +260,25 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
   const synthetic constructor •() → iss::MixesInMixin
     : super core::Object::•()
     ;
-  abstract get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ iterator() → core::Iterator<core::int>;
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ cast<R extends core::Object? = dynamic>() → core::Iterable<iss::MixesInMixin::cast::R%>
+  abstract get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ iterator() → core::Iterator<core::int>;
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ cast<R extends core::Object? = dynamic>() → core::Iterable<iss::MixesInMixin::cast::R%>
     return _in::CastIterable::•<core::int, iss::MixesInMixin::cast::R%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ followedBy(covariant-by-class core::Iterable<core::int> other) → core::Iterable<core::int> {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ followedBy(covariant-by-class core::Iterable<core::int> other) → core::Iterable<core::int> {
     core::Iterable<core::int> self = this;
     if(self is _in::EfficientLengthIterable<core::int>) {
       return _in::FollowedByIterable::firstEfficient<core::int>(self{_in::EfficientLengthIterable<core::int>}, other);
     }
     return new _in::FollowedByIterable::•<core::int>(this, other);
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ map<T extends core::Object? = dynamic>((core::int) → iss::MixesInMixin::map::T% toElement) → core::Iterable<iss::MixesInMixin::map::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ map<T extends core::Object? = dynamic>((core::int) → iss::MixesInMixin::map::T% toElement) → core::Iterable<iss::MixesInMixin::map::T%>
     return _in::MappedIterable::•<core::int, iss::MixesInMixin::map::T%>(this, toElement);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ where((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ where((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::WhereIterable::•<core::int>(this, test);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ whereType<T extends core::Object? = dynamic>() → core::Iterable<iss::MixesInMixin::whereType::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ whereType<T extends core::Object? = dynamic>() → core::Iterable<iss::MixesInMixin::whereType::T%>
     return new _in::WhereTypeIterable::•<iss::MixesInMixin::whereType::T%>(this);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ expand<T extends core::Object? = dynamic>((core::int) → core::Iterable<iss::MixesInMixin::expand::T%> toElements) → core::Iterable<iss::MixesInMixin::expand::T%>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ expand<T extends core::Object? = dynamic>((core::int) → core::Iterable<iss::MixesInMixin::expand::T%> toElements) → core::Iterable<iss::MixesInMixin::expand::T%>
     return new _in::ExpandIterable::•<core::int, iss::MixesInMixin::expand::T%>(this, toElements);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ contains(core::Object? element) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ contains(core::Object? element) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -291,7 +291,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ forEach((core::int) → void action) → void {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ forEach((core::int) → void action) → void {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -300,7 +300,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
       }
     }
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ reduce(covariant-by-class (core::int, core::int) → core::int combine) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ reduce(covariant-by-class (core::int, core::int) → core::int combine) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!iterator.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
@@ -311,7 +311,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ fold<T extends core::Object? = dynamic>(iss::MixesInMixin::fold::T% initialValue, (iss::MixesInMixin::fold::T%, core::int) → iss::MixesInMixin::fold::T% combine) → iss::MixesInMixin::fold::T% {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ fold<T extends core::Object? = dynamic>(iss::MixesInMixin::fold::T% initialValue, (iss::MixesInMixin::fold::T%, core::int) → iss::MixesInMixin::fold::T% combine) → iss::MixesInMixin::fold::T% {
     iss::MixesInMixin::fold::T% value = initialValue;
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
@@ -322,7 +322,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return value;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ every((core::int) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ every((core::int) → core::bool test) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -335,7 +335,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return true;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ join([core::String separator = #C1]) → core::String {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ join([core::String separator = #C1]) → core::String {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!iterator.{core::Iterator::moveNext}(){() → core::bool})
       return "";
@@ -360,7 +360,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return buffer.{core::StringBuffer::toString}(){() → core::String};
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ any((core::int) → core::bool test) → core::bool {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ any((core::int) → core::bool test) → core::bool {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -373,11 +373,11 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return false;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toList({core::bool growable = #C2}) → core::List<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toList({core::bool growable = #C2}) → core::List<core::int>
     return core::List::of<core::int>(this, growable: growable);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toSet() → core::Set<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toSet() → core::Set<core::int>
     return col::LinkedHashSet::of<core::int>(this);
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ length() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ length() → core::int {
     assert(!(this is _in::EfficientLengthIterable<dynamic>));
     core::int count = 0;
     core::Iterator<core::Object?> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
@@ -386,26 +386,26 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return count;
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ isEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ isEmpty() → core::bool
     return !this.{core::Iterable::iterator}{core::Iterator<core::int>}.{core::Iterator::moveNext}(){() → core::bool};
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ isNotEmpty() → core::bool
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ isNotEmpty() → core::bool
     return !this.{core::Iterable::isEmpty}{core::bool};
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ take(core::int count) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ take(core::int count) → core::Iterable<core::int>
     return _in::TakeIterable::•<core::int>(this, count);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ takeWhile((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ takeWhile((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::TakeWhileIterable::•<core::int>(this, test);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ skip(core::int count) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ skip(core::int count) → core::Iterable<core::int>
     return _in::SkipIterable::•<core::int>(this, count);
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ skipWhile((core::int) → core::bool test) → core::Iterable<core::int>
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ skipWhile((core::int) → core::bool test) → core::Iterable<core::int>
     return new _in::SkipWhileIterable::•<core::int>(this, test);
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ first() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ first() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
     }
     return it.{core::Iterator::current}{core::int};
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ last() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ last() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool}) {
       throw _in::IterableElementError::noElement();
@@ -417,7 +417,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     while (it.{core::Iterator::moveNext}(){() → core::bool})
     return result;
   }
-  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ single() → core::int {
+  get /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ single() → core::int {
     core::Iterator<core::int> it = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     if(!it.{core::Iterator::moveNext}(){() → core::bool})
       throw _in::IterableElementError::noElement();
@@ -426,7 +426,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
       throw _in::IterableElementError::tooMany();
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ firstWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ firstWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     {
       synthesized core::Iterator<core::int> :sync-for-iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
       for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
@@ -441,7 +441,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
       return orElse{() → core::int}(){() → core::int};
     throw _in::IterableElementError::noElement();
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ lastWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ lastWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int result;
     do {
@@ -460,7 +460,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ singleWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ singleWhere((core::int) → core::bool test, {covariant-by-class () →? core::int orElse = #C3}) → core::int {
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int result;
     do {
@@ -478,7 +478,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     return result;
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ elementAt(core::int index) → core::int {
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ elementAt(core::int index) → core::int {
     core::RangeError::checkNotNegative(index, "index");
     core::Iterator<core::int> iterator = this.{core::Iterable::iterator}{core::Iterator<core::int>};
     core::int skipCount = index;
@@ -489,7 +489,7 @@ abstract mixin class MixesInMixin extends core::Object implements core::Iterable
     }
     throw new core::IndexError::withLength(index, index.{core::num::-}(skipCount){(core::num) → core::int}, indexable: this, name: "index");
   }
-  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.dart */ toString() → core::String
+  method /* from org-dartlang-sdk:///sdk/lib/core/iterable.ray */ toString() → core::String
     return core::Iterable::iterableToShortString(this, "(", ")");
 }
 

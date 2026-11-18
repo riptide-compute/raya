@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///export_unnamed_lib.dart";
+import "org-dartlang-testcase:///export_unnamed_lib.ray";
 
 static method main() → dynamic
   ;

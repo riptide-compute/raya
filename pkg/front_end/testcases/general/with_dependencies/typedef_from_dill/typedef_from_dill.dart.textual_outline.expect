@@ -1,4 +1,4 @@
-import "typedef_from_dill_lib.dart";
+import "typedef_from_dill_lib.ray";
 
 typedef Bar = Foo;
 

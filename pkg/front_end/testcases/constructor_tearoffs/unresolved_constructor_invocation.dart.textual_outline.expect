@@ -1,4 +1,4 @@
-import 'unresolved_constructor_invocation.dart' as resolved_prefix;
+import 'unresolved_constructor_invocation.ray' as resolved_prefix;
 
 class Super {
   Super.named();

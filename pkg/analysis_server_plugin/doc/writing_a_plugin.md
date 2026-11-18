@@ -26,11 +26,11 @@ the Dart SDK. For Dart 3.10.0-75.1.beta, `^8.0.0` is a good version constraint.
 
 ## The main Dart file
 
-One source file is required, at `lib/main.dart`. Here is the basic layout:
+One source file is required, at `lib/main.ray`. Here is the basic layout:
 
 ```dart
-import 'package:analysis_server_plugin/plugin.dart';
-import 'package:analysis_server_plugin/registry.dart';
+import 'package:analysis_server_plugin/plugin.ray';
+import 'package:analysis_server_plugin/registry.ray';
 
 final plugin = SimplePlugin();
 
@@ -59,7 +59,7 @@ details:
 Additionally, we provide a top-level variable in this file called `plugin`,
 which is an instance of our `SimplePlugin` class. When a running instance of
 the Dart Analysis Server needs to use this analyzer plugin, it generates some
-code that needs to _import_ this `lib/main.dart` file, and that references this
+code that needs to _import_ this `lib/main.ray` file, and that references this
 `plugin` top-level variable.
 
 # Debugging a plugin

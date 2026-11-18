@@ -76,6 +76,7 @@ workspace:
   - pkg/server_plugin
   - pkg/shell_arg_splitter
   - pkg/smith
+  - pkg/raya_convert
   - pkg/sourcemap_testing
   - pkg/status_file
   - pkg/telemetry

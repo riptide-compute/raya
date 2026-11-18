@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_31185.dart:8:12: Error: Expected ';' after this.
+// pkg/front_end/testcases/regress/issue_31185.ray:8:12: Error: Expected ';' after this.
 //   return i ++ (i);
 //            ^^
 //
-// pkg/front_end/testcases/regress/issue_31185.dart:12:14: Error: Expected ';' after this.
+// pkg/front_end/testcases/regress/issue_31185.ray:12:14: Error: Expected ';' after this.
 //   return (i) ++ (i);
 //              ^^
 //
-// pkg/front_end/testcases/regress/issue_31185.dart:12:12: Error: Can't assign to a parenthesized expression.
+// pkg/front_end/testcases/regress/issue_31185.ray:12:12: Error: Can't assign to a parenthesized expression.
 //   return (i) ++ (i);
 //            ^
 //
@@ -23,7 +23,7 @@ static method test1() → core::int {
   self::i;
 }
 static method test2() → core::int {
-  return invalid-expression "pkg/front_end/testcases/regress/issue_31185.dart:12:12: Error: Can't assign to a parenthesized expression.
+  return invalid-expression "pkg/front_end/testcases/regress/issue_31185.ray:12:12: Error: Can't assign to a parenthesized expression.
   return (i) ++ (i);
            ^";
   self::i;

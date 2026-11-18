@@ -6,7 +6,7 @@
 
 name: NativeLibraryASharedB
 description: Bindings to `headers/a.h` with shared definitions from `headers/base.h`.
-output: '../lib/generated/a_shared_b_gen.dart'
+output: '../lib/generated/a_shared_b_gen.ray'
 headers:
   entry-points:
     - '../headers/a.h'

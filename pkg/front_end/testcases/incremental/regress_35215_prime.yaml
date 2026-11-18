@@ -10,14 +10,14 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           b(42);
         }
-      b.dart: |
+      b.ray: |
         // lots of comments
         // forcing offsets down
         // adding more lines
@@ -28,16 +28,16 @@ worlds:
     expectedLibraryCount: 2
     errors: true
 
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - b.dart
+      - b.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() {
           b(42);
         }
-      b.dart: |
+      b.ray: |
         b({int? named}) {
           print("b");
         }

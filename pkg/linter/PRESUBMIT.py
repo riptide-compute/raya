@@ -45,7 +45,7 @@ def CheckSorted(input_api, output_api):
         dart,
         'run',
         os.path.join(local_root, 'pkg', 'analysis_server', 'test',
-                     'verify_sorted_test.dart'),
+                     'verify_sorted_test.ray'),
     ] + sourceArgs,
                             capture_output=True)
     if result.returncode != 0:
@@ -56,7 +56,7 @@ def CheckSorted(input_api, output_api):
         if len(unsorted_file_details) == 0:
             return [
                 output_api.PresubmitError('\n'.join([
-                    'CheckSorted: could not parse output of verify_sorted_test.dart',
+                    'CheckSorted: could not parse output of verify_sorted_test.ray',
                     'Stdout:',
                     result.stdout.decode('utf-8'),
                     '',

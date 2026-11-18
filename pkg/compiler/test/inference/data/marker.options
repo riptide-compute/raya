@@ -1,2 +1,2 @@
-spec=pkg/compiler/test/inference/inference_test_helper.dart
-prod=pkg/compiler/test/inference/inference_test_helper.dart
+spec=pkg/compiler/test/inference/inference_test_helper.ray
+prod=pkg/compiler/test/inference/inference_test_helper.ray

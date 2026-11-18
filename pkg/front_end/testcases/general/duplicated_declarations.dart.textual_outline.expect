@@ -1,16 +1,16 @@
 // @dart = 2.16
 
-part "duplicated_declarations_part.dart";
+part "duplicated_declarations_part.ray";
 
-import 'duplicated_declarations_lib.dart' as Typedef;
+import 'duplicated_declarations_lib.ray' as Typedef;
 
-import 'duplicated_declarations_lib.dart' as Typedef;
+import 'duplicated_declarations_lib.ray' as Typedef;
 
 typedef Typedef = void Function();
 
 typedef Typedef = Object Function();
 
-import 'duplicated_declarations_lib.dart' as Typedef;
+import 'duplicated_declarations_lib.ray' as Typedef;
 
 typedef void OldTypedef();
 

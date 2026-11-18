@@ -1,4 +1,4 @@
-import 'issue31767_lib.dart';
+import 'issue31767_lib.ray';
 
 StringBuffer sb;
 

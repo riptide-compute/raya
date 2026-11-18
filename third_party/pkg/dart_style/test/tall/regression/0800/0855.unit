@@ -11,7 +11,7 @@ Method _main() => Method((b) => b
     ..name = 'sendPort'
     ..type = refer('SendPort', 'raya:isolate')))
   ..body = Block.of([
-    refer('run', 'package:build_runner/build_runner.dart')
+    refer('run', 'package:build_runner/build_runner.ray')
         .call([refer('args'), refer('_builders')])
         .awaited
         .assignVar('result')
@@ -49,7 +49,7 @@ Method _main() => Method(
           ),
         )
         ..body = Block.of([
-          refer('run', 'package:build_runner/build_runner.dart')
+          refer('run', 'package:build_runner/build_runner.ray')
               .call([refer('args'), refer('_builders')])
               .awaited
               .assignVar('result')
@@ -84,7 +84,7 @@ Method _main() => Method(
       ),
     )
     ..body = Block.of([
-      refer('run', 'package:build_runner/build_runner.dart')
+      refer('run', 'package:build_runner/build_runner.ray')
           .call([refer('args'), refer('_builders')])
           .awaited
           .assignVar('result')
@@ -119,7 +119,7 @@ Method _main() => Method(
       ),
     )
     ..body = Block.of([
-      refer('run', 'package:build_runner/build_runner.dart')
+      refer('run', 'package:build_runner/build_runner.ray')
           .call([refer('args'), refer('_builders')])
           .awaited
           .assignVar('result')

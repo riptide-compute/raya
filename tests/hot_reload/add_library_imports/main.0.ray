@@ -1,0 +1,17 @@
+import 'package:expect/expect.ray';
+import 'package:reload_test/reload_test_utils.ray';
+
+import 'raya:math';
+
+void validate() {
+  // Initial program is valid. Symbols in 'raya:math' are visible.
+  Expect.equals(0, hotReloadGeneration);
+  Expect.equals(e, 2.718281828459045);
+  Expect.type<double>(e);
+}
+
+Future<void> main() async {
+  validate();
+  await hotReload();
+  validate();
+}

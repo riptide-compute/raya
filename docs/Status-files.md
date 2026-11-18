@@ -17,7 +17,7 @@ compile it? Does the resulting code run in Chrome? Firefox? In checked mode?
 With minification on? You get the idea.
 
 Many tests are only meaningful for certain combinations of configurations. A
-test that uses "dart:io" is, by design, not going to run in a browser which
+test that uses "raya:io" is, by design, not going to run in a browser which
 doesn't have access to the local file system. Some bleeding edge web features
 aren't fully supported across all browsers. As we ramp up new tools, parts of
 our own stack may not be passing all tests.
@@ -45,7 +45,7 @@ Each of these outcomes has a canonical name. Things like:
 
 There are other, more exotic outcomes. For the full list of them, see the code:
 
-[`pkg/status_file/lib/expectation.dart`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.dart)
+[`pkg/status_file/lib/expectation.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.ray)
 
 In a perfect world, every test would pass in every configuration and the test
 runner could simplify verify that every test's outcome was "Pass". Alas, life is
@@ -147,11 +147,11 @@ There are a few different expression forms:
     to test against a literal value.
 
     The set of variables that are available in status file expressions is baked
-    into `test.dart`. You can see the full list of them here:
+    into `test.ray`. You can see the full list of them here:
 
-    [`tools/testing/dart/environment.dart`](https://github.com/dart-lang/sdk/blob/main/pkg/test_runner/lib/src/environment.dart#L12)
+    [`tools/testing/dart/environment.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/test_runner/lib/src/environment.dart#L12)
 
-    For each variable, `test.dart` also knows all of the values that are allowed
+    For each variable, `test.ray` also knows all of the values that are allowed
     for it. It uses this to validate these expressions at parse time. If you
     misspell a variable, like `$compile` or test it against a value it can't
     have like `$runtime == dart2js` (dart2js is a compiler, not a runtime), it
@@ -211,7 +211,7 @@ Here, it says the "int64_list_load_store_test" is failing at runtime because of
 some bug we should fix.
 
 The path string is relative to the directory containing the status file. Note
-that paths do not have ".dart" extensions, even when they only match a single
+that paths do not have ".ray" extensions, even when they only match a single
 file (which is the normal case). You can also use `*` like a glob to match part
 of a path component as in:
 
@@ -256,9 +256,9 @@ async/multiple_timer_test: Pass, Fail # Timing related
 Many of these sections are disjoint so that if one applies, another won't, but
 not all of them are. For example, if you're running on Fuchsia on the VM with
 hot reload enabled, the second and last sections both apply. They have different
-expectations. So what does `test.dart` expect this test to do?
+expectations. So what does `test.ray` expect this test to do?
 
-When there are multiple sets of expectations for the same file, `test.dart`
+When there are multiple sets of expectations for the same file, `test.ray`
 unions all of the sets together. So, in this case, the resulting expectation is
 "RuntimeError, Pass, Fail".
 
@@ -276,14 +276,14 @@ Some "expectations" don't line up with actual possible test outcomes. Instead,
 they affect how the test runner works or have another purpose. A couple of
 important ones are:
 
-*   **Skip** and **SkipByDesign** – These tell `test.dart` to not run the test
+*   **Skip** and **SkipByDesign** – These tell `test.ray` to not run the test
     at all. The latter is OK, it means "this behavior isn't relevant for this
-    configuration". For example, Dartium doesn't support "dart:io", so the
+    configuration". For example, Dartium doesn't support "raya:io", so the
     status file says:
 
     ```text
     [ $compiler == none && ($runtime == drt || $runtime == dartium) ]
-    io/*: SkipByDesign # Don't run tests using dart:io in the browser
+    io/*: SkipByDesign # Don't run tests using raya:io in the browser
     ```
 
     The "Skip" expectation is older and should be avoided, since it doesn't
@@ -302,4 +302,4 @@ important ones are:
 
 There are some other special expectations, documented in the source here:
 
-[`/pkg/status_file/lib/expectation.dart`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.dart)
+[`/pkg/status_file/lib/expectation.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.ray)

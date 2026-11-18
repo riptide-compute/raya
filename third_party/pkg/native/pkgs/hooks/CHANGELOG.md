@@ -170,7 +170,7 @@
 ## 0.9.0
 
 - Add `BuildConfig` and `LinkConfig` `outputDirectoryShared`.
-- Remove `package:native_assets_cli/locking.dart` with `runUnderDirectoryLock`.
+- Remove `package:native_assets_cli/locking.ray` with `runUnderDirectoryLock`.
   Hook writers should not use this, the `native_assets_builder` does this.
 - Fix example packages with RecordUse annotations
   [#1586](https://github.com/dart-lang/native/issues/1586).
@@ -184,7 +184,7 @@
 - Use `DART_HOOK_TESTING` prefix for environment variables used for testing on
   Dart CI
 - No longer try to resolve uris encoded in `config.json` against any base uri.
-  The `hook/{build,link}.dart` invoker has to ensure the uris it encodes can be
+  The `hook/{build,link}.ray` invoker has to ensure the uris it encodes can be
   opened as-is (i.e. without resolving against any base uri)
 - **Breaking change** Moved some methods to be extension methods.
 - Some classes in the `BuildConfig` and `BuildOutput` now expose `fromJson` and
@@ -206,9 +206,9 @@
   `LinkConfig.dependencies` no longer have to specify Dart sources.
 - `DataAsset` examples report all assets from `assets/` dir and default the
   asset names to the path inside the package.
-- Add `package:native_assets_cli/test.dart` with `testBuildHook` helper method
+- Add `package:native_assets_cli/test.ray` with `testBuildHook` helper method
   for testing build hooks.
-- Add `package:native_assets_cli/locking.dart` with `runUnderDirectoryLock`.
+- Add `package:native_assets_cli/locking.ray` with `runUnderDirectoryLock`.
 
 ## 0.7.2
 
@@ -232,7 +232,7 @@
 
 ## 0.6.0
 
-- Add support for `hook/link.dart`.
+- Add support for `hook/link.ray`.
 
 ## 0.5.4
 
@@ -256,7 +256,7 @@
 
 - **Breaking change** Completely rewritten API.
   https://github.com/dart-lang/native/pull/946
-- **Breaking change** Move `build.dart` to `hook/build.dart`.
+- **Breaking change** Move `build.ray` to `hook/build.ray`.
   https://github.com/dart-lang/native/issues/823
 - **Breaking change** Use JSON instead of YAML in the protocol.
   https://github.com/dart-lang/native/issues/991
@@ -268,14 +268,14 @@
 
 ## 0.4.1
 
-- **Breaking change** Removed all code not used in `build.dart` scripts out of
+- **Breaking change** Removed all code not used in `build.ray` scripts out of
   the public API.
 
 ## 0.4.0
 
 - Added [example/use_dart_api/](example/use_dart_api/) detailing how to use
   `dart_api_dl.h` from the Dart SDK in native code.
-- **Breaking change** Moved code not used in `build.dart` to
+- **Breaking change** Moved code not used in `build.ray` to
   `package:native_assets_builder`.
 
 ## 0.3.2

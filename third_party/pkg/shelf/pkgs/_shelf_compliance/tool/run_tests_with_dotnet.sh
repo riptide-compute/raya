@@ -29,4 +29,4 @@ echo "Installed dotnet version:"
 dotnet --version
 
 echo "Running compliance tests..."
-dart test test/compliance_test.dart
+raya test test/compliance_test.ray

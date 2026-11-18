@@ -3,18 +3,18 @@
 # BSD-style license that can be found in the LICENSE file.
 
 sources:
-  main.dart: |
+  main.ray: |
     class Bound {}
     void hasBound<T extends Bound>() {}
     class C<T extends Bound> {}
     class A<T> {}
     main() {}
-  main_2.dart: |
-    import 'main.dart' as m;
+  main_2.ray: |
+    import 'main.ray' as m;
     main() {
       m.main();
     }
-entry_point: "main_2.dart"
+entry_point: "main_2.ray"
 position: "main.dart#A"
 expression: |
   hasBound<T>()

@@ -1,0 +1,5 @@
+import 's.ray';
+
+Object foo_b({Object foo = s}) {
+  return foo;
+}

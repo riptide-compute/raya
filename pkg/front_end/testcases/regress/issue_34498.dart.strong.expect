@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_34498.dart:8:3: Error: 'lib.MyClass' can't be used as a type because 'lib' doesn't refer to an import prefix.
+// pkg/front_end/testcases/regress/issue_34498.ray:8:3: Error: 'lib.MyClass' can't be used as a type because 'lib' doesn't refer to an import prefix.
 //   lib.MyClass? get lib => null; // (1)
 //   ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/regress/issue_34498.dart:10:3: Error: 'foo' isn't a type.
+// pkg/front_end/testcases/regress/issue_34498.ray:10:3: Error: 'foo' isn't a type.
 //   foo foo() {}
 //   ^^^
-// pkg/front_end/testcases/regress/issue_34498.dart:10:7: Context: This isn't a type.
+// pkg/front_end/testcases/regress/issue_34498.ray:10:7: Context: This isn't a type.
 //   foo foo() {}
 //       ^^^
 //
-// pkg/front_end/testcases/regress/issue_34498.dart:12:3: Error: Type 'Missing' not found.
+// pkg/front_end/testcases/regress/issue_34498.ray:12:3: Error: Type 'Missing' not found.
 //   Missing bar() {}
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/regress/issue_34498.dart:20:3: Error: Can't use type arguments with type variable 'T'.
+// pkg/front_end/testcases/regress/issue_34498.ray:20:3: Error: Can't use type arguments with type variable 'T'.
 // Try removing the type arguments.
 //   T<String> foo() {}
 //   ^
@@ -25,7 +25,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue_34498_lib.dart" as lib;
+import "org-dartlang-testcase:///issue_34498_lib.ray" as lib;
 
 class A extends core::Object {
   synthetic constructor •() → self::A

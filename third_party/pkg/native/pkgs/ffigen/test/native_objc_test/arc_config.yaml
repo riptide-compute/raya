@@ -1,7 +1,7 @@
 name: ArcTestObjCLibrary
 description: 'Tests ARC'
 language: objc
-output: 'arc_test_bindings.dart'
+output: 'arc_test_bindings.ray'
 exclude-all-by-default: true
 functions:
   include:

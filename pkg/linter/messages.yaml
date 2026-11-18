@@ -5,8 +5,8 @@
 # After editing this file to add a new lint rule or code,
 # make sure to regenerate supporting classes by running:
 #
-#     dart run pkg/linter/tool/generate_lints.dart
-#     dart run pkg/analyzer/tool/messages/generate.dart
+#     raya run pkg/linter/tool/generate_lints.ray
+#     raya run pkg/analyzer/tool/messages/generate.ray
 
 # There is a fixed set of categories:
 #
@@ -355,7 +355,7 @@ LinterLintCode:
       `package:meta` to exempt it from this lint:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @optionalTypeArgs
       class C<T> {}
@@ -394,7 +394,7 @@ LinterLintCode:
       `@optionalTypeArgs` would look like this:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @optionalTypeArgs
       class Key<T> {
@@ -447,13 +447,13 @@ LinterLintCode:
 
       #### Example
 
-      Given that a file named `a.dart` and the code below are both inside the
+      Given that a file named `a.ray` and the code below are both inside the
       `lib` directory of the same package, the following code produces this
-      diagnostic because a relative URI is used to import `a.dart`:
+      diagnostic because a relative URI is used to import `a.ray`:
 
       ```dart
       %ignore=uri_does_not_exist
-      import [!'a.dart'!];
+      import [!'a.ray'!];
       ```
 
       #### Common fixes
@@ -462,7 +462,7 @@ LinterLintCode:
 
       ```dart
       %ignore=uri_does_not_exist
-      import 'package:p/a.dart';
+      import 'package:p/a.ray';
       ```
     deprecatedDetails: |-
       **DO** avoid relative imports for files in `lib/`.
@@ -479,22 +479,22 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'baz.dart';
+      import 'baz.ray';
 
-      import 'src/bag.dart'
+      import 'src/bag.ray'
 
-      import '../lib/baz.dart';
+      import '../lib/baz.ray';
 
       ...
       ```
 
       **GOOD:**
       ```dart
-      import 'package:foo/bar.dart';
+      import 'package:foo/bar.ray';
 
-      import 'package:foo/baz.dart';
+      import 'package:foo/baz.ray';
 
-      import 'package:foo/src/baz.dart';
+      import 'package:foo/src/baz.ray';
       ...
       ```
   analyzerElementModelTrackingBad:
@@ -769,7 +769,7 @@ LinterLintCode:
       Add the `@redeclare` annotation to make the redeclaration explicit:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         void f() {}
@@ -802,7 +802,7 @@ LinterLintCode:
 
       **GOOD:**
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         void f() { }
@@ -1935,8 +1935,8 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'package:test/test.dart';
-      import 'size.dart';
+      import 'package:test/test.ray';
+      import 'size.ray';
 
       class FakeSize implements Size {
         int inBytes = 0;
@@ -1960,8 +1960,8 @@ LinterLintCode:
 
       **GOOD:**
       ```dart
-      import 'package:test/test.dart';
-      import 'size.dart';
+      import 'package:test/test.ray';
+      import 'size.ray';
 
       void main() {
         test('should not throw on a size >1Kb', () {
@@ -2286,7 +2286,7 @@ LinterLintCode:
       using [`kDebugMode`][kDebugMode]:
 
       ```dart
-      import 'package:flutter/foundation.dart';
+      import 'package:flutter/foundation.ray';
 
       void f(int x) {
         if (kDebugMode) {
@@ -2496,10 +2496,10 @@ LinterLintCode:
 
       #### Example
 
-      Assuming that there is a file named `a.dart` in the `lib` directory:
+      Assuming that there is a file named `a.ray` in the `lib` directory:
 
       ```dart
-      %uri="lib/a.dart"
+      %uri="lib/a.ray"
       class A {}
       ```
 
@@ -2507,7 +2507,7 @@ LinterLintCode:
       path that includes `lib`:
 
       ```dart
-      import [!'../lib/a.dart'!];
+      import [!'../lib/a.ray'!];
       ```
 
       #### Common fixes
@@ -2515,7 +2515,7 @@ LinterLintCode:
       Rewrite the import to not include `lib` in the URI:
 
       ```dart
-      import 'a.dart';
+      import 'a.ray';
       ```
     deprecatedDetails: |-
       **DO** avoid relative imports for files in `lib/`.
@@ -2530,18 +2530,18 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'package:foo/bar.dart';
+      import 'package:foo/bar.ray';
 
-      import '../lib/baz.dart';
+      import '../lib/baz.ray';
 
       ...
       ```
 
       **GOOD:**
       ```dart
-      import 'package:foo/bar.dart';
+      import 'package:foo/bar.ray';
 
-      import 'baz.dart';
+      import 'baz.ray';
 
       ...
       ```
@@ -3286,7 +3286,7 @@ LinterLintCode:
       `Container` constructor only has a `child:` argument:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildRow() {
         return [!Container!](child: Row(children: [Text('a'), Text('b')]));
@@ -3299,7 +3299,7 @@ LinterLintCode:
       them:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildRow() {
         return Container(
@@ -3312,7 +3312,7 @@ LinterLintCode:
       If no other arguments are needed, then unwrap the child widget:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildRow() {
         return Row(children: [Text('a'), Text('b')]);
@@ -3522,7 +3522,7 @@ LinterLintCode:
       %ignore=unused_import
       import [!'raya:html'!];
 
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class C {}
       ```
@@ -3533,7 +3533,7 @@ LinterLintCode:
 
       ```dart
       %ignore=unused_import
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class C {}
       ```
@@ -3547,7 +3547,7 @@ LinterLintCode:
           platforms:
             web:
               pluginClass: HelloPlugin
-              fileName: hello_web.dart
+              fileName: hello_web.ray
       ```
 
       See [Developing packages & plugins](https://flutter.dev/to/develop-packages)
@@ -4120,14 +4120,14 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'a.dart' show B, A hide D, C;
-      export 'a.dart' show B, A hide D, C;
+      import 'a.ray' show B, A hide D, C;
+      export 'a.ray' show B, A hide D, C;
       ```
 
       **GOOD:**
       ```dart
-      import 'a.dart' show A, B hide C, D;
-      export 'a.dart' show A, B hide C, D;
+      import 'a.ray' show A, B hide C, D;
+      export 'a.ray' show A, B hide C, D;
       ```
   commentReferences:
     type: lint
@@ -4209,14 +4209,14 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'file_that_does_exist.dart'
-        if (condition) 'file_that_does_not_exist.dart';
+      import 'file_that_does_exist.ray'
+        if (condition) 'file_that_does_not_exist.ray';
       ```
 
       **GOOD:**
       ```dart
-      import 'file_that_does_exist.dart'
-        if (condition) 'file_that_also_does_exist.dart';
+      import 'file_that_does_exist.ray'
+        if (condition) 'file_that_also_does_exist.ray';
       ```
   constantIdentifierNames:
     type: lint
@@ -4611,7 +4611,7 @@ LinterLintCode:
 
       ```dart
       %ignore=uri_does_not_exist
-      import [!'package:a/a.dart'!];
+      import [!'package:a/a.ray'!];
       ```
 
       #### Common fixes
@@ -4656,7 +4656,7 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'package:a/a.dart';
+      import 'package:a/a.ray';
       ```
 
       ```yaml
@@ -4665,7 +4665,7 @@ LinterLintCode:
 
       **GOOD:**
       ```dart
-      import 'package:a/a.dart';
+      import 'package:a/a.ray';
       ```
 
       ```yaml
@@ -4836,7 +4836,7 @@ LinterLintCode:
       isn't added in the `debugFillProperties` method:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class C extends Widget {
         bool get p1 => true;
@@ -4860,7 +4860,7 @@ LinterLintCode:
       `debugDescribeChildren` method:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class C extends Widget {
         bool get p1 => true;
@@ -4942,8 +4942,8 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'package:bar/bar.dart';
-      import 'package:foo/foo.dart';
+      import 'package:bar/bar.ray';
+      import 'package:foo/foo.ray';
 
       import 'raya:async';  // LINT
       import 'raya:html';  // LINT
@@ -4952,10 +4952,10 @@ LinterLintCode:
       **BAD:**
       ```dart
       import 'raya:html';  // OK
-      import 'package:bar/bar.dart';
+      import 'package:bar/bar.ray';
 
       import 'raya:async';  // LINT
-      import 'package:foo/foo.dart';
+      import 'package:foo/foo.ray';
       ```
 
       **GOOD:**
@@ -4963,74 +4963,74 @@ LinterLintCode:
       import 'raya:async';  // OK
       import 'raya:html';  // OK
 
-      import 'package:bar/bar.dart';
-      import 'package:foo/foo.dart';
+      import 'package:bar/bar.ray';
+      import 'package:foo/foo.ray';
       ```
 
       **DO** place `package:` imports before relative imports.
 
       **BAD:**
       ```dart
-      import 'a.dart';
-      import 'b.dart';
+      import 'a.ray';
+      import 'b.ray';
 
-      import 'package:bar/bar.dart';  // LINT
-      import 'package:foo/foo.dart';  // LINT
+      import 'package:bar/bar.ray';  // LINT
+      import 'package:foo/foo.ray';  // LINT
       ```
 
       **BAD:**
       ```dart
-      import 'package:bar/bar.dart';  // OK
-      import 'a.dart';
+      import 'package:bar/bar.ray';  // OK
+      import 'a.ray';
 
-      import 'package:foo/foo.dart';  // LINT
-      import 'b.dart';
+      import 'package:foo/foo.ray';  // LINT
+      import 'b.ray';
       ```
 
       **GOOD:**
       ```dart
-      import 'package:bar/bar.dart';  // OK
-      import 'package:foo/foo.dart';  // OK
+      import 'package:bar/bar.ray';  // OK
+      import 'package:foo/foo.ray';  // OK
 
-      import 'a.dart';
-      import 'b.dart';
+      import 'a.ray';
+      import 'b.ray';
       ```
 
       **DO** specify exports in a separate section after all imports.
 
       **BAD:**
       ```dart
-      import 'src/error.dart';
-      export 'src/error.dart'; // LINT
-      import 'src/string_source.dart';
+      import 'src/error.ray';
+      export 'src/error.ray'; // LINT
+      import 'src/string_source.ray';
       ```
 
       **GOOD:**
       ```dart
-      import 'src/error.dart';
-      import 'src/string_source.dart';
+      import 'src/error.ray';
+      import 'src/string_source.ray';
 
-      export 'src/error.dart'; // OK
+      export 'src/error.ray'; // OK
       ```
 
       **DO** sort sections alphabetically.
 
       **BAD:**
       ```dart
-      import 'package:foo/bar.dart'; // OK
-      import 'package:bar/bar.dart'; // LINT
+      import 'package:foo/bar.ray'; // OK
+      import 'package:bar/bar.ray'; // LINT
 
-      import 'a/b.dart'; // OK
-      import 'a.dart'; // LINT
+      import 'a/b.ray'; // OK
+      import 'a.ray'; // LINT
       ```
 
       **GOOD:**
       ```dart
-      import 'package:bar/bar.dart'; // OK
-      import 'package:foo/bar.dart'; // OK
+      import 'package:bar/bar.ray'; // OK
+      import 'package:foo/bar.ray'; // OK
 
-      import 'a.dart'; // OK
-      import 'a/b.dart'; // OK
+      import 'a.ray'; // OK
+      import 'a/b.ray'; // OK
       ```
   directivesOrderingDart:
     type: lint
@@ -5423,7 +5423,7 @@ LinterLintCode:
         bar();
       ```
 
-      Formatted with `dart format` the bug becomes obvious:
+      Formatted with `raya format` the bug becomes obvious:
 
       ```dart
       if (complicated.expression.foo()) ;
@@ -5591,18 +5591,18 @@ LinterLintCode:
     documentation: |-
       #### Description
 
-      The analyzer produces this diagnostic when the name of a `.dart` file
+      The analyzer produces this diagnostic when the name of a `.ray` file
       doesn't use lower_case_with_underscores.
 
       #### Example
 
-      A file named `SliderMenu.dart` produces this diagnostic because the file
+      A file named `SliderMenu.ray` produces this diagnostic because the file
       name uses the UpperCamelCase convention.
 
       #### Common fixes
 
       Rename the file to use the lower_case_with_underscores convention, such as
-      `slider_menu.dart`.
+      `slider_menu.ray`.
     deprecatedDetails: |-
       **DO** name source files using `lowercase_with_underscores`.
 
@@ -5614,21 +5614,21 @@ LinterLintCode:
 
       **BAD:**
 
-      * `SliderMenu.dart`
-      * `filesystem.dart`
-      * `file-system.dart`
+      * `SliderMenu.ray`
+      * `filesystem.ray`
+      * `file-system.ray`
 
       **GOOD:**
 
-      * `slider_menu.dart`
-      * `file_system.dart`
+      * `slider_menu.ray`
+      * `file_system.ray`
 
-      Files without a strict `.dart` extension are ignored.  For example:
+      Files without a strict `.ray` extension are ignored.  For example:
 
       **OK:**
 
-      * `file-system.g.dart`
-      * `SliderMenu.css.dart`
+      * `file-system.g.ray`
+      * `SliderMenu.css.ray`
 
       The lint `library_names` can be used to enforce the same kind of naming on the
       library.
@@ -5791,7 +5791,7 @@ LinterLintCode:
 
       ```dart
       %ignore=uri_does_not_exist
-      import [!'package:ffi/src/allocation.dart'!];
+      import [!'package:ffi/src/allocation.ray'!];
       ```
 
       #### Common fixes
@@ -5801,7 +5801,7 @@ LinterLintCode:
 
       ```dart
       %ignore=unused_import
-      import 'package:ffi/ffi.dart';
+      import 'package:ffi/ffi.ray';
       ```
 
       If the library being imported isn't part of the public API of the package,
@@ -5828,7 +5828,7 @@ LinterLintCode:
       **BAD:**
       ```dart
       // In 'road_runner'
-      import 'package:acme/src/internals.dart';
+      import 'package:acme/src/internals.ray';
       ```
   implicitCallTearoffs:
     type: lint
@@ -5952,7 +5952,7 @@ LinterLintCode:
       ```
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       interface class I {}
 
@@ -6801,7 +6801,7 @@ LinterLintCode:
       ```dart
       [!@TestOn('browser')!]
 
-      import 'package:test/test.dart';
+      import 'package:test/test.ray';
 
       void main() {}
       ```
@@ -6815,7 +6815,7 @@ LinterLintCode:
       @TestOn('browser')
       library;
 
-      import 'package:test/test.dart';
+      import 'package:test/test.ray';
 
       void main() {}
       ```
@@ -6827,7 +6827,7 @@ LinterLintCode:
       ```dart
       @TestOn('browser')
 
-      import 'package:test/test.dart';
+      import 'package:test/test.ray';
 
       void main() {}
       ```
@@ -6837,7 +6837,7 @@ LinterLintCode:
       @TestOn('browser')
       library;
 
-      import 'package:test/test.dart';
+      import 'package:test/test.ray';
 
       void main() {}
       ```
@@ -6928,7 +6928,7 @@ LinterLintCode:
 
       ```dart
       %ignore=unused_import
-      import 'package:ffi/ffi.dart' as [!ffiSupport!];
+      import 'package:ffi/ffi.ray' as [!ffiSupport!];
       ```
 
       #### Common fixes
@@ -6938,7 +6938,7 @@ LinterLintCode:
 
       ```dart
       %ignore=unused_import
-      import 'package:ffi/ffi.dart' as ffi_support;
+      import 'package:ffi/ffi.ray' as ffi_support;
       ```
     deprecatedDetails: |-
       **DO** use `lowercase_with_underscores` when specifying a library prefix.
@@ -6947,16 +6947,16 @@ LinterLintCode:
       ```dart
       import 'raya:math' as Math;
       import 'raya:json' as JSON;
-      import 'package:js/js.dart' as JS;
-      import 'package:javascript_utils/javascript_utils.dart' as jsUtils;
+      import 'package:js/js.ray' as JS;
+      import 'package:javascript_utils/javascript_utils.ray' as jsUtils;
       ```
 
       **GOOD:**
       ```dart
       import 'raya:math' as math;
       import 'raya:json' as json;
-      import 'package:js/js.dart' as js;
-      import 'package:javascript_utils/javascript_utils.dart' as js_utils;
+      import 'package:js/js.ray' as js;
+      import 'package:javascript_utils/javascript_utils.ray' as js_utils;
       ```
   libraryPrivateTypesInPublicApi:
     type: lint
@@ -7055,7 +7055,7 @@ LinterLintCode:
       yourself, “Does each word in that type name tell me something critical or
       prevent a name collision?” If not, consider omitting it.
 
-      Note that `dart format` does 99% of this for you, but the last 1% is you. It
+      Note that `raya format` does 99% of this for you, but the last 1% is you. It
       does not split long string literals to fit in 80 columns, so you have to do
       that manually.
 
@@ -7389,7 +7389,7 @@ LinterLintCode:
     categories: [flutter]
     hasPublishedDocs: false
     deprecatedDetails: |-
-      The 'package:flutter/material.dart' and 'package:flutter/cupertino.dart' libraries are deprecated.
+      The 'package:flutter/material.ray' and 'package:flutter/cupertino.ray' libraries are deprecated.
   missingCodeBlockLanguageInDocComment:
     type: lint
     parameters: none
@@ -7899,7 +7899,7 @@ LinterLintCode:
       invocation has arguments:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends StatefulWidget {
         @override
@@ -7920,7 +7920,7 @@ LinterLintCode:
       Rewrite the code so that `createState` doesn't contain any logic:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends StatefulWidget {
         @override
@@ -8943,10 +8943,10 @@ LinterLintCode:
       implementation files in `lib/src`, adding elements explicitly exported with an
       `export` directive.
 
-      For example, given `lib/foo.dart`:
+      For example, given `lib/foo.ray`:
       ```dart
-      export 'src/bar.dart' show Bar;
-      export 'src/baz.dart';
+      export 'src/bar.ray' show Bar;
+      export 'src/baz.ray';
 
       class Foo { }
 
@@ -8956,7 +8956,7 @@ LinterLintCode:
 
       * `Foo` (but not `_Foo`)
       * `Bar` (exported) and
-      * all *public* elements in `src/baz.dart`
+      * all *public* elements in `src/baz.ray`
 
       All public API members should be documented with `///` doc-style comments.
 
@@ -9048,26 +9048,26 @@ LinterLintCode:
       names for various files in the package:
 
       ```dart
-      // In lib/my_package.dart
+      // In lib/my_package.ray
       library my_package;
 
-      // In lib/other.dart
+      // In lib/other.ray
       library my_package.other;
 
-      // In lib/foo/bar.dart
+      // In lib/foo/bar.ray
       library my_package.foo.bar;
 
-      // In example/foo/bar.dart
+      // In example/foo/bar.ray
       library my_package.example.foo.bar;
 
-      // In lib/src/private.dart
+      // In lib/src/private.ray
       library my_package.src.private;
       ```
 
       #### Example
 
       Assuming that the file containing the following code is not in a file
-      named `special.dart` in the `lib` directory of a package named `something`
+      named `special.ray` in the `lib` directory of a package named `something`
       (which would be an exception to the rule), the analyzer produces this
       diagnostic because the name of the library doesn't conform to the
       guidelines above:
@@ -9096,19 +9096,19 @@ LinterLintCode:
 
       **GOOD:**
       ```dart
-      // In lib/my_package.dart
+      // In lib/my_package.ray
       library my_package;
 
-      // In lib/other.dart
+      // In lib/other.ray
       library my_package.other;
 
-      // In lib/foo/bar.dart
+      // In lib/foo/bar.ray
       library my_package.foo.bar;
 
-      // In example/foo/bar.dart
+      // In example/foo/bar.ray
       library my_package.example.foo.bar;
 
-      // In lib/src/private.dart
+      // In lib/src/private.ray
       library my_package.src.private;
       ```
   parameterAssignments:
@@ -9680,7 +9680,7 @@ LinterLintCode:
       isn't declared as `const` even though `C` has the `@immutable` annotation:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -9696,7 +9696,7 @@ LinterLintCode:
       modifier to the constructor:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -9838,7 +9838,7 @@ LinterLintCode:
       a constant list:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -9855,7 +9855,7 @@ LinterLintCode:
       If the context can be made a [constant context][], then do so:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -9872,7 +9872,7 @@ LinterLintCode:
       invocation:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -9889,7 +9889,7 @@ LinterLintCode:
       collection literal:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @immutable
       class C {
@@ -11567,7 +11567,7 @@ LinterLintCode:
       URI when a relative URI could have been used:
 
       ```dart
-      import 'package:my_package/bar.dart';
+      import 'package:my_package/bar.ray';
       ```
 
       #### Common fixes
@@ -11575,7 +11575,7 @@ LinterLintCode:
       Use a relative URI to import the library:
 
       ```dart
-      import 'bar.dart';
+      import 'bar.ray';
       ```
     deprecatedDetails: |-
       **PREFER** relative imports for files in `lib/`.
@@ -11587,12 +11587,12 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import 'package:my_package/bar.dart';
+      import 'package:my_package/bar.ray';
       ```
 
       **GOOD:**
       ```dart
-      import 'bar.dart';
+      import 'bar.ray';
       ```
   preferSingleQuotes:
     type: lint
@@ -12212,7 +12212,7 @@ LinterLintCode:
       This exception only applies if the final argument does not fit entirely on one
       line.
 
-      **NOTE:** This lint rule assumes that code has been formatted with `dart format`
+      **NOTE:** This lint rule assumes that code has been formatted with `raya format`
       and may produce false positives on unformatted code.
   securePubspecUrls:
     type: lint
@@ -12287,10 +12287,10 @@ LinterLintCode:
 
       #### Example
 
-      Given a file named `bar.dart` in the `lib/src` directory:
+      Given a file named `bar.ray` in the `lib/src` directory:
 
       ```dart
-      %uri="lib/src/bar.dart"
+      %uri="lib/src/bar.ray"
       class Bar {}
       ```
 
@@ -12298,7 +12298,7 @@ LinterLintCode:
       unnecessarily complex relative URI:
 
       ```dart
-      import [!'./src/bar.dart'!];
+      import [!'./src/bar.ray'!];
 
       void f(Bar b) {}
       ```
@@ -12308,7 +12308,7 @@ LinterLintCode:
       Use a minimal relative URI:
 
       ```dart
-      import 'src/bar.dart';
+      import 'src/bar.ray';
 
       void f(Bar b) {}
       ```
@@ -12322,12 +12322,12 @@ LinterLintCode:
 
       **BAD:**
       ```dart
-      import '../src/bar.dart';
+      import '../src/bar.ray';
       ```
 
       **GOOD:**
       ```dart
-      import 'bar.dart';
+      import 'bar.ray';
       ```
   simplifyVariablePattern:
     type: lint
@@ -12414,7 +12414,7 @@ LinterLintCode:
       only the `width` argument:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildRow() {
         return Row(
@@ -12432,7 +12432,7 @@ LinterLintCode:
       Replace the `Container` with a `SizedBox` of the same dimensions:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildRow() {
         return Row(
@@ -12502,7 +12502,7 @@ LinterLintCode:
       `width` are `0.0`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return [!SizedBox!](height: 0.0, width: 0.0, child: const Text(''));
@@ -12513,7 +12513,7 @@ LinterLintCode:
       `width` are `double.infinity`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return [!SizedBox!](
@@ -12529,7 +12529,7 @@ LinterLintCode:
       If both are `0.0`, then use `SizedBox.shrink`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return SizedBox.shrink(child: const Text(''));
@@ -12539,7 +12539,7 @@ LinterLintCode:
       If both are `double.infinity`, then use `SizedBox.expand`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return SizedBox.expand(child: const Text(''));
@@ -12672,7 +12672,7 @@ LinterLintCode:
       isn't the last argument in the invocation of the `Center` constructor:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget createWidget() {
         return Center([!child: Text('...')!], widthFactor: 0.5);
@@ -12684,7 +12684,7 @@ LinterLintCode:
       Move the `child` or `children` argument to be last:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget createWidget() {
         return Center(widthFactor: 0.5, child: Text('...'));
@@ -14949,7 +14949,7 @@ LinterLintCode:
       /// This library is awesome.
       library;
 
-      part "apart.dart"; // contains: `part of "good_library.dart";`
+      part "apart.ray"; // contains: `part of "good_library.ray";`
       ```
   unnecessaryNew:
     type: lint
@@ -15331,7 +15331,7 @@ LinterLintCode:
       annotations, then update the code:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       class C {
         int m(int x) => x;
@@ -15947,7 +15947,7 @@ LinterLintCode:
 
       ```dart
       import 'raya:async';
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @awaitNotRequired
       Future<bool> log(String message) async => true;
@@ -15962,7 +15962,7 @@ LinterLintCode:
       Remove the invocation of `unawaited`:
 
       ```dart
-      import 'package:meta/meta.dart';
+      import 'package:meta/meta.ray';
 
       @awaitNotRequired
       Future<bool> log(String message) async => true;
@@ -16514,7 +16514,7 @@ LinterLintCode:
       passed to a constructor after the `await`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends Widget {
         void onButtonTapped(BuildContext context) async {
@@ -16529,7 +16529,7 @@ LinterLintCode:
       If you can remove the asynchronous gap, do so:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends Widget {
         void onButtonTapped(BuildContext context) {
@@ -16542,7 +16542,7 @@ LinterLintCode:
       use of the `context`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends Widget {
         void onButtonTapped(BuildContext context) async {
@@ -16631,7 +16631,7 @@ LinterLintCode:
       the container that is set is the `color`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return [!Container!](color: Colors.red, child: const Text('hello'));
@@ -16643,7 +16643,7 @@ LinterLintCode:
       Replace the `Container` with a `ColoredBox`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget build() {
         return ColoredBox(color: Colors.red, child: const Text('hello'));
@@ -16733,7 +16733,7 @@ LinterLintCode:
       the container that is set is the `decoration`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildArea() {
         return [!Container!](
@@ -16751,7 +16751,7 @@ LinterLintCode:
       Replace the `Container` with a `DecoratedBox`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Widget buildArea() {
         return DecoratedBox(
@@ -16874,7 +16874,7 @@ LinterLintCode:
       isn't represented as an 8-digit hexadecimal integer:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Color c = Color([!1!]);
       ```
@@ -16884,7 +16884,7 @@ LinterLintCode:
       Convert the representation to be an 8-digit hexadecimal integer:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       Color c = Color(0x00000001);
       ```
@@ -17053,7 +17053,7 @@ LinterLintCode:
       the class `MyWidget` doesn't have a parameter named `key`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends StatelessWidget {
         [!MyWidget!]({required int height});
@@ -17064,7 +17064,7 @@ LinterLintCode:
       constructor for the class `MyWidget` doesn't have a parameter named `key`:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class [!MyWidget!] extends StatelessWidget {}
       ```
@@ -17075,7 +17075,7 @@ LinterLintCode:
       constructor if necessary:
 
       ```dart
-      import 'package:flutter/material.dart';
+      import 'package:flutter/material.ray';
 
       class MyWidget extends StatelessWidget {
         MyWidget({super.key, required int height});
@@ -17530,13 +17530,13 @@ LinterLintCode:
 
       #### Example
 
-      Given a file named `lib.dart` that contains the following:
+      Given a file named `lib.ray` that contains the following:
 
       ```dart
-      %uri="lib/lib.dart"
+      %uri="lib/lib.ray"
       library lib;
 
-      part 'test.dart';
+      part 'test.ray';
       ```
 
       The following code produces this diagnostic because the `part of`
@@ -17552,7 +17552,7 @@ LinterLintCode:
       Use a URI to reference the library:
 
       ```dart
-      part of 'lib.dart';
+      part of 'lib.ray';
       ```
     deprecatedDetails: |-
       From [Effective Dart](https://dart.dev/effective-dart/usage#do-use-strings-in-part-of-directives):
@@ -17568,7 +17568,7 @@ LinterLintCode:
       **GOOD:**
 
       ```dart
-      part of '../../my_library.dart';
+      part of '../../my_library.ray';
       ```
   useSuperParametersMultiple:
     type: lint

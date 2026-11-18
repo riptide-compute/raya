@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///implicit_new.dart" as prefix;
+import "org-dartlang-testcase:///implicit_new.ray" as prefix;
 
 class Foo extends core::Object {
   synthetic constructor •() → self::Foo

@@ -1,0 +1,29 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'bool_assignment_test.ray' as bool_assignments;
+import 'deprecated_member_test.ray' as deprecated_members;
+import 'instance_member_test.ray' as instance_member;
+import 'is_no_such_method_test.ray' as is_no_such_method;
+import 'locality_test.ray' as locality;
+import 'named_argument_test.ray' as named_argument;
+import 'non_type_member_test.ray' as non_type_member;
+import 'static_member_test.ray' as static_member;
+import 'switch_statement_test.ray' as switch_statement;
+
+void main() {
+  defineReflectiveSuite(() {
+    bool_assignments.main();
+    deprecated_members.main();
+    instance_member.main();
+    is_no_such_method.main();
+    locality.main();
+    named_argument.main();
+    non_type_member.main();
+    static_member.main();
+    switch_statement.main();
+  });
+}

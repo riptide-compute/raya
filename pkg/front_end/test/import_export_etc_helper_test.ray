@@ -1,0 +1,288 @@
+// Copyright (c) 2024, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:front_end/src/util/import_export_etc_helper.ray';
+
+void main() {
+  // Simple imports.
+  expect(
+    getFileInfoHelperFromString("""
+import "foo.ray";
+import "bar.ray";
+""").getContent(),
+    """
+Imports:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // "Advanced" imports.
+  expect(
+    getFileInfoHelperFromString("""
+import "foo"
+            ".ray";
+import '''
+bar.ray''';
+""").getContent(),
+    """
+Imports:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // Simple exports.
+  expect(
+    getFileInfoHelperFromString("""
+export "foo.ray";
+export "bar.ray";
+""").getContent(),
+    """
+Exports:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // "Advanced" exports.
+  expect(
+    getFileInfoHelperFromString("""
+export "foo"
+".ray";
+export '''
+bar.ray''';
+""").getContent(),
+    """
+Exports:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // Simple parts.
+  expect(
+    getFileInfoHelperFromString("""
+part "foo.ray";
+part "bar.ray";
+""").getContent(),
+    """
+Parts:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // "Advanced" parts.
+  expect(
+    getFileInfoHelperFromString("""
+part "foo"
+".ray";
+part '''
+bar.ray''';
+""").getContent(),
+    """
+Parts:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // Simple part of uri.
+  expect(
+    getFileInfoHelperFromString("""
+part of "foo.ray";
+""").getContent(),
+    """
+Part of uris:
+ - foo.ray
+"""
+        .trim(),
+  );
+
+  // "Advanced" part of uri.
+  expect(
+    getFileInfoHelperFromString("""
+part of "foo"
+".ray";
+part of '''
+bar.ray''';
+""").getContent(),
+    """
+Part of uris:
+ - foo.ray
+ - bar.ray
+"""
+        .trim(),
+  );
+
+  // Simple part of name.
+  expect(
+    getFileInfoHelperFromString("""
+part of foo.bar.baz;
+""").getContent(),
+    """
+Part of identifiers:
+ - foo.bar.baz
+"""
+        .trim(),
+  );
+
+  // "Advanced" part of name.
+  expect(
+    getFileInfoHelperFromString("""
+part of foo
+.
+bar
+.
+baz;
+""").getContent(),
+    """
+Part of identifiers:
+ - foo.bar.baz
+"""
+        .trim(),
+  );
+
+  // Simple library with name
+  expect(
+    getFileInfoHelperFromString("""
+library foo.bar.baz;
+""").getContent(),
+    """
+Library names:
+ - foo.bar.baz
+"""
+        .trim(),
+  );
+
+  // "Advanced" library with name
+  expect(
+    getFileInfoHelperFromString("""
+library
+
+foo
+.
+
+bar
+.baz;
+""").getContent(),
+    """
+Library names:
+ - foo.bar.baz
+"""
+        .trim(),
+  );
+
+  // Library without name
+  expect(
+    getFileInfoHelperFromString("""
+library;
+""").getContent(),
+    """
+"""
+        .trim(),
+  );
+
+  // Weird combination
+  expect(
+    getFileInfoHelperFromString("""
+import "foo.ray";
+export "foo.ray";
+export "bar.ray";
+import "bar.ray";
+import "foo"
+            ".ray";
+export "foo"
+".ray";
+export '''
+bar.ray''';
+import '''
+bar.ray''';
+
+part "foo.ray";
+part "bar.ray";
+
+part "foo"
+".ray";
+part '''
+bar.ray''';
+
+part of "foo.ray";
+
+part of "foo"
+".ray";
+part of '''
+bar.ray''';
+
+part of foo;
+part of foo.bar;
+part of foo.bar.baz;
+part of foo
+.bar;
+part of foo
+.
+bar
+.
+baz;
+
+library foo.bar.baz;
+library foo.bar;
+
+library
+
+foo
+.bar    .baz;
+
+library;
+library;
+library;
+library;
+library;
+
+""").getContent(),
+    """
+Imports:
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
+Exports:
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
+Parts:
+ - foo.ray
+ - bar.ray
+ - foo.ray
+ - bar.ray
+Part of uris:
+ - foo.ray
+ - foo.ray
+ - bar.ray
+Part of identifiers:
+ - foo
+ - foo.bar
+ - foo.bar.baz
+ - foo.bar
+ - foo.bar.baz
+Library names:
+ - foo.bar.baz
+ - foo.bar
+ - foo.bar.baz
+"""
+        .trim(),
+  );
+}
+
+void expect(Object? actual, Object? expect) {
+  if (expect != actual) throw "Expected '$expect' got '$actual'";
+}

@@ -2,7 +2,7 @@ name: SwiftClassTestLibrary
 description: 'Tests Swift classes'
 language: objc
 output:
-  bindings: 'swift_class_test_bindings.dart'
+  bindings: 'swift_class_test_bindings.ray'
   objc-bindings: 'swift_class_test_bindings.m'
 exclude-all-by-default: true
 ffi-native:

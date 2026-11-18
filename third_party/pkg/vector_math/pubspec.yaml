@@ -1,7 +1,7 @@
 name: vector_math
 version: 2.4.0-wip
 description: A Vector Math library for 2D and 3D applications.
-repository: https://github.com/google/vector_math.dart
+repository: https://github.com/google/vector_math.ray
 
 environment:
   sdk: ^3.7.0

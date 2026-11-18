@@ -19,6 +19,6 @@ type_defaults: []
 method: "main"
 static: true
 offset: 16 # on 'print'
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   foo.isEven()

@@ -461,7 +461,7 @@ application/vnd.curl.car			car
 application/vnd.curl.pcurl			pcurl
 # application/vnd.cyan.dean.root+xml
 # application/vnd.cybank
-application/vnd.dart				dart
+application/vnd.ray				dart
 application/vnd.data-vision.rdz			rdz
 # application/vnd.debian.binary-package
 application/vnd.dece.data			uvf uvvf uvd uvvd

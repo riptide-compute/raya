@@ -1,54 +1,54 @@
 callable:
-  - library: 'lib1.dart'
-  - library: 'lib2.dart'
+  - library: 'lib1.ray'
+  - library: 'lib2.ray'
     class: A
-  - library: 'lib2.dart'
+  - library: 'lib2.ray'
     class: B
     member: imethod5
-  - library: 'lib2.dart'
+  - library: 'lib2.ray'
     member: sfield9
-  - library: 'lib3.dart'
+  - library: 'lib3.ray'
     class: ['A', 'B']
-  - library: 'lib4.dart'
-  - library: 'prefix/lib1.dart'
-  - library: 'prefix/lib2.dart'
+  - library: 'lib4.ray'
+  - library: 'prefix/lib1.ray'
+  - library: 'prefix/lib2.ray'
 
 can-be-used-as-type:
-  - library: 'lib5.dart'
-  - library: 'lib3.dart'
+  - library: 'lib5.ray'
+  - library: 'lib3.ray'
     class: ['F', 'G']
-  - library: 'lib3.dart'
+  - library: 'lib3.ray'
     extension_type: 'H'
 
 extendable:
-  - library: 'lib1.dart'
+  - library: 'lib1.ray'
     class: ['A', 'O', 'Q', 'S', 'T', 'V']
-  - library: 'lib2.dart'
-  - library: 'lib4.dart'
+  - library: 'lib2.ray'
+  - library: 'lib4.ray'
 
 can-be-overridden:
-  - library: 'lib1.dart'
+  - library: 'lib1.ray'
     class: ['A', 'Q', 'U']
-  - library: 'lib2.dart'
+  - library: 'lib2.ray'
     class: 'D'
     member: 'build'
-  - library: 'lib4.dart'
+  - library: 'lib4.ray'
 
 dynamically-callable:
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: ['A', 'B', 'D']
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: E
     member: dcMethod5
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: E
     member: 'get:dcGetter3'
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: E
     member: 'set:dcSetter3'
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: E
     member: dcField7
-  - library: 'lib6.dart'
+  - library: 'lib6.ray'
     class: E
     member: dcField8

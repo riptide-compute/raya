@@ -2,73 +2,73 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue47994a.dart:14:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:14:18: Error: Constant evaluation error:
 // const _assert1 = BuildAssert(false);
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:14: Context: This assertion failed.
+// pkg/front_end/testcases/general/issue47994a.ray:11:14: Context: This assertion failed.
 //     : assert(condition, message);
 //              ^
-// pkg/front_end/testcases/general/issue47994a.dart:14:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:14:7: Context: While analyzing:
 // const _assert1 = BuildAssert(false);
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:15:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:15:18: Error: Constant evaluation error:
 // const _assert2 = BuildAssert(false, null);
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:14: Context: This assertion failed.
+// pkg/front_end/testcases/general/issue47994a.ray:11:14: Context: This assertion failed.
 //     : assert(condition, message);
 //              ^
-// pkg/front_end/testcases/general/issue47994a.dart:15:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:15:7: Context: While analyzing:
 // const _assert2 = BuildAssert(false, null);
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:16:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:16:18: Error: Constant evaluation error:
 // const _assert3 = BuildAssert(false, 'foo');
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:14: Context: This assertion failed with message: foo
+// pkg/front_end/testcases/general/issue47994a.ray:11:14: Context: This assertion failed with message: foo
 //     : assert(condition, message);
 //              ^
-// pkg/front_end/testcases/general/issue47994a.dart:16:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:16:7: Context: While analyzing:
 // const _assert3 = BuildAssert(false, 'foo');
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:17:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:17:18: Error: Constant evaluation error:
 // const _assert4 = BuildAssert(false, 0);
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:25: Context: This assertion failed with a non-String message.
+// pkg/front_end/testcases/general/issue47994a.ray:11:25: Context: This assertion failed with a non-String message.
 //     : assert(condition, message);
 //                         ^
-// pkg/front_end/testcases/general/issue47994a.dart:17:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:17:7: Context: While analyzing:
 // const _assert4 = BuildAssert(false, 0);
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:18:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:18:18: Error: Constant evaluation error:
 // const _assert5 = BuildAssert(false, const {});
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:25: Context: This assertion failed with a non-String message.
+// pkg/front_end/testcases/general/issue47994a.ray:11:25: Context: This assertion failed with a non-String message.
 //     : assert(condition, message);
 //                         ^
-// pkg/front_end/testcases/general/issue47994a.dart:18:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:18:7: Context: While analyzing:
 // const _assert5 = BuildAssert(false, const {});
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:19:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:19:18: Error: Constant evaluation error:
 // const _assert6 = BuildAssert(false, #_symbol);
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:25: Context: This assertion failed with a non-String message.
+// pkg/front_end/testcases/general/issue47994a.ray:11:25: Context: This assertion failed with a non-String message.
 //     : assert(condition, message);
 //                         ^
-// pkg/front_end/testcases/general/issue47994a.dart:19:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:19:7: Context: While analyzing:
 // const _assert6 = BuildAssert(false, #_symbol);
 //       ^
 //
-// pkg/front_end/testcases/general/issue47994a.dart:20:18: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/issue47994a.ray:20:18: Error: Constant evaluation error:
 // const _assert7 = BuildAssert(false, const Const());
 //                  ^
-// pkg/front_end/testcases/general/issue47994a.dart:11:25: Context: This assertion failed with a non-String message.
+// pkg/front_end/testcases/general/issue47994a.ray:11:25: Context: This assertion failed with a non-String message.
 //     : assert(condition, message);
 //                         ^
-// pkg/front_end/testcases/general/issue47994a.dart:20:7: Context: While analyzing:
+// pkg/front_end/testcases/general/issue47994a.ray:20:7: Context: While analyzing:
 // const _assert7 = BuildAssert(false, const Const());
 //       ^
 //
@@ -100,7 +100,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue47994a.dart:
-- BuildAssert. (from org-dartlang-testcase:///issue47994a.dart:10:9)
-- Const. (from org-dartlang-testcase:///issue47994a.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///issue47994a.ray:
+- BuildAssert. (from org-dartlang-testcase:///issue47994a.ray:10:9)
+- Const. (from org-dartlang-testcase:///issue47994a.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

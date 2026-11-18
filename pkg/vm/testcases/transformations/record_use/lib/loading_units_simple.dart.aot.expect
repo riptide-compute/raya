@@ -1,11 +1,11 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "package:meta/meta.dart" as meta;
-import "package:record_use_test/loading_units_simple_helper.dart" as loa;
+import "package:meta/meta.ray" as meta;
+import "package:record_use_test/loading_units_simple_helper.ray" as loa;
 
-import "package:meta/meta.dart" show RecordUse;
-import "package:record_use_test/loading_units_simple_helper.dart" deferred as helper;
+import "package:meta/meta.ray" show RecordUse;
+import "package:record_use_test/loading_units_simple_helper.ray" deferred as helper;
 
 class SomeClass extends core::Object {
 

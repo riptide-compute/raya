@@ -30,7 +30,7 @@
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
-**/generated_plugin_registrant.dart
+**/generated_plugin_registrant.ray
 .packages
 .pub-preload-cache/
 .pub-cache/

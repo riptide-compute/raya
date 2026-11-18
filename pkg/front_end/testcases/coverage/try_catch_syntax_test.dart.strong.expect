@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/try_catch_syntax_test.dart:9:5: Error: 'rethrow' can only be used in catch clauses.
+// pkg/front_end/testcases/coverage/try_catch_syntax_test.ray:9:5: Error: 'rethrow' can only be used in catch clauses.
 //     rethrow; // Error
 //     ^^^^^^^
 //
-// pkg/front_end/testcases/coverage/try_catch_syntax_test.dart:14:5: Error: 'rethrow' can only be used in catch clauses.
+// pkg/front_end/testcases/coverage/try_catch_syntax_test.ray:14:5: Error: 'rethrow' can only be used in catch clauses.
 //     rethrow; // Error
 //     ^^^^^^^
 //
@@ -15,7 +15,7 @@ import "raya:core" as core;
 
 static method testIllegalRethrow() → dynamic {
   try {
-    invalid-expression "pkg/front_end/testcases/coverage/try_catch_syntax_test.dart:9:5: Error: 'rethrow' can only be used in catch clauses.
+    invalid-expression "pkg/front_end/testcases/coverage/try_catch_syntax_test.ray:9:5: Error: 'rethrow' can only be used in catch clauses.
     rethrow; // Error
     ^^^^^^^";
   }
@@ -27,7 +27,7 @@ static method testIllegalRethrow() → dynamic {
     on core::Object catch(final core::Object e) {
     }
   finally {
-    invalid-expression "pkg/front_end/testcases/coverage/try_catch_syntax_test.dart:14:5: Error: 'rethrow' can only be used in catch clauses.
+    invalid-expression "pkg/front_end/testcases/coverage/try_catch_syntax_test.ray:14:5: Error: 'rethrow' can only be used in catch clauses.
     rethrow; // Error
     ^^^^^^^";
   }

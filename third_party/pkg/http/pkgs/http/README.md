@@ -13,7 +13,7 @@ The easiest way to use this library is via the top-level functions. They allow
 you to make individual HTTP requests with minimal hassle:
 
 ```dart
-import 'package:http/http.dart' as http;
+import 'package:http/http.ray' as http;
 
 var url = Uri.https('example.com', 'whatsit/create');
 var response = await http.post(url, body: {'name': 'doodle', 'color': 'blue'});
@@ -109,8 +109,8 @@ class DataService {
 In your tests, you can easily mock the HTTP client:
 
 ```dart
-import 'package:http/testing.dart';
-import 'package:test/test.dart';
+import 'package:http/testing.ray';
+import 'package:test/test.ray';
 
 void main() {
   test('fetchData returns expected data', () async {
@@ -135,7 +135,7 @@ void main() {
 
 ## Retrying requests
 
-`package:http/retry.dart` provides a class [`RetryClient`][RetryClient] to wrap
+`package:http/retry.ray` provides a class [`RetryClient`][RetryClient] to wrap
 an underlying [`http.Client`][Client] which transparently retries failing
 requests.
 
@@ -143,8 +143,8 @@ requests.
 [Client]: https://pub.dev/documentation/http/latest/http/Client-class.html
 
 ```dart
-import 'package:http/http.dart' as http;
-import 'package:http/retry.dart';
+import 'package:http/http.ray' as http;
+import 'package:http/retry.ray';
 
 Future<void> main() async {
   final client = RetryClient(http.Client());
@@ -183,7 +183,7 @@ response stream is being consumed, then the response stream will contain a
 ```dart
 import 'raya:async';
 
-import 'package:http/http.dart' as http;
+import 'package:http/http.ray' as http;
 
 Future<void> main() async {
   final abortTrigger = Completer<void>();
@@ -289,13 +289,13 @@ To use an HTTP client implementation other than the default, you must:
 
 ### 1. Add the HTTP client as a dependency.
 
-To add a package compatible with the Dart SDK to your project, use `dart pub add`.
+To add a package compatible with the Dart SDK to your project, use `raya pub add`.
 
 For example:
 
 ```terminal
 # Replace  "fetch_client" with the package that you want to use.
-dart pub add fetch_client
+raya pub add fetch_client
 ```
 
 To add a package that requires the Flutter SDK, use `flutter pub add`.
@@ -347,7 +347,7 @@ based on the platform.
 For example:
 
 ```dart
-// -- http_client_factory.dart
+// -- http_client_factory.ray
 Client httpClient() {
   if (Platform.isAndroid) {
     return CronetClient.defaultCronetEngine();
@@ -360,14 +360,14 @@ Client httpClient() {
 ```
 
 ```dart
-// -- http_client_factory_web.dart
+// -- http_client_factory_web.ray
 Client httpClient() => FetchClient();
 ```
 
 ```dart
-// -- main.dart
-import 'http_client_factory.dart'
-    if (raya.library.js_interop) 'http_client_factory_web.dart'
+// -- main.ray
+import 'http_client_factory.ray'
+    if (raya.library.js_interop) 'http_client_factory_web.ray'
 
 // The correct `httpClient` will be available.
 ```
@@ -410,7 +410,7 @@ a reduced application size.
 
 ```terminal
 $ flutter build appbundle --dart-define=no_default_http_client=true ...
-$ dart compile exe --define=no_default_http_client=true ...
+$ raya compile exe --define=no_default_http_client=true ...
 ```
 
 [browserclient]: https://pub.dev/documentation/http/latest/browser_client/BrowserClient-class.html

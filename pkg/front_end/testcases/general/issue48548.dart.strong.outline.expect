@@ -21,6 +21,6 @@ static method expect(dynamic expected, dynamic actual) → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: RedirectingFactoryTearOff @ org-dartlang-testcase:///issue48548.dart:15:14 -> RedirectingFactoryTearOffConstant(A.)
-Evaluated: ConstructorTearOff @ org-dartlang-testcase:///issue48548.dart:16:18 -> ConstructorTearOffConstant(_AImpl.)
+Evaluated: RedirectingFactoryTearOff @ org-dartlang-testcase:///issue48548.ray:15:14 -> RedirectingFactoryTearOffConstant(A.)
+Evaluated: ConstructorTearOff @ org-dartlang-testcase:///issue48548.ray:16:18 -> ConstructorTearOffConstant(_AImpl.)
 Extra constant evaluation: evaluated: 4, effectively constant: 2

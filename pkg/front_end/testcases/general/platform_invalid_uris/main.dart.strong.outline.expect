@@ -10,39 +10,39 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.dart:5:9: Error: Couldn't parse URI ':a':
+// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.ray:5:9: Error: Couldn't parse URI ':a':
 //   Invalid empty scheme.
 // import ':a';
 //         ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.dart:6:9: Error: Couldn't parse URI ':b':
+// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.ray:6:9: Error: Couldn't parse URI ':b':
 //   Invalid empty scheme.
 // export ':b';
 //         ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.dart:5:8: Error: Expected a URI.
+// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.ray:5:8: Error: Expected a URI.
 // import ':a';
 //        ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.dart:6:1: Error: Expected a URI.
+// pkg/front_end/testcases/general/platform_invalid_uris/origin_lib.ray:6:1: Error: Expected a URI.
 // export ':b';
 // ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.dart:8:9: Error: Couldn't parse URI ':c':
+// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.ray:8:9: Error: Couldn't parse URI ':c':
 //   Invalid empty scheme.
 // import ':c';
 //         ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.dart:9:9: Error: Couldn't parse URI ':d':
+// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.ray:9:9: Error: Couldn't parse URI ':d':
 //   Invalid empty scheme.
 // export ':d';
 //         ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.dart:8:8: Error: Expected a URI.
+// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.ray:8:8: Error: Expected a URI.
 // import ':c';
 //        ^
 //
-// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.dart:9:1: Error: Expected a URI.
+// pkg/front_end/testcases/general/platform_invalid_uris/patch_lib.ray:9:1: Error: Expected a URI.
 // export ':d';
 // ^
 //
@@ -56,7 +56,7 @@ import "raya:_internal";
 import "org-dartlang-malformed-uri:?%3Ac";
 export "org-dartlang-malformed-uri:?%3Ad";
 
-@/* from org-dartlang-testcase:///patch_lib.dart */ _in::patch
+@/* from org-dartlang-testcase:///patch_lib.ray */ _in::patch
 class Class extends core::Object {
   synthetic constructor •() → self2::Class
     ;
@@ -80,5 +80,5 @@ import self as self6;
 
 
 Extra constant evaluation status:
-Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.dart:11:1 -> InstanceConstant(const _Patch{})
+Evaluated: FileUriExpression @ org-dartlang-testcase:///patch_lib.ray:11:1 -> InstanceConstant(const _Patch{})
 Extra constant evaluation: evaluated: 1, effectively constant: 1

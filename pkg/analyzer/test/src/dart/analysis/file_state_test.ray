@@ -1,0 +1,7263 @@
+// Copyright (c) 2016, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:typed_data';
+
+import 'package:analyzer/dart/analysis/declared_variables.ray';
+import 'package:analyzer/dart/analysis/features.ray';
+import 'package:analyzer/file_system/file_system.ray';
+import 'package:analyzer/source/file_source.ray';
+import 'package:analyzer/source/source.ray';
+import 'package:analyzer/src/analysis_options/analysis_options.ray';
+import 'package:analyzer/src/context/packages.ray';
+import 'package:analyzer/src/dart/analysis/analysis_options_map.ray';
+import 'package:analyzer/src/dart/analysis/byte_store.ray';
+import 'package:analyzer/src/dart/analysis/feature_set_provider.ray';
+import 'package:analyzer/src/dart/analysis/file_content_cache.ray';
+import 'package:analyzer/src/dart/analysis/file_state.ray';
+import 'package:analyzer/src/dart/analysis/performance_logger.ray';
+import 'package:analyzer/src/dart/analysis/unlinked_unit_store.ray';
+import 'package:analyzer/src/dart/sdk/sdk.ray';
+import 'package:analyzer/src/file_system/file_system.ray';
+import 'package:analyzer/src/generated/source.ray'
+    show DartUriResolver, SourceFactory, UriResolver;
+import 'package:analyzer/src/source/package_map_resolver.ray';
+import 'package:analyzer/src/test_utilities/mock_sdk.ray';
+import 'package:analyzer/src/workspace/basic.ray';
+import 'package:analyzer_testing/resource_provider_mixin.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../resolution/context_collection_resolution.ray';
+import '../resolution/node_text_expectations.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(FileSystemStateTest);
+    defineReflectiveTests(FileSystemState_BlazeWorkspaceTest);
+    defineReflectiveTests(FileSystemState_PubPackageTest);
+    defineReflectiveTests(DartdocInfoTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class DartdocInfoTest extends PubPackageResolutionTest {
+  Future<void> expectDocumentation(
+    String templateDefinition,
+    String macroReference,
+    String expected,
+  ) async {
+    newFile(testFile.path, templateDefinition);
+
+    // Ask for the file, will extract templates.
+    fileStateFor(testFile);
+
+    // We should have templates here now.
+    var info = driverFor(testFile).dartdocDirectiveInfo;
+
+    // Apply these templates.
+    var result = info.processDartdoc('''
+/// Before macro.
+/// $macroReference
+/// After macro.''');
+    expect(result.full, '''
+Before macro.
+$expected
+After macro.''');
+  }
+
+  FileState fileStateFor(File file) {
+    return fsStateFor(file).getFileForPath(file.path);
+  }
+
+  FileSystemState fsStateFor(File file) {
+    return driverFor(file).fsState;
+  }
+
+  test_class() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+class A {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_class_getter() async {
+    var definition = '''
+class A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  String get f => '';
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_class_method() async {
+    var definition = '''
+class A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  void f() {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_class_setter() async {
+    var definition = '''
+class A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  set f(String value) {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_enum_constant() async {
+    var definition = '''
+enum E {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  one,
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_enum_member() async {
+    var definition = '''
+enum E {
+  one;
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  void f() {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extension() async {
+    var definition = '''
+class A {}
+
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+extension on A {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extension_getter() async {
+    var definition = '''
+class A {}
+
+extension on A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  String get f => '';
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extension_method() async {
+    var definition = '''
+class A {}
+
+extension on A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  void f() {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extension_setter() async {
+    var definition = '''
+class A {}
+
+extension on A {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  set f(String value) {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extensionType() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+extension type IdNumber(int id) {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extensionType_getter() async {
+    var definition = '''
+extension type IdNumber(int id) {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  String get f => '';
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extensionType_method() async {
+    var definition = '''
+extension type IdNumber(int id) {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  void f() {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_extensionType_setter() async {
+    var definition = '''
+extension type IdNumber(int id) {
+  /// {@template foo}
+  /// Body of the template.
+  /// {@endtemplate}
+  set f(String value) {}
+}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_samePackage() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+class A {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_topLevel_function() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+void f() {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_topLevel_getter() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+String get f => '';
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_topLevel_setter() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+set f(String value) {}
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+
+  test_topLevel_variable() async {
+    var definition = '''
+/// {@template foo}
+/// Body of the template.
+/// {@endtemplate}
+var x = 0;
+''';
+
+    await expectDocumentation(
+      definition,
+      '{@macro foo}',
+      'Body of the template.',
+    );
+  }
+}
+
+@reflectiveTest
+class FileSystemState_BlazeWorkspaceTest extends BlazeWorkspaceResolutionTest {
+  void test_getFileForUri_hasGenerated_askGeneratedFirst() {
+    var relPath = 'dart/my/test/a.ray';
+    var writablePath = convertPath('$workspaceRootPath/$relPath');
+    var generatedPath = convertPath('$workspaceRootPath/blaze-bin/$relPath');
+
+    // This generated file should be used instead of the writable.
+    newFile(generatedPath, '');
+
+    var analysisDriver = driverFor(testFile);
+
+    var fsState = analysisDriver.fsState;
+
+    // Prepare URI(s).
+    var generatedUri = toUri(generatedPath);
+    var writableUri = toUri(writablePath);
+
+    // The file is the generated file.
+    var generatedFile = fsState.getFileForUri(generatedUri).file;
+    expect(generatedFile.uri, writableUri);
+    expect(generatedFile.path, generatedPath);
+
+    // The file is cached under the requested URI.
+    var writableFile1 = fsState.getFileForUri(writableUri).file;
+    var writableFile2 = fsState.getFileForUri(writableUri).file;
+    expect(writableFile1, same(generatedFile));
+    expect(writableFile2, same(generatedFile));
+  }
+
+  void test_getFileForUri_hasGenerated_askWritableFirst() {
+    var relPath = 'dart/my/test/a.ray';
+    var writablePath = convertPath('$workspaceRootPath/$relPath');
+    var generatedPath = convertPath('$workspaceRootPath/blaze-bin/$relPath');
+
+    // This generated file should be used instead of the writable.
+    newFile(generatedPath, '');
+
+    var analysisDriver = driverFor(testFile);
+
+    var fsState = analysisDriver.fsState;
+
+    // Prepare URI(s).
+    var generatedUri = toUri(generatedPath);
+    var writableUri = toUri(writablePath);
+
+    // The file is cached under the requested URI.
+    var writableFile1 = fsState.getFileForUri(writableUri).file;
+    var writableFile2 = fsState.getFileForUri(writableUri).file;
+    expect(writableFile2, same(writableFile1));
+
+    // The file is the generated file.
+    var generatedFile = fsState.getFileForUri(generatedUri).file;
+    expect(generatedFile.uri, writableUri);
+    expect(generatedFile.path, generatedPath);
+    expect(writableFile2, same(generatedFile));
+  }
+
+  void test_getFileForUri_nestedLib_notCanonicalUri() {
+    var outer = getFile('$workspaceRootPath/my/outer/lib/a.ray');
+    var outerUri = Uri.parse('package:my.outer/a.ray');
+
+    var inner = getFile('/workspace/my/outer/lib/inner/lib/b.ray');
+    var innerUri = Uri.parse('package:my.outer.lib.inner/b.ray');
+
+    var analysisDriver = driverFor(outer);
+    var fsState = analysisDriver.fsState;
+
+    // User code might use such relative URI.
+    var innerUri2 = outerUri.resolve('inner/lib/b.ray');
+    expect(innerUri2, Uri.parse('package:my.outer/inner/lib/b.ray'));
+
+    // However the returned file must use the canonical URI.
+    var innerFile = fsState.getFileForUri(innerUri2).file;
+    expect(innerFile.path, inner.path);
+    expect(innerFile.uri, innerUri);
+  }
+}
+
+@reflectiveTest
+class FileSystemState_PubPackageTest extends PubPackageResolutionTest {
+  @override
+  bool get retainDataForTesting => true;
+
+  FileState fileStateFor(File file) {
+    return fsStateFor(file).getFileForPath(file.path);
+  }
+
+  FileState fileStateForUri(Uri uri) {
+    return fsStateFor(testFile).getFileForUri(uri).file;
+  }
+
+  FileState fileStateForUriStr(String uriStr) {
+    var uri = Uri.parse(uriStr);
+    return fileStateForUri(uri);
+  }
+
+  FileSystemState fsStateFor(File file) {
+    return driverFor(file).fsState;
+  }
+
+  test_libraryCycle() {
+    var a = newFile('$testPackageLibPath/a.ray', '');
+    var b = newFile('$testPackageLibPath/b.ray', '');
+    var c = newFile('$testPackageLibPath/c.ray', '');
+    var d = newFile('$testPackageLibPath/d.ray', '');
+
+    fileStateFor(a);
+    fileStateFor(b);
+    fileStateFor(c);
+    fileStateFor(d);
+
+    // No imports, individual library cycles.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_3
+          kind: library_3
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_3
+            cycle_3
+              dependencies: raya:core
+              libraries: library_3
+              apiSignature_3
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Import `b.ray` into `a.ray`, two files now.
+    newFile(a.path, r'''
+import 'b.ray';
+''');
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_10
+            libraryImports
+              library_1
+              library_4 raya:core synthetic
+            fileKinds: library_10
+            cycle_5
+              dependencies: cycle_1 raya:core
+              libraries: library_10
+              apiSignature_4
+          unlinkedKey: k01
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+              users: cycle_5
+          referencingFiles: file_0
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_3
+          kind: library_3
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_3
+            cycle_3
+              dependencies: raya:core
+              libraries: library_3
+              apiSignature_3
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `b.ray` so that it imports `c.ray` now.
+    newFile(b.path, r'''
+import 'c.ray';
+''');
+    fileStateFor(b).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_10
+            libraryImports
+              library_11
+              library_4 raya:core synthetic
+            fileKinds: library_10
+            cycle_6
+              dependencies: cycle_7 raya:core
+              libraries: library_10
+              apiSignature_5
+          unlinkedKey: k01
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_11
+            libraryImports
+              library_2
+              library_4 raya:core synthetic
+            fileKinds: library_11
+            cycle_7
+              dependencies: cycle_2 raya:core
+              libraries: library_11
+              apiSignature_6
+              users: cycle_6
+          referencingFiles: file_0
+          unlinkedKey: k02
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+              users: cycle_7
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_3
+          kind: library_3
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_3
+            cycle_3
+              dependencies: raya:core
+              libraries: library_3
+              apiSignature_3
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `b.ray` so that it exports `d.ray` instead.
+    newFile(b.path, r'''
+export 'd.ray';
+''');
+    fileStateFor(b).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_10
+            libraryImports
+              library_12
+              library_4 raya:core synthetic
+            fileKinds: library_10
+            cycle_8
+              dependencies: cycle_9 raya:core
+              libraries: library_10
+              apiSignature_7
+          unlinkedKey: k01
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_12
+            libraryImports
+              library_4 raya:core synthetic
+            libraryExports
+              library_3
+            fileKinds: library_12
+            cycle_9
+              dependencies: cycle_3 raya:core
+              libraries: library_12
+              apiSignature_8
+              users: cycle_8
+          referencingFiles: file_0
+          unlinkedKey: k03
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_3
+          kind: library_3
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_3
+            cycle_3
+              dependencies: raya:core
+              libraries: library_3
+              apiSignature_3
+              users: cycle_9
+          referencingFiles: file_1
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `a.ray` so that it does not import `b.ray` anymore.
+    // Note that `a.ray` has its initial API signature.
+    // ...and `b.ray` has no users.
+    newFile(a.path, '');
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_13
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_13
+            cycle_10
+              dependencies: raya:core
+              libraries: library_13
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_12
+            libraryImports
+              library_4 raya:core synthetic
+            libraryExports
+              library_3
+            fileKinds: library_12
+            cycle_9
+              dependencies: cycle_3 raya:core
+              libraries: library_12
+              apiSignature_8
+          unlinkedKey: k03
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_3
+          kind: library_3
+            libraryImports
+              library_4 raya:core synthetic
+            fileKinds: library_3
+            cycle_3
+              dependencies: raya:core
+              libraries: library_3
+              apiSignature_3
+              users: cycle_9
+          referencingFiles: file_1
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_libraryCycle_cycle_export() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+export 'a.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0 library_1
+              apiSignature_0
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_0
+            fileKinds: library_1
+            cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `a.ray` so that it does not export `b.ray` anymore.
+    newFile(a.path, '');
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+              users: cycle_3
+          referencingFiles: file_1
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_8
+            fileKinds: library_1
+            cycle_3
+              dependencies: cycle_2 raya:core
+              libraries: library_1
+              apiSignature_2
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_libraryCycle_cycle_import() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+import 'a.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1
+              library_2 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0 library_1
+              apiSignature_0
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_0
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update a.ray so that it does not import b.ray anymore.
+    newFile(a.path, '');
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+              users: cycle_3
+          referencingFiles: file_1
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_8
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_3
+              dependencies: cycle_2 raya:core
+              libraries: library_1
+              apiSignature_2
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  // TODO(scheglov): Implement `asLibrary` testing.
+  test_libraryCycle_part() {
+    //     var a_path = convertPath('/aaa/lib/a.ray');
+    //     var b_path = convertPath('/aaa/lib/b.ray');
+    //
+    //     newFile(a_path, r'''
+    // part 'b.ray';
+    // ''');
+    //     newFile(b_path, r'''
+    // part of 'a.ray';
+    // ''');
+    //
+    //     var a_file = fileSystemState.getFileForPath(a_path);
+    //     var b_file = fileSystemState.getFileForPath(b_path);
+    //     _assertFilesWithoutLibraryCycle([a_file, b_file]);
+    //
+    //     // Compute the library cycle for 'a.ray', the library.
+    //     var a_libraryCycle = a_file.libraryCycle;
+    //     _assertFilesWithoutLibraryCycle([b_file]);
+    //
+    //     // The part 'b.ray' has its own library cycle.
+    //     // If the user chooses to import a part, it is a compile-time error.
+    //     // We could handle this in different ways:
+    //     // 1. Completely ignore an import of a file with a `part of` directive.
+    //     // 2. Treat such file as a library anyway.
+    //     // By giving a part its own library cycle we support (2).
+    //     var b_libraryCycle = b_file.libraryCycle;
+    //     expect(b_libraryCycle, isNot(same(a_libraryCycle)));
+    //     _assertFilesWithoutLibraryCycle([]);
+  }
+
+  test_newFile_doesNotExist() {
+    var a = getFile('$testPackageLibPath/a.ray');
+
+    var file = fileStateFor(a);
+    expect(file.path, a.path);
+    expect(file.uri, Uri.parse('package:test/a.ray'));
+    expect(file.content, '');
+    expect(file.exists, isFalse);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_hasLibraryDirective_hasPartOfDirective() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library L;
+part of L;
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: L
+            libraryImports
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_dartCore() async {
+    var core = fsStateFor(testFile).getFileForUri(Uri.parse('raya:core'));
+
+    var coreKind = core.file.kind as LibraryFileKind;
+    for (var import in coreKind.libraryImports) {
+      if (import.isSyntheticDartCore) {
+        fail('raya:core should not import itself');
+      }
+    }
+  }
+
+  test_newFile_library_docImports() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+/// @docImport 'raya:async';
+/// @docImport 'raya:math';
+library;
+''');
+
+    fileStateFor(a);
+
+    // Note, no dependencies on `raya:async` or `raya:math`.
+    // They don't affect the element model.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            docLibraryImports
+              library_3 raya:async
+              library_6 raya:math
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_dart() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export 'raya:async';
+export 'raya:math';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            libraryExports
+              library_3 raya:async
+              library_6 raya:math
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_emptyUri() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export '';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            libraryExports
+              library_0
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          referencingFiles: file_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_inSummary_library() async {
+    librarySummaryFiles = [
+      await buildPackageFooSummary(files: {'lib/foo.ray': 'class F {}'}),
+    ];
+    sdkSummaryFile = await writeSdkSummary();
+
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export 'raya:async';
+export 'package:foo/foo.ray';
+export 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              inSummary raya:core synthetic
+            libraryExports
+              inSummary raya:async
+              inSummary package:foo/foo.ray
+              library_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: cycle_1
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              inSummary raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: none
+              libraries: library_1
+              apiSignature_1
+              users: cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+      hasReader
+        package:foo/foo.ray
+''');
+  }
+
+  test_newFile_library_exports_inSummary_part() async {
+    librarySummaryFiles = [
+      await buildPackageFooSummary(
+        files: {
+          'lib/foo.ray': "part 'foo2.ray';",
+          'lib/foo2.ray': "part of 'foo.ray';",
+        },
+      ),
+    ];
+    sdkSummaryFile = await writeSdkSummary();
+
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export 'package:foo/foo2.ray';
+export 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              inSummary raya:core synthetic
+            libraryExports
+              inSummary package:foo/foo2.ray notLibrary
+              library_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: cycle_1
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              inSummary raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: none
+              libraries: library_1
+              apiSignature_1
+              users: cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+      hasReader
+        package:foo/foo.ray
+''');
+  }
+
+  test_newFile_library_exports_noRelativeUri() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export ':net';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            libraryExports
+              uriStr: :net
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_noRelativeUriStr() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export '${'foo.ray'}';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            libraryExports
+              noUriStr
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_noSource() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+export 'foo:bar';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            libraryExports
+              uri: foo:bar
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_package() async {
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+export 'a.ray';
+export 'package:test/b.ray';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+              users: cycle_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+              users: cycle_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            libraryExports
+              library_0
+              library_1
+            fileKinds: library_2
+            cycle_2
+              dependencies: cycle_0 cycle_1 raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_exports_part() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of my.lib;
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+export 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            name: my.lib
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              notLibrary file_0
+            fileKinds: library_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_emptyUri() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import '';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_0
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          referencingFiles: file_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_library_dart() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'raya:async';
+import 'raya:math';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:async
+              library_6 raya:math
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_library_dart_explicitDartCore() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'raya:core';
+import 'raya:math';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core
+              library_6 raya:math
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_library_inSummary_library() async {
+    librarySummaryFiles = [
+      await buildPackageFooSummary(files: {'lib/foo.ray': 'class F {}'}),
+    ];
+    sdkSummaryFile = await writeSdkSummary();
+
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'raya:async';
+import 'package:foo/foo.ray';
+import 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              inSummary raya:async
+              inSummary package:foo/foo.ray
+              library_1
+              inSummary raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: cycle_1
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              inSummary raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: none
+              libraries: library_1
+              apiSignature_1
+              users: cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+      hasReader
+        package:foo/foo.ray
+''');
+  }
+
+  test_newFile_library_imports_library_inSummary_part() async {
+    librarySummaryFiles = [
+      await buildPackageFooSummary(
+        files: {
+          'lib/foo.ray': "part 'foo2.ray';",
+          'lib/foo2.ray': "part of 'foo.ray';",
+        },
+      ),
+    ];
+    sdkSummaryFile = await writeSdkSummary();
+
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'package:foo/foo2.ray';
+import 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              inSummary package:foo/foo2.ray notLibrary
+              library_1
+              inSummary raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: cycle_1
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              inSummary raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: none
+              libraries: library_1
+              apiSignature_1
+              users: cycle_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+      hasReader
+        package:foo/foo.ray
+''');
+  }
+
+  test_newFile_library_imports_library_package() async {
+    newFile('$testPackageLibPath/a.ray', '');
+    newFile('$testPackageLibPath/b.ray', '');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+import 'a.ray';
+import 'package:test/b.ray';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+              users: cycle_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+              users: cycle_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_0
+              library_1
+              library_3 raya:core synthetic
+            fileKinds: library_2
+            cycle_2
+              dependencies: cycle_0 cycle_1 raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_library_package_twice() async {
+    newFile('$testPackageLibPath/a.ray', '');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+import 'a.ray';
+import 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+              users: cycle_1
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_0
+              library_0
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: cycle_0 raya:core
+              libraries: library_1
+              apiSignature_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_noRelativeUri() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import ':net';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              uriStr: :net
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_noRelativeUriStr() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import '${'foo.ray'}';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              noUriStr
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_noSource() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+import 'foo:bar';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              uri: foo:bar
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_imports_part() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of my.lib;
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+import 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            name: my.lib
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              notLibrary file_0
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_includePart_withoutPartOf() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+// no part of
+''');
+
+    var aState = fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refreshing the library does not change this.
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_8
+            cycle_3
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_parts_emptyUri() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part '';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            partIncludes
+              notPart file_0
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          referencingFiles: file_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_parts_invalidUri_cannotParse() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'da:';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            partIncludes
+              uri: da:
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_parts_invalidUri_interpolation() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part '${'foo.ray'}';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            partIncludes
+              noUri
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_parts_invalidUri_noSource() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'foo:bar';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            partIncludes
+              uri: foo:bar
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_library_parts_ofUri_two() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of 'c.ray';
+class A {}
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'c.ray';
+class B {}
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part 'a.ray';
+part 'b.ray';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_0
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_0
+              partOfUriKnown_1
+            fileKinds: library_2 partOfUriKnown_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `a.ray`, updates the library.
+    newFile(a.path, r'''
+part of 'c.ray';
+class A2 {}
+''');
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_9
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k03
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_9
+              partOfUriKnown_1
+            fileKinds: library_2 partOfUriKnown_9 partOfUriKnown_1
+            cycle_2
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `b.ray`, updates the library.
+    newFile(b.path, r'''
+part of 'c.ray';
+class B2 {}
+''');
+    fileStateFor(b).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_9
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k03
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_10
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k04
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_9
+              partOfUriKnown_10
+            fileKinds: library_2 partOfUriKnown_9 partOfUriKnown_10
+            cycle_3
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_2
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_libraryDirective() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my;
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my
+            libraryImports
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_noDirectives() async {
+    var a = newFile('$testPackageLibPath/a.ray', '');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfName() async {
+    var a = newFile('$testPackageLibPath/nested/a.ray', r'''
+library my.lib;
+part '../b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of my.lib;
+''');
+
+    fileStateFor(b);
+
+    // We don't know the library initially.
+    // Even though the library file exists, we have not seen it yet.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            name: my.lib
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Read the library file.
+    fileStateFor(a);
+
+    // Now the part knows its library.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            libraries: library_1
+            library: library_1
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/nested/a.ray
+        uri: package:test/nested/a.ray
+        current
+          id: file_1
+          kind: library_1
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_0
+            fileKinds: library_1 partOfName_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfName_differentName() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my.lib;
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of other.lib;
+''');
+
+    fileStateFor(b);
+
+    // We don't know the library initially.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            name: other.lib
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Read the library file.
+    fileStateFor(a);
+
+    // We still don't know the library, because the part wants `other.lib`,
+    // but `a.ray` that includes `b.ray` has the name `my.lib`.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            name: other.lib
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfName_discoverSiblingLibrary() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my.lib;
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of my.lib;
+''');
+
+    var bState = fileStateFor(b);
+
+    // The library is discovered by looking at sibling files.
+    var bKind = bState.kind as PartOfNameFileKind;
+    expect(bKind.library?.file.resource, a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_0 partOfName_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfName_twoLibraries() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my.lib;
+part 'c.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+library my.lib;
+part 'c.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+part of my.lib;
+''');
+
+    var aState = fileStateFor(a);
+
+    // When reading `a.ray` we also read `c.ray` part.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_0 partOfName_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // After reading `b.ray` the part has two libraries to choose from.
+    // We still keep `a.ray`, because its path is sorted first.
+    var bState = fileStateFor(b);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_0 partOfName_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_8
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_8 partOfName_1
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_0 library_8
+            library: library_0
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refresh `b.ray`, the part still uses `a.ray` as the library.
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_0 partOfName_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_9 partOfName_1
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_0 library_9
+            library: library_0
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refresh `a.ray`, the part still uses `a.ray` as the library.
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_10
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_10 partOfName_1
+            cycle_4
+              dependencies: raya:core
+              libraries: library_10
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_9 partOfName_1
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_9 library_10
+            library: library_10
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Exclude the part from `a.ray`, switch to `b.ray` instead.
+    newFile(a.path, '');
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_9 partOfName_1
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_9
+            library: library_9
+          referencingFiles: file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Exclude the part from `b.ray`, no library.
+    newFile(b.path, '');
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_12
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_12
+            cycle_6
+              dependencies: raya:core
+              libraries: library_12
+              apiSignature_3
+          unlinkedKey: k02
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            name: my.lib
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Include into `b.ray`, use it as the library.
+    newFile(b.path, r'''
+library my.lib;
+part 'c.ray';
+''');
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_13
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_13 partOfName_1
+            cycle_7
+              dependencies: raya:core
+              libraries: library_13
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_13
+            library: library_13
+          referencingFiles: file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Include into `a.ray`, switch to `a.ray`.
+    newFile(a.path, r'''
+library my.lib;
+part 'c.ray';
+''');
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_14
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_14 partOfName_1
+            cycle_8
+              dependencies: raya:core
+              libraries: library_14
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_13
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_13 partOfName_1
+            cycle_7
+              dependencies: raya:core
+              libraries: library_13
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_13 library_14
+            library: library_14
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_cycle1_partIncludeSelf() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'b.ray';
+part 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    // There is a cycle of parts from `b.ray` to itself.
+    // This does not lead to a library, so it is absent.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_1
+            partIncludes
+              partOfUriKnown_1
+          referencingFiles: file_0 file_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_cycle2() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of a 'a.ray';
+part 'c.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+part 'b.ray';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            name: a
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0 file_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            partIncludes
+              notPart file_1
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_cycle_importSelf() async {
+    // https://github.com/dart-lang/sdk/issues/57043
+
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+import '';
+''');
+
+    fileStateFor(a);
+    var b_state = fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              notLibrary file_1
+          referencingFiles: file_0 file_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Should not recurse infinitely.
+    b_state.kind.disposeLibraryCycle();
+  }
+
+  test_newFile_partOfUri_doesNotExist() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    var bState = fileStateFor(b);
+
+    // The URI in `part of URI` tells us which library to use.
+    // However it does not exist, so it does not include the file, so the
+    // part file will not be analyzed during the library analysis.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Create `a.ray` that includes the part file.
+    newFile(a.path, r'''
+part 'b.ray';
+''');
+
+    // The library file has already been read because of `part of uri`.
+    // So, we explicitly refresh it.
+    var aState = fileStateFor(a);
+    aState.refresh();
+
+    // Now the part file knows its library.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_8 partOfUriKnown_1
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_8
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refreshing the part file does not break the kind.
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_9
+            fileKinds: library_8 partOfUriKnown_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_9
+            uriFile: file_0
+            library: library_8
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_duplicate() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'c.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'a.ray';
+part of 'b.ray';
+''');
+
+    fileStateFor(a);
+    fileStateFor(b);
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_2
+            fileKinds: library_0 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              notPart file_2
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0 file_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_noRelativeUri() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of ':net';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriUnknown_0
+            uri: :net
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_noRelativeUriStr() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of '${'foo.ray'}';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriUnknown_0
+            uri: null
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_noSource() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of 'foo:bar';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriUnknown_0
+            uri: foo:bar
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetLibrary_hasPartInclude() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetLibrary_noPartInclude() async {
+    var a = newFile('$testPackageLibPath/a.ray', '');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    // We can find `a.ray` using the URI.
+    // But it does not include `b.ray`, so we find the file that corresponds
+    // to the URI, but refuse to consider it a part.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refreshing `a.ray` does not change anything.
+    fileStateFor(a).refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetNotExists() async {
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    // We can find `a.ray` from `b.ray` using the URI.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetPart_hasPartInclude() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetPart_hasPartInclude_disconnected() async {
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+''');
+
+    fileStateFor(c);
+
+    // `b.ray` points at `a.ray`, but `a.ray` does not include it.
+    // So, we can resolve the file, but decline to consider it a part.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            partIncludes
+              partOfUriKnown_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_targetPart_noPartInclude() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+''');
+
+    fileStateFor(c);
+
+    // `c.ray` points at `b.ray`, but `b.ray` does not include it.
+    // So, we can resolve the file, but decline to consider it a part.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_newFile_partOfUri_twoLibraries() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'c.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part 'c.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+part of 'a.ray';
+''');
+
+    var aState = fileStateFor(a);
+
+    // We set the library while reading `a.ray` file.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Reading `b.ray` does not update the part.
+    var bState = fileStateFor(b);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refreshing `b.ray` does not update the part.
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Refreshing `a.ray` does not update the part.
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_10
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_10 partOfUriKnown_1
+            cycle_4
+              dependencies: raya:core
+              libraries: library_10
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_10
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Exclude the part from `a.ray`, the URI in `part of` still resolves
+    // to `a.ray`, but it is not the library of the part anymore.
+    newFile(a.path, '');
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_9
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          referencingFiles: file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Exclude the part from `b.ray`, no changes.
+    newFile(b.path, '');
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_12
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_12
+            cycle_6
+              dependencies: raya:core
+              libraries: library_12
+              apiSignature_3
+          unlinkedKey: k02
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Include into `b.ray`, no changes.
+    newFile(b.path, r'''
+part 'c.ray';
+''');
+    bState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_11
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_11
+            cycle_5
+              dependencies: raya:core
+              libraries: library_11
+              apiSignature_2
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_13
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_13
+            cycle_7
+              dependencies: raya:core
+              libraries: library_13
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+          referencingFiles: file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Include into `a.ray`, restore `a.ray` as the library of the part.
+    newFile(a.path, r'''
+part 'c.ray';
+''');
+    aState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_14
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_14 partOfUriKnown_1
+            cycle_8
+              dependencies: raya:core
+              libraries: library_14
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_8
+          kind: library_13
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_13
+            cycle_7
+              dependencies: raya:core
+              libraries: library_13
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_14
+          referencingFiles: file_0 file_8
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_docImports() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+/// @docImport 'raya:async';
+/// @docImport 'raya:math';
+part of 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            docLibraryImports
+              library_4 raya:async
+              library_7 raya:math
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove 'raya:math'.
+    modifyFile2(b, r'''
+/// @docImport 'raya:async';
+part of 'a.ray';
+''');
+    fileStateFor(b).refresh();
+
+    // The API signature of the cycle is the same.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_8
+            fileKinds: library_0 partOfUriKnown_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_8
+            uriFile: file_0
+            library: library_0
+            docLibraryImports
+              library_4 raya:async
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_libraryExports() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+export 'raya:collection';
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+export 'raya:async';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_6 raya:collection
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            libraryExports
+              library_4 raya:async
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Add export 'raya:math'.
+    modifyFile2(b, r'''
+part of 'a.ray';
+export 'raya:async';
+export 'raya:math';
+''');
+    fileStateFor(b).refresh();
+
+    // New library cycle, with new 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_6 raya:collection
+            partIncludes
+              partOfUriKnown_8
+            fileKinds: library_0 partOfUriKnown_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_8
+            uriFile: file_0
+            library: library_0
+            libraryExports
+              library_4 raya:async
+              library_7 raya:math
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove import 'raya:math'.
+    modifyFile2(b, r'''
+part of 'a.ray';
+export 'raya:async';
+''');
+    fileStateFor(b).refresh();
+
+    // New library cycle, with the initial 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            libraryExports
+              library_6 raya:collection
+            partIncludes
+              partOfUriKnown_9
+            fileKinds: library_0 partOfUriKnown_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_9
+            uriFile: file_0
+            library: library_0
+            libraryExports
+              library_4 raya:async
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_libraryExports_nestedPart() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+export 'raya:collection';
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+export 'raya:async';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            libraryExports
+              library_7 raya:collection
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+            libraryExports
+              library_5 raya:async
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Add import 'raya:math'.
+    modifyFile2(c, r'''
+part of 'b.ray';
+export 'raya:async';
+export 'raya:math';
+''');
+    fileStateFor(c).refresh();
+
+    // New library cycle, with new 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            libraryExports
+              library_7 raya:collection
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_9
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_9
+            uriFile: file_1
+            library: library_0
+            libraryExports
+              library_5 raya:async
+              library_8 raya:math
+          referencingFiles: file_1
+          unlinkedKey: k03
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove import 'raya:math'.
+    modifyFile2(c, r'''
+part of 'b.ray';
+export 'raya:async';
+''');
+    fileStateFor(c).refresh();
+
+    // New library cycle, with the initial 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            libraryExports
+              library_7 raya:collection
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_10
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_10
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_10
+            uriFile: file_1
+            library: library_0
+            libraryExports
+              library_5 raya:async
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_libraryImports() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+import 'raya:collection';
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+import 'raya:async';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_6 raya:collection
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              library_4 raya:async
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Add import 'raya:math'.
+    modifyFile2(b, r'''
+part of 'a.ray';
+import 'raya:async';
+import 'raya:math';
+''');
+    fileStateFor(b).refresh();
+
+    // New library cycle, with new 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_6 raya:collection
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_8
+            fileKinds: library_0 partOfUriKnown_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_8
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              library_4 raya:async
+              library_7 raya:math
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove import 'raya:math'.
+    modifyFile2(b, r'''
+part of 'a.ray';
+import 'raya:async';
+''');
+    fileStateFor(b).refresh();
+
+    // New library cycle, with the initial 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_6 raya:collection
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_9
+            fileKinds: library_0 partOfUriKnown_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_9
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              library_4 raya:async
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_libraryImports_nestedPart() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+import 'raya:collection';
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+import 'raya:async';
+''');
+
+    fileStateFor(c);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_7 raya:collection
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+            libraryImports
+              library_5 raya:async
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Add import 'raya:math'.
+    modifyFile2(c, r'''
+part of 'b.ray';
+import 'raya:async';
+import 'raya:math';
+''');
+    fileStateFor(c).refresh();
+
+    // New library cycle, with new 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_7 raya:collection
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_9
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_9
+            uriFile: file_1
+            library: library_0
+            libraryImports
+              library_5 raya:async
+              library_8 raya:math
+          referencingFiles: file_1
+          unlinkedKey: k03
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove import 'raya:math'.
+    modifyFile2(c, r'''
+part of 'b.ray';
+import 'raya:async';
+''');
+    fileStateFor(c).refresh();
+
+    // New library cycle, with the initial 'apiSignature'.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_7 raya:collection
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_10
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_10
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_10
+            uriFile: file_1
+            library: library_0
+            libraryImports
+              library_5 raya:async
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_part_parts() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+import 'raya:io';
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core raya:io
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+            libraryImports
+              library_9 raya:io
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Add new 'd.ray' as a part of 'b.ray'.
+    newFile('$testPackageLibPath/d.ray', r'''
+part of 'b.ray';
+''');
+
+    modifyFile2(b, r'''
+part of 'a.ray';
+part 'c.ray';
+part 'd.ray';
+''');
+    fileStateFor(b).refresh();
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_12
+            fileKinds: library_0 partOfUriKnown_12 partOfUriKnown_2 partOfUriKnown_13
+            cycle_5
+              dependencies: raya:core raya:io
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_12
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+              partOfUriKnown_13
+          referencingFiles: file_0
+          unlinkedKey: k03
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+            libraryImports
+              library_9 raya:io
+          referencingFiles: file_1
+          unlinkedKey: k02
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_12
+          kind: partOfUriKnown_13
+            uriFile: file_1
+            library: library_0
+          referencingFiles: file_1
+          unlinkedKey: k04
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Remove 'c.ray' as a part of 'b.ray'.
+    modifyFile2(b, r'''
+part of 'a.ray';
+part 'd.ray';
+''');
+    fileStateFor(b).refresh();
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_14
+            fileKinds: library_0 partOfUriKnown_14 partOfUriKnown_13
+            cycle_6
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_14
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_13
+          referencingFiles: file_0
+          unlinkedKey: k05
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            libraryImports
+              library_9 raya:io
+          unlinkedKey: k02
+      /home/test/lib/d.ray
+        uri: package:test/d.ray
+        current
+          id: file_12
+          kind: partOfUriKnown_13
+            uriFile: file_1
+            library: library_0
+          referencingFiles: file_1
+          unlinkedKey: k04
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_importedBy_part() {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+import 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+class C {}
+''');
+
+    fileStateFor(a);
+
+    // `c.ray` is imported by `b.ray`, so it is a dependency of `a.ray`.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: cycle_1 raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              library_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_2
+            cycle_1
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_1
+              users: cycle_0
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    newFile(c.path, r'''
+class C2 {}
+''');
+    fileStateFor(c).refresh();
+
+    // Updated `c.ray` invalidates the library cycle for `a.ray`, both
+    // have now different signatures.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_3
+              dependencies: cycle_4 raya:core
+              libraries: library_0
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            libraryImports
+              library_9
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_9
+            libraryImports
+              library_3 raya:core synthetic
+            fileKinds: library_9
+            cycle_4
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_3
+              users: cycle_3
+          referencingFiles: file_1
+          unlinkedKey: k03
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_removePart_partOfName() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of my;
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of my;
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+library my;
+part 'a.ray';
+part 'b.ray';
+''');
+
+    var cState = fileStateFor(c);
+
+    // Both part files know the library.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            libraries: library_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            name: my
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfName_0
+              partOfName_1
+            fileKinds: library_2 partOfName_0 partOfName_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    newFile(c.path, r'''
+library my;
+part 'b.ray';
+''');
+
+    // Stop referencing `a.ray` part file.
+    cState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            libraries: library_9
+            name: my
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_1
+            libraries: library_9
+            library: library_9
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_9
+            name: my
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfName_1
+            fileKinds: library_9 partOfName_1
+            cycle_2
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_removePart_partOfUri() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+part of 'c.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part 'a.ray';
+part 'b.ray';
+''');
+
+    var cState = fileStateFor(c);
+
+    // Both part files know the library.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_0
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_2
+            library: library_2
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_2
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_0
+              partOfUriKnown_1
+            fileKinds: library_2 partOfUriKnown_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_2
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    newFile(c.path, r'''
+library my;
+part 'b.ray';
+''');
+
+    // Stop referencing `a.ray` part file.
+    cState.refresh();
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_0
+            uriFile: file_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_2
+            library: library_9
+          referencingFiles: file_2
+          unlinkedKey: k00
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: library_9
+            name: my
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_9 partOfUriKnown_1
+            cycle_2
+              dependencies: raya:core
+              libraries: library_9
+              apiSignature_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_to_partOfName() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my.lib;
+part 'b.ray';
+''');
+
+    // No `part of`, so it is a library.
+    var b = newFile('$testPackageLibPath/b.ray', '');
+
+    fileStateFor(a);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Make it a part.
+    newFile(b.path, r'''
+part of my.lib;
+''');
+    fileStateFor(b).refresh();
+
+    // The API signature of `a.ray` is different.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_8
+            fileKinds: library_0 partOfName_8
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfName_8
+            libraries: library_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_to_partOfName_noLibrary() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+library my;
+''');
+
+    var aState = fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            name: my
+            libraryImports
+              library_1 raya:core synthetic
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    newFile(a.path, r'''
+part of my;
+''');
+
+    aState.refresh();
+
+    // No library that includes it, so it stays unknown.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_7
+            name: my
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_library_to_partOfUri() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+library b;
+''');
+
+    fileStateFor(a);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            name: b
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_1
+            cycle_1
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_1
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Make it a part.
+    newFile(b.path, r'''
+part of 'a.ray';
+''');
+    fileStateFor(b).refresh();
+
+    // The API signature is different now.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_8
+            fileKinds: library_0 partOfUriKnown_8
+            cycle_3
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_2
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_8
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_partOfName_twoLibraries() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of my.lib;
+class A1 {}
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+library my.lib;
+part 'a.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+library my.lib;
+part 'a.ray';
+''');
+
+    fileStateFor(b);
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            libraries: library_1
+            library: library_1
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_0
+            fileKinds: library_1 partOfName_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Get `c.ray`, now there are two libraries to chose from.
+    fileStateFor(c);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_0
+            libraries: library_1 library_8
+            library: library_1
+          referencingFiles: file_1 file_8
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_0
+            fileKinds: library_1 partOfName_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_8
+          kind: library_8
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_0
+            fileKinds: library_8 partOfName_0
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `a.ray` part.
+    newFile(a.path, r'''
+part of my.lib;
+class A2 {}
+''');
+    fileStateFor(a).refresh();
+
+    // `a.ray` is still a part.
+    // ...but the unlinked signature of `a.ray` is different.
+    // API signatures of both `b.ray` and `c.ray` changed.
+    assertDriverStateString(testFile, r'''driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfName_9
+            libraries: library_1 library_8
+            library: library_1
+          referencingFiles: file_1 file_8
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_9
+            fileKinds: library_1 partOfName_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_8
+          kind: library_8
+            name: my.lib
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfName_9
+            fileKinds: library_8 partOfName_9
+            cycle_4
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_3
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_partOfUri_nestedPart() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+part 'c.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part of 'b.ray';
+class C {}
+''');
+
+    fileStateFor(a);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_2
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_2
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_2
+            uriFile: file_1
+            library: library_0
+          referencingFiles: file_1
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    modifyFile2(c, r'''
+part of 'b.ray';
+class C2 {}
+''');
+    fileStateFor(c).refresh();
+
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_3 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1 partOfUriKnown_9
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+            partIncludes
+              partOfUriKnown_9
+          referencingFiles: file_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_2
+          kind: partOfUriKnown_9
+            uriFile: file_1
+            library: library_0
+          referencingFiles: file_1
+          unlinkedKey: k03
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_partOfUri_to_library() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part 'b.ray';
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part of 'a.ray';
+''');
+
+    fileStateFor(a);
+
+    // There is `part of` in `b.ray`, so it is a part.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_1
+            fileKinds: library_0 partOfUriKnown_1
+            cycle_0
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_0
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: partOfUriKnown_1
+            uriFile: file_0
+            library: library_0
+          referencingFiles: file_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    newFile(b.path, r'''
+// no part of
+''');
+    fileStateFor(b).refresh();
+
+    // There are no directives in `b.ray`, so it is a library.
+    // Library `a.ray` still considers `b.ray` its part.
+    // The API signature of the library cycle for `a.ray` is different now.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: library_0
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_1
+            fileKinds: library_0
+            cycle_2
+              dependencies: raya:core
+              libraries: library_0
+              apiSignature_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            fileKinds: library_8
+            cycle_3
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_2
+          referencingFiles: file_0
+          unlinkedKey: k02
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+
+  test_refresh_partOfUri_twoLibraries() async {
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+part of 'b.ray';
+class A1 {}
+''');
+
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+part 'a.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+part 'a.ray';
+''');
+
+    fileStateFor(b);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_0
+            uriFile: file_1
+            library: library_1
+          referencingFiles: file_1
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_0
+            fileKinds: library_1 partOfUriKnown_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    fileStateFor(c);
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_0
+            uriFile: file_1
+            library: library_1
+          referencingFiles: file_1 file_8
+          unlinkedKey: k00
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_0
+            fileKinds: library_1 partOfUriKnown_0
+            cycle_0
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_0
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_8
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_0
+            fileKinds: library_8
+            cycle_2
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+
+    // Update `a.ray` part.
+    newFile(a.path, r'''
+part of 'b.ray';
+class A2 {}
+''');
+    fileStateFor(a).refresh();
+
+    // `a.ray` is still a part.
+    // ...but the unlinked signature of `a.ray` is different.
+    // The API signatures of `b.ray` is changed, because `a.ray` is its part.
+    // But `c.ray` still has the previous API signature.
+    assertDriverStateString(testFile, r'''
+driver
+  workState
+    fileTracker
+      anyPendingFile: null
+      numberOfPendingFiles: 0
+    workPriority: nothing
+  fileSystemState
+    files
+      /home/test/lib/a.ray
+        uri: package:test/a.ray
+        current
+          id: file_0
+          kind: partOfUriKnown_9
+            uriFile: file_1
+            library: library_1
+          referencingFiles: file_1 file_8
+          unlinkedKey: k02
+      /home/test/lib/b.ray
+        uri: package:test/b.ray
+        current
+          id: file_1
+          kind: library_1
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              partOfUriKnown_9
+            fileKinds: library_1 partOfUriKnown_9
+            cycle_3
+              dependencies: raya:core
+              libraries: library_1
+              apiSignature_2
+          unlinkedKey: k01
+      /home/test/lib/c.ray
+        uri: package:test/c.ray
+        current
+          id: file_8
+          kind: library_8
+            libraryImports
+              library_2 raya:core synthetic
+            partIncludes
+              notPart file_0
+            fileKinds: library_8
+            cycle_4
+              dependencies: raya:core
+              libraries: library_8
+              apiSignature_1
+          unlinkedKey: k01
+  libraryContext
+    libraryCycles
+    elementFactory
+''');
+  }
+}
+
+@reflectiveTest
+class FileSystemStateTest with ResourceProviderMixin {
+  final ByteStore byteStore = MemoryByteStore();
+
+  final StringBuffer logBuffer = StringBuffer();
+  final _GeneratedUriResolverMock generatedUriResolver =
+      _GeneratedUriResolverMock();
+  late final SourceFactory sourceFactory;
+  late final PerformanceLog logger;
+
+  late final FileSystemState fileSystemState;
+
+  void setUp() {
+    logger = PerformanceLog(logBuffer);
+
+    var sdkRoot = newFolder('/sdk');
+    createMockSdk(resourceProvider: resourceProvider, root: sdkRoot);
+    var sdk = FolderBasedDartSdk(resourceProvider, sdkRoot);
+
+    var packageMap = <String, Folder>{
+      'aaa': getFolder('/aaa/lib'),
+      'bbb': getFolder('/bbb/lib'),
+    };
+
+    var packages = Packages({
+      'aaa': Package(
+        name: 'aaa',
+        rootFolder: newFolder('/packages/aaa'),
+        libFolder: newFolder('/packages/aaa/lib'),
+        languageVersion: null,
+      ),
+      'bbb': Package(
+        name: 'bbb',
+        rootFolder: newFolder('/packages/bbb'),
+        libFolder: newFolder('/packages/bbb/lib'),
+        languageVersion: null,
+      ),
+    });
+
+    var workspace = BasicWorkspace.find(
+      resourceProvider,
+      packages,
+      convertPath('/test'),
+    );
+
+    sourceFactory = SourceFactory([
+      DartUriResolver(sdk),
+      generatedUriResolver,
+      PackageMapUriResolver(resourceProvider, packageMap),
+      ResourceUriResolver(resourceProvider),
+    ]);
+
+    var analysisOptions =
+        (AnalysisOptionsBuilder()
+              ..contextFeatures = FeatureSet.latestLanguageVersion()
+              ..nonPackageFeatureSet = FeatureSet.latestLanguageVersion())
+            .build();
+    var featureSetProvider = FeatureSetProvider.build(
+      sourceFactory: sourceFactory,
+      resourceProvider: resourceProvider,
+      packages: Packages.empty,
+    );
+    fileSystemState = FileSystemState(
+      byteStore,
+      resourceProvider,
+      'contextName',
+      sourceFactory,
+      workspace,
+      DeclaredVariables(),
+      Uint32List(0),
+      Uint32List(0),
+      featureSetProvider,
+      AnalysisOptionsMap.forSharedOptions(analysisOptions),
+      fileContentStrategy: StoredFileContentStrategy(
+        FileContentCache.ephemeral(resourceProvider),
+      ),
+      prefetchFiles: null,
+      isGenerated: (_) => false,
+      onNewFile: (file) {},
+      testData: null,
+      unlinkedUnitStore: UnlinkedUnitStoreImpl(),
+      withFineDependencies: false,
+    );
+  }
+
+  test_definedClassMemberNames() {
+    String path = convertPath('/aaa/lib/a.ray');
+    newFile(path, r'''
+class A {
+  int a, b;
+  A();
+  A.c();
+  d() {}
+  get e => null;
+  set f(_) {}
+}
+class B {
+  g() {}
+}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    expect(
+      file.definedClassMemberNames,
+      unorderedEquals(['a', 'b', 'd', 'e', 'f', 'g']),
+    );
+  }
+
+  test_definedClassMemberNames_enum() {
+    String path = convertPath('/aaa/lib/a.ray');
+    newFile(path, r'''
+enum E1 {
+  v1;
+  int field1, field2;
+  const E1();
+  const E1.namedConstructor();
+  void method() {}
+  get getter => 0;
+  set setter(_) {}
+}
+
+enum E2 {
+  v2;
+  get getter2 => 0;
+}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    expect(
+      file.definedClassMemberNames,
+      unorderedEquals([
+        'v1',
+        'field1',
+        'field2',
+        'method',
+        'getter',
+        'setter',
+        'v2',
+        'getter2',
+      ]),
+    );
+  }
+
+  test_getFileForPath_samePath() {
+    String path = convertPath('/aaa/lib/a.ray');
+    FileState file1 = fileSystemState.getFileForPath(path);
+    FileState file2 = fileSystemState.getFileForPath(path);
+    expect(file2, same(file1));
+  }
+
+  test_getFileForUri_invalidUri() {
+    var uri = Uri.parse('package:x');
+    var resolution = fileSystemState.getFileForUri(uri);
+    expect(resolution, isNull);
+  }
+
+  test_getFilesSubtypingName_class() {
+    String a = convertPath('/a.ray');
+    String b = convertPath('/b.ray');
+
+    newFile(a, r'''
+class A {}
+class B extends A {}
+''');
+    newFile(b, r'''
+class A {}
+class D implements A {}
+''');
+
+    FileState aFile = fileSystemState.getFileForPath(a);
+    FileState bFile = fileSystemState.getFileForPath(b);
+
+    expect(
+      fileSystemState.getFilesSubtypingName('A'),
+      unorderedEquals([aFile, bFile]),
+    );
+
+    // Change b.ray so that it does not subtype A.
+    newFile(b, r'''
+class C {}
+class D implements C {}
+''');
+    bFile.refresh();
+    expect(
+      fileSystemState.getFilesSubtypingName('A'),
+      unorderedEquals([aFile]),
+    );
+    expect(
+      fileSystemState.getFilesSubtypingName('C'),
+      unorderedEquals([bFile]),
+    );
+  }
+
+  test_getFilesSubtypingName_enum_implements() {
+    String a = convertPath('/a.ray');
+    String b = convertPath('/b.ray');
+
+    newFile(a, r'''
+class A {}
+enum E1 implements A {
+  v
+}
+''');
+    newFile(b, r'''
+class A {}
+enum E2 implements A {
+  v
+}
+''');
+
+    FileState aFile = fileSystemState.getFileForPath(a);
+    FileState bFile = fileSystemState.getFileForPath(b);
+
+    expect(
+      fileSystemState.getFilesSubtypingName('A'),
+      unorderedEquals([aFile, bFile]),
+    );
+
+    // Change b.ray so that it does not subtype A.
+    newFile(b, r'''
+class C {}
+enum E2 implements C {
+  v
+}
+''');
+    bFile.refresh();
+    expect(
+      fileSystemState.getFilesSubtypingName('A'),
+      unorderedEquals([aFile]),
+    );
+    expect(
+      fileSystemState.getFilesSubtypingName('C'),
+      unorderedEquals([bFile]),
+    );
+  }
+
+  test_getFilesSubtypingName_enum_with() {
+    String a = convertPath('/a.ray');
+    String b = convertPath('/b.ray');
+
+    newFile(a, r'''
+mixin M {}
+enum E1 with M {
+  v
+}
+''');
+    newFile(b, r'''
+mixin M {}
+enum E2 with M {
+  v
+}
+''');
+
+    FileState aFile = fileSystemState.getFileForPath(a);
+    FileState bFile = fileSystemState.getFileForPath(b);
+
+    expect(
+      fileSystemState.getFilesSubtypingName('M'),
+      unorderedEquals([aFile, bFile]),
+    );
+  }
+
+  test_hasUri() {
+    Uri uri = Uri.parse('package:aaa/foo.ray');
+    String templatePath = convertPath('/aaa/lib/foo.ray');
+    String generatedPath = convertPath('/generated/aaa/lib/foo.ray');
+
+    Source generatedSource = FileSource(newFile(generatedPath, ''), uri);
+
+    generatedUriResolver.resolveAbsoluteFunction = (uri) => generatedSource;
+
+    expect(fileSystemState.hasUri(templatePath), isFalse);
+    expect(fileSystemState.hasUri(generatedPath), isTrue);
+  }
+
+  test_referencedNames() {
+    String path = convertPath('/aaa/lib/a.ray');
+    newFile(path, r'''
+A foo(B p) {
+  foo(null);
+  C c = new C(p);
+  return c;
+}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    expect(file.referencedNames, unorderedEquals(['A', 'B', 'C']));
+  }
+
+  test_refresh_differentApiSignature() {
+    String path = convertPath('/aaa/lib/a.ray');
+    newFile(path, r'''
+class A {}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    List<int> signature = file.apiSignature;
+
+    // Update the resource and refresh the file state.
+    newFile(path, r'''
+class B {}
+''');
+    var changeKind = file.refresh();
+    expect(changeKind, FileStateRefreshResult.apiChanged);
+
+    expect(file.apiSignature, isNot(signature));
+  }
+
+  test_refresh_sameApiSignature() {
+    String path = convertPath('/aaa/lib/a.ray');
+    newFile(path, r'''
+class C {
+  foo() {
+    print(111);
+  }
+}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    List<int> signature = file.apiSignature;
+
+    // Update the resource and refresh the file state.
+    newFile(path, r'''
+class C {
+  foo() {
+    print(222);
+  }
+}
+''');
+    var changeKind = file.refresh();
+    expect(changeKind, FileStateRefreshResult.contentChanged);
+
+    expect(file.apiSignature, signature);
+  }
+
+  test_store_zeroLengthUnlinked() {
+    String path = convertPath('/test.ray');
+    newFile(path, 'class A {}');
+
+    // Get the file, prepare unlinked.
+    FileState file = fileSystemState.getFileForPath(path);
+    expect(file.unlinked2, isNotNull);
+
+    // Make the unlinked unit in the byte store zero-length, damaged.
+    byteStore.putGet(file.test.unlinkedKey, Uint8List(0));
+
+    // Refresh should not fail, zero bytes in the store are ignored.
+    file.refresh();
+    expect(file.unlinked2, isNotNull);
+  }
+
+  test_subtypedNames() {
+    String path = convertPath('/test.ray');
+    newFile(path, r'''
+class X extends A {}
+class Y extends A with B {}
+class Z implements C, D {}
+''');
+    FileState file = fileSystemState.getFileForPath(path);
+    expect(file.referencedNames, unorderedEquals(['A', 'B', 'C', 'D']));
+  }
+}
+
+class _GeneratedUriResolverMock extends UriResolver {
+  Source? Function(Uri)? resolveAbsoluteFunction;
+
+  Uri? Function(String)? pathToUriFunction;
+
+  @override
+  noSuchMethod(Invocation invocation) {
+    throw StateError('Unexpected invocation of ${invocation.memberName}');
+  }
+
+  @override
+  Uri? pathToUri(String path) {
+    return pathToUriFunction?.call(path);
+  }
+
+  @override
+  Source? resolveAbsolute(Uri uri) {
+    if (resolveAbsoluteFunction != null) {
+      return resolveAbsoluteFunction!(uri);
+    }
+    return null;
+  }
+}
+
+extension on UriResolution? {
+  FileState get file {
+    return (this as UriResolutionFile).file;
+  }
+}

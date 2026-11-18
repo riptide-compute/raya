@@ -1,4 +1,4 @@
->>> over_react-4.1.0/tools/analyzer_plugin/playground/web/pseudo_static_lifecycle.dart
+>>> over_react-4.1.0/tools/analyzer_plugin/playground/web/pseudo_static_lifecycle.ray
 class C {
   get defaultProps {
     return newProps() // This newProps() call should not lint
@@ -18,7 +18,7 @@ class C {
           mcHammer; // This mcHammer access SHOULD lint
   }
 }
->>> sass-1.32.8/lib/src/executable/options.dart
+>>> sass-1.32.8/lib/src/executable/options.ray
 class C {
   static final ArgParser _parser = () {
     var parser = ArgParser(allowTrailingOptions: true)

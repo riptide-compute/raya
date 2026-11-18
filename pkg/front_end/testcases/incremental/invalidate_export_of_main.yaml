@@ -5,11 +5,11 @@
 # Invalidate the entrypoint which just exports another file (which has main).
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
-  - a.dart
+  - a.ray
 sources:
-  a.dart: |
-    export 'b.dart';
-  b.dart: |
+  a.ray: |
+    export 'b.ray';
+  b.ray: |
     main() { print("hello"); }

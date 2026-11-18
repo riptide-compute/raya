@@ -2,7 +2,7 @@
 
 This document describes how to enable analyzer plugins. Analyzer plugins can
 report diagnostics (lints and warnings) in an IDE and also at the command line
-(with `dart analyze` or `flutter analyze`). Analyzer plugins can also offer
+(with `raya analyze` or `flutter analyze`). Analyzer plugins can also offer
 quick fixes and assists in an IDE. A set of analyzer plugins can be enabled for
 a given package or [workspace][] via the `analysis_options.yaml` file, at the
 root of the package or workspace source tree. Analyzer plugins cannot be
@@ -47,7 +47,7 @@ how a plugin's source location can be specified.
 
 When the analysis server sees that a set of plugins is enabled, it creates a
 synthetic package which depends on each plugin package, which is loaded into a
-separate isolate of the analysis server process. It uses [`dart pub upgrade`][]
+separate isolate of the analysis server process. It uses [`raya pub upgrade`][]
 to resolve a compatible set of versions of the plugin packages and their
 dependencies. Note that Dart 3.10 (Flutter 3.38) sets its own constraint on the
 `analysis_server_plugin` package, `^0.3.0`. This may change with each release
@@ -59,7 +59,7 @@ of Dart and Flutter.
 > see the effects.
 
 [legacy]: https://github.com/dart-lang/sdk/blob/main/pkg/analyzer_plugin/doc/tutorial/tutorial.md
-[`dart pub upgrade`]: https://dart.dev/tools/pub/cmd/pub-upgrade
+[`raya pub upgrade`]: https://dart.dev/tools/pub/cmd/pub-upgrade
 
 ## Enabling a lint rule
 

@@ -1,9 +1,9 @@
 library test;
 import self as self;
 import "raya:core" as core;
-import "infer_statics_with_method_invocations_a.dart" as inf;
+import "infer_statics_with_method_invocations_a.ray" as inf;
 
-import "org-dartlang-testcase:///infer_statics_with_method_invocations_a.dart";
+import "org-dartlang-testcase:///infer_statics_with_method_invocations_a.ray";
 
 class T extends core::Object {
   static final field self::T foo = self::T::m1(self::T::m2(inf::m3("", "")));

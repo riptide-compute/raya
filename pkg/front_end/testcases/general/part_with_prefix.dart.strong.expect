@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/part_with_prefix_part.dart:7:1: Error: The part-of directive must be the only directive in a part.
+// pkg/front_end/testcases/general/part_with_prefix_part.ray:7:1: Error: The part-of directive must be the only directive in a part.
 // Try removing the other directives, or moving them to the library for which this is a part.
-// import 'part_with_prefix_lib1.dart' as foo;
+// import 'part_with_prefix_lib1.ray' as foo;
 // ^^^^^^
 //
-// pkg/front_end/testcases/general/part_with_prefix_part.dart:8:1: Error: The part-of directive must be the only directive in a part.
+// pkg/front_end/testcases/general/part_with_prefix_part.ray:8:1: Error: The part-of directive must be the only directive in a part.
 // Try removing the other directives, or moving them to the library for which this is a part.
-// import 'part_with_prefix_lib2.dart' deferred as bar;
+// import 'part_with_prefix_lib2.ray' deferred as bar;
 // ^^^^^^
 //
 import self as self;
 
-import "org-dartlang-testcase:///part_with_prefix_lib1.dart" as foo;
-import "org-dartlang-testcase:///part_with_prefix_lib2.dart" deferred as bar;
+import "org-dartlang-testcase:///part_with_prefix_lib1.ray" as foo;
+import "org-dartlang-testcase:///part_with_prefix_lib2.ray" deferred as bar;
 
-part part_with_prefix_part.dart;
+part part_with_prefix_part.ray;
 
 library;
 import self as self2;

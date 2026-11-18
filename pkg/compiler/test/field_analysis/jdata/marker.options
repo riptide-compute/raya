@@ -1,1 +1,1 @@
-spec=pkg/compiler/test/field_analysis/jfield_analysis_test.dart
+spec=pkg/compiler/test/field_analysis/jfield_analysis_test.ray

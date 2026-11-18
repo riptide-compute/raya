@@ -1258,12 +1258,12 @@ void StubCodeCompiler::GenerateAllocationProbePointStub() {
   }
 
   __ EnterStubFrame();
-  // Probe will be placed here by `runtime/tools/profiling/bin/set_uprobe.dart`.
+  // Probe will be placed here by `runtime/tools/profiling/bin/set_uprobe.ray`.
   const intptr_t probe_offset = __ CodeSize();
   __ LeaveStubFrame();
   __ Ret();
   // This dummy instruction is encoding offset to the probe point. It will be
-  // used by set_uprobe.dart script.
+  // used by set_uprobe.ray script.
   __ TestImmediate(RAX, Immediate(probe_offset));
 }
 #endif

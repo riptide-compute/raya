@@ -5,7 +5,7 @@ Dart. All tests are written in the style of the language end-to-end tests.
 
 ## Folder structure
 Each folder consists of a single test scenario. You'll find 4 kinds of files:
-   * `main.dart`: the host application that will later load dynamic modules.
+   * `main.ray`: the host application that will later load dynamic modules.
      This will be the core driver of the test.
 
    * `shared/`: folder containing multiple libraries with code that can be used
@@ -13,7 +13,7 @@ Each folder consists of a single test scenario. You'll find 4 kinds of files:
 
    * `modules/`: folder containing code private to dynamic modules. It includes
      libraries with common code as well as an entrypoint file per dynamic
-     module. Entrypoint files are named `entryN.dart` and must define an
+     module. Entrypoint files are named `entryN.ray` and must define an
      exported dynamic module entrypoint. Note: semantics limit that two
      dynamic modules can't share code unless they are compiled in a chained
      fashion, currently the test harness focuses on compiling modules in
@@ -36,7 +36,7 @@ the test can be streamlined. This means that:
   dynamic module as prompted by the test logic.
 
 Commands to drive the loading and execution of each dynamic module are
-controlled by a helper library in `../common/testing.dart`, which
+controlled by a helper library in `../common/testing.ray`, which
 uses the Dart SDK API and abstracts away differences between platforms.
 
 ## Example

@@ -56,6 +56,6 @@ static method main() → dynamic {}
 
 
 Extra constant evaluation status:
-Evaluated: VariableGet @ org-dartlang-testcase:///late_locals.dart:12:19 -> NullConstant(null)
-Evaluated: VariableGet @ org-dartlang-testcase:///late_locals.dart:13:18 -> IntConstant(0)
+Evaluated: VariableGet @ org-dartlang-testcase:///late_locals.ray:12:19 -> NullConstant(null)
+Evaluated: VariableGet @ org-dartlang-testcase:///late_locals.ray:13:18 -> IntConstant(0)
 Extra constant evaluation: evaluated: 108, effectively constant: 2

@@ -9,7 +9,7 @@ A Dart [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) parser.
 Parsing CSS is easy!
 
 ```dart
-import 'package:csslib/parser.dart';
+import 'package:csslib/parser.ray';
 
 void main() {
   var stylesheet = parse(

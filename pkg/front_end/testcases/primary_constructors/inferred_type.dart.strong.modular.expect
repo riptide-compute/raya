@@ -2,77 +2,77 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:7:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:7:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int e = b; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:8:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:8:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int f = c; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:13:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:13:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int e = b; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:14:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:14:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int f = c; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:19:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:19:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int e = b; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:20:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:20:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int f = c; // Error
 //           ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:30:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:30:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int a = c1.b; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:31:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:31:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int b = c1.c; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:32:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:32:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int c = c2.b; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:33:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:33:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int d = c2.c; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:34:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:34:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int e = c3.b; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:35:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:35:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int f = c3.c; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:36:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:36:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int g = e1.a; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:37:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:37:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int h = e2.a; // Error
 //              ^
 //
-// pkg/front_end/testcases/primary_constructors/inferred_type.dart:38:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/primary_constructors/inferred_type.ray:38:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
 //  - 'Object' is from 'raya:core'.
 //   int i = e3.a; // Error
 //              ^
@@ -87,10 +87,10 @@ class C1 extends core::Object {
   field core::int e;
   field core::int f;
   constructor •(dynamic a, initializing-formal core::Object? b, final initializing-formal core::Object? c) → self::C1
-    : self::C1::d = a as{TypeError,ForDynamic} core::int, self::C1::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:7:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+    : self::C1::d = a as{TypeError,ForDynamic} core::int, self::C1::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:7:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int e = b; // Error
-          ^" in b as{TypeError} core::int, self::C1::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:8:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+          ^" in b as{TypeError} core::int, self::C1::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:8:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int f = c; // Error
           ^" in c as{TypeError} core::int, self::C1::b = b, self::C1::c = c, super core::Object::•()
@@ -103,10 +103,10 @@ class C2 extends core::Object {
   field core::int e;
   field core::int f;
   constructor •([has-declared-initializer dynamic a = #C1, initializing-formal has-declared-initializer core::Object? b = #C1, final initializing-formal has-declared-initializer core::Object? c = #C1]) → self::C2
-    : self::C2::d = a as{TypeError,ForDynamic} core::int, self::C2::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:13:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+    : self::C2::d = a as{TypeError,ForDynamic} core::int, self::C2::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:13:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int e = b; // Error
-          ^" in b as{TypeError} core::int, self::C2::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:14:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+          ^" in b as{TypeError} core::int, self::C2::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:14:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int f = c; // Error
           ^" in c as{TypeError} core::int, self::C2::b = b, self::C2::c = c, super core::Object::•()
@@ -119,10 +119,10 @@ class C3 extends core::Object {
   field core::int e;
   field core::int f;
   constructor •({has-declared-initializer dynamic a = #C1, initializing-formal has-declared-initializer core::Object? b = #C1, final initializing-formal has-declared-initializer core::Object? c = #C1}) → self::C3
-    : self::C3::d = a as{TypeError,ForDynamic} core::int, self::C3::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:19:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+    : self::C3::d = a as{TypeError,ForDynamic} core::int, self::C3::e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:19:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int e = b; // Error
-          ^" in b as{TypeError} core::int, self::C3::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:20:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+          ^" in b as{TypeError} core::int, self::C3::f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:20:11: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int f = c; // Error
           ^" in c as{TypeError} core::int, self::C3::b = b, self::C3::c = c, super core::Object::•()
@@ -162,39 +162,39 @@ static extension-type-member method ET3|constructor#({initializing-formal has-de
 static extension-type-member synthetic method ET3|constructor#_#new#tearOff({has-declared-initializer core::Object? a = #C1}) → self::ET3% /* erasure=core::Object?, declared=! */
   return self::ET3|constructor#(a: a);
 static method test(self::C1 c1, self::C2 c2, self::C3 c3, self::ET1% /* erasure=core::Object?, declared=! */ e1, self::ET2% /* erasure=core::Object?, declared=! */ e2, self::ET3% /* erasure=core::Object?, declared=! */ e3) → dynamic {
-  core::int a = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:30:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int a = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:30:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int a = c1.b; // Error
              ^" in c1.{self::C1::b}{core::Object?} as{TypeError} core::int;
-  core::int b = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:31:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int b = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:31:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int b = c1.c; // Error
              ^" in c1.{self::C1::c}{core::Object?} as{TypeError} core::int;
-  core::int c = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:32:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int c = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:32:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int c = c2.b; // Error
              ^" in c2.{self::C2::b}{core::Object?} as{TypeError} core::int;
-  core::int d = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:33:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int d = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:33:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int d = c2.c; // Error
              ^" in c2.{self::C2::c}{core::Object?} as{TypeError} core::int;
-  core::int e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:34:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int e = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:34:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int e = c3.b; // Error
              ^" in c3.{self::C3::b}{core::Object?} as{TypeError} core::int;
-  core::int f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:35:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int f = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:35:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int f = c3.c; // Error
              ^" in c3.{self::C3::c}{core::Object?} as{TypeError} core::int;
-  core::int g = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:36:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int g = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:36:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int g = e1.a; // Error
              ^" in (e1 as{Unchecked} core::Object?) as{TypeError} core::int;
-  core::int h = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:37:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int h = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:37:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int h = e2.a; // Error
              ^" in (e2 as{Unchecked} core::Object?) as{TypeError} core::int;
-  core::int i = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.dart:38:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
+  core::int i = invalid-expression "pkg/front_end/testcases/primary_constructors/inferred_type.ray:38:14: Error: A value of type 'Object?' can't be assigned to a variable of type 'int'.
  - 'Object' is from 'raya:core'.
   int i = e3.a; // Error
              ^" in (e3 as{Unchecked} core::Object?) as{TypeError} core::int;

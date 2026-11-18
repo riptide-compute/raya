@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-import "package:expect/expect.dart";
+import "package:expect/expect.ray";
 
 static const field core::int binary = self::binaryFn(2, 1);
 static const field core::int optional = self::optionalFn(2);

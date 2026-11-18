@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_29978.dart:8:13: Error: A function expression can't have a name.
+// pkg/front_end/testcases/regress/issue_29978.ray:8:13: Error: A function expression can't have a name.
 //   foo(null, f() {});
 //             ^
 //
@@ -13,7 +13,7 @@ static method foo(dynamic a, dynamic b) → dynamic
 static method test() → dynamic {
   self::foo(null, block {
     function f() → Null {}
-  } =>invalid-expression "pkg/front_end/testcases/regress/issue_29978.dart:8:13: Error: A function expression can't have a name.
+  } =>invalid-expression "pkg/front_end/testcases/regress/issue_29978.ray:8:13: Error: A function expression can't have a name.
   foo(null, f() {});
             ^");
 }

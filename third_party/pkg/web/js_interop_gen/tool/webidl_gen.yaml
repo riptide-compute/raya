@@ -3,7 +3,7 @@ name: webidl2
 description: Pure WebIDL2 AST bindings generated from TypeScript definitions
 
 input: ../lib/src/node_modules/@types/webidl2/index.d.ts
-output: ../lib/src/js/generated/webidl_api.dart
+output: ../lib/src/js/generated/webidl_api.ray
 language_version: 3.10.0
 
 # Dynamic rename mappings for types in index.d.ts

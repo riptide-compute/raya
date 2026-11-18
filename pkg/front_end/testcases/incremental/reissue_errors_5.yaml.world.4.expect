@@ -1,13 +1,13 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:mypackage/a.dart" as a;
+  import "package:mypackage/a.ray" as a;
 
   static method main() → dynamic {
     a::main();
   }
 }
-library from "package:mypackage/a.dart" as a {
+library from "package:mypackage/a.ray" as a {
 
   static method main() → dynamic {
     a::foo();

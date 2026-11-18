@@ -4,6 +4,6 @@
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
     class: 'B'
     member: ''

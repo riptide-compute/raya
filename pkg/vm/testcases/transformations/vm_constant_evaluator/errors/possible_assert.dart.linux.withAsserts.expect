@@ -1,6 +1,6 @@
 Constant evaluation error: Constant evaluation error:
-possible_assert.dart:245 Constant evaluation error: The invocation of 'toCheck' is not allowed in a constant expression.
+possible_assert.ray:245 Constant evaluation error: The invocation of 'toCheck' is not allowed in a constant expression.
 Member: possibleAssert
-File: possible_assert.dart
+File: possible_assert.ray
 Offset: 219
 Message: cannot evaluate to a constant

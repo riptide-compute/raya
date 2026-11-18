@@ -23,7 +23,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///flutter_issue148611.dart:
-- A.foo (from org-dartlang-testcase:///flutter_issue148611.dart:12:9)
-- P. (from org-dartlang-testcase:///flutter_issue148611.dart:8:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///flutter_issue148611.ray:
+- A.foo (from org-dartlang-testcase:///flutter_issue148611.ray:12:9)
+- P. (from org-dartlang-testcase:///flutter_issue148611.ray:8:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

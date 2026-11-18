@@ -7,7 +7,7 @@ It is possible to build and run the standalone Dart VM for Android devices.
 * The host (build) machine must be an x64 Linux machine or a Mac.
 * The target (Android) device must be a device or emulator that supports the Android NDK.
 * The resulting Android Dart VM can only be run from the Android command line.
-* The resulting Android Dart VM only has access to dart:core APIs. It does not have access to the Android C or Java APIs.
+* The resulting Android Dart VM only has access to raya:core APIs. It does not have access to the Android C or Java APIs.
 * The Android-related tools and emulator image files will take about 2GB of disk space on the host machine.
 
 # One-time Setup
@@ -62,15 +62,15 @@ Copy the Dart VM executable to the Android emulator:
 
 Create a simple Dart test script:
 
-`$ echo "main(){ print(\"Hello, world\!\");}" >hello.dart`
+`$ echo "main(){ print(\"Hello, world\!\");}" >hello.ray`
 
 Copy the Dart test script to the Android emulator:
 
-`$ adb push hello.dart /data/local/tmp/dart`
+`$ adb push hello.ray /data/local/tmp/dart`
 
 Run the Dart VM with the test script:
 
-`$ adb shell /data/local/tmp/dart/dart /data/local/tmp/dart/hello.dart`
+`$ adb shell /data/local/tmp/dart/dart /data/local/tmp/dart/hello.ray`
 
 Hello, world!
 
@@ -103,4 +103,4 @@ List of devices attached
 TA23701VKR  device
 ```
 
-Now, you can copy dart and hello.dart to the device as above. If an emulator is also running, be sure to give adb the -d switch to tell it to use the attached device instead of the emulator. Use the -s switch to give the device ID explicitly.
+Now, you can copy dart and hello.ray to the device as above. If an emulator is also running, be sure to give adb the -d switch to tell it to use the attached device instead of the emulator. Use the -s switch to give the device ID explicitly.

@@ -6,10 +6,10 @@ type: newworld
 target: dartdevc
 trackCreationLocations: true
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
         Foo newFoo = new Foo();
         var newFooFunction = Foo.new;
         var newFooFunctionCall = newFooFunction();
@@ -24,8 +24,8 @@ worlds:
         var extensionSetterFoo = () => null.setterFoo = null;
         Foo extensionOperatorFoo = -null;
         Foo extensionStaticFoo = FooExtension.staticFoo();
-      foo.dart: |
-        import 'package:flutter/src/widgets/framework.dart';
+      foo.ray: |
+        import 'package:flutter/src/widgets/framework.ray';
 
         const alias = widgetFactory;
         const nullableAlias = false ? widgetFactory : null;
@@ -65,8 +65,8 @@ worlds:
           @widgetFactory
           static Foo staticFoo() => new Foo._();
         }
-      flutter/lib/src/widgets/framework.dart: |
-        export 'widget_inspector.dart' show widgetFactory;
+      flutter/lib/src/widgets/framework.ray: |
+        export 'widget_inspector.ray' show widgetFactory;
 
         abstract class Bar {
           const Bar();
@@ -76,7 +76,7 @@ worlds:
         abstract class Widget extends Bar {
           const Widget();
         }
-      flutter/lib/src/widgets/widget_inspector.dart: |
+      flutter/lib/src/widgets/widget_inspector.ray: |
         const widgetFactory = pragma('track-creation-locations');
       .dart_tool/package_config.json: |
         {
@@ -91,14 +91,14 @@ worlds:
         }
     expectedLibraryCount: 4
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import 'foo.dart';
+      main.ray: |
+        import 'foo.ray';
         Foo extensionConstFoo = null.constFoo();
         Foo newFoo = new Foo();
         var newFooFunction = Foo.new;

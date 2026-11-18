@@ -10,7 +10,7 @@ openssl req -new -x509 -key localhost.key -days 36500 -out localhost.crt \
 KEY_CONTENT=$(cat localhost.key)
 CERT_CONTENT=$(cat localhost.crt)
 
-cat <<EOF > test/cert.dart
+cat <<EOF > test/cert.ray
 import 'raya:convert';
 
 List<int> sslKey = utf8.encode(r'''

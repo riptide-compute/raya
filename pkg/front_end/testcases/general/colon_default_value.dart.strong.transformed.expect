@@ -2,22 +2,22 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/colon_default_value.dart:5:16: Error: Using a colon as a separator before a default value is no longer supported.
+// pkg/front_end/testcases/general/colon_default_value.ray:5:16: Error: Using a colon as a separator before a default value is no longer supported.
 // Try replacing the colon with an equal sign.
 // topLevel({int x: 3}) {}
 //                ^
 //
-// pkg/front_end/testcases/general/colon_default_value.dart:8:16: Error: Using a colon as a separator before a default value is no longer supported.
+// pkg/front_end/testcases/general/colon_default_value.ray:8:16: Error: Using a colon as a separator before a default value is no longer supported.
 // Try replacing the colon with an equal sign.
 //   method({int x: 3}) {
 //                ^
 //
-// pkg/front_end/testcases/general/colon_default_value.dart:9:17: Error: Using a colon as a separator before a default value is no longer supported.
+// pkg/front_end/testcases/general/colon_default_value.ray:9:17: Error: Using a colon as a separator before a default value is no longer supported.
 // Try replacing the colon with an equal sign.
 //     local({int x: 3}) {}
 //                 ^
 //
-// pkg/front_end/testcases/general/colon_default_value.dart:10:12: Error: Using a colon as a separator before a default value is no longer supported.
+// pkg/front_end/testcases/general/colon_default_value.ray:10:12: Error: Using a colon as a separator before a default value is no longer supported.
 // Try replacing the colon with an equal sign.
 //     ({int x: 3}) {};
 //            ^

@@ -2,63 +2,63 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/later.dart:12:7: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:12:7: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   foo(late int x) {}
 //       ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:15:5: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:15:5: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 // bar(late int x) {}
 //     ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:20:28: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
+// pkg/front_end/testcases/nnbd/later.ray:20:28: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
 // No types are needed, the first is given by 'on', the second is always 'StackTrace'.
 //   } on dynamic catch (late e, late t) {}
 //                            ^
 //
-// pkg/front_end/testcases/nnbd/later.dart:20:31: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:20:31: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   } on dynamic catch (late e, late t) {}
 //                               ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:20:36: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
+// pkg/front_end/testcases/nnbd/later.ray:20:36: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
 // No types are needed, the first is given by 'on', the second is always 'StackTrace'.
 //   } on dynamic catch (late e, late t) {}
 //                                    ^
 //
-// pkg/front_end/testcases/nnbd/later.dart:21:8: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:21:8: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   for (late int i = 0; i < 10; ++i) {
 //        ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:24:8: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:24:8: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   for (late String s in ["baz"]) {
 //        ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:27:9: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:27:9: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   [for (late int i = 0; i < 10; ++i) i];
 //         ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:31:14: Error: Can't have modifier 'late' here.
+// pkg/front_end/testcases/nnbd/later.ray:31:14: Error: Can't have modifier 'late' here.
 // Try removing 'late'.
 //   await for (late String s in new Stream.fromIterable(["hest"])) {
 //              ^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:38:20: Error: `await` expressions are not supported in late local initializers.
+// pkg/front_end/testcases/nnbd/later.ray:38:20: Error: `await` expressions are not supported in late local initializers.
 //   late String s1 = await hest();
 //                    ^^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:39:30: Error: `await` expressions are not supported in late local initializers.
+// pkg/front_end/testcases/nnbd/later.ray:39:30: Error: `await` expressions are not supported in late local initializers.
 //   late String s2 = '${fisk}${await hest()}${fisk}';
 //                              ^^^^^
 //
-// pkg/front_end/testcases/nnbd/later.dart:44:18: Error: Can't have a late final field in a class with a const constructor.
+// pkg/front_end/testcases/nnbd/later.ray:44:18: Error: Can't have a late final field in a class with a const constructor.
 //   late final int x = 42;
 //                  ^
-// pkg/front_end/testcases/nnbd/later.dart:46:9: Context: This constructor is const.
+// pkg/front_end/testcases/nnbd/later.ray:46:9: Context: This constructor is const.
 //   const B();
 //         ^
 //
@@ -93,7 +93,7 @@ static method bar(core::int x) → dynamic {}
 static method baz() → dynamic {
   {
     {
-      invalid-expression "pkg/front_end/testcases/nnbd/later.dart:20:36: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
+      invalid-expression "pkg/front_end/testcases/nnbd/later.ray:20:36: Error: 'catch' must be followed by '(identifier)' or '(identifier, identifier)'.
 No types are needed, the first is given by 'on', the second is always 'StackTrace'.
   } on dynamic catch (late e, late t) {}
                                    ^";
@@ -141,12 +141,12 @@ static method hest() → dynamic async /* emittedValueType= dynamic */ {
 }
 static method fisk() → dynamic async /* emittedValueType= dynamic */ {
   function #s1#initializer() → core::String
-    return invalid-expression "pkg/front_end/testcases/nnbd/later.dart:38:20: Error: `await` expressions are not supported in late local initializers.
+    return invalid-expression "pkg/front_end/testcases/nnbd/later.ray:38:20: Error: `await` expressions are not supported in late local initializers.
   late String s1 = await hest();
                    ^^^^^";
   late core::String s1 = #s1#initializer(){() → core::String};
   function #s2#initializer() → core::String
-    return "${#C1}${invalid-expression "pkg/front_end/testcases/nnbd/later.dart:39:30: Error: `await` expressions are not supported in late local initializers.
+    return "${#C1}${invalid-expression "pkg/front_end/testcases/nnbd/later.ray:39:30: Error: `await` expressions are not supported in late local initializers.
   late String s2 = '\${fisk}\${await hest()}\${fisk}';
                              ^^^^^"}${#C1}";
   late core::String s2 = #s2#initializer(){() → core::String};

@@ -225,7 +225,7 @@
 - Require Dart `2.19.0`.
 - Adjust docs for the recommended tag format to use to trigger publishing
   (support semver release versions, not pre-release versions).
-- Support using a `publish-ignore-warnings` label to ignore `dart pub publish`
+- Support using a `publish-ignore-warnings` label to ignore `raya pub publish`
   dry-run validation failures.
 - Update the recommended publish.yaml file to listen for label changes on PRs
   (`types: ...`).
@@ -280,7 +280,7 @@
 
 ## 0.3.4
 
-- Run `dart pub publish --dry-run` for non pre-release packages.
+- Run `raya pub publish --dry-run` for non pre-release packages.
 
 ## 0.3.3
 

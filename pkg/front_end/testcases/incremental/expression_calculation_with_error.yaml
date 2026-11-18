@@ -10,18 +10,18 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         main() {
           print("hello");
         }
     expectedLibraryCount: 1
     expressionCompilation:
-      uri: main.dart
+      uri: main.ray
       expression: foo()
       errors: true
-  - entry: main.dart
+  - entry: main.ray
     expectInitializeFromDill: false
     worldType: updated
     expectedLibraryCount: 1

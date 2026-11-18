@@ -1,16 +1,16 @@
 # Testing of source maps
 
 Currently this package consists of two "frameworks":
-1) stacktrace_helper.dart
-2) stepping_helper.dart
+1) stacktrace_helper.ray
+2) stepping_helper.ray
 
 It is intended to be a shared resource between DDC and dart2js.
 
-## Stacktraces ("stacktrace_helper.dart")
+## Stacktraces ("stacktrace_helper.ray")
 
 TODO
 
-## Debugging tests (step tests, "stepping_helper.dart")
+## Debugging tests (step tests, "stepping_helper.ray")
 
 This is supposed to work in a few steps:
 1) Create the JS
@@ -19,7 +19,7 @@ This is supposed to work in a few steps:
 4) Validating the stepped positions.
 
 In the above, the helper assumes
-1) The dart file is called "test.dart" and is placed in the output directory before compiling to
+1) The dart file is called "test.ray" and is placed in the output directory before compiling to
 "js.js" in the output dir.
 
 And then performs via

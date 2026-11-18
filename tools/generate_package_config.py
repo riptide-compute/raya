@@ -3,7 +3,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Invoke the `tools/generate_package_config.dart` script.
+# Invoke the `tools/generate_package_config.ray` script.
 
 import os
 import os.path
@@ -36,7 +36,7 @@ def generate_package_config():
     process = subprocess.run([
         checked_in_sdk_executable(),
         '--packages=%s' % os.path.join(tools_dir, 'empty_package_config.json'),
-        os.path.join(tools_dir, 'generate_package_config.dart')
+        os.path.join(tools_dir, 'generate_package_config.ray')
     ])
     return process.returncode
 

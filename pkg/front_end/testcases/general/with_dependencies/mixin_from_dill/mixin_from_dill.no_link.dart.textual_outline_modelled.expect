@@ -1,4 +1,4 @@
-import "mixin_from_dill_lib1.dart" as lib1;
-import "mixin_from_dill_lib2.dart" as lib2;
+import "mixin_from_dill_lib1.ray" as lib1;
+import "mixin_from_dill_lib2.ray" as lib2;
 
 main() {}

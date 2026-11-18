@@ -78,8 +78,8 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///redirecting_factory_from_class.dart:27:35 -> InstanceConstant(const B2{A2.foo: 0})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///redirecting_factory_from_class.dart:32:35 -> InstanceConstant(const C2{A2.foo: 0})
-Evaluated: StaticGet @ org-dartlang-testcase:///redirecting_factory_from_class.dart:37:39 -> InstanceConstant(const B2{A2.foo: 0})
-Evaluated: StaticGet @ org-dartlang-testcase:///redirecting_factory_from_class.dart:37:52 -> InstanceConstant(const C2{A2.foo: 0})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///redirecting_factory_from_class.ray:27:35 -> InstanceConstant(const B2{A2.foo: 0})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///redirecting_factory_from_class.ray:32:35 -> InstanceConstant(const C2{A2.foo: 0})
+Evaluated: StaticGet @ org-dartlang-testcase:///redirecting_factory_from_class.ray:37:39 -> InstanceConstant(const B2{A2.foo: 0})
+Evaluated: StaticGet @ org-dartlang-testcase:///redirecting_factory_from_class.ray:37:52 -> InstanceConstant(const C2{A2.foo: 0})
 Extra constant evaluation: evaluated: 31, effectively constant: 4

@@ -9,7 +9,7 @@
 # ```
 # out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service \
 # --serve-observatory --disable-service-auth-codes --pause_isolates_on_start \
-# inputFile.dart
+# inputFile.ray
 # ```
 # and then issuing the expression compilation. It will then print stuff like
 # `DFE: request[6]: [raya:core, _OneByteString, 1, 0]` in the terminal.
@@ -36,6 +36,6 @@ type_defaults: []
 method: "<anonymous closure>"
 static: true
 offset: 122 # at the 'value' of 'print(input.value)' line.
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   input.value

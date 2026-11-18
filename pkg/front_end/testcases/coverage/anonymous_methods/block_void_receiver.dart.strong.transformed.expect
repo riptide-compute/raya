@@ -2,67 +2,67 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:8:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:8:3: Error: This expression has type 'void' and can't be used.
 //   v.{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:12:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:12:3: Error: This expression has type 'void' and can't be used.
 //   v.(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:16:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:16:3: Error: This expression has type 'void' and can't be used.
 //   v?.{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:20:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:20:3: Error: This expression has type 'void' and can't be used.
 //   v?.(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:24:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:24:3: Error: This expression has type 'void' and can't be used.
 //   v..{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:28:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:28:3: Error: This expression has type 'void' and can't be used.
 //   v..(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:32:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:32:3: Error: This expression has type 'void' and can't be used.
 //   v?..{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:36:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:36:3: Error: This expression has type 'void' and can't be used.
 //   v?..(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:40:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:40:3: Error: This expression has type 'void' and can't be used.
 //   v.{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:43:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:43:3: Error: This expression has type 'void' and can't be used.
 //   v.(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:46:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:46:3: Error: This expression has type 'void' and can't be used.
 //   v?.{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:49:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:49:3: Error: This expression has type 'void' and can't be used.
 //   v?.(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:52:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:52:3: Error: This expression has type 'void' and can't be used.
 //   v..{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:55:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:55:3: Error: This expression has type 'void' and can't be used.
 //   v..(p) { // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:58:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:58:3: Error: This expression has type 'void' and can't be used.
 //   v?..{ // Error
 //   ^
 //
-// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:61:3: Error: This expression has type 'void' and can't be used.
+// pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:61:3: Error: This expression has type 'void' and can't be used.
 //   v?..(p) { // Error
 //   ^
 //
@@ -72,7 +72,7 @@ import "raya:core" as core;
 static field void v = null;
 static method test() → void {
   {
-    final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:8:3: Error: This expression has type 'void' and can't be used.
+    final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:8:3: Error: This expression has type 'void' and can't be used.
   v.{ // Error
   ^" in self::v;
     Null #t1;
@@ -86,7 +86,7 @@ static method test() → void {
     }
   }
   {
-    void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:12:3: Error: This expression has type 'void' and can't be used.
+    void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:12:3: Error: This expression has type 'void' and can't be used.
   v.(p) { // Error
   ^" in self::v;
     Null #t2;
@@ -99,7 +99,7 @@ static method test() → void {
       }
     }
   }
-  let void #t3 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:16:3: Error: This expression has type 'void' and can't be used.
+  let void #t3 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:16:3: Error: This expression has type 'void' and can't be used.
   v?.{ // Error
   ^" in self::v in #t3 == null ?{Null} null : block {
     final synthesized void anonymous#this = #t3 as{Unchecked} void;
@@ -113,7 +113,7 @@ static method test() → void {
       }
     }
   } =>#t4;
-  let void #t5 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:20:3: Error: This expression has type 'void' and can't be used.
+  let void #t5 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:20:3: Error: This expression has type 'void' and can't be used.
   v?.(p) { // Error
   ^" in self::v in #t5 == null ?{Null} null : block {
     void p = #t5 as{Unchecked} void;
@@ -129,7 +129,7 @@ static method test() → void {
   } =>#t6;
   let final void #t7 = self::v in block {
     {
-      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:24:3: Error: This expression has type 'void' and can't be used.
+      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:24:3: Error: This expression has type 'void' and can't be used.
   v..{ // Error
   ^" in #t7;
       Null #t8;
@@ -145,7 +145,7 @@ static method test() → void {
   } =>#t7;
   let final void #t9 = self::v in block {
     {
-      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:28:3: Error: This expression has type 'void' and can't be used.
+      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:28:3: Error: This expression has type 'void' and can't be used.
   v..(p) { // Error
   ^" in #t9;
       Null #t10;
@@ -161,7 +161,7 @@ static method test() → void {
   } =>#t9;
   let final void #t11 = self::v in #t11 == null ?{void} null : block {
     {
-      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:32:3: Error: This expression has type 'void' and can't be used.
+      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:32:3: Error: This expression has type 'void' and can't be used.
   v?..{ // Error
   ^" in #t11 as{Unchecked} void;
       Null #t12;
@@ -177,7 +177,7 @@ static method test() → void {
   } =>#t11;
   let final void #t13 = self::v in #t13 == null ?{void} null : block {
     {
-      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:36:3: Error: This expression has type 'void' and can't be used.
+      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:36:3: Error: This expression has type 'void' and can't be used.
   v?..(p) { // Error
   ^" in #t13 as{Unchecked} void;
       Null #t14;
@@ -192,7 +192,7 @@ static method test() → void {
     }
   } =>#t13;
   {
-    final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:40:3: Error: This expression has type 'void' and can't be used.
+    final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:40:3: Error: This expression has type 'void' and can't be used.
   v.{ // Error
   ^" in self::v;
     core::int #t15;
@@ -205,7 +205,7 @@ static method test() → void {
     }
   }
   {
-    void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:43:3: Error: This expression has type 'void' and can't be used.
+    void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:43:3: Error: This expression has type 'void' and can't be used.
   v.(p) { // Error
   ^" in self::v;
     core::int #t16;
@@ -217,7 +217,7 @@ static method test() → void {
       }
     }
   }
-  let void #t17 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:46:3: Error: This expression has type 'void' and can't be used.
+  let void #t17 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:46:3: Error: This expression has type 'void' and can't be used.
   v?.{ // Error
   ^" in self::v in #t17 == null ?{core::int?} null : block {
     final synthesized void anonymous#this = #t17 as{Unchecked} void;
@@ -230,7 +230,7 @@ static method test() → void {
       }
     }
   } =>#t18;
-  let void #t19 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:49:3: Error: This expression has type 'void' and can't be used.
+  let void #t19 = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:49:3: Error: This expression has type 'void' and can't be used.
   v?.(p) { // Error
   ^" in self::v in #t19 == null ?{core::int?} null : block {
     void p = #t19 as{Unchecked} void;
@@ -245,7 +245,7 @@ static method test() → void {
   } =>#t20;
   let final void #t21 = self::v in block {
     {
-      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:52:3: Error: This expression has type 'void' and can't be used.
+      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:52:3: Error: This expression has type 'void' and can't be used.
   v..{ // Error
   ^" in #t21;
       core::int #t22;
@@ -260,7 +260,7 @@ static method test() → void {
   } =>#t21;
   let final void #t23 = self::v in block {
     {
-      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:55:3: Error: This expression has type 'void' and can't be used.
+      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:55:3: Error: This expression has type 'void' and can't be used.
   v..(p) { // Error
   ^" in #t23;
       core::int #t24;
@@ -275,7 +275,7 @@ static method test() → void {
   } =>#t23;
   let final void #t25 = self::v in #t25 == null ?{void} null : block {
     {
-      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:58:3: Error: This expression has type 'void' and can't be used.
+      final synthesized void anonymous#this = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:58:3: Error: This expression has type 'void' and can't be used.
   v?..{ // Error
   ^" in #t25 as{Unchecked} void;
       core::int #t26;
@@ -290,7 +290,7 @@ static method test() → void {
   } =>#t25;
   let final void #t27 = self::v in #t27 == null ?{void} null : block {
     {
-      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.dart:61:3: Error: This expression has type 'void' and can't be used.
+      void p = invalid-expression "pkg/front_end/testcases/coverage/anonymous_methods/block_void_receiver.ray:61:3: Error: This expression has type 'void' and can't be used.
   v?..(p) { // Error
   ^" in #t27 as{Unchecked} void;
       core::int #t28;

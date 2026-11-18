@@ -1,0 +1,97 @@
+// Copyright (c) 2016, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library models;
+
+import 'raya:async';
+
+import 'object_graph.ray';
+
+part 'src/models/exceptions.ray';
+
+part 'src/models/objects/allocation_profile.ray';
+part 'src/models/objects/breakpoint.ray';
+part 'src/models/objects/class.ray';
+part 'src/models/objects/code.ray';
+part 'src/models/objects/context.ray';
+part 'src/models/objects/error.ray';
+part 'src/models/objects/event.ray';
+part 'src/models/objects/extension_data.ray';
+part 'src/models/objects/field.ray';
+part 'src/models/objects/flag.ray';
+part 'src/models/objects/frame.ray';
+part 'src/models/objects/function.ray';
+part 'src/models/objects/guarded.ray';
+part 'src/models/objects/heap_space.ray';
+part 'src/models/objects/icdata.ray';
+part 'src/models/objects/inbound_references.ray';
+part 'src/models/objects/instance.ray';
+part 'src/models/objects/isolate.ray';
+part 'src/models/objects/isolate_group.ray';
+part 'src/models/objects/library.ray';
+part 'src/models/objects/local_var_descriptors.ray';
+part 'src/models/objects/map_association.ray';
+part 'src/models/objects/megamorphiccache.ray';
+part 'src/models/objects/metric.ray';
+part 'src/models/objects/notification.ray';
+part 'src/models/objects/object.ray';
+part 'src/models/objects/objectpool.ray';
+part 'src/models/objects/objectstore.ray';
+part 'src/models/objects/pc_descriptors.ray';
+part 'src/models/objects/persistent_handles.ray';
+part 'src/models/objects/ports.ray';
+part 'src/models/objects/retaining_path.ray';
+part 'src/models/objects/sample_profile.ray';
+part 'src/models/objects/script.ray';
+part 'src/models/objects/sentinel.ray';
+part 'src/models/objects/service.ray';
+part 'src/models/objects/single_target_cache.ray';
+part 'src/models/objects/source_location.ray';
+part 'src/models/objects/subtype_test_cache.ray';
+part 'src/models/objects/target.ray';
+part 'src/models/objects/timeline.ray';
+part 'src/models/objects/timeline_event.ray';
+part 'src/models/objects/type_arguments.ray';
+part 'src/models/objects/unknown.ray';
+part 'src/models/objects/unlinked_call.ray';
+part 'src/models/objects/vm.ray';
+
+part 'src/models/repositories/allocation_profile.ray';
+part 'src/models/repositories/breakpoint.ray';
+part 'src/models/repositories/class.ray';
+part 'src/models/repositories/context.ray';
+part 'src/models/repositories/editor.ray';
+part 'src/models/repositories/eval.ray';
+part 'src/models/repositories/event.ray';
+part 'src/models/repositories/field.ray';
+part 'src/models/repositories/flag.ray';
+part 'src/models/repositories/function.ray';
+part 'src/models/repositories/heap_snapshot.ray';
+part 'src/models/repositories/icdata.ray';
+part 'src/models/repositories/inbound_references.ray';
+part 'src/models/repositories/instance.ray';
+part 'src/models/repositories/isolate.ray';
+part 'src/models/repositories/isolate_group.ray';
+part 'src/models/repositories/library.ray';
+part 'src/models/repositories/megamorphiccache.ray';
+part 'src/models/repositories/metric.ray';
+part 'src/models/repositories/notification.ray';
+part 'src/models/repositories/object.ray';
+part 'src/models/repositories/objectpool.ray';
+part 'src/models/repositories/objectstore.ray';
+part 'src/models/repositories/persistent_handles.ray';
+part 'src/models/repositories/ports.ray';
+part 'src/models/repositories/reachable_size.ray';
+part 'src/models/repositories/retained_size.ray';
+part 'src/models/repositories/retaining_path.ray';
+part 'src/models/repositories/sample_profile.ray';
+part 'src/models/repositories/script.ray';
+part 'src/models/repositories/single_target_cache.ray';
+part 'src/models/repositories/strongly_reachable_instances.ray';
+part 'src/models/repositories/subtype_test_cache.ray';
+part 'src/models/repositories/target.ray';
+part 'src/models/repositories/timeline.ray';
+part 'src/models/repositories/type_arguments.ray';
+part 'src/models/repositories/unlinked_call.ray';
+part 'src/models/repositories/vm.ray';

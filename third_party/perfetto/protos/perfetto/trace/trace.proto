@@ -18,7 +18,7 @@
 
 // IMPORTANT: The coresponding .pbzero.h file must be regenerated after
 // any change is made to this file. This can be done by running
-// `dart runtime/vm/protos/tools/compile_perfetto_protos.dart` from the
+// `dart runtime/vm/protos/tools/compile_perfetto_protos.ray` from the
 // SDK root directory.
 
 syntax = "proto2";

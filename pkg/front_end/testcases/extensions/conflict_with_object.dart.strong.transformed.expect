@@ -2,37 +2,37 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:6:11: Error: This extension member conflicts with Object member 'noSuchMethod'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:6:11: Error: This extension member conflicts with Object member 'noSuchMethod'.
 //   int get noSuchMethod => 42;
 //           ^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:7:12: Error: This extension member conflicts with Object member 'hashCode'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:7:12: Error: This extension member conflicts with Object member 'hashCode'.
 //   void set hashCode(int value) {}
 //            ^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:8:7: Error: This extension member conflicts with Object member 'runtimeType'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:8:7: Error: This extension member conflicts with Object member 'runtimeType'.
 //   int runtimeType() => 0;
 //       ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:9:12: Error: This extension member conflicts with Object member '=='.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:9:12: Error: This extension member conflicts with Object member '=='.
 //   operator ==(other) => false;
 //            ^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:10:17: Error: This extension member conflicts with Object member 'toString'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:10:17: Error: This extension member conflicts with Object member 'toString'.
 //   static String toString() => 'Foo';
 //                 ^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
 //  - 'Invocation' is from 'raya:core'.
 //   value = "".noSuchMethod;
 //              ^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:28:6: Error: The setter 'hashCode' isn't defined for the type 'String'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:28:6: Error: The setter 'hashCode' isn't defined for the type 'String'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'hashCode'.
 //   "".hashCode = 42;
 //      ^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/conflict_with_object.dart:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/extensions/conflict_with_object.ray:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
 //  - 'Type' is from 'raya:core'.
 //   value = "".runtimeType;
 //              ^
@@ -72,15 +72,15 @@ static method main() → dynamic {
 }
 static method errors() → dynamic {
   core::int value;
-  value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
+  value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.ray:27:14: Error: A value of type 'dynamic Function(Invocation)' can't be assigned to a variable of type 'int'.
  - 'Invocation' is from 'raya:core'.
   value = \"\".noSuchMethod;
              ^" in "".{core::Object::noSuchMethod}{(core::Invocation) → dynamic} as{TypeError} core::int;
-  invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:28:6: Error: The setter 'hashCode' isn't defined for the type 'String'.
+  invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.ray:28:6: Error: The setter 'hashCode' isn't defined for the type 'String'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'hashCode'.
   \"\".hashCode = 42;
      ^^^^^^^^" in "".{<unresolved>}hashCode = 42;
-  value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.dart:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
+  value = invalid-expression "pkg/front_end/testcases/extensions/conflict_with_object.ray:29:14: Error: A value of type 'Type' can't be assigned to a variable of type 'int'.
  - 'Type' is from 'raya:core'.
   value = \"\".runtimeType;
              ^" in "".{core::Object::runtimeType}{core::Type} as{TypeError} core::int;
@@ -93,5 +93,5 @@ static method expect(dynamic expected, dynamic actual) → dynamic {
 
 
 Extra constant evaluation status:
-Evaluated: EqualsCall @ org-dartlang-testcase:///conflict_with_object.dart:21:19 -> BoolConstant(true)
+Evaluated: EqualsCall @ org-dartlang-testcase:///conflict_with_object.ray:21:19 -> BoolConstant(true)
 Extra constant evaluation: evaluated: 31, effectively constant: 1

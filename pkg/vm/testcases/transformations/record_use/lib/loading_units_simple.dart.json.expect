@@ -20,7 +20,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/loading_units_simple.dart"
+      "uri": "package:record_use_test/loading_units_simple.ray"
     },
     {
       "path": [
@@ -36,7 +36,7 @@
           "name": "someStaticMethod"
         }
       ],
-      "uri": "package:record_use_test/loading_units_simple_helper.dart"
+      "uri": "package:record_use_test/loading_units_simple_helper.ray"
     }
   ],
   "loading_units": [

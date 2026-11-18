@@ -2,53 +2,53 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:7:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:7:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 // String returnImplicit() /*error*/ {
 //        ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:13:10: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+// pkg/front_end/testcases/nnbd/return_null.ray:13:10: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
 //   return null; // error
 //          ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:19:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+// pkg/front_end/testcases/nnbd/return_null.ray:19:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
 //     return null; // error
 //            ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:16:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:16:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 // String returnMixed(bool b) /*error*/ {
 //        ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:27:15: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:27:15: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
 // FutureOr<int> returnAsync3() async {} // error
 //               ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:54:6: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
-//  - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.dart'.
+// pkg/front_end/testcases/nnbd/return_null.ray:54:6: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
+//  - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.ray'.
 // Enum caseReturn2(Enum e) /* error */ {
 //      ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:63:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:63:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 //   String returnImplicit() /* error */ {
 //   ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:69:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+// pkg/front_end/testcases/nnbd/return_null.ray:69:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
 //     return null; // error
 //            ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:75:14: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+// pkg/front_end/testcases/nnbd/return_null.ray:75:14: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
 //       return null; // error
 //              ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:72:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:72:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 //   String returnMixed(bool b) /* error */ {
 //   ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:83:3: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+// pkg/front_end/testcases/nnbd/return_null.ray:83:3: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
 //   FutureOr<int> returnAsync3() async {} // error
 //   ^
 //
-// pkg/front_end/testcases/nnbd/return_null.dart:108:3: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
-//  - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.dart'.
+// pkg/front_end/testcases/nnbd/return_null.ray:108:3: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
+//  - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.ray'.
 //   Enum caseReturn2(Enum e) /* error */ {
 //   ^
 //
@@ -70,31 +70,31 @@ class Enum extends core::_Enum /*isEnum*/  {
 }
 static method returnImplicit() → core::String {
   core::print("foo");
-  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:7:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:7:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 String returnImplicit() /*error*/ {
        ^" in null;
 }
 static method returnExplicit() → core::String {
   core::print("foo");
-  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:13:10: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:13:10: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
   return null; // error
          ^" in null as{TypeError} core::String;
 }
 static method returnMixed(core::bool b) → core::String {
   if(b) {
     core::print("foo");
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:19:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:19:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
     return null; // error
            ^" in null as{TypeError} core::String;
   }
-  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:16:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:16:8: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
 String returnMixed(bool b) /*error*/ {
        ^" in null;
 }
 static method returnAsync1() → asy::Future<dynamic> async /* emittedValueType= dynamic */ {}
 static method returnAsync2() → FutureOr<dynamic> async /* emittedValueType= dynamic */ {}
 static method returnAsync3() → FutureOr<core::int> async /* emittedValueType= core::int */ {
-  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:27:15: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:27:15: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
 FutureOr<int> returnAsync3() async {} // error
               ^" in null;
 }
@@ -133,39 +133,39 @@ static method caseReturn2(self::Enum e) → self::Enum {
     default:
       {}
   }
-  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:54:6: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
- - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.dart'.
+  return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:54:6: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
+ - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.ray'.
 Enum caseReturn2(Enum e) /* error */ {
      ^" in null;
 }
 static method localFunctions() → dynamic {
   function returnImplicit() → core::String {
     core::print("foo");
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:63:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:63:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
   String returnImplicit() /* error */ {
   ^" in null;
   }
   function returnExplicit() → core::String {
     core::print("foo");
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:69:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:69:12: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
     return null; // error
            ^" in null as{TypeError} core::String;
   }
   function returnMixed(core::bool b) → core::String {
     if(b) {
       core::print("foo");
-      return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:75:14: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
+      return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:75:14: Error: A value of type 'Null' can't be returned from a function with return type 'String'.
       return null; // error
              ^" in null as{TypeError} core::String;
     }
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:72:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:72:3: Error: A non-null value must be returned since the return type 'String' doesn't allow null.
   String returnMixed(bool b) /* error */ {
   ^" in null;
   }
   function returnAsync1() → asy::Future<dynamic> async /* emittedValueType= dynamic */ {}
   function returnAsync2() → FutureOr<dynamic> async /* emittedValueType= dynamic */ {}
   function returnAsync3() → FutureOr<core::int> async /* emittedValueType= core::int */ {
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:83:3: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:83:3: Error: A non-null value must be returned since the return type 'int' doesn't allow null.
   FutureOr<int> returnAsync3() async {} // error
   ^" in null;
   }
@@ -204,8 +204,8 @@ static method localFunctions() → dynamic {
       default:
         {}
     }
-    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.dart:108:3: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
- - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.dart'.
+    return invalid-expression "pkg/front_end/testcases/nnbd/return_null.ray:108:3: Error: A non-null value must be returned since the return type 'Enum' doesn't allow null.
+ - 'Enum' is from 'pkg/front_end/testcases/nnbd/return_null.ray'.
   Enum caseReturn2(Enum e) /* error */ {
   ^" in null;
   }
@@ -235,7 +235,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///return_null.dart:
-- Enum. (from org-dartlang-testcase:///return_null.dart:43:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///return_null.ray:
+- Enum. (from org-dartlang-testcase:///return_null.ray:43:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

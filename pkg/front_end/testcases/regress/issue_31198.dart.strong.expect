@@ -2,20 +2,20 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_31198.dart:8:8: Error: Can't use 'super' as an expression.
+// pkg/front_end/testcases/regress/issue_31198.ray:8:8: Error: Can't use 'super' as an expression.
 // To delegate a constructor to a super constructor, put the super call as an initializer.
 //   B(): super().foo() {}
 //        ^
 //
-// pkg/front_end/testcases/regress/issue_31198.dart:8:16: Error: Expected an initializer.
+// pkg/front_end/testcases/regress/issue_31198.ray:8:16: Error: Expected an initializer.
 //   B(): super().foo() {}
 //                ^
 //
-// pkg/front_end/testcases/regress/issue_31198.dart:9:23: Error: Expected identifier, but got 'super'.
+// pkg/front_end/testcases/regress/issue_31198.ray:9:23: Error: Expected identifier, but got 'super'.
 //   B.named1(): super().super() {}
 //                       ^^^^^
 //
-// pkg/front_end/testcases/regress/issue_31198.dart:10:23: Error: Expected an identifier, but got '('.
+// pkg/front_end/testcases/regress/issue_31198.ray:10:23: Error: Expected an identifier, but got '('.
 // Try inserting an identifier before '('.
 //   B.named2(): super().() {}
 //                       ^
@@ -30,15 +30,15 @@ abstract class A extends core::Object {
 }
 class B extends self::A {
   constructor •() → self::B
-    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.dart:8:16: Error: Expected an initializer.
+    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.ray:8:16: Error: Expected an initializer.
   B(): super().foo() {}
                ^" {}
   constructor named1() → self::B
-    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.dart:9:23: Error: Expected identifier, but got 'super'.
+    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.ray:9:23: Error: Expected identifier, but got 'super'.
   B.named1(): super().super() {}
                       ^^^^^" {}
   constructor named2() → self::B
-    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.dart:10:23: Error: Expected an identifier, but got '('.
+    : invalid-initializer "pkg/front_end/testcases/regress/issue_31198.ray:10:23: Error: Expected an identifier, but got '('.
 Try inserting an identifier before '('.
   B.named2(): super().() {}
                       ^" {}

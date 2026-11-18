@@ -79,5 +79,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///simple_switch_with_guards_runtime.dart:27:29 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///simple_switch_with_guards_runtime.ray:27:29 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 158, effectively constant: 1

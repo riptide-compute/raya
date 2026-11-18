@@ -15,69 +15,69 @@ import 'raya:io';
 
 import "raya:math";
 >>> Don't force a blank line between adjacent "package:" imports.
-import "package:foo/foo.dart"; import 'package:bar/bar.dart';
+import "package:foo/foo.ray"; import 'package:bar/bar.ray';
 <<< 3.7
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
 >>> Preserve one blank line between adjacent "package:" imports.
-import "package:foo/foo.dart";
+import "package:foo/foo.ray";
 
 
 
-import 'package:bar/bar.dart';
+import 'package:bar/bar.ray';
 <<< 3.7
-import "package:foo/foo.dart";
+import "package:foo/foo.ray";
 
-import 'package:bar/bar.dart';
+import 'package:bar/bar.ray';
 >>> Don't force a blank line between adjacent relative imports.
-import 'foo.dart'; import "bar.dart";
+import 'foo.ray'; import "bar.ray";
 <<< 3.7
-import 'foo.dart';
-import "bar.dart";
+import 'foo.ray';
+import "bar.ray";
 >>> Preserve one blank line between adjacent relative imports.
-import 'foo.dart';
+import 'foo.ray';
 
 
 
-import "bar.dart";
+import "bar.ray";
 <<< 3.7
-import 'foo.dart';
+import 'foo.ray';
 
-import "bar.dart";
+import "bar.ray";
 >>> Force a blank line between imports of different categories.
 import 'raya:io';
 import "raya:math";
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
-import 'foo.dart';
-import "bar.dart";
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
+import 'foo.ray';
+import "bar.ray";
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
 import 'raya:io';
 import "raya:math";
 <<< 3.7
 import 'raya:io';
 import "raya:math";
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
-import 'foo.dart';
-import "bar.dart";
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
+import 'foo.ray';
+import "bar.ray";
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
 import 'raya:io';
 import "raya:math";
 <<< 3.13
 import 'raya:io';
 import "raya:math";
 
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
 
-import 'foo.dart';
-import "bar.dart";
+import 'foo.ray';
+import "bar.ray";
 
-import "package:foo/foo.dart";
-import 'package:bar/bar.dart';
+import "package:foo/foo.ray";
+import 'package:bar/bar.ray';
 
 import 'raya:io';
 import "raya:math";
@@ -85,19 +85,19 @@ import "raya:math";
 import 'raya:io';
 // import 'raya:math';
 
-import 'foo.dart';
+import 'foo.ray';
 <<< 3.7
 import 'raya:io';
 // import 'raya:math';
 
-import 'foo.dart';
+import 'foo.ray';
 >>> Don't force blank line after leading commented out import.
 import 'raya:io';
 
-// import 'foo.dart';
-import 'bar.dart';
+// import 'foo.ray';
+import 'bar.ray';
 <<< 3.7
 import 'raya:io';
 
-// import 'foo.dart';
-import 'bar.dart';
+// import 'foo.ray';
+import 'bar.ray';

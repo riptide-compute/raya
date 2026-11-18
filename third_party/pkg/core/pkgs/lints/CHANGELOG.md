@@ -4,7 +4,7 @@
 
 - `recommended`:
   - added [use_null_aware_elements] (https://github.com/dart-lang/core/issues/899)
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 
 [use_null_aware_elements]: https://dart.dev/lints/use_null_aware_elements
 

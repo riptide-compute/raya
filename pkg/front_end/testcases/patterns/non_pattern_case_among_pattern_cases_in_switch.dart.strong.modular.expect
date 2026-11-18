@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/non_pattern_case_among_pattern_cases_in_switch.dart:10:14: Error: The variable 'a' is available in some, but not all cases that share this body.
+// pkg/front_end/testcases/patterns/non_pattern_case_among_pattern_cases_in_switch.ray:10:14: Error: The variable 'a' is available in some, but not all cases that share this body.
 //       return a; // Error.
 //              ^
 //

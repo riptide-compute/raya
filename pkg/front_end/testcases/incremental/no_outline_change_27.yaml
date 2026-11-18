@@ -7,15 +7,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           libMethod();
         }
-      lib.dart: |
+      lib.ray: |
         libMethod() {
           print("Hello from lib!");
         }
@@ -30,29 +30,29 @@ worlds:
           ]
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib.dart";
+      main.ray: |
+        import "lib.ray";
         main() {
           libMethod();
           print("Done!");
         }
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     warnings: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      lib.dart: |
+      lib.ray: |
         libMethod() {
           print("Hello from lib!!");
         }

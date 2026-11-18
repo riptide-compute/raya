@@ -1,4 +1,4 @@
-import 'non_type_object_pattern.dart' as prefix;
+import 'non_type_object_pattern.ray' as prefix;
 
 var NonType = 0;
 

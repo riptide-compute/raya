@@ -2,43 +2,43 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:30:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:30:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F0<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"]);
 //                                                           ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:31:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:31:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F0<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello", 3]);
 //                                                           ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:35:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:35:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F1<int>(a: [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"]);
 //                                                              ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:36:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:36:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F1<int>(a: [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello", 3]);
 //                                                              ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:40:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:40:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F2<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"]);
 //                                                           ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:41:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:41:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //   new F2<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello", 3]);
 //                                                           ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:48:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:48:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //     [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"],
 //                                                 ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:51:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:51:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //     [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"],
 //                                                 ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:63:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:63:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //       [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"],
 //                                                   ^
 //
-// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:68:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:68:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
 //       [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ "hello"],
 //                                                   ^
 //
@@ -68,42 +68,42 @@ class F4<T extends core::Object? = dynamic> extends core::Object {
 static method test() → void {
   new self::F0::•<core::int>(core::_GrowableList::•<core::int>(0));
   new self::F0::•<core::int>(core::_GrowableList::_literal1<core::int>(3));
-  new self::F0::•<core::int>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:30:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F0::•<core::int>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:30:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F0<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"]);
                                                           ^" in "hello" as{TypeError} core::int));
-  new self::F0::•<core::int>(core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:31:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F0::•<core::int>(core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:31:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F0<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\", 3]);
                                                           ^" in "hello" as{TypeError} core::int, 3));
   new self::F1::•<core::int>(a: core::_GrowableList::•<core::int>(0));
   new self::F1::•<core::int>(a: core::_GrowableList::_literal1<core::int>(3));
-  new self::F1::•<core::int>(a: core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:35:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F1::•<core::int>(a: core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:35:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F1<int>(a: [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"]);
                                                              ^" in "hello" as{TypeError} core::int));
-  new self::F1::•<core::int>(a: core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:36:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F1::•<core::int>(a: core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:36:62: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F1<int>(a: [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\", 3]);
                                                              ^" in "hello" as{TypeError} core::int, 3));
   new self::F2::•<core::int>(core::_GrowableList::•<core::int>(0));
   new self::F2::•<core::int>(core::_GrowableList::_literal1<core::int>(3));
-  new self::F2::•<core::int>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:40:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F2::•<core::int>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:40:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F2<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"]);
                                                           ^" in "hello" as{TypeError} core::int));
-  new self::F2::•<core::int>(core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:41:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F2::•<core::int>(core::_GrowableList::_literal2<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:41:59: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
   new F2<int>([/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\", 3]);
                                                           ^" in "hello" as{TypeError} core::int, 3));
   new self::F3::•<core::int>(core::_GrowableList::•<core::Iterable<core::int>>(0));
   new self::F3::•<core::int>(core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(3)));
-  new self::F3::•<core::int>(core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:48:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F3::•<core::int>(core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:48:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
     [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"],
                                                 ^" in "hello" as{TypeError} core::int)));
-  new self::F3::•<core::int>(core::_GrowableList::_literal2<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:51:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F3::•<core::int>(core::_GrowableList::_literal2<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:51:49: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
     [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"],
                                                 ^" in "hello" as{TypeError} core::int), core::_GrowableList::_literal1<core::int>(3)));
   new self::F4::•<core::int>(a: core::_GrowableList::•<core::Iterable<core::int>>(0));
   new self::F4::•<core::int>(a: core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(3)));
-  new self::F4::•<core::int>(a: core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:63:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F4::•<core::int>(a: core::_GrowableList::_literal1<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:63:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
       [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"],
                                                   ^" in "hello" as{TypeError} core::int)));
-  new self::F4::•<core::int>(a: core::_GrowableList::_literal2<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.dart:68:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
+  new self::F4::•<core::int>(a: core::_GrowableList::_literal2<core::Iterable<core::int>>(core::_GrowableList::_literal1<core::int>(invalid-expression "pkg/front_end/testcases/inference/downwards_inference_on_generic_constructor_arguments_infer_downwards.ray:68:51: Error: A value of type 'String' can't be assigned to a variable of type 'int'.
       [/*error:LIST_ELEMENT_TYPE_NOT_ASSIGNABLE*/ \"hello\"],
                                                   ^" in "hello" as{TypeError} core::int), core::_GrowableList::_literal1<core::int>(3)));
   new self::F3::•<core::Object?>(core::_GrowableList::•<core::Iterable<core::Object?>>(0));

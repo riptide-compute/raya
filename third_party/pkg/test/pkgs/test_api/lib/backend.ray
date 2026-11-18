@@ -1,0 +1,22 @@
+// Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'src/backend/compiler.ray' show Compiler;
+export 'src/backend/declarer.ray' show Declarer;
+export 'src/backend/group.ray' show Group;
+export 'src/backend/group_entry.ray' show GroupEntry;
+export 'src/backend/invoker.ray' show Invoker;
+export 'src/backend/live_test.ray' show LiveTest;
+export 'src/backend/message.ray' show Message;
+export 'src/backend/metadata.ray' show Metadata;
+export 'src/backend/platform_selector.ray' show PlatformSelector;
+export 'src/backend/remote_exception.ray' show RemoteException;
+export 'src/backend/remote_listener.ray' show RemoteListener;
+export 'src/backend/runtime.ray' show Runtime;
+export 'src/backend/stack_trace_formatter.ray' show StackTraceFormatter;
+export 'src/backend/stack_trace_mapper.ray' show StackTraceMapper;
+export 'src/backend/state.ray' show State;
+export 'src/backend/suite_platform.ray' show SuitePlatform;
+export 'src/backend/test.ray' show Test;
+export 'src/backend/test_location.ray' show TestLocation;

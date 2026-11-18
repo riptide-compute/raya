@@ -8,30 +8,30 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart" as prefix;
+      main.ray: |
+        import "lib1.ray" as prefix;
         main() {
           print(prefix.Foo.BAR);
         }
-      lib1.dart: |
-        export "lib2.dart" show Foo;
-        import "main.dart";
-      lib2.dart: |
+      lib1.ray: |
+        export "lib2.ray" show Foo;
+        import "main.ray";
+      lib2.ray: |
         class Foo {
           static const Foo BAR = const Foo("BAR");
           const Foo(String x);
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "lib1.dart" as prefix;
+      main.ray: |
+        import "lib1.ray" as prefix;
         main() {
           print(prefix.Foo.BAR);
           print(prefix.Foo.BAR);

@@ -2,8 +2,8 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.dart:13:42: Error: The argument type 'X' can't be assigned to the parameter type 'T'.
-//  - 'X' is from 'pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.dart'.
+// pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.ray:13:42: Error: The argument type 'X' can't be assigned to the parameter type 'T'.
+//  - 'X' is from 'pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.ray'.
 //   Foo.fromX(X _init) : this._internal(x: _init);
 //                                          ^
 //
@@ -18,8 +18,8 @@ class X extends core::Object {
 class Foo<T extends self::X> extends core::Object {
   covariant-by-class field self::Foo::T x;
   constructor fromX(self::X _init) → self::Foo<self::Foo::T>
-    : this self::Foo::_internal(x: invalid-expression "pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.dart:13:42: Error: The argument type 'X' can't be assigned to the parameter type 'T'.
- - 'X' is from 'pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.dart'.
+    : this self::Foo::_internal(x: invalid-expression "pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.ray:13:42: Error: The argument type 'X' can't be assigned to the parameter type 'T'.
+ - 'X' is from 'pkg/front_end/testcases/general/redirecting_initializer_arguments_assignable2.ray'.
   Foo.fromX(X _init) : this._internal(x: _init);
                                          ^" in _init as{TypeError} Never)
     ;

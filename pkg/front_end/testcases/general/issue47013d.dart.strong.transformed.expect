@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue47013d.dart:15:20: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
+// pkg/front_end/testcases/general/issue47013d.ray:15:20: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
 //   throws(() => b.m(1.5, 0));
 //                    ^
 //
-// pkg/front_end/testcases/general/issue47013d.dart:17:23: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
+// pkg/front_end/testcases/general/issue47013d.ray:17:23: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
 //   throws(() => a.m(1, 1.5));
 //                       ^
 //
@@ -28,11 +28,11 @@ class B extends self::A {
 }
 static method main() → dynamic {
   self::B b = new self::B::•();
-  self::throws(() → void => b.{self::B::m}(invalid-expression "pkg/front_end/testcases/general/issue47013d.dart:15:20: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
+  self::throws(() → void => b.{self::B::m}(invalid-expression "pkg/front_end/testcases/general/issue47013d.ray:15:20: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
   throws(() => b.m(1.5, 0));
                    ^" in 1.5 as{TypeError} core::int, 0){(core::int, core::num) → void});
   self::A a = b;
-  self::throws(() → void => a.{self::A::m}(1, invalid-expression "pkg/front_end/testcases/general/issue47013d.dart:17:23: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
+  self::throws(() → void => a.{self::A::m}(1, invalid-expression "pkg/front_end/testcases/general/issue47013d.ray:17:23: Error: The argument type 'double' can't be assigned to the parameter type 'int'.
   throws(() => a.m(1, 1.5));
                       ^" in 1.5 as{TypeError} core::int){(core::num, core::int) → void});
 }

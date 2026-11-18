@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractGetter
 //  - Super.extendedAbstractMixedInAbstractGetter
 //  - Super.extendedAbstractMixedInConcreteGetter
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:12:11: Context: 'Super.extendedAbstractMixedInConcreteGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:12:11: Context: 'Super.extendedAbstractMixedInConcreteGetter' is defined here.
 //   int get extendedAbstractMixedInConcreteGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractGetter
 //  - Mixin.extendedConcreteMixedInAbstractGetter
 //  - Mixin.mixedInAbstractGetter
@@ -34,17 +34,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // mixin class Mixin {
 //             ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:28:11: Context: 'Mixin.extendedConcreteMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:28:11: Context: 'Mixin.extendedConcreteMixedInAbstractGetter' is defined here.
 //   int get extendedConcreteMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
 //   int get mixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractGetter
 //  - Mixin.mixedInAbstractGetter
 //  - Super.extendedAbstractGetter
@@ -56,20 +56,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
 //   int get mixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractGetter
 //  - Mixin.mixedInAbstractGetter
 //  - Super.extendedAbstractGetter
@@ -81,16 +81,16 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:30:11: Context: 'Mixin.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:22:11: Context: 'Mixin.mixedInAbstractGetter' is defined here.
 //   int get mixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:8:11: Context: 'Super.extendedAbstractGetter' is defined here.
 //   int get extendedAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_getter.dart:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_getter.ray:16:11: Context: 'Super.extendedAbstractMixedInAbstractGetter' is defined here.
 //   int get extendedAbstractMixedInAbstractGetter;
 //           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

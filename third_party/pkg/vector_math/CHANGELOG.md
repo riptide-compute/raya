@@ -64,7 +64,7 @@
 
 ## 2.1.1
 
-- Deprecate `hash.dart`.
+- Deprecate `hash.ray`.
 - Require Dart v2.14 or greater.
 
 ## 2.1.0
@@ -157,7 +157,7 @@
 - New vector_math_lists library.
 - Added Aabb2 and fleshed out Aabb3 (thanks to Laszlo Korte)
 - Added Matrix solve methods (thanks to Laszlo Korte)
-- Added Methods needed for Three.dart (thanks to Anders Forsell)
+- Added Methods needed for Three.ray (thanks to Anders Forsell)
 
 ## 1.1.0 - April 2013
 

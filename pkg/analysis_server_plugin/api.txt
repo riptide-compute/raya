@@ -1,4 +1,4 @@
-package:analysis_server_plugin/edit/assist/assist.dart:
+package:analysis_server_plugin/edit/assist/assist.ray:
   Assist (class extends Object, final):
     compareAssists (static method: int Function(Assist, Assist))
     new (constructor: Assist Function(AssistKind, SourceChange))
@@ -11,7 +11,7 @@ package:analysis_server_plugin/edit/assist/assist.dart:
     message (getter: String)
     priority (getter: int)
     toString (method: String Function())
-package:analysis_server_plugin/edit/assist/dart_assist_context.dart:
+package:analysis_server_plugin/edit/assist/dart_assist_context.ray:
   DartAssistContext (class extends Object, final):
     new (constructor: DartAssistContext Function(InstrumentationService, ChangeWorkspace, ResolvedLibraryResult, ResolvedUnitResult, int, int))
     instrumentationService (getter: InstrumentationService)
@@ -20,7 +20,7 @@ package:analysis_server_plugin/edit/assist/dart_assist_context.dart:
     selectionOffset (getter: int)
     unitResult (getter: ResolvedUnitResult)
     workspace (getter: ChangeWorkspace)
-package:analysis_server_plugin/edit/change_builder/change_builder.dart:
+package:analysis_server_plugin/edit/change_builder/change_builder.ray:
   ChangeBuilder (class extends Object, abstract):
     new (constructor: ChangeBuilder Function({String? defaultEol, AnalysisSession session, ChangeWorkspace workspace}))
     defaultEol (getter: String)
@@ -166,7 +166,7 @@ package:analysis_server_plugin/edit/change_builder/change_builder.dart:
   YamlLinkedEditBuilder (class extends Object implements LinkedEditBuilder, abstract):
     new (constructor: YamlLinkedEditBuilder Function())
   ImportPrefixGenerator (type alias for String Function(Uri), deprecated)
-package:analysis_server_plugin/edit/correction_utils.dart:
+package:analysis_server_plugin/edit/correction_utils.ray:
   CorrectionUtils (class extends Object, final):
     new (constructor: CorrectionUtils Function(ParsedUnitResult))
     fromUnitAndContent (constructor: CorrectionUtils Function(CompilationUnit, String))
@@ -193,7 +193,7 @@ package:analysis_server_plugin/edit/correction_utils.dart:
   TokenUtils (class extends Object):
     getTokens (static method: List<Token> Function(String, FeatureSet))
     new (constructor: TokenUtils Function())
-package:analysis_server_plugin/edit/dart/correction_producer.dart:
+package:analysis_server_plugin/edit/dart/correction_producer.ray:
   CorrectionApplicability (enum):
     acrossFiles (static getter: CorrectionApplicability)
     acrossSingleFile (static getter: CorrectionApplicability)
@@ -259,12 +259,12 @@ package:analysis_server_plugin/edit/dart/correction_producer.dart:
     instance (static getter: StubCorrectionProducerContext)
     noSuchMethod (method: dynamic Function(Invocation))
   _AbstractCorrectionProducer (non-public)
-package:analysis_server_plugin/edit/dart/dart_fix_kind_priority.dart:
+package:analysis_server_plugin/edit/dart/dart_fix_kind_priority.ray:
   DartFixKindPriority (class extends Object, abstract, final):
     ignore (static getter: int)
     inFile (static getter: int)
     standard (static getter: int)
-package:analysis_server_plugin/edit/fix/dart_fix_context.dart:
+package:analysis_server_plugin/edit/fix/dart_fix_context.ray:
   DartFixContext (class extends Object implements FixContext):
     new (constructor: DartFixContext Function({bool autoTriggered, CorrectionUtils? correctionUtils, required Diagnostic error, required InstrumentationService instrumentationService, required ResolvedLibraryResult libraryResult, required ResolvedUnitResult unitResult, required ChangeWorkspace workspace}))
     autoTriggered (getter: bool)
@@ -277,7 +277,7 @@ package:analysis_server_plugin/edit/fix/dart_fix_context.dart:
     workspace (getter: ChangeWorkspace)
     getTopLevelDeclarations (method: Future<Map<LibraryElement, Element>> Function(String))
     librariesWithExtensions (method: Stream<LibraryElement> Function(Name))
-package:analysis_server_plugin/edit/fix/fix.dart:
+package:analysis_server_plugin/edit/fix/fix.ray:
   Fix (class extends Object, final):
     compareFixes (static method: int Function(Fix, Fix))
     new (constructor: Fix Function({required SourceChange change, required FixKind kind}))
@@ -292,11 +292,11 @@ package:analysis_server_plugin/edit/fix/fix.dart:
     priority (getter: int)
     == (method: bool Function(Object))
     toString (method: String Function())
-package:analysis_server_plugin/edit/fix/fix_context.dart:
+package:analysis_server_plugin/edit/fix/fix_context.ray:
   FixContext (class extends Object, abstract, interface):
     diagnostic (getter: Diagnostic)
     error (getter: Diagnostic, deprecated)
-package:analysis_server_plugin/edit/range_factory.dart:
+package:analysis_server_plugin/edit/range_factory.ray:
   range (static getter: RangeFactory)
   RangeFactory (class extends Object):
     new (constructor: RangeFactory Function())
@@ -319,14 +319,14 @@ package:analysis_server_plugin/edit/range_factory.dart:
     startOffsetStart (method: SourceRange Function(int, SyntacticEntity))
     startStart (method: SourceRange Function(SyntacticEntity, SyntacticEntity))
     token (method: SourceRange Function(Token))
-package:analysis_server_plugin/plugin.dart:
+package:analysis_server_plugin/plugin.ray:
   Plugin (class extends Object, abstract):
     new (constructor: Plugin Function())
     name (getter: String)
     register (method: FutureOr<void> Function(PluginRegistry))
     shutDown (method: FutureOr<void> Function())
     start (method: FutureOr<void> Function())
-package:analysis_server_plugin/registry.dart:
+package:analysis_server_plugin/registry.ray:
   PluginRegistry (class extends RegistryBase, abstract):
     new (constructor: PluginRegistry Function())
     registerAssist (method: void Function(CorrectionProducer<ParsedUnitResult> Function({required CorrectionProducerContext context})))
@@ -347,27 +347,27 @@ raya:core:
   Uri (referenced)
   bool (referenced)
   int (referenced)
-package:_fe_analyzer_shared/src/base/errors.dart:
+package:_fe_analyzer_shared/src/base/errors.ray:
   DiagnosticCode (referenced)
-package:_fe_analyzer_shared/src/base/source_range.dart:
+package:_fe_analyzer_shared/src/base/source_range.ray:
   SourceRange (referenced)
-package:_fe_analyzer_shared/src/base/syntactic_entity.dart:
+package:_fe_analyzer_shared/src/base/syntactic_entity.ray:
   SyntacticEntity (referenced)
-package:_fe_analyzer_shared/src/scanner/token.dart:
+package:_fe_analyzer_shared/src/scanner/token.ray:
   Token (referenced)
-package:analyzer/dart/analysis/analysis_options.dart:
+package:analyzer/dart/analysis/analysis_options.ray:
   AnalysisOptions (referenced)
-package:analyzer/dart/analysis/features.dart:
+package:analyzer/dart/analysis/features.ray:
   Feature (referenced)
   FeatureSet (referenced)
-package:analyzer/dart/analysis/results.dart:
+package:analyzer/dart/analysis/results.ray:
   ParsedLibraryResult (referenced)
   ParsedUnitResult (referenced)
   ResolvedLibraryResult (referenced)
   ResolvedUnitResult (referenced)
-package:analyzer/dart/analysis/session.dart:
+package:analyzer/dart/analysis/session.ray:
   AnalysisSession (referenced)
-package:analyzer/dart/element/element.dart:
+package:analyzer/dart/element/element.ray:
   ClassFragment (referenced)
   Element (referenced)
   EnumFragment (referenced)
@@ -381,19 +381,19 @@ package:analyzer/dart/element/element.dart:
   LibraryElement (referenced)
   MixinFragment (referenced)
   TypeParameterElement (referenced)
-package:analyzer/dart/element/type.dart:
+package:analyzer/dart/element/type.ray:
   DartType (referenced)
-package:analyzer/dart/element/type_provider.dart:
+package:analyzer/dart/element/type_provider.ray:
   TypeProvider (referenced)
-package:analyzer/dart/element/type_system.dart:
+package:analyzer/dart/element/type_system.ray:
   TypeSystem (referenced)
-package:analyzer/diagnostic/diagnostic.dart:
+package:analyzer/diagnostic/diagnostic.ray:
   Diagnostic (referenced)
-package:analyzer/file_system/file_system.dart:
+package:analyzer/file_system/file_system.ray:
   ResourceProvider (referenced)
-package:analyzer/instrumentation/service.dart:
+package:analyzer/instrumentation/service.ray:
   InstrumentationService (referenced)
-package:analyzer/src/dart/ast/ast.dart:
+package:analyzer/src/dart/ast/ast.ray:
   ArgumentList (referenced)
   AstNode (referenced)
   ClassDeclaration (referenced)
@@ -409,17 +409,17 @@ package:analyzer/src/dart/ast/ast.dart:
   NodeList (referenced)
   Statement (referenced)
   TypeAnnotation (referenced)
-package:analyzer/src/dart/element/inheritance_manager3.dart:
+package:analyzer/src/dart/element/inheritance_manager3.ray:
   InheritanceManager3 (referenced)
   Name (referenced)
-package:analyzer/src/lint/registry.dart:
+package:analyzer/src/lint/registry.ray:
   RegistryBase (referenced)
-package:analyzer_plugin/protocol/protocol_common.dart:
+package:analyzer_plugin/protocol/protocol_common.ray:
   LinkedEditGroup (referenced)
   SourceEdit (referenced)
   SourceFileEdit (referenced)
-package:analyzer_plugin/src/protocol/protocol_internal.dart:
+package:analyzer_plugin/src/protocol/protocol_internal.ray:
   HasToJson (referenced)
   JsonDecoder (referenced)
-package:analyzer_plugin/src/utilities/client_uri_converter.dart:
+package:analyzer_plugin/src/utilities/client_uri_converter.ray:
   ClientUriConverter (referenced)

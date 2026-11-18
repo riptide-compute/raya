@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/shadowing.dart:13:5: Error: Setter not found: 'getter'.
+// pkg/front_end/testcases/extensions/shadowing.ray:13:5: Error: Setter not found: 'getter'.
 //     getter = getter;
 //     ^^^^^^
 //
-// pkg/front_end/testcases/extensions/shadowing.dart:14:14: Error: Getter not found: 'setter'.
+// pkg/front_end/testcases/extensions/shadowing.ray:14:14: Error: Getter not found: 'setter'.
 //     setter = setter;
 //              ^^^^^^
 //
@@ -39,10 +39,10 @@ static extension-member method _extension#0|get#getter(lowered final core::int #
   return 42;
 static extension-member method _extension#0|set#setter(lowered final core::int #this, wildcard dynamic _#wc0#formal) → void {}
 static extension-member method _extension#0|method(lowered final core::int #this) → dynamic {
-  invalid-expression "pkg/front_end/testcases/extensions/shadowing.dart:13:5: Error: Setter not found: 'getter'.
+  invalid-expression "pkg/front_end/testcases/extensions/shadowing.ray:13:5: Error: Setter not found: 'getter'.
     getter = getter;
     ^^^^^^";
-  self::_extension#0|set#setter(#this, invalid-expression "pkg/front_end/testcases/extensions/shadowing.dart:14:14: Error: Getter not found: 'setter'.
+  self::_extension#0|set#setter(#this, invalid-expression "pkg/front_end/testcases/extensions/shadowing.ray:14:14: Error: Getter not found: 'setter'.
     setter = setter;
              ^^^^^^");
 }

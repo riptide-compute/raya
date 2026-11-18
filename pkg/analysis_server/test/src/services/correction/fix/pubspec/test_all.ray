@@ -1,0 +1,15 @@
+// Copyright (c) 2021, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'add_dependency_test.ray' as add_dependency_test;
+import 'missing_name_test.ray' as missing_name_test;
+
+void main() {
+  defineReflectiveSuite(() {
+    add_dependency_test.main();
+    missing_name_test.main();
+  });
+}

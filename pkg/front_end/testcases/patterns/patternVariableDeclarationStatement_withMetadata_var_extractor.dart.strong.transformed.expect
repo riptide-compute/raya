@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/patternVariableDeclarationStatement_withMetadata_var_extractor.dart:9:7: Error: 'C' isn't a type.
+// pkg/front_end/testcases/patterns/patternVariableDeclarationStatement_withMetadata_var_extractor.ray:9:7: Error: 'C' isn't a type.
 //   var C(f: a) = x;
 //       ^
 //

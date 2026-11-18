@@ -10,10 +10,10 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {
           void bar() {
             print("bar 1");
@@ -26,14 +26,14 @@ worlds:
           }
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {
           void bar() {
             print("bar 1");

@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 static method main() → void
   ;
@@ -13,7 +13,7 @@ import "raya:_js_annotations" as _js;
 import "raya:js_interop" as js_;
 import "raya:core" as core;
 
-import "package:js/js.dart";
+import "package:js/js.ray";
 
 @_js::JS::•("JSClass")
 @js_::staticInterop
@@ -33,8 +33,8 @@ static method setUp() → void
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:5:2 -> InstanceConstant(const JS{JS.name: null})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:13:2 -> InstanceConstant(const JS{JS.name: "JSClass"})
-Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.dart:14:2 -> InstanceConstant(const _StaticInterop{})
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.dart:10:2 -> InstanceConstant(const JS{JS.name: null})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:5:2 -> InstanceConstant(const JS{JS.name: null})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:13:2 -> InstanceConstant(const JS{JS.name: "JSClass"})
+Evaluated: StaticGet @ org-dartlang-testcase:///main_lib.ray:14:2 -> InstanceConstant(const _StaticInterop{})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///main_lib.ray:10:2 -> InstanceConstant(const JS{JS.name: null})
 Extra constant evaluation: evaluated: 6, effectively constant: 4

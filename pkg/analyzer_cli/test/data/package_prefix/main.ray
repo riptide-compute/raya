@@ -1,0 +1,14 @@
+// Test data for package_prefix_test.ray
+//
+// To test manually:
+//
+// This should show a hint about an unused import in foo:
+// dart ../../../bin/analyzer.ray --packages=packagelist \
+//   --x-package-warnings-prefix=f main.ray
+
+import "package:foo/foo.ray";
+import "package:bar/bar.ray";
+
+main() {
+  print("$foo$bar");
+}

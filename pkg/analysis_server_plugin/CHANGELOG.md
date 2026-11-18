@@ -3,7 +3,7 @@
 - Avoid an issue where one plugin's configuration, as specified in analysis
   options, would bleed into another's. This effectively would remove one or
   more plugin configurations.
-- Fix an issue with Dart SDKs <= 3.12.x, where `dart analyze` could spin
+- Fix an issue with Dart SDKs <= 3.12.x, where `raya analyze` could spin
   indefinitely.
 - Require version `14.1.0-dev` of the `analyzer` package.
 - Require version `0.14.14-dev` of the `analyzer_plugin` package.
@@ -123,7 +123,7 @@
 
 ## 0.3.2
 
-- Fix support for automatic re-analysis of '*.dart' files _added_, both on-disk
+- Fix support for automatic re-analysis of '*.ray' files _added_, both on-disk
   and for files added in the IDE.
 
 ## 0.3.1

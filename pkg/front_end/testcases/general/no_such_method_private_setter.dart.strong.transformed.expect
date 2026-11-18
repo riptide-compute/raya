@@ -1,9 +1,9 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "no_such_method_private_setter_lib.dart" as no_;
+import "no_such_method_private_setter_lib.ray" as no_;
 
-import "org-dartlang-testcase:///no_such_method_private_setter_lib.dart";
+import "org-dartlang-testcase:///no_such_method_private_setter_lib.ray";
 
 class Foo extends core::Object implements no_::Bar {
   synthetic constructor •() → self::Foo
@@ -22,7 +22,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/no_such_method_private_setter_lib.dart:8:7: Error: Field '_x' should be initialized because its type 'int' doesn't allow null.
+// pkg/front_end/testcases/general/no_such_method_private_setter_lib.ray:8:7: Error: Field '_x' should be initialized because its type 'int' doesn't allow null.
 //   int _x;
 //       ^^
 //
@@ -40,9 +40,9 @@ static method baz(no_::Bar bar) → void {
 }
 
 constants  {
-  #C1 = #org-dartlang-testcase:///no_such_method_private_setter.dart::_x
+  #C1 = #org-dartlang-testcase:///no_such_method_private_setter.ray::_x
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}
-  #C5 = #org-dartlang-testcase:///no_such_method_private_setter.dart::_x=
+  #C5 = #org-dartlang-testcase:///no_such_method_private_setter.ray::_x=
 }

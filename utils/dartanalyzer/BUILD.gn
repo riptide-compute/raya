@@ -12,7 +12,7 @@ group("dartanalyzer") {
 }
 
 application_snapshot("generate_dartanalyzer_snapshot") {
-  main_dart = "../../pkg/analyzer_cli/bin/analyzer.dart"
+  main_dart = "../../pkg/analyzer_cli/bin/analyzer.ray"
   training_args = [ "--help" ]
   name = "dartanalyzer"
 }

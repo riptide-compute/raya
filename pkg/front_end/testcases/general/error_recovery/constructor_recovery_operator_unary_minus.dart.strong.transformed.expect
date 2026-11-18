@@ -2,39 +2,39 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:2:12: Error: Unexpected token 'unary'.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:2:12: Error: Unexpected token 'unary'.
 //   operator unary-() : this();
 //            ^^^^^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:2:3: Error: The name of a constructor must match the name of the enclosing class.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:2:3: Error: The name of a constructor must match the name of the enclosing class.
 //   operator unary-() : this();
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:3:12: Error: Unexpected token 'unary'.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:3:12: Error: Unexpected token 'unary'.
 //   operator unary- : this();
 //            ^^^^^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:3:17: Error: A method declaration needs an explicit list of parameters.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:3:17: Error: A method declaration needs an explicit list of parameters.
 // Try adding a parameter list to the method declaration.
 //   operator unary- : this();
 //                 ^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:3:3: Error: The name of a constructor must match the name of the enclosing class.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:3:3: Error: The name of a constructor must match the name of the enclosing class.
 //   operator unary- : this();
 //   ^^^^^^^^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:3:17: Error: 'C.-' is already declared in this scope.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:3:17: Error: 'C.-' is already declared in this scope.
 //   operator unary- : this();
 //                 ^
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:2:17: Context: Previous declaration of 'C.-'.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:2:17: Context: Previous declaration of 'C.-'.
 //   operator unary-() : this();
 //                 ^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:2:23: Error: Couldn't find constructor 'C'.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:2:23: Error: Couldn't find constructor 'C'.
 //   operator unary-() : this();
 //                       ^^^^
 //
-// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:3:21: Error: Couldn't find constructor 'C'.
+// pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:3:21: Error: Couldn't find constructor 'C'.
 //   operator unary- : this();
 //                     ^^^^
 //
@@ -43,7 +43,7 @@ import "raya:core" as core;
 
 class C extends core::Object {
   constructor -() → self::C
-    : invalid-initializer "pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.dart:2:23: Error: Couldn't find constructor 'C'.
+    : invalid-initializer "pkg/front_end/testcases/general/error_recovery/constructor_recovery_operator_unary_minus.ray:2:23: Error: Couldn't find constructor 'C'.
   operator unary-() : this();
                       ^^^^"
     ;

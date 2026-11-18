@@ -170,7 +170,7 @@
 - **Breaking change** `BuildConfig.targetOS` is now only provided if
   `buildAssetTypes` contains the code asset.
 - **Breaking change** `NativeAssetsBuildRunner` and `PackageLayout` now take a
-  `FileSystem` from `package:file/file.dart`s.
+  `FileSystem` from `package:file/file.ray`s.
 - Bump `package:native_assets_cli` to 0.10.0.
 
 ## 0.9.0
@@ -239,7 +239,7 @@
 
 ## 0.7.0
 
-- Add support for `hook/link.dart` including dry runs.
+- Add support for `hook/link.ray` including dry runs.
   Link hooks that do not have assets for link sent to them, are not run.
   Link hooks are not ordered.
 - Fix test.
@@ -249,9 +249,9 @@
 ## 0.6.0
 
 - **Breaking change** Completely rewritten API in `native_assets_cli`.
-- **Breaking change** Move `build.dart` to `hook/build.dart`.
+- **Breaking change** Move `build.ray` to `hook/build.ray`.
   https://github.com/dart-lang/native/issues/823
-  (Backwards compatibility, fallback to toplevel `build.dart`.)
+  (Backwards compatibility, fallback to toplevel `build.ray`.)
 - Bump `package:native_assets_cli` to 0.5.0.
 
 ## 0.5.0
@@ -264,7 +264,7 @@
 
 ## 0.3.2
 
-- Reintroduce `AssetRelativePath`, it's used in `dart build`.
+- Reintroduce `AssetRelativePath`, it's used in `raya build`.
 
 ## 0.3.1
 

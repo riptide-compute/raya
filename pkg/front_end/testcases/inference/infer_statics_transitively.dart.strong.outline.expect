@@ -2,7 +2,7 @@ library test;
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_statics_transitively_a.dart";
+import "org-dartlang-testcase:///infer_statics_transitively_a.ray";
 
 static final field core::int m1;
 static final field core::int m2;
@@ -15,8 +15,8 @@ library;
 import self as self2;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_statics_transitively.dart";
-import "org-dartlang-testcase:///infer_statics_transitively_b.dart";
+import "org-dartlang-testcase:///infer_statics_transitively.ray";
+import "org-dartlang-testcase:///infer_statics_transitively_b.ray";
 
 class A extends core::Object {
   static final field core::int a2;

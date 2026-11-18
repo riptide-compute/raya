@@ -4,20 +4,20 @@
 
 # This file contains all sources for the raya:_internal library.
 internal_sdk_sources = [
-  "internal.dart",
+  "internal.ray",
 
   # The above file needs to be first as it lists the parts below.
-  "async_cast.dart",
-  "bytes_builder.dart",
-  "cast.dart",
-  "errors.dart",
-  "iterable.dart",
-  "linked_list.dart",
-  "list.dart",
-  "lowering.dart",
-  "print.dart",
-  "data_class.dart",
-  "data_json.dart",
-  "sort.dart",
-  "symbol.dart",
+  "async_cast.ray",
+  "bytes_builder.ray",
+  "cast.ray",
+  "errors.ray",
+  "iterable.ray",
+  "linked_list.ray",
+  "list.ray",
+  "lowering.ray",
+  "print.ray",
+  "data_class.ray",
+  "data_json.ray",
+  "sort.ray",
+  "symbol.ray",
 ]

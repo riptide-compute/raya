@@ -7,12 +7,12 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
+      main.ray: |
+        import 'lib.ray';
         class Class2 with TestMixin<String> {}
-      lib.dart: |
+      lib.ray: |
         mixin TestMixin<T> {
           Future<T> test(Future<T> fetch) async {
             final response = await fetch;
@@ -21,11 +21,11 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

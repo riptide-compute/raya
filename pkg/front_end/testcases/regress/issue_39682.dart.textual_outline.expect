@@ -1,4 +1,4 @@
-import "issue_39682_lib.dart" deferred as foo;
+import "issue_39682_lib.ray" deferred as foo;
 
 main() {}
 

@@ -2,34 +2,34 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main.dart:10:20: Error: Type 'PointerEvent' not found.
+// pkg/front_end/testcases/general/crashes/crash_05/main.ray:10:20: Error: Type 'PointerEvent' not found.
 //   void handleEvent(PointerEvent event, SliverHitTestEntry entry) {}
 //                    ^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main.dart:14:37: Error: Type 'RenderBox' not found.
+// pkg/front_end/testcases/general/crashes/crash_05/main.ray:14:37: Error: Type 'RenderBox' not found.
 //     with RenderObjectWithChildMixin<RenderBox>, RenderSliverHelpers {}
 //                                     ^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main.dart:14:49: Error: Type 'RenderSliverHelpers' not found.
+// pkg/front_end/testcases/general/crashes/crash_05/main.ray:14:49: Error: Type 'RenderSliverHelpers' not found.
 //     with RenderObjectWithChildMixin<RenderBox>, RenderSliverHelpers {}
 //                                                 ^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main.dart:13:16: Error: 'RenderSliver' doesn't implement 'RenderObject' so it can't be used with 'RenderObjectWithChildMixin<invalid-type>'.
-//  - 'RenderSliver' is from 'pkg/front_end/testcases/general/crashes/crash_05/main.dart'.
-//  - 'RenderObject' is from 'pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart'.
-//  - 'RenderObjectWithChildMixin' is from 'pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart'.
+// pkg/front_end/testcases/general/crashes/crash_05/main.ray:13:16: Error: 'RenderSliver' doesn't implement 'RenderObject' so it can't be used with 'RenderObjectWithChildMixin<invalid-type>'.
+//  - 'RenderSliver' is from 'pkg/front_end/testcases/general/crashes/crash_05/main.ray'.
+//  - 'RenderObject' is from 'pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray'.
+//  - 'RenderObjectWithChildMixin' is from 'pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray'.
 // abstract class RenderSliverSingleBoxAdapter extends RenderSliver
 //                ^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main.dart:10:20: Error: 'PointerEvent' isn't a type.
+// pkg/front_end/testcases/general/crashes/crash_05/main.ray:10:20: Error: 'PointerEvent' isn't a type.
 //   void handleEvent(PointerEvent event, SliverHitTestEntry entry) {}
 //                    ^^^^^^^^^^^^
 //
 import self as self;
 import "raya:core" as core;
-import "main_lib.dart" as mai;
+import "main_lib.ray" as mai;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 class SliverHitTestEntry extends core::Object {
   synthetic constructor •() → self::SliverHitTestEntry
@@ -65,19 +65,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart:6:20: Error: Type 'PointerEvent' not found.
+// pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray:6:20: Error: Type 'PointerEvent' not found.
 //   void handleEvent(PointerEvent event, covariant HitTestEntry entry) {}
 //                    ^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart:6:50: Error: Type 'HitTestEntry' not found.
+// pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray:6:50: Error: Type 'HitTestEntry' not found.
 //   void handleEvent(PointerEvent event, covariant HitTestEntry entry) {}
 //                                                  ^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart:6:20: Error: 'PointerEvent' isn't a type.
+// pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray:6:20: Error: 'PointerEvent' isn't a type.
 //   void handleEvent(PointerEvent event, covariant HitTestEntry entry) {}
 //                    ^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/crashes/crash_05/main_lib.dart:6:50: Error: 'HitTestEntry' isn't a type.
+// pkg/front_end/testcases/general/crashes/crash_05/main_lib.ray:6:50: Error: 'HitTestEntry' isn't a type.
 //   void handleEvent(PointerEvent event, covariant HitTestEntry entry) {}
 //                                                  ^^^^^^^^^^^^
 //

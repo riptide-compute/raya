@@ -9,10 +9,10 @@
 type: newworld
 worlds:
   - entry:
-    - a.dart
-    - b.dart
+    - a.ray
+    - b.ray
     sources:
-      a.dart: |
+      a.ray: |
         class A {
           void foo() {}
         }
@@ -21,7 +21,7 @@ worlds:
             super.foo();
           }
         }
-      b.dart: |
+      b.ray: |
         class C {
           void foo() {}
         }
@@ -33,13 +33,13 @@ worlds:
     expectedLibraryCount: 2
 
   - entry:
-    - a.dart
-    - b.dart
+    - a.ray
+    - b.ray
     expectInitializeFromDill: true
     invalidate:
-      - a.dart
+      - a.ray
     sources:
-      a.dart: |
+      a.ray: |
         class A {
           void bar() {}
         }
@@ -48,7 +48,7 @@ worlds:
             super.bar();
           }
         }
-      b.dart: |
+      b.ray: |
         class C {
           void foo() {}
         }
@@ -60,6 +60,6 @@ worlds:
     advancedInvalidation: outlineChange
     expectedLibraryCount: 2
     expressionCompilation:
-      uri: b.dart
+      uri: b.ray
       expression: super.foo()
       className: D

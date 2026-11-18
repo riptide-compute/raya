@@ -1,4 +1,4 @@
-import 'nullable_supertypes.dart' as prefix;
+import 'nullable_supertypes.ray' as prefix;
 
 class A {}
 

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractMethod
 //  - Super.extendedAbstractMixedInAbstractMethod
 //  - Super.extendedAbstractMixedInConcreteMethod
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:12:8: Context: 'Super.extendedAbstractMixedInConcreteMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:12:8: Context: 'Super.extendedAbstractMixedInConcreteMethod' is defined here.
 //   void extendedAbstractMixedInConcreteMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.extendedConcreteMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
@@ -34,17 +34,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // mixin class Mixin {
 //             ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:28:8: Context: 'Mixin.extendedConcreteMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:28:8: Context: 'Mixin.extendedConcreteMixedInAbstractMethod' is defined here.
 //   void extendedConcreteMixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
 //  - Super.extendedAbstractMethod
@@ -56,20 +56,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractMethod
 //  - Mixin.mixedInAbstractMethod
 //  - Super.extendedAbstractMethod
@@ -81,106 +81,106 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:30:8: Context: 'Mixin.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:22:8: Context: 'Mixin.mixedInAbstractMethod' is defined here.
 //   void mixedInAbstractMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:8:8: Context: 'Super.extendedAbstractMethod' is defined here.
 //   void extendedAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:16:8: Context: 'Super.extendedAbstractMixedInAbstractMethod' is defined here.
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedConcreteMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedConcreteMixedInConcreteMethod'.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:24:8: Context: The method 'Mixin.extendedConcreteMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:24:8: Context: The method 'Mixin.extendedConcreteMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInConcreteMethod'.
 //   void extendedConcreteMixedInConcreteMethod(int i) {}
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:10:8: Context: This is the overridden method ('extendedConcreteMixedInConcreteMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:10:8: Context: This is the overridden method ('extendedConcreteMixedInConcreteMethod').
 //   void extendedConcreteMixedInConcreteMethod() {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedAbstractMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedAbstractMixedInConcreteMethod'.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:26:8: Context: The method 'Mixin.extendedAbstractMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:26:8: Context: The method 'Mixin.extendedAbstractMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInConcreteMethod'.
 //   void extendedAbstractMixedInConcreteMethod(int i) {}
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:12:8: Context: This is the overridden method ('extendedAbstractMixedInConcreteMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:12:8: Context: This is the overridden method ('extendedAbstractMixedInConcreteMethod').
 //   void extendedAbstractMixedInConcreteMethod();
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedConcreteMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedConcreteMixedInAbstractMethod'.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:28:8: Context: The method 'Mixin.extendedConcreteMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:28:8: Context: The method 'Mixin.extendedConcreteMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInAbstractMethod'.
 //   void extendedConcreteMixedInAbstractMethod(int i);
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:14:8: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:14:8: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
 //   void extendedConcreteMixedInAbstractMethod() {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedAbstractMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: Applying the mixin 'Mixin' to 'Super' introduces an erroneous override of 'extendedAbstractMixedInAbstractMethod'.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:30:8: Context: The method 'Mixin.extendedAbstractMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:30:8: Context: The method 'Mixin.extendedAbstractMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInAbstractMethod'.
 //   void extendedAbstractMixedInAbstractMethod(int i);
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:16:8: Context: This is the overridden method ('extendedAbstractMixedInAbstractMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:16:8: Context: This is the overridden method ('extendedAbstractMixedInAbstractMethod').
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Error: The implementation of 'extendedConcreteMixedInAbstractMethod' in the non-abstract class 'ClassMixin' does not conform to its interface.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Error: The implementation of 'extendedConcreteMixedInAbstractMethod' in the non-abstract class 'ClassMixin' does not conform to its interface.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:14:8: Context: The method 'Super.extendedConcreteMixedInAbstractMethod' has fewer positional arguments than those of overridden method 'Super with Mixin.extendedConcreteMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:14:8: Context: The method 'Super.extendedConcreteMixedInAbstractMethod' has fewer positional arguments than those of overridden method 'Super with Mixin.extendedConcreteMixedInAbstractMethod'.
 //   void extendedConcreteMixedInAbstractMethod() {}
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:33:7: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:33:7: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
 // class ClassMixin extends Super with Mixin {}
 //       ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedConcreteMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedConcreteMixedInConcreteMethod'.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:24:8: Context: The method 'Mixin.extendedConcreteMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:24:8: Context: The method 'Mixin.extendedConcreteMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInConcreteMethod'.
 //   void extendedConcreteMixedInConcreteMethod(int i) {}
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:10:8: Context: This is the overridden method ('extendedConcreteMixedInConcreteMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:10:8: Context: This is the overridden method ('extendedConcreteMixedInConcreteMethod').
 //   void extendedConcreteMixedInConcreteMethod() {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedAbstractMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedAbstractMixedInConcreteMethod'.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:26:8: Context: The method 'Mixin.extendedAbstractMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInConcreteMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:26:8: Context: The method 'Mixin.extendedAbstractMixedInConcreteMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInConcreteMethod'.
 //   void extendedAbstractMixedInConcreteMethod(int i) {}
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:12:8: Context: This is the overridden method ('extendedAbstractMixedInConcreteMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:12:8: Context: This is the overridden method ('extendedAbstractMixedInConcreteMethod').
 //   void extendedAbstractMixedInConcreteMethod();
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedConcreteMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedConcreteMixedInAbstractMethod'.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:28:8: Context: The method 'Mixin.extendedConcreteMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:28:8: Context: The method 'Mixin.extendedConcreteMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedConcreteMixedInAbstractMethod'.
 //   void extendedConcreteMixedInAbstractMethod(int i);
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:14:8: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:14:8: Context: This is the overridden method ('extendedConcreteMixedInAbstractMethod').
 //   void extendedConcreteMixedInAbstractMethod() {}
 //        ^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedAbstractMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:35:7: Error: The mixin application class 'NamedMixin' introduces an erroneous override of 'extendedAbstractMixedInAbstractMethod'.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:30:8: Context: The method 'Mixin.extendedAbstractMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInAbstractMethod'.
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:30:8: Context: The method 'Mixin.extendedAbstractMixedInAbstractMethod' has more required arguments than those of overridden method 'Super.extendedAbstractMixedInAbstractMethod'.
 //   void extendedAbstractMixedInAbstractMethod(int i);
 //        ^
-// pkg/front_end/testcases/general/hierarchy/mix_in_override.dart:16:8: Context: This is the overridden method ('extendedAbstractMixedInAbstractMethod').
+// pkg/front_end/testcases/general/hierarchy/mix_in_override.ray:16:8: Context: This is the overridden method ('extendedAbstractMixedInAbstractMethod').
 //   void extendedAbstractMixedInAbstractMethod();
 //        ^
 //

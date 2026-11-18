@@ -20,7 +20,7 @@
           "name": "-"
         }
       ],
-      "uri": "package:record_use_test/extension_unary_minus.dart"
+      "uri": "package:record_use_test/extension_unary_minus.ray"
     },
     {
       "path": [
@@ -33,7 +33,7 @@
           "name": "unary-"
         }
       ],
-      "uri": "package:record_use_test/extension_unary_minus.dart"
+      "uri": "package:record_use_test/extension_unary_minus.ray"
     }
   ],
   "loading_units": [

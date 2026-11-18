@@ -2,61 +2,61 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:5:23: Error: Representation fields can't have modifiers.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:5:23: Error: Representation fields can't have modifiers.
 // extension type E1(var foo) {} // Error.
 //                       ^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:8:19: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:8:19: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
 // Try removing 'covariant'.
 // extension type E4(covariant num foo) {} // Error.
 //                   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:9:19: Error: Can't have modifier 'const' here.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:9:19: Error: Can't have modifier 'const' here.
 // Try removing 'const'.
 // extension type E5(const bool foo) {} // Error.
 //                   ^^^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:10:19: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:10:19: Error: The 'covariant' modifier can only be used on non-final declaring parameters.
 // Try removing 'covariant'.
 // extension type E6(covariant final double foo) {} // Error.
 //                   ^^^^^^^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:11:25: Error: Members can't be declared to be both 'var' and 'const'.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:11:25: Error: Members can't be declared to be both 'var' and 'const'.
 // Try removing one of the keywords.
 // extension type E7(const var foo) {} // Error.
 //                         ^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:11:19: Error: Can't have modifier 'const' here.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:11:19: Error: Can't have modifier 'const' here.
 // Try removing 'const'.
 // extension type E7(const var foo) {} // Error.
 //                   ^^^^^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:12:18: Error: Expected a representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:12:18: Error: Expected a representation field.
 // extension type E8() {} // Error.
 //                  ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:13:18: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:13:18: Error: Each extension type should have exactly one representation field.
 // extension type E9(int foo, String bar) {} // Error.
 //                  ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:14:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:14:19: Error: Each extension type should have exactly one representation field.
 // extension type E10(num foo, bool bar, double baz) {} // Error.
 //                   ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:16:29: Error: Non-optional parameters can't have a default value.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:16:29: Error: Non-optional parameters can't have a default value.
 // Try removing the default value or making the parameter optional.
 // extension type E12(bool foo = false,) {} // Error.
 //                             ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:20:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:20:19: Error: Each extension type should have exactly one representation field.
 // extension type E16(bool foo, [dynamic bar]) {} // Error.
 //                   ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:21:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:21:19: Error: Each extension type should have exactly one representation field.
 // extension type E17(Object foo, {num? bar, String? baz}) {} // Error.
 //                   ^
 //
-// pkg/front_end/testcases/extension_types/representation_field_error_2.dart:22:19: Error: Each extension type should have exactly one representation field.
+// pkg/front_end/testcases/extension_types/representation_field_error_2.ray:22:19: Error: Each extension type should have exactly one representation field.
 // extension type E18(double foo, {required int bar}) {} // Error.
 //                   ^
 //

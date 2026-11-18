@@ -1,12 +1,12 @@
 main = main::main;
-library from "package:foo/foo.dart" as foo {
+library from "package:foo/foo.ray" as foo {
 
   static field dart.core::bool foo = true;
   final field dynamic unique_SimulateTransformer;
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "package:foo/foo.dart";
+  import "package:foo/foo.ray";
 
   final field dynamic unique_SimulateTransformer;
   static method main() → dynamic {

@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:html" as html;
-import "conditional_export_lib4.dart" as con;
+import "conditional_export_lib4.ray" as con;
 
-import "org-dartlang-testcase:///conditional_export_lib1.dart" as a;
-import "org-dartlang-testcase:///conditional_export_lib2.dart" as b;
-import "org-dartlang-testcase:///conditional_export_lib3.dart" as c;
+import "org-dartlang-testcase:///conditional_export_lib1.ray" as a;
+import "org-dartlang-testcase:///conditional_export_lib2.ray" as b;
+import "org-dartlang-testcase:///conditional_export_lib3.ray" as c;
 
 static method testA(html::HttpRequest request) → dynamic
   ;
@@ -1246,10 +1246,10 @@ export "raya:html";
 
 library;
 import self as self4;
-import "conditional_export_lib4.dart" as con;
+import "conditional_export_lib4.ray" as con;
 additionalExports = (con::HttpRequest)
 
-export "org-dartlang-testcase:///conditional_export_lib4.dart";
+export "org-dartlang-testcase:///conditional_export_lib4.ray";
 
 
 library;

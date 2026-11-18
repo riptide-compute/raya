@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/bounds_enums.dart:11:6: Error: Inferred type argument 'A<dynamic>' doesn't conform to the bound 'Y Function(Y)' of the type variable 'Y' on 'E1'.
+// pkg/front_end/testcases/general/bounds_enums.ray:11:6: Error: Inferred type argument 'A<dynamic>' doesn't conform to the bound 'Y Function(Y)' of the type variable 'Y' on 'E1'.
 // Try specifying type arguments explicitly so that they conform to the bounds.
 // enum E1<Y extends A<Y>> /* Error */ {
 //      ^
-// pkg/front_end/testcases/general/bounds_enums.dart:11:9: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/bounds_enums.ray:11:9: Context: This is the type variable whose bound isn't conformed to.
 // enum E1<Y extends A<Y>> /* Error */ {
 //         ^
-// pkg/front_end/testcases/general/bounds_enums.dart:11:6: Context: If you want 'E1<A<dynamic>>' to be a super-bounded type, note that the inverted type 'E1<A<Never>>' must then satisfy its bounds, which it does not.
-//  - 'E1' is from 'pkg/front_end/testcases/general/bounds_enums.dart'.
+// pkg/front_end/testcases/general/bounds_enums.ray:11:6: Context: If you want 'E1<A<dynamic>>' to be a super-bounded type, note that the inverted type 'E1<A<Never>>' must then satisfy its bounds, which it does not.
+//  - 'E1' is from 'pkg/front_end/testcases/general/bounds_enums.ray'.
 // enum E1<Y extends A<Y>> /* Error */ {
 //      ^
 //
@@ -67,9 +67,9 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///bounds_enums.dart:
-- E1. (from org-dartlang-testcase:///bounds_enums.dart:11:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///bounds_enums.dart:15:6)
-- E3. (from org-dartlang-testcase:///bounds_enums.dart:19:6)
+org-dartlang-testcase:///bounds_enums.ray:
+- E1. (from org-dartlang-testcase:///bounds_enums.ray:11:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///bounds_enums.ray:15:6)
+- E3. (from org-dartlang-testcase:///bounds_enums.ray:19:6)

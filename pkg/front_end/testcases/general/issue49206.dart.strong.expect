@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49206.dart:7:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/issue49206.ray:7:13: Error: Type variables can't be used as constants.
 // fn1<T>() => const <A<T>>[];
 //             ^
 //
-// pkg/front_end/testcases/general/issue49206.dart:8:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/issue49206.ray:8:13: Error: Type variables can't be used as constants.
 // fn2<T>() => const <A<T>>{};
 //             ^
 //
-// pkg/front_end/testcases/general/issue49206.dart:9:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/issue49206.ray:9:13: Error: Type variables can't be used as constants.
 // fn3<T>() => const <A<T>, String>{};
 //             ^
 //
-// pkg/front_end/testcases/general/issue49206.dart:10:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/issue49206.ray:10:13: Error: Type variables can't be used as constants.
 // fn4<T>() => const <int, A<T>>{};
 //             ^
 //
-// pkg/front_end/testcases/general/issue49206.dart:11:13: Error: Type variables can't be used as constants.
+// pkg/front_end/testcases/general/issue49206.ray:11:13: Error: Type variables can't be used as constants.
 // fn5<T>() => const <A<T>, A<T>>{};
 //             ^
 //

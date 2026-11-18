@@ -10,4 +10,4 @@ This package is for illustration purposes only.
 A typical layout of a package with data assets:
 
 * `assets/` contains data assets.
-* `hook/build.dart` reports all these files as data assets.
+* `hook/build.ray` reports all these files as data assets.

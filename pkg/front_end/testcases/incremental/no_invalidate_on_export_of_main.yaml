@@ -6,10 +6,10 @@
 # (which has main).
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
 sources:
-  a.dart: |
-    export 'b.dart';
-  b.dart: |
+  a.ray: |
+    export 'b.ray';
+  b.ray: |
     main() { print("hello"); }

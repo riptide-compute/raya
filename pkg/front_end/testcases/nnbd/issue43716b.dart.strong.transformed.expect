@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/issue43716b.dart:17:7: Error: The argument type 'int' can't be assigned to the parameter type 'Never'.
+// pkg/front_end/testcases/nnbd/issue43716b.ray:17:7: Error: The argument type 'int' can't be assigned to the parameter type 'Never'.
 //     z(42); // Error.
 //       ^
 //
@@ -18,7 +18,7 @@ class C<X extends (self::C::X%) →? void = (Never) →? void> extends core::Obj
     (Never) →? void z = self::b ?{(Never) →? void} this.{self::C::x}{self::C::X%} : #C1;
     if(z == null)
       return;
-    z{(Never) → void}(invalid-expression "pkg/front_end/testcases/nnbd/issue43716b.dart:17:7: Error: The argument type 'int' can't be assigned to the parameter type 'Never'.
+    z{(Never) → void}(invalid-expression "pkg/front_end/testcases/nnbd/issue43716b.ray:17:7: Error: The argument type 'int' can't be assigned to the parameter type 'Never'.
     z(42); // Error.
       ^" in 42 as{TypeError} Never){(Never) → void};
   }

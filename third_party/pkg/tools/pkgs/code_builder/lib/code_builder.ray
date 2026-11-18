@@ -1,0 +1,99 @@
+// Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'src/allocator.ray' show Allocator;
+export 'src/base.ray' show Spec, lazySpec;
+export 'src/emitter.ray' show DartEmitter;
+export 'src/matchers.ray' show EqualsDart, equalsDart;
+export 'src/specs/class.ray' show Class, ClassBuilder, ClassModifier;
+export 'src/specs/code.ray'
+    show Block, BlockBuilder, Code, ScopedCode, StaticCode, lazyCode;
+export 'src/specs/constructor.ray' show Constructor, ConstructorBuilder;
+export 'src/specs/control.ray'
+    show
+        BranchBuilder,
+        Case,
+        CaseBuilder,
+        CatchBlock,
+        CatchBlockBuilder,
+        Conditional,
+        ConditionalBuilder,
+        ForInLoop,
+        ForInLoopBuilder,
+        ForLoop,
+        ForLoopBuilder,
+        SwitchExpression,
+        SwitchExpressionBuilder,
+        SwitchStatement,
+        SwitchStatementBuilder,
+        TryCatch,
+        TryCatchBuilder,
+        WhileLoop,
+        WhileLoopBuilder;
+export 'src/specs/directive.ray'
+    show Directive, DirectiveBuilder, DirectiveType;
+export 'src/specs/enum.ray'
+    show Enum, EnumBuilder, EnumValue, EnumValueBuilder;
+export 'src/specs/expression.ray'
+    show
+        BinaryExpression,
+        ClosureExpression,
+        CodeExpression,
+        ControlFlow,
+        Expression,
+        ExpressionEmitter,
+        ExpressionVisitor,
+        InvokeExpression,
+        InvokeExpressionType,
+        LiteralExpression,
+        LiteralListExpression,
+        LiteralMapExpression,
+        LiteralRecordExpression,
+        LiteralSetExpression,
+        ParenthesizedExpression,
+        ToCodeExpression,
+        declareConst,
+        declareFinal,
+        declareVar,
+        literal,
+        literalBool,
+        literalConstList,
+        literalConstMap,
+        literalConstRecord,
+        literalConstSet,
+        literalFalse,
+        literalList,
+        literalMap,
+        literalNull,
+        literalNullSafeSpread,
+        literalNum,
+        literalRecord,
+        literalSet,
+        literalSpread,
+        literalString,
+        literalTrue;
+export 'src/specs/extension.ray' show Extension, ExtensionBuilder;
+export 'src/specs/extension_type.ray'
+    show
+        ExtensionType,
+        ExtensionTypeBuilder,
+        RepresentationDeclaration,
+        RepresentationDeclarationBuilder;
+export 'src/specs/field.ray' show Field, FieldBuilder, FieldModifier;
+export 'src/specs/library.ray' show Library, LibraryBuilder;
+export 'src/specs/method.ray'
+    show
+        Method,
+        MethodBuilder,
+        MethodModifier,
+        MethodType,
+        Parameter,
+        ParameterBuilder;
+export 'src/specs/mixin.ray' show Mixin, MixinBuilder;
+export 'src/specs/reference.ray' show Reference, refer;
+export 'src/specs/type_function.ray' show FunctionType, FunctionTypeBuilder;
+export 'src/specs/type_record.ray' show RecordType, RecordTypeBuilder;
+export 'src/specs/type_reference.ray' show TypeReference, TypeReferenceBuilder;
+export 'src/specs/typedef.ray' show TypeDef, TypeDefBuilder;
+export 'src/visitors.ray' show SpecVisitor;

@@ -1,13 +1,13 @@
 main = main::main;
-library from "org-dartlang-test:///b.dart" as b {
+library from "org-dartlang-test:///b.ray" as b {
 
   static method b() → dynamic {
     dart.core::print("b");
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///b.dart";
+  import "org-dartlang-test:///b.ray";
 
   static method main() → dynamic {
     dart.core::print("hello");

@@ -1,6 +1,6 @@
 import 'raya:collection';
 
-import "main_lib.dart";
+import "main_lib.ray";
 
 abstract class LegacyExtendsBase<E extends LinkedListEntry<E>>
     extends LegacyImplementBaseCore<E> {}

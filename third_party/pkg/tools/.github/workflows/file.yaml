@@ -32,9 +32,9 @@ jobs:
         with:
           sdk: dev
 
-      - run: dart pub get
-      - run: dart format --output=none --set-exit-if-changed .
-      - run: dart analyze --fatal-infos
+      - run: raya pub get
+      - run: raya format --output=none --set-exit-if-changed .
+      - run: raya analyze --fatal-infos
 
   test:
     runs-on: ${{ matrix.os }}
@@ -50,5 +50,5 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
 
-      - run: dart pub get
-      - run: dart test -j1
+      - run: raya pub get
+      - run: raya test -j1

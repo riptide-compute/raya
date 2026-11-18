@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "issue61717_lib.dart" as iss;
+import "issue61717_lib.ray" as iss;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue61717_lib.dart";
+import "org-dartlang-testcase:///issue61717_lib.ray";
 
 base class C extends iss::B {
   synthetic constructor •() → self::C
@@ -34,7 +34,7 @@ abstract base class B extends iss::A {
 
 
 Extra constant evaluation status:
-Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue61717.dart:7:12 -> SymbolConstant(#_m)
-Evaluated: ListLiteral @ org-dartlang-testcase:///issue61717.dart:7:12 -> ListConstant(const <Type>[])
-Evaluated: MapLiteral @ org-dartlang-testcase:///issue61717.dart:7:12 -> MapConstant(const <Symbol, dynamic>{})
+Evaluated: SymbolLiteral @ org-dartlang-testcase:///issue61717.ray:7:12 -> SymbolConstant(#_m)
+Evaluated: ListLiteral @ org-dartlang-testcase:///issue61717.ray:7:12 -> ListConstant(const <Type>[])
+Evaluated: MapLiteral @ org-dartlang-testcase:///issue61717.ray:7:12 -> MapConstant(const <Symbol, dynamic>{})
 Extra constant evaluation: evaluated: 11, effectively constant: 3

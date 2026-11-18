@@ -30,9 +30,9 @@ static method main() → void {
 
 constants  {
   #C1 = "not there"
-  #C2 = eval /* from org-dartlang-testcase:///issue56803.dart */ const core::bool::fromEnvironment(#C1)
+  #C2 = eval /* from org-dartlang-testcase:///issue56803.ray */ const core::bool::fromEnvironment(#C1)
   #C3 = "string"
   #C4 = null
-  #C5 = eval /* from org-dartlang-testcase:///issue56803.dart */ #C2 ?{core::String?} #C3 : #C4
-  #C6 = eval /* from org-dartlang-testcase:///issue56803.dart */ const self::Ext|constructor#()
+  #C5 = eval /* from org-dartlang-testcase:///issue56803.ray */ #C2 ?{core::String?} #C3 : #C4
+  #C6 = eval /* from org-dartlang-testcase:///issue56803.ray */ const self::Ext|constructor#()
 }

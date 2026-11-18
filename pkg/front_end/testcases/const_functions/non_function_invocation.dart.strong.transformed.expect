@@ -2,13 +2,13 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/const_functions/non_function_invocation.dart:6:20: Error: Constant evaluation error:
+// pkg/front_end/testcases/const_functions/non_function_invocation.ray:6:20: Error: Constant evaluation error:
 // const dynamic b = a();
 //                    ^
-// pkg/front_end/testcases/const_functions/non_function_invocation.dart:6:20: Context: Null value during constant evaluation.
+// pkg/front_end/testcases/const_functions/non_function_invocation.ray:6:20: Context: Null value during constant evaluation.
 // const dynamic b = a();
 //                    ^
-// pkg/front_end/testcases/const_functions/non_function_invocation.dart:6:15: Context: While analyzing:
+// pkg/front_end/testcases/const_functions/non_function_invocation.ray:6:15: Context: While analyzing:
 // const dynamic b = a();
 //               ^
 //

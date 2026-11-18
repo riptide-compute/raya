@@ -2,28 +2,28 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/show_hide.dart:10:3: Error: Undefined name 'HiddenExtension1'.
+// pkg/front_end/testcases/extensions/show_hide.ray:10:3: Error: Undefined name 'HiddenExtension1'.
 //   HiddenExtension1.staticMethod(); // Error
 //   ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/extensions/show_hide.dart:12:3: Error: Undefined name 'HiddenExtension2'.
+// pkg/front_end/testcases/extensions/show_hide.ray:12:3: Error: Undefined name 'HiddenExtension2'.
 //   HiddenExtension2.staticMethod(); // Error
 //   ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "show_hide_lib1.dart" as sho;
-import "show_hide_lib2.dart" as sho2;
+import "show_hide_lib1.ray" as sho;
+import "show_hide_lib2.ray" as sho2;
 
-import "org-dartlang-testcase:///show_hide_lib1.dart" show ShownExtension1;
-import "org-dartlang-testcase:///show_hide_lib2.dart" hide HiddenExtension2;
+import "org-dartlang-testcase:///show_hide_lib1.ray" show ShownExtension1;
+import "org-dartlang-testcase:///show_hide_lib2.ray" hide HiddenExtension2;
 
 static method test() → dynamic {
   sho::ShownExtension1|staticMethod();
-  invalid-expression "pkg/front_end/testcases/extensions/show_hide.dart:10:3: Error: Undefined name 'HiddenExtension1'.
+  invalid-expression "pkg/front_end/testcases/extensions/show_hide.ray:10:3: Error: Undefined name 'HiddenExtension1'.
   HiddenExtension1.staticMethod(); // Error
   ^^^^^^^^^^^^^^^^"{dynamic}.staticMethod();
   sho2::ShownExtension2|staticMethod();
-  invalid-expression "pkg/front_end/testcases/extensions/show_hide.dart:12:3: Error: Undefined name 'HiddenExtension2'.
+  invalid-expression "pkg/front_end/testcases/extensions/show_hide.ray:12:3: Error: Undefined name 'HiddenExtension2'.
   HiddenExtension2.staticMethod(); // Error
   ^^^^^^^^^^^^^^^^"{dynamic}.staticMethod();
 }

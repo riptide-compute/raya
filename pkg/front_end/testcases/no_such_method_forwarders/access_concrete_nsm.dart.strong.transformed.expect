@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.dart:69:7: Error: The non-abstract class 'SubClassImplements2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.ray:69:7: Error: The non-abstract class 'SubClassImplements2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -11,11 +11,11 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubClassImplements2 implements SuperClass, NoSuchMethodClass {}
 //       ^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.dart:75:7: Error: The non-abstract class 'SubSubClassImplements2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.ray:75:7: Error: The non-abstract class 'SubSubClassImplements2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -24,11 +24,11 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubSubClassImplements2 extends SubClassImplements2 {}
 //       ^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.dart:91:7: Error: The non-abstract class 'SubAbstractSubClassImplements2' is missing implementations for these members:
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm.ray:91:7: Error: The non-abstract class 'SubAbstractSubClassImplements2' is missing implementations for these members:
 //  - SuperClass.accessibleMethod
 // Try to either
 //  - provide an implementation,
@@ -37,15 +37,15 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class SubAbstractSubClassImplements2 extends AbstractSubClassImplements2 {}
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.dart:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
+// pkg/front_end/testcases/no_such_method_forwarders/access_concrete_nsm_lib.ray:9:8: Context: 'SuperClass.accessibleMethod' is defined here.
 //   void accessibleMethod() {}
 //        ^^^^^^^^^^^^^^^^
 //
 import self as self;
-import "access_concrete_nsm_lib.dart" as acc;
+import "access_concrete_nsm_lib.ray" as acc;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///access_concrete_nsm_lib.dart";
+import "org-dartlang-testcase:///access_concrete_nsm_lib.ray";
 
 class SubClass1 extends acc::SuperClass {
   synthetic constructor •() → self::SubClass1
@@ -323,120 +323,120 @@ abstract class _SubClass3&Object&SuperClass extends core::Object implements acc:
   const synthetic constructor •() → self::_SubClass3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _AbstractSubClass3&Object&SuperClass extends core::Object implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClass3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _SubClassImplements3&Object&SuperClass extends core::Object implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassImplements3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _AbstractSubClassImplements3&Object&SuperClass extends core::Object implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassImplements3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _SubClassWith1&SuperClass&NoSuchMethodClass extends acc::SuperClass implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin*/  {
   synthetic constructor •() → self::_SubClassWith1&SuperClass&NoSuchMethodClass
     : super acc::SuperClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _SubClassWith2&Object&NoSuchMethodClass extends core::Object implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassWith2&Object&NoSuchMethodClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _SubClassWith3&Object&SuperClass extends core::Object implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassWith3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _SubClassWith3&Object&SuperClass&NoSuchMethodClass extends self::_SubClassWith3&Object&SuperClass implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassWith3&Object&SuperClass&NoSuchMethodClass
     : super self::_SubClassWith3&Object&SuperClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _SubClassWith4&Object&NoSuchMethodClass extends core::Object implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassWith4&Object&NoSuchMethodClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _SubClassWith4&Object&NoSuchMethodClass&SuperClass extends self::_SubClassWith4&Object&NoSuchMethodClass implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_SubClassWith4&Object&NoSuchMethodClass&SuperClass
     : super self::_SubClassWith4&Object&NoSuchMethodClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _AbstractSubClassWith1&SuperClass&NoSuchMethodClass extends acc::SuperClass implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin*/  {
   synthetic constructor •() → self::_AbstractSubClassWith1&SuperClass&NoSuchMethodClass
     : super acc::SuperClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _AbstractSubClassWith2&Object&NoSuchMethodClass extends core::Object implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassWith2&Object&NoSuchMethodClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _AbstractSubClassWith3&Object&SuperClass extends core::Object implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassWith3&Object&SuperClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 abstract class _AbstractSubClassWith3&Object&SuperClass&NoSuchMethodClass extends self::_AbstractSubClassWith3&Object&SuperClass implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassWith3&Object&SuperClass&NoSuchMethodClass
     : super self::_AbstractSubClassWith3&Object&SuperClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _AbstractSubClassWith4&Object&NoSuchMethodClass extends core::Object implements acc::NoSuchMethodClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassWith4&Object&NoSuchMethodClass
     : super core::Object::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ noSuchMethod(core::Invocation invocation) → dynamic
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ noSuchMethod(core::Invocation invocation) → dynamic
     return 42;
 }
 abstract class _AbstractSubClassWith4&Object&NoSuchMethodClass&SuperClass extends self::_AbstractSubClassWith4&Object&NoSuchMethodClass implements acc::SuperClass /*isAnonymousMixin,isEliminatedMixin,hasConstConstructor*/  {
   const synthetic constructor •() → self::_AbstractSubClassWith4&Object&NoSuchMethodClass&SuperClass
     : super self::_AbstractSubClassWith4&Object&NoSuchMethodClass::•()
     ;
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ acc::_inaccessibleMethod1() → void {}
-  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.dart */ accessibleMethod() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ acc::_inaccessibleMethod1() → void {}
+  method /* from org-dartlang-testcase:///access_concrete_nsm_lib.ray */ accessibleMethod() → void {}
 }
 
 library;
 import self as acc;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///access_concrete_nsm.dart";
+import "org-dartlang-testcase:///access_concrete_nsm.ray";
 
 mixin class SuperClass extends core::Object {
   synthetic constructor •() → acc::SuperClass
@@ -454,7 +454,7 @@ mixin class NoSuchMethodClass extends core::Object {
 }
 
 constants  {
-  #C1 = #org-dartlang-testcase:///access_concrete_nsm.dart::_inaccessibleMethod1
+  #C1 = #org-dartlang-testcase:///access_concrete_nsm.ray::_inaccessibleMethod1
   #C2 = <core::Type>[]
   #C3 = <dynamic>[]
   #C4 = <core::Symbol, dynamic>{}

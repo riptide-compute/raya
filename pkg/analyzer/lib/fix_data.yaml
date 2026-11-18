@@ -5,7 +5,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'enums2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'CompilationUnitElement'
     changes:
       - kind: 'rename'
@@ -14,7 +14,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'enums2'
-      uris: [ 'package:analyzer/src/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/src/dart/element/element.ray' ]
       inClass: 'CompilationUnitElementImpl'
     changes:
       - kind: 'rename'
@@ -23,7 +23,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'mixins2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'CompilationUnitElement'
     changes:
       - kind: 'rename'
@@ -32,7 +32,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'mixins2'
-      uris: [ 'package:analyzer/src/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/src/dart/element/element.ray' ]
       inClass: 'CompilationUnitElementImpl'
     changes:
       - kind: 'rename'
@@ -41,7 +41,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'getEnum2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'CompilationUnitElement'
     changes:
       - kind: 'rename'
@@ -52,7 +52,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'parts2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'LibraryElement'
     changes:
       - kind: 'rename'
@@ -61,7 +61,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'parts2'
-      uris: [ 'package:analyzer/src/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/src/dart/element/element.ray' ]
       inClass: 'LibraryElementImpl'
     changes:
       - kind: 'rename'
@@ -72,7 +72,7 @@ transforms:
     date: 2022-10-21
     element:
       getter: 'imports2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'PrefixElement'
     changes:
       - kind: 'rename'
@@ -83,7 +83,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'Element'
     changes:
       - kind: 'rename'
@@ -92,7 +92,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'ClassElement'
     changes:
       - kind: 'rename'
@@ -101,7 +101,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'ConstructorElement'
     changes:
       - kind: 'rename'
@@ -110,7 +110,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'ExecutableElement'
     changes:
       - kind: 'rename'
@@ -119,7 +119,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'MethodElement'
     changes:
       - kind: 'rename'
@@ -128,7 +128,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'InterfaceElement'
     changes:
       - kind: 'rename'
@@ -137,7 +137,7 @@ transforms:
     date: 2022-10-21
     element:
       method: 'isAccessibleIn2'
-      uris: [ 'package:analyzer/dart/element/element.dart' ]
+      uris: [ 'package:analyzer/dart/element/element.ray' ]
       inClass: 'PropertyAccessorElement'
     changes:
       - kind: 'rename'
@@ -148,7 +148,7 @@ transforms:
     date: 2022-10-24
     element:
       function: 'buildSdkSummary2'
-      uris: [ 'package:analyzer/dart/sdk/build_sdk_summary.dart' ]
+      uris: [ 'package:analyzer/dart/sdk/build_sdk_summary.ray' ]
     changes:
       - kind: 'rename'
         newName: 'buildSdkSummary'
@@ -158,7 +158,7 @@ transforms:
     date: 2023-04-18
     element:
       method: 'condition'
-      uris: [ 'package:analyzer/dart/ast/ast.dart' ]
+      uris: [ 'package:analyzer/dart/ast/ast.ray' ]
       inClass: 'IfStatement'
     changes:
       - kind: rename
@@ -167,7 +167,7 @@ transforms:
     date: 2023-04-18
     element:
       method: 'condition'
-      uris: [ 'package:analyzer/dart/ast/ast.dart' ]
+      uris: [ 'package:analyzer/dart/ast/ast.ray' ]
       inClass: 'IfElement'
     changes:
       - kind: rename

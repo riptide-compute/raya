@@ -1,4 +1,4 @@
-import "package:expect/expect.dart" show Expect;
+import "package:expect/expect.ray" show Expect;
 
 test(f) {}
 

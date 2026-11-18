@@ -8,20 +8,20 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
-        part 'part.dart';
-      part.dart: |
-        part of 'main.dart';
+      main.ray: |
+        import 'lib.ray';
+        part 'part.ray';
+      part.ray: |
+        part of 'main.ray';
         mixin Foo {
           method() {
             print("A");
           }
         }
-      lib.dart: |
-        import 'main.dart';
+      lib.ray: |
+        import 'main.ray';
 
         class Bar extends Object with Foo {
           method2() {
@@ -29,14 +29,14 @@ worlds:
           }
         }
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - part.dart
+      - part.ray
     sources:
-      part.dart: |
-        part of 'main.dart';
+      part.ray: |
+        part of 'main.ray';
         mixin Foo {
           method() {
             print("B");

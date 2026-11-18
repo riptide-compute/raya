@@ -1,4 +1,4 @@
-part 'check_bounds_lib.dart';
+part 'check_bounds_lib.ray';
 
 class A {}
 

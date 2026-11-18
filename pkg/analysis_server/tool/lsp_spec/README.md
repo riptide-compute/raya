@@ -9,10 +9,10 @@
 
 ## Running the Server
 
-Start the language server using the `dart language-server` command. Pass the `--client-id` and `--client-version` flags to identify your editor/plugin and version:
+Start the language server using the `raya language-server` command. Pass the `--client-id` and `--client-version` flags to identify your editor/plugin and version:
 
 ```
-dart language-server --client-id my-editor.my-plugin --client-version 1.2
+raya language-server --client-id my-editor.my-plugin --client-version 1.2
 ```
 
 Note: In LSP the client makes the first request so there is no obvious confirmation that the server is working correctly until the client sends an `initialize` request. Unlike standard JSON RPC, [LSP requires that headers are sent](https://microsoft.github.io/language-server-protocol/specification).
@@ -397,7 +397,7 @@ This command takes a single `Location` argument and should navigate to that loca
 			"arguments": [
 				// Location
 				{
-					"uri": "file:///C:/Projects/my_app/lib/main.dart",
+					"uri": "file:///C:/Projects/my_app/lib/main.ray",
 					"range": {
 						"end": { "character": 7, "line": 2 },
 						"start": { "character": 6, "line": 2 }

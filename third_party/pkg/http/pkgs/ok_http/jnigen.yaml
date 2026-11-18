@@ -1,11 +1,11 @@
-# Regenerate the JNI Bindings using: dart run jnigen --config jnigen.yaml
+# Regenerate the JNI Bindings using: raya run jnigen --config jnigen.yaml
 
 summarizer:
   backend: asm
 
 output:
   dart:
-    path: "lib/src/jni/bindings.dart"
+    path: "lib/src/jni/bindings.ray"
     structure: single_file
 
 android_sdk_config:

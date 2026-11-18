@@ -1,10 +1,10 @@
-# Run with `dart run ffigen --config ffigen.yaml`.
+# Run with `raya run ffigen --config ffigen.yaml`.
 name: NativeAddBindings
 description: |
   Bindings for `src/native_add_library.h`.
 
-  Regenerate bindings with `dart run ffigen --config ffigen.yaml`.
-output: 'lib/native_add_library.dart'
+  Regenerate bindings with `raya run ffigen --config ffigen.yaml`.
+output: 'lib/native_add_library.ray'
 headers:
   entry-points:
     - 'src/native_add_library.h'

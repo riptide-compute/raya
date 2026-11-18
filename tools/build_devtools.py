@@ -66,7 +66,7 @@ def main():
         dart_bin = os.path.join(os.path.dirname(flutter_bin), 'dart')
         if utils.GuessOS() == 'win32':
             dart_bin += '.exe'
-        dt_path = os.path.join('tool', 'bin', 'dt.dart')
+        dt_path = os.path.join('tool', 'bin', 'dt.ray')
 
         print(f'Building DevTools web app using dt tool...')
         build_command = [

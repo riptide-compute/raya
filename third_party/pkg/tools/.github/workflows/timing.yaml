@@ -35,10 +35,10 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
       - id: install
-        run: dart pub get
-      - run: dart format --output=none --set-exit-if-changed .
+        run: raya pub get
+      - run: raya format --output=none --set-exit-if-changed .
         if: always() && steps.install.outcome == 'success'
-      - run: dart analyze --fatal-infos
+      - run: raya analyze --fatal-infos
         if: always() && steps.install.outcome == 'success'
 
   # Run tests on a matrix consisting of two dimensions:
@@ -59,6 +59,6 @@ jobs:
         with:
           sdk: ${{ matrix.sdk }}
       - id: install
-        run: dart pub get
-      - run: dart test --platform vm
+        run: raya pub get
+      - run: raya test --platform vm
         if: always() && steps.install.outcome == 'success'

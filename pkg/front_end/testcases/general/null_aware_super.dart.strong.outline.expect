@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/null_aware_super.dart:10:18: Error: The operator '?.' cannot be used with 'super' because 'super' cannot be null.
+// pkg/front_end/testcases/general/null_aware_super.ray:10:18: Error: The operator '?.' cannot be used with 'super' because 'super' cannot be null.
 // Try replacing '?.' with '.'
 //   Class() : super?.named();
 //                  ^^

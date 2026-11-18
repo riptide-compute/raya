@@ -7,25 +7,25 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      lib1.dart: |
-        import 'main.dart';
+      lib1.ray: |
+        import 'main.ray';
         extension Extension1 on A {
           baz() => 42;
         }
-      lib2.dart: |
-        import 'main.dart';
-        import 'lib1.dart';
-        export 'main.dart';
-        export 'lib1.dart';
+      lib2.ray: |
+        import 'main.ray';
+        import 'lib1.ray';
+        export 'main.ray';
+        export 'lib1.ray';
         method(A a) {
           a.baz();
           a.boz();
         }
-      main.dart: |
-        import 'lib1.dart';
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib1.ray';
+        import 'lib2.ray';
         class A {
           foo() {}
         }
@@ -36,17 +36,17 @@ worlds:
           boz() { return 87; }
         }
     expectedLibraryCount: 3
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib2.dart
+      - lib2.ray
     sources:
-      lib2.dart: |
-        import 'main.dart';
-        import 'lib1.dart';
-        export 'main.dart';
-        export 'lib1.dart';
+      lib2.ray: |
+        import 'main.ray';
+        import 'lib1.ray';
+        export 'main.ray';
+        export 'lib1.ray';
         method(A a) {
           a.baz();
           a.boz();
@@ -54,15 +54,15 @@ worlds:
         }
     expectedLibraryCount: 3
     advancedInvalidation: bodiesOnly
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import 'lib1.dart';
-        import 'lib2.dart';
+      main.ray: |
+        import 'lib1.ray';
+        import 'lib2.ray';
         class A {
           foo() {}
         }

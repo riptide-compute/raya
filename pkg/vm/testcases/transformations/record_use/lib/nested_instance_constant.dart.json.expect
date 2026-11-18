@@ -20,7 +20,7 @@
           "name": "Recorded"
         }
       ],
-      "uri": "package:record_use_test/nested_instance_constant.dart"
+      "uri": "package:record_use_test/nested_instance_constant.ray"
     }
   ],
   "loading_units": [

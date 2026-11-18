@@ -42,12 +42,12 @@ jobs:
         with:
           ndk-version: r27
 
-      - run: dart pub get
+      - run: raya pub get
 
       - name: Install native toolchains
         run: sudo apt-get update && sudo apt-get install gcc-i686-linux-gnu gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf gcc-riscv64-linux-gnu
 
-      - name: Install rust for pkgs/native_toolchain_c/test/clinker/rust_test.dart
+      - name: Install rust for pkgs/native_toolchain_c/test/clinker/rust_test.ray
         uses: actions-rust-lang/setup-rust-toolchain@46268bd060767258de96ed93c1251119784f2ab6
 
       - run: git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
@@ -57,4 +57,4 @@ jobs:
       - run: echo "./dart-sdk/sdk/buildtools/linux-x64/clang/bin" >> $GITHUB_PATH
       - run: clang --version
 
-      - run: dart test
+      - run: raya test

@@ -2,31 +2,31 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:26:25: Error: Member not found: 'fact'.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:26:25: Error: Member not found: 'fact'.
 //   NamedMixinApplication.fact;
 //                         ^^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:27:25: Error: Member not found: 'redirectingFactory'.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:27:25: Error: Member not found: 'redirectingFactory'.
 //   NamedMixinApplication.redirectingFactory;
 //                         ^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:29:33: Error: Constructors on abstract classes can't be torn off.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:29:33: Error: Constructors on abstract classes can't be torn off.
 //   AbstractNamedMixinApplication.new;
 //                                 ^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:30:33: Error: Constructors on abstract classes can't be torn off.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:30:33: Error: Constructors on abstract classes can't be torn off.
 //   AbstractNamedMixinApplication.named;
 //                                 ^^^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:31:33: Error: Constructors on abstract classes can't be torn off.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:31:33: Error: Constructors on abstract classes can't be torn off.
 //   AbstractNamedMixinApplication.redirectingGenerative;
 //                                 ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:32:33: Error: Member not found: 'fact'.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:32:33: Error: Member not found: 'fact'.
 //   AbstractNamedMixinApplication.fact;
 //                                 ^^^^
 //
-// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:33:33: Error: Member not found: 'redirectingFactory'.
+// pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:33:33: Error: Member not found: 'redirectingFactory'.
 //   AbstractNamedMixinApplication.redirectingFactory;
 //                                 ^^^^^^^^^^^^^^^^^^
 //
@@ -83,25 +83,25 @@ static field <T extends core::Object? = dynamic, S extends core::Object? = dynam
 static field <T extends core::Object? = dynamic, S extends core::Object? = dynamic>(core::int) → self::NamedMixinApplication<T%, S%> f2 = #C3;
 static field <T extends core::Object? = dynamic, S extends core::Object? = dynamic>(core::int) → self::NamedMixinApplication<T%, S%> f3 = #C4;
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:26:25: Error: Member not found: 'fact'.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:26:25: Error: Member not found: 'fact'.
   NamedMixinApplication.fact;
                         ^^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:27:25: Error: Member not found: 'redirectingFactory'.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:27:25: Error: Member not found: 'redirectingFactory'.
   NamedMixinApplication.redirectingFactory;
                         ^^^^^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:29:33: Error: Constructors on abstract classes can't be torn off.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:29:33: Error: Constructors on abstract classes can't be torn off.
   AbstractNamedMixinApplication.new;
                                 ^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:30:33: Error: Constructors on abstract classes can't be torn off.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:30:33: Error: Constructors on abstract classes can't be torn off.
   AbstractNamedMixinApplication.named;
                                 ^^^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:31:33: Error: Constructors on abstract classes can't be torn off.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:31:33: Error: Constructors on abstract classes can't be torn off.
   AbstractNamedMixinApplication.redirectingGenerative;
                                 ^^^^^^^^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:32:33: Error: Member not found: 'fact'.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:32:33: Error: Member not found: 'fact'.
   AbstractNamedMixinApplication.fact;
                                 ^^^^";
-  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.dart:33:33: Error: Member not found: 'redirectingFactory'.
+  invalid-expression "pkg/front_end/testcases/constructor_tearoffs/named_mixin_application.ray:33:33: Error: Member not found: 'redirectingFactory'.
   AbstractNamedMixinApplication.redirectingFactory;
                                 ^^^^^^^^^^^^^^^^^^";
 }

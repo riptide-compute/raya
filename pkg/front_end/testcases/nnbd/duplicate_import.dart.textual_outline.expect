@@ -1,9 +1,9 @@
-import 'duplicate_import_lib1.dart';
+import 'duplicate_import_lib1.ray';
 
-import 'duplicate_import_lib2.dart';
+import 'duplicate_import_lib2.ray';
 
-export 'duplicate_import_lib1.dart';
+export 'duplicate_import_lib1.ray';
 
-export 'duplicate_import_lib2.dart';
+export 'duplicate_import_lib2.ray';
 
 main() {}

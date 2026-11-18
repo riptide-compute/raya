@@ -5,10 +5,10 @@ Dependencies that create loops (inversions) are marked with `!`.
 
 ```mermaid
 flowchart TD;
-_helpers.dart-->vm_service.dart;
-dart_io_extensions.dart-->vm_service.dart;
-snapshot_graph.dart-->_stream_helpers.dart;
-snapshot_graph.dart-->vm_service.dart;
+_helpers.dart-->vm_service.ray;
+dart_io_extensions.dart-->vm_service.ray;
+snapshot_graph.dart-->_stream_helpers.ray;
+snapshot_graph.dart-->vm_service.ray;
 ```
 
 ### Inversions

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/issue52119_2.dart:15:30: Error: Primary constructors in extension types can't use initializing formals.
+// pkg/front_end/testcases/extension_types/issue52119_2.ray:15:30: Error: Primary constructors in extension types can't use initializing formals.
 // Try removing `this.` from the formal parameter.
 // extension type Bar<T>._(this.i) {
 //                              ^

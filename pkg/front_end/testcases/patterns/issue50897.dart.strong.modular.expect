@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue50897.dart:16:28: Error: A pattern field in an object pattern must be named.
+// pkg/front_end/testcases/patterns/issue50897.ray:16:28: Error: A pattern field in an object pattern must be named.
 // Try adding a pattern name or ':' before the pattern.
 //     {13: Square(size: Unit(1))} => "object",
 //                            ^

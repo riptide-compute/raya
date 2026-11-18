@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/error_recovery/issue_50838.dart:6:9: Error: A mixin can't have a with clause.
+// pkg/front_end/testcases/general/error_recovery/issue_50838.ray:6:9: Error: A mixin can't have a with clause.
 // mixin N with M {}
 //         ^^^^
 //

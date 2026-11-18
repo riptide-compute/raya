@@ -5,10 +5,10 @@ packages.
 
 The information in this document is informational, and can be used for
 understanding the cache, but we strongly encourage all manipulation of the cache
-happens though the `dart pub`/`flutter pub` commands to avoid relying on
+happens though the `raya pub`/`flutter pub` commands to avoid relying on
 accidental properties of the cache that might be broken in the future.
 
-See [system_cache](../lib/src/system_cache.dart) for implementation of top-level
+See [system_cache](../lib/src/system_cache.ray) for implementation of top-level
 cache conventions.
 
 ## Location
@@ -56,7 +56,7 @@ stored in a platform specific config dir:
 
 The `hosted/` folder contains one folder per repository that Pub has retrieved packages from.
 
-See [hosted](../lib/src/source/hosted.dart) for details.
+See [hosted](../lib/src/source/hosted.ray) for details.
 
 ```plaintext
 $PUB_CACHE/hosted
@@ -112,7 +112,7 @@ timestamped with the time of retrieval.
 (This should arguably have been called something like `$PUB_CACHE/hosted-version-listings` to separate cleanly from the package downloads).
 
 Adding further files or folders inside `hosted/` unless the start with a '.' will break
-the `dart pub cache clean` command from older SDKs and should be avoided. (It assumes all folders/files are packages that need to be restored).
+the `raya pub cache clean` command from older SDKs and should be avoided. (It assumes all folders/files are packages that need to be restored).
 
 The `$PUB_CACHE/hosted-hashes/` folder has a file per package-version with the sha256 hash of the downloaded archive:
 
@@ -138,7 +138,7 @@ the cache.
 
 The `$PUB_CACHE/git/` folder has checkouts of the git repositories containing git dependencies.
 
-See [git](../lib/src/source/git.dart) for details.
+See [git](../lib/src/source/git.ray) for details.
 
 A git dependency is declared using:
  * `url` (required)
@@ -174,7 +174,7 @@ folders checked out at a specific `ref`. The name is `$PUB_CACHE/git/$name-$reso
 The `$PUB_CACHE/global_packages/` folder contains the globally activated
 packages.
 
-See [global_packages](../lib/src/global_packages.dart) for the implementation
+See [global_packages](../lib/src/global_packages.ray) for the implementation
 the global package conventions.
 
 The folder is laid out like in this example:
@@ -207,7 +207,7 @@ Each globally installed package has its own folder with a `pubspec.lock` and a
 The `pubspec.lock` holds the current resolution for the activated package.
 
 The `bin/` folder contains precompiled snapshots - these are compilations of
-`bin/*.dart` files from the activated packages, suffixed by
+`bin/*.ray` files from the activated packages, suffixed by
 `-$sdkVersion.snapshot`. Several snapshots can exist if the same globally
 activated package is used by several sdk-versions (TODO: This does have some
 limitations, and we should probably rethink this). A re-activation of the
@@ -226,7 +226,7 @@ package it belongs to, so it can be deleted when a package is `deactivated` and
 a helpful message can be shown in case of conflicts.
 
 If the snapshot doesn't exist, the binstub will attempt to create it by invoking
-`dart pub global run`.
+`raya pub global run`.
 
 ```plaintext
 $PUB_CACHE/bin/
@@ -237,7 +237,7 @@ $PUB_CACHE/bin/
 # Active roots
 $PUB_CACHE/active_roots/
 
-In order to be able to prune the cache (`dart pub cache gc`) pub keeps a tally of
+In order to be able to prune the cache (`raya pub cache gc`) pub keeps a tally of
 each time it writes a `.dart_tool/package_config.json` file (an activation).
 
 The directory is laid out such that each file-name is the hex-encoded sha256
@@ -246,7 +246,7 @@ hash of the absolute file-uri of the path of the package config.
 The first two bytes are used for a subdirectory, to prevent too many files in
 one directory.
 
-When implemented `dart pub cache gc` will look through all the package configs,
+When implemented `raya pub cache gc` will look through all the package configs,
 and mark all cached packages in the cache used by those projects `alive`. If a
 package config doesn't exist, it is ignored, and the file marking it is deleted.
 

@@ -12,7 +12,7 @@
           "name": "FactoryA"
         }
       ],
-      "uri": "package:record_use_test/factory_constructor.dart"
+      "uri": "package:record_use_test/factory_constructor.ray"
     },
     {
       "path": [
@@ -25,7 +25,7 @@
           "name": ""
         }
       ],
-      "uri": "package:record_use_test/factory_constructor.dart"
+      "uri": "package:record_use_test/factory_constructor.ray"
     }
   ],
   "loading_units": [

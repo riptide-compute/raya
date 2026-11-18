@@ -1,0 +1,135 @@
+// Raya (SP-001): builds the gate's monorepo copy as a package workspace of only the members that don't need
+// Evelyn, so packages that reach other members through the workspace (raya_native's golden test compiles kernels
+// in raya_native/fixtures, splame_particles_native and tools/benchmarks/dart_vs_c/native) resolve as they do in the
+// monorepo. Evelyn members are left out (`raya pub get` can't resolve them). Members outside packages/ are
+// APFS-cloned into the copy; nothing in the checkout is written.
+//
+// Usage: raya tool/raya_gate_workspace.ray <monorepo> <copy>   (copy holds packages/ and symlinks to the rest)
+// Prints the packages/<name> directories of those members that have a test/ directory, one per line.
+import 'raya:io';
+
+late final String mono;
+late final String copy;
+
+String read(String path) => File(path).readAsStringSync();
+
+String join(String a, String b) => '$a/$b';
+
+/// [path] with `.` and `..` segments resolved.
+String normalize(String path) {
+  final out = <String>[];
+  for (final part in path.split('/')) {
+    if (part.isEmpty && out.isNotEmpty) continue;
+    if (part == '.') continue;
+    if (part == '..' && out.isNotEmpty && out.last != '..' && out.last.isNotEmpty) {
+      out.removeLast();
+    } else {
+      out.add(part);
+    }
+  }
+  return out.join('/');
+}
+
+void main(List<String> args) {
+  if (args.length != 2) {
+    stderr.writeln('usage: raya tool/raya_gate_workspace.ray <monorepo> <copy>');
+    exit(64);
+  }
+  mono = Directory(args[0]).absolute.path;
+  copy = Directory(args[1]).absolute.path;
+
+  final root = read(join(mono, 'pubspec.yaml'));
+  final members = <String>[];
+  var inWorkspace = false;
+  for (final line in root.split('\n')) {
+    if (RegExp(r'^workspace:\s*$').hasMatch(line)) {
+      inWorkspace = true;
+      continue;
+    }
+    if (!inWorkspace) continue;
+    final m = RegExp(r'^\s+-\s+(\S+)\s*$').firstMatch(line);
+    if (m != null) {
+      members.add(m[1]!.replaceAll(RegExp(r'/$'), ''));
+    } else if (line.trim().isNotEmpty && !line.startsWith(' ') && !line.startsWith('#')) {
+      inWorkspace = false;
+    }
+  }
+
+  bool needsEvelyn(String member) {
+    final p = join(join(mono, member), 'pubspec.yaml');
+    return !File(p).existsSync() || RegExp(r'sdk:\s*flutter').hasMatch(read(p));
+  }
+
+  Set<String> pathDeps(String member) {
+    final p = join(join(mono, member), 'pubspec.yaml');
+    if (!File(p).existsSync()) return {};
+    return {
+      for (final m in RegExp('^\\s+path:\\s*[\'"]?([^\\s\'"]+)', multiLine: true).allMatches(read(p)))
+        normalize('$member/${m[1]}'),
+    }.intersection(members.toSet());
+  }
+
+  // A member that reaches an Evelyn member through path dependencies needs Evelyn too: iterate to a fixed point.
+  final evelyn = {for (final m in members) if (needsEvelyn(m)) m};
+  for (var changed = true; changed;) {
+    changed = false;
+    for (final m in members) {
+      if (!evelyn.contains(m) && pathDeps(m).intersection(evelyn).isNotEmpty) {
+        evelyn.add(m);
+        changed = true;
+      }
+    }
+  }
+  final keep = [for (final m in members) if (!evelyn.contains(m)) m];
+
+  for (final m in keep) {
+    if (!m.startsWith('packages/')) materialize(m);
+  }
+  // Stale resolution state from the checkout (members' .dart_tool point at the real workspace root).
+  for (final m in keep) {
+    final d = join(copy, m);
+    final tool = Directory(join(d, '.dart_tool'));
+    if (tool.existsSync()) tool.deleteSync(recursive: true);
+    for (final f in ['pubspec.lock', 'pubspec_overrides.yaml']) {
+      final file = File(join(d, f));
+      if (file.existsSync()) file.deleteSync();
+    }
+  }
+
+  final env = RegExp(r'^environment:\n((?:[ \t]+.*\n)+)', multiLine: true).firstMatch('$root\n');
+  File(join(copy, 'pubspec.yaml')).writeAsStringSync(
+    'name: _raya_gate_workspace\npublish_to: none\n'
+    'environment:\n${env?[1] ?? '  sdk: ">=3.10.0 <4.0.1"\n'}'
+    'workspace:\n${keep.map((m) => '  - $m\n').join()}',
+  );
+  final lock = File(join(mono, 'pubspec.lock'));
+  if (lock.existsSync()) lock.copySync(join(copy, 'pubspec.lock'));
+
+  for (final m in keep) {
+    if (RegExp(r'^packages/[^/]+$').hasMatch(m) && Directory(join(join(copy, m), 'test')).existsSync()) {
+      print(join(copy, m));
+    }
+  }
+}
+
+/// Makes copy/[rel] a real directory: symlinked parents become directories of symlinks, [rel] itself a clone.
+void materialize(String rel) {
+  final parts = rel.split('/');
+  for (var i = 1; i < parts.length; i++) {
+    final prefix = parts.sublist(0, i).join('/');
+    final c = join(copy, prefix);
+    if (FileSystemEntity.isLinkSync(c)) {
+      Link(c).deleteSync();
+      Directory(c).createSync();
+      for (final e in Directory(join(mono, prefix)).listSync()) {
+        Link(join(c, e.path.split('/').last)).createSync(e.path);
+      }
+    }
+  }
+  final c = join(copy, rel);
+  if (FileSystemEntity.isLinkSync(c)) {
+    Link(c).deleteSync();
+    final r = Process.runSync('cp', ['-c', '-R', join(mono, rel), c]);
+    if (r.exitCode != 0) throw StateError('cp failed: ${r.stderr}');
+  }
+}

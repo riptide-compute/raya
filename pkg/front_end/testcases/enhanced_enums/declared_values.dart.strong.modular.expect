@@ -2,30 +2,30 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:8:25: Error: An enum can't declare a member named 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:8:25: Error: An enum can't declare a member named 'values'.
 //   static const List<E1> values = [E1.element]; // Error in E1.
 //                         ^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:14:7: Error: An enum can't declare a member named 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:14:7: Error: An enum can't declare a member named 'values'.
 //   int values = 42; // Error in E2.
 //       ^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:20:25: Error: An enum can't declare a member named 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:20:25: Error: An enum can't declare a member named 'values'.
 //   static const List<E3> values = [E3.element]; // Error in E3.
 //                         ^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:21:7: Error: An enum can't declare a member named 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:21:7: Error: An enum can't declare a member named 'values'.
 //   int values = 42; // Error: Duplicate.
 //       ^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:21:7: Error: 'values' is already declared in this scope.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:21:7: Error: 'values' is already declared in this scope.
 //   int values = 42; // Error: Duplicate.
 //       ^^^^^^
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:20:25: Context: Previous declaration of 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:20:25: Context: Previous declaration of 'values'.
 //   static const List<E3> values = [E3.element]; // Error in E3.
 //                         ^^^^^^
 //
-// pkg/front_end/testcases/enhanced_enums/declared_values.dart:45:8: Error: An enum can't declare a member named 'values'.
+// pkg/front_end/testcases/enhanced_enums/declared_values.ray:45:8: Error: An enum can't declare a member named 'values'.
 //   void values() {} // Error in E7.
 //        ^^^^^^
 //
@@ -121,13 +121,13 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///declared_values.dart:
-- E1. (from org-dartlang-testcase:///declared_values.dart:5:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///declared_values.dart:11:6)
-- E3. (from org-dartlang-testcase:///declared_values.dart:17:6)
-- E4. (from org-dartlang-testcase:///declared_values.dart:24:6)
-- E5. (from org-dartlang-testcase:///declared_values.dart:30:6)
-- E6. (from org-dartlang-testcase:///declared_values.dart:36:6)
-- E7. (from org-dartlang-testcase:///declared_values.dart:42:6)
+org-dartlang-testcase:///declared_values.ray:
+- E1. (from org-dartlang-testcase:///declared_values.ray:5:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///declared_values.ray:11:6)
+- E3. (from org-dartlang-testcase:///declared_values.ray:17:6)
+- E4. (from org-dartlang-testcase:///declared_values.ray:24:6)
+- E5. (from org-dartlang-testcase:///declared_values.ray:30:6)
+- E6. (from org-dartlang-testcase:///declared_values.ray:36:6)
+- E7. (from org-dartlang-testcase:///declared_values.ray:42:6)

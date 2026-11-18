@@ -2,28 +2,28 @@ library test.qualified.main;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/qualified_2.dart:11:19: Error: Type 'lib.Missing' not found.
+// pkg/front_end/testcases/general/qualified_2.ray:11:19: Error: Type 'lib.Missing' not found.
 // class Bad extends lib.Missing {
 //                   ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/qualified_2.dart:12:3: Error: Type 'lib.Missing' not found.
+// pkg/front_end/testcases/general/qualified_2.ray:12:3: Error: Type 'lib.Missing' not found.
 //   lib.Missing method() {}
 //   ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/qualified_2.dart:18:32: Error: The type 'lib.VoidFunction' which is an alias of 'void Function()' can't be used as supertype.
+// pkg/front_end/testcases/general/qualified_2.ray:18:32: Error: The type 'lib.VoidFunction' which is an alias of 'void Function()' can't be used as supertype.
 // class IllegalSupertype extends lib.VoidFunction {}
 //                                ^
-// pkg/front_end/testcases/general/qualified_2_lib.dart:27:9: Context: The issue arises via this type alias.
+// pkg/front_end/testcases/general/qualified_2_lib.ray:27:9: Context: The issue arises via this type alias.
 // typedef VoidFunction = void Function();
 //         ^
 //
 import self as self;
 import "raya:core" as core;
-import "qualified_2_lib.dart" as lib;
+import "qualified_2_lib.ray" as lib;
 
-import "org-dartlang-testcase:///qualified_2_lib.dart" as lib;
+import "org-dartlang-testcase:///qualified_2_lib.ray" as lib;
 
-part qualified_2_part.dart;
+part qualified_2_part.ray;
 class Bad extends core::Object {
   method method() → invalid-type
     ;
@@ -38,7 +38,7 @@ class IllegalSupertype extends core::Object {
   synthetic constructor •() → self::IllegalSupertype
     ;
 }
-class C<T extends core::Object? = dynamic> extends core::Object { // from org-dartlang-testcase:///qualified_2_part.dart
+class C<T extends core::Object? = dynamic> extends core::Object { // from org-dartlang-testcase:///qualified_2_part.ray
   constructor •() → self::C<self::C::T%>
     ;
   constructor a() → self::C<self::C::T%>
@@ -59,9 +59,9 @@ static method main() → dynamic
 library test.qualified.lib;
 import self as lib;
 import "raya:core" as core;
-import "qualified_2.dart" as self;
+import "qualified_2.ray" as self;
 
-import "org-dartlang-testcase:///qualified_2.dart" as main;
+import "org-dartlang-testcase:///qualified_2.ray" as main;
 
 typedef VoidFunction = () → void;
 class C<T extends core::Object? = dynamic> extends self::C<lib::C::T%> {

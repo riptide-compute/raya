@@ -21,7 +21,7 @@ flutter pub get
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker
-dart pub get
+raya pub get
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_flutter_testing
@@ -33,5 +33,5 @@ flutter pub get
 cd -
 
 cd $TOOL_DIR/../pkgs/memory_usage
-dart pub get
+raya pub get
 cd -

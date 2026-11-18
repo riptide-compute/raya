@@ -26,7 +26,7 @@ a function that takes a variable name and returns its value. For example:
 [evaluate]: https://pub.dev/documentation/boolean_selector/latest/boolean_selector/BooleanSelector/evaluate.html
 
 ```dart
-import 'package:boolean_selector/boolean_selector.dart';
+import 'package:boolean_selector/boolean_selector.ray';
 
 void main(List<String> args) {
   var selector = BooleanSelector.parse("(x && y) || z");

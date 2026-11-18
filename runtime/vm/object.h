@@ -1759,7 +1759,7 @@ class Class : public Object {
 
   // Tests if this is a mixin application class which was desugared
   // to a normal class by kernel mixin transformation
-  // (pkg/kernel/lib/transformations/mixin_full_resolution.dart).
+  // (pkg/kernel/lib/transformations/mixin_full_resolution.ray).
   //
   // In such case, its mixed-in type was pulled into the end of
   // interfaces list.
@@ -2245,10 +2245,10 @@ enum Genericity {
 // We use this as owner of [Field]/[Function] objects that were from a different
 // script/kernel than the actual class object.
 //
-//  * used for corelib patches that live in different .dart files than the
+//  * used for corelib patches that live in different .ray files than the
 //    library itself.
 //
-//  * used for library parts that live in different .dart files than the library
+//  * used for library parts that live in different .ray files than the library
 //    itself.
 //
 //  * used in reload to make old [Function]/[Field] objects have the old script
@@ -11095,7 +11095,7 @@ class TwoByteString : public AllStatic {
   friend class JSONWriter;
 };
 
-// Matches null_patch.dart / bool_patch.dart.
+// Matches null_patch.ray / bool_patch.dart.
 static constexpr intptr_t kNullIdentityHash = 2011;
 static constexpr intptr_t kTrueIdentityHash = 1231;
 static constexpr intptr_t kFalseIdentityHash = 1237;
@@ -12428,7 +12428,7 @@ class LinkedHashBase : public Instance {
   virtual uint32_t CanonicalizeHash() const;
   virtual void CanonicalizeFieldsLocked(Thread* thread) const;
 
-  // Keep this in sync with Dart implementation (lib/compact_hash.dart).
+  // Keep this in sync with Dart implementation (lib/compact_hash.ray).
   static constexpr intptr_t kInitialIndexBits = 2;
   static constexpr intptr_t kInitialIndexSize = 1 << (kInitialIndexBits + 1);
   static constexpr intptr_t kUninitializedIndexSize = 1;
@@ -12479,7 +12479,7 @@ class Map : public LinkedHashBase {
                     Heap::Space space = Heap::kNew);
 
   // This iterator differs somewhat from its Dart counterpart (_CompactIterator
-  // in runtime/lib/compact_hash.dart):
+  // in runtime/lib/compact_hash.ray):
   //  - There are no checks for concurrent modifications.
   //  - Accessing a key or value before the first call to MoveNext and after
   //    MoveNext returns false will result in crashes.
@@ -12582,7 +12582,7 @@ class Set : public LinkedHashBase {
                     Heap::Space space = Heap::kNew);
 
   // This iterator differs somewhat from its Dart counterpart (_CompactIterator
-  // in runtime/lib/compact_hash.dart):
+  // in runtime/lib/compact_hash.ray):
   //  - There are no checks for concurrent modifications.
   //  - Accessing a key or value before the first call to MoveNext and after
   //    MoveNext returns false will result in crashes.

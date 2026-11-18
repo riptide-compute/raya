@@ -1,17 +1,17 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///shadowed_prefix_lib1.dart" as prefix;
-import "org-dartlang-testcase:///shadowed_prefix_lib2.dart" show prefix;
-import "org-dartlang-testcase:///shadowed_prefix_lib3.dart" as prefix;
+import "org-dartlang-testcase:///shadowed_prefix_lib1.ray" as prefix;
+import "org-dartlang-testcase:///shadowed_prefix_lib2.ray" show prefix;
+import "org-dartlang-testcase:///shadowed_prefix_lib3.ray" as prefix;
 
-part shadowed_prefix_part1.dart;
-part shadowed_prefix_part2.dart;
+part shadowed_prefix_part1.ray;
+part shadowed_prefix_part2.ray;
 static method method1() → dynamic
   ;
-static method /* from org-dartlang-testcase:///shadowed_prefix_part1.dart */ method2() → dynamic
+static method /* from org-dartlang-testcase:///shadowed_prefix_part1.ray */ method2() → dynamic
   ;
-static method /* from org-dartlang-testcase:///shadowed_prefix_part2.dart */ method3() → dynamic
+static method /* from org-dartlang-testcase:///shadowed_prefix_part2.ray */ method3() → dynamic
   ;
 
 library;

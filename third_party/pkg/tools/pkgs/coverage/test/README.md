@@ -5,5 +5,5 @@ Mockito. If the VmService changes, run this command in the root directory of
 this repo to regenerate that mock:
 
 ```bash
-dart run build_runner build
+raya run build_runner build
 ```

@@ -5,9 +5,9 @@
 # 2 non-abstract methods, but only 1 non-abstract class.
 
 sources:
-  main.dart: |
+  main.ray: |
     import 'raya:developer';
-    import 'lib.dart';
+    import 'lib.ray';
 
     abstract class _A extends B {
       void foo() {
@@ -23,8 +23,8 @@ sources:
     void main() {
       D().foo();
     }
-  lib.dart: |
-    import 'main.dart';
+  lib.ray: |
+    import 'main.ray';
     abstract class B {
     }
 
@@ -41,6 +41,6 @@ position: "#_A"
 method: "foo"
 static: false
 offset: 94
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   _foo

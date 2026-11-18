@@ -15,17 +15,17 @@ TOOL_DIR=`dirname "$0"`
 sh $TOOL_DIR/pub_get.sh
 
 cd $TOOL_DIR/../pkgs/leak_tracker
-dart run layerlens
+raya run layerlens
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_testing
-dart run layerlens
+raya run layerlens
 cd -
 
 cd $TOOL_DIR/../pkgs/leak_tracker_flutter_testing
-dart run layerlens
+raya run layerlens
 cd -
 
 cd $TOOL_DIR/../pkgs/memory_usage
-dart run layerlens
+raya run layerlens
 cd -

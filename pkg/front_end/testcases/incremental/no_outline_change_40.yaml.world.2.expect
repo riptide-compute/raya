@@ -1,7 +1,7 @@
 main = main::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
-  import "org-dartlang-test:///main.dart";
+  import "org-dartlang-test:///main.ray";
 
   extension Extension1 on main::A {
     method baz = lib1::Extension1|baz;
@@ -12,16 +12,16 @@ library from "org-dartlang-test:///lib1.dart" as lib1 {
   static extension-member method Extension1|get#baz(lowered final main::A #this) → () → dynamic
     return () → dynamic => lib1::Extension1|baz(#this);
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 additionalExports = (main::A,
   lib1::Extension1,
   main::Extension2,
   main::main)
 
-  import "org-dartlang-test:///main.dart";
-  import "org-dartlang-test:///lib1.dart";
-  export "org-dartlang-test:///main.dart";
-  export "org-dartlang-test:///lib1.dart";
+  import "org-dartlang-test:///main.ray";
+  import "org-dartlang-test:///lib1.ray";
+  export "org-dartlang-test:///main.ray";
+  export "org-dartlang-test:///lib1.ray";
 
   static method method(main::A a) → dynamic {
     lib1::Extension1|baz(a);
@@ -29,10 +29,10 @@ additionalExports = (main::A,
     lib1::Extension1|baz(a);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart";
-  import "org-dartlang-test:///lib2.dart";
+  import "org-dartlang-test:///lib1.ray";
+  import "org-dartlang-test:///lib2.ray";
 
   class A extends dart.core::Object {
     synthetic constructor •() → main::A

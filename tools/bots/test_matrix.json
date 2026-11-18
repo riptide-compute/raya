@@ -77,7 +77,7 @@
       "tests/dartdevc/",
       "tests/language/",
       "tests/lib/",
-      "tests/light_unittest.dart",
+      "tests/light_unittest.ray",
       "tests/search/",
       "tests/ffi/",
       "third_party/flute/",
@@ -109,7 +109,7 @@
       "tests/dartdevc/",
       "tests/language/",
       "tests/lib/",
-      "tests/light_unittest.dart",
+      "tests/light_unittest.ray",
       "tests/search/",
       "tests/ffi/",
       "third_party/d8/",
@@ -164,7 +164,7 @@
       "tests/dartdevc",
       "tests/language/",
       "tests/lib/",
-      "tests/light_unittest.dart",
+      "tests/light_unittest.ray",
       "tests/search/",
       "tests/standalone/",
       "tests/ffi/",
@@ -783,7 +783,7 @@
           "testRunner": true,
           "arguments": [
             "--enable-asserts",
-            "pkg/front_end/test/unit_test_suites.dart",
+            "pkg/front_end/test/unit_test_suites.ray",
             "-ncfe-unittest-asserts-${mode}-${system}",
             "--skipTestsThatRequireGit"
           ],
@@ -796,7 +796,7 @@
           "testRunner": true,
           "arguments": [
             "--enable-asserts",
-            "pkg/front_end/test/coverage_suite.dart",
+            "pkg/front_end/test/coverage_suite.ray",
             "-ncfe-unittest-asserts-${mode}-${system}"
           ],
           "fileset": "front-end",
@@ -815,7 +815,7 @@
           "testRunner": true,
           "arguments": [
             "--enable-asserts",
-            "pkg/front_end/test/unit_test_suites.dart",
+            "pkg/front_end/test/unit_test_suites.ray",
             "-ncfe-unittest-asserts-${mode}-${system}",
             "--onlyTestsThatRequireGit"
           ]
@@ -1472,7 +1472,7 @@
           "script": "out/DebugX64/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dynamic_modules/test/runner/main.dart",
+            "pkg/dynamic_modules/test/runner/main.ray",
             "-nvm-aot-dyn-${system}-${mode}-${arch}",
             "-raot",
             "--verbose"
@@ -1514,7 +1514,7 @@
           "script": "out/ProductX64/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dynamic_modules/test/runner/main.dart",
+            "pkg/dynamic_modules/test/runner/main.ray",
             "-nvm-aot-dyn-${system}-${mode}-${arch}",
             "-raot",
             "--verbose"
@@ -1556,7 +1556,7 @@
           "script": "out/DebugX64/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dynamic_modules/test/runner/main.dart",
+            "pkg/dynamic_modules/test/runner/main.ray",
             "-nvm-dyn-${system}-${mode}-${arch}",
             "-rjit",
             "--verbose"
@@ -2007,7 +2007,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dev_compiler/test/modular_suite.dart",
+            "pkg/dev_compiler/test/modular_suite.ray",
             "-nddc-${system}-chrome",
             "--verbose",
             "--use-sdk"
@@ -2018,7 +2018,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dynamic_modules/test/runner/main.dart",
+            "pkg/dynamic_modules/test/runner/main.ray",
             "-nddc-${system}-chrome",
             "-rddc",
             "--verbose"
@@ -2028,7 +2028,7 @@
           "name": "ddc sourcemap tests",
           "script": "out/ReleaseX64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/sourcemap/sourcemaps_suite.dart",
+            "pkg/dev_compiler/test/sourcemap/sourcemaps_suite.ray",
             "-rnone"
           ]
         },
@@ -2036,7 +2036,7 @@
           "name": "ddc sourcemap stacktrace tests",
           "script": "out/ReleaseX64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/sourcemap/stacktrace_suite.dart",
+            "pkg/dev_compiler/test/sourcemap/stacktrace_suite.ray",
             "-rnone"
           ]
         },
@@ -2044,7 +2044,7 @@
           "name": "ddc worker tests",
           "script": "out/ReleaseX64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/worker/worker_test.dart",
+            "pkg/dev_compiler/test/worker/worker_test.ray",
             "-rnone"
           ]
         },
@@ -2053,11 +2053,11 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "arguments": [
             "--enable-asserts",
-            "pkg/dev_compiler/bin/dartdevc.dart",
+            "pkg/dev_compiler/bin/dartdevc.ray",
             "--sound-null-safety",
             "-o",
             "out/ReleaseX64/dartdevc.js",
-            "pkg/dev_compiler/bin/dartdevc.dart"
+            "pkg/dev_compiler/bin/dartdevc.ray"
           ]
         },
         {
@@ -2104,7 +2104,7 @@
           "script": "xcodebuild/ReleaseARM64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dev_compiler/test/modular_suite.dart",
+            "pkg/dev_compiler/test/modular_suite.ray",
             "-nddc-mac-chrome",
             "--verbose",
             "--use-sdk"
@@ -2114,7 +2114,7 @@
           "name": "ddc sourcemap tests",
           "script": "xcodebuild/ReleaseARM64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/sourcemap/sourcemaps_suite.dart",
+            "pkg/dev_compiler/test/sourcemap/sourcemaps_suite.ray",
             "-rnone"
           ]
         },
@@ -2122,7 +2122,7 @@
           "name": "ddc sourcemap stacktrace tests",
           "script": "xcodebuild/ReleaseARM64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/sourcemap/stacktrace_suite.dart",
+            "pkg/dev_compiler/test/sourcemap/stacktrace_suite.ray",
             "-rnone"
           ]
         },
@@ -2130,7 +2130,7 @@
           "name": "ddc worker tests",
           "script": "xcodebuild/ReleaseARM64/dart",
           "arguments": [
-            "pkg/dev_compiler/test/worker/worker_test.dart",
+            "pkg/dev_compiler/test/worker/worker_test.ray",
             "-rnone"
           ]
         },
@@ -2139,11 +2139,11 @@
           "script": "xcodebuild/ReleaseARM64/dart-sdk/bin/dart",
           "arguments": [
             "--enable-asserts",
-            "pkg/dev_compiler/bin/dartdevc.dart",
+            "pkg/dev_compiler/bin/dartdevc.ray",
             "--sound-null-safety",
             "-o",
             "xcodebuild/ReleaseARM64/dartdevc.js",
-            "pkg/dev_compiler/bin/dartdevc.dart"
+            "pkg/dev_compiler/bin/dartdevc.ray"
           ]
         },
         {
@@ -2292,7 +2292,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dev_compiler/test/hot_reload_suite.dart",
+            "pkg/dev_compiler/test/hot_reload_suite.ray",
             "-nddc-canary-linux-chrome",
             "--verbose"
           ]
@@ -2302,7 +2302,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dev_compiler/test/hot_reload_suite.dart",
+            "pkg/dev_compiler/test/hot_reload_suite.ray",
             "-nddc-canary-linux-chrome",
             "--verbose",
             "--no-use-fe-server"
@@ -2335,7 +2335,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dev_compiler/test/modular_suite_canary.dart",
+            "pkg/dev_compiler/test/modular_suite_canary.ray",
             "-nddc-canary-linux-chrome",
             "--verbose",
             "--use-sdk"
@@ -2558,7 +2558,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/compiler/tool/modular_test_suite.dart",
+            "pkg/compiler/tool/modular_test_suite.ray",
             "-nweb-unittest-asserts-linux",
             "--verbose",
             "--use-sdk"
@@ -2812,7 +2812,7 @@
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "testRunner": true,
           "arguments": [
-            "pkg/dart2wasm/test/dry_run/dry_run_test.dart",
+            "pkg/dart2wasm/test/dry_run/dry_run_test.ray",
             "-nwasm-unittest-asserts-linux"
           ]
         }
@@ -3104,7 +3104,7 @@
           "name": "benchmark analysis server",
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "arguments": [
-            "pkg/analysis_server/benchmark/perf/benchmark_uploader.dart"
+            "pkg/analysis_server/benchmark/perf/benchmark_uploader.ray"
           ]
         }
       ]
@@ -3134,21 +3134,21 @@
           ]
         },
         {
-          "name": "analyze runtime/tests/concurrency/generate_stress_test.dart",
+          "name": "analyze runtime/tests/concurrency/generate_stress_test.ray",
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "arguments": [
             "analyze",
             "--suppress-analytics",
-            "runtime/tests/concurrency/generate_stress_test.dart"
+            "runtime/tests/concurrency/generate_stress_test.ray"
           ]
         },
         {
-          "name": "analyze runtime/tests/concurrency/run_stress_test_shards.dart",
+          "name": "analyze runtime/tests/concurrency/run_stress_test_shards.ray",
           "script": "out/ReleaseX64/dart-sdk/bin/dart",
           "arguments": [
             "analyze",
             "--suppress-analytics",
-            "runtime/tests/concurrency/run_stress_test_shards.dart"
+            "runtime/tests/concurrency/run_stress_test_shards.ray"
           ]
         }
       ]
@@ -3171,7 +3171,7 @@
           "name": "validate pkg/ pubspec files",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "tools/package_deps/bin/package_deps.dart"
+            "tools/package_deps/bin/package_deps.ray"
           ]
         },
         {
@@ -3195,7 +3195,7 @@
           "name": "validate SDK API doc code samples",
           "script": "${build_root}/dart-sdk/bin/dart",
           "arguments": [
-            "tools/verify_docs/bin/verify_docs.dart",
+            "tools/verify_docs/bin/verify_docs.ray",
             "raya:_http",
             "raya:_internal",
             "raya:_wasm",
@@ -3464,7 +3464,7 @@
           "name": "dartfuzz - generated programs",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "runtime/tools/dartfuzz/dartfuzz_test.dart",
+            "runtime/tools/dartfuzz/dartfuzz_test.ray",
             "--isolates",
             "8",
             "--no-show-stats",
@@ -3478,7 +3478,7 @@
           "name": "dartfuzz - dart2js",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "runtime/tools/dartfuzz/flag_fuzzer_dart2js.dart"
+            "runtime/tools/dartfuzz/flag_fuzzer_dart2js.ray"
           ],
           "shards": 25,
           "fileset": "fuzzer"
@@ -3487,7 +3487,7 @@
           "name": "dartfuzz - dart2wasm",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "runtime/tools/dartfuzz/flag_fuzzer_dart2wasm.dart"
+            "runtime/tools/dartfuzz/flag_fuzzer_dart2wasm.ray"
           ],
           "shards": 25,
           "fileset": "fuzzer"
@@ -3532,33 +3532,33 @@
           "name": "Generate Isolate Stress Test",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "runtime/tests/concurrency/generate_stress_test.dart"
+            "runtime/tests/concurrency/generate_stress_test.ray"
           ]
         },
         {
           "name": "Generate Isolate Stress Test - JIT Dill",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "pkg/vm/bin/gen_kernel.dart",
+            "pkg/vm/bin/gen_kernel.ray",
             "--platform=${build_root}/vm_platform.dill",
             "--no-aot",
             "-Dtest_runner.configuration=vm-linux-release-${arch}",
             "-o",
             "runtime/tests/concurrency/generated_stress_test.dart.jit.dill",
-            "runtime/tests/concurrency/generated_stress_test.dart"
+            "runtime/tests/concurrency/generated_stress_test.ray"
           ]
         },
         {
           "name": "Generate Isolate Stress Test - AOT Dill",
           "script": "tools/sdks/dart-sdk/bin/dart",
           "arguments": [
-            "pkg/vm/bin/gen_kernel.dart",
+            "pkg/vm/bin/gen_kernel.ray",
             "--platform=${build_root}/vm_platform.dill",
             "--aot",
             "-Dtest_runner.configuration=vm-aot-linux-release-${arch}",
             "-o",
             "runtime/tests/concurrency/generated_stress_test.dart.aot.dill",
-            "runtime/tests/concurrency/generated_stress_test.dart"
+            "runtime/tests/concurrency/generated_stress_test.ray"
           ]
         },
         {
@@ -3566,7 +3566,7 @@
           "script": "tools/run_with_coredumps_enabled.py",
           "arguments": [
             "tools/sdks/dart-sdk/bin/dart",
-            "runtime/tests/concurrency/run_stress_test_shards.dart",
+            "runtime/tests/concurrency/run_stress_test_shards.ray",
             "--arch=${arch}",
             "--copy-coredumps"
           ],

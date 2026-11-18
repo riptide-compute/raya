@@ -1,5 +1,5 @@
-import 'error_location_04_lib1.dart';
+import 'error_location_04_lib1.ray';
 
-import 'error_location_04_lib2.dart';
+import 'error_location_04_lib2.ray';
 
 main() {}

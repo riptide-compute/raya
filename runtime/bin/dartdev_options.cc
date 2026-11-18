@@ -32,7 +32,7 @@ static bool PotentialDartdevCommand(const char* script_uri) {
   // assume this is a mistyped DartDev command.
   //
   // This should be kept in sync with the commands in
-  // `pkg/dartdev/lib/dartdev.dart`.
+  // `pkg/dartdev/lib/dartdev.ray`.
   return (
       (strcmp(script_uri, "analyze") == 0) ||
       (strcmp(script_uri, "compilation-server") == 0) ||
@@ -94,8 +94,8 @@ bool Options::ProcessVMOptions(const char* arg,
     return true;                                                               \
   }
 
-// This is an exhaustive set of VM flags that are accepted by 'dart run' and
-// 'dart test' commands, these options need to be collected and passed to
+// This is an exhaustive set of VM flags that are accepted by 'raya run' and
+// 'raya test' commands, these options need to be collected and passed to
 // the dart VM process that is going to run the command.
 //
 // NOTE: When updating this list of VM flags, be sure to make the corresponding
@@ -210,7 +210,7 @@ bool Options::ParseDartDevArguments(int argc,
         dart_options->AddArgument("--no-analytics");
         skipVmOption = true;
       } else if (IsOption(argv[i], "serve-observatory")) {
-        // This flag is currently set by default in vmservice_io.dart, so we
+        // This flag is currently set by default in vmservice_io.ray, so we
         // ignore it. --no-serve-observatory is a VM flag so we don't need to
         // handle that case here.
         skipVmOption = true;
@@ -245,7 +245,7 @@ bool Options::ParseDartDevArguments(int argc,
   if (i >= argc) {
     // Handles following invocation arguments:
     //   - dart help
-    //   - dart --help
+    //   - raya --help
     //   - dart
     if (((Options::help_option() && !Options::verbose_option()) ||
          (argc == 1))) {

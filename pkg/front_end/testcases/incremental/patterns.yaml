@@ -5,11 +5,11 @@
 type: newworld
 omitPlatform: false
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     warnings: false
     sources:
-      main.dart: |
+      main.ray: |
         int value = switch (0) {
           0 => 1,
           _ => 2,
@@ -18,15 +18,15 @@ worlds:
     expectedLibraryCount: 1
     expectsPlatform: true
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     warnings: false
     expectInitializeFromDill: false
     fromComponent: true
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         int value = switch (0) {
           0 => 1,
           _ => 2,
@@ -38,15 +38,15 @@ worlds:
     expectsPlatform: true
     advancedInvalidation: bodiesOnly
 
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     warnings: false
     expectInitializeFromDill: false
     fromComponent: true
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         int value = switch (0) {
           0 => 1,
           _ => 2,

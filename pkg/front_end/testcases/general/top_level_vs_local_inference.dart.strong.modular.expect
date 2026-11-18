@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/top_level_vs_local_inference.dart:16:34: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
+// pkg/front_end/testcases/general/top_level_vs_local_inference.ray:16:34: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
 //  - 'List' is from 'raya:core'.
 //  - 'Iterable' is from 'raya:core'.
-//  - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.dart'.
+//  - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.ray'.
 // var schema = TableSchema(fields: []);
 //                                  ^
 //
-// pkg/front_end/testcases/general/top_level_vs_local_inference.dart:19:36: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
+// pkg/front_end/testcases/general/top_level_vs_local_inference.ray:19:36: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
 //  - 'List' is from 'raya:core'.
 //  - 'Iterable' is from 'raya:core'.
-//  - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.dart'.
+//  - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.ray'.
 //   var schema = TableSchema(fields: []);
 //                                    ^
 //
@@ -36,17 +36,17 @@ class TableSchema<F extends self::Column, C extends self::TableContext> extends 
   static factory •<F extends self::Column, C extends self::TableContext>({required core::Iterable<self::TableSchema::•::F> fields, self::TableSchema::•::C? context = #C1}) → self::TableSchema<self::TableSchema::•::F, self::TableSchema::•::C>
     return new self::TableSchema::_<self::TableSchema::•::F, self::TableSchema::•::C>();
 }
-static field self::TableSchema<self::Column, self::TableContext> schema = self::TableSchema::•<self::Column, self::TableContext>(fields: invalid-expression "pkg/front_end/testcases/general/top_level_vs_local_inference.dart:16:34: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
+static field self::TableSchema<self::Column, self::TableContext> schema = self::TableSchema::•<self::Column, self::TableContext>(fields: invalid-expression "pkg/front_end/testcases/general/top_level_vs_local_inference.ray:16:34: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
  - 'List' is from 'raya:core'.
  - 'Iterable' is from 'raya:core'.
- - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.dart'.
+ - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.ray'.
 var schema = TableSchema(fields: []);
                                  ^" in <dynamic>[] as{TypeError} core::Iterable<self::Column>);
 static method method() → void {
-  self::TableSchema<self::Column, self::TableContext> schema = self::TableSchema::•<self::Column, self::TableContext>(fields: invalid-expression "pkg/front_end/testcases/general/top_level_vs_local_inference.dart:19:36: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
+  self::TableSchema<self::Column, self::TableContext> schema = self::TableSchema::•<self::Column, self::TableContext>(fields: invalid-expression "pkg/front_end/testcases/general/top_level_vs_local_inference.ray:19:36: Error: The argument type 'List<dynamic>' can't be assigned to the parameter type 'Iterable<Column>'.
  - 'List' is from 'raya:core'.
  - 'Iterable' is from 'raya:core'.
- - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.dart'.
+ - 'Column' is from 'pkg/front_end/testcases/general/top_level_vs_local_inference.ray'.
   var schema = TableSchema(fields: []);
                                    ^" in <dynamic>[] as{TypeError} core::Iterable<self::Column>);
 }

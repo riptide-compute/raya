@@ -14,30 +14,30 @@ import "raya:_internal" as _in;
 import "raya:_internal";
 
 @#C5
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C6
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C8
-class Class<@#C10 @/* from org-dartlang-testcase:///patch_lib.dart */ #C12 T extends core::Object? = dynamic> extends core::Object {
-  @/* from org-dartlang-testcase:///origin_lib.dart */ #C14
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C6
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C8
+class Class<@#C10 @/* from org-dartlang-testcase:///patch_lib.ray */ #C12 T extends core::Object? = dynamic> extends core::Object {
+  @/* from org-dartlang-testcase:///origin_lib.ray */ #C14
   @#C6
   @#C16
-  external constructor /* from org-dartlang-testcase:///patch_lib.dart */ •() → self2::Class<self2::Class::T%>;
-  @/* from org-dartlang-testcase:///origin_lib.dart */ #C18
+  external constructor /* from org-dartlang-testcase:///patch_lib.ray */ •() → self2::Class<self2::Class::T%>;
+  @/* from org-dartlang-testcase:///origin_lib.ray */ #C18
   @#C6
   @#C20
-  external method /* from org-dartlang-testcase:///patch_lib.dart */ method<@#C22 S extends core::Object? = dynamic>() → void;
+  external method /* from org-dartlang-testcase:///patch_lib.ray */ method<@#C22 S extends core::Object? = dynamic>() → void;
 }
 @#C24
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C6
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C26
-extension Extension<@#C28 @/* from org-dartlang-testcase:///patch_lib.dart */ #C30 T extends core::Object? = dynamic> on core::int {
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C6
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C26
+extension Extension<@#C28 @/* from org-dartlang-testcase:///patch_lib.ray */ #C30 T extends core::Object? = dynamic> on core::int {
   method method = self2::Extension|method;
   method tearoff method = self2::Extension|get#method;
 }
-@/* from org-dartlang-testcase:///origin_lib.dart */ #C32
+@/* from org-dartlang-testcase:///origin_lib.ray */ #C32
 @#C6
 @#C34
-external static extension-member method /* from org-dartlang-testcase:///patch_lib.dart */ Extension|method<T extends core::Object? = dynamic, @#C36 S extends core::Object? = dynamic>(lowered final core::int #this) → void;
-static extension-member method /* from org-dartlang-testcase:///patch_lib.dart */ Extension|get#method<T extends core::Object? = dynamic>(lowered final core::int #this) → <S extends core::Object? = dynamic>() → void
+external static extension-member method /* from org-dartlang-testcase:///patch_lib.ray */ Extension|method<T extends core::Object? = dynamic, @#C36 S extends core::Object? = dynamic>(lowered final core::int #this) → void;
+static extension-member method /* from org-dartlang-testcase:///patch_lib.ray */ Extension|get#method<T extends core::Object? = dynamic>(lowered final core::int #this) → <S extends core::Object? = dynamic>() → void
   return <S extends core::Object? = dynamic>() → void => self2::Extension|method<self2::Extension|get#method::T%, S%>(#this);
 
 constants  {
@@ -81,6 +81,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///origin_lib.dart:
-- pragma._ (from org-dartlang-sdk:///sdk/lib/core/annotations.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///origin_lib.ray:
+- pragma._ (from org-dartlang-sdk:///sdk/lib/core/annotations.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

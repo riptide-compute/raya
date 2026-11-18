@@ -1,7 +1,7 @@
-import 'main_lib1.dart';
-import 'main_lib2.dart';
-import 'main_lib4.dart';
-import 'main_lib5.dart';
+import 'main_lib1.ray';
+import 'main_lib2.ray';
+import 'main_lib4.ray';
+import 'main_lib5.ray';
 
 class C26WithM3 extends C26 with M3 {}
 

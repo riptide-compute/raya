@@ -102,8 +102,8 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///generic_primary_constructor.dart:
-- E1. (from org-dartlang-testcase:///generic_primary_constructor.dart:37:9)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- E2. (from org-dartlang-testcase:///generic_primary_constructor.dart:40:11)
+org-dartlang-testcase:///generic_primary_constructor.ray:
+- E1. (from org-dartlang-testcase:///generic_primary_constructor.ray:37:9)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- E2. (from org-dartlang-testcase:///generic_primary_constructor.ray:40:11)

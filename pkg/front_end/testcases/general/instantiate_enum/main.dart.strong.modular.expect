@@ -2,26 +2,26 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/instantiate_enum/main.dart:12:3: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/general/instantiate_enum/main.ray:12:3: Error: Enums can't be instantiated.
 //   Enum1(123, 'foo');
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/instantiate_enum/main.dart:13:3: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/general/instantiate_enum/main.ray:13:3: Error: Enums can't be instantiated.
 //   Enum2(123, 'foo');
 //   ^^^^^
 //
-// pkg/front_end/testcases/general/instantiate_enum/main.dart:14:3: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/general/instantiate_enum/main.ray:14:3: Error: Enums can't be instantiated.
 //   Alias1(123, 'foo');
 //   ^^^^^^
 //
-// pkg/front_end/testcases/general/instantiate_enum/main.dart:15:3: Error: Enums can't be instantiated.
+// pkg/front_end/testcases/general/instantiate_enum/main.ray:15:3: Error: Enums can't be instantiated.
 //   Alias2(123, 'foo');
 //   ^^^^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///main_lib.dart";
+import "org-dartlang-testcase:///main_lib.ray";
 
 typedef Alias1 = self::Enum1;
 class Enum1 extends core::_Enum /*isEnum*/  {
@@ -36,16 +36,16 @@ class Enum1 extends core::_Enum /*isEnum*/  {
     return "Enum1.${this.{core::_Enum::_name}{core::String}}";
 }
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.dart:12:3: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.ray:12:3: Error: Enums can't be instantiated.
   Enum1(123, 'foo');
   ^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.dart:13:3: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.ray:13:3: Error: Enums can't be instantiated.
   Enum2(123, 'foo');
   ^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.dart:14:3: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.ray:14:3: Error: Enums can't be instantiated.
   Alias1(123, 'foo');
   ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.dart:15:3: Error: Enums can't be instantiated.
+  invalid-expression "pkg/front_end/testcases/general/instantiate_enum/main.ray:15:3: Error: Enums can't be instantiated.
   Alias2(123, 'foo');
   ^^^^^^";
 }
@@ -66,7 +66,7 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main.dart:
-- Enum1. (from org-dartlang-testcase:///main.dart:7:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///main.ray:
+- Enum1. (from org-dartlang-testcase:///main.ray:7:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

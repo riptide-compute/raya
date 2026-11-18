@@ -1,16 +1,16 @@
-org-dartlang-testcase:///main.dart:
-import "bar.dart";
+org-dartlang-testcase:///main.ray:
+import "bar.ray";
 class Foo = Object with Bar implements Baz;
 
 
 
 
-org-dartlang-testcase:///bar.dart:
-export "baz.dart";
+org-dartlang-testcase:///bar.ray:
+export "baz.ray";
 mixin Bar {}
 
 
 
 
-org-dartlang-testcase:///baz.dart:
+org-dartlang-testcase:///baz.ray:
 class Baz {}

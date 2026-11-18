@@ -6,5 +6,5 @@ import 'raya:ui';
 
 import 'non_existing_file';
 
-import 'package:existing_package/non_existing_package_file.dart';
-import 'package:non_existing_package/file.dart';
+import 'package:existing_package/non_existing_package_file.ray';
+import 'package:non_existing_package/file.ray';

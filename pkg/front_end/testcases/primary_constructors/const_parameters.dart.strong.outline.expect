@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
 //   this : a = d.length, b = c;
 //          ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:31:13: Context: 'a' was initialized here.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:31:13: Context: 'a' was initialized here.
 //   final int a = d.length;
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
 //   this : a = d.length, b = c;
 //                        ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:32:13: Context: 'b' was initialized here.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:32:13: Context: 'b' was initialized here.
 //   final int b = c;
 //             ^
 //
@@ -51,9 +51,9 @@ class C4 extends core::Object /*hasConstConstructor*/  {
   final field core::int a;
   final field core::int b;
   const constructor •(core::int c, dynamic d) → self::C4
-    : self::C4::a = d{dynamic}.length as{TypeError,ForDynamic} core::int, self::C4::b = c, invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
+    : self::C4::a = d{dynamic}.length as{TypeError,ForDynamic} core::int, self::C4::b = c, invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
   this : a = d.length, b = c;
-         ^", invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
+         ^", invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
   this : a = d.length, b = c;
                        ^"
     ;

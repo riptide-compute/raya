@@ -1,8 +1,8 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///export_twice2_lib1.dart";
-import "org-dartlang-testcase:///export_twice2_lib2.dart";
+import "org-dartlang-testcase:///export_twice2_lib1.ray";
+import "org-dartlang-testcase:///export_twice2_lib2.ray";
 
 static method main() → dynamic
   ;
@@ -27,7 +27,7 @@ static extension-member method E|get#foo(lowered final self2::A #this) → () �
 library;
 import self as self3;
 
-export "org-dartlang-testcase:///export_twice_lib1.dart" show E;
+export "org-dartlang-testcase:///export_twice_lib1.ray" show E;
 
 
 library;

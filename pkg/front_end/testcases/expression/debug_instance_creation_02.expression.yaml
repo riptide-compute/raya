@@ -27,6 +27,6 @@ method: "C"
 position: "#C"
 static: false
 offset: 117 # On "s2" in the parameter list
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () { return "$s1 $s2"; }()

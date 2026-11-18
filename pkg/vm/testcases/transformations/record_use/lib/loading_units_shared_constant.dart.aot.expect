@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
-import "package:record_use_test/loading_units_shared_constant_helper_a.dart" as loa;
-import "package:record_use_test/loading_units_shared_constant_helper_b.dart" as loa2;
+import "package:record_use_test/loading_units_shared_constant_helper_a.ray" as loa;
+import "package:record_use_test/loading_units_shared_constant_helper_b.ray" as loa2;
 
-import "package:record_use_test/loading_units_shared_constant_helper_a.dart" deferred as a;
-import "package:record_use_test/loading_units_shared_constant_helper_b.dart" deferred as b;
+import "package:record_use_test/loading_units_shared_constant_helper_a.ray" deferred as a;
+import "package:record_use_test/loading_units_shared_constant_helper_b.ray" deferred as b;
 
 
 [@vm.inferred-return-type.metadata=dart.async::_Future]

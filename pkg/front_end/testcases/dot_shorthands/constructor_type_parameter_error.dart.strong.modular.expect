@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:13:23: Error: A dot shorthand constructor invocation can't have type arguments.
+// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:13:23: Error: A dot shorthand constructor invocation can't have type arguments.
 // Try adding the class name and type arguments explicitly before the constructor name.
 //   C newConstructor = .new<int>();
 //                       ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:14:25: Error: A dot shorthand constructor invocation can't have type arguments.
+// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:14:25: Error: A dot shorthand constructor invocation can't have type arguments.
 // Try adding the class name and type arguments explicitly before the constructor name.
 //   C namedConstructor = .named<int>();
 //                         ^^^^^
 //
-// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:15:19: Error: A dot shorthand constructor invocation can't have type arguments.
+// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:15:19: Error: A dot shorthand constructor invocation can't have type arguments.
 // Try adding the class name and type arguments explicitly before the constructor name.
 //   C newTearoff = .new<int>;
 //                   ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:16:21: Error: A dot shorthand constructor invocation can't have type arguments.
+// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:16:21: Error: A dot shorthand constructor invocation can't have type arguments.
 // Try adding the class name and type arguments explicitly before the constructor name.
 //   C namedTearoff = .new<int>;
 //                     ^^^
 //
-// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:17:11: Error: A dot shorthand constructor invocation can't have type arguments.
+// pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:17:11: Error: A dot shorthand constructor invocation can't have type arguments.
 // Try adding the class name and type arguments explicitly before the constructor name.
 //   ET e = .new<int>;
 //           ^^^
@@ -50,23 +50,23 @@ static extension-type-member method ET|constructor#<T extends core::Object? = dy
 static extension-type-member synthetic method ET|constructor#_#new#tearOff<T extends core::Object? = dynamic>(self::ET|constructor#_#new#tearOff::T% v) → self::ET<self::ET|constructor#_#new#tearOff::T%>% /* erasure=self::ET|constructor#_#new#tearOff::T%, declared=! */
   return self::ET|constructor#<self::ET|constructor#_#new#tearOff::T%>(v);
 static method test() → void {
-  self::C newConstructor = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:13:23: Error: A dot shorthand constructor invocation can't have type arguments.
+  self::C newConstructor = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:13:23: Error: A dot shorthand constructor invocation can't have type arguments.
 Try adding the class name and type arguments explicitly before the constructor name.
   C newConstructor = .new<int>();
                       ^^^" as{TypeError,ForDynamic} self::C;
-  self::C namedConstructor = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:14:25: Error: A dot shorthand constructor invocation can't have type arguments.
+  self::C namedConstructor = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:14:25: Error: A dot shorthand constructor invocation can't have type arguments.
 Try adding the class name and type arguments explicitly before the constructor name.
   C namedConstructor = .named<int>();
                         ^^^^^" as{TypeError,ForDynamic} self::C;
-  self::C newTearoff = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:15:19: Error: A dot shorthand constructor invocation can't have type arguments.
+  self::C newTearoff = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:15:19: Error: A dot shorthand constructor invocation can't have type arguments.
 Try adding the class name and type arguments explicitly before the constructor name.
   C newTearoff = .new<int>;
                   ^^^" as{TypeError,ForDynamic} self::C;
-  self::C namedTearoff = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:16:21: Error: A dot shorthand constructor invocation can't have type arguments.
+  self::C namedTearoff = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:16:21: Error: A dot shorthand constructor invocation can't have type arguments.
 Try adding the class name and type arguments explicitly before the constructor name.
   C namedTearoff = .new<int>;
                     ^^^" as{TypeError,ForDynamic} self::C;
-  self::ET<dynamic>% /* erasure=dynamic, declared=! */ e = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.dart:17:11: Error: A dot shorthand constructor invocation can't have type arguments.
+  self::ET<dynamic>% /* erasure=dynamic, declared=! */ e = invalid-expression "pkg/front_end/testcases/dot_shorthands/constructor_type_parameter_error.ray:17:11: Error: A dot shorthand constructor invocation can't have type arguments.
 Try adding the class name and type arguments explicitly before the constructor name.
   ET e = .new<int>;
           ^^^" as{TypeError,ForDynamic} self::ET<dynamic>% /* erasure=dynamic, declared=! */;

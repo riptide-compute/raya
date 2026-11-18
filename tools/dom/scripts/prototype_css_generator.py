@@ -10,7 +10,7 @@ import tempfile, os, re
 
 COMMENT_LINE_PREFIX = '   * '
 SOURCE_PATH = 'CSSPropertyNames.in'
-OUTPUT_FILE = 'prototype_css_properties.dart'
+OUTPUT_FILE = 'prototype_css_properties.ray'
 
 # These are the properties that are supported on all Dart project supported
 # browsers as camelCased names on the CssStyleDeclaration.

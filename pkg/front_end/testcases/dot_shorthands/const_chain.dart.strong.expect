@@ -27,6 +27,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_chain.dart:
-- C.constNamed (from org-dartlang-testcase:///const_chain.dart:9:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///const_chain.ray:
+- C.constNamed (from org-dartlang-testcase:///const_chain.ray:9:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

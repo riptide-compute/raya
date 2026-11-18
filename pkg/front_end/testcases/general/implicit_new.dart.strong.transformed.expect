@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/implicit_new.dart:18:18: Error: Couldn't find constructor 'Bar'.
+// pkg/front_end/testcases/general/implicit_new.ray:18:18: Error: Couldn't find constructor 'Bar'.
 //   var y = prefix.Bar();
 //                  ^^^
 //
-// pkg/front_end/testcases/general/implicit_new.dart:19:10: Error: Couldn't find constructor 'Bar'.
+// pkg/front_end/testcases/general/implicit_new.ray:19:10: Error: Couldn't find constructor 'Bar'.
 //   prefix.Bar();
 //          ^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///implicit_new.dart" as prefix;
+import "org-dartlang-testcase:///implicit_new.ray" as prefix;
 
 class Foo extends core::Object {
   synthetic constructor •() → self::Foo
@@ -38,10 +38,10 @@ class IndexTester extends core::Object {
   operator []=(dynamic _a, dynamic _b) → void {}
 }
 static method testNSM() → dynamic {
-  invalid-type y = invalid-expression "pkg/front_end/testcases/general/implicit_new.dart:18:18: Error: Couldn't find constructor 'Bar'.
+  invalid-type y = invalid-expression "pkg/front_end/testcases/general/implicit_new.ray:18:18: Error: Couldn't find constructor 'Bar'.
   var y = prefix.Bar();
                  ^^^";
-  invalid-expression "pkg/front_end/testcases/general/implicit_new.dart:19:10: Error: Couldn't find constructor 'Bar'.
+  invalid-expression "pkg/front_end/testcases/general/implicit_new.ray:19:10: Error: Couldn't find constructor 'Bar'.
   prefix.Bar();
          ^^^";
 }

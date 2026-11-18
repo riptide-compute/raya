@@ -1,4 +1,4 @@
-import 'access_concrete_nsm_lib.dart';
+import 'access_concrete_nsm_lib.ray';
 
 abstract class AbstractSubClass1 extends SuperClass {
   dynamic noSuchMethod(Invocation invocation) => 42;

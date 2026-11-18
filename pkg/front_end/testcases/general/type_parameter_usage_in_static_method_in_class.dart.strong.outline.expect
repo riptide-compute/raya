@@ -2,83 +2,83 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:54:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:54:15: Error: Type variables can't be used in static members.
 //   static late U foo14;
 //               ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:55:20: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:55:20: Error: Type variables can't be used in static members.
 //   static late List<U> foo14Prime;
 //                    ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:6:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:6:10: Error: Type variables can't be used in static members.
 //   static U foo1() {
 //          ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:10:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:10:15: Error: Type variables can't be used in static members.
 //   static List<U> foo1Prime() {
 //               ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:14:20: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:14:20: Error: Type variables can't be used in static members.
 //   static void foo2(U x) {}
 //                    ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:15:30: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:15:30: Error: Type variables can't be used in static members.
 //   static void foo2Prime(List<U> x) {}
 //                              ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:27:10: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:27:10: Error: Type variables can't be used in static members.
 //   static U Function() foo8() {
 //          ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:31:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:31:15: Error: Type variables can't be used in static members.
 //   static List<U> Function() foo8Prime() {
 //               ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:35:24: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:35:24: Error: Type variables can't be used in static members.
 //   static void Function(U) foo9() {}
 //                        ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:36:29: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:36:29: Error: Type variables can't be used in static members.
 //   static void Function(List<U>) foo9Prime() {}
 //                             ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:37:21: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:37:21: Error: Type variables can't be used in static members.
 //   static void foo10(U Function()) {}
 //                     ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:39:31: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:39:31: Error: Type variables can't be used in static members.
 //   static void foo10Prime(List<U> Function()) {}
 //                               ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:44:35: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:44:35: Error: Type variables can't be used in static members.
 //   static void foo12(void Function(U) b) {}
 //                                   ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:46:45: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:46:45: Error: Type variables can't be used in static members.
 //   static void foo12Prime(void Function(List<U>) b) {}
 //                                             ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:49:35: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:49:35: Error: Type variables can't be used in static members.
 //   static void foo13(void Function(U b)) {}
 //                                   ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:52:45: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:52:45: Error: Type variables can't be used in static members.
 //   static void foo13Prime(void Function(List<U> b)) {}
 //                                             ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:56:15: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:56:15: Error: Type variables can't be used in static members.
 //   static late U Function(U) foo15;
 //               ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:56:26: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:56:26: Error: Type variables can't be used in static members.
 //   static late U Function(U) foo15;
 //                          ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:57:20: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:57:20: Error: Type variables can't be used in static members.
 //   static late List<U> Function(List<U>) foo15Prime;
 //                    ^
 //
-// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.dart:57:37: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/type_parameter_usage_in_static_method_in_class.ray:57:37: Error: Type variables can't be used in static members.
 //   static late List<U> Function(List<U>) foo15Prime;
 //                                     ^
 //

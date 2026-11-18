@@ -7,7 +7,7 @@ environment:
 
 resolution: workspace
 
-# Add the bin/dart2native.dart script to the scripts pub installs.
+# Add the bin/dart2native.ray script to the scripts pub installs.
 executables:
   dart2native:
 

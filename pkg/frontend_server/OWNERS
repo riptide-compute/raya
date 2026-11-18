@@ -4,4 +4,4 @@ file:/tools/OWNERS_MODEL
 file:/OWNERS
 
 # Add the VM team as owners of ResidentFrontendServer-related files.
-per-file lib/resident_frontend_server_utils.dart,lib/src/resident_frontend_server.dart,test/src/resident_frontend_server_test.dart=file:/tools/OWNERS_VM
+per-file lib/resident_frontend_server_utils.ray,lib/src/resident_frontend_server.ray,test/src/resident_frontend_server_test.dart=file:/tools/OWNERS_VM

@@ -6,13 +6,13 @@ import("../../build/dart/dart_action.gni")
 import("compile_wasm.gni")
 
 compile_dart2wasm("worker") {
-  main_dart = "../../pkg/dartpad_worker/bin/worker.dart"
+  main_dart = "../../pkg/dartpad_worker/bin/worker.ray"
   output = "$root_out_dir/dartpad/worker.wasm"
 }
 
 # Action to build the sdk.tar file
 prebuilt_dart_action("build_sdk_tar") {
-  script = "../../pkg/dartpad_worker/tool/build_dart_sdk_tar.dart"
+  script = "../../pkg/dartpad_worker/tool/build_dart_sdk_tar.ray"
 
   output = "$root_out_dir/dartpad/dart/sdk.tar"
   outputs = [ output ]

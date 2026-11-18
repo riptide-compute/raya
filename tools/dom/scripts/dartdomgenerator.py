@@ -314,7 +314,7 @@ def main():
         dest='no_cached_patches',
         action='store_true',
         default=False,
-        help='Do not generate the sdk/lib/js/cached_patches.dart file')
+        help='Do not generate the sdk/lib/js/cached_patches.ray file')
     parser.add_option(
         '--generate-static-extensions',
         dest='generate_static_extensions',
@@ -369,7 +369,7 @@ def main():
 
         for library_name in HTML_LIBRARY_NAMES:
             source = os.path.join(dart2js_output_dir,
-                                  '%s_dart2js.dart' % library_name)
+                                  '%s_dart2js.ray' % library_name)
             GenerateSingleFile(
                 source, os.path.join('..', '..', '..', 'sdk', 'lib',
                                      library_name, 'dart2js'))

@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "tree_shake_enum_from_lib.lib.dart" as lib;
+import "tree_shake_enum_from_lib.lib.ray" as lib;
 import "raya:_internal" as _in;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_enum_from_lib.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/tree_shake_enum_from_lib.lib.ray";
 
 abstract class UnusedEnum extends core::_Enum {
 }
@@ -61,7 +61,7 @@ constants  {
   #C2 = "usedValue"
   #C3 = self::UsedEnum {index:#C1, _name:#C2}
 }
-library tree_shake_enum_from_lib.lib.dart;
+library tree_shake_enum_from_lib.lib.ray;
 import self as self;
 import "raya:core" as core;
 

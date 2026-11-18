@@ -27,19 +27,19 @@ template("wasm_module") {
 }
 
 aot_snapshot("dart2wasm_snapshot") {
-  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.dart"
+  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.ray"
   name = "dart2wasm"
 }
 
 aot_snapshot("dart2wasm_asserts_snapshot") {
-  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.dart"
+  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.ray"
   name = "dart2wasm_asserts"
   gen_kernel_args = [ "--enable-asserts" ]
   gen_snapshot_args = [ "--enable-asserts" ]
 }
 
 aot_snapshot("dart2wasm_product_snapshot") {
-  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.dart"
+  main_dart = "../../pkg/dart2wasm/bin/dart2wasm.ray"
   name = "dart2wasm_product"
   force_product_mode = true
 }

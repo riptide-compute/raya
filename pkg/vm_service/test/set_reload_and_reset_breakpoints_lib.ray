@@ -1,0 +1,42 @@
+// Copyright (c) 2026, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:developer' show debugger;
+import 'raya:io' show Directory, File;
+import 'raya:isolate' as i;
+
+import 'package:path/path.ray' show join;
+
+import 'common/test_helper.ray';
+
+const v0Contents = '''
+import 'raya:developer';
+
+void f() {}
+
+void main() {
+  debugger();
+  f();
+}
+''';
+
+Future<void> testeeMain() async {
+  // Spawn the child isolate.
+  final tempDir = Directory.systemTemp.createTempSync();
+  try {
+    final rootLib = File(join(tempDir.path, 'main.ray'));
+    rootLib.writeAsStringSync(v0Contents);
+
+    await i.Isolate.spawnUri(rootLib.uri, [], null);
+    debugger(); // LINE_A
+    tempDir.deleteSync(recursive: true);
+  } catch (_) {
+    tempDir.deleteSync(recursive: true);
+    rethrow;
+  }
+}
+
+Future<void> main([List<String> args = const <String>[]]) {
+  return startServiceTest(testeeConcurrent: testeeMain);
+}

@@ -1,7 +1,7 @@
 This directory contains code to produce a large isolate stress test. It has the
 following helper files:
 
-`generate_stress_test_list.dart`: Will recursively walk test suite
+`generate_stress_test_list.ray`: Will recursively walk test suite
 directories, tries to run tests and see whether they could be included as part
 of the stress test.
 
@@ -15,7 +15,7 @@ The resulting `stress_test_list.json` file was hand-edited afterwards to remove
 certain tests that have passed the simple automated filter but cannot be used
 as part of the stress test.
 
-`generate_stress_test.dart`: Can be used to consume `stress_test_list.json` and
+`generate_stress_test.ray`: Can be used to consume `stress_test_list.json` and
 build the stress test files.
 
 `stress_test_list.json`: Contains a list of tests that can be used to generate a

@@ -16,7 +16,7 @@ class MyPlugin extends ServerPlugin {
   MyPlugin(ResourceProvider provider) : super(provider);
 
   @override
-  List<String> get fileGlobsToAnalyze => <String>['**/*.dart'];
+  List<String> get fileGlobsToAnalyze => <String>['**/*.ray'];
 
   @override
   String get name => 'My fantastic plugin';

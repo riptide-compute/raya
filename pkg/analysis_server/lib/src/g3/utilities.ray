@@ -1,0 +1,85 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analysis_server/src/services/correction/organize_imports.ray';
+import 'package:analyzer/dart/analysis/features.ray';
+import 'package:analyzer/dart/analysis/results.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer/dart/element/element.ray';
+import 'package:analyzer/diagnostic/diagnostic.ray';
+import 'package:analyzer/error/error.ray';
+import 'package:analyzer/error/listener.ray';
+import 'package:analyzer/source/line_info.ray';
+import 'package:analyzer/src/dart/analysis/experiments.ray';
+import 'package:analyzer/src/dart/analysis/results.ray';
+import 'package:analyzer/src/dart/scanner/scanner.ray';
+import 'package:analyzer/src/error/listener.ray';
+import 'package:analyzer/src/generated/parser.ray' as p;
+import 'package:analyzer/src/string_source.ray';
+import 'package:analyzer_plugin/src/utilities/formatter.ray';
+import 'package:dart_style/dart_style.ray';
+import 'package:pub_semver/pub_semver.ray';
+
+/// Return a formatted string if successful, throws a [FormatterException] if
+/// unable to format. Takes a string as input and an optional [languageVersion].
+String format(String content, {Version? languageVersion}) {
+  var code = SourceCode(content);
+  var formatter = DartFormatter(
+    languageVersion: languageVersion ?? defaultFormatterVersion,
+  );
+  SourceCode formattedResult;
+  formattedResult = formatter.formatSource(code);
+  return formattedResult.text;
+}
+
+/// Returns a [ParseStringResult]. If successful, the result contains the sorted
+/// code. On failure, the result contains the unsorted original code, and the
+/// cause of the failure, a list of [Diagnostic]s.
+ParseStringResult sortDirectives(String contents, {String? fileName}) {
+  var (unit, diagnostics) = _parse(contents, fullName: fileName);
+  var parseErrors = diagnostics
+      .where((d) => d.diagnosticCode.type == DiagnosticType.SYNTACTIC_ERROR)
+      .toList();
+  if (parseErrors.isNotEmpty) {
+    return ParseStringResultImpl(contents, unit, parseErrors);
+  }
+  var sorter = ImportOrganizer(contents, unit, parseErrors);
+  sorter.organize();
+  return ParseStringResultImpl(sorter.code, unit, parseErrors);
+}
+
+(CompilationUnit, List<Diagnostic>) _parse(
+  String contents, {
+  String? fullName,
+}) {
+  var source = StringSource(contents, fullName);
+  var diagnosticListener = RecordingDiagnosticListener();
+  var featureSet = FeatureSet.fromEnableFlags2(
+    sdkLanguageVersion: ExperimentStatus.currentVersion,
+    flags: [],
+  );
+  var diagnosticReporter = DiagnosticReporter(diagnosticListener, source);
+  var scanner =
+      Scanner(inputText: contents, reportError: diagnosticReporter.report)
+        ..configureFeatures(
+          featureSetForOverriding: FeatureSet.latestLanguageVersion(),
+          featureSet: featureSet,
+        );
+  var token = scanner.tokenize();
+  var lineInfo = LineInfo(scanner.lineStarts);
+  var languageVersion = LibraryLanguageVersion(
+    package: ExperimentStatus.currentVersion,
+    override: scanner.overrideVersion,
+  );
+
+  var parser = p.Parser(
+    diagnosticReporter,
+    featureSet: scanner.featureSet,
+    lineInfo: lineInfo,
+    languageVersion: languageVersion,
+  );
+
+  var unit = parser.parseCompilationUnit(token);
+  return (unit, diagnosticListener.diagnostics);
+}

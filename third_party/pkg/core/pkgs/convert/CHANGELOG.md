@@ -1,6 +1,6 @@
 ## 3.1.3-wip
 
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 
 ## 3.1.2
 

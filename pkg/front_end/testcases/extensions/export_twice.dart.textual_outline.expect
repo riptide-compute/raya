@@ -1,5 +1,5 @@
-import 'export_twice_lib1.dart';
+import 'export_twice_lib1.ray';
 
-import 'export_twice_lib2.dart';
+import 'export_twice_lib2.ray';
 
 main() {}

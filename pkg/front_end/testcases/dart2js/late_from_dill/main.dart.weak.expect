@@ -1,11 +1,11 @@
 library;
 import self as self;
-import "main_lib1.dart" as mai;
+import "main_lib1.ray" as mai;
 import "raya:core" as core;
-import "main_lib2.dart" as mai2;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib1.dart";
-import "org-dartlang-testcase:///main_lib2.dart" as lib;
+import "org-dartlang-testcase:///main_lib1.ray";
+import "org-dartlang-testcase:///main_lib2.ray" as lib;
 
 static field mai::C c = new mai::C::•();
 static method main() → void {

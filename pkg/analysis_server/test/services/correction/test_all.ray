@@ -1,0 +1,23 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'change_test.ray' as change_test;
+import 'levenshtein_test.ray' as levenshtein_test;
+import 'name_suggestion_test.ray' as name_suggestion_test;
+import 'organize_directives_test.ray' as organize_directives_test;
+import 'sort_members_test.ray' as sort_members_test;
+import 'status_test.ray' as status_test;
+
+void main() {
+  defineReflectiveSuite(() {
+    change_test.main();
+    levenshtein_test.main();
+    name_suggestion_test.main();
+    organize_directives_test.main();
+    sort_members_test.main();
+    status_test.main();
+  }, name: 'correction');
+}

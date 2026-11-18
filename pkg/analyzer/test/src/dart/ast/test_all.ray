@@ -1,0 +1,21 @@
+// Copyright (c) 2014, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'ast_test.ray' as ast;
+import 'constant_evaluator_test.ray' as constant_evaluator;
+import 'element_locator_test.ray' as element_locator;
+import 'to_source_visitor_test.ray' as to_source_visitor;
+import 'utilities_test.ray' as utilities;
+
+main() {
+  defineReflectiveSuite(() {
+    ast.main();
+    constant_evaluator.main();
+    element_locator.main();
+    to_source_visitor.main();
+    utilities.main();
+  }, name: 'ast');
+}

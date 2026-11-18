@@ -1,11 +1,11 @@
 library;
 import self as self;
 import "raya:core" as core;
-import "main_lib1.dart" as mai;
-import "main_lib2.dart" as mai2;
+import "main_lib1.ray" as mai;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main_lib1.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main_lib1.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 class Main1 extends core::_Enum /*isEnum*/  {
   enum-element static const field self::Main1 a = #C3;
@@ -142,11 +142,11 @@ static method method3(self::Main1 main1, self::Main2 main2, mai::Lib1a lib1a, ma
 library;
 import self as mai;
 import "raya:core" as core;
-import "main.dart" as self;
-import "main_lib2.dart" as mai2;
+import "main.ray" as self;
+import "main_lib2.ray" as mai2;
 
-import "org-dartlang-testcase:///main.dart";
-import "org-dartlang-testcase:///main_lib2.dart";
+import "org-dartlang-testcase:///main.ray";
+import "org-dartlang-testcase:///main_lib2.ray";
 
 class Lib1a extends core::_Enum /*isEnum*/  {
   enum-element static const field mai::Lib1a a = #C11;
@@ -303,14 +303,14 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///main.dart:
-- Main1. (from org-dartlang-testcase:///main.dart:31:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Main2. (from org-dartlang-testcase:///main.dart:56:6)
+org-dartlang-testcase:///main.ray:
+- Main1. (from org-dartlang-testcase:///main.ray:31:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Main2. (from org-dartlang-testcase:///main.ray:56:6)
 
-org-dartlang-testcase:///main_lib1.dart:
-- Lib1a. (from org-dartlang-testcase:///main_lib1.dart:31:6)
-- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- Lib1b. (from org-dartlang-testcase:///main_lib1.dart:56:6)
+org-dartlang-testcase:///main_lib1.ray:
+- Lib1a. (from org-dartlang-testcase:///main_lib1.ray:31:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Lib1b. (from org-dartlang-testcase:///main_lib1.ray:56:6)

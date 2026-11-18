@@ -2,7 +2,7 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 
-# Status file for the textual_outline_suite.dart test suite. This is testing
+# Status file for the textual_outline_suite.ray test suite. This is testing
 # the textual outline used for better incremental compilation.
 
 # These tests have errors in them which isn't reported by the parser but the

@@ -1,0 +1,55 @@
+// Copyright (c) 2019, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'dart_web_debug_service.ray' show ConnectionProvider, Dwds;
+export 'src/config/tool_configuration.ray'
+    show
+        AppMetadata,
+        DartDevelopmentServiceConfiguration,
+        DebugSettings,
+        DevToolsLauncher,
+        ToolConfiguration,
+        UrlEncoder;
+export 'src/connections/app_connection.ray' show AppConnection;
+export 'src/connections/debug_connection.ray' show DebugConnection;
+export 'src/debugging/metadata/provider.ray'
+    show AbsoluteImportUriException, MetadataProvider;
+export 'src/events.ray' show DwdsEvent;
+export 'src/handlers/dev_handler.ray' show AppConnectionException;
+export 'src/handlers/socket_connections.ray';
+export 'src/loaders/build_runner_strategy_provider.ray'
+    show
+        BuildRunnerDdcLibraryBundleStrategyProvider,
+        BuildRunnerRequireStrategyProvider;
+export 'src/loaders/ddc.ray' show DdcStrategy;
+export 'src/loaders/frontend_server_strategy_provider.ray'
+    show
+        FrontendServerDdcLibraryBundleStrategyProvider,
+        FrontendServerDdcStrategyProvider,
+        FrontendServerRequireStrategyProvider;
+export 'src/loaders/require.ray' show RequireStrategy;
+export 'src/loaders/strategy.ray'
+    show
+        BuildSettings,
+        LoadStrategy,
+        ReloadConfiguration,
+        ReloadableLoadStrategy;
+export 'src/readers/asset_reader.ray' show AssetReader, PackageUriMapper;
+export 'src/readers/frontend_server_asset_reader.ray'
+    show FrontendServerAssetReader;
+export 'src/readers/proxy_server_asset_reader.ray' show ProxyServerAssetReader;
+export 'src/servers/devtools.ray';
+export 'src/services/chrome/chrome_debug_exception.ray'
+    show ChromeDebugException;
+export 'src/services/expression_compiler.ray'
+    show
+        CompilerOptions,
+        ExpressionCompilationResult,
+        ExpressionCompiler,
+        ModuleInfo;
+export 'src/services/expression_compiler_service.ray'
+    show ExpressionCompilerService;
+export 'src/utilities/ddc_names.ray';
+export 'src/utilities/sdk_configuration.ray'
+    show SdkConfiguration, SdkConfigurationProvider, SdkLayout;

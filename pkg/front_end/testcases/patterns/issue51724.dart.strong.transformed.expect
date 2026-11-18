@@ -39,5 +39,5 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51724.dart:12:13 -> RecordConstant(const (10))
+Evaluated: RecordLiteral @ org-dartlang-testcase:///issue51724.ray:12:13 -> RecordConstant(const (10))
 Extra constant evaluation: evaluated: 26, effectively constant: 1

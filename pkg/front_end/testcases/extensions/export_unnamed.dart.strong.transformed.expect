@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "export_unnamed_lib.dart" as exp;
+import "export_unnamed_lib.ray" as exp;
 
-import "org-dartlang-testcase:///export_unnamed_lib.dart";
+import "org-dartlang-testcase:///export_unnamed_lib.ray";
 
 static method main() → dynamic {
   exp::NamedExtension|staticMethod();

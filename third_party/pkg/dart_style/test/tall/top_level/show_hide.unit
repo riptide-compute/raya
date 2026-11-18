@@ -1,17 +1,17 @@
 40 columns                              |
 >>> Keep shows on one line.
-import 'foo.dart'show Ape,Bear,Cat;
+import 'foo.ray'show Ape,Bear,Cat;
 <<< 3.7
-import 'foo.dart' show Ape, Bear, Cat;
+import 'foo.ray' show Ape, Bear, Cat;
 >>> Move all shows to next line.
-import 'foo.dart' show Ape, Bear, Cat, Dog;
+import 'foo.ray' show Ape, Bear, Cat, Dog;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     show Ape, Bear, Cat, Dog;
 >>> Move all shows each to their own line.
-import 'foo.dart'show Ape,Bear,Cat,Dog,Echidna,FlyingFox,Gorilla;
+import 'foo.ray'show Ape,Bear,Cat,Dog,Echidna,FlyingFox,Gorilla;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     show
         Ape,
         Bear,
@@ -21,18 +21,18 @@ import 'foo.dart'
         FlyingFox,
         Gorilla;
 >>> Keeps hide on one line.
-import 'foo.dart'hide Ape,Bear,Cat;
+import 'foo.ray'hide Ape,Bear,Cat;
 <<< 3.7
-import 'foo.dart' hide Ape, Bear, Cat;
+import 'foo.ray' hide Ape, Bear, Cat;
 >>> Move hides to next line.
-import 'foo.dart' hide Ape, Bear, Cat, Dog;
+import 'foo.ray' hide Ape, Bear, Cat, Dog;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide Ape, Bear, Cat, Dog;
 >>> Moves hides each to their own line.
-import 'foo.dart'hide Ape,Bear,Cat,Dog,Echidna,FlyingFox,Gorilla;
+import 'foo.ray'hide Ape,Bear,Cat,Dog,Echidna,FlyingFox,Gorilla;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide
         Ape,
         Bear,
@@ -42,19 +42,19 @@ import 'foo.dart'
         FlyingFox,
         Gorilla;
 >>> Both show and hide on directive line.
-import 'foo.dart'hide Ape show Bear;
+import 'foo.ray'hide Ape show Bear;
 <<< 3.7
-import 'foo.dart' hide Ape show Bear;
+import 'foo.ray' hide Ape show Bear;
 >>> Each combinator on its own line.
-import 'foo.dart'hide Ape,Bear,Cat,Dog show Ape,Bear,Cat,Dog;
+import 'foo.ray'hide Ape,Bear,Cat,Dog show Ape,Bear,Cat,Dog;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide Ape, Bear, Cat, Dog
     show Ape, Bear, Cat, Dog;
 >>> Each combinator on own line, first one is split.
-import 'foo.dart'hide Ape,Bear,Cat,Dog, Echidna, FlyingFox show Ape,Bear,Cat,Dog;
+import 'foo.ray'hide Ape,Bear,Cat,Dog, Echidna, FlyingFox show Ape,Bear,Cat,Dog;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide
         Ape,
         Bear,
@@ -64,9 +64,9 @@ import 'foo.dart'
         FlyingFox
     show Ape, Bear, Cat, Dog;
 >>> Each combinator on own line, second one is split.
-import 'foo.dart'hide Ape,Bear,Cat,Dog show Ape,Bear,Cat,Dog, Echidna, FlyingFox;
+import 'foo.ray'hide Ape,Bear,Cat,Dog show Ape,Bear,Cat,Dog, Echidna, FlyingFox;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide Ape, Bear, Cat, Dog
     show
         Ape,
@@ -76,9 +76,9 @@ import 'foo.dart'
         Echidna,
         FlyingFox;
 >>> Each combinator on own line, both are split.
-import 'foo.dart'hide Ape,Bear,Cat,Dog, Echidna, FlyingFox show Ape,Bear,Cat,Dog, Echidna, FlyingFox;
+import 'foo.ray'hide Ape,Bear,Cat,Dog, Echidna, FlyingFox show Ape,Bear,Cat,Dog, Echidna, FlyingFox;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide
         Ape,
         Bear,
@@ -94,8 +94,8 @@ import 'foo.dart'
         Echidna,
         FlyingFox;
 >>> If combinators don't all fit on first line, always split both.
-import 'foo.dart' hide Ape, Bear show Ape, Bear, Cat, Dog;
+import 'foo.ray' hide Ape, Bear show Ape, Bear, Cat, Dog;
 <<< 3.7
-import 'foo.dart'
+import 'foo.ray'
     hide Ape, Bear
     show Ape, Bear, Cat, Dog;

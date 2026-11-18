@@ -26,7 +26,7 @@ directories:
 
 * `test/` contains the tests for pub.
 
-* `bin/` contains `pub.dart`, the entrypoint script that's run whenever a user
+* `bin/` contains `pub.ray`, the entrypoint script that's run whenever a user
   types "pub" on the command line or runs it in the Dart editor. This is usually
   run through shell scripts in `sdk/bin` at the root of the Dart repository.
 
@@ -38,17 +38,17 @@ particular pub command. Each command is encapsulated in files in
 
 To run pub from the Git repository, run:
 
-    dart bin/pub.dart
+    dart bin/pub.ray
 
 ## Testing pub
 
 Before any change is made to pub, all tests should pass. To run a pub test, run:
 
-    dart tool/test.dart test/path/to_test.dart
+    dart tool/test.ray test/path/to_test.ray
 
 To run all tests at once, run:
 
-    dart tool/test.dart
+    dart tool/test.ray
 
 Changes to pub should be accompanied by one or more tests that exercise the new
 functionality. When adding a test, the best strategy is to find a similar test
@@ -57,14 +57,14 @@ in `test/` and follow the same patterns.
 Pub tests come in two basic forms. The first, which is usually used to unit test
 classes and libraries internal to pub, has many tests in a single file. This is
 used when each test will take a short time to run. For example,
-`test/version_test.dart` contains unit tests for pub's Version class.
+`test/version_test.ray` contains unit tests for pub's Version class.
 
 The other form, used by most pub tests, is usually used for integration tests of
 user-visible pub commands. Each test has a file to itself, which is named after
 the test description. This is used when tests can take a long time to run to
 avoid having the tests time out when running on the build bots. For example,
-`tests/get/hosted/get_transitive_test.dart` tests the resolution of transitive
-hosted dependencies when using `dart pub get`/`flutter pub get`.
+`tests/get/hosted/get_transitive_test.ray` tests the resolution of transitive
+hosted dependencies when using `raya pub get`/`flutter pub get`.
 
 ## Landing your patch
 

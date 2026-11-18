@@ -10,7 +10,7 @@ openssl req -new -x509 -key localhost.key -days 36500 -out localhost.crt \
 KEY_CONTENT=$(cat localhost.key)
 CERT_CONTENT=$(cat localhost.crt)
 
-cat <<EOF > test/ssl_certs.dart
+cat <<EOF > test/ssl_certs.ray
 // Copyright (c) 2017, the Dart project authors.  Please see the AUTHORS file
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.

@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+// pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
 //   const A(this.value);
 //                ^^^^^
 //
-// pkg/front_end/testcases/general/issue54267b.dart:9:13: Error: Final field 'value2' is not initialized.
+// pkg/front_end/testcases/general/issue54267b.ray:9:13: Error: Final field 'value2' is not initialized.
 // Try to initialize the field in the declaration or in every constructor.
 //   final int value2;
 //             ^^^^^^
@@ -15,18 +15,18 @@ import self as self;
 import "raya:core" as core;
 
 class A extends core::_Enum /*isEnum*/  {
-  enum-element static const field self::A a = invalid-expression "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+  enum-element static const field self::A a = invalid-expression "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^";
-  enum-element static const field self::A b = invalid-expression "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+  enum-element static const field self::A b = invalid-expression "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^";
   final field core::int value2 = null;
-  static const field core::List<self::A> values = invalid-expression "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+  static const field core::List<self::A> values = invalid-expression "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^";
   const constructor •(core::int #index, core::String #name, initializing-formal dynamic value) → self::A
-    : invalid-initializer "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+    : invalid-initializer "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^"
     ;
@@ -39,7 +39,7 @@ static method fn(self::A a) → core::int
     #L1:
     switch(a) /* isExplicitlyExhaustive, self::A */ {
       #L2:
-      case invalid-expression "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+      case invalid-expression "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^":
         {
@@ -47,7 +47,7 @@ static method fn(self::A a) → core::int
           break #L1;
         }
       #L3:
-      case invalid-expression "pkg/front_end/testcases/general/issue54267b.dart:10:16: Error: 'value' isn't an instance field of this class.
+      case invalid-expression "pkg/front_end/testcases/general/issue54267b.ray:10:16: Error: 'value' isn't an instance field of this class.
   const A(this.value);
                ^^^^^":
         {
@@ -60,5 +60,5 @@ static method fn(self::A a) → core::int
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///issue54267b.dart:
-- A. (from org-dartlang-testcase:///issue54267b.dart:10:9)
+org-dartlang-testcase:///issue54267b.ray:
+- A. (from org-dartlang-testcase:///issue54267b.ray:10:9)

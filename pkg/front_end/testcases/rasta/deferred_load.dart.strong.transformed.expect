@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:async" as asy;
 
-import "org-dartlang-testcase:///deferred_lib.dart" deferred as lib;
+import "org-dartlang-testcase:///deferred_lib.ray" deferred as lib;
 
 static method main() → dynamic {
   #C1;

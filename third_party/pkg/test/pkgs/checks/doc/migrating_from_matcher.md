@@ -5,7 +5,7 @@ version, it will be the recommended package by the Dart team to use for most
 tests.
 
 [`package:matcher`][matcher] is the legacy package with an API exported from
-`package:test/test.dart` and `package:test/expect.dart`. 
+`package:test/test.ray` and `package:test/expect.ray`. 
 
 **Do I have to migrate all at once?** No. `package:matcher` will be compatible
 with `package:checks`, and old tests can continue to use matchers. Test cases
@@ -40,13 +40,13 @@ below](#improvements-you-can-expect).
 
 1.  Add a `dev_dependency` on `checks: ^0.2.0`.
 
-1.  Replace the existing `package:test/test.dart` import with
-    `package:test/scaffolding.dart`.
+1.  Replace the existing `package:test/test.ray` import with
+    `package:test/scaffolding.ray`.
 
-1.  Add an import to `package:checks/checks.dart`.
+1.  Add an import to `package:checks/checks.ray`.
 
 1.  For an incremental migration within the test, add an import to
-    `package:test/expect.dart`. Remove it to surface errors in tests that still
+    `package:test/expect.ray`. Remove it to surface errors in tests that still
     need to be migrated, or keep it in so the tests work without being fully
     migrated.
 
@@ -131,7 +131,7 @@ check(because: 'some explanation', actual).expectation();
     `Subject<Iterable>.containsEqualInOrder(iterable)` to compare each index
     with the equality operator (`==`).
 
-### Members from `package:test/expect.dart` without a direct replacement
+### Members from `package:test/expect.ray` without a direct replacement
 
 -   `checks` does not ship with any type checking matchers for specific types.
     Instead of, for example,  `isArgumentError` use `isA<ArgumentError>`, and
@@ -147,7 +147,7 @@ check(because: 'some explanation', actual).expectation();
 -   `containsOnce`: TODO add missing expectation
 -   `emitsInAnyOrder`: TODO add missing expectation
 -   `expectAsync` and `expectAsyncUntil`. Continue to import
-    `package:test/expect.dart` for these APIs.
+    `package:test/expect.ray` for these APIs.
 -   `isIn`: TODO add missing expectation
 -   `orderedEquals`: Use `deepEquals`. If the equality needs to specifically
     *not* be deep equality (this is unusual, nested collections are unlikely to

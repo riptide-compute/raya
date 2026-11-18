@@ -4,36 +4,36 @@
 
 type: newworld
 worlds:
-  - entry: entry.dart
+  - entry: entry.ray
     checkEntries: false
     sources:
-      entry.dart: |
-        part of "lib.dart";
-      lib.dart: |
-        import 'lib1.dart';
-        export 'lib1.dart';
-        part "entry.dart";
-      lib1.dart: |
-        import 'lib.dart';
+      entry.ray: |
+        part of "lib.ray";
+      lib.ray: |
+        import 'lib1.ray';
+        export 'lib1.ray';
+        part "entry.ray";
+      lib1.ray: |
+        import 'lib.ray';
         main() {
           print("Hello, World!");
         }
     expectedLibraryCount: 2
 
-  - entry: entry.dart
+  - entry: entry.ray
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly
 
-  - entry: entry.dart
+  - entry: entry.ray
     checkEntries: false
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib1.dart
+      - lib1.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

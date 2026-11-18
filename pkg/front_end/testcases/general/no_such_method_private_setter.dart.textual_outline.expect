@@ -1,4 +1,4 @@
-import './no_such_method_private_setter_lib.dart';
+import './no_such_method_private_setter_lib.ray';
 
 class Foo implements Bar {}
 

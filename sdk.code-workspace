@@ -52,7 +52,7 @@
       "runtime/tests",
 
       // We don't control the third_party code, so don't analyze it.
-      // It includes old Dart examples (e.g. protobuf) or README.dart
+      // It includes old Dart examples (e.g. protobuf) or README.ray
       // files which don't actually contain dart code and thus don't
       // analyze cleanly.
       "third_party",

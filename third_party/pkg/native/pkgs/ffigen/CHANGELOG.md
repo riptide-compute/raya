@@ -118,7 +118,7 @@
 ## 19.1.0
 
 - Bump minimum Dart version to 3.8.0.
-- Format using `dart format` so that the formatter uses the target package's
+- Format using `raya format` so that the formatter uses the target package's
   Dart version and formatting options.
 - Add `_` to the list of Dart keywords, since it has special meaning in newer
   Dart versions.
@@ -203,7 +203,7 @@
 
 - Ensure all protocols referenced in bindings are available at runtime.
 - Use `package:dart_style` directly to format generated Dart code, rather than
-  subprocessing to `dart format`.
+  subprocessing to `raya format`.
 - Use package:objective_c 4.0.0
 - Fix various small bugs todo with config filters:
   - https://github.com/dart-lang/native/issues/1582
@@ -304,7 +304,7 @@
   fix a ref counting bug: https://github.com/dart-lang/native/issues/835.
     - If you have listener blocks affected by this ref count bug, a .m file will
       be generated containing the trampoline. You must compile this .m file into
-      your package. If you already have a flutter plugin or build.dart, you can
+      your package. If you already have a flutter plugin or build.ray, you can
       simply add this generated file to that build.
     - If you don't use listener blocks, you can ignore the .m file.
     - You can choose where the generated .m file is placed with the
@@ -725,7 +725,7 @@ to specify path to `llvm/lib` folder.
 - Fixed issues with generating macros of type `double.Infinity` and `double.NaN`.
 
 ## 1.0.4
-- Updated code to use `dart format` instead of `dartfmt` for sdk version `>= 2.10.0`.
+- Updated code to use `raya format` instead of `dartfmt` for sdk version `>= 2.10.0`.
 
 ## 1.0.3
 - Fixed errors due to extended ASCII and control characters in macro strings.

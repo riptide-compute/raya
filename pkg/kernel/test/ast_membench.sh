@@ -2,10 +2,10 @@
 testdir=$(dirname $0)
 first_input=10
 first_output=$(mktemp)
-dart --print-metrics $testdir/ast_membench.dart $1 $first_input >/dev/null 2>$first_output
+dart --print-metrics $testdir/ast_membench.ray $1 $first_input >/dev/null 2>$first_output
 second_input=20
 second_output=$(mktemp)
-dart --print-metrics $testdir/ast_membench.dart $1 $second_input >/dev/null 2>$second_output
+dart --print-metrics $testdir/ast_membench.ray $1 $second_input >/dev/null 2>$second_output
 
 bytes1=$(fgrep 'heap.old.used.max' $first_output | head -n1 | cut -d' ' -f4)
 bytes2=$(fgrep 'heap.old.used.max' $second_output | head -n1 | cut -d' ' -f4)

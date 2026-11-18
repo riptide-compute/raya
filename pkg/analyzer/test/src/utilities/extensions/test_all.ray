@@ -1,0 +1,21 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'async_test.ray' as async;
+import 'collection_test.ray' as collection;
+import 'object_test.ray' as object;
+import 'stream_test.ray' as stream;
+import 'string_test.ray' as string;
+
+main() {
+  defineReflectiveSuite(() {
+    async.main();
+    collection.main();
+    object.main();
+    stream.main();
+    string.main();
+  }, name: 'extensions');
+}

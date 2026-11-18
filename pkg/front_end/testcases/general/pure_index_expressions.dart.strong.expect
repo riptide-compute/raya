@@ -2,23 +2,23 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/pure_index_expressions.dart:26:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
-//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+// pkg/front_end/testcases/general/pure_index_expressions.ray:26:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
 //     map[this] += this;
 //               ^
 //
-// pkg/front_end/testcases/general/pure_index_expressions.dart:27:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
-//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+// pkg/front_end/testcases/general/pure_index_expressions.ray:27:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
 //     map[self] += self;
 //               ^
 //
-// pkg/front_end/testcases/general/pure_index_expressions.dart:42:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
-//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+// pkg/front_end/testcases/general/pure_index_expressions.ray:42:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
 //     v = map[this] += this;
 //                   ^
 //
-// pkg/front_end/testcases/general/pure_index_expressions.dart:43:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
-//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+// pkg/front_end/testcases/general/pure_index_expressions.ray:43:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+//  - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
 //     v = map[self] += self;
 //                   ^
 //
@@ -42,12 +42,12 @@ class Class extends core::Object {
     map.{core::Map::[]=}(self, self){(self::Class, self::Class) → void};
     map.{core::Map::[]}(this){(core::Object?) → self::Class?};
     map.{core::Map::[]}(self){(core::Object?) → self::Class?};
-    let final core::Map<self::Class, self::Class> #t3 = map in #t3.{core::Map::[]=}(this, invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.dart:26:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
- - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+    let final core::Map<self::Class, self::Class> #t3 = map in #t3.{core::Map::[]=}(this, invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.ray:26:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+ - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
     map[this] += this;
               ^" in #t3.{core::Map::[]}(this){(core::Object?) → self::Class?}.{self::Class::+}(this){(self::Class) → self::Class}){(self::Class, self::Class) → void};
-    let final core::Map<self::Class, self::Class> #t4 = map in #t4.{core::Map::[]=}(self, invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.dart:27:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
- - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+    let final core::Map<self::Class, self::Class> #t4 = map in #t4.{core::Map::[]=}(self, invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.ray:27:15: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+ - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
     map[self] += self;
               ^" in #t4.{core::Map::[]}(self){(core::Object?) → self::Class?}.{self::Class::+}(self){(self::Class) → self::Class}){(self::Class, self::Class) → void};
   }
@@ -60,12 +60,12 @@ class Class extends core::Object {
     v = let final core::Map<self::Class, self::Class> #t13 = map in let final void #t14 = #t13.{core::Map::[]=}(self, self){(self::Class, self::Class) → void} in self;
     v = map.{core::Map::[]}(this){(core::Object?) → self::Class?};
     v = map.{core::Map::[]}(self){(core::Object?) → self::Class?};
-    v = let final core::Map<self::Class, self::Class> #t15 = map in let final self::Class #t16 = invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.dart:42:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
- - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+    v = let final core::Map<self::Class, self::Class> #t15 = map in let final self::Class #t16 = invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.ray:42:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+ - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
     v = map[this] += this;
                   ^" in #t15.{core::Map::[]}(this){(core::Object?) → self::Class?}.{self::Class::+}(this){(self::Class) → self::Class} in let final void #t17 = #t15.{core::Map::[]=}(this, #t16){(self::Class, self::Class) → void} in #t16;
-    v = let final core::Map<self::Class, self::Class> #t18 = map in let final self::Class #t19 = invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.dart:43:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
- - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.dart'.
+    v = let final core::Map<self::Class, self::Class> #t18 = map in let final self::Class #t19 = invalid-expression "pkg/front_end/testcases/general/pure_index_expressions.ray:43:19: Error: Operator '+' cannot be called on 'Class?' because it is potentially null.
+ - 'Class' is from 'pkg/front_end/testcases/general/pure_index_expressions.ray'.
     v = map[self] += self;
                   ^" in #t18.{core::Map::[]}(self){(core::Object?) → self::Class?}.{self::Class::+}(self){(self::Class) → self::Class} in let final void #t20 = #t18.{core::Map::[]=}(self, #t19){(self::Class, self::Class) → void} in #t19;
   }

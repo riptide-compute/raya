@@ -2,19 +2,19 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/import_conflicting_getters.dart:11:9: Error: 'foo' is imported from both 'pkg/front_end/testcases/general/import_conflicting_getters_lib1.dart' and 'pkg/front_end/testcases/general/import_conflicting_getters_lib2.dart'.
+// pkg/front_end/testcases/general/import_conflicting_getters.ray:11:9: Error: 'foo' is imported from both 'pkg/front_end/testcases/general/import_conflicting_getters_lib1.ray' and 'pkg/front_end/testcases/general/import_conflicting_getters_lib2.ray'.
 //   print(foo);
 //         ^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///import_conflicting_getters_lib1.dart";
-import "org-dartlang-testcase:///import_conflicting_getters_lib2.dart";
+import "org-dartlang-testcase:///import_conflicting_getters_lib1.ray";
+import "org-dartlang-testcase:///import_conflicting_getters_lib2.ray";
 
 static method main() → dynamic {}
 static method errors() → dynamic {
-  core::print(invalid-expression "pkg/front_end/testcases/general/import_conflicting_getters.dart:11:9: Error: 'foo' is imported from both 'pkg/front_end/testcases/general/import_conflicting_getters_lib1.dart' and 'pkg/front_end/testcases/general/import_conflicting_getters_lib2.dart'.
+  core::print(invalid-expression "pkg/front_end/testcases/general/import_conflicting_getters.ray:11:9: Error: 'foo' is imported from both 'pkg/front_end/testcases/general/import_conflicting_getters_lib1.ray' and 'pkg/front_end/testcases/general/import_conflicting_getters_lib2.ray'.
   print(foo);
         ^^^");
 }

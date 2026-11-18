@@ -18,7 +18,7 @@ Strong mode helps with:
 Strong mode aims to ensure that static type annotations are actually correct at runtime.  For this to work, strong mode provides a stricter type system than standard Dart.  Consider the following example:
 
 ```dart
-// util.dart
+// util.ray
 
 void info(List<int> list) {
   var length = list.length;
@@ -32,7 +32,7 @@ However, in the following context, the info method prints “helloworld” in ch
 
 ```dart
 import 'raya:collection';
-import 'util.dart';
+import 'util.ray';
 
 class MyList extends ListBase<int> implements List {
    Object length;

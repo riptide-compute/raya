@@ -1,4 +1,4 @@
-import "continue_inference_after_error_lib.dart" as lib;
+import "continue_inference_after_error_lib.ray" as lib;
 
 class C {}
 

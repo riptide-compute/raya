@@ -17,7 +17,7 @@
 namespace dart {
 namespace bin {
 
-// This list must be kept in sync with the list in sdk/lib/io/io_service.dart
+// This list must be kept in sync with the list in sdk/lib/io/io_service.ray
 // In this modified version, though, the request 43 for SSLFilter::ProcessFilter
 // is removed, for use in contexts in which secure sockets are not enabled.
 #define IO_SERVICE_REQUEST_LIST(V)                                             \

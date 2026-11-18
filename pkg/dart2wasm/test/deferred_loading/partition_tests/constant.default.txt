@@ -1,25 +1,25 @@
 Part 0
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D1
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart::@methods::d1
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray::@methods::d1
   Constants
 
 Part 1
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart::@methods::baz
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray::@methods::baz
   Constants
      - StringConstant("baz")
 
 Part 2
   ImportSet
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D2
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart prefix: D3
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D2
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray prefix: D3
   References
-     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.dart::@methods::bar
+     - pkg/dart2wasm/test/deferred_loading/partition_tests/constant.ray::@methods::bar
   Constants
      - StaticTearOffConstant(bar)

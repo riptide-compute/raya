@@ -1,0 +1,77 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:typed_data';
+
+import 'package:analyzer/file_system/file_system.ray';
+import 'package:analyzer/src/analysis_options/analysis_options.ray';
+import 'package:analyzer/src/context/packages.ray';
+import 'package:analyzer/src/dart/analysis/analysis_options_map.ray';
+import 'package:analyzer/src/dart/analysis/byte_store.ray';
+import 'package:analyzer/src/dart/analysis/driver.ray';
+import 'package:analyzer/src/dart/analysis/performance_logger.ray';
+import 'package:analyzer/src/dart/sdk/sdk.ray';
+import 'package:analyzer/src/generated/source.ray';
+import 'package:analyzer/src/summary2/package_bundle_format.ray';
+import 'package:yaml/yaml.ray';
+
+/// Build summary for SDK at the given [sdkPath].
+///
+/// If [embedderYamlPath] is provided, then libraries from this file are
+/// appended to the libraries of the specified SDK.
+Future<Uint8List> buildSdkSummary({
+  required ResourceProvider resourceProvider,
+  required String sdkPath,
+  String? embedderYamlPath,
+}) async {
+  var sdk = FolderBasedDartSdk(
+    resourceProvider,
+    resourceProvider.getFolder(sdkPath),
+  );
+
+  // Append libraries from the embedder.
+  if (embedderYamlPath != null) {
+    var file = resourceProvider.getFile(embedderYamlPath);
+    var content = file.readAsStringSync();
+    var map = loadYaml(content) as YamlMap;
+    var embedderSdk = EmbedderSdk.new2(
+      resourceProvider,
+      file.parent,
+      map,
+      languageVersion: sdk.languageVersion,
+    );
+    for (var library in embedderSdk.sdkLibraries) {
+      var uriStr = library.shortName;
+      if (sdk.libraryMap.getLibrary(uriStr) == null) {
+        sdk.libraryMap.setLibrary(uriStr, library);
+      }
+    }
+  }
+
+  var logger = PerformanceLog(StringBuffer());
+  var scheduler = AnalysisDriverScheduler(logger);
+  var optionsMap = AnalysisOptionsMap.forSharedOptions(AnalysisOptionsImpl());
+  var byteStore = MemoryByteStore();
+  var analysisDriver = AnalysisDriver(
+    scheduler: scheduler,
+    logger: logger,
+    resourceProvider: resourceProvider,
+    byteStore: byteStore,
+    sourceFactory: SourceFactory([DartUriResolver(sdk)]),
+    analysisOptionsMap: optionsMap,
+    packages: Packages({}),
+    withFineDependencies: false,
+  );
+  scheduler.start();
+
+  var libraryUriList = sdk.uris.map(Uri.parse).toList();
+  return await analysisDriver.buildPackageBundle(
+    uriList: libraryUriList,
+    packageBundleSdk: PackageBundleSdk(
+      languageVersionMajor: sdk.languageVersion.major,
+      languageVersionMinor: sdk.languageVersion.minor,
+      allowedExperimentsJson: sdk.allowedExperimentsJson,
+    ),
+  );
+}

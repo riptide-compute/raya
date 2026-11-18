@@ -19,5 +19,5 @@ class B<X extends core::Object? = dynamic> extends core::Object implements self:
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///redirecting_constructors_declaration_order.dart:7:19 -> ListConstant(const <A>[const B<dynamic>{}])
+Evaluated: ListLiteral @ org-dartlang-testcase:///redirecting_constructors_declaration_order.ray:7:19 -> ListConstant(const <A>[const B<dynamic>{}])
 Extra constant evaluation: evaluated: 2, effectively constant: 1

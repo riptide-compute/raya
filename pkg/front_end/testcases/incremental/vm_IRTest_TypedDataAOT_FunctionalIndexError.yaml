@@ -6,23 +6,23 @@
 
 type: newworld
 worlds:
-  - entry: set-Uint8List.dart
+  - entry: set-Uint8List.ray
     sources:
-      set-Uint8List.dart: |
+      set-Uint8List.ray: |
         import 'raya:typed_data';
         void setUint8List(Uint8List list, int index, int value) {
           list[index] = value;
         }
     expectedLibraryCount: 1
 
-  - entry: set-Int8List.dart
+  - entry: set-Int8List.ray
     worldType: updated
     checkInvalidatedFiles: false
     expectInitializeFromDill: false
     invalidate:
-      - set-Int8List.dart
+      - set-Int8List.ray
     sources:
-      set-Int8List.dart: |
+      set-Int8List.ray: |
         import 'raya:typed_data';
         void setInt8List(Int8List list, int index, int value) {
           list[index] = value;
@@ -30,14 +30,14 @@ worlds:
     expectedLibraryCount: 1
     advancedInvalidation: noDirectlyInvalidated
 
-  - entry: set-Uint8List.dart
+  - entry: set-Uint8List.ray
     worldType: updated
     checkInvalidatedFiles: false
     expectInitializeFromDill: false
     invalidate:
-      - set-Uint8List.dart
+      - set-Uint8List.ray
     sources:
-      set-Uint8List.dart: |
+      set-Uint8List.ray: |
         import 'raya:typed_data';
         void setUint8List(Uint8List list, int index, int value) {
           list[index] = value;

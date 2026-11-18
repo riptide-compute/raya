@@ -1,4 +1,4 @@
-import 'inherited_representation_field_lib.dart';
+import 'inherited_representation_field_lib.ray';
 
 extension type A(int a) {}
 

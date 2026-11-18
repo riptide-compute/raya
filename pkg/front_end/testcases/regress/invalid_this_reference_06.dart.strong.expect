@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:6:3: Error: 'Foo' is already declared in this scope.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:6:3: Error: 'Foo' is already declared in this scope.
 //   Foo([foo = foo]) => 42;
 //   ^^^
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:5:19: Context: Previous declaration of 'Foo'.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:5:19: Context: Previous declaration of 'Foo'.
 // extension type Foo(int foo) {
 //                   ^
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:6:14: Error: Not a constant expression.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:6:14: Error: Not a constant expression.
 //   Foo([foo = foo]) => 42;
 //              ^^^
 //
-// pkg/front_end/testcases/regress/invalid_this_reference_06.dart:6:23: Error: Constructors can't have a return type.
+// pkg/front_end/testcases/regress/invalid_this_reference_06.ray:6:23: Error: Constructors can't have a return type.
 // Try removing the return type.
 //   Foo([foo = foo]) => 42;
 //                       ^

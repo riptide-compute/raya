@@ -2,7 +2,7 @@ name: BlockTestObjCLibrary
 description: 'Tests calling Objective-C blocks.'
 language: objc
 output:
-  bindings: 'block_test_bindings.dart'
+  bindings: 'block_test_bindings.ray'
   objc-bindings: 'block_test_bindings.m'
 exclude-all-by-default: true
 objc-interfaces:

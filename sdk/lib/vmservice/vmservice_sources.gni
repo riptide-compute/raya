@@ -4,16 +4,16 @@
 
 # Sources that make up the library "raya:_vmservice".
 vmservice_sdk_sources = [
-  "vmservice.dart",
+  "vmservice.ray",
 
   # The above file needs to be first as it imports required libraries.
-  "asset.dart",
-  "client.dart",
-  "constants.dart",
-  "devfs.dart",
-  "message.dart",
-  "message_router.dart",
-  "named_lookup.dart",
-  "running_isolate.dart",
-  "running_isolates.dart",
+  "asset.ray",
+  "client.ray",
+  "constants.ray",
+  "devfs.ray",
+  "message.ray",
+  "message_router.ray",
+  "named_lookup.ray",
+  "running_isolate.ray",
+  "running_isolates.ray",
 ]

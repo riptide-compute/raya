@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri_part.dart:8:27: Error: A value of type 'Class Function()' can't be assigned to a variable of type 'Class Function(int)'.
-//  - 'Class' is from 'pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri.dart'.
+// pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri_part.ray:8:27: Error: A value of type 'Class Function()' can't be assigned to a variable of type 'Class Function(int)'.
+//  - 'Class' is from 'pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri.ray'.
 //   Class Function(int) f = Class.new;
 //                           ^
 //
 import self as self;
 import "raya:core" as core;
 
-part constructor_tear_off_uri_part.dart;
-class Class extends core::Object { // from org-dartlang-testcase:///constructor_tear_off_uri_part.dart
+part constructor_tear_off_uri_part.ray;
+class Class extends core::Object { // from org-dartlang-testcase:///constructor_tear_off_uri_part.ray
   synthetic constructor •() → self::Class
     : super core::Object::•()
     ;
@@ -19,9 +19,9 @@ class Class extends core::Object { // from org-dartlang-testcase:///constructor_
     return new self::Class::•();
 }
 static method main() → dynamic {}
-static method /* from org-dartlang-testcase:///constructor_tear_off_uri_part.dart */ test() → dynamic {
-  (core::int) → self::Class f = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri_part.dart:8:27: Error: A value of type 'Class Function()' can't be assigned to a variable of type 'Class Function(int)'.
- - 'Class' is from 'pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri.dart'.
+static method /* from org-dartlang-testcase:///constructor_tear_off_uri_part.ray */ test() → dynamic {
+  (core::int) → self::Class f = invalid-expression "pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri_part.ray:8:27: Error: A value of type 'Class Function()' can't be assigned to a variable of type 'Class Function(int)'.
+ - 'Class' is from 'pkg/front_end/testcases/constructor_tearoffs/lowering/constructor_tear_off_uri.ray'.
   Class Function(int) f = Class.new;
                           ^" in #C1 as{TypeError} (core::int) → self::Class;
 }

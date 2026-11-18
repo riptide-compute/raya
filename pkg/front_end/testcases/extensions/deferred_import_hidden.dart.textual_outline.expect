@@ -1,4 +1,4 @@
-import 'deferred_explicit_access_lib.dart' deferred as prefix hide Extension;
+import 'deferred_explicit_access_lib.ray' deferred as prefix hide Extension;
 
 main() async {}
 

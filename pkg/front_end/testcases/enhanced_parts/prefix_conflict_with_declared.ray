@@ -1,0 +1,18 @@
+// Copyright (c) 2025, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'prefix_conflict_with_declared_lib.ray' as declaredInMain; // Error
+import 'prefix_conflict_with_declared_lib.ray' as declaredInPart1; // Error
+import 'prefix_conflict_with_declared_lib.ray' as declaredInPart2; // Error
+import 'prefix_conflict_with_declared_lib.ray' as declaredInPart3; // Error
+import 'prefix_conflict_with_declared_lib.ray' as setterInMain; // Error
+import 'prefix_conflict_with_declared_lib.ray' as setterInPart1; // Error
+import 'prefix_conflict_with_declared_lib.ray' as setterInPart2; // Error
+import 'prefix_conflict_with_declared_lib.ray' as setterInPart3; // Error
+
+part 'prefix_conflict_with_declared_part1.ray';
+part 'prefix_conflict_with_declared_part3.ray';
+
+void declaredInMain() {}
+void set setterInMain(_) {}

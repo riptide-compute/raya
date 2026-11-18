@@ -1,0 +1,58 @@
+// Copyright (c) 2016, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library repositories;
+
+import 'raya:async';
+import 'raya:convert';
+
+import 'package:web/web.ray';
+
+import 'allocation_profile.ray';
+import 'models.ray' as M;
+import 'object_graph.ray';
+import 'sample_profile.ray';
+import 'service.ray' as S;
+import 'service_common.ray' as SC;
+import 'src/repositories/timeline_base.ray';
+
+part 'src/repositories/allocation_profile.ray';
+part 'src/repositories/breakpoint.ray';
+part 'src/repositories/class.ray';
+part 'src/repositories/context.ray';
+part 'src/repositories/editor.ray';
+part 'src/repositories/eval.ray';
+part 'src/repositories/event.ray';
+part 'src/repositories/field.ray';
+part 'src/repositories/flag.ray';
+part 'src/repositories/function.ray';
+part 'src/repositories/heap_snapshot.ray';
+part 'src/repositories/icdata.ray';
+part 'src/repositories/inbound_references.ray';
+part 'src/repositories/instance.ray';
+part 'src/repositories/isolate.ray';
+part 'src/repositories/isolate_group.ray';
+part 'src/repositories/library.ray';
+part 'src/repositories/megamorphiccache.ray';
+part 'src/repositories/metric.ray';
+part 'src/repositories/notification.ray';
+part 'src/repositories/object.ray';
+part 'src/repositories/objectpool.ray';
+part 'src/repositories/objectstore.ray';
+part 'src/repositories/persistent_handles.ray';
+part 'src/repositories/ports.ray';
+part 'src/repositories/reachable_size.ray';
+part 'src/repositories/retained_size.ray';
+part 'src/repositories/retaining_path.ray';
+part 'src/repositories/sample_profile.ray';
+part 'src/repositories/script.ray';
+part 'src/repositories/settings.ray';
+part 'src/repositories/single_target_cache.ray';
+part 'src/repositories/strongly_reachable_instances.ray';
+part 'src/repositories/subtype_test_cache.ray';
+part 'src/repositories/target.ray';
+part 'src/repositories/timeline.ray';
+part 'src/repositories/type_arguments.ray';
+part 'src/repositories/unlinked_call.ray';
+part 'src/repositories/vm.ray';

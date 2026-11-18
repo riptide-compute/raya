@@ -61,5 +61,5 @@ static synthetic method _#HInvalidChild#new#tearOff<CHILD extends self::HBase<se
 
 
 Extra constant evaluation status:
-Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48148.dart:5:16 -> InstanceConstant(const HBaseComposite<HKindInvalid, HBase<HKindInvalid>>{HBaseComposite.children: const <HBase<HKindInvalid>>[const HBaseLeaf<HKindInvalid>{HBaseLeaf.data: 0}, const HBaseChild<HKindInvalid, HBaseLeaf<HKindInvalid>>{HBaseChild.child: const HBaseLeaf<HKindInvalid>{HBaseLeaf.data: 0}}, const HBaseError<HKindInvalid>{HBaseError.errorMessage: "error message"}]})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///issue48148.ray:5:16 -> InstanceConstant(const HBaseComposite<HKindInvalid, HBase<HKindInvalid>>{HBaseComposite.children: const <HBase<HKindInvalid>>[const HBaseLeaf<HKindInvalid>{HBaseLeaf.data: 0}, const HBaseChild<HKindInvalid, HBaseLeaf<HKindInvalid>>{HBaseChild.child: const HBaseLeaf<HKindInvalid>{HBaseLeaf.data: 0}}, const HBaseError<HKindInvalid>{HBaseError.errorMessage: "error message"}]})
 Extra constant evaluation: evaluated: 9, effectively constant: 1

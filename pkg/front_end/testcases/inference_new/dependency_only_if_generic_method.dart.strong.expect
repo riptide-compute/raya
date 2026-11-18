@@ -2,12 +2,12 @@ library test;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/inference_new/dependency_only_if_generic_method.dart:17:5: Error: Can't infer the type of 'b': circularity found during type inference.
+// pkg/front_end/testcases/inference_new/dependency_only_if_generic_method.ray:17:5: Error: Can't infer the type of 'b': circularity found during type inference.
 // Specify the type explicitly.
 // var b = () => a.f(c);
 //     ^
 //
-// pkg/front_end/testcases/inference_new/dependency_only_if_generic_method.dart:23:5: Error: Can't infer the type of 'd': circularity found during type inference.
+// pkg/front_end/testcases/inference_new/dependency_only_if_generic_method.ray:23:5: Error: Can't infer the type of 'd': circularity found during type inference.
 // Specify the type explicitly.
 // var d = () => a.f(e);
 //     ^

@@ -1,0 +1,15 @@
+// Copyright (c) 2013, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+library;
+
+export 'class_stub_generator.ray';
+export 'code_emitter_task.ray';
+export 'instantiation_stub_generator.ray';
+export 'interceptor_stub_generator.ray';
+export 'main_call_stub_generator.ray';
+export 'metadata_collector.ray';
+export 'native_emitter.ray';
+export 'native_generator.ray';
+export 'runtime_type_generator.ray';

@@ -1,0 +1,7 @@
+export "bar.ray";
+
+class Baz {}
+
+class Baz2 {}
+
+class Baz3 {}

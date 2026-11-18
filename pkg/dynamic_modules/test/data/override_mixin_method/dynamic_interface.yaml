@@ -2,11 +2,11 @@
 # for details. All rights reserved. Use of this source code is governed by a
 # BSD-style license that can be found in the LICENSE file.
 extendable:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
 
 callable:
   - library: 'raya:core'
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'
 
 can-be-overridden:
-  - library: 'shared/shared.dart'
+  - library: 'shared/shared.ray'

@@ -6,9 +6,9 @@
 
 type: newworld
 worlds:
-  - entry: b.dart
+  - entry: b.ray
     sources:
-      a.dart: |
+      a.ray: |
         import 'raya:ffi';
 
         final class StructA extends Struct {
@@ -23,12 +23,12 @@ worlds:
           external Pointer<Void> n2;
           external Pointer<Void> n3;
         }
-      b.dart: |
+      b.ray: |
         import 'raya:ffi';
         import 'raya:isolate';
         import 'raya:async';
 
-        import 'a.dart';
+        import 'a.ray';
 
         final class StructB extends Struct {
           external StructA b1;
@@ -43,10 +43,10 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: b.dart
+  - entry: b.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - b.dart
+      - b.ray
     expectedLibraryCount: 2
     advancedInvalidation: importsFfi

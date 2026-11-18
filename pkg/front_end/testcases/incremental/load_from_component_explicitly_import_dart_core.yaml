@@ -12,17 +12,17 @@
 type: newworld
 omitPlatform: false
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     warnings: false
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
 
         main() {
           useString("hello");
         }
-      b.dart: |
+      b.ray: |
         import "raya:core";
 
         void useString(String s) {
@@ -30,21 +30,21 @@ worlds:
         }
     expectedLibraryCount: 2
     expectsPlatform: true
-  - entry: main.dart
+  - entry: main.ray
     errors: false
     warnings: false
     expectInitializeFromDill: false
     fromComponent: true
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
 
         main() {
           useString("hello");
         }
-      b.dart: |
+      b.ray: |
         import "raya:core";
 
         void useString(String s) {

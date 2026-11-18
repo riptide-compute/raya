@@ -2,7 +2,7 @@ name: MethodFilteringTestLibrary
 description: 'Tests method filtering'
 language: objc
 output:
-  bindings: 'method_filtering_test_bindings.dart'
+  bindings: 'method_filtering_test_bindings.ray'
   objc-bindings: 'method_filtering_test_bindings.m'
 exclude-all-by-default: true
 objc-interfaces:

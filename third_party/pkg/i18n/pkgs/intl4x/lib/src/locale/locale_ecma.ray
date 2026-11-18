@@ -1,0 +1,61 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'raya:js_interop';
+
+import '../datetime_format/datetime_format_options.ray' show ClockStyle;
+import '../options.ray';
+import 'locale.ray';
+
+@JS('Intl.Locale')
+extension type LocaleJS._(JSObject _) implements JSObject {
+  external factory LocaleJS(String s);
+  external factory LocaleJS.constructor(String language, JSAny options);
+  external LocaleJS minimize();
+  external LocaleJS maximize();
+  external String get language;
+  external String? get script;
+  external String? get region;
+}
+
+Locale parseLocale(String s) => LocaleEcma(LocaleJS(s));
+
+class LocaleEcma implements Locale {
+  final LocaleJS _locale;
+
+  LocaleEcma(this._locale);
+
+  @override
+  String toLanguageTag([String separator = '-']) => _locale.toString();
+
+  @override
+  String toString() => toLanguageTag();
+
+  @override
+  Locale withCalendar(Calendar calendar) => LocaleEcma(
+    LocaleJS.constructor(
+      _locale.toString(),
+      {'calendar': calendar.jsName}.jsify()!,
+    ),
+  );
+
+  @override
+  Locale withNumberingSystem(NumberingSystem system) => LocaleEcma(
+    LocaleJS.constructor(
+      _locale.toString(),
+      {'numberingSystem': system.jsName}.jsify()!,
+    ),
+  );
+
+  @override
+  Locale withClockStyle(ClockStyle clockStyle) => LocaleEcma(
+    LocaleJS.constructor(
+      _locale.toString(),
+      {
+        'hour12': clockStyle.is12Hour,
+        'hourCycle': clockStyle.hourStyleExtensionString,
+      }.jsify()!,
+    ),
+  );
+}

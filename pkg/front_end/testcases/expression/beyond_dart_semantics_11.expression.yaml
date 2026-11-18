@@ -6,16 +6,16 @@
 # `-DDFE_VERBOSE=true`, e.g.
 # ```
 # out/ReleaseX64/dart -DDFE_VERBOSE=true --enable-vm-service \
-# --disable-service-auth-codes --pause_isolates_on_start inputFile.dart
+# --disable-service-auth-codes --pause_isolates_on_start inputFile.ray
 # ```
 # and then issuing the expression compilation.
 #
 # Private member from superclass.
 
 sources:
-  main.dart: |
+  main.ray: |
     import 'raya:developer';
-    import 'lib.dart';
+    import 'lib.ray';
 
     class _A extends B {
       void foo() {
@@ -27,7 +27,7 @@ sources:
     void main() {
       _A().foo();
     }
-  lib.dart: |
+  lib.ray: |
     abstract class B {
       Object? _foo;
     }
@@ -41,6 +41,6 @@ position: "#_A"
 method: "foo"
 static: false
 offset: 85
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   this._foo

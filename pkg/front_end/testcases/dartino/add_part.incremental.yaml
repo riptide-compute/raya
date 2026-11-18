@@ -8,12 +8,12 @@ main.dart.patch: |
 
   <<<< "Hello, World!"
   ==== "Hello, World!"
-  part 'part.dart';
+  part 'part.ray';
   >>>>
 
   main() {
     print('Hello, World!');
   }
 
-part.dart: |
+part.ray: |
   part of test.main;

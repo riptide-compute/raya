@@ -4,15 +4,15 @@
 
 # Run
 #
-#     dart pkg/front_end/tool/generate_messages.dart
+#     dart pkg/front_end/tool/generate_messages.ray
 #
 # to regenerate messages after having edited this file.
 #
 # If entries with 'analyzerCode', 'sharedName', or 'index' have been changed,
 # run both
 #
-#     dart pkg/front_end/tool/generate_messages.dart
-#     dart pkg/analyzer/tool/messages/generate.dart
+#     dart pkg/front_end/tool/generate_messages.ray
+#     dart pkg/analyzer/tool/messages/generate.ray
 #
 # to regenerate analyzer messages.
 
@@ -458,10 +458,10 @@ constEvalDeferredLibrary:
     Try moving the constant from the deferred library, or removing 'deferred'
     from the import.
   script:
-    main.dart: |
-      import "lib.dart" deferred as foo;
+    main.ray: |
+      import "lib.ray" deferred as foo;
       void bar() => const [foo.c];
-    lib.dart: |
+    lib.ray: |
       const c = const C();
       class C {
         const C();
@@ -1389,7 +1389,7 @@ unexpectedToken:
     Token lexeme: The token that was found.
   problemMessage: "Unexpected token '#lexeme'."
   script:
-    - "import 'b.dart' d as b;"
+    - "import 'b.ray' d as b;"
   exampleAllowOtherCodes: true
 
 unmatchedToken:
@@ -1965,12 +1965,12 @@ loadLibraryTakesNoArguments:
   parameters: none
   problemMessage: "'loadLibrary' takes no arguments."
   script:
-    main.dart: |
-      import "lib.dart" deferred as lib;
+    main.ray: |
+      import "lib.ray" deferred as lib;
       void main() {
         lib.loadLibrary(10);
       }
-    lib.dart: ""
+    lib.ray: ""
 
 typeArgumentMismatch:
   parameters:
@@ -1986,13 +1986,13 @@ notAType:
     Name name: The invalid type name.
   problemMessage: "'#name' isn't a type."
   script:
-    main.dart: |
-      import 'lib.dart' as prefix;
+    main.ray: |
+      import 'lib.ray' as prefix;
 
       void foo() {
         prefix.NonExisting? e;
       }
-    lib.dart: ""
+    lib.ray: ""
 
 notATypeContext:
   parameters: none
@@ -2291,12 +2291,12 @@ deferredTypeAnnotation:
   problemMessage: "The type '#type' is deferred loaded via prefix '#prefix' and can't be used as a type annotation."
   correctionMessage: "Try removing 'deferred' from the import of '#prefix' or use a supertype of '#type' that isn't deferred."
   script:
-    main.dart: |
-      import 'lib.dart' deferred as lib;
+    main.ray: |
+      import 'lib.ray' deferred as lib;
       void foo(Object x) {
         x as lib.C;
       }
-    lib.dart: |
+    lib.ray: |
       class C {}
 
 duplicatedExport:
@@ -2306,9 +2306,9 @@ duplicatedExport:
     Uri uri2: The second URI the name is exported from.
   problemMessage: "'#name' is exported from both '#uri' and '#uri2'."
   script:
-    lib1.dart: "class A {}"
-    lib2.dart: "class A {}"
-    main.dart: "export 'lib1.dart'; export 'lib2.dart';"
+    lib1.ray: "class A {}"
+    lib2.ray: "class A {}"
+    main.ray: "export 'lib1.ray'; export 'lib2.ray';"
 
 duplicatedImport:
   parameters:
@@ -2317,9 +2317,9 @@ duplicatedImport:
     Uri uri2: The second URI the name is imported from.
   problemMessage: "'#name' is imported from both '#uri' and '#uri2'."
   script:
-    lib1.dart: "class A {}"
-    lib2.dart: "class A {}"
-    main.dart: "import 'lib1.dart'; import 'lib2.dart'; A a;"
+    lib1.ray: "class A {}"
+    lib2.ray: "class A {}"
+    main.ray: "import 'lib1.ray'; import 'lib2.ray'; A a;"
 
 cyclicClassHierarchy:
   parameters:
@@ -3000,7 +3000,7 @@ partOfSelf:
   parameters: none
   problemMessage: "A file can't be a part of itself."
   script:
-    main.dart: "part 'main.dart';"
+    main.ray: "part 'main.ray';"
 
 typeParameterDuplicatedName:
   parameters: none
@@ -3107,24 +3107,24 @@ nonPartOfDirectiveInPart:
   problemMessage: "The part-of directive must be the only directive in a part."
   correctionMessage: "Try removing the other directives, or moving them to the library for which this is a part."
   script:
-    - "part of l; part 'f.dart';"
+    - "part of l; part 'f.ray';"
 
 partTwice:
   parameters:
     Uri uri: The URI that is used as a part more than once.
   problemMessage: "Can't use '#uri' as a part more than once."
   script:
-    part.dart: "part of 'main.dart';"
-    main.dart: "part 'part.dart'; part 'part.dart';"
+    part.ray: "part of 'main.ray';"
+    main.ray: "part 'part.ray'; part 'part.ray';"
 
 partOfTwoLibraries:
   parameters: none
   problemMessage: "A file can't be part of more than one library."
   correctionMessage: "Try moving the shared declarations into the libraries, or into a new library."
   script:
-    main.dart: "library lib; import 'lib.dart'; part 'part.dart';"
-    lib.dart: "library lib; part 'part.dart';"
-    part.dart: "part of lib;"
+    main.ray: "library lib; import 'lib.ray'; part 'part.ray';"
+    lib.ray: "library lib; part 'part.ray';"
+    part.ray: "part of lib;"
 
 partOfTwoLibrariesContext:
   parameters: none
@@ -3160,8 +3160,8 @@ missingPartOf:
     Uri uri: The URI of the erroneous part.
   problemMessage: "Can't use '#uri' as a part, because it has no 'part of' declaration."
   script:
-    part.dart: ""
-    main.dart: "part 'part.dart';"
+    part.ray: ""
+    main.ray: "part 'part.ray';"
 
 partOfInLibrary:
   parameters:
@@ -3169,32 +3169,32 @@ partOfInLibrary:
   problemMessage: "Can't import '#uri', because it has a 'part of' declaration."
   correctionMessage: "Try removing the 'part of' declaration, or using '#uri' as a part."
   script:
-    main.dart: |
-      import "part.dart";
-      import "lib.dart";
+    main.ray: |
+      import "part.ray";
+      import "lib.ray";
       main() {}
 
-    part.dart: |
-      part of "lib.dart";
+    part.ray: |
+      part of "lib.ray";
 
-    lib.dart: |
-      part "part.dart";
+    lib.ray: |
+      part "part.ray";
 
 partInPart:
   parameters: none
   problemMessage: "A file that's a part of a library can't have parts itself."
   correctionMessage: "Try moving the 'part' declaration to the containing library."
   script:
-    main.dart: |
-      part "part.dart";
+    main.ray: |
+      part "part.ray";
       main() {}
 
-    part.dart: |
-      part of "main.dart";
-      part "part_part.dart";
+    part.ray: |
+      part of "main.ray";
+      part "part_part.ray";
 
-    part_part.dart: |
-      part of "part.dart";
+    part_part.ray: |
+      part of "part.ray";
 
 partInPartLibraryContext:
   parameters: none
@@ -3211,16 +3211,16 @@ partExport:
   parameters: none
   problemMessage: "Can't export this file because it contains a 'part of' declaration."
   script:
-    main.dart: |
-      export "part.dart";
-      import "lib.dart";
+    main.ray: |
+      export "part.ray";
+      import "lib.ray";
       main() {}
 
-    part.dart: |
-      part of "lib.dart";
+    part.ray: |
+      part of "lib.ray";
 
-    lib.dart: |
-      part "part.dart";
+    lib.ray: |
+      part "part.ray";
 
 partExportContext:
   parameters: none
@@ -3238,11 +3238,11 @@ deferredPrefixDuplicated:
     Name prefixName: The prefix used to import the deferred library.
   problemMessage: "Can't use the name '#prefixName' for a deferred library, as the name is used elsewhere."
   script:
-    main.dart: |
-      import 'lib1.dart' deferred as foo;
-      import 'lib2.dart' as foo;
-    lib1.dart: ""
-    lib2.dart: ""
+    main.ray: |
+      import 'lib1.ray' deferred as foo;
+      import 'lib2.ray' as foo;
+    lib1.ray: ""
+    lib2.ray: ""
 
 deferredPrefixDuplicatedCause:
   parameters:
@@ -3275,23 +3275,23 @@ duplicatedDeclarationUse:
     Name name: The name of the duplicated declaration.
   problemMessage: "Can't use '#name' because it is declared more than once."
   script:
-    - main.dart: |
+    - main.ray: |
         // This test can't pass as tests must produce only one error message.
         class C {} // First declaration (related information points here).
         class C {} // Duplicated declaration (error here).
         main() {
           new C(); // Use of duplicated declaration.
         }
-    - main.dart: |
-        import 'lib1.dart';
-        import 'lib2.dart';
+    - main.ray: |
+        import 'lib1.ray';
+        import 'lib2.ray';
 
         main() {
           new C(); // Use of duplicated declaration.
         }
-      lib1.dart: |
+      lib1.ray: |
         class C {}
-      lib2.dart: |
+      lib2.ray: |
         class C {}
 
 duplicatedNamedArgument:
@@ -3443,10 +3443,10 @@ partOfLibraryNameMismatch:
     Name partOfName: The name in the `part of` directive.
   problemMessage: "Using '#uri' as part of '#libraryName' but its 'part of' declaration says '#partOfName'."
   script:
-    main.dart: |
+    main.ray: |
       library foo;
-      part 'lib.dart';
-    lib.dart: |
+      part 'lib.ray';
+    lib.ray: |
       part of bar;
 
 partOfUseUri:
@@ -3457,9 +3457,9 @@ partOfUseUri:
   problemMessage: "Using '#partFileUri' as part of '#libraryUri' but its 'part of' declaration says '#partOfName'."
   correctionMessage: "Try changing the 'part of' declaration to use a relative file name."
   script:
-    main.dart: |
-      part 'lib.dart';
-    lib.dart: |
+    main.ray: |
+      part 'lib.ray';
+    lib.ray: |
       part of foo;
 
 partOfUriMismatch:
@@ -3469,11 +3469,11 @@ partOfUriMismatch:
     Uri partOfUri: The URI in the `part of` directive.
   problemMessage: "Using '#partUri' as part of '#libraryUri' but its 'part of' declaration says '#partOfUri'."
   script:
-    main.dart: |
-      part 'lib.dart';
-    lib.dart: |
-      part of 'lib2.dart';
-    lib2.dart: ""
+    main.ray: |
+      part 'lib.ray';
+    lib.ray: |
+      part of 'lib2.ray';
+    lib2.ray: ""
 
 missingMain:
   parameters: none
@@ -3853,7 +3853,7 @@ packageNotFound:
     Uri uri: The URI in which the resolution was attempted.
   problemMessage: "Couldn't resolve the package '#packageName' in '#uri'."
   script: |
-    import 'package:foo/foo.dart';
+    import 'package:foo/foo.ray';
   exampleAllowOtherCodes: true
 
 invalidPackageUri:
@@ -3886,7 +3886,7 @@ interpolationInUri:
   parameters: none
   problemMessage: "Can't use string interpolation in a URI."
   script: |
-    import 'package:/foo/$bar.dart';
+    import 'package:/foo/$bar.ray';
   exampleAllowOtherCodes: true
 
 integerLiteralIsOutOfRange:
@@ -4281,7 +4281,7 @@ initializeFromDillNotSelfContained:
     Either way, you should probably delete the file so it doesn't use unnecessary disk space.
 
   severity: WARNING
-  external: test/incremental_load_from_invalid_dill_test.dart
+  external: test/incremental_load_from_invalid_dill_test.ray
 
 initializeFromDillNotSelfContainedNoDump:
   parameters:
@@ -4292,7 +4292,7 @@ initializeFromDillNotSelfContainedNoDump:
     The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
 
   severity: WARNING
-  external: test/incremental_load_from_invalid_dill_test.dart
+  external: test/incremental_load_from_invalid_dill_test.ray
 
 initializeFromDillUnknownProblem:
   parameters:
@@ -4311,7 +4311,7 @@ initializeFromDillUnknownProblem:
     Either way, you should probably delete the file so it doesn't use unnecessary disk space.
 
   severity: WARNING
-  external: test/incremental_load_from_invalid_dill_test.dart
+  external: test/incremental_load_from_invalid_dill_test.ray
 
 initializeFromDillUnknownProblemNoDump:
   parameters:
@@ -4327,7 +4327,7 @@ initializeFromDillUnknownProblemNoDump:
     The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
 
   severity: WARNING
-  external: test/incremental_load_from_invalid_dill_test.dart
+  external: test/incremental_load_from_invalid_dill_test.ray
 
 webLiteralCannotBeRepresentedExactly:
   parameters:
@@ -4566,7 +4566,7 @@ unsupportedPlatformDartLibraryImport:
     Using stub implementations for APIs in platform-specific Dart library
     '#uri', which will throw 'UnsupportedError' if invoked.
   severity: WARNING
-  external: test/unsupported_platform_dart_library_import_test.dart
+  external: test/unsupported_platform_dart_library_import_test.ray
 
 importChainContext:
   parameters:
@@ -4597,9 +4597,9 @@ cantReadFile:
     Uri uri: The URI of the attempted read.
     String details: Details of the error.
   problemMessage: "Error when reading '#uri': #details"
-  external: test/packages_format_error_test.dart
+  external: test/packages_format_error_test.ray
   script: |
-    import "non_existing_file.dart";
+    import "non_existing_file.ray";
 
 exceptionReadingFile:
   parameters:
@@ -4611,7 +4611,7 @@ packagesFileFormat:
   parameters:
     String details: Details of the error.
   problemMessage: "Problem in packages configuration file: #details"
-  external: test/packages_format_error_test.dart
+  external: test/packages_format_error_test.ray
 
 incompatibleRedirecteeFunctionType:
   parameters:
@@ -4803,11 +4803,11 @@ genericFunctionTypeAsTypeArgumentThroughTypedef:
   problemMessage: "Generic function type '#genericFunctionType' used as a type argument through typedef '#aliasType'."
   correctionMessage: "Try providing a non-generic function type explicitly."
   script:
-    main.dart: |
+    main.ray: |
       // @dart=2.12
-      import 'lib.dart';
+      import 'lib.ray';
       test(T3 t3a) {}
-    lib.dart: |
+    lib.ray: |
       typedef T3 = List<void Function<T>(T)>;
 
 # These two message templates are used for constructing supplemental text
@@ -4817,7 +4817,7 @@ typeOrigin:
     Name name: The name whose origin is being explained.
     Uri uri: The URI of the name's origin.
   problemMessage: "'#name' is from '#uri'."
-  external: test/type_labeler_test.dart
+  external: test/type_labeler_test.ray
 
 typeOriginWithFileUri:
   parameters:
@@ -4825,22 +4825,22 @@ typeOriginWithFileUri:
     Uri importUri: The import URI of the name's origin.
     Uri fileUri: The file URI of the name's origin.
   problemMessage: "'#name' is from '#importUri' ('#fileUri')."
-  external: test/type_labeler_test.dart
+  external: test/type_labeler_test.ray
 
 objectExtends:
   parameters: none
   problemMessage: "The class 'Object' can't have a superclass."
-  external: test/object_supertype_test.dart
+  external: test/object_supertype_test.ray
 
 objectImplements:
   parameters: none
   problemMessage: "The class 'Object' can't implement anything."
-  external: test/object_supertype_test.dart
+  external: test/object_supertype_test.ray
 
 objectMixesIn:
   parameters: none
   problemMessage: "The class 'Object' can't use mixins."
-  external: test/object_supertype_test.dart
+  external: test/object_supertype_test.ray
 
 instanceAndSynthesizedStaticConflict:
   parameters:
@@ -4857,32 +4857,32 @@ ffiAbiSpecificIntegerInvalid:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Classes extending 'AbiSpecificInteger' must have exactly one const constructor, no other members, and no type arguments."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiAbiSpecificIntegerMappingInvalid:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Classes extending 'AbiSpecificInteger' must have exactly one 'AbiSpecificIntegerMapping' annotation specifying the mapping from ABI to a NativeType integer with a fixed size."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiAddressPosition:
   # Used by raya:ffi
   parameters: none
   problemMessage: "The '.address' expression can only be used as argument to a leaf native external call."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiAddressReceiver:
   # Used by raya:ffi
   parameters: none
   problemMessage: "The receiver of '.address' must be a concrete 'TypedData', a concrete 'TypedData' '[]', an 'Array', an 'Array' '[]', a Struct field, or a Union field."
   correctionMessage: "Change the receiver of '.address' to one of the allowed kinds."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiCreateOfStructOrUnion:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Subclasses of 'Struct' and 'Union' are backed by native memory, and can't be instantiated by a generative constructor. Try allocating it via allocation, or load from a 'Pointer'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiTypeMismatch:
   # Used by raya:ffi
@@ -4891,7 +4891,7 @@ ffiTypeMismatch:
     Type expectedType: The expected type.
     Type nativeType: The corresponding native type.
   problemMessage: "Expected type '#actualType' to be '#expectedType', which is the Dart type corresponding to '#nativeType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiEmptyStruct:
   # Used by raya:ffi
@@ -4899,35 +4899,35 @@ ffiEmptyStruct:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
   problemMessage: "#superclass '#name' is empty. Empty structs and unions are undefined behavior."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiTypeInvalid:
   # Used by raya:ffi
   parameters:
     Type type: The invalid type.
   problemMessage: "Expected type '#type' to be a valid and instantiated subtype of 'NativeType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiFieldNull:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
   problemMessage: "Field '#fieldName' cannot be nullable or have type 'Null', it must be `int`, `double`, `Pointer`, or a subtype of `Struct` or `Union`."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiFieldAnnotation:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
   problemMessage: "Field '#fieldName' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiFieldNoAnnotation:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
   problemMessage: "Field '#fieldName' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Dart and native code."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiFieldCyclic:
   # Used by raya:ffi
@@ -4938,21 +4938,21 @@ ffiFieldCyclic:
   problemMessage: |
     #superclass '#name' contains itself. Cycle elements:
     #cycleElements
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNotStatic:
   # Used by raya:ffi
   parameters:
     Name name: The name of the problematic element.
   problemMessage: "#name expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExpressionEvaluationNotSupported:
   # Used by raya:ffi
   parameters:
     String operation: The unsupported operation name.
   problemMessage: "Operation '#operation' is not supported in expression evaluation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiFieldInitializer:
   # Used by raya:ffi
@@ -4960,48 +4960,48 @@ ffiFieldInitializer:
     Name fieldName: The name of the problematic field.
   problemMessage: "Field '#fieldName' is a raya:ffi Pointer to a struct field and therefore cannot be initialized before constructor execution."
   correctionMessage: "Mark the field as external to avoid having to initialize it."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExtendsOrImplementsSealedClass:
   # Used by raya:ffi
   parameters:
     Name sealedClassName: The name of the class that cannot be extended or implemented.
   problemMessage: "Class '#sealedClassName' cannot be extended or implemented."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiPackedAnnotation:
   # Used by raya:ffi
   parameters:
     Name name: The name of the problematic struct.
   problemMessage: "Struct '#name' must have at most one 'Packed' annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiPackedAnnotationAlignment:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Only packing to 1, 2, 4, 8, and 16 bytes is supported."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiSizeAnnotation:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the problematic field.
   problemMessage: "Field '#fieldName' must have exactly one 'Array' annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiSizeAnnotationDimensions:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the problematic field.
   problemMessage: "Field '#fieldName' must have an 'Array' annotation that matches the dimensions."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiVariableLengthArrayNotLast:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Variable length 'Array's must only occur as the last field of Structs."
   correctionMessage: "Try adjusting the arguments in the 'Array' annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiStructGeneric:
   # Used by raya:ffi
@@ -5009,7 +5009,7 @@ ffiStructGeneric:
     String superclass: The superclass name.
     Name name: The name of the problematic struct.
   problemMessage: "#superclass '#name' should not be generic."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiCompoundImplementsFinalizable:
   # Used by raya:ffi
@@ -5018,7 +5018,7 @@ ffiCompoundImplementsFinalizable:
     Name name: The name of the problematic struct.
   problemMessage: "#superclass '#name' can't implement Finalizable."
   correctionMessage: "Try removing the implements clause from '#name'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDartTypeMismatch:
   # Used by raya:ffi
@@ -5026,107 +5026,107 @@ ffiDartTypeMismatch:
     Type actualType: The actual return type.
     Type expectedType: The expected return type.
   problemMessage: "Expected '#actualType' to be a subtype of '#expectedType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDeeplyImmutableClassesMustBeFinalOrSealed:
   # Used by raya:ffi
   parameters: none
   problemMessage: 'Deeply immutable classes must be final or sealed.'
   correctionMessage: 'Try marking this class as final or sealed.'
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDeeplyImmutableFieldsMustBeDeeplyImmutable:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Deeply immutable classes must only have deeply immutable instance fields. Deeply immutable types include 'int', 'double', 'bool', 'String', 'Pointer', 'Float32x4', 'Float64x2', 'Int32x4', function types and classes annotated with `@pragma('vm:deeply-immutable')`."
   correctionMessage: 'Try changing the type of this field to a deeply immutable type or mark the type of this field as deeply immutable.'
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDeeplyImmutableFieldsModifiers:
   # Used by raya:ffi
   parameters: none
   problemMessage: 'Deeply immutable classes must only have final non-late instance fields.'
   correctionMessage: "Add the 'final' modifier to this field, and remove 'late' modifier from this field."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiVmSharedFieldsModifiers:
   # Used by raya:ffi
   parameters: none
   problemMessage: 'Shared fields must be final non-late.'
   correctionMessage: "Add the 'final' modifier to this field, and remove 'late' modifier from this field."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDeeplyImmutableSubtypesMustBeDeeplyImmutable:
   # Used by raya:ffi
   parameters: none
   problemMessage: 'Subtypes of deeply immutable classes must be deeply immutable.'
   correctionMessage: "Try marking this class deeply immutable by adding `@pragma('vm:deeply-immutable')`."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDeeplyImmutableSupertypeMustBeDeeplyImmutable:
   # Used by raya:ffi
   parameters: none
   problemMessage: 'The super type of deeply immutable classes must be deeply immutable.'
   correctionMessage: "Try marking the super class deeply immutable by adding `@pragma('vm:deeply-immutable')`."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiDefaultAssetDuplicate:
   # Used by raya:ffi
   parameters: none
   problemMessage: "There may be at most one @DefaultAsset annotation on a library."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExpectedExceptionalReturn:
   # Used by raya:ffi
   parameters:
     Type returnType: The return type of the native callback.
   problemMessage: "Expected an exceptional return value for a native callback returning '#returnType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExpectedNoExceptionalReturn:
   # Used by raya:ffi
   parameters:
     Type returnType: The return type of the native callback.
   problemMessage: "Exceptional return value cannot be provided for a native callback returning '#returnType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExpectedConstant:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Exceptional return value must be a constant."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExceptionalReturnNull:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Exceptional return value must not be null."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeCallableListenerReturnVoid:
   # Used by raya:ffi
   parameters:
     Type returnType: The return type of the function passed to `NativeCallable.listener`.
   problemMessage: "The return type of the function passed to NativeCallable.listener must be void rather than '#returnType'."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiExpectedConstantArg:
   # Used by raya:ffi
   parameters:
     Name name: The name of the non-constant argument.
   problemMessage: "Argument '#name' must be a constant."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiLeafCallMustNotTakeHandle:
   # Used by raya:ffi
   parameters: none
   problemMessage: "FFI leaf call must not have Handle argument types."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiLeafCallMustNotReturnHandle:
   # Used by raya:ffi
   parameters: none
   problemMessage: "FFI leaf call must not have Handle return type."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeUnexpectedNumberOfParametersWithReceiver:
   # Used by raya:ffi
@@ -5134,7 +5134,7 @@ ffiNativeUnexpectedNumberOfParametersWithReceiver:
     int expectedCount: The expected number of parameters.
     int actualCount: The actual number of parameters.
   problemMessage: "Unexpected number of Native annotation parameters. Expected #expectedCount but has #actualCount. Native instance method annotation must have receiver as first argument."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeUnexpectedNumberOfParameters:
   # Used by raya:ffi
@@ -5142,55 +5142,55 @@ ffiNativeUnexpectedNumberOfParameters:
     int expectedCount: The expected number of parameters.
     int actualCount: The actual number of parameters.
   problemMessage: "Unexpected number of Native annotation parameters. Expected #expectedCount but has #actualCount."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeOnlyNativeFieldWrapperClassCanBePointer:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Only classes extending NativeFieldWrapperClass1 can be passed as Pointer."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeMustBeExternal:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Native functions and fields must be marked external."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeDuplicateAnnotations:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Native functions and fields must not have more than @Native annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeFieldMustBeStatic:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Native fields must be static."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeFieldMissingType:
   # Used by raya:ffi
   parameters: none
   problemMessage: "The native type of this field could not be inferred and must be specified in the annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeFieldType:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Unsupported type for native fields. Native fields only support pointers, compounds and numeric types."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiNativeFunctionMissingType:
   # Used by raya:ffi
   parameters: none
   problemMessage: "The native type of this function couldn't be inferred so it must be specified in the annotation."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 ffiAddressOfMustBeNative:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Argument to 'Native.addressOf' must be annotated with @Native."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 spreadTypeMismatch:
   parameters:
@@ -5213,14 +5213,14 @@ cantHaveNamedParameters:
   parameters:
     Name name: The name of the entity that can't have named parameters.
   problemMessage: "'#name' can't be declared with named parameters."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 cantHaveOptionalParameters:
   # Used by raya:ffi
   parameters:
     Name name: The name of the entity that can't have named parameters.
   problemMessage: "'#name' can't be declared with optional parameters."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 spreadElementTypeMismatch:
   parameters:
@@ -5311,13 +5311,13 @@ negativeVariableDimension:
   # Used by raya:ffi
   parameters: none
   problemMessage: "The variable dimension of a variable-length array must be non-negative."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 nonPositiveArrayDimensions:
   # Used by raya:ffi
   parameters: none
   problemMessage: "Array dimensions must be positive numbers."
-  external: test/ffi_test.dart
+  external: test/ffi_test.ray
 
 invalidTypeParameterInSupertype:
   parameters:
@@ -5434,9 +5434,9 @@ languageVersionTooHighPackage:
           }
         ]
       }
-    main.dart: |
-      import 'package:foo/lib.dart';
-    foo/lib.dart: ""
+    main.ray: |
+      import 'package:foo/lib.ray';
+    foo/lib.ray: ""
 
 languageVersionTooLowExplicit:
   parameters:
@@ -5469,17 +5469,17 @@ languageVersionTooLowPackage:
           }
         ]
       }
-    main.dart: |
-      import 'package:foo/lib.dart';
-    foo/lib.dart: ""
+    main.ray: |
+      import 'package:foo/lib.ray';
+    foo/lib.ray: ""
 
 languageVersionInvalidInDotPackages:
   parameters: none
   problemMessage: "The language version is not specified correctly in the packages file."
   exampleAllowOtherCodes: true
   script:
-    main.dart: "import 'package:foo/foo.dart';"
-    lib/foo.dart: "// blah blah blah"
+    main.ray: "import 'package:foo/foo.ray';"
+    lib/foo.ray: "// blah blah blah"
     .dart_tool/package_config.json: |
       {
           "configVersion": 2,
@@ -5496,12 +5496,12 @@ languageVersionMismatchInPart:
   parameters: none
   problemMessage: "The language version override has to be the same in the library and its part(s)."
   script:
-    main.dart: |
+    main.ray: |
       // @dart = 2.13
-      part 'part.dart';
-    part.dart: |
+      part 'part.ray';
+    part.ray: |
       // @dart = 2.12
-      part of 'main.dart';
+      part of 'main.ray';
 
 languageVersionMismatchInPatch:
   parameters: none
@@ -5567,8 +5567,8 @@ deferredExtensionImport:
   problemMessage: "Extension '#extensionName' cannot be imported through a deferred import."
   correctionMessage: "Try adding the `hide #extensionName` to the import."
   script:
-    main.dart: "import 'lib.dart' deferred as prefix;"
-    lib.dart: "extension Extension on void {}"
+    main.ray: "import 'lib.ray' deferred as prefix;"
+    lib.ray: "extension Extension on void {}"
 
 variableCouldBeNullDueToWrite:
   parameters:
@@ -5922,9 +5922,9 @@ experimentOptOutImplicit:
           }
         ]
       }
-    main.dart: |
-      import 'package:foo/lib.dart';
-    foo/lib.dart: |
+    main.ray: |
+      import 'package:foo/lib.ray';
+    foo/lib.ray: |
       class Foo {}
       bar() {
         var baz = Foo.new;
@@ -6416,9 +6416,9 @@ mainNotFunctionDeclarationExported:
   problemMessage: "The exported 'main' declaration must be a function declaration."
   exampleAllowOtherCodes: true
   script:
-    main.dart:
-      export 'lib.dart';
-    lib.dart:
+    main.ray:
+      export 'lib.ray';
+    lib.ray:
       var main;
 
 mainTooManyRequiredParameters:
@@ -6432,9 +6432,9 @@ mainTooManyRequiredParametersExported:
   problemMessage: "The exported 'main' method must have at most 2 required parameters."
   exampleAllowOtherCodes: true
   script:
-    main.dart:
-      export 'lib.dart';
-    lib.dart:
+    main.ray:
+      export 'lib.ray';
+    lib.ray:
       main(a, b, c) {}
 
 mainRequiredNamedParameters:
@@ -6448,9 +6448,9 @@ mainRequiredNamedParametersExported:
   problemMessage: "The exported 'main' method cannot have required named parameters."
   exampleAllowOtherCodes: true
   script:
-    main.dart:
-      export 'lib.dart';
-    lib.dart:
+    main.ray:
+      export 'lib.ray';
+    lib.ray:
       main({required a}) {}
 
 mainWrongParameterType:
@@ -6468,9 +6468,9 @@ mainWrongParameterTypeExported:
   problemMessage: "The type '#actualType' of the first parameter of the exported 'main' method is not a supertype of '#expectedType'."
   exampleAllowOtherCodes: true
   script:
-    main.dart:
-      export 'lib.dart';
-    lib.dart:
+    main.ray:
+      export 'lib.ray';
+    lib.ray:
       main(Set<String> args) {}
 
 exportedMain:
@@ -6483,7 +6483,7 @@ unsupportedDartExt:
   problemMessage: "Dart native extensions are no longer supported."
   correctionMessage: "Migrate to using FFI instead (https://dart.dev/guides/libraries/c-interop)"
   script: |
-    import 'dart-ext:foo.dart';
+    import 'dart-ext:foo.ray';
 
 instantiationNonGenericFunctionType:
   parameters:
@@ -6902,10 +6902,10 @@ sealedClassSubtypeOutsideOfLibrary:
     Name sealedClassName: The name of the sealed class.
   problemMessage: "The class '#sealedClassName' can't be extended, implemented, or mixed in outside of its library because it's a sealed class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       class B extends A {}
-    lib.dart:
+    lib.ray:
       sealed class A {}
 
 cantUseClassAsMixin:
@@ -6913,10 +6913,10 @@ cantUseClassAsMixin:
     Name className: The name of the class that can't be used as a mixin.
   problemMessage: "The class '#className' can't be used as a mixin because it isn't a mixin class nor a mixin."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       class B with A {}
-    lib.dart:
+    lib.ray:
       class A {}
 
 baseClassImplementedOutsideOfLibrary:
@@ -6924,10 +6924,10 @@ baseClassImplementedOutsideOfLibrary:
     Name typeName: The name of the class that can't be implemented outside of its library.
   problemMessage: "The class '#typeName' can't be implemented outside of its library because it's a base class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       base class B implements A {}
-    lib.dart:
+    lib.ray:
       base class A {}
 
 baseOrFinalClassImplementedOutsideOfLibraryCause:
@@ -6942,10 +6942,10 @@ baseMixinImplementedOutsideOfLibrary:
     Name typeName: The name of the mixin that can't be implemented outside of its library.
   problemMessage: "The mixin '#typeName' can't be implemented outside of its library because it's a base mixin."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       base class B implements A {}
-    lib.dart:
+    lib.ray:
       base mixin A {}
 
 interfaceClassExtendedOutsideOfLibrary:
@@ -6953,10 +6953,10 @@ interfaceClassExtendedOutsideOfLibrary:
     Name interfaceClassName: The name of the class that can't be extended outsibe of its library.
   problemMessage: "The class '#interfaceClassName' can't be extended outside of its library because it's an interface class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       class B extends A {}
-    lib.dart:
+    lib.ray:
       interface class A {}
 
 finalClassExtendedOutsideOfLibrary:
@@ -6964,10 +6964,10 @@ finalClassExtendedOutsideOfLibrary:
     Name className: The name of the class that can't be extended outside its library.
   problemMessage: "The class '#className' can't be extended outside of its library because it's a final class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       final class B extends A {}
-    lib.dart:
+    lib.ray:
       final class A {}
 
 finalClassImplementedOutsideOfLibrary:
@@ -6975,10 +6975,10 @@ finalClassImplementedOutsideOfLibrary:
     Name className: The name of the class that can't be implemented outside of its library.
   problemMessage: "The class '#className' can't be implemented outside of its library because it's a final class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       final class B implements A {}
-    lib.dart:
+    lib.ray:
       final class A {}
 
 finalClassUsedAsMixinConstraintOutsideOfLibrary:
@@ -6986,10 +6986,10 @@ finalClassUsedAsMixinConstraintOutsideOfLibrary:
     Name className: The name of the class that can't be used as a mixin superclass constraint outside of its library.
   problemMessage: "The class '#className' can't be used as a mixin superclass constraint outside of its library because it's a final class."
   script:
-    main.dart:
-      import 'lib.dart';
+    main.ray:
+      import 'lib.ray';
       base mixin B on A {}
-    lib.dart:
+    lib.ray:
       final class A {}
 
 subtypeOfBaseIsNotBaseFinalOrSealed:
@@ -7376,11 +7376,11 @@ scriptTagInPartFile:
   problemMessage: "A part file cannot have script tag."
   correctionMessage: "Try removing the script tag or the 'part of' directive."
   script:
-    main.dart: |
-      part 'part.dart';
-    part.dart: |
+    main.ray: |
+      part 'part.ray';
+    part.ray: |
       #!dart
-      part of 'main.dart';
+      part of 'main.ray';
 
 nonCovariantTypeParameterInRepresentationType:
   parameters: none
@@ -7581,10 +7581,10 @@ classImplementsDeferredClass:
   problemMessage: "Classes and mixins can't implement deferred classes."
   correctionMessage: Try specifying a different interface, removing the class from the list, or changing the import to not be deferred.
   script:
-    main.dart: |
-      import 'lib.dart' deferred as d;
+    main.ray: |
+      import 'lib.ray' deferred as d;
       class B implements d.A {}
-    lib.dart: |
+    lib.ray: |
       class A {}
 
 mixinDeferredMixin:
@@ -7592,10 +7592,10 @@ mixinDeferredMixin:
   problemMessage: "Classes can't mix in deferred mixins."
   correctionMessage: Try changing the import to not be deferred.
   script:
-    main.dart: |
-      import 'lib.dart' deferred as d;
+    main.ray: |
+      import 'lib.ray' deferred as d;
       class B with d.A {}
-    lib.dart: |
+    lib.ray: |
       mixin A {}
 
 mixinSuperClassConstraintDeferredClass:
@@ -7603,10 +7603,10 @@ mixinSuperClassConstraintDeferredClass:
   problemMessage: "Deferred classes can't be used as superclass constraints."
   correctionMessage: Try changing the import to not be deferred.
   script:
-    main.dart: |
-      import 'lib.dart' deferred as d;
+    main.ray: |
+      import 'lib.ray' deferred as d;
       mixin B on d.A {}
-    lib.dart: |
+    lib.ray: |
       class A {}
 
 extendsDeferredClass:
@@ -7614,10 +7614,10 @@ extendsDeferredClass:
   problemMessage: "Classes can't extend deferred classes."
   correctionMessage: Try specifying a different superclass, or removing the extends clause.
   script:
-    main.dart: |
-      import 'lib.dart' deferred as d;
+    main.ray: |
+      import 'lib.ray' deferred as d;
       class B extends d.A {}
-    lib.dart: |
+    lib.ray: |
       class A {}
 
 extensionTypeImplementsDeferred:
@@ -7625,10 +7625,10 @@ extensionTypeImplementsDeferred:
   problemMessage: "Extension types can't implement deferred types."
   correctionMessage: Try specifying a different type, removing the type from the list, or changing the import to not be deferred.
   script:
-    main.dart: |
-      import 'lib.dart' deferred as d;
+    main.ray: |
+      import 'lib.ray' deferred as d;
       extension type ET(d.A id) implements d.A {}
-    lib.dart: |
+    lib.ray: |
       class A {}
   exampleAllowOtherCodes: true
 
@@ -7738,10 +7738,10 @@ partOfName:
   correctionMessage: "Try using 'part of' with a URI instead."
   experiments: enhanced-parts
   script:
-    main.dart: |
+    main.ray: |
       library lib;
-      part 'lib.dart';
-    lib.dart: |
+      part 'lib.ray';
+    lib.ray: |
       part of lib;
 
 partWithLibraryDirective:
@@ -7749,12 +7749,12 @@ partWithLibraryDirective:
   problemMessage: "A part cannot have a library directive."
   correctionMessage: "Try removing the library directive."
   script:
-    main.dart: |
+    main.ray: |
       library lib;
-      part 'lib.dart';
-    lib.dart: |
+      part 'lib.ray';
+    lib.ray: |
       library;
-      part of 'main.dart';
+      part of 'main.ray';
 
 fieldInitializedPrimaryConstructorDuplicateContext:
   parameters: none

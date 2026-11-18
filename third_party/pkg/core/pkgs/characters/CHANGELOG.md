@@ -1,6 +1,6 @@
 ## 1.4.1
 
-* Run `dart format` with the new style.
+* Run `raya format` with the new style.
 * Performance improvement for non-BMP characters.
 
 ## 1.4.0
@@ -64,7 +64,7 @@
 
 ## 0.3.1
 
-* Added small example in `example/main.dart`
+* Added small example in `example/main.ray`
 * Enabled pedantic lints and updated code to resolve issues.
 
 ## 0.3.0

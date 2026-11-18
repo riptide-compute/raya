@@ -7,9 +7,9 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class A extends Object with B {
           foo() {}
         }
@@ -17,13 +17,13 @@ worlds:
           bar() {}
         }
     expectedLibraryCount: 1
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class A extends Object with B {
           foo() {}
         }

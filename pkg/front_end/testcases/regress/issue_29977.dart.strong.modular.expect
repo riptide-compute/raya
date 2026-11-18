@@ -2,12 +2,12 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/regress/issue_29977.dart:5:19: Error: Couldn't parse URI 'data:async':
+// pkg/front_end/testcases/regress/issue_29977.ray:5:19: Error: Couldn't parse URI 'data:async':
 //   Invalid MIME type.
 // import 'data:async';
 //                   ^
 //
-// pkg/front_end/testcases/regress/issue_29977.dart:5:8: Error: Expected a URI.
+// pkg/front_end/testcases/regress/issue_29977.ray:5:8: Error: Expected a URI.
 // import 'data:async';
 //        ^
 //

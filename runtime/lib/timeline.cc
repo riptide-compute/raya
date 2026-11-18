@@ -40,7 +40,7 @@ DEFINE_NATIVE_ENTRY(Timeline_reportTaskEvent, 0, 5) {
     return Object::null();
   }
 
-  TimelineEvent* event = Timeline::GetDartStream()->StartEvent();
+  TimelineEvent* event = Timeline::GetRayaStream()->StartEvent();
   if (event == nullptr) {
     // Stream was turned off.
     return Object::null();

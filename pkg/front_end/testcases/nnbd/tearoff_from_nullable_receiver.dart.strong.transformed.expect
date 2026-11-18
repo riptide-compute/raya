@@ -2,35 +2,35 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:14:24: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:14:24: Error: Can't tear off method 'call' from a potentially null value.
 //   functionContext(null as C?); // Error.
 //                        ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:15:32: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:15:32: Error: Can't tear off method 'call' from a potentially null value.
 //   nullableFunctionContext(null as C?); // Error.
 //                                ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:16:19: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:16:19: Error: Can't tear off method 'call' from a potentially null value.
 //   functionContext(c); // Error.
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:17:27: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:17:27: Error: Can't tear off method 'call' from a potentially null value.
 //   nullableFunctionContext(c); // Error.
 //                           ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:18:19: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:18:19: Error: Can't tear off method 'call' from a potentially null value.
 //   functionContext(t); // Error.
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:19:27: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:19:27: Error: Can't tear off method 'call' from a potentially null value.
 //   nullableFunctionContext(t); // Error.
 //                           ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:20:19: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:20:19: Error: Can't tear off method 'call' from a potentially null value.
 //   functionContext(nt); // Error.
 //                   ^
 //
-// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:21:27: Error: Can't tear off method 'call' from a potentially null value.
+// pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:21:27: Error: Can't tear off method 'call' from a potentially null value.
 //   nullableFunctionContext(nt); // Error.
 //                           ^
 //
@@ -47,28 +47,28 @@ class C extends core::Object {
 static method functionContext(() → core::int f) → dynamic {}
 static method nullableFunctionContext(() →? core::int f) → dynamic {}
 static method foo<T extends self::C?>(self::C? c, self::foo::T% t, self::foo::T? nt) → dynamic {
-  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:14:24: Error: Can't tear off method 'call' from a potentially null value.
+  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:14:24: Error: Can't tear off method 'call' from a potentially null value.
   functionContext(null as C?); // Error.
                        ^" in (null as{Unchecked} self::C?) as{TypeError} () → core::int);
-  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:15:32: Error: Can't tear off method 'call' from a potentially null value.
+  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:15:32: Error: Can't tear off method 'call' from a potentially null value.
   nullableFunctionContext(null as C?); // Error.
                                ^" in (null as{Unchecked} self::C?) as{TypeError} () →? core::int);
-  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:16:19: Error: Can't tear off method 'call' from a potentially null value.
+  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:16:19: Error: Can't tear off method 'call' from a potentially null value.
   functionContext(c); // Error.
                   ^" in c as{TypeError} () → core::int);
-  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:17:27: Error: Can't tear off method 'call' from a potentially null value.
+  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:17:27: Error: Can't tear off method 'call' from a potentially null value.
   nullableFunctionContext(c); // Error.
                           ^" in c as{TypeError} () →? core::int);
-  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:18:19: Error: Can't tear off method 'call' from a potentially null value.
+  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:18:19: Error: Can't tear off method 'call' from a potentially null value.
   functionContext(t); // Error.
                   ^" in t as{TypeError} () → core::int);
-  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:19:27: Error: Can't tear off method 'call' from a potentially null value.
+  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:19:27: Error: Can't tear off method 'call' from a potentially null value.
   nullableFunctionContext(t); // Error.
                           ^" in t as{TypeError} () →? core::int);
-  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:20:19: Error: Can't tear off method 'call' from a potentially null value.
+  self::functionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:20:19: Error: Can't tear off method 'call' from a potentially null value.
   functionContext(nt); // Error.
                   ^" in nt as{TypeError} () → core::int);
-  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.dart:21:27: Error: Can't tear off method 'call' from a potentially null value.
+  self::nullableFunctionContext(invalid-expression "pkg/front_end/testcases/nnbd/tearoff_from_nullable_receiver.ray:21:27: Error: Can't tear off method 'call' from a potentially null value.
   nullableFunctionContext(nt); // Error.
                           ^" in nt as{TypeError} () →? core::int);
 }

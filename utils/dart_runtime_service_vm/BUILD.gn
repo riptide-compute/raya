@@ -11,7 +11,7 @@ group("dart_runtime_service_vm_aot") {
 }
 
 aot_snapshot("dart_runtime_service_vm_aot_snapshot") {
-  main_dart = "../../pkg/dart_runtime_service_vm/bin/vm_service_entrypoint.dart"
+  main_dart = "../../pkg/dart_runtime_service_vm/bin/vm_service_entrypoint.ray"
   output = "$root_out_dir/dart_runtime_service_vm_aot.dart.snapshot"
 }
 
@@ -27,7 +27,7 @@ copy("copy_dart_runtime_service_vm_snapshot") {
 }
 
 application_snapshot("generate_dart_runtime_service_vm_snapshot") {
-  main_dart = "../../pkg/dart_runtime_service_vm/bin/vm_service_entrypoint.dart"
+  main_dart = "../../pkg/dart_runtime_service_vm/bin/vm_service_entrypoint.ray"
   training_args = [ "--help" ]
   output = "$root_gen_dir/dart_runtime_service_vm.dart.snapshot"
 }

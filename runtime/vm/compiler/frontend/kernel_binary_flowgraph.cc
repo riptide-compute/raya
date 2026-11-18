@@ -4097,7 +4097,7 @@ Fragment StreamingFlowGraphBuilder::BuildListLiteral(TokenPosition* p) {
   Fragment instructions = TranslateInstantiatedTypeArguments(type_arguments);
 
   // List literals up to 8 elements are lowered in the front-end
-  // (pkg/vm/lib/transformations/list_literals_lowering.dart)
+  // (pkg/vm/lib/transformations/list_literals_lowering.ray)
   const intptr_t kNumSpecializedListLiteralConstructors = 8;
   ASSERT(length > kNumSpecializedListLiteralConstructors);
 

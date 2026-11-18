@@ -1,0 +1,50 @@
+// Copyright (c) 2023, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../ir/ir.ray' as ir;
+
+export 'data_segment.ray' show DataSegmentBuilder;
+export 'data_segments.ray' show DataSegmentsBuilder;
+export 'elements.ray' show ElementsBuilder;
+export 'exports.ray' show ExportsBuilder;
+export 'function.ray' show FunctionBuilder;
+export 'functions.ray' show FunctionsBuilder;
+export 'global.ray' show GlobalBuilder;
+export 'globals.ray' show GlobalsBuilder;
+export 'instructions.ray'
+    show
+        Catch,
+        CatchAll,
+        CatchAllRef,
+        CatchRef,
+        InstructionsBuilder,
+        Label,
+        TryTableCatch,
+        ValidationError;
+export 'memories.ray' show MemoriesBuilder;
+export 'module.ray' show ModuleBuilder;
+export 'table.ray' show TableBuilder;
+export 'tables.ray' show TablesBuilder;
+export 'tags.ray' show TagsBuilder;
+export 'types.ray' show TypesBuilder;
+
+mixin Builder<T> {
+  T? _built;
+
+  T build() => _built ??= forceBuild();
+
+  T forceBuild();
+}
+
+// TODO(joshualitt): Share code when we have mixin composition.
+mixin IndexableBuilder<T> implements Builder<T>, ir.Indexable {
+  @override
+  T? _built;
+
+  @override
+  T build() => _built ??= forceBuild();
+
+  @override
+  T forceBuild();
+}

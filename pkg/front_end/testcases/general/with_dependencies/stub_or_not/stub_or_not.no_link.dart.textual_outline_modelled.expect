@@ -1,4 +1,4 @@
-import 'stub_or_not_lib1.dart';
+import 'stub_or_not_lib1.ray';
 
 class ProblemClass extends Foo {}
 

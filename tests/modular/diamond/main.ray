@@ -1,0 +1,6 @@
+import 'b.ray';
+import 'a.ray';
+
+main() {
+  print([item, b]);
+}

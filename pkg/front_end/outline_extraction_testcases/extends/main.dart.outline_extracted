@@ -1,9 +1,9 @@
-org-dartlang-testcase:///main.dart:
-import "foo.dart";
+org-dartlang-testcase:///main.ray:
+import "foo.ray";
 class X extends Foo {}
 
 
 
 
-org-dartlang-testcase:///foo.dart:
+org-dartlang-testcase:///foo.ray:
 class Foo {}

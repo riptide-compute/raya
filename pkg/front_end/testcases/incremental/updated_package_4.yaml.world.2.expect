@@ -1,24 +1,24 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.dart:1:8: Error: Not found: 'package:example/b.dart'
-// import "package:example/b.dart";
+// org-dartlang-test:///main.ray:1:8: Error: Not found: 'package:example/b.ray'
+// import "package:example/b.ray";
 //        ^
 //
-// org-dartlang-test:///main.dart:4:3: Error: Method not found: 'b'.
+// org-dartlang-test:///main.ray:4:3: Error: Method not found: 'b'.
 //   b();
 //   ^
 //
 
-  import "package:example/b.dart";
+  import "package:example/b.ray";
 
   static method main() → dynamic {
     dart.core::print("hello");
-    invalid-expression "org-dartlang-test:///main.dart:4:3: Error: Method not found: 'b'.\n  b();\n  ^";
+    invalid-expression "org-dartlang-test:///main.ray:4:3: Error: Method not found: 'b'.\n  b();\n  ^";
   }
 }
-library from "package:example/b.dart" as b {
+library from "package:example/b.ray" as b {
 
 }

@@ -7,7 +7,7 @@
 
 - Fix `StreamGroup.broadcast().close()` to properly complete when all streams in
   the group close without being explicitly removed.
-- Run `dart format` with the new style.
+- Run `raya format` with the new style.
 
 ## 2.13.0
 
@@ -193,7 +193,7 @@
 * Fix a fuzzy arrow type warning.
 
 ## 2.0.0
-* Remove deprecated public `result.dart` and `stream_zip.dart` libraries and
+* Remove deprecated public `result.ray` and `stream_zip.ray` libraries and
   deprecated classes `ReleaseStreamTransformer` and `CaptureStreamTransformer`.
 
 * Add `captureAll` and `flattenList` static methods to `Result`.
@@ -293,7 +293,7 @@
 
 ## 1.9.0
 
-* Deprecate top-level libraries other than `package:async/async.dart`, which
+* Deprecate top-level libraries other than `package:async/async.ray`, which
   exports these libraries' interfaces.
 
 * Add `Result.captureStreamTransformer`, `Result.releaseStreamTransformer`,

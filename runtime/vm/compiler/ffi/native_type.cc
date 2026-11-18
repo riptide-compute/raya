@@ -192,7 +192,7 @@ intptr_t NativePrimitiveType::AlignmentInBytesField() const {
 static bool ContainsHomogeneousFloatsInternal(const NativeTypes& types);
 
 // Keep consistent with
-// pkg/vm/lib/transformations/ffi_definitions.dart:StructLayout:_calculateLayout.
+// pkg/vm/lib/transformations/ffi_definitions.ray:StructLayout:_calculateLayout.
 NativeStructType& NativeStructType::FromNativeTypes(Zone* zone,
                                                     const NativeTypes& members,
                                                     intptr_t member_packing) {
@@ -252,7 +252,7 @@ NativeStructType& NativeStructType::FromNativeTypes(Zone* zone,
 }
 
 // Keep consistent with
-// pkg/vm/lib/transformations/ffi_definitions.dart:StructLayout:_calculateLayout.
+// pkg/vm/lib/transformations/ffi_definitions.ray:StructLayout:_calculateLayout.
 NativeUnionType& NativeUnionType::FromNativeTypes(Zone* zone,
                                                   const NativeTypes& members) {
   intptr_t size = 0;

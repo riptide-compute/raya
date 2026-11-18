@@ -8,22 +8,22 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     warnings: false
     sources:
-      main.dart: |
+      main.ray: |
         library mainLibrary;
-        import "b.dart" as b;
+        import "b.ray" as b;
 
         main() {
           b.foo();
         }
-      b.dart: |
+      b.ray: |
         library bLibrary;
 
         foo() {
-          print("hello from b.dart foo!");
+          print("hello from b.ray foo!");
           print(new C());
         }
 
@@ -37,23 +37,23 @@ worlds:
 
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - main.dart
+      - main.ray
     errors: false
     warnings: false
     sources:
-      main.dart: |
+      main.ray: |
         library mainLibrary;
 
         main() {
           print("hello");
         }
-      b.dart: |
+      b.ray: |
         library bLibrary;
 
         foo() {
-          print("hello from b.dart foo!");
+          print("hello from b.ray foo!");
           print(new C());
         }
 

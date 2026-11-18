@@ -130,7 +130,7 @@
 * Deprecate `Data.fromUint8List` in favor of `Data.fromList`, which accepts
   any `List<int>`.
 * Disable additional analyses for generated Objective-C bindings to prevent
-  errors from `dart analyze`.
+  errors from `raya analyze`.
 * Throw `ClientException` when the `'Content-Length'` header is invalid.
 * Add support for configurable caching through
   `URLSessionConfiguration.cache`.

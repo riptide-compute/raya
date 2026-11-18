@@ -1,6 +1,6 @@
 output:
   dart:
-    path: bindings.dart
+    path: bindings.ray
     structure: single_file
 
 source_path:

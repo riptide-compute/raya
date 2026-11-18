@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/super.dart:11:5: Error: Expected identifier, but got 'super'.
+// pkg/front_end/testcases/extensions/super.ray:11:5: Error: Expected identifier, but got 'super'.
 //     super.method1(); // Error
 //     ^^^^^
 //
@@ -20,7 +20,7 @@ extension A2 on self::A1 {
   method tearoff method2 = self::A2|get#method2;
 }
 static extension-member method A2|method2(lowered final self::A1 #this) → dynamic {
-  invalid-expression "pkg/front_end/testcases/extensions/super.dart:11:5: Error: Expected identifier, but got 'super'.
+  invalid-expression "pkg/front_end/testcases/extensions/super.ray:11:5: Error: Expected identifier, but got 'super'.
     super.method1(); // Error
     ^^^^^"{dynamic}.method1();
 }

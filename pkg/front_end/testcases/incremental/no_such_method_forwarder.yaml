@@ -7,15 +7,15 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "lib1.dart";
+      main.ray: |
+        import "lib1.ray";
         main() {
           Y y = new Y();
           y.foo();
         }
-      lib1.dart: |
+      lib1.ray: |
         class X {
           void foo() => print("foo");
         }
@@ -26,11 +26,11 @@ worlds:
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     compareToPrevious: true
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

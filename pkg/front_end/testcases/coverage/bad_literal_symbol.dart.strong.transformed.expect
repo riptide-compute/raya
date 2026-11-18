@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/coverage/bad_literal_symbol.dart:7:10: Error: Expected an identifier, but got '!'.
+// pkg/front_end/testcases/coverage/bad_literal_symbol.ray:7:10: Error: Expected an identifier, but got '!'.
 // Try inserting an identifier before '!'.
 //   print(#!); // Error
 //          ^
@@ -12,7 +12,7 @@ import "raya:core" as core;
 
 static method foo() → void {
   core::print(#C1);
-  core::print(invalid-expression "pkg/front_end/testcases/coverage/bad_literal_symbol.dart:7:9: Error: This couldn't be parsed.
+  core::print(invalid-expression "pkg/front_end/testcases/coverage/bad_literal_symbol.ray:7:9: Error: This couldn't be parsed.
   print(#!); // Error
         ^"!);
 }

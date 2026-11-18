@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:5:7: Error: The non-abstract class 'Super' is missing implementations for these members:
 //  - Super.extendedAbstractMixedInAbstractSetter=
 //  - Super.extendedAbstractMixedInConcreteSetter=
 //  - Super.extendedAbstractSetter=
@@ -13,17 +13,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class Super {
 //       ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:12:12: Context: 'Super.extendedAbstractMixedInConcreteSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:12:12: Context: 'Super.extendedAbstractMixedInConcreteSetter=' is defined here.
 //   void set extendedAbstractMixedInConcreteSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
 //   void set extendedAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:19:13: Error: The non-abstract class 'Mixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractSetter=
 //  - Mixin.extendedConcreteMixedInAbstractSetter=
 //  - Mixin.mixedInAbstractSetter=
@@ -34,17 +34,17 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // mixin class Mixin {
 //             ^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:28:12: Context: 'Mixin.extendedConcreteMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:28:12: Context: 'Mixin.extendedConcreteMixedInAbstractSetter=' is defined here.
 //   void set extendedConcreteMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
 //   void set mixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:33:7: Error: The non-abstract class 'ClassMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractSetter=
 //  - Mixin.mixedInAbstractSetter=
 //  - Super.extendedAbstractMixedInAbstractSetter=
@@ -56,20 +56,20 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ClassMixin extends Super with Mixin {}
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
 //   void set mixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
 //   void set extendedAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:35:7: Error: The non-abstract class 'NamedMixin' is missing implementations for these members:
 //  - Mixin.extendedAbstractMixedInAbstractSetter=
 //  - Mixin.mixedInAbstractSetter=
 //  - Super.extendedAbstractMixedInAbstractSetter=
@@ -81,16 +81,16 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class NamedMixin = Super with Mixin;
 //       ^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:30:12: Context: 'Mixin.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:22:12: Context: 'Mixin.mixedInAbstractSetter=' is defined here.
 //   void set mixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:16:12: Context: 'Super.extendedAbstractMixedInAbstractSetter=' is defined here.
 //   void set extendedAbstractMixedInAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/mix_in_setter.dart:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
+// pkg/front_end/testcases/general/hierarchy/mix_in_setter.ray:8:12: Context: 'Super.extendedAbstractSetter=' is defined here.
 //   void set extendedAbstractSetter(int i);
 //            ^^^^^^^^^^^^^^^^^^^^^^
 //

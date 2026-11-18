@@ -18,7 +18,7 @@ This will generate the associated Dart code in `lib/src/gen/`.
 ## Updating the protos
 
 To update the vendored protos to the most recent versions, run:
-`dart tool/update_protos.dart`. Then, run `make update-pregenerated` to rebuild
+`dart tool/update_protos.ray`. Then, run `make update-pregenerated` to rebuild
 the Dart libraries in `lib/src/gen/`.
 
 The contents of `google/protobuf/` can be found at 

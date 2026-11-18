@@ -1,0 +1,537 @@
+// Copyright (c) 2021, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../dart/resolution/node_text_expectations.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(UnnecessaryImportTest);
+    defineReflectiveTests(UpdateNodeTextExpectations);
+  });
+}
+
+@reflectiveTest
+class UnnecessaryImportTest extends PubPackageResolutionTest {
+  test_library_annotationOnDirective() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {
+  const A() {}
+}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+@A()
+import 'lib1.ray';
+''');
+  }
+
+  test_library_as() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+import 'lib2.ray' as two;
+f(A a, two.B b) {}
+''');
+  }
+
+  test_library_as_differentPrefixes() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray' as one;
+import 'lib2.ray' as two;
+f(one.A a, two.B b) {}
+''');
+  }
+
+  test_library_as_equalPrefixes_referenced() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' as one;
+import 'lib2.ray' as one;
+f(one.A a, one.B b) {}
+''');
+  }
+
+  test_library_as_equalPrefixes_referenced_via_export() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class B {}
+''');
+    newFile('$testPackageLibPath/lib3.ray', r'''
+export 'lib2.ray';
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' as one;
+import 'lib3.ray' as one;
+f(one.A a, one.B b) {}
+''');
+  }
+
+  test_library_as_equalPrefixes_unreferenced() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', r'''
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' as one;
+import 'lib2.ray' as one; // ignore: unused_import
+f(one.A a) {}
+''');
+  }
+
+  test_library_as_show_multipleElements() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class A {}
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' as one show A, B;
+f(one.A a, one.B b) {}
+''');
+  }
+
+  test_library_as_showTopLevelFunction() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class One {}
+topLevelFunction() {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' hide topLevelFunction;
+import 'lib1.ray' as one show topLevelFunction;
+f(One o) {
+  one.topLevelFunction();
+}
+''');
+  }
+
+  test_library_as_showTopLevelFunction_multipleDirectives() async {
+    newFile('$testPackageLibPath/lib1.ray', r'''
+class One {}
+topLevelFunction() {}
+''');
+    await resolveTestCodeWithDiagnostics(r'''
+import 'lib1.ray' hide topLevelFunction;
+import 'lib1.ray' as one show topLevelFunction;
+import 'lib1.ray' as two show topLevelFunction;
+f(One o) {
+  one.topLevelFunction();
+  two.topLevelFunction();
+}
+''');
+  }
+
+  test_library_as_systemShadowing() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class File {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'raya:io' as io;
+import 'lib1.ray' as io;
+g(io.Directory d, io.File f) {}
+''');
+  }
+
+  test_library_as_unnecessary() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray' as p;
+//     ^^^^^^^^^^^
+// [diag.unnecessaryImport] The import of 'lib1.ray' is unnecessary because all of the used elements are also provided by the import of 'lib2.ray'.
+import 'lib2.ray' as p;
+f(p.A a, p.B b) {}
+''');
+  }
+
+  test_library_duplicateImport_differentPrefix() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+import 'lib1.ray' as p;
+f(A a1, p.A a2, B b) {}
+''');
+  }
+
+  @FailingTest(issue: 'https://github.com/dart-lang/sdk/issues/61877')
+  test_library_export_and_export() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+    var c = getFile('$testPackageLibPath/c.ray');
+
+    await resolveFileWithDiagnostics(a, r'''
+class C {}
+''');
+
+    await resolveFileWithDiagnostics(b, r'''
+export 'a.ray';
+''');
+
+    await resolveFileWithDiagnostics(c, r'''
+export 'a.ray';
+''');
+
+    var d = newFile('$testPackageLibPath/d.ray', r'''
+import 'b.ray';
+import 'c.ray';
+
+method() => C();
+''');
+    // Import of 'c.ray' is not marked as unused even though it could be
+    // removed.
+    var result = await resolveFile(d);
+    expect(result.diagnostics, isNotEmpty);
+  }
+
+  test_library_extension_equalPrefixes_unnecessary() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+extension E1 on int {
+  void foo() {}
+}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+extension E2 on int {
+  void bar() {}
+}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray' as prefix;
+//     ^^^^^^^^^^^
+// [diag.unnecessaryImport] The import of 'lib1.ray' is unnecessary because all of the used elements are also provided by the import of 'lib2.ray'.
+import 'lib2.ray' as prefix;
+void f() {
+  0.foo();
+  0.bar();
+}
+''');
+  }
+
+  test_library_extension_noPrefixes_necessary() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+extension E1 on int {
+  void foo() {}
+}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+extension E2 on int {
+  void bar() {}
+}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+import 'lib2.ray';
+void f() {
+  0.foo();
+  0.bar();
+}
+''');
+  }
+
+  test_library_extension_noPrefixes_unnecessary() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+extension E1 on int {
+  void foo() {}
+}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+extension E2 on int {
+  void bar() {}
+}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+//     ^^^^^^^^^^^
+// [diag.unnecessaryImport] The import of 'lib1.ray' is unnecessary because all of the used elements are also provided by the import of 'lib2.ray'.
+import 'lib2.ray';
+void f() {
+  0.foo();
+  0.bar();
+}
+''');
+  }
+
+  test_library_hasDeprecatedExport_hasNotDeprecatedImport_hasOtherClass() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+library;
+
+@deprecated
+export 'a.ray';
+
+class B {}
+''');
+
+    // `import b` is not reported because provides used `B`.
+    // `A` is from both `a.ray` and `b.ray`, so not reported.
+    await resolveTestCodeWithDiagnostics('''
+import 'a.ray';
+import 'b.ray';
+
+void f(A _, B _) {}
+''');
+  }
+
+  test_library_hasDeprecatedExport_hasNotDeprecatedImport_noOtherClass() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+class B {}
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+library;
+
+@deprecated
+export 'b.ray';
+
+class C {}
+''');
+
+    // `import c` is unnecessary because we use only `B` from it.
+    // But the export of `B` from `c.ray` is deprecated.
+    // We can get `B` from `import b`, in a not deprecated way.
+    // It also declares `C`, but we don't use it.
+    await resolveTestCodeWithDiagnostics('''
+import 'a.ray';
+import 'b.ray';
+import 'c.ray';
+//     ^^^^^^^^
+// [diag.unnecessaryImport] The import of 'c.ray' is unnecessary because all of the used elements are also provided by the import of 'a.ray'.
+
+void f(A _, B _) {}
+''');
+  }
+
+  test_library_hasDeprecatedExport_noNotDeprecatedImport() async {
+    newFile('$testPackageLibPath/a.ray', r'''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', r'''
+class B {}
+''');
+
+    newFile('$testPackageLibPath/c.ray', r'''
+library;
+
+@deprecated
+export 'b.ray';
+''');
+
+    // `import c` is not marked as unnecessary because of there is
+    // `DEPRECATED_EXPORT_USE` already reported.
+    await resolveTestCodeWithDiagnostics('''
+import 'a.ray';
+import 'c.ray';
+
+void f(A _, B _) {}
+//          ^
+// [diag.deprecatedExportUse] The ability to import 'B' indirectly is deprecated.
+''');
+  }
+
+  test_library_hide() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray' hide A;
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+import 'lib2.ray';
+f(A a, B b) {}
+''');
+  }
+
+  @FailingTest(issue: 'https://github.com/dart-lang/sdk/issues/61877')
+  test_library_import_and_export() async {
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFileWithDiagnostics(a, r'''
+class C {}
+''');
+
+    await resolveFileWithDiagnostics(b, r'''
+export 'a.ray';
+''');
+
+    var c = newFile('$testPackageLibPath/c.ray', r'''
+import 'a.ray';
+import 'b.ray';
+
+method() => C();
+''');
+    // Import of 'b.ray' is not marked as unused even though it could be
+    // removed.
+    var result = await resolveFile(c);
+    expect(result.diagnostics, isNotEmpty);
+  }
+
+  test_library_systemShadowing() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class File {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'raya:io';
+import 'lib1.ray';
+g(Directory d, File f) {}
+''');
+  }
+
+  test_library_unnecessary_hasError() async {
+    newFile('$testPackageLibPath/a.ray', '''
+class A {}
+''');
+
+    newFile('$testPackageLibPath/b.ray', '''
+export 'a.ray';
+class B {}
+''');
+
+    await resolveTestCodeWithDiagnostics('''
+import 'a.ray';
+import 'b.ray';
+void f(A _, B _, C _) {}
+//               ^
+// [diag.undefinedClass] Undefined class 'C'.
+''');
+  }
+
+  test_library_unnecessaryImport() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'lib1.ray';
+//     ^^^^^^^^^^^
+// [diag.unnecessaryImport] The import of 'lib1.ray' is unnecessary because all of the used elements are also provided by the import of 'lib2.ray'.
+import 'lib2.ray';
+f(A a, B b) {}
+''');
+  }
+
+  test_library_unnecessaryImport_sameUri() async {
+    newFile('$testPackageLibPath/lib1.ray', '''
+class A {}
+''');
+    newFile('$testPackageLibPath/lib2.ray', '''
+export 'lib1.ray';
+class B {}
+''');
+    await resolveTestCodeWithDiagnostics('''
+import 'raya:async';
+import 'raya:async' show Completer;
+//     ^^^^^^^^^^^^
+// [diag.unnecessaryImport] The import of 'raya:async' is unnecessary because all of the used elements are also provided by the import of 'raya:async'.
+f(FutureOr<int> a, Completer<int> b) {}
+''');
+  }
+
+  test_library_uriDoesNotExist() async {
+    newFile('$testPackageLibPath/a.ray', '''
+class A {}
+''');
+
+    await resolveTestCodeWithDiagnostics('''
+import 'a.ray';
+import 'b.ray';
+//     ^^^^^^^^
+// [diag.uriDoesNotExist] Target of URI doesn't exist: 'b.ray'.
+void f(A _) {}
+''');
+  }
+
+  test_part_inside_unnecessary() async {
+    newFile('$testPackageLibPath/x.ray', '''
+class A {}
+class B {}
+''');
+
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+import 'x.ray' hide B;
+//     ^^^^^^^^
+// [diag.unnecessaryImport] The import of 'x.ray' is unnecessary because all of the used elements are also provided by the import of 'x.ray'.
+import 'x.ray';
+void f(A _, B _) {}
+''',
+    });
+  }
+
+  test_part_inside_unnecessary_prefixed() async {
+    newFile('$testPackageLibPath/x.ray', '''
+class A {}
+class B {}
+''');
+
+    var a = getFile('$testPackageLibPath/a.ray');
+    var b = getFile('$testPackageLibPath/b.ray');
+
+    await resolveFilesWithDiagnostics({
+      a: r'''
+part 'b.ray';
+''',
+      b: r'''
+part of 'a.ray';
+import 'x.ray' as prefix hide B;
+//     ^^^^^^^^
+// [diag.unnecessaryImport] The import of 'x.ray' is unnecessary because all of the used elements are also provided by the import of 'x.ray'.
+import 'x.ray' as prefix;
+void f(prefix.A _, prefix.B _) {}
+''',
+    });
+  }
+}

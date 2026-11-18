@@ -7,19 +7,19 @@
 type: newworld
 target: vm
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
+      main.ray: |
         class Foo {
           external int x;
         }
     expectedLibraryCount: 1
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 1
     advancedInvalidation: bodiesOnly
 

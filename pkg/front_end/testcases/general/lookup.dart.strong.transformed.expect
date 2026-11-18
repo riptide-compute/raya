@@ -2,456 +2,456 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/lookup.dart:6:34: Error: Can't use 'deferred' as a name here.
-// import 'lookup.dart' deferred as deferred;
+// pkg/front_end/testcases/general/lookup.ray:6:34: Error: Can't use 'deferred' as a name here.
+// import 'lookup.ray' deferred as deferred;
 //                                  ^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:6:1: Error: Extension 'Extension' cannot be imported through a deferred import.
+// pkg/front_end/testcases/general/lookup.ray:6:1: Error: Extension 'Extension' cannot be imported through a deferred import.
 // Try adding the `hide Extension` to the import.
-// import 'lookup.dart' deferred as deferred;
+// import 'lookup.ray' deferred as deferred;
 // ^
 //
-// pkg/front_end/testcases/general/lookup.dart:27:3: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:27:3: Error: Undefined name 'unresolved'.
 //   unresolved; // Error
 //   ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:35:3: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:35:3: Error: Setter not found: 'unresolved'.
 //   unresolved = null; // Error
 //   ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:39:3: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:39:3: Error: A prefix can't be used as an expression.
 //   prefix; // Error
 //   ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:40:10: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:40:10: Error: Undefined name 'unresolved'.
 //   prefix.unresolved; // Error
 //          ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:46:10: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:46:10: Error: Setter not found: 'unresolved'.
 //   prefix.unresolved = null; // Error
 //          ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:50:10: Error: Method not found: 'loadLibrary'.
+// pkg/front_end/testcases/general/lookup.ray:50:10: Error: Method not found: 'loadLibrary'.
 //   prefix.loadLibrary(); // Error
 //          ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:101:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:101:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:102:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:102:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:108:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:108:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:77:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:77:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:91:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:91:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:122:5: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:122:5: Error: Undefined name 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:127:5: Error: Undefined name 'instanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:127:5: Error: Undefined name 'instanceMember'.
 //     instanceMember; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:128:5: Error: Undefined name 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:128:5: Error: Undefined name 'instanceField'.
 //     instanceField; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:129:5: Error: Undefined name 'superMember'.
+// pkg/front_end/testcases/general/lookup.ray:129:5: Error: Undefined name 'superMember'.
 //     superMember; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:130:5: Error: Undefined name 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:130:5: Error: Undefined name 'superField'.
 //     superField; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:136:5: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:136:5: Error: Setter not found: 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:139:5: Error: Setter not found: 'superSetter'.
+// pkg/front_end/testcases/general/lookup.ray:139:5: Error: Setter not found: 'superSetter'.
 //     superSetter = null; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:140:5: Error: Setter not found: 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:140:5: Error: Setter not found: 'superField'.
 //     superField = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:141:5: Error: Setter not found: 'instanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:141:5: Error: Setter not found: 'instanceSetter'.
 //     instanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:142:5: Error: Setter not found: 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:142:5: Error: Setter not found: 'instanceField'.
 //     instanceField = null; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:146:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:146:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:147:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:147:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:153:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:153:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:194:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:194:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:195:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:195:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:201:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:201:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:169:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:169:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:184:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:184:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:215:5: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:215:5: Error: Undefined name 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:219:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/lookup.ray:219:5: Error: Type variables can't be used in static members.
 //     T; // Error
 //     ^
 //
-// pkg/front_end/testcases/general/lookup.dart:221:5: Error: Undefined name 'instanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:221:5: Error: Undefined name 'instanceMember'.
 //     instanceMember; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:222:5: Error: Undefined name 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:222:5: Error: Undefined name 'instanceField'.
 //     instanceField; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:223:5: Error: Undefined name 'superMember'.
+// pkg/front_end/testcases/general/lookup.ray:223:5: Error: Undefined name 'superMember'.
 //     superMember; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:224:5: Error: Undefined name 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:224:5: Error: Undefined name 'superField'.
 //     superField; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:230:5: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:230:5: Error: Setter not found: 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:233:5: Error: Setter not found: 'superSetter'.
+// pkg/front_end/testcases/general/lookup.ray:233:5: Error: Setter not found: 'superSetter'.
 //     superSetter = null; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:234:5: Error: Setter not found: 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:234:5: Error: Setter not found: 'superField'.
 //     superField = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:235:5: Error: Setter not found: 'instanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:235:5: Error: Setter not found: 'instanceSetter'.
 //     instanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:236:5: Error: Setter not found: 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:236:5: Error: Setter not found: 'instanceField'.
 //     instanceField = null; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:240:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:240:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:241:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:241:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:247:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:247:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:293:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:293:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:294:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:294:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:300:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:300:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:268:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:268:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:283:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
-//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+// pkg/front_end/testcases/general/lookup.ray:283:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+//  - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:314:5: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:314:5: Error: Undefined name 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:318:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/lookup.ray:318:5: Error: Type variables can't be used in static members.
 //     T; // Error
 //     ^
 //
-// pkg/front_end/testcases/general/lookup.dart:320:5: Error: Undefined name 'instanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:320:5: Error: Undefined name 'instanceMember'.
 //     instanceMember; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:321:5: Error: Undefined name 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:321:5: Error: Undefined name 'instanceField'.
 //     instanceField; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:322:5: Error: Undefined name 'superMember'.
+// pkg/front_end/testcases/general/lookup.ray:322:5: Error: Undefined name 'superMember'.
 //     superMember; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:323:5: Error: Undefined name 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:323:5: Error: Undefined name 'superField'.
 //     superField; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:324:5: Error: Undefined name 'extensionInstanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:324:5: Error: Undefined name 'extensionInstanceMember'.
 //     extensionInstanceMember; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:329:5: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:329:5: Error: Setter not found: 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:332:5: Error: Setter not found: 'instanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:332:5: Error: Setter not found: 'instanceSetter'.
 //     instanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:333:5: Error: Setter not found: 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:333:5: Error: Setter not found: 'instanceField'.
 //     instanceField = null; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:334:5: Error: Setter not found: 'superSetter'.
+// pkg/front_end/testcases/general/lookup.ray:334:5: Error: Setter not found: 'superSetter'.
 //     superSetter = null; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:335:5: Error: Setter not found: 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:335:5: Error: Setter not found: 'superField'.
 //     superField = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:336:5: Error: Setter not found: 'extensionInstanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:336:5: Error: Setter not found: 'extensionInstanceSetter'.
 //     extensionInstanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:339:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:339:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:340:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:340:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:346:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:346:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:391:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:391:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:392:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:392:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:398:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:398:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:367:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+// pkg/front_end/testcases/general/lookup.ray:367:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:381:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+// pkg/front_end/testcases/general/lookup.ray:381:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:414:5: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:414:5: Error: Undefined name 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:419:5: Error: Undefined name 'instanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:419:5: Error: Undefined name 'instanceMember'.
 //     instanceMember; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:420:5: Error: Undefined name 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:420:5: Error: Undefined name 'instanceField'.
 //     instanceField; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:421:5: Error: Undefined name 'superMember'.
+// pkg/front_end/testcases/general/lookup.ray:421:5: Error: Undefined name 'superMember'.
 //     superMember; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:422:5: Error: Undefined name 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:422:5: Error: Undefined name 'superField'.
 //     superField; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:423:5: Error: Undefined name 'extensionTypeInstanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:423:5: Error: Undefined name 'extensionTypeInstanceMember'.
 //     extensionTypeInstanceMember; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:428:5: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:428:5: Error: Setter not found: 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:431:5: Error: Setter not found: 'instanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:431:5: Error: Setter not found: 'instanceSetter'.
 //     instanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:432:5: Error: Setter not found: 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:432:5: Error: Setter not found: 'instanceField'.
 //     instanceField = null; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:433:5: Error: Setter not found: 'superSetter'.
+// pkg/front_end/testcases/general/lookup.ray:433:5: Error: Setter not found: 'superSetter'.
 //     superSetter = null; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:434:5: Error: Setter not found: 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:434:5: Error: Setter not found: 'superField'.
 //     superField = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:435:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:435:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
 //     extensionTypeInstanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:438:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:438:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:439:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:439:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:445:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:445:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:486:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:486:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:487:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:487:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:493:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:493:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:461:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+// pkg/front_end/testcases/general/lookup.ray:461:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 // Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:476:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+// pkg/front_end/testcases/general/lookup.ray:476:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 // Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:507:5: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:507:5: Error: Undefined name 'unresolved'.
 //     unresolved; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:511:5: Error: Type variables can't be used in static members.
+// pkg/front_end/testcases/general/lookup.ray:511:5: Error: Type variables can't be used in static members.
 //     T; // Error
 //     ^
 //
-// pkg/front_end/testcases/general/lookup.dart:513:5: Error: Undefined name 'instanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:513:5: Error: Undefined name 'instanceMember'.
 //     instanceMember; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:514:5: Error: Undefined name 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:514:5: Error: Undefined name 'instanceField'.
 //     instanceField; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:515:5: Error: Undefined name 'superMember'.
+// pkg/front_end/testcases/general/lookup.ray:515:5: Error: Undefined name 'superMember'.
 //     superMember; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:516:5: Error: Undefined name 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:516:5: Error: Undefined name 'superField'.
 //     superField; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:517:5: Error: Undefined name 'extensionTypeInstanceMember'.
+// pkg/front_end/testcases/general/lookup.ray:517:5: Error: Undefined name 'extensionTypeInstanceMember'.
 //     extensionTypeInstanceMember; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:522:5: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:522:5: Error: Setter not found: 'unresolved'.
 //     unresolved = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:525:5: Error: Setter not found: 'instanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:525:5: Error: Setter not found: 'instanceSetter'.
 //     instanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:526:5: Error: Setter not found: 'instanceField'.
+// pkg/front_end/testcases/general/lookup.ray:526:5: Error: Setter not found: 'instanceField'.
 //     instanceField = null; // Error
 //     ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:527:5: Error: Setter not found: 'superSetter'.
+// pkg/front_end/testcases/general/lookup.ray:527:5: Error: Setter not found: 'superSetter'.
 //     superSetter = null; // Error
 //     ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:528:5: Error: Setter not found: 'superField'.
+// pkg/front_end/testcases/general/lookup.ray:528:5: Error: Setter not found: 'superField'.
 //     superField = null; // Error
 //     ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:529:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
+// pkg/front_end/testcases/general/lookup.ray:529:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
 //     extensionTypeInstanceSetter = null; // Error
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:532:5: Error: A prefix can't be used as an expression.
+// pkg/front_end/testcases/general/lookup.ray:532:5: Error: A prefix can't be used as an expression.
 //     prefix; // Error
 //     ^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:533:12: Error: Undefined name 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:533:12: Error: Undefined name 'unresolved'.
 //     prefix.unresolved; // Error
 //            ^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/lookup.dart:539:12: Error: Setter not found: 'unresolved'.
+// pkg/front_end/testcases/general/lookup.ray:539:12: Error: Setter not found: 'unresolved'.
 //     prefix.unresolved = null; // Error
 //            ^^^^^^^^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///lookup.dart" as prefix;
-import "org-dartlang-testcase:///lookup.dart" deferred as deferred;
+import "org-dartlang-testcase:///lookup.ray" as prefix;
+import "org-dartlang-testcase:///lookup.ray" deferred as deferred;
 
 typedef Typedef<T extends core::Object? = dynamic> = self::Class<T%>;
 class SuperClass extends core::Object {
@@ -472,8 +472,8 @@ class Class<T extends core::Object? = dynamic> extends self::SuperClass {
     parameter = null;
     local;
     local = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:77:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:77:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^" in this{<unresolved>}.unresolved;
@@ -489,8 +489,8 @@ Try correcting the name to the name of an existing getter, or defining a getter 
     self::Class::staticField;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:91:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:91:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^" in this.{<unresolved>}unresolved = null;
@@ -502,10 +502,10 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     this.{self::Class::instanceField} = null;
     self::Class::staticSetter = null;
     self::Class::staticField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:101:5: Error: A prefix can't be used as an expression.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:101:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:102:12: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:102:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
     #C2;
@@ -513,7 +513,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:108:12: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:108:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
     self::topLevelSetter = null;
@@ -529,52 +529,52 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     parameter = null;
     local;
     local = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:122:5: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:122:5: Error: Undefined name 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^";
     #C2;
     #C2;
     #C2;
     self::Class::factory::T%;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:127:5: Error: Undefined name 'instanceMember'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:127:5: Error: Undefined name 'instanceMember'.
     instanceMember; // Error
     ^^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:128:5: Error: Undefined name 'instanceField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:128:5: Error: Undefined name 'instanceField'.
     instanceField; // Error
     ^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:129:5: Error: Undefined name 'superMember'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:129:5: Error: Undefined name 'superMember'.
     superMember; // Error
     ^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:130:5: Error: Undefined name 'superField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:130:5: Error: Undefined name 'superField'.
     superField; // Error
     ^^^^^^^^^^";
     #C3;
     self::Class::staticField;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:136:5: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:136:5: Error: Setter not found: 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^";
     self::topLevelSetter = null;
     self::topLevelField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:139:5: Error: Setter not found: 'superSetter'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:139:5: Error: Setter not found: 'superSetter'.
     superSetter = null; // Error
     ^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:140:5: Error: Setter not found: 'superField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:140:5: Error: Setter not found: 'superField'.
     superField = null; // Error
     ^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:141:5: Error: Setter not found: 'instanceSetter'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:141:5: Error: Setter not found: 'instanceSetter'.
     instanceSetter = null; // Error
     ^^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:142:5: Error: Setter not found: 'instanceField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:142:5: Error: Setter not found: 'instanceField'.
     instanceField = null; // Error
     ^^^^^^^^^^^^^";
     self::Class::staticSetter = null;
     self::Class::staticField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:146:5: Error: A prefix can't be used as an expression.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:146:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:147:12: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:147:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
     #C2;
@@ -582,7 +582,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:153:12: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:153:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
     self::topLevelSetter = null;
@@ -595,8 +595,8 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     parameter = null;
     local;
     local = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:169:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:169:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^" in this{<unresolved>}.unresolved;
@@ -613,8 +613,8 @@ Try correcting the name to the name of an existing getter, or defining a getter 
     self::Class::staticField;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:184:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:184:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^" in this.{<unresolved>}unresolved = null;
@@ -626,10 +626,10 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     this.{self::Class::instanceField} = null;
     self::Class::staticSetter = null;
     self::Class::staticField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:194:5: Error: A prefix can't be used as an expression.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:194:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:195:12: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:195:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
     #C2;
@@ -637,7 +637,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:201:12: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:201:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
     self::topLevelSetter = null;
@@ -649,7 +649,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     parameter = null;
     local;
     local = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:215:5: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:215:5: Error: Undefined name 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^";
     #C2;
@@ -657,45 +657,45 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C5;
     self::Class::staticTest::S%;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:221:5: Error: Undefined name 'instanceMember'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:221:5: Error: Undefined name 'instanceMember'.
     instanceMember; // Error
     ^^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:222:5: Error: Undefined name 'instanceField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:222:5: Error: Undefined name 'instanceField'.
     instanceField; // Error
     ^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:223:5: Error: Undefined name 'superMember'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:223:5: Error: Undefined name 'superMember'.
     superMember; // Error
     ^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:224:5: Error: Undefined name 'superField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:224:5: Error: Undefined name 'superField'.
     superField; // Error
     ^^^^^^^^^^";
     #C3;
     self::Class::staticField;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:230:5: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:230:5: Error: Setter not found: 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^";
     self::topLevelSetter = null;
     self::topLevelField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:233:5: Error: Setter not found: 'superSetter'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:233:5: Error: Setter not found: 'superSetter'.
     superSetter = null; // Error
     ^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:234:5: Error: Setter not found: 'superField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:234:5: Error: Setter not found: 'superField'.
     superField = null; // Error
     ^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:235:5: Error: Setter not found: 'instanceSetter'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:235:5: Error: Setter not found: 'instanceSetter'.
     instanceSetter = null; // Error
     ^^^^^^^^^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:236:5: Error: Setter not found: 'instanceField'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:236:5: Error: Setter not found: 'instanceField'.
     instanceField = null; // Error
     ^^^^^^^^^^^^^";
     self::Class::staticSetter = null;
     self::Class::staticField = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:240:5: Error: A prefix can't be used as an expression.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:240:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:241:12: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:241:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
     #C2;
@@ -703,7 +703,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:247:12: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:247:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
     self::topLevelSetter = null;
@@ -750,7 +750,7 @@ static method topLevelTest<S extends core::Object? = dynamic>(dynamic parameter)
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:27:3: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:27:3: Error: Undefined name 'unresolved'.
   unresolved; // Error
   ^^^^^^^^^^";
   #C2;
@@ -759,15 +759,15 @@ static method topLevelTest<S extends core::Object? = dynamic>(dynamic parameter)
   self::topLevelTest::S%;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:35:3: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:35:3: Error: Setter not found: 'unresolved'.
   unresolved = null; // Error
   ^^^^^^^^^^";
   self::topLevelSetter = null;
   self::topLevelField = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:39:3: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:39:3: Error: A prefix can't be used as an expression.
   prefix; // Error
   ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:40:10: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:40:10: Error: Undefined name 'unresolved'.
   prefix.unresolved; // Error
          ^^^^^^^^^^";
   #C2;
@@ -775,12 +775,12 @@ static method topLevelTest<S extends core::Object? = dynamic>(dynamic parameter)
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:46:10: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:46:10: Error: Setter not found: 'unresolved'.
   prefix.unresolved = null; // Error
          ^^^^^^^^^^";
   self::topLevelSetter = null;
   self::topLevelField = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:50:10: Error: Method not found: 'loadLibrary'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:50:10: Error: Method not found: 'loadLibrary'.
   prefix.loadLibrary(); // Error
          ^^^^^^^^^^^";
   LoadLibrary(deferred);
@@ -797,8 +797,8 @@ static extension-member method Extension|instanceTest<T extends core::Object? = 
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:268:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:268:5: Error: The getter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^" in #this{<unresolved>}.unresolved;
@@ -815,8 +815,8 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   #C6;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:283:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
- - 'Class' is from 'pkg/front_end/testcases/general/lookup.dart'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:283:5: Error: The setter 'unresolved' isn't defined for the type 'Class<T>'.
+ - 'Class' is from 'pkg/front_end/testcases/general/lookup.ray'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^" in #this.{<unresolved>}unresolved = null;
@@ -828,10 +828,10 @@ Try correcting the name to the name of an existing setter, or defining a setter 
   #this.{self::SuperClass::superField} = null;
   self::Extension|set#extensionInstanceSetter<self::Extension|instanceTest::T%>(#this, null);
   self::Extension|extensionStaticSetter = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:293:5: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:293:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:294:12: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:294:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
   #C2;
@@ -839,7 +839,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:300:12: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:300:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
   self::topLevelSetter = null;
@@ -853,7 +853,7 @@ static extension-member method Extension|staticTest<S extends core::Object? = dy
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:314:5: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:314:5: Error: Undefined name 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^";
   #C2;
@@ -861,49 +861,49 @@ static extension-member method Extension|staticTest<S extends core::Object? = dy
   #C2;
   #C5;
   self::Extension|staticTest::S%;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:320:5: Error: Undefined name 'instanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:320:5: Error: Undefined name 'instanceMember'.
     instanceMember; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:321:5: Error: Undefined name 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:321:5: Error: Undefined name 'instanceField'.
     instanceField; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:322:5: Error: Undefined name 'superMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:322:5: Error: Undefined name 'superMember'.
     superMember; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:323:5: Error: Undefined name 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:323:5: Error: Undefined name 'superField'.
     superField; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:324:5: Error: Undefined name 'extensionInstanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:324:5: Error: Undefined name 'extensionInstanceMember'.
     extensionInstanceMember; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^";
   #C6;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:329:5: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:329:5: Error: Setter not found: 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^";
   self::topLevelSetter = null;
   self::topLevelField = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:332:5: Error: Setter not found: 'instanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:332:5: Error: Setter not found: 'instanceSetter'.
     instanceSetter = null; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:333:5: Error: Setter not found: 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:333:5: Error: Setter not found: 'instanceField'.
     instanceField = null; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:334:5: Error: Setter not found: 'superSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:334:5: Error: Setter not found: 'superSetter'.
     superSetter = null; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:335:5: Error: Setter not found: 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:335:5: Error: Setter not found: 'superField'.
     superField = null; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:336:5: Error: Setter not found: 'extensionInstanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:336:5: Error: Setter not found: 'extensionInstanceSetter'.
     extensionInstanceSetter = null; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^";
   self::Extension|extensionStaticSetter = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:339:5: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:339:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:340:12: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:340:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
   #C2;
@@ -911,7 +911,7 @@ static extension-member method Extension|staticTest<S extends core::Object? = dy
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:346:12: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:346:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
   self::topLevelSetter = null;
@@ -937,7 +937,7 @@ static extension-type-member method ExtensionType|constructor#<T extends core::O
     parameter = null;
     local;
     local = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:367:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:367:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^" in #this{<unresolved>}.unresolved;
@@ -953,7 +953,7 @@ Try correcting the name to the name of an existing getter, or defining a getter 
     #C7;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:381:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:381:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^" in #this.{<unresolved>}unresolved = null;
@@ -965,10 +965,10 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #this.{self::SuperClass::superField} = null;
     self::ExtensionType|set#extensionTypeInstanceSetter<self::ExtensionType|constructor#::T%>(#this, null);
     self::ExtensionType|extensionTypeStaticSetter = null;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:391:5: Error: A prefix can't be used as an expression.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:391:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:392:12: Error: Undefined name 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:392:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
     #C2;
@@ -976,7 +976,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
     #C2;
     #C4;
     self::topLevelField;
-    invalid-expression "pkg/front_end/testcases/general/lookup.dart:398:12: Error: Setter not found: 'unresolved'.
+    invalid-expression "pkg/front_end/testcases/general/lookup.ray:398:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
     self::topLevelSetter = null;
@@ -999,56 +999,56 @@ static extension-type-member method ExtensionType|constructor#factory<T extends 
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:414:5: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:414:5: Error: Undefined name 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^";
   #C2;
   #C2;
   #C2;
   self::ExtensionType|constructor#factory::T%;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:419:5: Error: Undefined name 'instanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:419:5: Error: Undefined name 'instanceMember'.
     instanceMember; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:420:5: Error: Undefined name 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:420:5: Error: Undefined name 'instanceField'.
     instanceField; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:421:5: Error: Undefined name 'superMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:421:5: Error: Undefined name 'superMember'.
     superMember; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:422:5: Error: Undefined name 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:422:5: Error: Undefined name 'superField'.
     superField; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:423:5: Error: Undefined name 'extensionTypeInstanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:423:5: Error: Undefined name 'extensionTypeInstanceMember'.
     extensionTypeInstanceMember; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^";
   #C7;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:428:5: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:428:5: Error: Setter not found: 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^";
   self::topLevelSetter = null;
   self::topLevelField = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:431:5: Error: Setter not found: 'instanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:431:5: Error: Setter not found: 'instanceSetter'.
     instanceSetter = null; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:432:5: Error: Setter not found: 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:432:5: Error: Setter not found: 'instanceField'.
     instanceField = null; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:433:5: Error: Setter not found: 'superSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:433:5: Error: Setter not found: 'superSetter'.
     superSetter = null; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:434:5: Error: Setter not found: 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:434:5: Error: Setter not found: 'superField'.
     superField = null; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:435:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:435:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
     extensionTypeInstanceSetter = null; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^";
   self::ExtensionType|extensionTypeStaticSetter = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:438:5: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:438:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:439:12: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:439:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
   #C2;
@@ -1056,7 +1056,7 @@ static extension-type-member method ExtensionType|constructor#factory<T extends 
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:445:12: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:445:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
   self::topLevelSetter = null;
@@ -1071,7 +1071,7 @@ static extension-type-member method ExtensionType|instanceTest<T extends core::O
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:461:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:461:5: Error: The getter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 Try correcting the name to the name of an existing getter, or defining a getter or field named 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^" in #this{<unresolved>}.unresolved;
@@ -1088,7 +1088,7 @@ Try correcting the name to the name of an existing getter, or defining a getter 
   #C7;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:476:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:476:5: Error: The setter 'unresolved' isn't defined for the type 'ExtensionType<T>'.
 Try correcting the name to the name of an existing setter, or defining a setter or field named 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^" in #this.{<unresolved>}unresolved = null;
@@ -1100,10 +1100,10 @@ Try correcting the name to the name of an existing setter, or defining a setter 
   #this.{self::SuperClass::superField} = null;
   self::ExtensionType|set#extensionTypeInstanceSetter<self::ExtensionType|instanceTest::T%>(#this, null);
   self::ExtensionType|extensionTypeStaticSetter = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:486:5: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:486:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:487:12: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:487:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
   #C2;
@@ -1111,7 +1111,7 @@ Try correcting the name to the name of an existing setter, or defining a setter 
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:493:12: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:493:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
   self::topLevelSetter = null;
@@ -1125,7 +1125,7 @@ static extension-type-member method ExtensionType|staticTest<S extends core::Obj
   parameter = null;
   local;
   local = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:507:5: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:507:5: Error: Undefined name 'unresolved'.
     unresolved; // Error
     ^^^^^^^^^^";
   #C2;
@@ -1133,49 +1133,49 @@ static extension-type-member method ExtensionType|staticTest<S extends core::Obj
   #C2;
   #C5;
   self::ExtensionType|staticTest::S%;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:513:5: Error: Undefined name 'instanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:513:5: Error: Undefined name 'instanceMember'.
     instanceMember; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:514:5: Error: Undefined name 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:514:5: Error: Undefined name 'instanceField'.
     instanceField; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:515:5: Error: Undefined name 'superMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:515:5: Error: Undefined name 'superMember'.
     superMember; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:516:5: Error: Undefined name 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:516:5: Error: Undefined name 'superField'.
     superField; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:517:5: Error: Undefined name 'extensionTypeInstanceMember'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:517:5: Error: Undefined name 'extensionTypeInstanceMember'.
     extensionTypeInstanceMember; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^";
   #C7;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:522:5: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:522:5: Error: Setter not found: 'unresolved'.
     unresolved = null; // Error
     ^^^^^^^^^^";
   self::topLevelSetter = null;
   self::topLevelField = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:525:5: Error: Setter not found: 'instanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:525:5: Error: Setter not found: 'instanceSetter'.
     instanceSetter = null; // Error
     ^^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:526:5: Error: Setter not found: 'instanceField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:526:5: Error: Setter not found: 'instanceField'.
     instanceField = null; // Error
     ^^^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:527:5: Error: Setter not found: 'superSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:527:5: Error: Setter not found: 'superSetter'.
     superSetter = null; // Error
     ^^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:528:5: Error: Setter not found: 'superField'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:528:5: Error: Setter not found: 'superField'.
     superField = null; // Error
     ^^^^^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:529:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:529:5: Error: Setter not found: 'extensionTypeInstanceSetter'.
     extensionTypeInstanceSetter = null; // Error
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^";
   self::ExtensionType|extensionTypeStaticSetter = null;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:532:5: Error: A prefix can't be used as an expression.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:532:5: Error: A prefix can't be used as an expression.
     prefix; // Error
     ^^^^^^";
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:533:12: Error: Undefined name 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:533:12: Error: Undefined name 'unresolved'.
     prefix.unresolved; // Error
            ^^^^^^^^^^";
   #C2;
@@ -1183,7 +1183,7 @@ static extension-type-member method ExtensionType|staticTest<S extends core::Obj
   #C2;
   #C4;
   self::topLevelField;
-  invalid-expression "pkg/front_end/testcases/general/lookup.dart:539:12: Error: Setter not found: 'unresolved'.
+  invalid-expression "pkg/front_end/testcases/general/lookup.ray:539:12: Error: Setter not found: 'unresolved'.
     prefix.unresolved = null; // Error
            ^^^^^^^^^^";
   self::topLevelSetter = null;

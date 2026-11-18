@@ -115,5 +115,5 @@ static method main() → dynamic
 
 
 Extra constant evaluation status:
-Evaluated: ListLiteral @ org-dartlang-testcase:///extension_type.dart:23:43 -> ListConstant(const <int>[0])
+Evaluated: ListLiteral @ org-dartlang-testcase:///extension_type.ray:23:43 -> ListConstant(const <int>[0])
 Extra constant evaluation: evaluated: 25, effectively constant: 1

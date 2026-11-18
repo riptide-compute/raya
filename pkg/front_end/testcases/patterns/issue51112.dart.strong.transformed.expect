@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/issue51112.dart:11:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/issue51112.ray:11:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //             y = 1;
 //             ^
 //
-// pkg/front_end/testcases/patterns/issue51112.dart:18:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/issue51112.ray:18:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //             y = 1;
 //             ^
 //
-// pkg/front_end/testcases/patterns/issue51112.dart:27:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
+// pkg/front_end/testcases/patterns/issue51112.ray:27:13: Error: Pattern variables can't be assigned inside the guard of the enclosing guarded pattern.
 // Try assigning to a different variable.
 //             y = 1.0;
 //             ^

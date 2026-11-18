@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import "foo.dart";
+org-dartlang-testcase:///main.ray:
+import "foo.ray";
 class A {
   Bar field = new Bar();
   Bar2 field2 = new Bar2();
@@ -19,8 +19,8 @@ extension A3 on Object {
 
 
 
-org-dartlang-testcase:///foo.dart:
-export "bar.dart";
+org-dartlang-testcase:///foo.ray:
+export "bar.ray";
 class Baz {}
 class Baz2 {}
 class Baz3 {}
@@ -31,7 +31,7 @@ class Foo2 {}
 
 
 
-org-dartlang-testcase:///bar.dart:
+org-dartlang-testcase:///bar.ray:
 class Bar {}
 class Bar2 {}
 class Bar3 {}

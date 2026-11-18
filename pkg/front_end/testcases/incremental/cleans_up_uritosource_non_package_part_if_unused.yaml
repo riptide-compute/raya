@@ -9,45 +9,45 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     sources:
-      main.dart: |
-        import "b.dart";
+      main.ray: |
+        import "b.ray";
         main() { b(); }
-      b.dart: |
+      b.ray: |
         library libFoo;
         // The middle-part is the kept one.
-        part 'e.dart';
-        part 'c.dart';
-        part 'd.dart';
+        part 'e.ray';
+        part 'c.ray';
+        part 'd.ray';
         b() {
           c();
           d();
           e();
         }
-      c.dart: |
+      c.ray: |
         part of libFoo;
         c() {}
-      d.dart: |
+      d.ray: |
         part of libFoo;
         d() {}
-      e.dart: |
+      e.ray: |
         part of libFoo;
         e() {}
     expectedLibraryCount: 2
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     invalidate:
-      - main.dart
+      - main.ray
     expectInitializeFromDill: false
     sources:
-      main.dart: |
+      main.ray: |
         library libFoo;
-        part 'c.dart';
+        part 'c.ray';
         main() { c(); }
     expectedLibraryCount: 1
     uriToSourcesDoesntInclude:
-      - b.dart
-      - d.dart
-      - e.dart
+      - b.ray
+      - d.ray
+      - e.ray
     advancedInvalidation: outlineChange

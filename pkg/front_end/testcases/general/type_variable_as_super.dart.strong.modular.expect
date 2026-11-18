@@ -2,27 +2,27 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:5:29: Error: The type variable 'T' can't be used as supertype.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:5:29: Error: The type variable 'T' can't be used as supertype.
 // abstract class A<T> extends T {}
 //                             ^
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:7:29: Error: The type variable 'T' can't be used as supertype.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:7:29: Error: The type variable 'T' can't be used as supertype.
 // abstract class B<T> extends T {
 //                             ^
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:11:20: Error: The type variable 'T' can't be used as supertype.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:11:20: Error: The type variable 'T' can't be used as supertype.
 // class C<T> extends T {}
 //                    ^
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:8:3: Error: The superclass, 'Object', has no unnamed constructor that takes no arguments.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:8:3: Error: The superclass, 'Object', has no unnamed constructor that takes no arguments.
 //   B();
 //   ^
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:14:7: Error: The class 'A' is abstract and can't be instantiated.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:14:7: Error: The class 'A' is abstract and can't be instantiated.
 //   new A();
 //       ^
 //
-// pkg/front_end/testcases/general/type_variable_as_super.dart:15:7: Error: The class 'B' is abstract and can't be instantiated.
+// pkg/front_end/testcases/general/type_variable_as_super.ray:15:7: Error: The class 'B' is abstract and can't be instantiated.
 //   new B();
 //       ^
 //
@@ -36,7 +36,7 @@ abstract class A<T extends core::Object? = dynamic> extends core::Object {
 }
 abstract class B<T extends core::Object? = dynamic> extends core::Object {
   constructor •() → self::B<self::B::T%>
-    : invalid-initializer "pkg/front_end/testcases/general/type_variable_as_super.dart:8:3: Error: The superclass, 'Object', has no unnamed constructor that takes no arguments.
+    : invalid-initializer "pkg/front_end/testcases/general/type_variable_as_super.ray:8:3: Error: The superclass, 'Object', has no unnamed constructor that takes no arguments.
   B();
   ^"
     ;

@@ -233,7 +233,7 @@
     // To run a flutter app, you don't call the entrypoint, instead you call
     // a wrapper (or bootstrap script) that starts flutter engine and calls the
     // entrypoint.
-    const bootstrapWrapperUri = libraryUri + '.virtual-bootstrap-wrapper.dart';
+    const bootstrapWrapperUri = libraryUri + '.virtual-bootstrap-wrapper.ray';
     const libraryUriJson = JSON.stringify(bootstrapWrapperUri);
     const optionsJson = JSON.stringify(options);
     const url = URL.createObjectURL(new Blob([`

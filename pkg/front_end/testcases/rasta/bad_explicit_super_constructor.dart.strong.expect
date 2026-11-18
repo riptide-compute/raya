@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/bad_explicit_super_constructor.dart:10:15: Error: A constant constructor can't call a non-constant super constructor.
+// pkg/front_end/testcases/rasta/bad_explicit_super_constructor.ray:10:15: Error: A constant constructor can't call a non-constant super constructor.
 //   const B() : super();
 //               ^
 //
-// pkg/front_end/testcases/rasta/bad_explicit_super_constructor.dart:10:20: Error: Too few positional arguments: 1 required, 0 given.
+// pkg/front_end/testcases/rasta/bad_explicit_super_constructor.ray:10:20: Error: Too few positional arguments: 1 required, 0 given.
 //   const B() : super();
 //                    ^
 //
@@ -20,14 +20,14 @@ class A extends core::Object {
 }
 class B extends self::A /*hasConstConstructor*/  {
   const constructor •() → self::B
-    : invalid-initializer "pkg/front_end/testcases/rasta/bad_explicit_super_constructor.dart:10:20: Error: Too few positional arguments: 1 required, 0 given.
+    : invalid-initializer "pkg/front_end/testcases/rasta/bad_explicit_super_constructor.ray:10:20: Error: Too few positional arguments: 1 required, 0 given.
   const B() : super();
                    ^"
     ;
 }
 static method main() → dynamic {
   new self::B::•();
-  invalid-expression "pkg/front_end/testcases/rasta/bad_explicit_super_constructor.dart:10:20: Error: Too few positional arguments: 1 required, 0 given.
+  invalid-expression "pkg/front_end/testcases/rasta/bad_explicit_super_constructor.ray:10:20: Error: Too few positional arguments: 1 required, 0 given.
   const B() : super();
                    ^";
 }
@@ -35,5 +35,5 @@ static method main() → dynamic {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///bad_explicit_super_constructor.dart:
-- B. (from org-dartlang-testcase:///bad_explicit_super_constructor.dart:10:9)
+org-dartlang-testcase:///bad_explicit_super_constructor.ray:
+- B. (from org-dartlang-testcase:///bad_explicit_super_constructor.ray:10:9)

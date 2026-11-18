@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue49153.dart:9:42: Error: Duplicated named argument 'x'.
+// pkg/front_end/testcases/general/issue49153.ray:9:42: Error: Duplicated named argument 'x'.
 // const a = {"a": A(x: 0, y: "", z: false, x: 1)};
 //                                          ^
 //
@@ -14,7 +14,7 @@ class A<X extends core::num> extends core::Object /*hasConstConstructor*/  {
     : super core::Object::•()
     ;
 }
-static const field core::Map<core::String, self::A<core::num>> a = const <core::String, self::A<core::num>>{"a": const self::A::•<core::num>(x: invalid-expression "pkg/front_end/testcases/general/issue49153.dart:9:42: Error: Duplicated named argument 'x'.
+static const field core::Map<core::String, self::A<core::num>> a = const <core::String, self::A<core::num>>{"a": const self::A::•<core::num>(x: invalid-expression "pkg/front_end/testcases/general/issue49153.ray:9:42: Error: Duplicated named argument 'x'.
 const a = {\"a\": A(x: 0, y: \"\", z: false, x: 1)};
                                          ^" in block {
   0;

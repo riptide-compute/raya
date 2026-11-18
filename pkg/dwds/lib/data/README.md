@@ -3,7 +3,7 @@
 ## Creating a new data file:
 
 1. Create a new file for your data type in the `/data` directory with the
-   `.dart` extension
+   `.ray` extension
 1. Create a class for your data type with `toJson` and `fromJson` methods (see existing files for examples)
 
 ## To update an existing data file:

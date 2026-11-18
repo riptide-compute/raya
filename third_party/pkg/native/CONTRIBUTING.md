@@ -44,7 +44,7 @@ You should familiarize yourself with those guidelines.
 Before submitting a PR, ensure that you have run the CI script locally:
 
 ```bash
-dart tool/ci.dart --all
+dart tool/ci.ray --all
 ```
 
 CI scripts in this repository do not run on pull requests from external 
@@ -53,10 +53,10 @@ and ensure your PR is ready for review, it is important to run the CI script
 locally before pushing.
 
 This script will run:
-- Static analysis (`dart analyze`)
-- Code formatting check (`dart format`)
+- Static analysis (`raya analyze`)
+- Code formatting check (`raya format`)
 - Code generation scripts
-- Tests (`dart test`)
+- Tests (`raya test`)
 - API surface checks (`dart_apitool`)
 
 ## Changelog and Versioning
@@ -97,7 +97,7 @@ on the Dart SDK in [a different
 way](https://github.com/dart-lang/sdk/issues/56574) than on the GitHub actions
 on this repo.
 
-1. The `tools/test.py` runs `(.*)test.dart`, so no `package:test` annotations
+1. The `tools/test.py` runs `(.*)test.ray`, so no `package:test` annotations
    are respected. So, things such as skips should be done with early returns.
 2. The `tools/test.py` does not run test in the root directory of the package,
    So, any test accessing test data must do so via `findPackageRoot`.

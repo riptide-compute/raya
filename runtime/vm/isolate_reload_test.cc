@@ -147,14 +147,14 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileAppAndLib) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
-      "import 'test-lib.dart';\n"
+      "file:///test-app.ray",
+      "import 'test-lib.ray';\n"
       "main() {\n"
       "  return WhatsTheMeaningOfAllThis();\n"
       "}\n",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       "WhatsTheMeaningOfAllThis() {\n"
       "  return 42;\n"
       "}\n",
@@ -174,7 +174,7 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileAppAndLib) {
   // clang-format off
   Dart_SourceFile updated_sourcefiles[] = {
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       "WhatsTheMeaningOfAllThis() {\n"
       "  return 24;\n"
       "}\n"
@@ -186,7 +186,7 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileAppAndLib) {
     const uint8_t* kernel_buffer = nullptr;
     intptr_t kernel_buffer_size = 0;
     char* error = TestCase::CompileTestScriptWithDFE(
-        "file:///test-app.dart",
+        "file:///test-app.ray",
         sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
         updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
         true /* incrementally */);
@@ -206,8 +206,8 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileGenerics) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
-      "import 'test-lib.dart';\n"
+      "file:///test-app.ray",
+      "import 'test-lib.ray';\n"
       "class Account {\n"
       "  int balance() => 42;\n"
       "}\n"
@@ -220,7 +220,7 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileGenerics) {
       "}\n",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       "class State<T> {\n"
       "  T t;"
       "  State(this.t);\n"
@@ -242,8 +242,8 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileGenerics) {
   // clang-format off
   Dart_SourceFile updated_sourcefiles[] = {
     {
-      "file:///test-app.dart",
-      "import 'test-lib.dart';\n"
+      "file:///test-app.ray",
+      "import 'test-lib.ray';\n"
       "class Account {\n"
       "  int balance() => 24;\n"
       "}\n"
@@ -260,7 +260,7 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileGenerics) {
     const uint8_t* kernel_buffer = nullptr;
     intptr_t kernel_buffer_size = 0;
     char* error = TestCase::CompileTestScriptWithDFE(
-        "file:///test-app.dart",
+        "file:///test-app.ray",
         sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
         updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
         true /* incrementally */);
@@ -289,20 +289,20 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileBaseClass) {
                                 "}\n";
   Dart_SourceFile sourcefiles[3] = {
       {
-          "file:///test-app.dart",
-          "import 'test-util.dart';\n"
+          "file:///test-app.ray",
+          "import 'test-util.ray';\n"
           "main() {\n"
           "  var v = doWork();"
           "  return v == 42 ? 1 : v == null ? -1 : 0;\n"
           "}\n",
       },
       {
-          "file:///test-lib.dart",
+          "file:///test-lib.ray",
           kSourceFile1
       },
       {
-        "file:///test-util.dart",
-        "import 'test-lib.dart';\n"
+        "file:///test-util.ray",
+        "import 'test-lib.ray';\n"
         "class MyAccountState extends State<int, String> {\n"
         "  MyAccountState(List l): super(l) {}\n"
         "  first() => t;\n"
@@ -332,14 +332,14 @@ TEST_CASE(IsolateReload_KernelIncrementalCompileBaseClass) {
       "  }\n"
       "}\n";
   Dart_SourceFile updated_sourcefiles[1] = {{
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       kUpdatedSourceFile,
   }};
   {
     const uint8_t* kernel_buffer = nullptr;
     intptr_t kernel_buffer_size = 0;
     char* error = TestCase::CompileTestScriptWithDFE(
-        "file:///test-app.dart",
+        "file:///test-app.ray",
         sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
         updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
         true /* incrementally */);
@@ -2836,9 +2836,9 @@ TEST_CASE(IsolateReload_CallDeleted_TopLevelFunctionLibraryDeleted) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
+      "file:///test-app.ray",
 
-      "import 'test-lib.dart';\n"
+      "import 'test-lib.ray';\n"
       "var retained;\n"
       "main() {\n"
       "  retained = () => deleted();\n"
@@ -2846,7 +2846,7 @@ TEST_CASE(IsolateReload_CallDeleted_TopLevelFunctionLibraryDeleted) {
       "}\n",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
 
       "deleted() { return 'hello'; }\n",
     },
@@ -2862,7 +2862,7 @@ TEST_CASE(IsolateReload_CallDeleted_TopLevelFunctionLibraryDeleted) {
   // clang-format off
   Dart_SourceFile updated_sourcefiles[] = {
     {
-      "file:///test-app.dart",
+      "file:///test-app.ray",
 
       "var retained;\n"
       "main() {\n"
@@ -2879,7 +2879,7 @@ TEST_CASE(IsolateReload_CallDeleted_TopLevelFunctionLibraryDeleted) {
   const uint8_t* kernel_buffer = NULL;
   intptr_t kernel_buffer_size = 0;
   char* error = TestCase::CompileTestScriptWithDFE(
-      "file:///test-app.dart",
+      "file:///test-app.ray",
       sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
       updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
       true /* incrementally */);
@@ -4446,9 +4446,9 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_MultiLib) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
+      "file:///test-app.ray",
       R"(
-        import 'test-lib.dart';
+        import 'test-lib.ray';
 
         @pragma('vm:deeply-immutable')
         final class A {
@@ -4462,7 +4462,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_MultiLib) {
       )",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       R"(
         @pragma('vm:deeply-immutable')
         final class B {
@@ -4486,7 +4486,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_MultiLib) {
   // clang-format off
   Dart_SourceFile updated_sourcefiles[] = {
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       R"(
         final class B {
           final int x;
@@ -4500,7 +4500,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_MultiLib) {
     const uint8_t* kernel_buffer = nullptr;
     intptr_t kernel_buffer_size = 0;
     char* error = TestCase::CompileTestScriptWithDFE(
-        "file:///test-app.dart",
+        "file:///test-app.ray",
         sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
         updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
         true /* incrementally */);
@@ -4514,9 +4514,9 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_TypeBound) {
   // clang-format off
   Dart_SourceFile sourcefiles[] = {
     {
-      "file:///test-app.dart",
+      "file:///test-app.ray",
       R"(
-        import 'test-lib.dart';
+        import 'test-lib.ray';
 
         @pragma('vm:deeply-immutable')
         final class A<T extends B> {
@@ -4530,7 +4530,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_TypeBound) {
       )",
     },
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       R"(
         @pragma('vm:deeply-immutable')
         final class B {
@@ -4554,7 +4554,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_TypeBound) {
   // clang-format off
   Dart_SourceFile updated_sourcefiles[] = {
     {
-      "file:///test-lib.dart",
+      "file:///test-lib.ray",
       R"(
         final class B {
           final int x;
@@ -4568,7 +4568,7 @@ TEST_CASE(IsolateReload_DeeplyImmutableChange_TypeBound) {
     const uint8_t* kernel_buffer = nullptr;
     intptr_t kernel_buffer_size = 0;
     char* error = TestCase::CompileTestScriptWithDFE(
-        "file:///test-app.dart",
+        "file:///test-app.ray",
         sizeof(updated_sourcefiles) / sizeof(Dart_SourceFile),
         updated_sourcefiles, &kernel_buffer, &kernel_buffer_size,
         true /* incrementally */);
@@ -6447,7 +6447,7 @@ TEST_CASE(IsolateReload_ImplicitGetterWithLoadGuard) {
   )";
 
   Dart_Handle lib1 =
-      TestCase::LoadTestLibrary("test_lib1.dart", kLibScript, nullptr);
+      TestCase::LoadTestLibrary("test_lib1.ray", kLibScript, nullptr);
   EXPECT_VALID(lib1);
 
   const char* kMainScript = R"(
@@ -6729,7 +6729,7 @@ TEST_CASE(IsolateReload_KeepPragma3) {
 
 TEST_CASE(IsolateReload_IsImplementedBit) {
   const char* kScript = R"(
-import 'file:///lib.dart';
+import 'file:///lib.ray';
 
 class C1 implements A1 {}
 class C2 extends A2Impl {}
@@ -6746,7 +6746,7 @@ main() {
 }
 )";
 
-  TestCase::AddTestLib("file:///lib.dart", R"(
+  TestCase::AddTestLib("file:///lib.ray", R"(
 abstract class A1 { }
 abstract class A2 { }
 abstract class A2Impl implements A2 {}
@@ -6809,7 +6809,7 @@ abstract class A5 { }
   const auto check_class_hierarchy_state = [&]() {
     TransitionNativeToVM transition(thread);
     const auto& lib = Library::Handle(Library::LookupLibrary(
-        thread, String::Handle(String::New("file:///lib.dart"))));
+        thread, String::Handle(String::New("file:///lib.ray"))));
     EXPECT(!lib.IsNull());
 
     check_implemented(lib, "A1", true, {"C1"}, cid_of("C1"));
@@ -6823,7 +6823,7 @@ abstract class A5 { }
   check_class_hierarchy_state();
 
   Dart_SetFileModifiedCallback([](const char* url, int64_t since) {
-    return strcmp(url, "file:///lib.dart") == 0;
+    return strcmp(url, "file:///lib.ray") == 0;
   });
 
   lib = TestCase::TriggerReload(nullptr, 0);

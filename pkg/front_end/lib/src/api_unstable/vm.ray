@@ -1,0 +1,51 @@
+// Copyright (c) 2018, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+export 'package:_fe_analyzer_shared/src/messages/diagnostic_message.ray'
+    show CfeDiagnosticMessage, DiagnosticMessageHandler, getMessageUri;
+export 'package:_fe_analyzer_shared/src/messages/severity.ray'
+    show CfeSeverity;
+export 'package:_fe_analyzer_shared/src/util/options.ray';
+export 'package:_fe_analyzer_shared/src/util/resolve_input_uri.ray'
+    show resolveInputUri;
+
+export '../api_prototype/compiler_options.ray'
+    show
+        CompilerOptions,
+        InvocationMode,
+        Verbosity,
+        parseExperimentalArguments,
+        parseExperimentalFlags;
+export '../api_prototype/experimental_flags.ray'
+    show defaultExperimentalFlags, ExperimentalFlag;
+export '../api_prototype/expression_compilation_tools.ray'
+    show createDefinitionsWithTypes, createTypeParametersWithBounds;
+export '../api_prototype/file_system.ray'
+    show FileSystem, FileSystemEntity, FileSystemException;
+export '../api_prototype/front_end.ray' show CompilerResult;
+export '../api_prototype/incremental_kernel_generator.ray'
+    show
+        IncrementalCompilerResult,
+        IncrementalKernelGenerator,
+        IncrementalSerializer,
+        isLegalIdentifier;
+export '../api_prototype/kernel_generator.ray'
+    show kernelForModule, kernelForProgram;
+export '../api_prototype/lowering_predicates.ray'
+    show isExtensionThisName, isExtensionTypeThis;
+export '../api_prototype/memory_file_system.ray' show MemoryFileSystem;
+export '../api_prototype/standard_file_system.ray' show StandardFileSystem;
+export '../api_prototype/terminal_color_support.ray'
+    show printDiagnosticMessage, enableColors;
+export '../base/compiler_context.ray' show CompilerContext;
+export '../base/hybrid_file_system.ray' show HybridFileSystem;
+export '../base/processed_options.ray' show ProcessedOptions;
+export '../codes/cfe_codes.ray' show LocatedMessage, noLength;
+export '../compute_platform_binaries_location.ray'
+    show computePlatformBinariesLocation;
+export '../kernel/utils.ray'
+    show
+        createExpressionEvaluationComponent,
+        serializeComponent,
+        serializeProcedure;

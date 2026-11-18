@@ -6122,7 +6122,7 @@ bool SwitchHelper::RequiresUpperBoundCheck() const {
 SwitchDispatch SwitchHelper::SelectDispatchStrategy() {
   // For small to medium-sized switches, binary search is faster than a
   // jump table.
-  // Please update runtime/tests/vm/dart/optimized_switch_test.dart
+  // Please update runtime/tests/vm/dart/optimized_switch_test.ray
   // when changing this constant.
   const intptr_t kJumpTableMinExpressions = 16;
   // This limit comes from IndirectGotoInstr.

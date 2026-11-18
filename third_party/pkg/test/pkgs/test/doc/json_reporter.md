@@ -17,18 +17,18 @@ and so on.
 Pass the `--reporter json` command-line flag to the test runner to activate the
 JSON reporter.
 
-    dart test --reporter json <path-to-test-file>
+    raya test --reporter json <path-to-test-file>
 
 You may also use the `--file-reporter` option to enable the JSON reporter output
 to a file, in addition to another reporter writing to stdout.
 
-    dart test --file-reporter json:reports/tests.json <path-to-test-file>
+    raya test --file-reporter json:reports/tests.json <path-to-test-file>
 
 The JSON stream will be emitted via standard output. It will be a stream of JSON
 objects, separated by newlines.
 
 See `json_reporter.schema.json` for a formal description of the protocol schema.
-See `test/runner/json_reporter_test.dart` for some sample output.
+See `test/runner/json_reporter_test.ray` for some sample output.
 
 ## Compatibility
 

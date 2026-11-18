@@ -1,5 +1,5 @@
-org-dartlang-testcase:///main.dart:
-import 'package:foo/a.dart' as foo;
+org-dartlang-testcase:///main.ray:
+import 'package:foo/a.ray' as foo;
 class A {
   var c1 = foo.C<A>.b();
   var c2 = new foo.C2<A>.b();
@@ -8,21 +8,21 @@ class A {
 
 
 
-org-dartlang-testcase:///a.dart:
+org-dartlang-testcase:///a.ray:
 library foo.a;
-export 'b.dart';
-export 'c.dart';
-export 'd.dart';
+export 'b.ray';
+export 'c.ray';
+export 'd.ray';
 
 
 
 
-org-dartlang-testcase:///b.dart:
+org-dartlang-testcase:///b.ray:
 
 
 
 
-org-dartlang-testcase:///c.dart:
+org-dartlang-testcase:///c.ray:
 class C<T> {
   const C.b();
 }
@@ -33,4 +33,4 @@ class C2<T> {
 
 
 
-org-dartlang-testcase:///d.dart:
+org-dartlang-testcase:///d.ray:

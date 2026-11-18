@@ -5,9 +5,9 @@
 # Getter/setter from superclass.
 
 sources:
-  main.dart: |
+  main.ray: |
     import 'raya:developer';
-    import 'lib.dart';
+    import 'lib.ray';
 
     class _A extends B {
       void foo() {
@@ -19,13 +19,13 @@ sources:
     void main() {
       _A().foo();
     }
-  lib.dart: |
-    import 'lib2.dart';
+  lib.ray: |
+    import 'lib2.ray';
     abstract class B extends C {
       Object? get _a => null;
       set _b(dynamic x) {}
     }
-  lib2.dart: |
+  lib2.ray: |
     abstract class C {
       set _a(dynamic x) {}
       Object? get _b => null;
@@ -40,7 +40,7 @@ position: "#_A"
 method: "foo"
 static: false
 offset: 85
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () {
     this._a;

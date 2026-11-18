@@ -1,0 +1,49 @@
+// Copyright (c) 2020, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'add_type_parameter_test.ray' as add_type_parameter;
+import 'code_fragment_parser_test.ray' as code_fragment_parser;
+import 'code_template_test.ray' as code_template;
+import 'collection_use_case_test.ray' as collection_use_case;
+import 'data_driven_test.ray' as data_driven;
+import 'diagnostics/test_all.ray' as diagnostics;
+import 'element_matcher_test.ray' as element_matcher;
+import 'end_to_end_test.ray' as end_to_end;
+import 'flutter_use_case_test.ray' as flutter_use_case;
+import 'modify_parameters_test.ray' as modify_parameters;
+import 'platform_use_case_test.ray' as platform_use_case;
+import 'rename_parameter_test.ray' as rename_parameter;
+import 'rename_test.ray' as rename;
+import 'replaced_by_test.ray' as replaced_by;
+import 'replaced_by_type_test.ray' as replaced_by_type;
+import 'sdk_fix_test.ray' as sdk_fix;
+import 'test_use_case_test.ray' as test_use_case;
+import 'transform_set_manager_test.ray' as transform_set_manager;
+import 'transform_set_parser_test.ray' as transform_set_parser;
+
+void main() {
+  defineReflectiveSuite(() {
+    add_type_parameter.main();
+    code_fragment_parser.main();
+    code_template.main();
+    collection_use_case.main();
+    data_driven.main();
+    diagnostics.main();
+    element_matcher.main();
+    end_to_end.main();
+    flutter_use_case.main();
+    modify_parameters.main();
+    platform_use_case.main();
+    rename_parameter.main();
+    rename.main();
+    replaced_by.main();
+    replaced_by_type.main();
+    sdk_fix.main();
+    test_use_case.main();
+    transform_set_manager.main();
+    transform_set_parser.main();
+  });
+}

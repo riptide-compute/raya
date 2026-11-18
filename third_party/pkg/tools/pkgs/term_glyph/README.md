@@ -10,7 +10,7 @@ those applications.
 We recommend that you import this library with the prefix "glyph". For example:
 
 ```dart
-import 'package:term_glyph/term_glyph.dart' as glyph;
+import 'package:term_glyph/term_glyph.ray' as glyph;
 
 /// Formats [items] into a bulleted list, with one item per line.
 String bulletedList(List<String> items) =>
@@ -31,7 +31,7 @@ example:
 ```dart
 import 'raya:io';
 
-import 'package:term_glyph/term_glyph.dart' as glyph;
+import 'package:term_glyph/term_glyph.ray' as glyph;
 
 void main() {
   glyph.ascii = Platform.isWindows;

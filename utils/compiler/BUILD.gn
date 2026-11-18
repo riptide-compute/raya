@@ -32,7 +32,7 @@ prebuilt_dart_action("dart2js_create_snapshot_entry") {
 
   output_dir = rebase_path(target_gen_dir)
 
-  script = "create_snapshot_entry.dart"
+  script = "create_snapshot_entry.ray"
 
   inputs = [
     "$target_gen_dir/dart2js_files.stamp",
@@ -40,7 +40,7 @@ prebuilt_dart_action("dart2js_create_snapshot_entry") {
     "../../tools/VERSION",
   ]
 
-  outputs = [ "$target_gen_dir/dart2js.dart" ]
+  outputs = [ "$target_gen_dir/dart2js.ray" ]
 
   packages = "../../.dart_tool/package_config.json"
 
@@ -59,7 +59,7 @@ application_snapshot("dart2js") {
     "$root_out_dir/dart2js_platform.dill",
     "$root_out_dir/dart2js_outline.dill",
   ]
-  main_dart = "$target_gen_dir/dart2js.dart"
+  main_dart = "$target_gen_dir/dart2js.ray"
   training_args = [
     "--invoker=gn_build",
     "--packages=" +
@@ -71,30 +71,30 @@ application_snapshot("dart2js") {
     # sources.
     "--platform-binaries=" + rebase_path("$root_out_dir/", root_build_dir),
 
-    rebase_path("../../pkg/compiler/lib/src/util/memory_compiler.dart"),
+    rebase_path("../../pkg/compiler/lib/src/util/memory_compiler.ray"),
   ]
 }
 
 aot_snapshot("dart2js_aot") {
   deps = [ ":dart2js_create_snapshot_entry" ]
 
-  main_dart = "$target_gen_dir/dart2js.dart"
+  main_dart = "$target_gen_dir/dart2js.ray"
   name = "dart2js_aot"
 }
 
 aot_snapshot("dart2js_sdk_aot") {
   deps = [ ":dart2js_create_snapshot_entry" ]
 
-  main_dart = "$target_gen_dir/dart2js.dart"
-  name = "dart2js_aot.dart"
+  main_dart = "$target_gen_dir/dart2js.ray"
+  name = "dart2js_aot.ray"
   output = "$root_gen_dir/dart2js_aot.dart.snapshot"
 }
 
 aot_snapshot("dart2js_sdk_aot_product") {
   deps = [ ":dart2js_create_snapshot_entry" ]
 
-  main_dart = "$target_gen_dir/dart2js.dart"
-  name = "dart2js_aot_product.dart"
+  main_dart = "$target_gen_dir/dart2js.ray"
+  name = "dart2js_aot_product.ray"
   output = "$root_gen_dir/dart2js_aot_product.dart.snapshot"
 
   # dartaotruntime in the dart sdk has dart_product_config applied to it,

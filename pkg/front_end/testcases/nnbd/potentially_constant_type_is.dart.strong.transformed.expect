@@ -116,10 +116,10 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///potentially_constant_type_is.dart:
-- Class. (from org-dartlang-testcase:///potentially_constant_type_is.dart:16:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- ClassWithBound. (from org-dartlang-testcase:///potentially_constant_type_is.dart:22:9)
-- ClassWithBound.withValue (from org-dartlang-testcase:///potentially_constant_type_is.dart:24:9)
-- ClassWithList. (from org-dartlang-testcase:///potentially_constant_type_is.dart:30:9)
-- ClassWithFunction. (from org-dartlang-testcase:///potentially_constant_type_is.dart:36:9)
+org-dartlang-testcase:///potentially_constant_type_is.ray:
+- Class. (from org-dartlang-testcase:///potentially_constant_type_is.ray:16:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- ClassWithBound. (from org-dartlang-testcase:///potentially_constant_type_is.ray:22:9)
+- ClassWithBound.withValue (from org-dartlang-testcase:///potentially_constant_type_is.ray:24:9)
+- ClassWithList. (from org-dartlang-testcase:///potentially_constant_type_is.ray:30:9)
+- ClassWithFunction. (from org-dartlang-testcase:///potentially_constant_type_is.ray:36:9)

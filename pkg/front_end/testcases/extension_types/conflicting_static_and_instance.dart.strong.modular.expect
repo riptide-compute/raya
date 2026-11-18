@@ -2,73 +2,73 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:10:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:10:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get x => 1; // Error
 //                  ^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:6:8: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:6:8: Context: This is the inherited member.
 //   void x() {} // Ok
 //        ^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:28:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:28:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get x => 1; // Error
 //                  ^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:14:8: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:14:8: Context: This is the inherited member.
 //   void x() {} // Ok
 //        ^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:32:14: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:32:14: Error: Can't declare a member that conflicts with an inherited one.
 //   static int x() => 2; // Error
 //              ^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:14:8: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:14:8: Context: This is the inherited member.
 //   void x() {} // Ok
 //        ^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:36:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:36:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set x(int i) {} // Error
 //                   ^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:14:8: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:14:8: Context: This is the inherited member.
 //   void x() {} // Ok
 //        ^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:40:14: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:40:14: Error: Can't declare a member that conflicts with an inherited one.
 //   static int x = 4; // Error
 //              ^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:14:8: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:14:8: Context: This is the inherited member.
 //   void x() {} // Ok
 //        ^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:44:14: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:44:14: Error: Can't declare a member that conflicts with an inherited one.
 //   static int id1() => 2; // Ok
 //              ^^^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:17:23: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:17:23: Context: This is the inherited member.
 // extension type I2(int id1) {}
 //                       ^^^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:48:18: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:48:18: Error: Can't declare a member that conflicts with an inherited one.
 //   static int get id1 => 2; // Error
 //                  ^^^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:17:23: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:17:23: Context: This is the inherited member.
 // extension type I2(int id1) {}
 //                       ^^^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:52:14: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:52:14: Error: Can't declare a member that conflicts with an inherited one.
 //   static int id1 = 5; // Ok
 //              ^^^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:17:23: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:17:23: Context: This is the inherited member.
 // extension type I2(int id1) {}
 //                       ^^^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:56:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:56:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set id1(int id) {} // Error
 //                   ^^^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:17:23: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:17:23: Context: This is the inherited member.
 // extension type I2(int id1) {}
 //                       ^^^
 //
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:62:19: Error: Can't declare a member that conflicts with an inherited one.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:62:19: Error: Can't declare a member that conflicts with an inherited one.
 //   static void set property(int value) {} /* Error */
 //                   ^^^^^^^^
-// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.dart:20:11: Context: This is the inherited member.
+// pkg/front_end/testcases/extension_types/conflicting_static_and_instance.ray:20:11: Context: This is the inherited member.
 //   int get property => 42;
 //           ^^^^^^^^
 //

@@ -18,12 +18,12 @@ Once set up to build the SDK, run:
 ### Testing your changes against a local Flutter project
 
 There may be times where you want to test your SDK changes locally against a
-Flutter project. To do this, you can use the `copy_dart_to_flutter.dart` script
+Flutter project. To do this, you can use the `copy_dart_to_flutter.ray` script
 in the `sdk/tools/` directory.
 
 To see usage information for this script, run:
 ```sh
-dart ./tools/copy_dart_to_flutter.dart -h
+dart ./tools/copy_dart_to_flutter.ray -h
 ```
 
 For ease of use, consider setting the `LOCAL_DART_SDK` and `LOCAL_FLUTTER_SDK`
@@ -37,9 +37,9 @@ export LOCAL_FLUTTER_SDK='/Users/me/path/to/flutter'
 ```
 
 Instructions for testing your local changes against a Flutter project:
-1. Run the `copy_dart_to_flutter.dart` script.
+1. Run the `copy_dart_to_flutter.ray` script.
     ```sh
-    dart ./tools/copy_dart_to_flutter.dart
+    dart ./tools/copy_dart_to_flutter.ray
     ```
 2. Open a Flutter project in your IDE and restart the Analysis Server to test
 your changes.
@@ -67,7 +67,7 @@ To run just the analysis server integration tests:
 To run a single test:
 
 ```
-dart test pkg/analysis_server/test/some_test.dart
+raya test pkg/analysis_server/test/some_test.ray
 ```
 
 > Note: `dart` may need to point to a Dart SDK built from source

@@ -1,7 +1,7 @@
 // @dart = 2.14
 
-import 'new_as_selector.dart' as prefix1;
-import 'new_as_selector.dart' deferred as prefix2 hide E;
+import 'new_as_selector.ray' as prefix1;
+import 'new_as_selector.ray' deferred as prefix2 hide E;
 
 C c = C();
 

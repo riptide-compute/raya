@@ -2,156 +2,156 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:16:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:16:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int instanceField = 1;
 //       ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:17:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:17:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int instanceField = 2;
 //       ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:19:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:19:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int instanceFieldAndSetter1 = 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:23:7: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:23:7: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   int instanceFieldAndSetter2 = 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:25:18: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:25:18: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   late final int instanceLateFinalFieldAndSetter1;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:29:18: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:29:18: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   late final int instanceLateFinalFieldAndSetter2;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:31:13: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:31:13: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   final int instanceDuplicateFieldAndSetter = 1;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:32:13: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:32:13: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   final int instanceDuplicateFieldAndSetter = 2;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:35:13: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:35:13: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   final int instanceFieldAndDuplicateSetter = 1;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:40:13: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:40:13: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   final int instanceDuplicateFieldAndDuplicateSetter = 1;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:41:13: Error: Extensions can't declare instance fields
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:41:13: Error: Extensions can't declare instance fields
 // Try removing the field declaration or making it a static field
 //   final int instanceDuplicateFieldAndDuplicateSetter = 2;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:7:7: Error: 'instanceMethod' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:7:7: Error: 'instanceMethod' is already declared in this scope.
 //   int instanceMethod() => 2;
 //       ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:6:7: Context: Previous declaration of 'instanceMethod'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:6:7: Context: Previous declaration of 'instanceMethod'.
 //   int instanceMethod() => 1;
 //       ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:10:11: Error: 'instanceGetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:10:11: Error: 'instanceGetter' is already declared in this scope.
 //   int get instanceGetter => 2;
 //           ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:9:11: Context: Previous declaration of 'instanceGetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:9:11: Context: Previous declaration of 'instanceGetter'.
 //   int get instanceGetter => 1;
 //           ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:14:12: Error: 'instanceSetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:14:12: Error: 'instanceSetter' is already declared in this scope.
 //   void set instanceSetter(value) {}
 //            ^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:12:12: Context: Previous declaration of 'instanceSetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:12:12: Context: Previous declaration of 'instanceSetter'.
 //   void set instanceSetter(value) {}
 //            ^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:17:7: Error: 'instanceField' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:17:7: Error: 'instanceField' is already declared in this scope.
 //   int instanceField = 2;
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:16:7: Context: Previous declaration of 'instanceField'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:16:7: Context: Previous declaration of 'instanceField'.
 //   int instanceField = 1;
 //       ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:20:12: Error: Conflicts with the implicit setter of the field 'instanceFieldAndSetter1'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:20:12: Error: Conflicts with the implicit setter of the field 'instanceFieldAndSetter1'.
 //   void set instanceFieldAndSetter1(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:19:7: Context: Field 'instanceFieldAndSetter1' with the implicit setter.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:19:7: Context: Field 'instanceFieldAndSetter1' with the implicit setter.
 //   int instanceFieldAndSetter1 = 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:23:7: Error: The declaration conflicts with setter 'instanceFieldAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:23:7: Error: The declaration conflicts with setter 'instanceFieldAndSetter2'.
 //   int instanceFieldAndSetter2 = 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:22:12: Context: Conflicting setter 'instanceFieldAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:22:12: Context: Conflicting setter 'instanceFieldAndSetter2'.
 //   void set instanceFieldAndSetter2(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:26:12: Error: Conflicts with the implicit setter of the field 'instanceLateFinalFieldAndSetter1'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:26:12: Error: Conflicts with the implicit setter of the field 'instanceLateFinalFieldAndSetter1'.
 //   void set instanceLateFinalFieldAndSetter1(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:25:18: Context: Field 'instanceLateFinalFieldAndSetter1' with the implicit setter.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:25:18: Context: Field 'instanceLateFinalFieldAndSetter1' with the implicit setter.
 //   late final int instanceLateFinalFieldAndSetter1;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:29:18: Error: The declaration conflicts with setter 'instanceLateFinalFieldAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:29:18: Error: The declaration conflicts with setter 'instanceLateFinalFieldAndSetter2'.
 //   late final int instanceLateFinalFieldAndSetter2;
 //                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:28:12: Context: Conflicting setter 'instanceLateFinalFieldAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:28:12: Context: Conflicting setter 'instanceLateFinalFieldAndSetter2'.
 //   void set instanceLateFinalFieldAndSetter2(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:32:13: Error: 'instanceDuplicateFieldAndSetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:32:13: Error: 'instanceDuplicateFieldAndSetter' is already declared in this scope.
 //   final int instanceDuplicateFieldAndSetter = 2;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:31:13: Context: Previous declaration of 'instanceDuplicateFieldAndSetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:31:13: Context: Previous declaration of 'instanceDuplicateFieldAndSetter'.
 //   final int instanceDuplicateFieldAndSetter = 1;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:38:12: Error: 'instanceFieldAndDuplicateSetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:38:12: Error: 'instanceFieldAndDuplicateSetter' is already declared in this scope.
 //   void set instanceFieldAndDuplicateSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:36:12: Context: Previous declaration of 'instanceFieldAndDuplicateSetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:36:12: Context: Previous declaration of 'instanceFieldAndDuplicateSetter'.
 //   void set instanceFieldAndDuplicateSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:41:13: Error: 'instanceDuplicateFieldAndDuplicateSetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:41:13: Error: 'instanceDuplicateFieldAndDuplicateSetter' is already declared in this scope.
 //   final int instanceDuplicateFieldAndDuplicateSetter = 2;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:40:13: Context: Previous declaration of 'instanceDuplicateFieldAndDuplicateSetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:40:13: Context: Previous declaration of 'instanceDuplicateFieldAndDuplicateSetter'.
 //   final int instanceDuplicateFieldAndDuplicateSetter = 1;
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:44:12: Error: 'instanceDuplicateFieldAndDuplicateSetter' is already declared in this scope.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:44:12: Error: 'instanceDuplicateFieldAndDuplicateSetter' is already declared in this scope.
 //   void set instanceDuplicateFieldAndDuplicateSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:42:12: Context: Previous declaration of 'instanceDuplicateFieldAndDuplicateSetter'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:42:12: Context: Previous declaration of 'instanceDuplicateFieldAndDuplicateSetter'.
 //   void set instanceDuplicateFieldAndDuplicateSetter(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:47:12: Error: The setter conflicts with declaration 'instanceMethodAndSetter1'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:47:12: Error: The setter conflicts with declaration 'instanceMethodAndSetter1'.
 //   void set instanceMethodAndSetter1(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:46:7: Context: Conflicting declaration 'instanceMethodAndSetter1'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:46:7: Context: Conflicting declaration 'instanceMethodAndSetter1'.
 //   int instanceMethodAndSetter1() => 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:50:7: Error: The declaration conflicts with setter 'instanceMethodAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:50:7: Error: The declaration conflicts with setter 'instanceMethodAndSetter2'.
 //   int instanceMethodAndSetter2() => 1;
 //       ^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/nnbd/duplicates_instance_extension.dart:49:12: Context: Conflicting setter 'instanceMethodAndSetter2'.
+// pkg/front_end/testcases/nnbd/duplicates_instance_extension.ray:49:12: Context: Conflicting setter 'instanceMethodAndSetter2'.
 //   void set instanceMethodAndSetter2(int value) {}
 //            ^^^^^^^^^^^^^^^^^^^^^^^^
 //

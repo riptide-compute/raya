@@ -3,7 +3,7 @@
 name: SwiftLibrary
 description: Bindings for swift_api.
 language: objc
-output: 'swift_api_bindings.dart'
+output: 'swift_api_bindings.ray'
 exclude-all-by-default: true
 objc-interfaces:
   include:

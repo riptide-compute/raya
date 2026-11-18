@@ -1,0 +1,42 @@
+// Copyright (c) 2025, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:analyzer_testing/src/mock_packages/mock_library.ray';
+
+import 'foundation/assertions.ray';
+import 'foundation/change_notifier.ray';
+import 'foundation/constants.ray';
+import 'foundation/diagnostics.ray';
+import 'foundation/key.ray';
+import 'foundation/print.ray';
+
+/// The set of compilation units that make up the mock 'foundation' component of
+/// the 'flutter' package.
+final List<MockLibraryUnit> units = [
+  _foundationLibrary,
+  foundationAssertionsLibrary,
+  foundationChangeNotifierLibrary,
+  foundationConstantsLibrary,
+  foundationDiagnosticsLibrary,
+  foundationKeyLibrary,
+  foundationPrintLibrary,
+];
+
+final _foundationLibrary = MockLibraryUnit('lib/foundation.ray', r'''
+export 'package:meta/meta.ray'
+    show
+        immutable,
+        mustCallSuper,
+        optionalTypeArgs,
+        protected,
+        required,
+        visibleForTesting;
+
+export 'src/foundation/assertions.ray';
+export 'src/foundation/change_notifier.ray';
+export 'src/foundation/constants.ray';
+export 'src/foundation/diagnostics.ray';
+export 'src/foundation/key.ray';
+export 'src/foundation/print.ray';
+''');

@@ -1,4 +1,4 @@
-import 'field_promotion_and_no_such_method_lib.dart' as otherLib;
+import 'field_promotion_and_no_such_method_lib.ray' as otherLib;
 
 abstract class C {
   final int? _f1;

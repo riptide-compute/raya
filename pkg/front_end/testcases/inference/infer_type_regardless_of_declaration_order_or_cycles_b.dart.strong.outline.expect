@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "infer_type_regardless_of_declaration_order_or_cycles.dart" as test;
+import "infer_type_regardless_of_declaration_order_or_cycles.ray" as test;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles.ray";
 
 class B extends test::A {
   synthetic constructor •() → self::B
@@ -13,10 +13,10 @@ static method main() → dynamic
 
 library test;
 import self as test;
-import "infer_type_regardless_of_declaration_order_or_cycles_b.dart" as self;
+import "infer_type_regardless_of_declaration_order_or_cycles_b.ray" as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.dart";
+import "org-dartlang-testcase:///infer_type_regardless_of_declaration_order_or_cycles_b.ray";
 
 class C extends self::B {
   synthetic constructor •() → test::C

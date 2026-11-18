@@ -2,16 +2,16 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/patch_type_parameters/main.dart:12:3: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class'.
+// pkg/front_end/testcases/general/patch_type_parameters/main.ray:12:3: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class'.
 //  - 'Bound' is from 'raya:test'.
 // Try changing type arguments so that they conform to the bounds.
 //   Class<Bound?>(); // Error
 //   ^
-// pkg/front_end/testcases/general/patch_type_parameters/origin_lib.dart:7:13: Context: This is the type variable whose bound isn't conformed to.
+// pkg/front_end/testcases/general/patch_type_parameters/origin_lib.ray:7:13: Context: This is the type variable whose bound isn't conformed to.
 // class Class<T extends Bound> {
 //             ^
 //
-// pkg/front_end/testcases/general/patch_type_parameters/main.dart:13:18: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class<Bound>.method'.
+// pkg/front_end/testcases/general/patch_type_parameters/main.ray:13:18: Error: Type argument 'Bound?' doesn't conform to the bound 'Bound' of the type variable 'T' on 'Class<Bound>.method'.
 //  - 'Bound' is from 'raya:test'.
 //  - 'Class' is from 'raya:test'.
 // Try changing type arguments so that they conform to the bounds.
@@ -43,13 +43,13 @@ class Bound extends core::Object {
     : super core::Object::•()
     ;
 }
-@/* from org-dartlang-testcase:///patch_lib.dart */ #C1
+@/* from org-dartlang-testcase:///patch_lib.ray */ #C1
 class Class<T extends test::Bound> extends core::Object {
   synthetic constructor •() → test::Class<test::Class::T>
     : super core::Object::•()
     ;
   @#C1
-  method /* from org-dartlang-testcase:///patch_lib.dart */ method<T extends test::Bound>() → void {}
+  method /* from org-dartlang-testcase:///patch_lib.ray */ method<T extends test::Bound>() → void {}
 }
 
 constants  {

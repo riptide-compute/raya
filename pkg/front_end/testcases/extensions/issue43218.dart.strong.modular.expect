@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extensions/issue43218.dart:24:10: Error: Setter not found: 'id'.
+// pkg/front_end/testcases/extensions/issue43218.ray:24:10: Error: Setter not found: 'id'.
 //   Ext(c).id++;
 //          ^^
 //
@@ -29,7 +29,7 @@ static extension-member method Ext|get#id(lowered final self::C #this) → core:
   return #this.{self::C::value}{core::int}.{core::num::+}(1){(core::num) → core::int};
 static method test() → dynamic {
   self::C c = new self::C::•();
-  invalid-expression "pkg/front_end/testcases/extensions/issue43218.dart:24:10: Error: Setter not found: 'id'.
+  invalid-expression "pkg/front_end/testcases/extensions/issue43218.ray:24:10: Error: Setter not found: 'id'.
   Ext(c).id++;
          ^^";
 }

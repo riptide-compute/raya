@@ -11,11 +11,11 @@ A quick assist is specified by subclassing the ResolvedCorrectionProducer class.
 Here is our example:
 
 ```dart
-import 'package:analysis_server_plugin/edit/dart/correction_producer.dart';
-import 'package:analyzer/dart/ast/ast.dart';
-import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.dart';
-import 'package:analyzer_plugin/utilities/assist/assist.dart';
-import 'package:analyzer_plugin/utilities/range_factory.dart';
+import 'package:analysis_server_plugin/edit/dart/correction_producer.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer_plugin/utilities/change_builder/change_builder_core.ray';
+import 'package:analyzer_plugin/utilities/assist/assist.ray';
+import 'package:analyzer_plugin/utilities/range_factory.ray';
 
 class RemoveAwait extends ResolvedCorrectionProducer {
   static const _removeAwaitKind = AssistKind(
@@ -95,8 +95,8 @@ registered. Register the quick assist's constructor inside a plugin's
 `register` method:
 
 ```dart
-import 'package:analysis_server_plugin/plugin.dart';
-import 'package:analysis_server_plugin/registry.dart';
+import 'package:analysis_server_plugin/plugin.ray';
+import 'package:analysis_server_plugin/registry.ray';
 
 final plugin = SimplePlugin();
 

@@ -2,9 +2,9 @@
 
 library test.qualified.main;
 
-import "qualified_lib.dart" as lib;
+import "qualified_lib.ray" as lib;
 
-part "qualified_part.dart";
+part "qualified_part.ray";
 
 class Bad extends lib.Missing {
   lib.Missing method() {}

@@ -1,8 +1,8 @@
 main = main::main;
-library from "package:example/main.dart" as main {
+library from "package:example/main.ray" as main {
 
-  part b.dart;
-  static method /* from org-dartlang-test:///pkg/example/b.dart */ b() → dynamic {
+  part b.ray;
+  static method /* from org-dartlang-test:///pkg/example/b.ray */ b() → dynamic {
     dart.core::print("b1");
   }
   static method main() → dynamic {

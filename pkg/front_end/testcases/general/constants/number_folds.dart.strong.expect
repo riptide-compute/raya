@@ -2,92 +2,92 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:13:23: Error: '+' is not a prefix operator.
+// pkg/front_end/testcases/general/constants/number_folds.ray:13:23: Error: '+' is not a prefix operator.
 // Try removing '+'.
 // const int unaryPlus = +2;
 //                       ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:9:23: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:9:23: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
 // const int divZero = 2 / 0;
 //                       ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:5:30: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:5:30: Error: Constant evaluation error:
 // const int shiftNegative1 = 2 << -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:5:30: Context: Binary operator '<<' on '2' requires non-negative operand, but was '-1'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:5:30: Context: Binary operator '<<' on '2' requires non-negative operand, but was '-1'.
 // const int shiftNegative1 = 2 << -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:5:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:5:11: Context: While analyzing:
 // const int shiftNegative1 = 2 << -1;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:6:30: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:6:30: Error: Constant evaluation error:
 // const int shiftNegative2 = 2 >>> -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:6:30: Context: Binary operator '>>>' on '2' requires non-negative operand, but was '-1'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:6:30: Context: Binary operator '>>>' on '2' requires non-negative operand, but was '-1'.
 // const int shiftNegative2 = 2 >>> -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:6:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:6:11: Context: While analyzing:
 // const int shiftNegative2 = 2 >>> -1;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:7:30: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:7:30: Error: Constant evaluation error:
 // const int shiftNegative3 = 2 >> -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:7:30: Context: Binary operator '>>' on '2' requires non-negative operand, but was '-1'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:7:30: Context: Binary operator '>>' on '2' requires non-negative operand, but was '-1'.
 // const int shiftNegative3 = 2 >> -1;
 //                              ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:7:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:7:11: Context: While analyzing:
 // const int shiftNegative3 = 2 >> -1;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:8:23: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:8:23: Error: Constant evaluation error:
 // const int modZero = 2 % 0;
 //                       ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:8:23: Context: Binary operator '%' on '2' requires non-zero divisor, but divisor was '0'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:8:23: Context: Binary operator '%' on '2' requires non-zero divisor, but divisor was '0'.
 // const int modZero = 2 % 0;
 //                       ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:8:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:8:11: Context: While analyzing:
 // const int modZero = 2 % 0;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:10:26: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:10:26: Error: Constant evaluation error:
 // const int intdivZero = 2 ~/ 0;
 //                          ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:10:26: Context: Binary operator '~/' on '2' requires non-zero divisor, but divisor was '0'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:10:26: Context: Binary operator '~/' on '2' requires non-zero divisor, but divisor was '0'.
 // const int intdivZero = 2 ~/ 0;
 //                          ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:10:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:10:11: Context: While analyzing:
 // const int intdivZero = 2 ~/ 0;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:36:40: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:36:40: Error: Constant evaluation error:
 // const int doubleTruncateDivZero = 84.2 ~/ 0;
 //                                        ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:36:40: Context: Binary operator '~/' on '84.2' requires non-zero divisor, but divisor was '0'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:36:40: Context: Binary operator '~/' on '84.2' requires non-zero divisor, but divisor was '0'.
 // const int doubleTruncateDivZero = 84.2 ~/ 0;
 //                                        ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:36:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:36:11: Context: While analyzing:
 // const int doubleTruncateDivZero = 84.2 ~/ 0;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:38:40: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:38:40: Error: Constant evaluation error:
 // const int doubleTruncateDivNull = 84.2 ~/ nil;
 //                                        ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:38:43: Context: Expected constant 'null' to be of type 'num', but was of type 'Null'.
+// pkg/front_end/testcases/general/constants/number_folds.ray:38:43: Context: Expected constant 'null' to be of type 'num', but was of type 'Null'.
 // const int doubleTruncateDivNull = 84.2 ~/ nil;
 //                                           ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:38:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:38:11: Context: While analyzing:
 // const int doubleTruncateDivNull = 84.2 ~/ nil;
 //           ^
 //
-// pkg/front_end/testcases/general/constants/number_folds.dart:40:39: Error: Constant evaluation error:
+// pkg/front_end/testcases/general/constants/number_folds.ray:40:39: Error: Constant evaluation error:
 // const int doubleTruncateDivNaN = 84.2 ~/ doubleNan;
 //                                       ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:40:39: Context: Binary operator '84.2 ~/ NaN' results is Infinity or NaN.
+// pkg/front_end/testcases/general/constants/number_folds.ray:40:39: Context: Binary operator '84.2 ~/ NaN' results is Infinity or NaN.
 // const int doubleTruncateDivNaN = 84.2 ~/ doubleNan;
 //                                       ^
-// pkg/front_end/testcases/general/constants/number_folds.dart:40:11: Context: While analyzing:
+// pkg/front_end/testcases/general/constants/number_folds.ray:40:11: Context: While analyzing:
 // const int doubleTruncateDivNaN = 84.2 ~/ doubleNan;
 //           ^
 //
@@ -98,13 +98,13 @@ static const field core::int shiftNegative1 = invalid-expression "Binary operato
 static const field core::int shiftNegative2 = invalid-expression "Binary operator '>>>' on '2' requires non-negative operand, but was '-1'.";
 static const field core::int shiftNegative3 = invalid-expression "Binary operator '>>' on '2' requires non-negative operand, but was '-1'.";
 static const field core::int modZero = invalid-expression "Binary operator '%' on '2' requires non-zero divisor, but divisor was '0'.";
-static const field core::int divZero = invalid-expression "pkg/front_end/testcases/general/constants/number_folds.dart:9:23: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
+static const field core::int divZero = invalid-expression "pkg/front_end/testcases/general/constants/number_folds.ray:9:23: Error: A value of type 'double' can't be assigned to a variable of type 'int'.
 const int divZero = 2 / 0;
                       ^";
 static const field core::int intdivZero = invalid-expression "Binary operator '~/' on '2' requires non-zero divisor, but divisor was '0'.";
 static const field core::int unaryMinus = #C1;
 static const field core::int unaryTilde = #C2;
-static const field core::int unaryPlus = invalid-expression "pkg/front_end/testcases/general/constants/number_folds.dart:13:23: Error: This couldn't be parsed.
+static const field core::int unaryPlus = invalid-expression "pkg/front_end/testcases/general/constants/number_folds.ray:13:23: Error: This couldn't be parsed.
 const int unaryPlus = +2;
                       ^";
 static const field core::int binaryPlus = #C3;

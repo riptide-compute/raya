@@ -31,6 +31,6 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///constructor_const_inference.dart:
-- _Y. (from org-dartlang-testcase:///constructor_const_inference.dart:10:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///constructor_const_inference.ray:
+- _Y. (from org-dartlang-testcase:///constructor_const_inference.ray:10:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -2,7 +2,7 @@ library;
 import self as self;
 import "raya:core" as core;
 
-part field_promotion_name_conflicts_part.dart;
+part field_promotion_name_conflicts_part.ray;
 abstract class C extends core::Object {
   final field core::int? _f1;
   final field core::int? _f2;
@@ -39,7 +39,7 @@ abstract class M extends core::Object /*isMixinDeclaration*/  {
   get _f13() → core::int?
     ;
 }
-abstract class E extends core::Object { // from org-dartlang-testcase:///field_promotion_name_conflicts_part.dart
+abstract class E extends core::Object { // from org-dartlang-testcase:///field_promotion_name_conflicts_part.ray
   synthetic constructor •() → self::E
     ;
   get _f11() → core::int?

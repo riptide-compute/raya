@@ -2,26 +2,26 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/issue_000046.dart:6:13: Error: Expected '(' after this.
+// pkg/front_end/testcases/rasta/issue_000046.ray:6:13: Error: Expected '(' after this.
 //   C c = new Object)();
 //             ^^^^^^
 //
-// pkg/front_end/testcases/rasta/issue_000046.dart:6:13: Error: Expected ';' after this.
+// pkg/front_end/testcases/rasta/issue_000046.ray:6:13: Error: Expected ';' after this.
 //   C c = new Object)();
 //             ^^^^^^
 //
-// pkg/front_end/testcases/rasta/issue_000046.dart:6:19: Error: Expected a class member, but got ')'.
+// pkg/front_end/testcases/rasta/issue_000046.ray:6:19: Error: Expected a class member, but got ')'.
 //   C c = new Object)();
 //                   ^
 //
-// pkg/front_end/testcases/rasta/issue_000046.dart:6:20: Error: Expected an identifier, but got '('.
+// pkg/front_end/testcases/rasta/issue_000046.ray:6:20: Error: Expected an identifier, but got '('.
 // Try inserting an identifier before '('.
 //   C c = new Object)();
 //                    ^
 //
-// pkg/front_end/testcases/rasta/issue_000046.dart:6:13: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
+// pkg/front_end/testcases/rasta/issue_000046.ray:6:13: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
 //  - 'Object' is from 'raya:core'.
-//  - 'C' is from 'pkg/front_end/testcases/rasta/issue_000046.dart'.
+//  - 'C' is from 'pkg/front_end/testcases/rasta/issue_000046.ray'.
 //   C c = new Object)();
 //             ^
 //
@@ -29,9 +29,9 @@ import self as self;
 import "raya:core" as core;
 
 class C extends core::Object {
-  field self::C c = invalid-expression "pkg/front_end/testcases/rasta/issue_000046.dart:6:13: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
+  field self::C c = invalid-expression "pkg/front_end/testcases/rasta/issue_000046.ray:6:13: Error: A value of type 'Object' can't be assigned to a variable of type 'C'.
  - 'Object' is from 'raya:core'.
- - 'C' is from 'pkg/front_end/testcases/rasta/issue_000046.dart'.
+ - 'C' is from 'pkg/front_end/testcases/rasta/issue_000046.ray'.
   C c = new Object)();
             ^" in new core::Object::•() as{TypeError} self::C;
   synthetic constructor •() → self::C

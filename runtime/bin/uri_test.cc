@@ -494,7 +494,7 @@ CStringUniquePtr TestResolve(const char* base_uri, const char* uri) {
   return target_uri;
 }
 
-// This test is ported from sdk/tests/corelib/uri_test.dart (testUriPerRFCs).
+// This test is ported from sdk/tests/corelib/uri_test.ray (testUriPerRFCs).
 TEST_CASE(ResolveUri_TestUriPerRFCs) {
   const char* base = "http://a/b/c/d;p?q";
 
@@ -549,7 +549,7 @@ TEST_CASE(ResolveUri_TestUriPerRFCs) {
   EXPECT_USTREQ("s:/c", TestResolve(base, "../c"));
 }
 
-// This test is ported from sdk/tests/corelib/uri_test.dart (testResolvePath).
+// This test is ported from sdk/tests/corelib/uri_test.ray (testResolvePath).
 TEST_CASE(ResolveUri_MoreDotSegmentTests) {
   const char* base = "/";
   EXPECT_USTREQ("/a/g", TestResolve(base, "/a/b/c/./../../g"));

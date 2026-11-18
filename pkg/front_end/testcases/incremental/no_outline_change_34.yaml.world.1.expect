@@ -1,12 +1,12 @@
 main = main::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 additionalExports = (main::Class,
   main::Extension,
   main::main)
 
-  import "org-dartlang-test:///main.dart";
-  import "org-dartlang-test:///main.dart" as m;
-  export "org-dartlang-test:///main.dart";
+  import "org-dartlang-test:///main.ray";
+  import "org-dartlang-test:///main.ray" as m;
+  export "org-dartlang-test:///main.ray";
 
   extension Extension2 on main::Class {
     method method2 = lib1::Extension2|method2;
@@ -21,10 +21,10 @@ additionalExports = (main::Class,
     lib1::Extension2|method2(a);
   }
 }
-library from "org-dartlang-test:///lib2.dart" as lib2 {
+library from "org-dartlang-test:///lib2.ray" as lib2 {
 
-  import "org-dartlang-test:///lib1.dart";
-  import "org-dartlang-test:///lib1.dart" as l1;
+  import "org-dartlang-test:///lib1.ray";
+  import "org-dartlang-test:///lib1.ray" as l1;
 
   extension Extension3 on main::Class {
     method method3 = lib2::Extension3|method3;
@@ -39,12 +39,12 @@ library from "org-dartlang-test:///lib2.dart" as lib2 {
     lib1::Extension2|method2(a);
   }
 }
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///lib1.dart";
-  import "org-dartlang-test:///lib1.dart" as l1;
-  import "org-dartlang-test:///lib2.dart";
-  import "org-dartlang-test:///lib2.dart" as l2;
+  import "org-dartlang-test:///lib1.ray";
+  import "org-dartlang-test:///lib1.ray" as l1;
+  import "org-dartlang-test:///lib2.ray";
+  import "org-dartlang-test:///lib2.ray" as l2;
 
   class Class extends dart.core::Object {
     synthetic constructor •() → main::Class

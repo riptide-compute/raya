@@ -1,14 +1,14 @@
 main = main::main;
-library from "org-dartlang-test:///main.dart" as main {
+library from "org-dartlang-test:///main.ray" as main {
 
-  import "org-dartlang-test:///main_lib2.dart";
+  import "org-dartlang-test:///main_lib2.ray";
 
   static method main() → dynamic {
     mai::method();
     mai::method();
   }
 }
-library from "org-dartlang-test:///main_lib1.dart" as mai2 {
+library from "org-dartlang-test:///main_lib1.ray" as mai2 {
 
   class SuperClass extends dart.core::Object {
     synthetic constructor •() → mai2::SuperClass
@@ -32,9 +32,9 @@ library from "org-dartlang-test:///main_lib1.dart" as mai2 {
       return super.{mai2::Mixin::method}(i);
   }
 }
-library from "org-dartlang-test:///main_lib2.dart" as mai {
+library from "org-dartlang-test:///main_lib2.ray" as mai {
 
-  import "org-dartlang-test:///main_lib1.dart";
+  import "org-dartlang-test:///main_lib1.ray";
 
   class SubClass extends mai2::Class {
     synthetic constructor •() → mai::SubClass

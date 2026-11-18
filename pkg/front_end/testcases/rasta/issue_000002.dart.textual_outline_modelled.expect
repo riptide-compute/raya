@@ -1,6 +1,6 @@
 import 'raya:typed_data';
 
-import 'package:expect/expect.dart';
+import 'package:expect/expect.ray';
 
 class Foo {
   Foo(this.value) {}

@@ -37,15 +37,15 @@ jobs:
       - run: echo "${{ toJSON(github.event.pull_request.labels.*.name) }}"
 
       - name: Install local version of `package:canary`
-        run: dart pub global activate -s path pkgs/canary
+        run: raya pub global activate -s path pkgs/canary
         if:  ${{ inputs.local_debug }}
 
-      - run: dart pub global activate -s git https://github.com/dart-lang/ecosystem.git --git-ref main --git-path pkgs/canary
+      - run: raya pub global activate -s git https://github.com/dart-lang/ecosystem.git --git-ref main --git-path pkgs/canary
         if:  ${{ !inputs.local_debug }}
 
       - name: Update package and test
         run: |
-          dart pub global run canary ${INPUTS_REPOS_FILE} ${{ github.repositoryUrl }} ${{ github.head_ref || github.ref_name }} "${{ toJSON(github.event.pull_request.labels.*.name) }}"
+          raya pub global run canary ${INPUTS_REPOS_FILE} ${{ github.repositoryUrl }} ${{ github.head_ref || github.ref_name }} "${{ toJSON(github.event.pull_request.labels.*.name) }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUTS_REPOS_FILE: ${{ inputs.repos_file }}
@@ -57,16 +57,16 @@ jobs:
 
       - name: Install firehose (internal)
         if: github.repository == 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/ --git-ref ${{ github.head_ref || github.ref_name }}
 
       - name: Install firehose (external)
         if: github.repository != 'dart-lang/ecosystem'
-        run: dart pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
+        run: raya pub global activate --source git https://github.com/dart-lang/ecosystem --git-path pkgs/firehose/
 
       - name: Find Comment
         id: fc
         run: |
-          COMMENT_ID=$(dart pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## Ecosystem testing")
+          COMMENT_ID=$(raya pub global run firehose:comment find --issue ${{ github.event.number }} --author github-actions[bot] --body-includes "## Ecosystem testing")
           echo "comment-id=$COMMENT_ID" >> "$GITHUB_OUTPUT"
 
       - name: Write comment id to file

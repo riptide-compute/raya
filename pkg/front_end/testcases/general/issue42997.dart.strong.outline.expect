@@ -2,15 +2,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue42997.dart:9:16: Error: Expected a function body or '=>'.
+// pkg/front_end/testcases/general/issue42997.ray:9:16: Error: Expected a function body or '=>'.
 // Try adding {}.
 // PropertyState();
 //                ^
 //
-// pkg/front_end/testcases/general/issue42997.dart:10:7: Error: 'PropertyState' is already declared in this scope.
+// pkg/front_end/testcases/general/issue42997.ray:10:7: Error: 'PropertyState' is already declared in this scope.
 // class PropertyState<I, O> {
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/issue42997.dart:9:1: Context: Previous declaration of 'PropertyState'.
+// pkg/front_end/testcases/general/issue42997.ray:9:1: Context: Previous declaration of 'PropertyState'.
 // PropertyState();
 // ^^^^^^^^^^^^^
 //

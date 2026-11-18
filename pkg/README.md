@@ -5,7 +5,7 @@ validation is largely done by the `tools/package_deps` package; it can be tested
 locally via:
 
 ```
-dart tools/package_deps/bin/package_deps.dart
+dart tools/package_deps/bin/package_deps.ray
 ```
 
 ## Packages which are published
@@ -50,6 +50,6 @@ a new package.
 
 # Testing packages
 
-Currently `dart test` can't be used to run the tests, use `test.py` as usual.
+Currently `raya test` can't be used to run the tests, use `test.py` as usual.
 E.g. the command `./tools/test.py -n...<path>` runs all tests with prefix
 `<path>`.

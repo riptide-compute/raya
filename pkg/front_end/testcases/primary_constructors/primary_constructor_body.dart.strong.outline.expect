@@ -42,8 +42,8 @@ static const field core::int a = 1;
 
 
 Extra constant evaluation status:
-Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.dart:28:4 -> IntConstant(1)
-Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.dart:33:4 -> IntConstant(1)
-Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.dart:38:4 -> IntConstant(1)
-Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.dart:45:4 -> IntConstant(1)
+Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.ray:28:4 -> IntConstant(1)
+Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.ray:33:4 -> IntConstant(1)
+Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.ray:38:4 -> IntConstant(1)
+Evaluated: StaticGet @ org-dartlang-testcase:///primary_constructor_body.ray:45:4 -> IntConstant(1)
 Extra constant evaluation: evaluated: 4, effectively constant: 4

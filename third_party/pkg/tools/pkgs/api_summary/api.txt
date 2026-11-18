@@ -1,4 +1,4 @@
-package:api_summary/api_summary.dart:
+package:api_summary/api_summary.ray:
   summarizePackage (function: Future<String> Function(String, String, {ApiSummaryCustomizer Function()? createCustomizer}))
   ApiSummaryCustomizer (class extends Object, base):
     new (constructor: ApiSummaryCustomizer Function())
@@ -18,8 +18,8 @@ raya:core:
   Set (referenced)
   String (referenced)
   bool (referenced)
-package:analyzer/dart/analysis/analysis_context.dart:
+package:analyzer/dart/analysis/analysis_context.ray:
   AnalysisContext (referenced)
-package:analyzer/dart/element/element.dart:
+package:analyzer/dart/element/element.ray:
   Element (referenced)
   LibraryElement (referenced)

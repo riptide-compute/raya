@@ -53,7 +53,7 @@ A _DartPad SDK_ may contain additional assets and resources referenced from
 As of the moment, `out/ReleaseX64/dartpad/` also contains a `dart/` folder that
 works as _DartPad SDK_ (`sdkLocation`) for a Dart-only environment.
 For a Flutter environment a _DartPad SDK_ can be built using
-`pkg/dartpad_worker/setup_local_flutter.dart`.
+`pkg/dartpad_worker/setup_local_flutter.ray`.
 
 From the perspective of a user of `package:dartpad`, the `sdkLocation` should
 simply point to a collection of files built from the Dart or Flutter SDK
@@ -77,12 +77,12 @@ These tests require the assets be built. Build these locally with:
 ./tools/build.py -m release -a x64 dartpad
 ```
 
-And run tests locally with `dart test`, see `dart_test.yaml` for details on the
+And run tests locally with `raya test`, see `dart_test.yaml` for details on the
 configuration.
 
 To run Flutter specific tests you also run:
 ```sh
-dart pkg/dartpad_worker/setup_local_flutter.dart
+dart pkg/dartpad_worker/setup_local_flutter.ray
 ```
 
 This will only work if your flutter installation has the same dill version as

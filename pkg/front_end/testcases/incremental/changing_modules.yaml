@@ -8,15 +8,15 @@
 type: newworld
 modules:
   example_0.1.0:
-    example_0.1.0/a.dart: |
+    example_0.1.0/a.ray: |
       a() {
         la1();
       }
       la1() {
         print("Hello from v0.1.0");
       }
-    example_0.1.0/b.dart: |
-      import "a.dart";
+    example_0.1.0/b.ray: |
+      import "a.ray";
       b() {
         a();
       }
@@ -31,7 +31,7 @@ modules:
         ]
       }
   example_0.1.1:
-    example_0.1.1/b.dart: |
+    example_0.1.1/b.ray: |
       b() {
         print("Hello from v0.1.1");
       }
@@ -47,8 +47,8 @@ modules:
         ]
       }
   foo_1:
-    foo_1/foo.dart: |
-      import "package:example/b.dart";
+    foo_1/foo.ray: |
+      import "package:example/b.ray";
       foo() {
         print("Hello from foo");
         b();
@@ -69,10 +69,10 @@ modules:
         ]
       }
   foo_2:
-    foo_2/foo.dart: |
-      import "package:example/b.dart";
-      import "bar.dart";
-      import "baz.dart";
+    foo_2/foo.ray: |
+      import "package:example/b.ray";
+      import "bar.ray";
+      import "baz.ray";
       foo() {
         print("Hello from foo 2");
         bar();
@@ -80,11 +80,11 @@ modules:
         b();
       }
       bool foo2 = true;
-    foo_2/bar.dart: |
+    foo_2/bar.ray: |
       bar() {
         print("hello from bar");
       }
-    foo_2/baz.dart: |
+    foo_2/baz.ray: |
       baz() {
         print("hello from baz");
       }
@@ -103,11 +103,11 @@ modules:
         ]
       }
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     fromComponent: true
     sources:
-      main.dart: |
-        import "package:example/b.dart";
+      main.ray: |
+        import "package:example/b.ray";
         main() {
           print("hello");
           b();
@@ -126,24 +126,24 @@ worlds:
       - example_0.1.0
     expectedLibraryCount: 3
     neededDillLibraries:
-      # Needs 'b.dart' only!
-      - package:example/b.dart
+      # Needs 'b.ray' only!
+      - package:example/b.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:example/b.dart:
+      package:example/b.ray:
         - Procedure b
-      package:example/a.dart:
+      package:example/a.ray:
         - Procedure a
         - Procedure la1
     advancedInvalidation: modulesToLoad
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import "package:foo/foo.dart";
+      main.ray: |
+        import "package:foo/foo.ray";
         main() {
           print("hello");
           foo();
@@ -167,26 +167,26 @@ worlds:
       - foo_1
     expectedLibraryCount: 4
     neededDillLibraries:
-      - package:foo/foo.dart
+      - package:foo/foo.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:example/b.dart:
+      package:example/b.ray:
         - Procedure b
-      package:example/a.dart:
+      package:example/a.ray:
         - Procedure a
         - Procedure la1
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Procedure foo
         - Field foo1
     advancedInvalidation: modulesToLoad
 
-  - entry: main.dart
+  - entry: main.ray
     worldType: updated
     expectInitializeFromDill: false
     sources:
-      main.dart: |
-        import "package:foo/foo.dart";
+      main.ray: |
+        import "package:foo/foo.ray";
         main() {
           print("hello");
           foo();
@@ -210,18 +210,18 @@ worlds:
       - foo_2
     expectedLibraryCount: 5
     neededDillLibraries:
-      - package:foo/foo.dart
+      - package:foo/foo.ray
     expectedContent:
-      org-dartlang-test:///main.dart:
+      org-dartlang-test:///main.ray:
         - Procedure main
-      package:example/b.dart:
+      package:example/b.ray:
         - Procedure b
         - Field example011
-      package:foo/foo.dart:
+      package:foo/foo.ray:
         - Procedure foo
         - Field foo2
-      package:foo/bar.dart:
+      package:foo/bar.ray:
         - Procedure bar
-      package:foo/baz.dart:
+      package:foo/baz.ray:
         - Procedure baz
     advancedInvalidation: modulesToLoad

@@ -28,7 +28,7 @@
           "name": "MyClass"
         }
       ],
-      "uri": "package:record_use_test/record_enum.dart"
+      "uri": "package:record_use_test/record_enum.ray"
     },
     {
       "path": [
@@ -37,7 +37,7 @@
           "name": "A"
         }
       ],
-      "uri": "package:record_use_test/record_enum.dart"
+      "uri": "package:record_use_test/record_enum.ray"
     }
   ],
   "loading_units": [

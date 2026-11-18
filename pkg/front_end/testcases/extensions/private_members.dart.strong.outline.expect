@@ -1,7 +1,7 @@
 library;
 import self as self;
 
-import "org-dartlang-testcase:///private_members_lib.dart";
+import "org-dartlang-testcase:///private_members_lib.ray";
 
 static method main() → dynamic
   ;

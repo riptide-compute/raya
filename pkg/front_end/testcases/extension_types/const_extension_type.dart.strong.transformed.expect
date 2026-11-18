@@ -45,14 +45,14 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.dart:22:16 -> BoolConstant(true)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.dart:23:16 -> BoolConstant(true)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.dart:24:17 -> BoolConstant(false)
-Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.dart:25:17 -> BoolConstant(false)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.ray:22:16 -> BoolConstant(true)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.ray:23:16 -> BoolConstant(true)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.ray:24:17 -> BoolConstant(false)
+Evaluated: StaticInvocation @ org-dartlang-testcase:///const_extension_type.ray:25:17 -> BoolConstant(false)
 Extra constant evaluation: evaluated: 20, effectively constant: 4
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_extension_type.dart:
-- Class. (from org-dartlang-testcase:///const_extension_type.dart:6:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///const_extension_type.ray:
+- Class. (from org-dartlang-testcase:///const_extension_type.ray:6:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

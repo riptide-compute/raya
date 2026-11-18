@@ -1,4 +1,4 @@
-import "mixin_library.dart" show Mixin;
+import "mixin_library.ray" show Mixin;
 
 class Super<S> {
   foo() => 40;

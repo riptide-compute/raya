@@ -1,0 +1,23 @@
+// Copyright (c) 2018, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'codegen_test.ray' as codegen;
+import 'dart_test.ray' as ray;
+import 'generated_classes_test.ray' as generated_classes;
+import 'json_test.ray' as json;
+import 'meta_model_test.ray' as meta_model;
+import 'readme_test.ray' as readme;
+
+void main() {
+  defineReflectiveSuite(() {
+    codegen.main();
+    ray.main();
+    generated_classes.main();
+    json.main();
+    meta_model.main();
+    readme.main();
+  }, name: 'lsp-tool');
+}

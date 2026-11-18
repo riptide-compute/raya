@@ -10,7 +10,7 @@ include: ../analysis_options.yaml
 
 analyzer:
   exclude:
-    - patterns_local_vars_test.dart
+    - patterns_local_vars_test.ray
 
 linter:
   rules:

@@ -1,4 +1,4 @@
-import 'access_abstract_nsm_lib.dart';
+import 'access_abstract_nsm_lib.ray';
 
 class SubClass1 extends SuperClass {
   dynamic noSuchMethod(Invocation invocation);

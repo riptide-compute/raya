@@ -1570,9 +1570,9 @@ missingPrefixInDeferredImport:
   analyzerCode: missingPrefixInDeferredImport
   hasPublishedDocs: false
   script:
-    main.dart: |
-      import 'lib.dart' deferred;
-    lib.dart: ""
+    main.ray: |
+      import 'lib.ray' deferred;
+    lib.ray: ""
 
 deferredAfterPrefix:
   type: syntacticError
@@ -1582,9 +1582,9 @@ deferredAfterPrefix:
   analyzerCode: deferredAfterPrefix
   hasPublishedDocs: false
   script:
-    main.dart: |
-      import "lib.dart" as foo deferred;
-    lib.dart: ""
+    main.ray: |
+      import "lib.ray" as foo deferred;
+    lib.ray: ""
 
 duplicateDeferred:
   type: syntacticError
@@ -1594,9 +1594,9 @@ duplicateDeferred:
   analyzerCode: duplicateDeferred
   hasPublishedDocs: false
   script:
-    main.dart: |
-      import "lib.dart" deferred as foo deferred;
-    lib.dart: ""
+    main.ray: |
+      import "lib.ray" deferred as foo deferred;
+    lib.ray: ""
 
 duplicatePrefix:
   type: syntacticError
@@ -1606,9 +1606,9 @@ duplicatePrefix:
   analyzerCode: duplicatePrefix
   hasPublishedDocs: false
   script:
-    main.dart: |
-      import "lib.dart" as foo as bar;
-    lib.dart: ""
+    main.ray: |
+      import "lib.ray" as foo as bar;
+    lib.ray: ""
 
 prefixAfterCombinator:
   type: syntacticError
@@ -1618,9 +1618,9 @@ prefixAfterCombinator:
   analyzerCode: prefixAfterCombinator
   hasPublishedDocs: false
   script:
-    main.dart: |
-      import "lib.dart" show Foo hide Foo as Foo;
-    lib.dart: ""
+    main.ray: |
+      import "lib.ray" show Foo hide Foo as Foo;
+    lib.ray: ""
 
 mixinDeclaresConstructor:
   type: syntacticError
@@ -1808,8 +1808,8 @@ libraryDirectiveNotFirst:
   hasPublishedDocs: false
   script:
     - "class Foo{} library l;"
-    - "import 'x.dart'; library l;"
-    - "part 'a.dart'; library l;"
+    - "import 'x.ray'; library l;"
+    - "part 'a.ray'; library l;"
   exampleAllowOtherCodes: true
 
 importAfterPart:
@@ -1820,7 +1820,7 @@ importAfterPart:
   analyzerCode: importDirectiveAfterPartDirective
   hasPublishedDocs: false
   script:
-    - "part 'foo.dart'; import 'bar.dart';"
+    - "part 'foo.ray'; import 'bar.ray';"
   exampleAllowOtherCodes: true
 
 exportAfterPart:
@@ -1832,7 +1832,7 @@ exportAfterPart:
   hasPublishedDocs: false
   exampleAllowOtherCodes: true
   script:
-    - "part 'foo.dart'; export 'bar.dart';"
+    - "part 'foo.ray'; export 'bar.ray';"
 
 directiveAfterDeclaration:
   type: syntacticError
@@ -1842,14 +1842,14 @@ directiveAfterDeclaration:
   analyzerCode: directiveAfterDeclaration
   hasPublishedDocs: false
   script:
-    - main.dart: |
+    - main.ray: |
         class foo { }
-        import 'bar.dart';
-      bar.dart: ""
-    - main.dart: |
+        import 'bar.ray';
+      bar.ray: ""
+    - main.ray: |
         class foo { }
-        export 'bar.dart';
-      bar.dart: ""
+        export 'bar.ray';
+      bar.ray: ""
 
 partOfTwice:
   type: syntacticError
@@ -1859,24 +1859,24 @@ partOfTwice:
   analyzerCode: multiplePartOfDirectives
   hasPublishedDocs: false
   script:
-    - main.dart: |
-        part "part.dart";
+    - main.ray: |
+        part "part.ray";
         main() {}
-      other.dart: ""
-      part.dart: |
-        part of "other.dart";
-        part of "main.dart";
-    - main.dart: |
-        part of "lib.dart";
-        part of "lib.dart";
+      other.ray: ""
+      part.ray: |
+        part of "other.ray";
+        part of "main.ray";
+    - main.ray: |
+        part of "lib.ray";
+        part of "lib.ray";
         main() {}
-      lib.dart: |
-        part "main.dart";
-    - main.dart: |
-        part "part.dart";
-      part.dart: |
-        part of "main.dart";
-        part of "main.dart";
+      lib.ray: |
+        part "main.ray";
+    - main.ray: |
+        part "part.ray";
+      part.ray: |
+        part of "main.ray";
+        part of "main.ray";
 
 factoryTopLevelDeclaration:
   type: syntacticError

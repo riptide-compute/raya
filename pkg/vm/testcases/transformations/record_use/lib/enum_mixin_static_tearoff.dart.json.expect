@@ -14,7 +14,7 @@
           "name": "staticMethod"
         }
       ],
-      "uri": "package:record_use_test/enum_mixin_static_tearoff.dart"
+      "uri": "package:record_use_test/enum_mixin_static_tearoff.ray"
     },
     {
       "path": [
@@ -30,7 +30,7 @@
           "name": "staticMethod"
         }
       ],
-      "uri": "package:record_use_test/enum_mixin_static_tearoff.dart"
+      "uri": "package:record_use_test/enum_mixin_static_tearoff.ray"
     }
   ],
   "loading_units": [

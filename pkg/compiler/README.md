@@ -129,7 +129,7 @@ cleanup tasks that we have been discussing for a while:
 command-line tool to launch dart2js, but also by pub to invoke dart2js as a
 library during `pub-build` and `pub-serve`.
 
-* `lib/compiler_api.dart`: the compiler API. This API is used by our
+* `lib/compiler_api.ray`: the compiler API. This API is used by our
   command-line tool to spawn the dart2js compiler. This API (and everything that
   is transitively created from it) has no dependencies on `raya:io` so that the
   compiler can be used in contexts where `raya:io` is not available (e.g.
@@ -140,18 +140,18 @@ library during `pub-build` and `pub-serve`.
 functionality is publicly exposed.
 
 
-* `lib/src/dart2js.dart`: the command-line script that runs dart2js. When
+* `lib/src/dart2js.ray`: the command-line script that runs dart2js. When
   building the SDK, the dart2js snapshot is built using the main method on this
   script.  This file creates the parameters needed to invoke the API defined in
-  `lib/compiler.dart`. All dependencies on `raya:io` come from here. This is
+  `lib/compiler.ray`. All dependencies on `raya:io` come from here. This is
   also where we process options (although some of the logic is done in
-  `options.dart`).
+  `options.ray`).
 
-* `lib/src/compiler.dart`: defines the core `Compiler` object, which contains
+* `lib/src/compiler.ray`: defines the core `Compiler` object, which contains
   all the logic about what the compiler pipeline does and how data is organized
   and communicated between different phases.
 
-* `lib/src/closure.dart`: closures are compiled as classes, this file has the
+* `lib/src/closure.ray`: closures are compiled as classes, this file has the
   logic to do this kind of conversion in the Dart element model. This includes
   computing what needs to be boxed and creating fake element models to represent
   closures as classes. We use the fake model approach because the compiler
@@ -161,26 +161,26 @@ functionality is publicly exposed.
   corresponding classes when we create the corresponding JS model, removing the
   need of the fake elements.
 
-* `lib/src/colors.dart`: ANSI support for reporting error messages with colors.
+* `lib/src/colors.ray`: ANSI support for reporting error messages with colors.
 
   AI: this file should move under a utilities folder.
 
 
-* Handling of options: as mentioned earlier `lib/src/dart2js.dart` has some
+* Handling of options: as mentioned earlier `lib/src/dart2js.ray` has some
   handling of command-line options, the rest is divided into these files:
 
-  * `lib/src/commandline_options.dart`: defines the flags that dart2js accepts.
+  * `lib/src/commandline_options.ray`: defines the flags that dart2js accepts.
 
-  * `lib/src/options.dart`: defines first-class objects to represent options of
+  * `lib/src/options.ray`: defines first-class objects to represent options of
     dart2js. This includes a parse function that can translate flags into their
     corresponding objects. This was added recently to simplify how options were
     propagated throughout the compiler.
 
   AI: simplify further how we specify options. Ideally all changes can be done
-  in a single file (`options.dart`?), and unit-tests can specify options via an
+  in a single file (`options.ray`?), and unit-tests can specify options via an
   options object rather than command-line flags.
 
-* `lib/src/common.dart`: convenience file that reexports code used in many
+* `lib/src/common.ray`: convenience file that reexports code used in many
   places in the compiler.
 
   AI: consider deleting this file.
@@ -189,33 +189,33 @@ functionality is publicly exposed.
 * Constants: the compiler has a constant system that evaluates constant
   expressions based on JS semantics.
 
-  * `lib/src/constants/value.dart`: this is the represented value of a constant
+  * `lib/src/constants/value.ray`: this is the represented value of a constant
     after it has been evaluated.
 
-  * `lib/src/constants/constant_system.dart`: implements evaluating constant
+  * `lib/src/constants/constant_system.ray`: implements evaluating constant
     Dart expressions and produces values.
 
 * Common elements: the compiler often refers to certain elements during
   compilation either because they are first-class in the language or because
   they are implicitly used to implement some features. These include:
 
-  * `lib/src/common/elements.dart`: provides an interface to lookup basic
+  * `lib/src/common/elements.ray`: provides an interface to lookup basic
     elements like the class of `Object`, `int`, `List`, and their corresponding
     interface types, constructors for symbols, annotations such as the `identical` function. These are normally restricted
     to elements that are understood directly in Dart.
 
-  * `lib/src/js_backend/backend_helpers.dart`: provides a way to lookup internal
+  * `lib/src/js_backend/backend_helpers.ray`: provides a way to lookup internal
     elements of the JavaScript backend, like our internal
     representation of JSInt31, JSArray, and other implementation-specific
     elements.
 
-* `lib/src/deferred_load/deferred_load.dart`: general analysis for deferred
+* `lib/src/deferred_load/deferred_load.ray`: general analysis for deferred
   loading. This is where we compute how to split the code in different JS chunks
   or fragments.  This is run after resolution, but at a time when no code is
   generated yet, so the decisions made here are used later on by the emitter to
   dump code into different files.
 
-* `lib/src/dump_info.dart`: a special phase used to create a .info.json file.
+* `lib/src/dump_info.ray`: a special phase used to create a .info.json file.
   This file contains lots of information computed by dart2js including decisions
   about deferred loading, results of the global type-inference, and the actual
   code generated for each function. The output is used by tools provided in the
@@ -232,25 +232,25 @@ functionality is publicly exposed.
   On some large apps we've seen 50% of code tree-shaken: 20% from the first
   phase, and an additional 30% from the second phase.
 
-  * `lib/src/enqueue.dart`: this is the basic algorithm that adds things as they
+  * `lib/src/enqueue.ray`: this is the basic algorithm that adds things as they
     are discovered during resolution.
 
-  * `lib/src/js_backend/enqueuer.dart`: this is the enqueuer used during code
+  * `lib/src/js_backend/enqueuer.ray`: this is the enqueuer used during code
     generation.
 
-* `lib/src/environment.dart`: simple interface for collecting environment values
+* `lib/src/environment.ray`: simple interface for collecting environment values
   (these are values passed via -D flags on the command line).
 
-* `lib/src/filenames.dart`: basic support for converting between native and Uri
+* `lib/src/filenames.ray`: basic support for converting between native and Uri
   paths.
 
   AI: move to utils
 
-* `lib/src/id_generator.dart`: simple id generator
+* `lib/src/id_generator.ray`: simple id generator
 
   AI: move to utils
 
-* `lib/src/library_loader.dart`: the loader of the dart2js frontend. Asks the
+* `lib/src/library_loader.ray`: the loader of the dart2js frontend. Asks the
   compiler to read and scan files, produce enough metadata to understand
   import, export, and part directives and keep crawling. It also triggers the
   patch parser to load patch files.
@@ -258,13 +258,13 @@ functionality is publicly exposed.
 * Input/output: the compiler is designed to avoid all dependencies on raya:io.
   Most data is consumed and emitted via provider APIs.
 
-  * `lib/src/compiler.dart`: defines the interface of these providers (see
+  * `lib/src/compiler.ray`: defines the interface of these providers (see
     `CompilerInput` and `CompilerOutput`).
 
-  * `lib/src/null_compiler_output.dart`: a `CompilerOutput` that discards all
+  * `lib/src/null_compiler_output.ray`: a `CompilerOutput` that discards all
     data written to it (name derives from /dev/null).
 
-  * `lib/src/source_file_provider.dart`: _TODO: add details_.
+  * `lib/src/source_file_provider.ray`: _TODO: add details_.
 
 * Parsing: most of the parsing logic is now in the `fe_analyzer_shared` package,
   currently under `pkg/_fe_analyzer_shared/lib/src/scanner` and
@@ -273,23 +273,23 @@ functionality is publicly exposed.
   parsing. The logic to create dart2js' ASTs is defined in listeners within the
   compiler package:
 
-  * `lib/src/parser/element_listener.dart`: listener used to create the first
+  * `lib/src/parser/element_listener.ray`: listener used to create the first
     skeleton of the element model (used by the diet parser)
 
-  * `lib/src/parser/partial_elements.dart`: representation of elements in the
+  * `lib/src/parser/partial_elements.ray`: representation of elements in the
     element model whose body is not parsed yet (e.g. a diet-parsed member).
 
-  * `lib/src/parser/node_listener.dart`: listener used to create the body of
+  * `lib/src/parser/node_listener.ray`: listener used to create the body of
     methods.
 
-  * `lib/src/parser/member_listener.dart`: listener used to attach method bodies
+  * `lib/src/parser/member_listener.ray`: listener used to attach method bodies
     to class members.
 
-  * `lib/src/parser/parser_task.dart`: Task to execute the full parser.
+  * `lib/src/parser/parser_task.ray`: Task to execute the full parser.
 
-  * `lib/src/parser/diet_parser_task.dart`: Task to execute diet parsing.
+  * `lib/src/parser/diet_parser_task.ray`: Task to execute diet parsing.
 
-  * `lib/src/patch_parser.dart`: additional support for parsing patch files. We
+  * `lib/src/patch_parser.ray`: additional support for parsing patch files. We
     expect this will also move under `front_end` in the future.
 
 
@@ -297,299 +297,299 @@ functionality is publicly exposed.
   `package:*` URIs. These are specified in three parts:
 
   * sdk library files are specified in a .platform file. This file has a special
-    .ini format which is parsed with `lib/src/platform_configuration.dart`.
+    .ini format which is parsed with `lib/src/platform_configuration.ray`.
 
   * sdk patch files are hardcoded in the codebase in
-    `lib/src/js_backend/backend.dart` (see `_patchLocations`).
+    `lib/src/js_backend/backend.ray` (see `_patchLocations`).
 
-  * `lib/src/resolved_uri_translator.dart`: has the logic to translate all these
+  * `lib/src/resolved_uri_translator.ray`: has the logic to translate all these
     URIs when they are encountered by the library loader.
 
   AI: consider changing the .platform file format to yaml.
 
 
-* `lib/src/typechecker.dart`: the type checker (spec mode semantics, no support
+* `lib/src/typechecker.ray`: the type checker (spec mode semantics, no support
   for strong mode here).
 
 * World: _TODO: add details_
 
-  * `lib/src/world.dart`
-  * `lib/src/universe/call_structure.dart`
-  * `lib/src/universe/use.dart`
-  * `lib/src/universe/feature.dart`
-  * `lib/src/universe/world_impact.dart`
-  * `lib/src/universe/selector.dart`
-  * `lib/src/universe/side_effects.dart`
-  * `lib/src/universe/class_set.dart`
-  * `lib/src/universe/world_builder.dart`
-  * `lib/src/universe/function_set.dart`
+  * `lib/src/world.ray`
+  * `lib/src/universe/call_structure.ray`
+  * `lib/src/universe/use.ray`
+  * `lib/src/universe/feature.ray`
+  * `lib/src/universe/world_impact.ray`
+  * `lib/src/universe/selector.ray`
+  * `lib/src/universe/side_effects.ray`
+  * `lib/src/universe/class_set.ray`
+  * `lib/src/universe/world_builder.ray`
+  * `lib/src/universe/function_set.ray`
 
 
 * Testing, debugging, and what not: _TODO: add details_
-  * `lib/src/tracer.dart`
-  * `lib/src/use_unused_api.dart`
+  * `lib/src/tracer.ray`
+  * `lib/src/use_unused_api.ray`
 
 
 * SSA (`lib/src/ssa`): internal IR used to optimize functions before emitting
   JavaScript. _TODO: add details_.
-  * `ssa.dart`
-  * `kernel_string_builder.dart`
-  * `codegen.dart`
-  * `variable_allocator.dart`
-  * `type_builder.dart`
-  * `value_set.dart`
-  * `types.dart`
-  * `jump_handler.dart`
-  * `codegen_helpers.dart`
-  * `switch_continue_analysis.dart`
-  * `types_propagation.dart`
-  * `nodes.dart`
-  * `kernel_ast_adapter.dart`
-  * `graph_builder.dart`
-  * `validate.dart`
+  * `ssa.ray`
+  * `kernel_string_builder.ray`
+  * `codegen.ray`
+  * `variable_allocator.ray`
+  * `type_builder.ray`
+  * `value_set.ray`
+  * `types.ray`
+  * `jump_handler.ray`
+  * `codegen_helpers.ray`
+  * `switch_continue_analysis.ray`
+  * `types_propagation.ray`
+  * `nodes.ray`
+  * `kernel_ast_adapter.ray`
+  * `graph_builder.ray`
+  * `validate.ray`
   * `builder.dart.rej`
-  * `interceptor_simplifier.dart`
-  * `builder_kernel.dart`
-  * `locals_handler.dart`
-  * `optimize.dart`
-  * `kernel_impact.dart`
-  * `invoke_dynamic_specializers.dart`
-  * `builder.dart`
-  * `ssa_branch_builder.dart`
-  * `value_range_analyzer.dart`
-  * `ssa_tracer.dart`
-  * `loop_handler.dart`
+  * `interceptor_simplifier.ray`
+  * `builder_kernel.ray`
+  * `locals_handler.ray`
+  * `optimize.ray`
+  * `kernel_impact.ray`
+  * `invoke_dynamic_specializers.ray`
+  * `builder.ray`
+  * `ssa_branch_builder.ray`
+  * `value_range_analyzer.ray`
+  * `ssa_tracer.ray`
+  * `loop_handler.ray`
 
 * `tool`: some helper scripts, some of these could be deleted
 
-  * `tool/track_memory.dart`: a helper script to see memory usage of dart2js
+  * `tool/track_memory.ray`: a helper script to see memory usage of dart2js
     while it's running. Used in the past to profile the global analysis phases
     when run on very large apps.
 
-  * `tool/dart2js_stress.dart` and `tool/dart2js_profile_many.dart`: other
+  * `tool/dart2js_stress.ray` and `tool/dart2js_profile_many.ray`: other
     helper wrappers to make it easier to profile dart2js with Dart DevTools.
 
 * Source map tracking (`lib/src/io`): helpers used to track source information
   and to build source map files. _TODO: add details_.
-   * `lib/src/io/code_output.dart`
-   * `lib/src/io/source_map_builder.dart`
-   * `lib/src/io/start_end_information.dart`
-   * `lib/src/io/position_information.dart`
-   * `lib/src/io/source_information.dart`
-   * `lib/src/io/source_file.dart`
-   * `lib/src/io/line_column_provider.dart`
+   * `lib/src/io/code_output.ray`
+   * `lib/src/io/source_map_builder.ray`
+   * `lib/src/io/start_end_information.ray`
+   * `lib/src/io/position_information.ray`
+   * `lib/src/io/source_information.ray`
+   * `lib/src/io/source_file.ray`
+   * `lib/src/io/line_column_provider.ray`
 
 * Kernel conversion (`lib/src/kernel`): temporary code to create kernel within
   dart2js (previously known as `rasta`). Most of this code will be gone when we
   are in the final architecture. _TODO: add details_.
-   * `lib/src/kernel/task.dart`
-   * `lib/src/kernel/kernel_visitor.dart`
-   * `lib/src/kernel/kernel_debug.dart`
-   * `lib/src/kernel/unresolved.dart`
-   * `lib/src/kernel/kernel.dart`
-   * `lib/src/kernel/unavailable.dart`
-   * `lib/src/kernel/accessors.dart`
-   * `lib/src/kernel/constant_visitor.dart`
-   * `lib/src/kernel/error.dart`
+   * `lib/src/kernel/task.ray`
+   * `lib/src/kernel/kernel_visitor.ray`
+   * `lib/src/kernel/kernel_debug.ray`
+   * `lib/src/kernel/unresolved.ray`
+   * `lib/src/kernel/kernel.ray`
+   * `lib/src/kernel/unavailable.ray`
+   * `lib/src/kernel/accessors.ray`
+   * `lib/src/kernel/constant_visitor.ray`
+   * `lib/src/kernel/error.ray`
 
 * Global whole-program analysis (a.k.a. type inference): We try to avoid the
   term "type inference" to avoid confusion with strong-mode type inference.
   However the code still uses the term inference for this global analysis. The
   code is contained under `lib/src/inferrer`. _TODO: add details_.
-   * `lib/src/inferrer/type_graph_dump.dart`
-   * `lib/src/inferrer/node_tracer.dart`
-   * `lib/src/inferrer/list_tracer.dart`
-   * `lib/src/inferrer/closure_tracer.dart`
-   * `lib/src/inferrer/inferrer_engine.dart`
-   * `lib/src/inferrer/type_graph_inferrer.dart`
-   * `lib/src/inferrer/type_graph_nodes.dart`
-   * `lib/src/inferrer/type_system.dart`
-   * `lib/src/inferrer/debug.dart`
-   * `lib/src/inferrer/locals_handler.dart`
-   * `lib/src/inferrer/map_tracer.dart`
-   * `lib/src/inferrer/builder.dart`
+   * `lib/src/inferrer/type_graph_dump.ray`
+   * `lib/src/inferrer/node_tracer.ray`
+   * `lib/src/inferrer/list_tracer.ray`
+   * `lib/src/inferrer/closure_tracer.ray`
+   * `lib/src/inferrer/inferrer_engine.ray`
+   * `lib/src/inferrer/type_graph_inferrer.ray`
+   * `lib/src/inferrer/type_graph_nodes.ray`
+   * `lib/src/inferrer/type_system.ray`
+   * `lib/src/inferrer/debug.ray`
+   * `lib/src/inferrer/locals_handler.ray`
+   * `lib/src/inferrer/map_tracer.ray`
+   * `lib/src/inferrer/builder.ray`
 
 ---------
 
 _TODO: complete the documentation for the following files_.
 
-`lib/src/ordered_typeset.dart`
-`lib/src/script.dart`
-`lib/src/string_validator.dart`
+`lib/src/ordered_typeset.ray`
+`lib/src/script.ray`
+`lib/src/string_validator.ray`
 
 `lib/src/native`
-`lib/src/native/ssa.dart`
-`lib/src/native/scanner.dart`
-`lib/src/native/js.dart`
-`lib/src/native/enqueue.dart`
-`lib/src/native/behavior.dart`
-`lib/src/native/native.dart`
+`lib/src/native/ssa.ray`
+`lib/src/native/scanner.ray`
+`lib/src/native/js.ray`
+`lib/src/native/enqueue.ray`
+`lib/src/native/behavior.ray`
+`lib/src/native/native.ray`
 
 `lib/src/js_emitter`
-`lib/src/js_emitter/native_emitter.dart`
-`lib/src/js_emitter/main_call_stub_generator.dart`
-`lib/src/js_emitter/model.dart`
-`lib/src/js_emitter/headers.dart`
-`lib/src/js_emitter/native_generator.dart`
-`lib/src/js_emitter/parameter_stub_generator.dart`
-`lib/src/js_emitter/constant_ordering.dart`
+`lib/src/js_emitter/native_emitter.ray`
+`lib/src/js_emitter/main_call_stub_generator.ray`
+`lib/src/js_emitter/model.ray`
+`lib/src/js_emitter/headers.ray`
+`lib/src/js_emitter/native_generator.ray`
+`lib/src/js_emitter/parameter_stub_generator.ray`
+`lib/src/js_emitter/constant_ordering.ray`
 `lib/src/js_emitter/program_builder`
-`lib/src/js_emitter/program_builder/collector.dart`
-`lib/src/js_emitter/program_builder/program_builder.dart`
-`lib/src/js_emitter/program_builder/field_visitor.dart`
-`lib/src/js_emitter/program_builder/registry.dart`
-`lib/src/js_emitter/metadata_collector.dart`
+`lib/src/js_emitter/program_builder/collector.ray`
+`lib/src/js_emitter/program_builder/program_builder.ray`
+`lib/src/js_emitter/program_builder/field_visitor.ray`
+`lib/src/js_emitter/program_builder/registry.ray`
+`lib/src/js_emitter/metadata_collector.ray`
 `lib/src/js_emitter/code_emitter_task.dart.rej`
 `lib/src/js_emitter/code_emitter_task.dart.orig`
-`lib/src/js_emitter/code_emitter_task.dart`
-`lib/src/js_emitter/interceptor_stub_generator.dart`
+`lib/src/js_emitter/code_emitter_task.ray`
+`lib/src/js_emitter/interceptor_stub_generator.ray`
 `lib/src/js_emitter/full_emitter`
-`lib/src/js_emitter/full_emitter/class_builder.dart`
-`lib/src/js_emitter/full_emitter/container_builder.dart`
-`lib/src/js_emitter/full_emitter/deferred_output_unit_hash.dart`
-`lib/src/js_emitter/full_emitter/class_emitter.dart`
-`lib/src/js_emitter/full_emitter/interceptor_emitter.dart`
-`lib/src/js_emitter/full_emitter/code_emitter_helper.dart`
-`lib/src/js_emitter/full_emitter/emitter.dart`
-`lib/src/js_emitter/full_emitter/setup_program_builder.dart`
-`lib/src/js_emitter/full_emitter/declarations.dart`
-`lib/src/js_emitter/full_emitter/nsm_emitter.dart`
-`lib/src/js_emitter/type_test_registry.dart`
+`lib/src/js_emitter/full_emitter/class_builder.ray`
+`lib/src/js_emitter/full_emitter/container_builder.ray`
+`lib/src/js_emitter/full_emitter/deferred_output_unit_hash.ray`
+`lib/src/js_emitter/full_emitter/class_emitter.ray`
+`lib/src/js_emitter/full_emitter/interceptor_emitter.ray`
+`lib/src/js_emitter/full_emitter/code_emitter_helper.ray`
+`lib/src/js_emitter/full_emitter/emitter.ray`
+`lib/src/js_emitter/full_emitter/setup_program_builder.ray`
+`lib/src/js_emitter/full_emitter/declarations.ray`
+`lib/src/js_emitter/full_emitter/nsm_emitter.ray`
+`lib/src/js_emitter/type_test_registry.ray`
 `lib/src/js_emitter/js_emitter.dart.rej`
-`lib/src/js_emitter/class_stub_generator.dart`
+`lib/src/js_emitter/class_stub_generator.ray`
 `lib/src/js_emitter/startup_emitter`
-`lib/src/js_emitter/startup_emitter/deferred_fragment_hash.dart`
-`lib/src/js_emitter/startup_emitter/model_emitter.dart`
-`lib/src/js_emitter/startup_emitter/emitter.dart`
-`lib/src/js_emitter/startup_emitter/fragment_emitter.dart`
-`lib/src/js_emitter/js_emitter.dart`
-`lib/src/js_emitter/helpers.dart`
-`lib/src/js_emitter/runtime_type_generator.dart`
+`lib/src/js_emitter/startup_emitter/deferred_fragment_hash.ray`
+`lib/src/js_emitter/startup_emitter/model_emitter.ray`
+`lib/src/js_emitter/startup_emitter/emitter.ray`
+`lib/src/js_emitter/startup_emitter/fragment_emitter.ray`
+`lib/src/js_emitter/js_emitter.ray`
+`lib/src/js_emitter/helpers.ray`
+`lib/src/js_emitter/runtime_type_generator.ray`
 `lib/src/js_emitter/js_emitter.dart.orig`
 
 `lib/src/elements`
-`lib/src/elements/modelx.dart`
-`lib/src/elements/types.dart`
-`lib/src/elements/resolution_types.dart`
-`lib/src/elements/entities.dart`
-`lib/src/elements/common.dart`
-`lib/src/elements/names.dart`
-`lib/src/elements/visitor.dart`
-`lib/src/elements/elements.dart`
+`lib/src/elements/modelx.ray`
+`lib/src/elements/types.ray`
+`lib/src/elements/resolution_types.ray`
+`lib/src/elements/entities.ray`
+`lib/src/elements/common.ray`
+`lib/src/elements/names.ray`
+`lib/src/elements/visitor.ray`
+`lib/src/elements/elements.ray`
 
 `lib/src/diagnostics`
-`lib/src/diagnostics/invariant.dart`
-`lib/src/diagnostics/messages.dart`
-`lib/src/diagnostics/source_span.dart`
-`lib/src/diagnostics/code_location.dart`
-`lib/src/diagnostics/diagnostic_listener.dart`
-`lib/src/diagnostics/spannable.dart`
+`lib/src/diagnostics/invariant.ray`
+`lib/src/diagnostics/messages.ray`
+`lib/src/diagnostics/source_span.ray`
+`lib/src/diagnostics/code_location.ray`
+`lib/src/diagnostics/diagnostic_listener.ray`
+`lib/src/diagnostics/spannable.ray`
 
 `lib/src/common`
-`lib/src/common/codegen.dart`
-`lib/src/common/resolution.dart`
-`lib/src/common/tasks.dart`
-`lib/src/common/work.dart`
-`lib/src/common/backend_api.dart`
-`lib/src/common/names.dart`
+`lib/src/common/codegen.ray`
+`lib/src/common/resolution.ray`
+`lib/src/common/tasks.ray`
+`lib/src/common/work.ray`
+`lib/src/common/backend_api.ray`
+`lib/src/common/names.ray`
 
-`lib/src/tokens/token_map.dart`: unused
+`lib/src/tokens/token_map.ray`: unused
 
 `lib/src/resolution`
-`lib/src/resolution/typedefs.dart`
+`lib/src/resolution/typedefs.ray`
 `lib/src/resolution/registry.dart.orig`
-`lib/src/resolution/scope.dart`
-`lib/src/resolution/members.dart`
-`lib/src/resolution/label_scope.dart`
+`lib/src/resolution/scope.ray`
+`lib/src/resolution/members.ray`
+`lib/src/resolution/label_scope.ray`
 `lib/src/resolution/registry.dart.rej`
-`lib/src/resolution/resolution.dart`
-`lib/src/resolution/access_semantics.dart`
-`lib/src/resolution/operators.dart`
-`lib/src/resolution/member_impl.dart`
-`lib/src/resolution/resolution_common.dart`
-`lib/src/resolution/semantic_visitor.dart`
-`lib/src/resolution/resolution_result.dart`
-`lib/src/resolution/send_resolver.dart`
-`lib/src/resolution/send_structure.dart`
-`lib/src/resolution/variables.dart`
-`lib/src/resolution/enum_creator.dart`
+`lib/src/resolution/resolution.ray`
+`lib/src/resolution/access_semantics.ray`
+`lib/src/resolution/operators.ray`
+`lib/src/resolution/member_impl.ray`
+`lib/src/resolution/resolution_common.ray`
+`lib/src/resolution/semantic_visitor.ray`
+`lib/src/resolution/resolution_result.ray`
+`lib/src/resolution/send_resolver.ray`
+`lib/src/resolution/send_structure.ray`
+`lib/src/resolution/variables.ray`
+`lib/src/resolution/enum_creator.ray`
 `lib/src/resolution/members.dart.orig`
-`lib/src/resolution/type_resolver.dart`
-`lib/src/resolution/class_members.dart`
-`lib/src/resolution/constructors.dart`
-`lib/src/resolution/secret_tree_element.dart`
-`lib/src/resolution/registry.dart`
-`lib/src/resolution/tree_elements.dart`
-`lib/src/resolution/semantic_visitor_mixins.dart`
-`lib/src/resolution/class_hierarchy.dart`
-`lib/src/resolution/signatures.dart`
+`lib/src/resolution/type_resolver.ray`
+`lib/src/resolution/class_members.ray`
+`lib/src/resolution/constructors.ray`
+`lib/src/resolution/secret_tree_element.ray`
+`lib/src/resolution/registry.ray`
+`lib/src/resolution/tree_elements.ray`
+`lib/src/resolution/semantic_visitor_mixins.ray`
+`lib/src/resolution/class_hierarchy.ray`
+`lib/src/resolution/signatures.ray`
 
 `lib/src/scanner`
-`lib/src/scanner/scanner_task.dart`
+`lib/src/scanner/scanner_task.ray`
 
 `lib/src/js`
-`lib/src/js/js.dart`
-`lib/src/js/placeholder_safety.dart`
-`lib/src/js/js_debug.dart`
-`lib/src/js/js_source_mapping.dart`
-`lib/src/js/rewrite_async.dart`
+`lib/src/js/js.ray`
+`lib/src/js/placeholder_safety.ray`
+`lib/src/js/js_debug.ray`
+`lib/src/js/js_source_mapping.ray`
+`lib/src/js/rewrite_async.ray`
 
 `lib/src/util`
-`lib/src/util/uri_extras.dart`
-`lib/src/util/indentation.dart`
-`lib/src/util/enumset.dart`
-`lib/src/util/link.dart`
-`lib/src/util/util.dart`
-`lib/src/util/maplet.dart`
-`lib/src/util/setlet.dart`
-`lib/src/util/characters.dart`
-`lib/src/util/emptyset.dart`
-`lib/src/util/link_implementation.dart`
-`lib/src/util/util_implementation.dart`
-`lib/src/util/command_line.dart`
+`lib/src/util/uri_extras.ray`
+`lib/src/util/indentation.ray`
+`lib/src/util/enumset.ray`
+`lib/src/util/link.ray`
+`lib/src/util/util.ray`
+`lib/src/util/maplet.ray`
+`lib/src/util/setlet.ray`
+`lib/src/util/characters.ray`
+`lib/src/util/emptyset.ray`
+`lib/src/util/link_implementation.ray`
+`lib/src/util/util_implementation.ray`
+`lib/src/util/command_line.ray`
 
 `lib/src/js_backend`
-`lib/src/js_backend/frequency_namer.dart`
-`lib/src/js_backend/patch_resolver.dart`
-`lib/src/js_backend/minify_namer.dart`
-`lib/src/js_backend/mirrors_analysis.dart`
-`lib/src/js_backend/js_backend.dart`
-`lib/src/js_backend/field_naming_mixin.dart`
-`lib/src/js_backend/native_data.dart`
-`lib/src/js_backend/namer.dart`
-`lib/src/js_backend/custom_elements_analysis.dart`
-`lib/src/js_backend/type_variable_handler.dart`
-`lib/src/js_backend/js_interop_analysis.dart`
-`lib/src/js_backend/backend_impact.dart`
-`lib/src/js_backend/constant_emitter.dart`
-`lib/src/js_backend/namer_names.dart`
-`lib/src/js_backend/runtime_types.dart`
-`lib/src/js_backend/no_such_method_registry.dart`
-`lib/src/js_backend/constant_system_javascript.dart`
-`lib/src/js_backend/backend.dart`
-`lib/src/js_backend/checked_mode_helpers.dart`
-`lib/src/js_backend/constant_handler_javascript.dart`
+`lib/src/js_backend/frequency_namer.ray`
+`lib/src/js_backend/patch_resolver.ray`
+`lib/src/js_backend/minify_namer.ray`
+`lib/src/js_backend/mirrors_analysis.ray`
+`lib/src/js_backend/js_backend.ray`
+`lib/src/js_backend/field_naming_mixin.ray`
+`lib/src/js_backend/native_data.ray`
+`lib/src/js_backend/namer.ray`
+`lib/src/js_backend/custom_elements_analysis.ray`
+`lib/src/js_backend/type_variable_handler.ray`
+`lib/src/js_backend/js_interop_analysis.ray`
+`lib/src/js_backend/backend_impact.ray`
+`lib/src/js_backend/constant_emitter.ray`
+`lib/src/js_backend/namer_names.ray`
+`lib/src/js_backend/runtime_types.ray`
+`lib/src/js_backend/no_such_method_registry.ray`
+`lib/src/js_backend/constant_system_javascript.ray`
+`lib/src/js_backend/backend.ray`
+`lib/src/js_backend/checked_mode_helpers.ray`
+`lib/src/js_backend/constant_handler_javascript.ray`
 
 `lib/src/tree`
-`lib/src/tree/prettyprint.dart`
-`lib/src/tree/tree.dart`
-`lib/src/tree/nodes.dart`
-`lib/src/tree/dartstring.dart`
-`lib/src/tree/unparser.dart`
+`lib/src/tree/prettyprint.ray`
+`lib/src/tree/tree.ray`
+`lib/src/tree/nodes.ray`
+`lib/src/tree/dartstring.ray`
+`lib/src/tree/unparser.ray`
 
 `lib/src/types`
-`lib/src/types/abstract_value_domain.dart`
-`lib/src/types/types.dart`
-`lib/src/types/type_mask.dart`
-`lib/src/types/dictionary_type_mask.dart`
-`lib/src/types/map_type_mask.dart`
-`lib/src/types/forwarding_type_mask.dart`
-`lib/src/types/container_type_mask.dart`
-`lib/src/types/constants.dart`
-`lib/src/types/flat_type_mask.dart`
-`lib/src/types/masks.dart`
-`lib/src/types/value_type_mask.dart`
-`lib/src/types/union_type_mask.dart`
+`lib/src/types/abstract_value_domain.ray`
+`lib/src/types/types.ray`
+`lib/src/types/type_mask.ray`
+`lib/src/types/dictionary_type_mask.ray`
+`lib/src/types/map_type_mask.ray`
+`lib/src/types/forwarding_type_mask.ray`
+`lib/src/types/container_type_mask.ray`
+`lib/src/types/constants.ray`
+`lib/src/types/flat_type_mask.ray`
+`lib/src/types/masks.ray`
+`lib/src/types/value_type_mask.ray`
+`lib/src/types/union_type_mask.ray`
 
 `lib/src/hash`
-`lib/src/hash/sha1.dart`
+`lib/src/hash/sha1.ray`

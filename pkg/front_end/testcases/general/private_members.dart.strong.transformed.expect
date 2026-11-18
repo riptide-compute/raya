@@ -2,15 +2,15 @@ library;
 import self as self;
 import "raya:core" as core;
 
-part private_members_part.dart;
-abstract class _AbstractClass extends core::Object { // from org-dartlang-testcase:///private_members_part.dart
+part private_members_part.ray;
+abstract class _AbstractClass extends core::Object { // from org-dartlang-testcase:///private_members_part.ray
   synthetic constructor •() → self::_AbstractClass
     : super core::Object::•()
     ;
   abstract get _privateAbstractField() → core::int;
   abstract set _privateAbstractField(synthesized core::int #externalFieldValue) → void;
 }
-class _Class extends core::Object { // from org-dartlang-testcase:///private_members_part.dart
+class _Class extends core::Object { // from org-dartlang-testcase:///private_members_part.ray
   field core::int _privateField = 1;
   field core::int _privateFinalField = 1;
   constructor _privateConstructor() → self::_Class
@@ -23,7 +23,7 @@ class _Class extends core::Object { // from org-dartlang-testcase:///private_mem
     return 42;
   set _privateSetter(core::int value) → void {}
 }
-extension _Extension on core::int { // from org-dartlang-testcase:///private_members_part.dart
+extension _Extension on core::int { // from org-dartlang-testcase:///private_members_part.ray
   method _privateMethod = self::_Extension|_privateMethod;
   method tearoff _privateMethod = self::_Extension|get#_privateMethod;
   get _privateGetter = self::_Extension|get#_privateGetter;
@@ -31,8 +31,8 @@ extension _Extension on core::int { // from org-dartlang-testcase:///private_mem
   static field _privateField = self::_Extension|_privateField;
   static field _privateFinalField = self::_Extension|_privateFinalField;
 }
-static field core::int _Extension|_privateField = 1 /* from org-dartlang-testcase:///private_members_part.dart */;
-static field core::int _Extension|_privateFinalField = 1 /* from org-dartlang-testcase:///private_members_part.dart */;
+static field core::int _Extension|_privateField = 1 /* from org-dartlang-testcase:///private_members_part.ray */;
+static field core::int _Extension|_privateFinalField = 1 /* from org-dartlang-testcase:///private_members_part.ray */;
 static method test(self::_AbstractClass c) → dynamic {
   c.{self::_AbstractClass::_privateAbstractField} = c.{self::_AbstractClass::_privateAbstractField}{core::int};
 }
@@ -49,9 +49,9 @@ static method main() → dynamic {
   self::_Extension|_privateField = self::_Extension|_privateField;
   self::_Extension|_privateFinalField;
 }
-static extension-member method /* from org-dartlang-testcase:///private_members_part.dart */ _Extension|_privateMethod(lowered final core::int #this) → void {}
-static extension-member method /* from org-dartlang-testcase:///private_members_part.dart */ _Extension|get#_privateMethod(lowered final core::int #this) → () → void
+static extension-member method /* from org-dartlang-testcase:///private_members_part.ray */ _Extension|_privateMethod(lowered final core::int #this) → void {}
+static extension-member method /* from org-dartlang-testcase:///private_members_part.ray */ _Extension|get#_privateMethod(lowered final core::int #this) → () → void
   return () → void => self::_Extension|_privateMethod(#this);
-static extension-member method /* from org-dartlang-testcase:///private_members_part.dart */ _Extension|get#_privateGetter(lowered final core::int #this) → core::int
+static extension-member method /* from org-dartlang-testcase:///private_members_part.ray */ _Extension|get#_privateGetter(lowered final core::int #this) → core::int
   return 42;
-static extension-member method /* from org-dartlang-testcase:///private_members_part.dart */ _Extension|set#_privateSetter(lowered final core::int #this, core::int value) → void {}
+static extension-member method /* from org-dartlang-testcase:///private_members_part.ray */ _Extension|set#_privateSetter(lowered final core::int #this, core::int value) → void {}

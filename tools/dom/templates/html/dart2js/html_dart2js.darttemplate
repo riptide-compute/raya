@@ -65,35 +65,35 @@ export 'raya:math' show Rectangle, Point;
 
 $!GENERATED_DART_FILES
 
-part '$AUXILIARY_DIR/AttributeMap.dart';
-part '$AUXILIARY_DIR/CanvasImageSource.dart';
-part '$AUXILIARY_DIR/CrossFrameTypes.dart';
-part '$AUXILIARY_DIR/CssClassSet.dart';
-part '$AUXILIARY_DIR/CssRectangle.dart';
-part '$AUXILIARY_DIR/dart2js_CssClassSet.dart';
-part '$AUXILIARY_DIR/Dimension.dart';
-part '$AUXILIARY_DIR/EventListener.dart';
-part '$AUXILIARY_DIR/EventStreamProvider.dart';
-part '$AUXILIARY_DIR/Html5NodeValidator.dart';
-part '$AUXILIARY_DIR/ImmutableListMixin.dart';
-part '$AUXILIARY_DIR/KeyCode.dart';
-part '$AUXILIARY_DIR/KeyLocation.dart';
-part '$AUXILIARY_DIR/KeyName.dart';
-part '$AUXILIARY_DIR/KeyboardEventStream.dart';
-part '$AUXILIARY_DIR/NodeValidatorBuilder.dart';
-part '$AUXILIARY_DIR/ReadyState.dart';
-part '$AUXILIARY_DIR/WrappedList.dart';
-part '$AUXILIARY_DIR/_HttpRequestUtils.dart';
-part '$AUXILIARY_DIR/_ListIterators.dart';
-part '$AUXILIARY_DIR/dart2js_Console.dart';
-part '$AUXILIARY_DIR/dart2js_Conversions.dart';
-part '$AUXILIARY_DIR/dart2js_CustomElementSupport.dart';
-part '$AUXILIARY_DIR/dart2js_DOMImplementation.dart';
-part '$AUXILIARY_DIR/dart2js_KeyEvent.dart';
-part '$AUXILIARY_DIR/dart2js_Platform.dart';
-part '$AUXILIARY_DIR/dart2js_WrappedEvent.dart';
-part '$AUXILIARY_DIR/shared_html.dart';
-part '$AUXILIARY_DIR/Validators.dart';
+part '$AUXILIARY_DIR/AttributeMap.ray';
+part '$AUXILIARY_DIR/CanvasImageSource.ray';
+part '$AUXILIARY_DIR/CrossFrameTypes.ray';
+part '$AUXILIARY_DIR/CssClassSet.ray';
+part '$AUXILIARY_DIR/CssRectangle.ray';
+part '$AUXILIARY_DIR/dart2js_CssClassSet.ray';
+part '$AUXILIARY_DIR/Dimension.ray';
+part '$AUXILIARY_DIR/EventListener.ray';
+part '$AUXILIARY_DIR/EventStreamProvider.ray';
+part '$AUXILIARY_DIR/Html5NodeValidator.ray';
+part '$AUXILIARY_DIR/ImmutableListMixin.ray';
+part '$AUXILIARY_DIR/KeyCode.ray';
+part '$AUXILIARY_DIR/KeyLocation.ray';
+part '$AUXILIARY_DIR/KeyName.ray';
+part '$AUXILIARY_DIR/KeyboardEventStream.ray';
+part '$AUXILIARY_DIR/NodeValidatorBuilder.ray';
+part '$AUXILIARY_DIR/ReadyState.ray';
+part '$AUXILIARY_DIR/WrappedList.ray';
+part '$AUXILIARY_DIR/_HttpRequestUtils.ray';
+part '$AUXILIARY_DIR/_ListIterators.ray';
+part '$AUXILIARY_DIR/dart2js_Console.ray';
+part '$AUXILIARY_DIR/dart2js_Conversions.ray';
+part '$AUXILIARY_DIR/dart2js_CustomElementSupport.ray';
+part '$AUXILIARY_DIR/dart2js_DOMImplementation.ray';
+part '$AUXILIARY_DIR/dart2js_KeyEvent.ray';
+part '$AUXILIARY_DIR/dart2js_Platform.ray';
+part '$AUXILIARY_DIR/dart2js_WrappedEvent.ray';
+part '$AUXILIARY_DIR/shared_html.ray';
+part '$AUXILIARY_DIR/Validators.ray';
 
 
 /**

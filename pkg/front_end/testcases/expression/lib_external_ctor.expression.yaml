@@ -6,4 +6,4 @@ sources: |
   import 'raya:io' show File, Process;
   main() {}
 expression: |
-  () { new Process(); new File.fromUri(Uri.parse("file://test.dart")); }
+  () { new Process(); new File.fromUri(Uri.parse("file://test.ray")); }

@@ -2,97 +2,97 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:37:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:37:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[]'.
 // nonExhaustive1aMissing(List<num> list) => switch (list) {
 //                                                   ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:41:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:41:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[]'.
 // nonExhaustive1bMissing(List<num> list) => switch (list) {
 //                                                   ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:45:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:45:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[_]'.
 // nonExhaustive2aMissing(List<num> list) => switch (list) {
 //                                                   ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:50:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:50:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[_]'.
 // nonExhaustive2bMissing(List<num> list) => switch (list) {
 //                                                   ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:55:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:55:51: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[_]'.
 // nonExhaustive2cMissing(List<num> list) => switch (list) {
 //                                                   ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:60:56: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[...[...]]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:60:56: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[...[...]]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[...]'.
 // nonExhaustiveRestrictedType(List<num> list) => switch (list) {
 //                                                        ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:64:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), ...]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:64:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), ...]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double(), ...]'.
 // nonExhaustive1aRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:69:58: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:69:58: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[]'.
 // nonExhaustive1aRestrictedType(List<num> list) => switch (list) {
 //                                                          ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:74:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[...[...], double()]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:74:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[...[...], double()]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[..., double()]'.
 // nonExhaustive1bRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:79:58: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_, ...[...]]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:79:58: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_, ...[...]]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[_, ...]'.
 // nonExhaustive1bRestrictedType(List<num> list) => switch (list) {
 //                                                          ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:84:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double()]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:84:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double()]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double()]'.
 // nonExhaustive2aRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:90:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _, ...]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:90:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _, ...]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double(), _, ...]'.
 // nonExhaustive2bRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:96:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), double(), ...]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:96:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), double(), ...]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double(), double(), ...]'.
 // nonExhaustive2cRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:102:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _, ...[...]]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:102:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _, ...[...]]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double(), _, ...]'.
 // nonExhaustive2dRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:108:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:108:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[double(), _]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[double(), _]'.
 // nonExhaustive2eRestrictedValue(List<num> list) => switch (list) {
 //                                                           ^
 //
-// pkg/front_end/testcases/patterns/exhaustiveness/list.dart:114:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_, double()]'.
+// pkg/front_end/testcases/patterns/exhaustiveness/list.ray:114:59: Error: The type 'List<num>' is not exhaustively matched by the switch cases since it doesn't match '[_, double()]'.
 //  - 'List' is from 'raya:core'.
 // Try adding a wildcard pattern or cases that match '[_, double()]'.
 // nonExhaustive2fRestrictedValue(List<num> list) => switch (list) {

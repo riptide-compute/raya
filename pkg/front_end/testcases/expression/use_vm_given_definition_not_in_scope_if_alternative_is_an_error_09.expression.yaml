@@ -32,7 +32,7 @@ type_defaults: []
 method: "_extension#0.foo"
 static: true
 offset: 68 # on 'debugger'
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   () {
     baz;

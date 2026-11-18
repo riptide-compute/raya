@@ -5,7 +5,7 @@
       {
         "encoding": {
           "file": "/private/var/folders/2y/mngq9h194yzglt4kzttzfq6800klzg/T/iv6i0d/native_add/.dart_tool/hooks_runner/native_add/c6b312c90c95d2d98ffb6760a738fb36/out/libnative_add.a",
-          "id": "package:native_add/src/native_add_bindings_generated.dart",
+          "id": "package:native_add/src/native_add_bindings_generated.ray",
           "link_mode": {
             "type": "static"
           }

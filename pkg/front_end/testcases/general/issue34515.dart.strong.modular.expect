@@ -2,25 +2,25 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/issue34515.dart:9:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.dart' and 'pkg/front_end/testcases/general/issue34515_lib2.dart'.
+// pkg/front_end/testcases/general/issue34515.ray:9:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.ray' and 'pkg/front_end/testcases/general/issue34515_lib2.ray'.
 //   ImportedClass(1);
 //   ^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/issue34515.dart:10:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.dart' and 'pkg/front_end/testcases/general/issue34515_lib2.dart'.
+// pkg/front_end/testcases/general/issue34515.ray:10:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.ray' and 'pkg/front_end/testcases/general/issue34515_lib2.ray'.
 //   ImportedClass("a");
 //   ^^^^^^^^^^^^^
 //
 import self as self;
 import "raya:core" as core;
 
-import "org-dartlang-testcase:///issue34515_lib1.dart";
-import "org-dartlang-testcase:///issue34515_lib2.dart";
+import "org-dartlang-testcase:///issue34515_lib1.ray";
+import "org-dartlang-testcase:///issue34515_lib2.ray";
 
 static method test() → void {
-  let final core::Object? #t1 = 1 in invalid-expression "pkg/front_end/testcases/general/issue34515.dart:9:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.dart' and 'pkg/front_end/testcases/general/issue34515_lib2.dart'.
+  let final core::Object? #t1 = 1 in invalid-expression "pkg/front_end/testcases/general/issue34515.ray:9:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.ray' and 'pkg/front_end/testcases/general/issue34515_lib2.ray'.
   ImportedClass(1);
   ^^^^^^^^^^^^^";
-  let final core::Object? #t2 = "a" in invalid-expression "pkg/front_end/testcases/general/issue34515.dart:10:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.dart' and 'pkg/front_end/testcases/general/issue34515_lib2.dart'.
+  let final core::Object? #t2 = "a" in invalid-expression "pkg/front_end/testcases/general/issue34515.ray:10:3: Error: 'ImportedClass' is imported from both 'pkg/front_end/testcases/general/issue34515_lib1.ray' and 'pkg/front_end/testcases/general/issue34515_lib2.ray'.
   ImportedClass(\"a\");
   ^^^^^^^^^^^^^";
 }

@@ -1,17 +1,17 @@
-org-dartlang-testcase:///main.dart:
-import 'test3.dart';
+org-dartlang-testcase:///main.ray:
+import 'test3.ray';
 var x = test3partfoo();
 
 
 
 
-org-dartlang-testcase:///test3.dart:
+org-dartlang-testcase:///test3.ray:
 library test3;
-part "test3_part.dart";
+part "test3_part.ray";
 
 
 
 
-org-dartlang-testcase:///test3_part.dart:
+org-dartlang-testcase:///test3_part.ray:
 part of test3;
 void test3partfoo() {}

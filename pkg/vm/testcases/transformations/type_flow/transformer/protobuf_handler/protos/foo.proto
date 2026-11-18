@@ -7,7 +7,7 @@ syntax = "proto3";
 import "dart_options.proto";
 
 option (dart_options.imports) = {
-  mixins: [ { name: "MyMixin" import_from: "../mixins.lib.dart" } ];
+  mixins: [ { name: "MyMixin" import_from: "../mixins.lib.ray" } ];
 }
 ;
 

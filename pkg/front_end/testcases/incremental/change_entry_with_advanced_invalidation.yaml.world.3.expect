@@ -1,5 +1,5 @@
 main = mai::main;
-library from "org-dartlang-test:///lib1.dart" as lib1 {
+library from "org-dartlang-test:///lib1.ray" as lib1 {
 
   class Lib1Class extends dart.core::Object {
     synthetic constructor •() → lib1::Lib1Class
@@ -7,9 +7,9 @@ library from "org-dartlang-test:///lib1.dart" as lib1 {
       ;
   }
 }
-library from "org-dartlang-test:///main1.dart" as mai {
+library from "org-dartlang-test:///main1.ray" as mai {
 
-  import "org-dartlang-test:///lib1.dart";
+  import "org-dartlang-test:///lib1.ray";
 
   static method main() → dynamic {
     dart.core::print("Updated!");

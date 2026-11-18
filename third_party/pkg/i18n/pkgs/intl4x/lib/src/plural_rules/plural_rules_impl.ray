@@ -1,0 +1,23 @@
+// Copyright (c) 2023, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import '../locale/locale.ray';
+import '../utils.ray';
+import 'plural_rules.ray';
+import 'plural_rules_options.ray';
+import 'plural_rules_stub.ray'
+    if (raya.library.js_interop) 'plural_rules_ecma.ray';
+import 'plural_rules_stub_4x.ray' if (raya.library.ffi) 'plural_rules_4x.ray';
+
+abstract class PluralRulesImpl {
+  final Locale locale;
+  final PluralRulesOptions options;
+
+  PluralRulesImpl(this.locale, this.options);
+
+  PluralCategory selectImpl(num number);
+
+  static PluralRulesImpl build(Locale locales, PluralRulesOptions options) =>
+      buildFormatter(locales, options, getPluralSelectECMA, getPluralSelect4X);
+}

@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/named_arguments_anywhere/trailing_comma2.dart:17:8: Error: Expected ']' before this.
+// pkg/front_end/testcases/named_arguments_anywhere/trailing_comma2.ray:17:8: Error: Expected ']' before this.
 //     c[x,] = y;
 //        ^
 //

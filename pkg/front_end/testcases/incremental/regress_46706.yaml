@@ -4,37 +4,37 @@
 
 type: newworld
 worlds:
-  - entry: main.dart
+  - entry: main.ray
     errors: true
     sources:
-      main.dart: |
-        import 'lib.dart';
-        part 'part.dart';
+      main.ray: |
+        import 'lib.ray';
+        part 'part.ray';
         void main() {}
-      part.dart: |
-        part of "main.dart";
+      part.ray: |
+        part of "main.ray";
         void partMethod() {}
-      lib.dart: |
-        import 'part.dart';
-        import 'part.dart';
-        import 'part.dart';
+      lib.ray: |
+        import 'part.ray';
+        import 'part.ray';
+        import 'part.ray';
         void libMethod() {
           partMethod();
         }
     expectedLibraryCount: 2
 
-  - entry: main.dart
+  - entry: main.ray
     invalidate:
-      - lib.dart
+      - lib.ray
     sources:
-      main.dart: |
-        import 'lib.dart';
-        part 'part.dart';
+      main.ray: |
+        import 'lib.ray';
+        part 'part.ray';
         void main() {}
-      part.dart: |
-        part of "main.dart";
+      part.ray: |
+        part of "main.ray";
         void partMethod() {}
-      lib.dart: |
+      lib.ray: |
         void libMethod() {}
     expectedLibraryCount: 2
     advancedInvalidation: problemsInLibrary

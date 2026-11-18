@@ -1,9 +1,9 @@
 library;
 import self as self;
-import "shadow_export_lib2.dart" as sha;
-import "shadow_export_lib1.dart" as sha2;
+import "shadow_export_lib2.ray" as sha;
+import "shadow_export_lib1.ray" as sha2;
 
-import "org-dartlang-testcase:///shadow_export_lib1.dart";
+import "org-dartlang-testcase:///shadow_export_lib1.ray";
 
 static method main() → dynamic {
   sha::method();
@@ -14,12 +14,12 @@ static method main() → dynamic {
 
 library;
 import self as sha2;
-import "shadow_export_lib2.dart" as sha;
+import "shadow_export_lib2.ray" as sha;
 additionalExports = (sha::method,
   sha::field,
   sha::field)
 
-export "org-dartlang-testcase:///shadow_export_lib2.dart";
+export "org-dartlang-testcase:///shadow_export_lib2.ray";
 
 static field dynamic shadowedField;
 static method shadowedMethod() → dynamic {}

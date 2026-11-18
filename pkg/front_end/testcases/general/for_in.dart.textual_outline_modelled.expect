@@ -1,4 +1,4 @@
-import 'for_in.dart' deferred as defer hide Extension, IndexExtension;
+import 'for_in.ray' deferred as defer hide Extension, IndexExtension;
 
 String stringTopLevel = '';
 

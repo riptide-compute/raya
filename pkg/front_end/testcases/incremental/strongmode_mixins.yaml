@@ -7,13 +7,13 @@
 # something loaded from dill.
 
 type: basic
-entry: a.dart
+entry: a.ray
 invalidate:
-  - a.dart
+  - a.ray
 sources:
-  a.dart: |
-    import 'b.dart';
+  a.ray: |
+    import 'b.ray';
     class A extends Object with B<Object>, C {}
-  b.dart: |
+  b.ray: |
     mixin C<T extends Object> on B<T> {}
     abstract mixin class B<ChildType extends Object> extends Object {}

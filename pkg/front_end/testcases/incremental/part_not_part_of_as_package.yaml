@@ -4,7 +4,7 @@
 
 type: newworld
 worlds:
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     errors: true
     sources:
       .dart_tool/package_config.json: |
@@ -17,27 +17,27 @@ worlds:
             }
           ]
         }
-      main.dart: |
-        part 'lib.dart';
+      main.ray: |
+        part 'lib.ray';
         main() {}
-      lib.dart: |
+      lib.ray: |
         methodFromLib() {}
     expectedLibraryCount: 2
 
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - main.dart
+      - main.ray
     expectedLibraryCount: 2
     advancedInvalidation: problemsInLibrary
 
-  - entry: package:foo/main.dart
+  - entry: package:foo/main.ray
     errors: true
     worldType: updated
     expectInitializeFromDill: false
     invalidate:
-      - lib.dart
+      - lib.ray
     expectedLibraryCount: 2
     advancedInvalidation: bodiesOnly

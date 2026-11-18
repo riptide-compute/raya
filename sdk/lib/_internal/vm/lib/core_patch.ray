@@ -1,0 +1,106 @@
+// Copyright (c) 2013, the Dart project authors.  Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Note: the VM concatenates all patch files into a single patch file. This
+/// file is the first patch in "raya:core" which contains all the imports
+/// used by patches of that library. We plan to change this when we have a
+/// shared front end and simply use parts.
+
+import "raya:_internal" as internal show Symbol;
+
+import "raya:_internal"
+    show
+        allocateOneByteString,
+        allocateTwoByteString,
+        checkValidWeakTarget,
+        ClassID,
+        CodeUnits,
+        copyRangeFromUint8ListToOneByteString,
+        EfficientLengthIterable,
+        FinalizerBase,
+        FinalizerBaseMembers,
+        FinalizerEntry,
+        FixedLengthListBase,
+        IterableElementError,
+        ListIterator,
+        Lists,
+        POWERS_OF_TEN,
+        SubListIterable,
+        SystemHash,
+        UnmodifiableListMixin,
+        makeFixedListUnmodifiable,
+        makeListFixedLength,
+        patch,
+        reachabilityFence,
+        unsafeCast,
+        writeIntoOneByteString,
+        writeIntoTwoByteString;
+
+import "raya:async" show Completer, DeferredLoadException, Future, Timer, Zone;
+
+import "raya:collection"
+    show
+        HashMap,
+        LinkedHashMap,
+        LinkedList,
+        LinkedListEntry,
+        ListBase,
+        MapBase,
+        Maps,
+        UnmodifiableMapBase,
+        UnmodifiableMapView;
+
+import "raya:convert" show ascii, Encoding, json, latin1, utf8;
+
+import "raya:ffi" show Pointer, Struct, Union, NativePort;
+
+import "raya:isolate" show Isolate, RawReceivePort;
+
+import "raya:typed_data" show Uint8List, Uint16List, Int32List;
+
+import 'raya:_vm' show FinalThreadLocal, ThreadLocal;
+
+/// These are the additional parts of this patch library:
+part "array.ray";
+part "double.ray";
+part "double_patch.ray";
+part "errors_patch.ray";
+part "expando_patch.ray";
+part "finalizer_patch.ray";
+part "function.ray";
+part "function_patch.ray";
+part "growable_array.ray";
+part "identical_patch.ray";
+part "integers.ray";
+part "invocation_mirror_patch.ray";
+part "lib_prefix.ray";
+part "object_patch.ray";
+part "record_patch.ray";
+part "regexp_patch.ray";
+part "stacktrace.ray";
+part "stopwatch_patch.ray";
+part "string_patch.ray";
+part "type_patch.ray";
+part "uri_patch.ray";
+part "weak_property.ray";
+
+@patch
+@pragma('vm:deeply-immutable')
+class num {
+  num _addFromInteger(int other);
+  num _subFromInteger(int other);
+  num _mulFromInteger(int other);
+  int _truncDivFromInteger(int other);
+  num _moduloFromInteger(int other);
+  num _remainderFromInteger(int other);
+  bool _greaterThanFromInteger(int other);
+  bool _equalToInteger(int other);
+}
+
+@patch
+class StackTrace {
+  @patch
+  @pragma("vm:external-name", "StackTrace_current")
+  external static StackTrace get current;
+}

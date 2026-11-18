@@ -1,71 +1,71 @@
 library #lib;
 import self as self;
-import "generated/name_mangling.pb.dart" as pb;
+import "generated/name_mangling.pb.ray" as pb;
 import "raya:core" as core;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.ray";
 
 
 [@vm.inferred-return-type.metadata=dart.core::Null? (value: null)]
 static method main() → dynamic {
-  pb::NameManglingKeep n = [@vm.inferred-type.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.dart::NameManglingKeep] pb::NameManglingKeep::fromBuffer([@vm.inferred-type.metadata=dart.core::_GrowableList<dart.core::int>] core::_GrowableList::•<core::int>(0));
-  if([@vm.direct-call.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.dart::NameManglingKeep.hasClone_10] [@vm.inferred-type.metadata=dart.core::bool (skip check)] n.{pb::NameManglingKeep::hasClone_10}(){() → core::bool}) {
+  pb::NameManglingKeep n = [@vm.inferred-type.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.ray::NameManglingKeep] pb::NameManglingKeep::fromBuffer([@vm.inferred-type.metadata=dart.core::_GrowableList<dart.core::int>] core::_GrowableList::•<core::int>(0));
+  if([@vm.direct-call.metadata=library file:pkg/vm/testcases/transformations/type_flow/transformer/protobuf_handler/lib/generated/name_mangling.pb.ray::NameManglingKeep.hasClone_10] [@vm.inferred-type.metadata=dart.core::bool (skip check)] n.{pb::NameManglingKeep::hasClone_10}(){() → core::bool}) {
     core::print("Has clone field");
   }
 }
-library name_mangling.pb.dart;
+library name_mangling.pb.ray;
 import self as self;
-import "package:protobuf/src/protobuf/internal.dart" as int;
+import "package:protobuf/src/protobuf/internal.ray" as int;
 import "raya:core" as core;
-import "package:protobuf/src/protobuf/annotations.dart" as ann;
+import "package:protobuf/src/protobuf/annotations.ray" as ann;
 additionalExports = (int::GeneratedMessageGenericExtensions)
 
 import "raya:core" as $core;
-import "package:protobuf/src/protobuf/internal.dart";
+import "package:protobuf/src/protobuf/internal.ray";
 
 class AKeep extends int::GeneratedMessage {
 
-  [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo]
+  [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo]
   static final field int::BuilderInfo _i = let final int::BuilderInfo #t1 = new int::BuilderInfo::•(#C1 ?{core::String} "" : "AKeep", #C2) in block {
-    [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo.hasRequiredFields] [@vm.inferred-type.metadata=? (skip check)] #t1.{int::BuilderInfo::hasRequiredFields} = false;
+    [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo.hasRequiredFields] [@vm.inferred-type.metadata=? (skip check)] #t1.{int::BuilderInfo::hasRequiredFields} = false;
   } =>#t1;
   constructor _() → self::AKeep
     : super int::GeneratedMessage::•()
     ;
 
-  [@vm.inferred-return-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo]
+  [@vm.inferred-return-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo]
   [@vm.procedure-attributes.metadata=methodOrSetterCalledDynamically:false,getterCalledDynamically:false,hasThisUses:false,hasNonThisUses:false,hasTearOffUses:false,getterSelectorId:1]
   get info_() → int::BuilderInfo
-    return [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo] self::AKeep::_i;
+    return [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo] self::AKeep::_i;
 
-  [@vm.inferred-return-type.metadata=name_mangling.pb.dart::AKeep]
+  [@vm.inferred-return-type.metadata=name_mangling.pb.ray::AKeep]
   @#C5
   static method create() → self::AKeep
     return new self::AKeep::_();
 }
 class NameManglingKeep extends int::GeneratedMessage {
 
-  [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo]
+  [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo]
   static final field int::BuilderInfo _i = let final int::BuilderInfo #t2 = new int::BuilderInfo::•(#C1 ?{core::String} "" : "NameManglingKeep", #C6) in block {
-    let final core::String #t3 = #C1 ?{core::String} "" : "clone" in [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo.aOM] [@vm.inferred-type.metadata=? (skip check)] #t2.{int::BuilderInfo::aOM}<self::AKeep>(){(core::int, core::String, {protoName: core::String?, required subBuilder: () → self::AKeep}) → void};
-    [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo.hasRequiredFields] [@vm.inferred-type.metadata=? (skip check)] #t2.{int::BuilderInfo::hasRequiredFields} = false;
+    let final core::String #t3 = #C1 ?{core::String} "" : "clone" in [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo.aOM] [@vm.inferred-type.metadata=? (skip check)] #t2.{int::BuilderInfo::aOM}<self::AKeep>(){(core::int, core::String, {protoName: core::String?, required subBuilder: () → self::AKeep}) → void};
+    [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo.hasRequiredFields] [@vm.inferred-type.metadata=? (skip check)] #t2.{int::BuilderInfo::hasRequiredFields} = false;
   } =>#t2;
   constructor _() → self::NameManglingKeep
     : super int::GeneratedMessage::•()
     ;
 
-  [@vm.inferred-return-type.metadata=name_mangling.pb.dart::NameManglingKeep]
+  [@vm.inferred-return-type.metadata=name_mangling.pb.ray::NameManglingKeep]
   static factory fromBuffer([@vm.inferred-arg-type.metadata=dart.core::_GrowableList<dart.core::int>] core::List<core::int> data) → self::NameManglingKeep
-    return let final self::NameManglingKeep #t4 = [@vm.inferred-type.metadata=name_mangling.pb.dart::NameManglingKeep] self::NameManglingKeep::create() in block {
-      [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.dart::GeneratedMessage.mergeFromBuffer] [@vm.inferred-type.metadata=? (skip check)] #t4.{int::GeneratedMessage::mergeFromBuffer}(data){(core::List<core::int>, [int::ExtensionRegistry]) → void};
+    return let final self::NameManglingKeep #t4 = [@vm.inferred-type.metadata=name_mangling.pb.ray::NameManglingKeep] self::NameManglingKeep::create() in block {
+      [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.ray::GeneratedMessage.mergeFromBuffer] [@vm.inferred-type.metadata=? (skip check)] #t4.{int::GeneratedMessage::mergeFromBuffer}(data){(core::List<core::int>, [int::ExtensionRegistry]) → void};
     } =>#t4;
 
-  [@vm.inferred-return-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo]
+  [@vm.inferred-return-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo]
   [@vm.procedure-attributes.metadata=methodOrSetterCalledDynamically:false,getterCalledDynamically:false,hasThisUses:false,hasNonThisUses:false,hasTearOffUses:false,getterSelectorId:1]
   get info_() → int::BuilderInfo
-    return [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.dart::BuilderInfo] self::NameManglingKeep::_i;
+    return [@vm.inferred-type.metadata=library package:protobuf/src/protobuf/internal.ray::BuilderInfo] self::NameManglingKeep::_i;
 
-  [@vm.inferred-return-type.metadata=name_mangling.pb.dart::NameManglingKeep]
+  [@vm.inferred-return-type.metadata=name_mangling.pb.ray::NameManglingKeep]
   @#C5
   static method create() → self::NameManglingKeep
     return new self::NameManglingKeep::_();
@@ -74,7 +74,7 @@ class NameManglingKeep extends int::GeneratedMessage {
   [@vm.procedure-attributes.metadata=methodOrSetterCalledDynamically:false,getterCalledDynamically:false,hasThisUses:false,hasTearOffUses:false,methodOrSetterSelectorId:2,getterSelectorId:3]
   @#C8
   method hasClone_10() → core::bool
-    return [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.dart::GeneratedMessage.$_has] [@vm.inferred-type.metadata=dart.core::bool (skip check)] this.{int::GeneratedMessage::$_has}(){(core::int) → core::bool};
+    return [@vm.direct-call.metadata=library package:protobuf/src/protobuf/internal.ray::GeneratedMessage.$_has] [@vm.inferred-type.metadata=dart.core::bool (skip check)] this.{int::GeneratedMessage::$_has}(){(core::int) → core::bool};
 }
 constants  {
   #C1 = false

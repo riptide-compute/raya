@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/generic_metadata/issue45329.dart:6:9: Error: Expected an identifier, but got 'void'.
+// pkg/front_end/testcases/generic_metadata/issue45329.ray:6:9: Error: Expected an identifier, but got 'void'.
 // Try inserting an identifier before 'void'.
 //   local<void Function()>() {}
 //         ^^^^

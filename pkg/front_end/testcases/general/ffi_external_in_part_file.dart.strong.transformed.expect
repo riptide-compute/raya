@@ -7,7 +7,7 @@ import "raya:_internal" as _in;
 
 import "raya:ffi";
 
-part ffi_external_in_part_lib.dart;
+part ffi_external_in_part_lib.ray;
 @#C3
 @#C8
 final class Struct1ByteInt extends ffi::Struct {
@@ -41,12 +41,12 @@ static method notMain() → void {
 }
 @#C21
 @#C10
-static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.dart */ returnStruct1ByteIntNative(core::int a0) → self::Struct1ByteInt
+static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.ray */ returnStruct1ByteIntNative(core::int a0) → self::Struct1ByteInt
   return block {
     _in::_nativeEffect(new self::Struct1ByteInt::#fromTypedDataBase(typ::Uint8List::•(#C14), #C12));
   } =>self::_returnStruct1ByteIntNative$Method$FfiNative(a0);
 @#C23
-external static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.dart */ _returnStruct1ByteIntNative$Method$FfiNative(core::int #t0) → self::Struct1ByteInt;
+external static method /* from org-dartlang-testcase:///ffi_external_in_part_lib.ray */ _returnStruct1ByteIntNative$Method$FfiNative(core::int #t0) → self::Struct1ByteInt;
 
 constants  {
   #C1 = "vm:deeply-immutable"
@@ -66,7 +66,7 @@ constants  {
   #C15 = <core::int>[#C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14, #C14]
   #C16 = "cfe:ffi:native-marker"
   #C17 = "ReturnStruct1ByteInt"
-  #C18 = "org-dartlang-testcase:///ffi_external_in_part_file.dart"
+  #C18 = "org-dartlang-testcase:///ffi_external_in_part_file.ray"
   #C19 = false
   #C20 = ffi::Native<(ffi::Int8) → self::Struct1ByteInt> {symbol:#C17, assetId:#C18, isLeaf:#C19}
   #C21 = core::pragma {name:#C16, options:#C20}
@@ -75,11 +75,11 @@ constants  {
 }
 
 Extra constant evaluation status:
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.dart:11:36 -> IntConstant(-1)
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///ffi_external_in_part_file.ray:11:36 -> IntConstant(-1)
 Extra constant evaluation: evaluated: 33, effectively constant: 1
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///ffi_external_in_part_file.dart:
-- Int8. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.dart)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
+org-dartlang-testcase:///ffi_external_in_part_file.ray:
+- Int8. (from org-dartlang-sdk:///sdk/lib/ffi/native_type.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

@@ -2,43 +2,43 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
 //   this : a = d.length, b = c;
 //          ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:31:13: Context: 'a' was initialized here.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:31:13: Context: 'a' was initialized here.
 //   final int a = d.length;
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
 //   this : a = d.length, b = c;
 //                        ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:32:13: Context: 'b' was initialized here.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:32:13: Context: 'b' was initialized here.
 //   final int b = c;
 //             ^
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:37:15: Error: Constructor is marked 'const' so all fields must be final.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:37:15: Error: Constructor is marked 'const' so all fields must be final.
 // class const C5(int c, dynamic d) {
 //               ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:38:7: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:38:7: Context: Field isn't final, but constructor is 'const'.
 //   int a = d.length;
 //       ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:39:7: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:39:7: Context: Field isn't final, but constructor is 'const'.
 //   int b = c;
 //       ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:40:8: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:40:8: Context: Field isn't final, but constructor is 'const'.
 //   int? _;
 //        ^
 //
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:43:15: Error: Constructor is marked 'const' so all fields must be final.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:43:15: Error: Constructor is marked 'const' so all fields must be final.
 // class const C6(int c, dynamic d) {
 //               ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:44:7: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:44:7: Context: Field isn't final, but constructor is 'const'.
 //   var a = d.length;
 //       ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:45:7: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:45:7: Context: Field isn't final, but constructor is 'const'.
 //   var b = c;
 //       ^
-// pkg/front_end/testcases/primary_constructors/const_parameters.dart:46:7: Context: Field isn't final, but constructor is 'const'.
+// pkg/front_end/testcases/primary_constructors/const_parameters.ray:46:7: Context: Field isn't final, but constructor is 'const'.
 //   var _;
 //       ^
 //
@@ -77,9 +77,9 @@ class C4 extends core::Object /*hasConstConstructor*/  {
   final field core::int a;
   final field core::int b;
   const constructor •(core::int c, dynamic d) → self::C4
-    : self::C4::a = d{dynamic}.length as{TypeError,ForDynamic} core::int, self::C4::b = c, invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
+    : self::C4::a = d{dynamic}.length as{TypeError,ForDynamic} core::int, self::C4::b = c, invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
   this : a = d.length, b = c;
-         ^", invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
+         ^", invalid-initializer "pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:24: Error: 'b' is a final instance variable that was initialized at the declaration.
   this : a = d.length, b = c;
                        ^"
     ;
@@ -115,7 +115,7 @@ static method main() → dynamic {
   self::expect(3, #C12.{self::C3::b}{core::int});
 }
 static method test() → dynamic {
-  const self::C4 e = invalid-expression "pkg/front_end/testcases/primary_constructors/const_parameters.dart:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
+  const self::C4 e = invalid-expression "pkg/front_end/testcases/primary_constructors/const_parameters.ray:34:10: Error: 'a' is a final instance variable that was initialized at the declaration.
   this : a = d.length, b = c;
          ^";
   const self::C5 f = #C14;
@@ -146,12 +146,12 @@ constants  {
 
 
 Constructor coverage from constants:
-org-dartlang-testcase:///const_parameters.dart:
-- C0. (from org-dartlang-testcase:///const_parameters.dart:8:9)
-- Object. (from org-dartlang-sdk:///sdk/lib/core/object.dart)
-- C1. (from org-dartlang-testcase:///const_parameters.dart:11:15)
-- C2. (from org-dartlang-testcase:///const_parameters.dart:16:15)
-- C3. (from org-dartlang-testcase:///const_parameters.dart:23:15)
-- C4. (from org-dartlang-testcase:///const_parameters.dart:30:15)
-- C5. (from org-dartlang-testcase:///const_parameters.dart:37:15)
-- C6. (from org-dartlang-testcase:///const_parameters.dart:43:15)
+org-dartlang-testcase:///const_parameters.ray:
+- C0. (from org-dartlang-testcase:///const_parameters.ray:8:9)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- C1. (from org-dartlang-testcase:///const_parameters.ray:11:15)
+- C2. (from org-dartlang-testcase:///const_parameters.ray:16:15)
+- C3. (from org-dartlang-testcase:///const_parameters.ray:23:15)
+- C4. (from org-dartlang-testcase:///const_parameters.ray:30:15)
+- C5. (from org-dartlang-testcase:///const_parameters.ray:37:15)
+- C6. (from org-dartlang-testcase:///const_parameters.ray:43:15)

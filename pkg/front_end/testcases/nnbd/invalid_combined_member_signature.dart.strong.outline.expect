@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.dart:11:16: Error: Type 'Unresolved' not found.
+// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.ray:11:16: Error: Type 'Unresolved' not found.
 //   void method1(Unresolved c) {}
 //                ^^^^^^^^^^
 //
-// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.dart:17:16: Error: Class 'D' inherits multiple members named 'method2' with incompatible signatures.
+// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.ray:17:16: Error: Class 'D' inherits multiple members named 'method2' with incompatible signatures.
 // Try adding a declaration of 'method2' to 'D'.
 // abstract class D implements A, B {}
 //                ^
-// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.dart:7:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.ray:7:8: Context: This is one of the overridden members.
 //   void method2(int a, int b) {}
 //        ^^^^^^^
-// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.dart:12:8: Context: This is one of the overridden members.
+// pkg/front_end/testcases/nnbd/invalid_combined_member_signature.ray:12:8: Context: This is one of the overridden members.
 //   void method2(int a) {}
 //        ^^^^^^^
 //

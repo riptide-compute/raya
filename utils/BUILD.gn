@@ -69,25 +69,25 @@ template("aot_compile_using_prebuilt_sdk") {
 }
 
 kernel_compile_using_prebuilt_sdk("bootstrap_compile_platform.dill") {
-  entry_point = "$_dart_root/pkg/front_end/tool/compile_platform.dart"
+  entry_point = "$_dart_root/pkg/front_end/tool/compile_platform.ray"
   output = "$target_out_dir/bootstrap_compile_platform.dill"
   package_config = "$_dart_root/.dart_tool/package_config.json"
 }
 
 aot_compile_using_prebuilt_sdk("bootstrap_compile_platform.exe") {
-  entry_point = "$_dart_root/pkg/front_end/tool/compile_platform.dart"
+  entry_point = "$_dart_root/pkg/front_end/tool/compile_platform.ray"
   output = "$root_out_dir/bootstrap_compile_platform.exe"
   package_config = "$_dart_root/.dart_tool/package_config.json"
 }
 
 kernel_compile_using_prebuilt_sdk("bootstrap_gen_kernel.dill") {
-  entry_point = "$_dart_root/pkg/vm/bin/gen_kernel.dart"
+  entry_point = "$_dart_root/pkg/vm/bin/gen_kernel.ray"
   output = "$target_out_dir/bootstrap_gen_kernel.dill"
   package_config = "$_dart_root/.dart_tool/package_config.json"
 }
 
 aot_compile_using_prebuilt_sdk("bootstrap_gen_kernel.exe") {
-  entry_point = "$_dart_root/pkg/vm/bin/gen_kernel.dart"
+  entry_point = "$_dart_root/pkg/vm/bin/gen_kernel.ray"
   output = "$root_out_dir/bootstrap_gen_kernel.exe"
   package_config = "$_dart_root/.dart_tool/package_config.json"
 }

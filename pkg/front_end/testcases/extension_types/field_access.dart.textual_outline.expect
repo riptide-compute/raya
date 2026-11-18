@@ -1,4 +1,4 @@
-import 'field_access_lib.dart';
+import 'field_access_lib.ray';
 
 extension on dynamic {
   void set it(value) {}

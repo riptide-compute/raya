@@ -1,10 +1,10 @@
 library #lib;
 import self as self;
 import "raya:core" as core;
-import "libraries_lib2.lib.dart" as lib;
+import "libraries_lib2.lib.ray" as lib;
 
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib2.lib.dart";
-import "file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib3.lib.dart";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib2.lib.ray";
+import "file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib3.lib.ray";
 
 
 [@vm.inferred-return-type.metadata=dart.core::Null? (value: null)]
@@ -19,9 +19,9 @@ static method main() → dynamic {
   self::used();
 }
 constants  {
-  #C1 = #file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib3.lib.dart::_bazz
+  #C1 = #file:pkg/vm/testcases/transformations/type_flow/transformer/libraries_lib3.lib.ray::_bazz
 }
-library libraries_lib2.lib.dart;
+library libraries_lib2.lib.ray;
 import self as self;
 import "raya:core" as core;
 
@@ -34,6 +34,6 @@ class Foo2 extends core::Object {
 [@vm.inferred-return-type.metadata=dart.core::_OneByteString (value: "hi")]
 static method bar2() → core::String
   return "hi";
-library libraries_lib3.lib.dart;
+library libraries_lib3.lib.ray;
 import self as self;
 

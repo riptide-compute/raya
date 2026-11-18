@@ -1,8 +1,8 @@
 library;
 import self as self;
-import "stub_or_not_lib1.dart" as stu;
+import "stub_or_not_lib1.ray" as stu;
 
-import "org-dartlang-testcase:///stub_or_not_lib1.dart";
+import "org-dartlang-testcase:///stub_or_not_lib1.ray";
 
 class ProblemClass extends stu::Foo {
   synthetic constructor •() → self::ProblemClass
@@ -14,9 +14,9 @@ static method main() → dynamic
 library;
 import self as stu;
 import "raya:core" as core;
-import "stub_or_not_lib2.dart" as stu2;
+import "stub_or_not_lib2.ray" as stu2;
 
-import "org-dartlang-testcase:///stub_or_not_lib2.dart";
+import "org-dartlang-testcase:///stub_or_not_lib2.ray";
 
 abstract class Qux extends core::Object implements stu2::EventFileA {
   synthetic constructor •() → stu::Qux

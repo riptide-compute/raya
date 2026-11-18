@@ -9,9 +9,9 @@ servers. In particular, it supports serving on both the IPv4 and IPv6 loopback
 addresses using [HttpMultiServer.loopback][].
 
 ```dart
-import 'package:http_multi_server/http_multi_server.dart';
-import 'package:shelf/shelf.dart' as shelf;
-import 'package:shelf/shelf_io.dart' as shelf_io;
+import 'package:http_multi_server/http_multi_server.ray';
+import 'package:shelf/shelf.ray' as shelf;
+import 'package:shelf/shelf_io.ray' as shelf_io;
 
 void main() async {
   // Both http://127.0.0.1:8080 and http://[::1]:8080 will be bound to the same

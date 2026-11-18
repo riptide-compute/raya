@@ -2,17 +2,17 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/extension_types/const_constructor.dart:16:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+// pkg/front_end/testcases/extension_types/const_constructor.ray:16:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   const Class.named(42); // Error
 //         ^^^^^
 //
-// pkg/front_end/testcases/extension_types/const_constructor.dart:17:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+// pkg/front_end/testcases/extension_types/const_constructor.ray:17:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   const Class.fact(87); // Error
 //         ^^^^^
 //
-// pkg/front_end/testcases/extension_types/const_constructor.dart:18:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+// pkg/front_end/testcases/extension_types/const_constructor.ray:18:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 // Try using a constructor or factory that is 'const'.
 //   const Class.redirect2(87); // Error
 //         ^^^^^
@@ -58,15 +58,15 @@ static extension-type-member method Class|constructor#redirect2(core::int i) →
 static extension-type-member synthetic method Class|constructor#_#redirect2#tearOff(core::int i) → self::Class% /* erasure=core::int, declared=! */
   return self::Class|constructor#(i);
 static method test() → dynamic {
-  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.dart:16:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.ray:16:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   const Class.named(42); // Error
         ^^^^^";
-  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.dart:17:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.ray:17:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   const Class.fact(87); // Error
         ^^^^^";
-  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.dart:18:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
+  invalid-expression "pkg/front_end/testcases/extension_types/const_constructor.ray:18:9: Error: Cannot invoke a non-'const' constructor where a const expression is expected.
 Try using a constructor or factory that is 'const'.
   const Class.redirect2(87); // Error
         ^^^^^";

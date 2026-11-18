@@ -1,10 +1,10 @@
 Bytecode
-Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::main
-Library 'DART_SDK/pkg/dart2bytecode/testcases/invisible.dart'
+Dynamic Module Entry Point: DART_SDK/pkg/dart2bytecode/testcases/invisible.ray::main
+Library 'DART_SDK/pkg/dart2bytecode/testcases/invisible.ray'
     name '#lib'
-    script 'DART_SDK/pkg/dart2bytecode/testcases/invisible.dart'
+    script 'DART_SDK/pkg/dart2bytecode/testcases/invisible.ray'
 
-Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/invisible.dart'
+Class '', script = 'DART_SDK/pkg/dart2bytecode/testcases/invisible.ray'
 
 
 Function 'visible', static, reflectable, debuggable
@@ -94,7 +94,7 @@ ConstantPool {
   [6] = AllocateClosure 0, num-elements: 1, flags: 0
   [7] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::visibleClosure::'visibleInner' () -> Null
+Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.ray::visibleClosure::'visibleInner' () -> Null
 ClosureCode {
   Entry                3
   Push                 FP[-5]
@@ -149,7 +149,7 @@ ConstantPool {
   [6] = AllocateClosure 0, num-elements: 1, flags: 0
   [7] = Reserved
 }
-Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::invisibleClosure::'invisibleInner' invisible annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
+Closure DART_SDK/pkg/dart2bytecode/testcases/invisible.ray::invisibleClosure::'invisibleInner' invisible annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
  () -> Null
 ClosureCode {
   Entry                3
@@ -184,13 +184,13 @@ Bytecode {
 ConstantPool {
 }
 
-Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/invisible.dart'
+Class 'A', script = 'DART_SDK/pkg/dart2bytecode/testcases/invisible.ray'
     extends raya:core::Object
 
 
 Function 'visible', constructor, reflectable, debuggable
     parameters [FunctionType () -> void 'fun'] (required: 1)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/invisible.ray::A
 
 Bytecode {
   Entry                1
@@ -221,7 +221,7 @@ ConstantPool {
 
 Function 'invisible', constructor, reflectable, debuggable, invisible, has-pragma
     parameters [FunctionType () -> void 'fun'] (required: 1)
-    return-type DART_SDK/pkg/dart2bytecode/testcases/invisible.dart::A
+    return-type DART_SDK/pkg/dart2bytecode/testcases/invisible.ray::A
     annotations const List<dynamic> [const raya:core::pragma {raya:core::pragma::name (field): 'vm:invisible', raya:core::pragma::options (field): null}]
 
 Bytecode {

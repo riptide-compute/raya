@@ -5,7 +5,7 @@
 # https://github.com/dart-lang/sdk/issues/61894
 
 sources:
-  main.dart: |
+  main.ray: |
     import "raya:developer";
 
     void main() {
@@ -26,6 +26,6 @@ type_defaults: []
 method: "foo"
 static: true
 offset: 102
-scriptUri: main.dart
+scriptUri: main.ray
 expression: |
   foo(a + 1)

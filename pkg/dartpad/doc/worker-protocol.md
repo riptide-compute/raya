@@ -1,11 +1,11 @@
 # DartPad Worker Protocol
 
-The `bin/shared_worker.dart` program is intended to run as a [SharedWorker][1]
+The `bin/shared_worker.ray` program is intended to run as a [SharedWorker][1]
 in the browser. The client can communicate with the worker over the
 [MessagePort][2] created when connecting to the [SharedWorker][1]. This document
 describes the protocol for communication over this port.
 
-In the description below the _worker_ is `bin/shared_worker.dart` and _client_
+In the description below the _worker_ is `bin/shared_worker.ray` and _client_
 is the web page that connected to the [SharedWorker][1].
 
 **Concepts:**
@@ -135,7 +135,7 @@ Parent directories will be automatically created.
   "workspaceId": 42,
   // URI of the file that you want to write.
   // Can be absolute file:// or relative to workspaceFolder
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
   // Text that should be written to the file.
   // This will be written as UTF-8.
   "text": "void main() => print('hello world');",
@@ -153,7 +153,7 @@ Parent directories will be automatically created.
 ```js
 {
   "workspaceId": 42,
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
   // Bytes that should be written to the file as base64
   "base64": "<base64-encoded bytes>",
 }
@@ -170,7 +170,7 @@ Parent directories will be automatically created.
 ```js
 {
   "workspaceId": 42,
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
 }
 ```
 
@@ -187,7 +187,7 @@ Parent directories will be automatically created.
 ```js
 {
   "workspaceId": 42,
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
 }
 ```
 
@@ -205,7 +205,7 @@ Parent directories will be automatically created.
 {
   "workspaceId": 42,
   // URI of the file or folder that you want to delete.
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
 }
 ```
 
@@ -221,7 +221,7 @@ Get information about a file or folder.
 ```js
 {
   "workspaceId": 42,
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
 }
 ```
 
@@ -269,7 +269,7 @@ Get information about a file or folder.
 {
   // List of entries. Paths are relative to the uri listed.
   "entries": [
-    {"path": "main.dart", "type": "file"},
+    {"path": "main.ray", "type": "file"},
     {"path": "src", "type": "folder"}
   ]
 }
@@ -344,7 +344,7 @@ Start a hot-reload compiler for `uri`.
 ```js
 {
   "workspaceId": 42,
-  "uri": "bin/hello.dart",
+  "uri": "bin/hello.ray",
 }
 ```
 
@@ -374,7 +374,7 @@ hot-reload method as `librariesToReload` when hot-reloading.
 {
   // Code is `null` if compilation failed!
   "code": "<javascript code>" || null,
-  "compiledLibraryUris": ["package:myapp/myapp.dart", ...],
+  "compiledLibraryUris": ["package:myapp/myapp.ray", ...],
   "log": "<log lines>",
 }
 ```

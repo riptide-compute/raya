@@ -1,6 +1,6 @@
 library test;
 
-import 'infer_statics_with_method_invocations_a.dart';
+import 'infer_statics_with_method_invocations_a.ray';
 
 class T {
   static String m2(e) {}

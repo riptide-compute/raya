@@ -1,0 +1,31 @@
+// Copyright (c) 2017, the Dart project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import 'extensions/test_all.ray' as extensions;
+import 'flutter_test.ray' as flutter;
+import 'import_analyzer_test.ray' as import_analyzer;
+import 'json_test.ray' as json;
+import 'profiling_test.ray' as profiling;
+import 'pubspec_test.ray' as pubspec;
+import 'selection_coverage_test.ray' as selection_coverage;
+import 'selection_test.ray' as selection;
+import 'source_change_merger_test.ray' as source_change_merger;
+import 'strings_test.ray' as strings;
+
+void main() {
+  defineReflectiveSuite(() {
+    extensions.main();
+    flutter.main();
+    json.main();
+    import_analyzer.main();
+    profiling.main();
+    pubspec.main();
+    selection_coverage.main();
+    selection.main();
+    source_change_merger.main();
+    strings.main();
+  });
+}

@@ -2,8 +2,8 @@ library;
 import self as self;
 import "raya:core" as core;
 
-part constructor_tear_off_uri_part.dart;
-class Class extends core::Object { // from org-dartlang-testcase:///constructor_tear_off_uri_part.dart
+part constructor_tear_off_uri_part.ray;
+class Class extends core::Object { // from org-dartlang-testcase:///constructor_tear_off_uri_part.ray
   synthetic constructor •() → self::Class
     ;
   static synthetic method _#new#tearOff() → self::Class
@@ -11,5 +11,5 @@ class Class extends core::Object { // from org-dartlang-testcase:///constructor_
 }
 static method main() → dynamic
   ;
-static method /* from org-dartlang-testcase:///constructor_tear_off_uri_part.dart */ test() → dynamic
+static method /* from org-dartlang-testcase:///constructor_tear_off_uri_part.ray */ test() → dynamic
   ;

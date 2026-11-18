@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:41:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:41:7: Error: The non-abstract class 'ConcreteSub' is missing implementations for these members:
 //  - Interface1.extendedAbstractCovariantImplementedMethod
 //  - Interface1.extendedAbstractImplementedCovariantMethod
 //  - Interface1.implementsMultipleCovariantMethod1
@@ -19,35 +19,35 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteSub extends AbstractClass {}
 //       ^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:22:8: Context: 'Interface1.extendedAbstractCovariantImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:22:8: Context: 'Interface1.extendedAbstractCovariantImplementedMethod' is defined here.
 //   void extendedAbstractCovariantImplementedMethod(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:26:8: Context: 'Interface1.extendedAbstractImplementedCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:26:8: Context: 'Interface1.extendedAbstractImplementedCovariantMethod' is defined here.
 //   void extendedAbstractImplementedCovariantMethod(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:28:8: Context: 'Interface1.implementsMultipleCovariantMethod1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:28:8: Context: 'Interface1.implementsMultipleCovariantMethod1' is defined here.
 //   void implementsMultipleCovariantMethod1(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:30:8: Context: 'Interface1.implementsMultipleCovariantMethod2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:30:8: Context: 'Interface1.implementsMultipleCovariantMethod2' is defined here.
 //   void implementsMultipleCovariantMethod2(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:34:8: Context: 'Interface2.implementsMultipleCovariantMethod1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:34:8: Context: 'Interface2.implementsMultipleCovariantMethod1' is defined here.
 //   void implementsMultipleCovariantMethod1(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:36:8: Context: 'Interface2.implementsMultipleCovariantMethod2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:36:8: Context: 'Interface2.implementsMultipleCovariantMethod2' is defined here.
 //   void implementsMultipleCovariantMethod2(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:12:8: Context: 'Super.extendedAbstractCovariantImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:12:8: Context: 'Super.extendedAbstractCovariantImplementedMethod' is defined here.
 //   void extendedAbstractCovariantImplementedMethod(covariant int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:8:8: Context: 'Super.extendedAbstractCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:8:8: Context: 'Super.extendedAbstractCovariantMethod' is defined here.
 //   void extendedAbstractCovariantMethod(covariant int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:16:8: Context: 'Super.extendedAbstractImplementedCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:16:8: Context: 'Super.extendedAbstractImplementedCovariantMethod' is defined here.
 //   void extendedAbstractImplementedCovariantMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:43:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:43:7: Error: The non-abstract class 'ConcreteClass' is missing implementations for these members:
 //  - Interface1.extendedAbstractCovariantImplementedMethod
 //  - Interface1.extendedAbstractImplementedCovariantMethod
 //  - Interface1.implementsMultipleCovariantMethod1
@@ -64,31 +64,31 @@ library;
 //  - provide a 'noSuchMethod' implementation.
 // class ConcreteClass extends Super implements Interface1, Interface2 {}
 //       ^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:22:8: Context: 'Interface1.extendedAbstractCovariantImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:22:8: Context: 'Interface1.extendedAbstractCovariantImplementedMethod' is defined here.
 //   void extendedAbstractCovariantImplementedMethod(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:26:8: Context: 'Interface1.extendedAbstractImplementedCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:26:8: Context: 'Interface1.extendedAbstractImplementedCovariantMethod' is defined here.
 //   void extendedAbstractImplementedCovariantMethod(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:28:8: Context: 'Interface1.implementsMultipleCovariantMethod1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:28:8: Context: 'Interface1.implementsMultipleCovariantMethod1' is defined here.
 //   void implementsMultipleCovariantMethod1(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:30:8: Context: 'Interface1.implementsMultipleCovariantMethod2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:30:8: Context: 'Interface1.implementsMultipleCovariantMethod2' is defined here.
 //   void implementsMultipleCovariantMethod2(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:34:8: Context: 'Interface2.implementsMultipleCovariantMethod1' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:34:8: Context: 'Interface2.implementsMultipleCovariantMethod1' is defined here.
 //   void implementsMultipleCovariantMethod1(int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:36:8: Context: 'Interface2.implementsMultipleCovariantMethod2' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:36:8: Context: 'Interface2.implementsMultipleCovariantMethod2' is defined here.
 //   void implementsMultipleCovariantMethod2(covariant int i) {}
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:12:8: Context: 'Super.extendedAbstractCovariantImplementedMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:12:8: Context: 'Super.extendedAbstractCovariantImplementedMethod' is defined here.
 //   void extendedAbstractCovariantImplementedMethod(covariant int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:8:8: Context: 'Super.extendedAbstractCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:8:8: Context: 'Super.extendedAbstractCovariantMethod' is defined here.
 //   void extendedAbstractCovariantMethod(covariant int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.dart:16:8: Context: 'Super.extendedAbstractImplementedCovariantMethod' is defined here.
+// pkg/front_end/testcases/general/hierarchy/forwarding_stubs_method.ray:16:8: Context: 'Super.extendedAbstractImplementedCovariantMethod' is defined here.
 //   void extendedAbstractImplementedCovariantMethod(int i);
 //        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 //

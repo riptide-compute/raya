@@ -2,18 +2,18 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:16:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
-//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+// pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:16:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 // A<dynamic> Function(String) test5() => A.foo; // Error.
 //                                        ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:17:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
-//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+// pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:17:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 // A<dynamic> Function(String) test6() => A.new; // Error.
 //                                        ^
 //
-// pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:23:41: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
-//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+// pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:23:41: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+//  - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 // A<dynamic> Function(String) test11() => A.bar; // Error.
 //                                         ^
 //
@@ -37,13 +37,13 @@ static method test3() → (core::num) → self::A<core::num>
 static method test4() → (core::int) → self::A<core::int>
   return #C6;
 static method test5() → (core::String) → self::A<dynamic>
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:16:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
- - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:16:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+ - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 A<dynamic> Function(String) test5() => A.foo; // Error.
                                        ^" in #C2 as{TypeError} (core::String) → self::A<dynamic>;
 static method test6() → (core::String) → self::A<dynamic>
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:17:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
- - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:17:40: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+ - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 A<dynamic> Function(String) test6() => A.new; // Error.
                                        ^" in #C5 as{TypeError} (core::String) → self::A<dynamic>;
 static method test7() → (core::num) → self::A<dynamic>
@@ -55,8 +55,8 @@ static method test9() → (core::num) → self::A<core::num>
 static method test10() → (core::int) → self::A<core::int>
   return #C9;
 static method test11() → (core::String) → self::A<dynamic>
-  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.dart:23:41: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
- - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.dart'.
+  return invalid-expression "pkg/front_end/testcases/constructor_tearoffs/instantiation.ray:23:41: Error: A value of type 'A<num> Function(num)' can't be returned from a function with return type 'A<dynamic> Function(String)'.
+ - 'A' is from 'pkg/front_end/testcases/constructor_tearoffs/instantiation.ray'.
 A<dynamic> Function(String) test11() => A.bar; // Error.
                                         ^" in #C8 as{TypeError} (core::String) → self::A<dynamic>;
 static method test12() → (core::num) → self::A<dynamic>
