@@ -25,8 +25,18 @@ before the declaration is parsed, so the CFE, the VM/AOT compilers and the
 analyzer all see an ordinary class with ordinary members; resolution,
 diagnostics and IDE completion of `copyWith` work with no analyzer changes.
 Synthesized tokens get offsets past the end of the file, unique per class
-(the CFE matches members by name and offset), so a diagnostic inside a
-synthesized member points at the end of the file.
+(the CFE matches members by name and offset while it builds). Once the
+component is built, the CFE clamps them to the end of the file
+(`pkg/front_end/lib/src/kernel/raya_data_class_offsets.ray`, gated by
+`Target.rayaClampSyntheticOffsets`, #1419), so a diagnostic, stack trace or
+source map entry inside a synthesized member points at the end of the file and
+dart2js, dart2wasm and DDC accept every offset. The VM target opts out and
+keeps the unique offsets (its AOT inliner sizes functions by their token
+range).
+
+On the web (dart2js, dart2wasm), content equality of collection fields and
+`toJson`/`fromJson` are not there yet: both are pkg/vm transformations, so
+`==` on a `List` field is identity and `toJson` throws.
 
 Not supported in phase 1 (the declaration is left alone and `data` is a
 syntax error): named primary constructors, a primary-constructor parameter
@@ -37,8 +47,11 @@ its own output check fails ("formatter produced unexpected output") and it
 leaves the file unchanged. Phase 2: teach dart_style the modifier.
 
 Guarding tests:
-- `tests/language/raya_data_classes/data_class_test.ray` (run by
-  `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `raya analyze`, and
-  rejected without the flag);
+- `tests/language/raya_data_classes/*_test.ray` (run by
+  `tool/raya_check_data_classes.sh <sdk>`: JIT, AOT, `raya analyze`, compiled
+  with dart2js and dart2wasm, `data_class_test` run on node, and rejected
+  without the flag);
+- `pkg/front_end/test/raya_data_class_offsets_test.ray` (every offset of a
+  built data-class library is a valid location);
 - `pkg/_fe_analyzer_shared/test/parser/raya_data_class_test.ray`;
 - `pkg/analyzer/test/src/raya/raya_data_class_test.ray`.

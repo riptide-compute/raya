@@ -2,6 +2,12 @@
 # SP-004 guarding test: every runtime test in tests/language/raya_data_classes
 # (`data class`, `data class const`) compiles, runs (JIT and AOT) and analyzes
 # cleanly with --enable-experiment=raya-data-classes, and is rejected without it.
+# It also compiles with dart2js and dart2wasm (#1419: the synthesized members'
+# offsets past the end of the file crashed their source maps), and runs the
+# output with node when node is on PATH, for the tests in $web_runs only:
+# content equality of collection fields (pkg/vm data_class) and toJson/fromJson
+# (pkg/vm data_json, SP-016) are VM transformations, so on the web `==` on a
+# List field is identity and toJson throws.
 # The *_error_test.ray files are static-error tests, run by tools/test.py
 # (fasta, dart2analyzer) from tool/raya_gate.sh.
 # Usage: tool/raya_check_data_classes.sh <path-to-dart-sdk>
@@ -19,6 +25,17 @@ JSON
 flag=--enable-experiment=raya-data-classes
 # raya analyze reads experiments from analysis_options.yaml.
 printf "analyzer:\n  enable-experiment:\n    - raya-data-classes\n" > "$work/analysis_options.yaml"
+# Runs a dart2wasm module with node: <runner> <module>.mjs <module>.wasm
+cat > "$work/run_wasm.mjs" <<'JS'
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const [mjs, wasm] = process.argv.slice(2);
+const module = await import(pathToFileURL(mjs).href);
+const compiled = await module.compile(readFileSync(wasm));
+(await compiled.instantiate({})).invokeMain();
+JS
+node="$(command -v node || true)"
+web_runs=" data_class_test "
 n=0
 for t in "$tests"/*_test.ray; do
   [[ "$t" == *_error_test.ray ]] && continue
@@ -28,6 +45,12 @@ for t in "$tests"/*_test.ray; do
   "$sdk/bin/dart" compile exe $flag "$work/$name.ray" -o "$work/$name.exe" >/dev/null
   "$work/$name.exe"
   "$sdk/bin/dart" analyze --fatal-infos "$work/$name.ray"
+  "$sdk/bin/raya" compile js $flag "$work/$name.ray" -o "$work/$name.js" >/dev/null
+  "$sdk/bin/raya" compile wasm $flag "$work/$name.ray" -o "$work/$name.wasm" >/dev/null
+  if [[ -n "$node" && "$web_runs" == *" $name "* ]]; then
+    "$node" "$work/$name.js"
+    "$node" "$work/run_wasm.mjs" "$work/$name.mjs" "$work/$name.wasm"
+  fi
   if "$sdk/bin/dart" run "$work/$name.ray" >/dev/null 2>&1; then
     echo "FAIL: $name: data class accepted without the experiment flag" >&2
     exit 1
@@ -45,4 +68,6 @@ printf "import 'package:a/a.ray';\n\nvoid main() {\n  if (const P(1).copyWith(x:
 (cd "$work/xp/b" && "$sdk/bin/dart" pub get --offline >/dev/null && "$sdk/bin/dart" analyze --fatal-infos bin/b.ray \
   && "$sdk/bin/dart" run $flag bin/b.ray)
 [[ $n -ge 2 ]] || { echo "FAIL: expected at least 2 runtime tests in $tests, found $n" >&2; exit 1; }
-echo "OK: data classes, $n tests (JIT, AOT, analyzer; rejected without the flag), and across packages"
+web="dart2js, dart2wasm; run with node:${web_runs% }"
+[[ -n "$node" ]] || web="dart2js, dart2wasm (compiled only: no node on PATH)"
+echo "OK: data classes, $n tests (JIT, AOT, analyzer, $web; rejected without the flag), and across packages"
