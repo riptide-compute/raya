@@ -166,7 +166,7 @@ String convertFileRefsInSource(String text) =>
 
 /// Library names in strings: "dart.core", 'dart._internal', "dart." (prefix checks). Not domains (dart.dev).
 final RegExp libraryNameString = RegExp(r'(?<=["' + q + r'])dart\.(?=[a-z_]|["' + q + r'])'
-    r'(?!(?:dev|cc|h|c|mm|exe|bat|dill|js|json|snapshot|sym|so|dll|dylib|md|yaml|py|sh|txt|ray|zip)\b)');
+    r'(?!(?:dev|cc|h|c|mm|exe|bat|dill|js|json|snapshot|sym|so|dll|dylib|md|yaml|py|sh|txt|ray|dart|zip)\b)');
 
 String convertNames(String text) => text
     .replaceAll(schemeName, 'raya')
