@@ -451,6 +451,18 @@ abstract class Target {
   /// will be lowered to a block expression with a variable declaration.
   bool get supportsLetVariableCapture => true;
 
+  // Raya (SP-004): `data class` offsets (#1419).
+  /// Whether the front end clamps offsets past the end of a file to the end of
+  /// the file once the component is built.
+  ///
+  /// The `data class` desugaring gives its synthesized tokens offsets past the
+  /// end of the file (unique per class, the front end matches members to their
+  /// bodies by offset). [Source.getLocation] rejects such offsets, so targets
+  /// that ask for locations (source maps, spans: dart2js, dart2wasm, DDC) need
+  /// them clamped. Only libraries with the `raya-data-classes` experiment
+  /// enabled are walked. The VM keeps the unique offsets.
+  bool get rayaClampSyntheticOffsets => true;
+
   /// Bit mask of [LateLowering] values for the late lowerings that should
   /// be performed by the CFE.
   ///
@@ -977,6 +989,10 @@ class TargetWrapper extends Target {
 
   @override
   bool get errorOnUnexactWebIntLiterals => _target.errorOnUnexactWebIntLiterals;
+
+  // Raya (SP-004).
+  @override
+  bool get rayaClampSyntheticOffsets => _target.rayaClampSyntheticOffsets;
 
   @override
   List<String> get extraIndexedLibraries => _target.extraIndexedLibraries;
