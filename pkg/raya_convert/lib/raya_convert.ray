@@ -16,7 +16,9 @@ final RegExp envName = RegExp(r'(?<![A-Za-z0-9_.\-/])(-D)?dart(?=\.(?:library|vm
 
 /// Scheme checks: isScheme('dart'), scheme == 'dart', scheme: 'dart', case 'dart': on a scheme.
 final RegExp schemeCheck = RegExp(
-  r'''(isScheme\(\s*|scheme\s*[!=]=\s*|scheme:\s*|equalsNCS\([^,]+,\s*)(["'])dart\2''',
+  r'''(isScheme\(\s*|scheme\s*[!=]=\s*|scheme:\s*|equalsNCS\([^,]+,\s*|'''
+  // A constant holding the scheme: `DART_SCHEME = "dart"`, `dartScheme = 'dart'`.
+  r'''\b[A-Za-z_]*(?:SCHEME|Scheme)\s*=\s*)(["'])dart\2''',
 );
 
 /// `.dart` that ends a file name or path inside a string, comment or non-code file.
