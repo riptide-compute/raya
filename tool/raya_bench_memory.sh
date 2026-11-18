@@ -9,7 +9,7 @@
 #   prints "<kernel>\t<ns/op>\t<scavenges>\t<checksum>". Scavenges cover the
 #   warm-up and every timed run (6 runs of the kernel).
 #   RAYA_BENCH_SDK=<checkout>/sdk compiles and runs with another checkout's
-#   gen_kernel and build (e.g. raya/main, for the before numbers).
+#   gen_kernel and build (e.g. main, for the before numbers).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
 src="$root/benchmarks/RayaMemory/dart/RayaMemory.ray"

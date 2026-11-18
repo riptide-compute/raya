@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Raya: the guard suite for in-tree patches (tool/raya_sync.sh steps 5a–5c,
 # without the upstream rebase). Run on a candidate branch that merges patch
-# branches into raya/main; fast-forwards raya/main only when green.
+# branches into main; fast-forwards main only when green.
 #
 # Usage: tool/raya_gate.sh <release-tag>     e.g. tool/raya_gate.sh 3.13.7-1 (tags raya-3.13.7-1)
 #   RAYA_MONOREPO   SplitClub monorepo checkout; its pure-Dart packages are tested (required)
-#   RAYA_PUSH=1     push raya/main and the tag to origin when green
-#   RAYA_TAG=0      fast-forward raya/main but don't tag (a patch landing between releases; the release flow tags)
+#   RAYA_PUSH=1     push main and the tag to origin when green
+#   RAYA_TAG=0      fast-forward main but don't tag (a patch landing between releases; the release flow tags)
 #   RAYA_JOBS       ninja and tools/test.py parallelism (default: half the cores)
 # Every test must pass: Raya keeps no known-failures list (#2154).
 set -euo pipefail
@@ -15,9 +15,9 @@ root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
 branch="$(git rev-parse --abbrev-ref HEAD)"
 log_dir="$root/../raya-gate-logs/$tag"; mkdir -p "$log_dir"
 jobs="${RAYA_JOBS:-$(( $(sysctl -n hw.ncpu 2>/dev/null || nproc) / 2 ))}"
-fail() { echo "RAYA GATE FAILED: $*" >&2; echo "raya/main is unchanged." >&2; exit 1; }
+fail() { echo "RAYA GATE FAILED: $*" >&2; echo "main is unchanged." >&2; exit 1; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || fail "uncommitted changes"
-git merge-base --is-ancestor raya/main HEAD || fail "$branch does not contain raya/main"
+git merge-base --is-ancestor main HEAD || fail "$branch does not contain main"
 
 echo "== build $branch @ $(git rev-parse --short HEAD)"
 out="$root/xcodebuild/ReleaseARM64"
@@ -135,11 +135,11 @@ rm -rf "$(dirname "$copy")"
 # SP-004 is behind an experiment flag. tool/raya_sync.sh runs them on syncs.
 
 tagging="${RAYA_TAG:-1}"
-echo "== green: fast-forward raya/main$([[ "$tagging" == 1 ]] && echo " and tag raya-$tag")"
-git checkout -q raya/main && git merge -q --ff-only "$branch"
+echo "== green: fast-forward main$([[ "$tagging" == 1 ]] && echo " and tag raya-$tag")"
+git checkout -q main && git merge -q --ff-only "$branch"
 [[ "$tagging" == 1 ]] && git tag -a "raya-$tag" -m "Raya $tag"
 if [[ "${RAYA_PUSH:-0}" == 1 ]]; then
   git remote get-url origin | grep -q 's7vcengineering/raya' || fail "origin is not the private Raya repo"
-  git push -q origin raya/main $([[ "$tagging" == 1 ]] && echo "raya-$tag")
+  git push -q origin main $([[ "$tagging" == 1 ]] && echo "raya-$tag")
 fi
-echo "OK raya/main = $(git rev-parse --short HEAD)$([[ "$tagging" == 1 ]] && echo ", tag raya-$tag")"
+echo "OK main = $(git rev-parse --short HEAD)$([[ "$tagging" == 1 ]] && echo ", tag raya-$tag")"

@@ -9,7 +9,7 @@ unchanged; `raya` is an alias for `dart`. This repository is private.
 
 - Patches, owners and guarding tests: [RAYA_PATCHES.md](RAYA_PATCHES.md)
 - Upstream sync: `tool/raya_sync.sh <upstream-tag>` (never fast-forwards
-  `raya/main` unless every gate is green)
+  `main` unless every gate is green)
 - Policy and design: `docs/engine/raya.md` in the SplitClub monorepo
 
 Upstream Dart's README follows.

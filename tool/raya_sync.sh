@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebases Raya's patches onto a new upstream Dart release and runs every gate.
-# raya/main moves only when everything is green.
+# main moves only when everything is green.
 #
 # Usage: tool/raya_sync.sh <upstream-tag>          e.g. tool/raya_sync.sh 3.14.0
 #
@@ -9,7 +9,7 @@
 #   RAYA_FLUTTER_ROOT  a Flutter checkout used only for gates; its bin/cache/dart-sdk is replaced by the built SDK
 #                        (optional; without it the Flutter suites are skipped and the run is not marked green)
 #   RAYA_MAC_SDK       macOS SDK for the build (default: the 26.5 Command Line Tools SDK, readable by Dart's lld)
-#   RAYA_PUSH=1        push raya/main and the release tag to origin when green (default: local only)
+#   RAYA_PUSH=1        push main and the release tag to origin when green (default: local only)
 set -euo pipefail
 
 tag="${1:?usage: $0 <upstream-tag>}"
@@ -20,14 +20,14 @@ branch="upstream-sync/$tag"
 mac_sdk="${RAYA_MAC_SDK:-/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk}"
 log_dir="$root/../raya-sync-logs/$tag"
 mkdir -p "$log_dir"
-fail() { echo "RAYA SYNC FAILED: $*" >&2; echo "Branch $branch is left for a human; raya/main is unchanged." >&2; exit 1; }
+fail() { echo "RAYA SYNC FAILED: $*" >&2; echo "Branch $branch is left for a human; main is unchanged." >&2; exit 1; }
 
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || fail "working tree has changes"
 git remote get-url upstream | grep -q 'dart-lang/sdk' || fail "remote 'upstream' is not dart-lang/sdk"
 
-echo "== 1. fetch $tag and branch $branch from raya/main"
+echo "== 1. fetch $tag and branch $branch from main"
 git fetch upstream "refs/tags/$tag:refs/tags/$tag"
-git checkout -B "$branch" raya/main
+git checkout -B "$branch" main
 
 echo "== 2. rebase our patches from $base onto $tag (rerere on)"
 git config rerere.enabled true
@@ -97,15 +97,15 @@ if [[ -n "${RAYA_FLUTTER_ROOT:-}" ]]; then
 fi
 [[ $flutter_ok == 1 ]] || fail "Flutter suites skipped (set RAYA_FLUTTER_ROOT); not marking green"
 
-echo "== 6. green: fast-forward raya/main and tag"
+echo "== 6. green: fast-forward main and tag"
 echo "$tag" > tool/raya_base
 git commit -qm "SP-001: base $tag" tool/raya_base
-git checkout raya/main
+git checkout main
 git merge --ff-only "$branch"
 n=1; while git rev-parse -q --verify "refs/tags/raya-$tag-$n" >/dev/null; do n=$((n + 1)); done
 git tag -a "raya-$tag-$n" -m "Raya $tag-$n"
 echo "Tagged raya-$tag-$n"
 if [[ "${RAYA_PUSH:-0}" == 1 ]]; then
   git remote get-url origin | grep -q 's7vcengineering/raya' || fail "origin is not the private Raya repo"
-  git push origin raya/main "raya-$tag-$n"
+  git push origin main "raya-$tag-$n"
 fi
