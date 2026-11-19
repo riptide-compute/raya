@@ -10,13 +10,15 @@ import 'raya:io';
 import 'raya:async';
 
 Future<String> getVersion(rootPath, bool noGitHash) {
-  var printVersionScript = rootPath.resolve("tools/make_version.py");
+  var printVersionScript = rootPath.resolve("tools/make_version.ray");
+  // On the Raya running this script, with no packages (make_version.ray uses only raya: libraries).
   var args = <String>[
+    "--packages=${rootPath.resolve("tools/empty_package_config.json").toFilePath()}",
     printVersionScript.toFilePath(),
     "--quiet",
     if (noGitHash) '--no-git-hash',
   ];
-  return Process.run("python3", args, runInShell: true).then((result) {
+  return Process.run(Platform.resolvedExecutable, args).then((result) {
     if (result.exitCode != 0) {
       throw "Could not generate version: ${args.join(' ')}"
           "\n${result.stdout}\n${result.stderr}";

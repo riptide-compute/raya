@@ -1,0 +1,35 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Prints how many links may run at once (GN exec_script): GYP_LINK_CONCURRENCY when set, else total memory / 4 GB
+// on the Mac and / 3 GB on Linux, at least 1. Replaces get_concurrent_links.py.
+
+import 'raya:io';
+
+int defaultConcurrentLinks() {
+  final poolSize = int.tryParse(Platform.environment['GYP_LINK_CONCURRENCY'] ?? '') ?? 0;
+  if (poolSize != 0) return poolSize;
+  if (Platform.isLinux) {
+    final meminfo = File('/proc/meminfo');
+    if (meminfo.existsSync()) {
+      for (final line in meminfo.readAsLinesSync()) {
+        final m = RegExp(r'^MemTotal:\s*(\d*)\s*kB').firstMatch(line);
+        // 3 GB per link: ld is memory hungry.
+        if (m != null) return _atLeastOne(int.parse(m.group(1)!) ~/ (3 << 20));
+      }
+    }
+    return 1;
+  }
+  if (Platform.isMacOS) {
+    // A static debug unit_tests link takes ~2.7 GB; 4 GB per ld leaves room.
+    final r = Process.runSync('/usr/sbin/sysctl', ['-n', 'hw.memsize']);
+    final bytes = r.exitCode == 0 ? int.tryParse((r.stdout as String).trim()) : null;
+    return bytes == null ? 1 : _atLeastOne(bytes ~/ (4 << 30));
+  }
+  return 1;
+}
+
+int _atLeastOne(int n) => n < 1 ? 1 : n;
+
+void main() => stdout.writeln(defaultConcurrentLinks());

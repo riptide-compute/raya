@@ -181,8 +181,7 @@ void _compileRevision(String gitCommit) {
   );
 
   // Build the platform and copy it so we have it.
-  processResult = Process.runSync("python3", [
-    "tools/build.py",
+  processResult = Process.runSync("tools/build", [
     "-ax64",
     "-mrelease",
     "vm_platform",

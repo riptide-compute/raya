@@ -85,8 +85,8 @@ main(List<String> args) async {
 
     // Successful run
     final result1 = await runOutput(dartPrecompiledRuntime, <String>[
-      path.join(dir, 'main.dart.dill.so'),
-      path.join(dir, 'spawnee.dart.dill.so'),
+      path.join(dir, 'main.ray.dill.so'),
+      path.join(dir, 'spawnee.ray.dill.so'),
     ]);
     Expect.deepEquals([
       'spawnee started',
@@ -97,15 +97,15 @@ main(List<String> args) async {
     // File exists and is AOT snapshot but was compiled with different flags
     // (namely --enable-asserts)
     final result2 = await runHelper(dartPrecompiledRuntime, [
-      path.join(dir, 'main.dart.dill.so'),
-      path.join(dir, 'spawnee_checked.dart.dill.so'),
+      path.join(dir, 'main.ray.dill.so'),
+      path.join(dir, 'spawnee_checked.ray.dill.so'),
     ]);
     Expect.equals(0, result2.exitCode);
 
     // File does not exist.
     final result3 = await runHelper(dartPrecompiledRuntime, [
-      path.join(dir, 'main.dart.dill.so'),
-      path.join(dir, 'does_not_exist.dart.dill.so'),
+      path.join(dir, 'main.ray.dill.so'),
+      path.join(dir, 'does_not_exist.ray.dill.so'),
     ]);
     Expect.notEquals(0, result3.exitCode);
     Expect.contains('The uri', result3.stderr);

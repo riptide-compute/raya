@@ -14,8 +14,9 @@ final String repoDir = computeRepoDir();
 String get dartVm => Platform.executable;
 
 Future<void> main(List<String> args) async {
-  ProcessResult result = await Process.run("python3", [
-    "tools/make_version.py",
+  ProcessResult result = await Process.run(dartVm, [
+    "--packages=tools/empty_package_config.json",
+    "tools/make_version.ray",
     "--no-git-hash",
     "-q",
   ], workingDirectory: repoDir);
@@ -41,7 +42,7 @@ Future<void> main(List<String> args) async {
   if (kernel.defaultLanguageVersion != version) {
     throw "Kernel defaults "
         "${kernel.defaultLanguageVersion}"
-        " does not match output from make_version.py ($version)";
+        " does not match output from make_version.ray ($version)";
   } else {
     print("Kernel version matches.");
   }
@@ -55,7 +56,7 @@ Future<void> main(List<String> args) async {
   if (majorFromOptions != major || minorFromOptions != minor) {
     throw "CompilerOptions defaults "
         "${majorFromOptions}.${minorFromOptions}"
-        " does not match output from make_version.py ($major.$minor)";
+        " does not match output from make_version.ray ($major.$minor)";
   } else {
     print("CompilerOptions default version matches.");
   }

@@ -7,10 +7,10 @@
 # the default toolchain is being evaluated.
 if (current_toolchain == host_toolchain) {
   pool("local_action_pool") {
-    depth = exec_script("../dart/num_cpus.py", [], "value")
+    depth = exec_script("../dart/num_cpus.ray", [], "value")
   }
 
   pool("gnu_link_pool") {
-    depth = exec_script("get_concurrent_links.py", [], "value")
+    depth = exec_script("get_concurrent_links.ray", [], "value")
   }
 }

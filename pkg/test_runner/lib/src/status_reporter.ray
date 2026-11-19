@@ -69,7 +69,7 @@ void ensureBuild(Iterable<String> modes, Iterable<String> archs) {
   var modeString = '-m${modes.join(',')}';
 
   var args = [
-    'tools/build.py',
+    'tools/build',
     modeString,
     archString,
     'create_sdk',

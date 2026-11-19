@@ -10,7 +10,7 @@ set -e
 cd "$(dirname "$0")/../../.."
 
 # Build DartPad worker and Dart SDK assets
-./tools/build.py -m release -a x64 dartpad
+./tools/build -m release -a x64 dartpad
 
 # Build Flutter SDK assets (fails if Flutter is not available)
 echo "Building Flutter assets..."
