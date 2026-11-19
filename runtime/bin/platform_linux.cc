@@ -89,7 +89,11 @@ bool Platform::Initialize(bool install_crash_handler /* = true */) {
 
   if (install_crash_handler) {
     act = {};
-    act.sa_flags = SA_SIGINFO;
+    // One shot: SA_RESETHAND puts the default action back as the handler is entered, so a fault while getting into
+    // it (for example when the VM binary was on a volume that got force-unmounted and its code pages, segv_handler
+    // included, can no longer be paged in) terminates the process instead of re-raising the signal forever with
+    // every thread spinning in the kernel. SA_NODEFER lets that second fault be delivered at all.
+    act.sa_flags = SA_SIGINFO | SA_RESETHAND | SA_NODEFER;
     act.sa_sigaction = &segv_handler;
 
     if (sigemptyset(&act.sa_mask) != 0) {
