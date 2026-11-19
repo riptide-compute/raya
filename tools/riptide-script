@@ -1,0 +1,9 @@
+#!/bin/sh
+# GN's script_executable for Raya (tools/gn.ray passes it as --script-executable): runs every exec_script() and
+# action() script. A .ray script runs on the checked-in bootstrap Raya with no packages; any other script on python3
+# until it is moved to Raya. (gn runs with an empty environment: python3 comes from the default PATH.)
+here="$(cd "$(dirname "$0")" && pwd)"
+case "$1" in
+  *.ray) exec "$here/sdks/dart-sdk/bin/raya" --packages="$here/empty_package_config.json" "$@" ;;
+  *) exec python3 "$@" ;;
+esac

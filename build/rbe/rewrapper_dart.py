@@ -321,7 +321,7 @@ trace to find the place to insert the appropriate support.
                 return self.parse_compile_platform()
             elif arg == '../../utils/compiler/create_snapshot_entry.ray':
                 self.entry_points.add(self.rebase(arg))
-                self.extra_paths.add('tools/make_version.py')
+                self.extra_paths.add('tools/make_version.ray')
                 # This step is very cheap and python3 isn't in the docker image.
                 self.no_remote = True
                 return self.parse_create_snapshot_entry()

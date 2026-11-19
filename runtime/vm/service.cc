@@ -348,7 +348,10 @@ static const char* const timeline_streams_enum_names[] = {
 #define DEFINE_NAME(name, ...) #name,
     TIMELINE_STREAM_LIST(DEFINE_NAME)
 #undef DEFINE_NAME
-        nullptr};
+    // Raya: accepted for the Raya stream (Timeline::StreamAlias), so tools
+    // that record the upstream stream names (flutter_tools' tracing) work.
+    "Dart",
+    nullptr};
 
 static const MethodParameter* const set_vm_timeline_flags_params[] = {
     NO_ISOLATE_PARAMETER,
@@ -359,9 +362,12 @@ static const MethodParameter* const set_vm_timeline_flags_params[] = {
 };
 
 static bool HasStream(const char** recorded_streams, const char* stream) {
+  const char* alias = Timeline::StreamAlias(stream);
   while (*recorded_streams != nullptr) {
     if ((strstr(*recorded_streams, "all") != nullptr) ||
-        (strstr(*recorded_streams, stream) != nullptr)) {
+        (strstr(*recorded_streams, stream) != nullptr) ||
+        ((alias != nullptr) &&
+         (strstr(*recorded_streams, alias) != nullptr))) {
       return true;
     }
     recorded_streams++;

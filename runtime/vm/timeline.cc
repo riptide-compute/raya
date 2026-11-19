@@ -306,15 +306,19 @@ static void FreeEnabledByDefaultTimelineStreams(
 }
 
 // Returns true if |streams| contains |stream| or "all". Not case sensitive.
+// Raya: the Raya stream also answers to its upstream name, Dart, which engines
+// and tools still pass (Evelyn's --timeline_streams=...,Dart,...).
 static bool HasStream(MallocGrowableArray<char*>* streams, const char* stream) {
   if ((FLAG_timeline_dir != nullptr) || FLAG_complete_timeline ||
       FLAG_startup_timeline) {
     return true;
   }
+  const char* alias = Timeline::StreamAlias(stream);
   for (intptr_t i = 0; i < streams->length(); i++) {
     const char* checked_stream = (*streams)[i];
     if ((strstr(checked_stream, "all") != nullptr) ||
-        (strstr(checked_stream, stream) != nullptr)) {
+        (strstr(checked_stream, stream) != nullptr) ||
+        ((alias != nullptr) && (strstr(checked_stream, alias) != nullptr))) {
       return true;
     }
   }

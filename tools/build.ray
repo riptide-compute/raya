@@ -1,0 +1,257 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Raya: tools/build.py in Raya. Runs GN (tools/gn.ray) and then ninja for each configuration:
+//
+//   raya tools/build.ray -m release -a arm64 create_sdk runtime
+//
+// Takes tools/gn.ray's flags plus -j <n> / -l <n> (ninja, RBE builds), --no-start-rbe and --check-clean.
+
+import 'raya:convert';
+import 'raya:io';
+
+import 'gn.ray' as gn;
+
+class BuildFlags {
+  int j = 400;
+  int? l;
+  bool noStartRbe = false;
+  bool checkClean = false;
+}
+
+// Pulls build.ray's own flags out; the rest goes to gn.ray's parser.
+List<String> takeBuildFlags(List<String> argv, BuildFlags b) {
+  final rest = <String>[];
+  for (var i = 0; i < argv.length; i++) {
+    final a = argv[i];
+    if (a == '-j' || a == '-l') {
+      final v = int.parse(argv[++i]);
+      a == '-j' ? b.j = v : b.l = v;
+    } else if (RegExp(r'^-[jl]\d+$').hasMatch(a)) {
+      final v = int.parse(a.substring(2));
+      a[1] == 'j' ? b.j = v : b.l = v;
+    } else if (a == '--no-start-rbe') {
+      b.noStartRbe = true;
+    } else if (a == '--check-clean') {
+      b.checkClean = true;
+    } else {
+      rest.add(a);
+    }
+  }
+  return rest;
+}
+
+void notifyBuildDone(String buildConfig, bool success, DateTime start) {
+  if (!success) stdout.writeln('BUILD FAILED');
+  final delay = double.tryParse(Platform.environment['DART_BUILD_NOTIFICATION_DELAY'] ?? '');
+  if (delay == null || DateTime.now().difference(start).inMilliseconds / 1000 < delay) return;
+  final message = success ? 'Build succeeded.' : 'Build failed.';
+  if (Platform.isMacOS) {
+    Process.start('osascript', ['-e', 'display notification  "$message" with title "$buildConfig" sound name "Glass"'],
+        mode: ProcessStartMode.detached);
+  } else if (Platform.isLinux) {
+    Process.start('notify-send', ['-i', success ? 'dialog-information' : 'dialog-error', message, buildConfig],
+        mode: ProcessStartMode.detached);
+  }
+}
+
+bool useRbe(String outDir) => File('${gn.dartRoot}/$outDir/args.gn').readAsStringSync().contains('use_rbe = true');
+
+String? _rbeBootstrap;
+
+Future<bool> startRbe(String outDir, Map<String, String> env) async {
+  if (_rbeBootstrap != null) return true;
+  var rbeDir = gn.hostOs == 'linux' ? 'buildtools/reclient-linux' : 'buildtools/reclient';
+  for (final line in File('${gn.dartRoot}/$outDir/args.gn').readAsLinesSync()) {
+    if (line.contains('rbe_dir')) {
+      final word = line.split(RegExp(r'\s+'))[2];
+      rbeDir = word.substring(1, word.length - 1); // rbe_dir = "/path/to/rbe"
+    }
+  }
+  final bootstrap = '$rbeDir/bootstrap';
+  final p = await Process.start(bootstrap, [],
+      workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false, mode: ProcessStartMode.inheritStdio);
+  if (await p.exitCode != 0) {
+    stdout.writeln('Failed to start RBE');
+    return false;
+  }
+  _rbeBootstrap = bootstrap;
+  return true;
+}
+
+Future<void> stopRbe(Map<String, String> env) async {
+  final bootstrap = _rbeBootstrap;
+  if (bootstrap == null) return;
+  final p = await Process.start(bootstrap, ['--shutdown'],
+      workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false, mode: ProcessStartMode.inheritStdio);
+  await p.exitCode;
+  _rbeBootstrap = null;
+}
+
+typedef Config = ({String buildConfig, List<String> command, bool rbe});
+
+Future<Config> buildOneConfig(gn.Options o, BuildFlags b, List<String> targets, String targetOs, String mode,
+    String arch, String sanitizer, Map<String, String> env) async {
+  final buildConfig = gn.getBuildConf(mode, arch, targetOs, sanitizer);
+  final outDir = gn.getOutDir(mode, arch, targetOs, sanitizer);
+  var usingRbe = false;
+  final command = ['buildtools/ninja/ninja', '-C', outDir];
+  if (o.verbose) command.add('-v');
+  if (useRbe(outDir)) {
+    if (b.noStartRbe || await startRbe(outDir, env)) {
+      usingRbe = true;
+      command.add('-j${b.j}');
+      if (b.l != null) command.add('-l${b.l}');
+    } else {
+      exit(1);
+    }
+  }
+  command.addAll(targets);
+  return (buildConfig: buildConfig, command: command, rbe: usingRbe);
+}
+
+Future<int> _run(List<String> args, Map<String, String> env) async {
+  final p = await Process.start(args.first, args.sublist(1),
+      workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false, mode: ProcessStartMode.inheritStdio);
+  return p.exitCode;
+}
+
+Future<int> runOneBuildCommand(String buildConfig, List<String> args, Map<String, String> env) async {
+  final start = DateTime.now();
+  stdout.writeln(args.join(' '));
+  final ok = await _run(args, env) == 0;
+  notifyBuildDone(buildConfig, ok, start);
+  return ok ? 0 : 1;
+}
+
+Future<int> checkCleanBuild(List<String> args, bool rbe, List<String> targets, Map<String, String> env) async {
+  final explain = [...args.sublist(0, 3), '-n', '-d', 'explain', ...targets];
+  stdout.writeln(explain.join(' '));
+  final r = await Process.run(explain.first, explain.sublist(1),
+      workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false);
+  if (r.exitCode != 0 || !(r.stdout as String).contains('ninja: no work to do')) {
+    stdout.writeln(r.stdout);
+    stdout.writeln(r.stderr);
+    return 1;
+  }
+  if (rbe) {
+    final list = [...args.sublist(0, 3), '-t', 'commands', ...targets];
+    stdout.writeln(list.join(' '));
+    final c = await Process.run(list.first, list.sublist(1),
+        workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false);
+    if (c.exitCode != 0) {
+      stdout.writeln(c.stdout);
+      stdout.writeln(c.stderr);
+      return 1;
+    }
+    final bad = (c.stdout as String).split('\n').where((l) => l.contains(gn.dartRoot)).toList();
+    if (bad.isNotEmpty) {
+      stdout.writeln('error: Working directory found in build commands.\n'
+          'Usually this means you forgot to use rebase_path(arg, root_build_dir) when passing arguments to a command.\n'
+          'bad commands:');
+      bad.forEach(stdout.writeln);
+      return 1;
+    }
+  }
+  return 0;
+}
+
+Map<String, String> sanitizerEnvironmentVariables() {
+  final config = jsonDecode(File('${gn.dartRoot}/tools/bots/test_matrix.json').readAsStringSync()) as Map;
+  final env = <String, String>{
+    for (final MapEntry(:key, :value) in (config['sanitizer_options'] as Map).entries) '$key': '$value',
+  };
+  final symbolizer = (config['sanitizer_symbolizer'] as Map)[gn.hostOs];
+  if (symbolizer != null) {
+    final path = '${gn.dartRoot}/$symbolizer';
+    for (final s in ['ASAN', 'LSAN', 'MSAN', 'TSAN', 'UBSAN']) {
+      env['${s}_SYMBOLIZER_PATH'] = path;
+    }
+  }
+  return env;
+}
+
+Future<int> build(List<Config> configs, Map<String, String> env, gn.Options o, BuildFlags b, List<String> targets) async {
+  final rbeBuilds = <List<String>>[];
+  for (final c in configs) {
+    if (c.rbe) {
+      rbeBuilds.add(c.command);
+    } else if (await runOneBuildCommand(c.buildConfig, c.command, env) != 0) {
+      return 1;
+    }
+  }
+  final running = <(List<String>, Process)>[];
+  for (final args in rbeBuilds) {
+    stdout.writeln(args.join(' '));
+    running.add((args, await Process.start(args.first, args.sublist(1),
+        workingDirectory: gn.dartRoot, environment: env, includeParentEnvironment: false, mode: ProcessStartMode.inheritStdio)));
+  }
+  final codes = await Future.wait([
+    for (final (args, p) in running)
+      p.exitCode.then((code) {
+        stdout.writeln('${args.join(' ')} done.');
+        if (code != 0) {
+          for (final (_, other) in running) {
+            other.kill();
+          }
+        }
+        return code;
+      }),
+  ]);
+  if (codes.any((c) => c != 0)) return 1;
+  if (b.checkClean) {
+    for (final c in configs) {
+      if (await checkCleanBuild(c.command, c.rbe, targets, env) != 0) return 1;
+    }
+  }
+  return 0;
+}
+
+Future<int> run(List<String> argv) async {
+  final start = DateTime.now();
+  final b = BuildFlags();
+  final targets = <String>[];
+  final gn.Options o;
+  try {
+    o = gn.parseArgs(takeBuildFlags(argv, b), targets);
+  } on gn.UsageException catch (e) {
+    stderr.writeln('build.ray: error: ${e.message}');
+    return 2;
+  }
+  if (!gn.processOptions(o)) return 1;
+
+  final env = {...Platform.environment, ...sanitizerEnvironmentVariables()};
+  if (Platform.isMacOS) {
+    env
+      ..remove('CPATH')
+      ..remove('LIBRARY_PATH')
+      ..remove('SDKROOT');
+  }
+  if (Platform.isLinux) env['QEMU_LD_PREFIX'] = '/usr/x86_64-linux-gnu/';
+
+  // As build.py did, the build goes on to ninja whatever GN returned (ninja reruns GN when it needs to).
+  await gn.runGnOnConfiguredConfigurations(o, env);
+
+  final configs = <Config>[];
+  for (final targetOs in o.oses) {
+    for (final mode in o.modes) {
+      for (final arch in o.archs) {
+        for (final sanitizer in o.sanitizers) {
+          configs.add(await buildOneConfig(o, b, targets, targetOs, mode, arch, sanitizer, env));
+        }
+      }
+    }
+  }
+  final exitCode = await build(configs, env, o, b, targets);
+  final took = DateTime.now().difference(start).inMilliseconds / 1000;
+  await stopRbe(env);
+  if (exitCode == 0) stdout.writeln('The build took ${took.toStringAsFixed(3)} seconds');
+  return exitCode;
+}
+
+Future<void> main(List<String> argv) async {
+  final code = await run(argv);
+  await stdout.flush();
+  exit(code);
+}

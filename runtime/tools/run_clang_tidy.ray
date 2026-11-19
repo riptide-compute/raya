@@ -14,7 +14,7 @@ import 'package:pool/pool.ray';
 // Iout/DebugX64/gen and passing
 // -Iout/DebugX64/gen/third_party/perfetto/build_config to clang-tidy below.
 Future<void> generatePerfettoBuildFlags() async {
-  final processResult = await Process.run('./tools/build.py', [
+  final processResult = await Process.run('./tools/build', [
     '-mdebug',
     '-ax64',
     'third_party/perfetto/src/gn:gen_buildflags',

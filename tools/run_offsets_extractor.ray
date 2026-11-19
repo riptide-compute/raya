@@ -19,7 +19,7 @@ Future<void> buildOffsetsExtractor(List<String> args) async {
   ) async {
     print('Building $buildDir');
     await run([
-      'tools/build.py',
+      'tools/build',
       ...args,
       '-a$arch',
       '-m$mode',

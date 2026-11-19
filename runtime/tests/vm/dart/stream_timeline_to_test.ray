@@ -98,7 +98,7 @@ Future<void> testChromeRecorder({required String tempDir}) async {
     (e) => e['name'] == 'workload-loop',
   );
   Expect.isNotNull(event);
-  Expect.equals('Dart', event!['cat']);
+  Expect.equals('Raya', event!['cat']);
   Expect.equals('B', event!['ph']);
 }
 

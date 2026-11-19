@@ -54,7 +54,7 @@ Future<bool> buildConfigurations(List<TestConfiguration> configurations) async {
   }
 
   final command = [
-    'tools/build.py',
+    'tools/build',
     '--mode',
     modes.join(','),
     '--arch',

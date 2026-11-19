@@ -1,0 +1,255 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Fills the SDK version into a template (runtime/vm/version_in.cc) or prints the version string. Replaces
+// make_version.py (and the parts of utils.py it used), with the same flags and output:
+//
+//   make_version.ray [--input <template>] [--output <file>] [--format <format>] [--version-file <VERSION>]
+//                    [--no-git-hash] [--no-sdk-hash] [-q|--quiet]
+//
+// Without --output the result goes to stdout (GN's exec_script); with it, the file is only written when it changes.
+
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
+
+final String dartDir = File.fromUri(Platform.script).parent.parent.absolute.path;
+String get versionFileDefault => '$dartDir/tools/VERSION';
+
+const vmSnapshotFiles = [
+  'app_snapshot.cc',
+  'app_snapshot.h',
+  'dart.cc',
+  'dart_api_impl.cc',
+  'datastream.h',
+  'image_snapshot.cc',
+  'image_snapshot.h',
+  'object.cc',
+  'object.h',
+  'raw_object.cc',
+  'raw_object.h',
+  'snapshot.cc',
+  'snapshot.h',
+  'symbols.cc',
+  'symbols.h',
+];
+
+String makeSnapshotHashString() {
+  final bytes = BytesBuilder(copy: false);
+  for (final name in vmSnapshotFiles) {
+    bytes.add(File('$dartDir/runtime/vm/$name').readAsBytesSync());
+  }
+  return md5Hex(bytes.takeBytes());
+}
+
+class Version {
+  Version(this.channel, this.major, this.minor, this.patch, this.prerelease, this.prereleasePatch);
+  final String channel;
+  final String major;
+  final String minor;
+  final String? patch;
+  final String prerelease;
+  final String prereleasePatch;
+}
+
+Version? readVersionFile([String? versionFile]) {
+  versionFile ??= versionFileDefault;
+  String content;
+  try {
+    content = File(versionFile).readAsStringSync();
+  } catch (_) {
+    stdout.writeln('Warning: Could not read VERSION file ($versionFile)');
+    return null;
+  }
+  String? match(String pattern) => RegExp(pattern, multiLine: true).firstMatch(content)?.group(1);
+  final channel = match(r'^CHANNEL ([A-Za-z0-9]+)$');
+  final major = match(r'^MAJOR (\d+)$');
+  final minor = match(r'^MINOR (\d+)$');
+  final patch = match(r'^PATCH (\d+)$');
+  final prerelease = match(r'^PRERELEASE (\d+)$');
+  final prereleasePatch = match(r'^PRERELEASE_PATCH (\d+)$');
+  if (channel != null && major != null && minor != null && prerelease != null && prereleasePatch != null) {
+    return Version(channel, major, minor, patch, prerelease, prereleasePatch);
+  }
+  stdout.writeln('Warning: VERSION file ($versionFile) has wrong format');
+  return null;
+}
+
+String? _git(List<String> args) {
+  final r = Process.runSync('git', args, workingDirectory: dartDir);
+  if (r.exitCode != 0) return null;
+  return (r.stdout as String).trim();
+}
+
+String? getGitRevision() {
+  final revision = (Process.runSync('git', ['rev-parse', 'HEAD'], workingDirectory: dartDir).stdout as String).trim();
+  if (revision.length != 40) {
+    stderr.writeln('Warning: Could not parse git commit, output was $revision');
+    return null;
+  }
+  return revision;
+}
+
+String? getVersion(bool noGitHash, String? versionFile) {
+  final version = readVersionFile(versionFile);
+  if (version == null) return null;
+  var suffix = '';
+  if (version.channel == 'main' || version.channel == 'be') {
+    suffix = noGitHash ? '-edge' : '-edge.${getGitRevision()}';
+  } else if (version.channel == 'beta' || version.channel == 'dev') {
+    suffix = '-${version.prerelease}.${version.prereleasePatch}.${version.channel}';
+  } else if (version.channel != 'stable') {
+    throw StateError('unknown channel ${version.channel}');
+  }
+  return '${version.major}.${version.minor}.${version.patch}$suffix';
+}
+
+String formatVersionString(String version, bool noGitHash, bool noSdkHash, String? versionFile) {
+  final semanticSdkVersion = getVersion(noGitHash, versionFile);
+  if (semanticSdkVersion == null) throw StateError('no SDK version');
+  final versionStr = versionFile != null ? semanticSdkVersion : '{{SEMANTIC_SDK_VERSION}}';
+  version = version.replaceAll('{{VERSION_STR}}', versionStr);
+  version = version.replaceAll('{{SEMANTIC_SDK_VERSION}}', semanticSdkVersion);
+
+  String? gitHash;
+  // The SDK hash, unless git use is suppressed.
+  if (!noSdkHash && !noGitHash) gitHash = _git(['rev-parse', '--short=10', 'HEAD']);
+  if (gitHash == null || gitHash.length != 10) gitHash = '0000000000';
+  version = version.replaceAll('{{GIT_HASH}}', gitHash);
+
+  version = version.replaceAll('{{CHANNEL}}', readVersionFile()!.channel);
+
+  String? versionTime;
+  if (!noGitHash) versionTime = _git(['log', '-n', '1', '--pretty=format:%cd']);
+  version = version.replaceAll('{{COMMIT_TIME}}', versionTime ?? 'Unknown timestamp');
+
+  version = version.replaceAll('{{SNAPSHOT_HASH}}', makeSnapshotHashString());
+  return version;
+}
+
+int run(List<String> argv) {
+  String? input, output, versionFile;
+  var format = '{{VERSION_STR}}';
+  var noGitHash = false, noSdkHash = false;
+  for (var i = 0; i < argv.length; i++) {
+    final a = argv[i];
+    final eq = a.indexOf('=');
+    final name = a.startsWith('--') && eq > 0 ? a.substring(0, eq) : a;
+    String value() => eq > 0 && a.startsWith('--') ? a.substring(eq + 1) : argv[++i];
+    switch (name) {
+      case '--input':
+        input = value();
+      case '--output':
+        output = value();
+      case '--version-file':
+        versionFile = value();
+      case '--format':
+        format = value();
+      case '--no-git-hash':
+        noGitHash = true;
+      case '--no-sdk-hash':
+        noSdkHash = true;
+      case '-q':
+      case '--quiet':
+        break; // Deprecated: does nothing.
+      default:
+        throw ArgumentError('unrecognized arguments: $a');
+    }
+  }
+  final template = input != null ? File(input).readAsStringSync() : format;
+  final version = formatVersionString(template, noGitHash, noSdkHash, versionFile);
+  if (output != null) {
+    // Unchanged output keeps its mtime, so ninja doesn't rebuild dependents.
+    final out = File(output);
+    if (!out.existsSync() || out.readAsStringSync() != version) out.writeAsStringSync(version);
+  } else {
+    stdout.write(version);
+  }
+  return 0;
+}
+
+void main(List<String> argv) {
+  try {
+    exitCode = run(argv);
+  } catch (e) {
+    stderr.writeln('make_version exception');
+    stderr.writeln('$e');
+    exitCode = 255;
+  }
+}
+
+// --- MD5 (RFC 1321) ------------------------------------------------------------------------------------------------
+
+const _s = [
+  7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, //
+  5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, //
+  4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, //
+  6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+];
+
+final List<int> _k = [
+  for (var i = 0; i < 64; i++) _sinConstant(i),
+];
+
+// floor(abs(sin(i + 1)) * 2^32), tabulated: the constants are fixed by the RFC.
+int _sinConstant(int i) => const [
+      0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501, //
+      0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821, //
+      0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8, //
+      0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, //
+      0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, //
+      0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, //
+      0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1, //
+      0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391,
+    ][i];
+
+String md5Hex(Uint8List message) {
+  final bitLength = message.length * 8;
+  final paddedLength = ((message.length + 8) ~/ 64 + 1) * 64;
+  final data = Uint8List(paddedLength)..setRange(0, message.length, message);
+  data[message.length] = 0x80;
+  final view = ByteData.sublistView(data);
+  view.setUint32(paddedLength - 8, bitLength & 0xffffffff, Endian.little);
+  view.setUint32(paddedLength - 4, (bitLength >> 32) & 0xffffffff, Endian.little);
+
+  var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  final m = List<int>.filled(16, 0);
+  for (var chunk = 0; chunk < paddedLength; chunk += 64) {
+    for (var j = 0; j < 16; j++) {
+      m[j] = view.getUint32(chunk + j * 4, Endian.little);
+    }
+    var a = a0, b = b0, c = c0, d = d0;
+    for (var i = 0; i < 64; i++) {
+      int f, g;
+      if (i < 16) {
+        f = (b & c) | (~b & d);
+        g = i;
+      } else if (i < 32) {
+        f = (d & b) | (~d & c);
+        g = (5 * i + 1) % 16;
+      } else if (i < 48) {
+        f = b ^ c ^ d;
+        g = (3 * i + 5) % 16;
+      } else {
+        f = c ^ (b | ~d);
+        g = (7 * i) % 16;
+      }
+      f = (f + a + _k[i] + m[g]) & 0xffffffff;
+      a = d;
+      d = c;
+      c = b;
+      b = (b + (((f << _s[i]) | (f >> (32 - _s[i]))) & 0xffffffff)) & 0xffffffff;
+    }
+    a0 = (a0 + a) & 0xffffffff;
+    b0 = (b0 + b) & 0xffffffff;
+    c0 = (c0 + c) & 0xffffffff;
+    d0 = (d0 + d) & 0xffffffff;
+  }
+  final out = ByteData(16)
+    ..setUint32(0, a0, Endian.little)
+    ..setUint32(4, b0, Endian.little)
+    ..setUint32(8, c0, Endian.little)
+    ..setUint32(12, d0, Endian.little);
+  return [for (var i = 0; i < 16; i++) out.getUint8(i).toRadixString(16).padLeft(2, '0')].join();
+}

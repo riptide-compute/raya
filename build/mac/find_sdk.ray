@@ -1,0 +1,128 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Prints the lowest local SDK version at or above a minimum (GN exec_script); with --print_sdk_path, the SDK's path
+// first. Replaces find_sdk.py, same options:
+//
+//   find_sdk.ray [--verify] [--sdk_path <path>] [--print_sdk_path] [--create_symlink_at <dir>]
+//                [--platform mac|iphone|iphone_simulator|watch|watch_simulator] <min version>
+//
+// GN runs it with an empty environment, so the Xcode tools are called by absolute path.
+
+import 'raya:io';
+
+final String rootSrcDir = File.fromUri(Platform.script).parent.parent.parent.absolute.path;
+
+// A link to the SDK in <dst> (absolute, or relative to the source root); returns the link's path.
+String createSymlinkForSdkAt(String src, String dst) {
+  if (!dst.startsWith('/')) dst = '$rootSrcDir/$dst';
+  Directory(dst).createSync(recursive: true);
+  final link = Link('$dst/${src.split('/').last}');
+  if (link.existsSync()) {
+    final current = link.targetSync();
+    if (current == src) return link.path;
+    link.deleteSync();
+    stderr.write('existing symlink ${link.path} points $current; want $src. Removed.');
+  }
+  link.createSync(src);
+  return link.path;
+}
+
+// '10.6' => [10, 6]
+List<int> parseVersion(String v) => [for (final m in RegExp(r'\d+').allMatches(v)) int.parse(m[0]!)];
+
+int compareVersions(List<int> a, List<int> b) {
+  for (var i = 0; i < a.length && i < b.length; i++) {
+    if (a[i] != b[i]) return a[i].compareTo(b[i]);
+  }
+  return a.length.compareTo(b.length);
+}
+
+String run(List<String> argv) {
+  var verify = false, printSdkPath = false;
+  var sdkPath = '', platformName = 'mac';
+  String? createSymlinkAt;
+  final args = <String>[];
+  for (var i = 0; i < argv.length; i++) {
+    final a = argv[i];
+    final eq = a.indexOf('=');
+    final name = a.startsWith('--') && eq > 0 ? a.substring(0, eq) : a;
+    String value() => a.startsWith('--') && eq > 0 ? a.substring(eq + 1) : argv[++i];
+    switch (name) {
+      case '--verify':
+        verify = true;
+      case '--sdk_path':
+        sdkPath = value();
+      case '--print_sdk_path':
+        printSdkPath = true;
+      case '--create_symlink_at':
+        createSymlinkAt = value();
+      case '--platform':
+        platformName = value();
+      default:
+        if (a.startsWith('--')) throw ArgumentError('no such option: $a');
+        args.add(a);
+    }
+  }
+  final minSdkVersion = args.first;
+  final platform = const {
+    'mac': 'MacOSX',
+    'iphone': 'iPhoneOS',
+    'iphone_simulator': 'iPhoneSimulator',
+    'watch': 'WatchOS',
+    'watch_simulator': 'WatchSimulator',
+  }[platformName];
+  if (platform == null) throw ArgumentError('invalid --platform: $platformName');
+
+  final job = Process.runSync('/usr/bin/xcode-select', ['-print-path']);
+  if (job.exitCode != 0) {
+    stderr.writeln(job.stdout);
+    stderr.writeln(job.stderr);
+    throw StateError('Error ${job.exitCode} running xcode-select');
+  }
+  final sdkDir = Directory('${(job.stdout as String).trimRight()}/Platforms/$platform.platform/Developer/SDKs');
+  if (!sdkDir.existsSync()) {
+    throw StateError('Install Xcode, launch it, accept the license agreement, and run '
+        '`sudo xcode-select -s /path/to/Xcode.app` to continue.');
+  }
+  final pattern = RegExp('^$platform(\\d+\\.\\d+)\\.sdk\$');
+  final sdks = [
+    for (final e in sdkDir.listSync())
+      if (pattern.firstMatch(e.path.split('/').last) case final m?) m.group(1)!,
+  ].where((s) => compareVersions(parseVersion(s), parseVersion(minSdkVersion)) >= 0).toList();
+  if (sdks.isEmpty) throw StateError('No $minSdkVersion+ SDK found');
+  sdks.sort((a, b) => compareVersions(parseVersion(a), parseVersion(b)));
+  final bestSdk = sdks.first;
+
+  final out = StringBuffer();
+  if (verify && bestSdk != minSdkVersion && sdkPath.isEmpty) {
+    stderr.writeln('\n                                           vvvvvvv\n\n'
+        'This build requires the $minSdkVersion SDK, but it was not found on your system.\n\n'
+        'Either install it, or explicitly set mac_sdk in your GYP_DEFINES.\n\n'
+        "                                           ^^^^^^^'\n");
+    return minSdkVersion;
+  }
+  if (printSdkPath) {
+    final r = Process.runSync('/usr/bin/xcodebuild', ['-version', '-sdk', '${platform.toLowerCase()}$bestSdk', 'Path']);
+    if (r.exitCode != 0) throw StateError('xcodebuild -version -sdk failed: ${r.stderr}');
+    final path = (r.stdout as String).trim();
+    out.writeln(createSymlinkAt != null ? createSymlinkForSdkAt(path, createSymlinkAt) : path);
+  }
+  stdout.write(out);
+  return bestSdk;
+}
+
+void main(List<String> argv) {
+  if (!Platform.isMacOS) {
+    stderr.writeln('This script only runs on Mac');
+    exitCode = 1;
+    return;
+  }
+  try {
+    stdout.writeln(run(argv));
+  } catch (e) {
+    stderr.writeln('find_sdk: $e');
+    exitCode = 1;
+  }
+}

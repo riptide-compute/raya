@@ -763,7 +763,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "front-end_bot"
           ]
@@ -834,7 +834,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "front-end_bot"
           ]
@@ -865,7 +865,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=android",
             "android_bot"
@@ -893,7 +893,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=android",
             "android_bot"
@@ -932,7 +932,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=android",
             "android_bot"
@@ -965,7 +965,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=android",
             "android_bot"
@@ -993,7 +993,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -1025,7 +1025,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime"
@@ -1057,7 +1057,7 @@
       "steps": [
         {
           "name": "build run_ffi_unit_tests",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=x64",
             "--mode=debug",
@@ -1073,7 +1073,7 @@
         },
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--use-qemu",
             "dartaotruntime",
@@ -1082,7 +1082,7 @@
         },
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=simarm_x64",
             "gen_snapshot"
@@ -1117,7 +1117,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--use-qemu",
             "dartaotruntime",
@@ -1156,7 +1156,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--include-experimental-vm-service",
             "runtime"
@@ -1186,7 +1186,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--include-experimental-vm-service",
             "runtime"
@@ -1194,7 +1194,7 @@
         },
         {
           "name": "build iOS shared library",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=ios",
             "runtime:dart_jit_library"
@@ -1234,7 +1234,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -1264,7 +1264,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--include-experimental-vm-service",
             "runtime",
@@ -1305,7 +1305,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "dartaotruntime"
@@ -1332,7 +1332,7 @@
       "steps": [
         {
           "name": "build dart for simarm_x64",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "gen_snapshot",
             "vm_platform"
@@ -1340,7 +1340,7 @@
         },
         {
           "name": "build dart for simarm",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=simarm",
             "runtime_precompiled"
@@ -1366,7 +1366,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "dartaotruntime"
@@ -1392,7 +1392,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "dartaotruntime"
@@ -1418,7 +1418,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime",
@@ -1448,7 +1448,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime",
@@ -1490,7 +1490,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime",
@@ -1532,7 +1532,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime",
@@ -1574,7 +1574,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--dart-dynamic-modules",
             "runtime",
@@ -1616,7 +1616,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "runtime_precompiled"
@@ -1653,7 +1653,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "runtime_precompiled"
@@ -1704,7 +1704,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--no-clang",
             "create_sdk"
@@ -1722,7 +1722,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=fuchsia",
             "fuchsia_test_package"
@@ -1758,7 +1758,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=fuchsia",
             "fuchsia_test_package"
@@ -1793,7 +1793,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--os=fuchsia",
             "fuchsia_test_package"
@@ -1830,7 +1830,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -1859,7 +1859,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "runtime_precompiled"
@@ -1889,7 +1889,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -1922,7 +1922,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "runtime_precompiled"
@@ -1957,7 +1957,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -1983,7 +1983,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "ddc_stable_test"
           ]
@@ -2079,7 +2079,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=arm64",
             "ddc_stable_test"
@@ -2165,7 +2165,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=arm64",
             "ddc_stable_test"
@@ -2207,7 +2207,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "ddc_stable_test"
           ]
@@ -2282,7 +2282,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "ddc_canary_test"
           ]
@@ -2360,7 +2360,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "ddc_stable_test"
           ]
@@ -2391,7 +2391,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -2424,7 +2424,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime",
             "runtime_precompiled"
@@ -2459,7 +2459,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "runtime"
           ]
@@ -2492,7 +2492,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2539,7 +2539,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2585,7 +2585,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2619,7 +2619,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2651,7 +2651,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=arm64",
             "dart2js_bot"
@@ -2693,7 +2693,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2750,7 +2750,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2js_bot"
           ]
@@ -2780,7 +2780,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -2830,7 +2830,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -2860,7 +2860,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--arch=arm64",
             "dart2wasm_bot"
@@ -2890,7 +2890,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -2920,7 +2920,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -2950,7 +2950,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -2980,7 +2980,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "dart2wasm_bot"
           ]
@@ -3010,7 +3010,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "analyzer_bot"
           ]
@@ -3050,7 +3050,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "analyzer_bot"
           ]
@@ -3119,7 +3119,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "analyzer_bot"
           ]
@@ -3176,7 +3176,7 @@
         },
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "pkg_bot"
           ]
@@ -3310,7 +3310,7 @@
         },
         {
           "name": "build linux-x64 for benchmarking",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "--arch=x64",
@@ -3350,7 +3350,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "--arch=x64",
@@ -3373,7 +3373,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "--arch=x64",
@@ -3400,7 +3400,7 @@
       "steps": [
         {
           "name": "build dart",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "--arch=x64",
@@ -3426,7 +3426,7 @@
       "steps": [
         {
           "name": "build dart (x64)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=debug,release",
             "--arch=x64,x64c",
@@ -3435,7 +3435,7 @@
         },
         {
           "name": "build dart (arm64)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=debug,release",
             "--arch=simarm64,simarm64c",
@@ -3444,7 +3444,7 @@
         },
         {
           "name": "build dart (riscv)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=debug,release",
             "--arch=simriscv32,simriscv64",
@@ -3453,7 +3453,7 @@
         },
         {
           "name": "build dart (arm)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=debug,release",
             "--arch=simarm",
@@ -3505,7 +3505,7 @@
       "steps": [
         {
           "name": "build dart (debug)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=debug",
             "iso_stress"
@@ -3513,7 +3513,7 @@
         },
         {
           "name": "build dart (release)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "iso_stress"
@@ -3521,7 +3521,7 @@
         },
         {
           "name": "build dart (release tsan)",
-          "script": "tools/build.py",
+          "script": "tools/build",
           "arguments": [
             "--mode=release",
             "--sanitizer=tsan",
