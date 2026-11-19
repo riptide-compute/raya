@@ -58,7 +58,7 @@ main() async {
       // Variable-length data may have more references than fields.
       if (uri == '') {
         // We don't verify non-user-visible objects.
-      } else if (uri.startsWith('dart') &&
+      } else if (uri.startsWith('raya') &&
           [
             'Array',
             'Closure',

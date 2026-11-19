@@ -242,6 +242,13 @@ class Timeline : public AllStatic {
   // Cleanup timeline system. Not thread safe.
   static void Cleanup();
 
+  // Raya: the other name a stream answers to in --timeline_streams and the
+  // service's setVMTimelineFlags, or nullptr. The Raya stream was called Dart
+  // upstream and engines and tools still enable it by that name.
+  static const char* StreamAlias(const char* stream) {
+    return (strcmp(stream, "Raya") == 0) ? "Dart" : nullptr;
+  }
+
   // Start streaming timeline using given |recorder| (perfettofile, file or
   // systrace).
   //
