@@ -241,7 +241,7 @@ size       count     class
 
       await run('examine users users foobar');
       expectLogPattern(r'''
-Global@\d+ .*/cli_test.dart.* {
+Global@\d+ .*/cli_test.ray.* {
   foos  _List@\d+
   bars  _List@\d+
 }
