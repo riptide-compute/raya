@@ -36,7 +36,7 @@ prebuilt_dart_action("dart2js_create_snapshot_entry") {
 
   inputs = [
     "$target_gen_dir/dart2js_files.stamp",
-    "../../tools/make_version.py",
+    "../../tools/make_version.ray",
     "../../tools/VERSION",
   ]
 

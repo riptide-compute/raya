@@ -42,7 +42,7 @@ while [[ -d "$(git rev-parse --git-path rebase-merge)" || -d "$(git rev-parse --
 done
 
 echo "== 3. gclient sync"
-(cd "$root/.." && gclient sync -D --no-history) > "$log_dir/gclient.log" 2>&1 || fail "gclient sync (see $log_dir/gclient.log)"
+"$root/tools/riptide" deps sync --root "$root/.." > "$log_dir/deps.log" 2>&1 || fail "riptide deps sync (see $log_dir/deps.log)"
 
 echo "== 4. build create_sdk"
 # The VM's SDK hash is generated once into version.cc and not refreshed by ninja after a commit; a stale one makes
@@ -50,7 +50,7 @@ echo "== 4. build create_sdk"
 rm -f "$root"/xcodebuild/ReleaseARM64/gen/runtime/version.cc "$root"/out/ReleaseARM64/gen/runtime/version.cc
 gn_args=()
 [[ "$(uname)" == Darwin ]] && gn_args=(--gn-args="mac_sdk_path=\"$mac_sdk\"")
-./tools/build.py --mode release --arch arm64 "${gn_args[@]}" create_sdk runtime > "$log_dir/build.log" 2>&1 \
+./tools/build --mode release --arch arm64 "${gn_args[@]}" create_sdk runtime > "$log_dir/build.log" 2>&1 \
   || fail "build (see $log_dir/build.log)"
 out="$root/xcodebuild/ReleaseARM64"; [[ -d "$out" ]] || out="$root/out/ReleaseARM64"
 sdk="$out/dart-sdk"

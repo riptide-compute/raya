@@ -1,0 +1,15 @@
+#!/bin/sh
+# riptide deps <init|sync|hooks|list|verify|mirror|rewrite>: syncs DEPS from the local store (replaces gclient).
+# tools/riptide_deps.ray is the same file as Evelyn's tool/riptide_deps.ray; keep them identical.
+# Runs on the bootstrap Raya (tools/sdks/dart-sdk), else the store's bootstrap, else `raya` on PATH.
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "${RAYA:-}" ]; then
+  for candidate in "$here/sdks/dart-sdk/bin/raya" /Volumes/RiptideCode/raya-bootstrap/current/bin/raya; do
+    if [ -x "$candidate" ]; then RAYA="$candidate"; break; fi
+  done
+fi
+RAYA="${RAYA:-raya}"
+case "${1:-}" in
+  deps) shift; exec "$RAYA" --packages="$here/empty_package_config.json" "$here/riptide_deps.ray" "$@" ;;
+  *) echo "usage: riptide deps <init|sync|hooks|list|verify|mirror|rewrite> [options]" >&2; exit 2 ;;
+esac

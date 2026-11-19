@@ -102,7 +102,7 @@ source_set("binaryen_sources") {
   sources = []
   foreach(src_dir, src_dirs) {
     foreach(src_file,
-            exec_script("list_sources.py",
+            exec_script("list_sources.ray",
                         [ rebase_path(src_dir, root_build_dir) ],
                         "list lines",
                         [ "../../DEPS" ])) {
@@ -147,7 +147,7 @@ template("wasm_tool") {
     sources = []
     if (src_dir != "") {
       foreach(src_file,
-              exec_script("list_sources.py",
+              exec_script("list_sources.ray",
                           [ src_dir ],
                           "list lines",
                           [ "../../DEPS" ])) {

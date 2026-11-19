@@ -1,0 +1,1344 @@
+// riptide deps: syncs a checkout's DEPS from the local store, in Raya. Replaces gclient and depot_tools.
+//
+//   tool/riptide deps <command> [options]          (or: raya tool/riptide_deps.ray <command> [options])
+//
+// Commands:
+//   init <url> [--name <dir>] [--rev <rev>]   write .riptide-deps in the current directory and check the solution out
+//   sync                                      check out every dependency at its pinned revision, unpack the binary
+//                                             packages, write the gclient_gn_args_file and run the hooks
+//   hooks                                     run the hooks only
+//   list                                      every dependency for this host: path, kind, source, revision
+//   verify                                    compare each checkout and package on disk with its pin (exit 1 on a
+//                                             difference)
+//   mirror [--rewrite]                        put each dependency on disk into the store (git checkouts into
+//                                             RiptideCode/git/riptide/deps/<name>.git, binary packages into
+//                                             RiptideCode/cipd); --rewrite points the DEPS files at the store
+//   rewrite                                   point every git dep the store has (deps/INDEX.tsv) at the store, in each
+//                                             DEPS file read (deps from Google not in the store are listed)
+//
+// Options:
+//   --root <dir>       the checkout root (default: the nearest directory holding .riptide-deps or .gclient)
+//   -j <n>             parallel git and unpack jobs (default 8)
+//   --force            sync over a dependency checkout with local changes (they are lost)
+//   --allow-network    allow a dependency URL that isn't file:// (refused by default: everything comes from the store)
+//   --no-hooks         sync without running the hooks
+//   --dry-run          print what sync would do
+//
+// The root's config is .riptide-deps (or a legacy .gclient), the same literal syntax as DEPS:
+//   solutions = [{'name': '.', 'url': 'file:///…/evelyn.git', 'deps_file': 'DEPS', 'custom_vars': {...}}]
+//
+// DEPS semantics followed: vars (with the solution's custom_vars), Var(), Str(), '{var}' formatting of URLs, package
+// names, versions and hook actions, conditions (and/or/not/==/!=, string-valued vars evaluate as conditions),
+// deps_os, use_relative_paths, recursedeps, git and cipd deps, hooks with conditions, gclient_gn_args_file and
+// gclient_gn_args. Built-in vars: host_os, host_cpu, checkout_<os>, checkout_<cpu>.
+//
+// Binary (cipd) packages come from the store at RiptideCode/cipd/<package>/<version>.tar plus <version>.json (the
+// package's file manifest). `mirror` makes them from what CIPD installed (the manifest under .cipd/pkgs), once.
+
+import 'raya:async';
+import 'raya:convert';
+import 'raya:io';
+
+const storeGit = '/Volumes/RiptideCode/git/riptide/deps';
+const storeCipd = '/Volumes/RiptideCode/cipd';
+
+late final Options opts;
+
+Future<void> main(List<String> argv) async {
+  try {
+    opts = Options.parse(argv);
+  } on UsageError catch (e) {
+    stderr.writeln('riptide deps: ${e.message}');
+    stderr.writeln(
+        'usage: riptide deps <init|sync|hooks|list|verify|mirror> [--root <dir>] [-j <n>] [--force] [--allow-network] '
+        '[--no-hooks] [--dry-run] [--rewrite]');
+    exit(2);
+  }
+  int code;
+  try {
+    code = await run();
+  } on DepsError catch (e) {
+    stderr.writeln('riptide deps: ${e.message}');
+    code = 1;
+  }
+  await stdout.flush();
+  exit(code);
+}
+
+Future<int> run() async {
+  if (opts.command == 'init') return init();
+  final root = opts.root ?? findRoot(Directory.current.path);
+  final checkout = Checkout.load(root);
+  switch (opts.command) {
+    case 'list':
+      for (final dep in checkout.deps) {
+        stdout.writeln(dep.describe());
+      }
+      return 0;
+    case 'sync':
+      return checkout.sync();
+    case 'hooks':
+      return checkout.runHooks();
+    case 'verify':
+      return checkout.verify();
+    case 'mirror':
+      return checkout.mirror(rewrite: opts.rewrite);
+    case 'rewrite':
+      return checkout.rewriteToStore();
+  }
+  throw DepsError('unknown command ${opts.command}');
+}
+
+// --- options -------------------------------------------------------------------------------------------------------
+
+class UsageError implements Exception {
+  UsageError(this.message);
+  final String message;
+}
+
+class DepsError implements Exception {
+  DepsError(this.message);
+  final String message;
+}
+
+class Options {
+  Options._(this.command, this.positional);
+
+  final String command;
+  final List<String> positional;
+  String? root;
+  int jobs = 8;
+  bool force = false;
+  bool allowNetwork = false;
+  bool noHooks = false;
+  bool dryRun = false;
+  bool rewrite = false;
+  String? name;
+  String? rev;
+
+  static Options parse(List<String> argv) {
+    if (argv.isEmpty) throw UsageError('no command');
+    final command = argv.first;
+    const commands = {'init', 'sync', 'hooks', 'list', 'verify', 'mirror', 'rewrite'};
+    if (!commands.contains(command)) throw UsageError('unknown command $command');
+    final o = Options._(command, []);
+    for (var i = 1; i < argv.length; i++) {
+      final a = argv[i];
+      String value() {
+        if (i + 1 >= argv.length) throw UsageError('$a needs a value');
+        return argv[++i];
+      }
+
+      switch (a) {
+        case '--root':
+          o.root = Directory(value()).absolute.path;
+        case '-j':
+        case '--jobs':
+          o.jobs = int.tryParse(value()) ?? (throw UsageError('-j needs a number'));
+        case '--force':
+          o.force = true;
+        case '--allow-network':
+          o.allowNetwork = true;
+        case '--no-hooks':
+          o.noHooks = true;
+        case '--dry-run':
+          o.dryRun = true;
+        case '--rewrite':
+          o.rewrite = true;
+        case '--name':
+          o.name = value();
+        case '--rev':
+          o.rev = value();
+        default:
+          if (a.startsWith('-')) throw UsageError('unknown option $a');
+          o.positional.add(a);
+      }
+    }
+    return o;
+  }
+}
+
+String findRoot(String from) {
+  var dir = Directory(from).absolute;
+  while (true) {
+    if (File('${dir.path}/.riptide-deps').existsSync() || File('${dir.path}/.gclient').existsSync()) return dir.path;
+    final parent = dir.parent;
+    if (parent.path == dir.path) throw DepsError('no .riptide-deps or .gclient here or above $from');
+    dir = parent;
+  }
+}
+
+// --- init ----------------------------------------------------------------------------------------------------------
+
+Future<int> init() async {
+  if (opts.positional.length != 1) throw UsageError('init takes one URL');
+  final url = opts.positional.single;
+  final root = opts.root ?? Directory.current.path;
+  final name = opts.name ?? '.';
+  checkUrl(url);
+  Directory(root).createSync(recursive: true);
+  final config = File('$root/.riptide-deps');
+  if (config.existsSync()) throw DepsError('${config.path} already exists');
+  config.writeAsStringSync('solutions = [\n'
+      '  {\n'
+      '    "name": ${pyString(name)},\n'
+      '    "url": ${pyString(url)},\n'
+      '    "deps_file": "DEPS",\n'
+      '    "managed": False,\n'
+      '    "custom_deps": {},\n'
+      '    "custom_vars": {},\n'
+      '  },\n'
+      ']\n');
+  final dir = name == '.' ? root : '$root/$name';
+  Directory(dir).createSync(recursive: true);
+  await git(['init', '-q'], dir);
+  await git(['remote', 'add', 'origin', url], dir);
+  final rev = opts.rev ?? 'main';
+  await git(['fetch', '-q', '--update-shallow', 'origin', rev], dir);
+  await git(['checkout', '-q', '-B', rev.length == 40 ? 'main' : rev, 'FETCH_HEAD'], dir);
+  stdout.writeln('riptide deps: $dir is ${url} @ $rev; next: riptide deps sync');
+  return 0;
+}
+
+String pyString(String s) => '"${s.replaceAll(r'\', r'\\').replaceAll('"', r'\"')}"';
+
+void checkUrl(String url) {
+  if (!url.startsWith('file://') && !url.startsWith('/') && !opts.allowNetwork) {
+    throw DepsError('$url is not in the store (file://); --allow-network to fetch it anyway');
+  }
+}
+
+// --- the checkout: solutions, DEPS, deps ---------------------------------------------------------------------------
+
+class Solution {
+  Solution(this.name, this.url, this.depsFile, this.customVars, this.customDeps);
+  final String name;
+  final String? url;
+  final String depsFile;
+  final Map<String, Object?> customVars;
+  final Map<String, Object?> customDeps;
+}
+
+class Checkout {
+  Checkout(this.root, this.solutions, this.targetOs);
+
+  final String root;
+  final List<Solution> solutions;
+  final List<String> targetOs;
+  final List<Dep> deps = [];
+  final List<Hook> hooks = [];
+  final List<DepsFile> files = [];
+  final List<GnArgsFile> gnArgsFiles = [];
+
+  static Checkout load(String root) {
+    final configFile = File('$root/.riptide-deps').existsSync() ? '$root/.riptide-deps' : '$root/.gclient';
+    final config = DepsFile.parse(configFile, File(configFile).readAsStringSync());
+    final env = config.evaluateTop({}, const {});
+    final solutions = <Solution>[];
+    for (final s in (env['solutions'] as List? ?? const [])) {
+      final m = s as Map<Object?, Object?>;
+      solutions.add(Solution(
+        m['name'] as String,
+        m['url'] as String?,
+        (m['deps_file'] as String?) ?? 'DEPS',
+        Map<String, Object?>.from((m['custom_vars'] as Map?) ?? const {}),
+        Map<String, Object?>.from((m['custom_deps'] as Map?) ?? const {}),
+      ));
+    }
+    final targetOs = [for (final t in (env['target_os'] as List? ?? const [])) t as String];
+    final checkout = Checkout(root, solutions, targetOs);
+    for (final s in solutions) {
+      checkout._loadDeps(
+        depsPath: '${s.name == '.' ? root : '$root/${s.name}'}/${s.depsFile}',
+        baseDir: '',
+        solutionDir: s.name,
+        customVars: s.customVars,
+        customDeps: s.customDeps,
+        parentCondition: null,
+      );
+    }
+    return checkout;
+  }
+
+  Map<String, Object?> builtinVars() {
+    final hostOs = Platform.isMacOS ? 'mac' : Platform.isLinux ? 'linux' : Platform.isWindows ? 'win' : 'unknown';
+    final hostCpu = _hostCpu();
+    final vars = <String, Object?>{'host_os': hostOs, 'host_cpu': hostCpu};
+    for (final os in ['android', 'chromeos', 'fuchsia', 'ios', 'linux', 'mac', 'win']) {
+      vars['checkout_$os'] = os == hostOs || targetOs.contains(os);
+    }
+    for (final cpu in ['arm', 'arm64', 'x86', 'x64', 'mips', 'mips64', 'ppc', 's390', 'riscv64']) {
+      vars['checkout_$cpu'] = cpu == hostCpu;
+    }
+    return vars;
+  }
+
+  void _loadDeps({
+    required String depsPath,
+    required String baseDir,
+    required String solutionDir,
+    required Map<String, Object?> customVars,
+    required Map<String, Object?> customDeps,
+    required String? parentCondition,
+  }) {
+    final file = File(depsPath);
+    if (!file.existsSync()) return;
+    final deps = DepsFile.parse(depsPath, file.readAsStringSync());
+    files.add(deps);
+    final env = deps.evaluateTop(builtinVars(), customVars);
+    final vars = deps.vars;
+    final relative = env['use_relative_paths'] == true;
+    final prefix = relative ? baseDir : '';
+    String place(String p) {
+      p = p.replaceAll(RegExp(r'/+$'), '');
+      return prefix.isEmpty ? p : '$prefix/$p';
+    }
+
+    final entries = <MapEntry<Object?, DepEntry>>[];
+    final depsMap = deps.depsEntries('deps');
+    entries.addAll(depsMap.entries);
+    final depsOs = env['deps_os'];
+    if (depsOs is Map) {
+      final hostOs = vars['host_os'];
+      for (final os in depsOs.keys) {
+        if (os == hostOs || targetOs.contains(os)) {
+          entries.addAll(deps.depsEntries('deps_os', os as String).entries);
+        }
+      }
+    }
+    final recurse = {
+      for (final r in (env['recursedeps'] as List? ?? const [])) deps.format((r is List ? r.first : r) as String, vars),
+    };
+
+    for (final e in entries) {
+      final key = deps.format(e.key as String, vars);
+      final path = place(key);
+      final entry = e.value;
+      if (customDeps.containsKey(key) && customDeps[key] == null) continue;
+      final dep = Dep.from(this, deps, path, key, entry, vars, parentCondition);
+      if (customDeps[key] is String) dep.url = deps.format(customDeps[key] as String, vars);
+      this.deps.add(dep);
+      if (recurse.contains(key) && dep.kind == DepKind.git && dep.applies) {
+        _loadDeps(
+          depsPath: '$root/$path/DEPS',
+          baseDir: path,
+          solutionDir: solutionDir,
+          customVars: const {},
+          customDeps: const {},
+          parentCondition: dep.condition,
+        );
+      }
+    }
+
+    for (final h in (env['hooks'] as List? ?? const [])) {
+      final m = h as Map<Object?, Object?>;
+      hooks.add(Hook(
+        name: (m['name'] as String?) ?? '(unnamed)',
+        action: [for (final a in m['action'] as List) deps.format(a as String, vars)],
+        condition: m['condition'] as String?,
+        cwd: relative && baseDir.isNotEmpty ? '$root/$baseDir' : root,
+        vars: vars,
+      ));
+    }
+
+    final gnFile = env['gclient_gn_args_file'];
+    if (gnFile is String) {
+      gnArgsFiles.add(GnArgsFile(place(deps.format(gnFile, vars)),
+          [for (final n in (env['gclient_gn_args'] as List? ?? const [])) n as String], vars));
+    }
+  }
+
+  // --- sync ----------------------------------------------------------------------------------------------------------
+
+  // Syncs in passes, as gclient does: a recursedeps checkout's own DEPS can only be read once it is checked out, so
+  // after each pass the DEPS files are read again until no new dependency appears. Then the gclient_gn_args_file
+  // and the hooks.
+  Future<int> sync() async {
+    var checkout = this;
+    final done = <String>{};
+    while (true) {
+      final fresh = checkout.deps.where((d) => d.applies && !done.contains(d.path)).toList();
+      if (fresh.isEmpty) break;
+      final code = await checkout._syncDeps(fresh);
+      if (code != 0) return code;
+      done.addAll(fresh.map((d) => d.path));
+      if (opts.dryRun) break;
+      checkout = Checkout.load(root);
+    }
+    stdout.writeln('riptide deps: ${done.length} dependencies in sync');
+    for (final g in checkout.gnArgsFiles) {
+      g.write(root);
+    }
+    if (opts.noHooks || opts.dryRun) return 0;
+    return checkout.runHooks();
+  }
+
+  Future<int> _syncDeps(List<Dep> active) async {
+    for (final d in active.where((d) => d.kind == DepKind.git)) {
+      checkUrl(d.url!);
+    }
+    stdout.writeln('riptide deps: ${active.length} dependencies for ${builtinVars()['host_os']}-'
+        '${builtinVars()['host_cpu']} in $root');
+    var failed = 0;
+    // Shallower paths first, so a checkout exists before anything nested in it.
+    active.sort((a, b) => a.path.split('/').length.compareTo(b.path.split('/').length));
+    final byDepth = <int, List<Dep>>{};
+    for (final d in active) {
+      byDepth.putIfAbsent(d.path.split('/').length, () => []).add(d);
+    }
+    for (final depth in byDepth.keys.toList()..sort()) {
+      final results = await pool(byDepth[depth]!, opts.jobs, (Dep d) => d.sync());
+      failed += results.where((ok) => !ok).length;
+    }
+    if (failed > 0) {
+      stderr.writeln('riptide deps: $failed dependencies failed');
+      return 1;
+    }
+    return 0;
+  }
+
+  Future<int> runHooks() async {
+    for (final h in hooks) {
+      if (h.condition != null && !evalCondition(h.condition!, h.vars)) continue;
+      stdout.writeln('riptide deps: hook "${h.name}"');
+      final start = DateTime.now();
+      final p = await Process.start(h.action.first, h.action.sublist(1),
+          workingDirectory: h.cwd, mode: ProcessStartMode.inheritStdio);
+      final code = await p.exitCode;
+      final took = DateTime.now().difference(start).inMilliseconds / 1000;
+      if (code != 0) {
+        stderr.writeln('riptide deps: hook "${h.name}" failed ($code) after ${took.toStringAsFixed(1)} s');
+        return 1;
+      }
+    }
+    return 0;
+  }
+
+  // --- verify --------------------------------------------------------------------------------------------------------
+
+  Future<int> verify() async {
+    var bad = 0;
+    final results = await pool(deps.where((d) => d.applies).toList(), opts.jobs, (Dep d) => d.verify());
+    for (final r in results) {
+      if (r != null) {
+        bad++;
+        stdout.writeln(r);
+      }
+    }
+    stdout.writeln('riptide deps: ${bad == 0 ? 'every' : '$bad of the'} '
+        '${deps.where((d) => d.applies).length} dependencies ${bad == 0 ? 'match their pins' : 'differ'}');
+    return bad == 0 ? 0 : 1;
+  }
+
+  // --- mirror --------------------------------------------------------------------------------------------------------
+
+  Future<int> mirror({required bool rewrite}) async {
+    Directory(storeGit).createSync(recursive: true);
+    Directory(storeCipd).createSync(recursive: true);
+    final index = StoreIndex.load();
+    final active = deps.where((d) => d.applies).toList();
+    var failed = 0;
+    // Names are assigned up front (one thread) so two deps from one URL share a repo.
+    for (final d in active.where((d) => d.kind == DepKind.git && !d.inStore)) {
+      d.storeName = index.nameFor(d.url!);
+    }
+    index.save();
+    final results = await pool(active, opts.jobs, (Dep d) => d.mirror());
+    failed = results.where((ok) => !ok).length;
+    if (rewrite) rewriteToStore();
+    stdout.writeln('riptide deps: mirrored ${active.length - failed} of ${active.length}'
+        '${failed > 0 ? ' ($failed failed)' : ''}');
+    return failed == 0 ? 0 : 1;
+  }
+
+  // Points every git dep whose upstream URL the store has (INDEX.tsv) at its store repo, in each DEPS file read.
+  int rewriteToStore() {
+    final index = StoreIndex.load();
+    for (final d in deps.where((d) => d.kind == DepKind.git && !d.inStore && d.url != null)) {
+      d.storeName ??= index.byUrl[d.url!];
+    }
+    for (final f in files) {
+      f.rewriteToStore(deps.where((d) => d.file == f && d.storeName != null && d.kind == DepKind.git && !d.inStore).toList());
+    }
+    final left = deps.where((d) => d.applies && d.kind == DepKind.git && !d.inStore && d.storeName == null);
+    for (final d in left) {
+      stdout.writeln('  not in the store: ${d.path} (${d.url})');
+    }
+    return 0;
+  }
+}
+
+String _hostCpu() {
+  final r = Process.runSync('uname', ['-m']);
+  final m = (r.stdout as String).trim();
+  if (m == 'arm64' || m == 'aarch64') return 'arm64';
+  if (m == 'x86_64') return 'x64';
+  return m;
+}
+
+// --- deps ----------------------------------------------------------------------------------------------------------
+
+enum DepKind { git, cipd }
+
+class Package {
+  Package(this.name, this.version);
+  final String name;
+  final String version;
+}
+
+class Dep {
+  Dep(this.checkout, this.file, this.path, this.key, this.kind, this.condition, this.entry);
+
+  final Checkout checkout;
+  final DepsFile file;
+  final String path;
+  final String key;
+  final DepKind kind;
+  final String? condition;
+  final DepEntry entry;
+  String? url;
+  String? rev;
+  List<Package> packages = [];
+  bool applies = true;
+  String? storeName;
+
+  static Dep from(Checkout c, DepsFile f, String path, String key, DepEntry entry, Map<String, Object?> vars,
+      String? parentCondition) {
+    final v = entry.value;
+    String? own;
+    if (v is Map) own = v['condition'] as String?;
+    final condition = [
+      if (parentCondition != null) '($parentCondition)',
+      if (own != null) '($own)',
+    ].join(' and ');
+    final isCipd = v is Map && v['dep_type'] == 'cipd';
+    final dep = Dep(c, f, path, key, isCipd ? DepKind.cipd : DepKind.git, condition.isEmpty ? null : condition, entry);
+    if (isCipd) {
+      for (final p in (v['packages'] as List)) {
+        final m = p as Map;
+        dep.packages.add(Package(cipdPlatform(f.format(m['package'] as String, vars)), f.format(m['version'] as String, vars)));
+      }
+    } else {
+      final raw = v is Map ? v['url'] as String? : v as String?;
+      if (raw == null) {
+        dep.applies = false;
+      } else {
+        final full = f.format(raw, vars);
+        final at = full.lastIndexOf('@');
+        if (at > 0 && !full.substring(at).contains('/')) {
+          dep.url = full.substring(0, at);
+          dep.rev = full.substring(at + 1);
+        } else {
+          dep.url = full;
+        }
+      }
+    }
+    if (dep.applies && dep.condition != null) dep.applies = evalCondition(dep.condition!, vars);
+    return dep;
+  }
+
+  String get dir => '${checkout.root}/$path';
+  bool get inStore => url != null && (url!.startsWith('file://') || url!.startsWith('/'));
+  String get storeUrl => 'file://$storeGit/$storeName.git';
+
+  String describe() {
+    final flag = applies ? '' : '  (skipped: ${condition ?? 'no url'})';
+    if (kind == DepKind.git) return '$path  git  $url @ ${rev ?? '(default branch)'}$flag';
+    return '$path  cipd  ${packages.map((p) => '${p.name}@${p.version}').join(', ')}$flag';
+  }
+
+  Future<bool> sync() async {
+    try {
+      if (kind == DepKind.git) return await _syncGit();
+      return await _syncCipd();
+    } on DepsError catch (e) {
+      stderr.writeln('riptide deps: $path: ${e.message}');
+      return false;
+    }
+  }
+
+  Future<bool> _syncGit() async {
+    final u = url!;
+    final gitDir = Directory('$dir/.git');
+    if (!gitDir.existsSync() && !File('$dir/.git').existsSync()) {
+      if (opts.dryRun) {
+        stdout.writeln('  would check out $path from $u @ $rev');
+        return true;
+      }
+      Directory(dir).createSync(recursive: true);
+      await git(['init', '-q'], dir);
+      await git(['remote', 'add', 'origin', u], dir);
+      await _fetchAndCheckout(u);
+      stdout.writeln('  $path  ${rev ?? ''}');
+      return true;
+    }
+    final head = await gitOut(['rev-parse', 'HEAD'], dir, allowFail: true);
+    final origin = await gitOut(['remote', 'get-url', 'origin'], dir, allowFail: true);
+    if (origin != u && !opts.dryRun) {
+      if (origin == null) {
+        await git(['remote', 'add', 'origin', u], dir);
+      } else {
+        await git(['remote', 'set-url', 'origin', u], dir);
+      }
+    }
+    if (rev != null && head == await peeled(rev!, dir)) return true;
+    if (opts.dryRun) {
+      stdout.writeln('  would move $path from ${head ?? '(none)'} to $rev');
+      return true;
+    }
+    final dirty = await gitOut(['status', '--porcelain', '--untracked-files=no'], dir);
+    if ((dirty ?? '').isNotEmpty && !opts.force) {
+      throw DepsError('has local changes; commit them (riptide deps mirror) or --force');
+    }
+    await _fetchAndCheckout(u);
+    stdout.writeln('  $path  ${head?.substring(0, 12) ?? '(none)'} -> ${rev ?? 'default branch'}');
+    return true;
+  }
+
+  Future<void> _fetchAndCheckout(String u) async {
+    final want = rev ?? 'HEAD';
+    final have = rev != null && isSha(rev!) && await gitOk(['cat-file', '-e', '${rev!}^{commit}'], dir);
+    if (!have) await git(['fetch', '-q', '--no-tags', '--update-shallow', u, want], dir);
+    await git(['checkout', '-q', '--force', '--detach', have ? rev! : 'FETCH_HEAD'], dir);
+  }
+
+  Future<bool> _syncCipd() async {
+    final marker = File('$dir/.riptide-cipd');
+    final want = packages.map((p) => '${p.name}@${p.version}').join('\n');
+    if (marker.existsSync() && marker.readAsStringSync().trim() == want) return true;
+    if (opts.dryRun) {
+      stdout.writeln('  would unpack $want into $path');
+      return true;
+    }
+    Directory(dir).createSync(recursive: true);
+    for (final p in packages) {
+      final tar = File(cipdArchive(p));
+      if (!tar.existsSync()) throw DepsError('${p.name}@${p.version} is not in the store ($storeCipd); riptide deps mirror');
+      final manifest = jsonDecode(File(cipdManifest(p)).readAsStringSync()) as Map;
+      // Remove the previous version's files first (only the ones its manifest lists).
+      for (final name in (manifest['files'] as List).cast<String>()) {
+        final f = File('$dir/$name');
+        if (f.existsSync() || Link('$dir/$name').existsSync()) f.deleteSync();
+      }
+      final r = await Process.run('tar', ['-xpf', tar.path, '-C', dir]);
+      if (r.exitCode != 0) throw DepsError('tar -x ${tar.path}: ${r.stderr}');
+    }
+    marker.writeAsStringSync('$want\n');
+    stdout.writeln('  $path  ${packages.map((p) => p.version).join(', ')}');
+    return true;
+  }
+
+  Future<String?> verify() async {
+    if (kind == DepKind.git) {
+      if (!Directory(dir).existsSync()) return 'missing  $path';
+      final head = await gitOut(['rev-parse', 'HEAD'], dir, allowFail: true);
+      if (rev != null) {
+        final want = await peeled(rev!, dir);
+        if (want != head) return 'differs  $path  $head != $rev${want != null && want != rev ? ' ($want)' : ''}';
+      }
+      return null;
+    }
+    final marker = File('$dir/.riptide-cipd');
+    final want = packages.map((p) => '${p.name}@${p.version}').join('\n');
+    if (marker.existsSync()) return marker.readAsStringSync().trim() == want ? null : 'differs  $path  (cipd)';
+    // A tree CIPD installed: compare the installed instance with the store's.
+    for (final p in packages) {
+      final installed = cipdInstalled(checkout.root, path, p.name);
+      if (installed == null) return 'missing  $path  ${p.name}';
+      final m = File(cipdManifest(p));
+      if (m.existsSync()) {
+        final stored = (jsonDecode(m.readAsStringSync()) as Map)['instance_id'];
+        if (stored != installed.instanceId) return 'differs  $path  ${p.name} ${installed.instanceId} != $stored';
+      }
+    }
+    return null;
+  }
+
+  Future<bool> mirror() async {
+    try {
+      if (kind == DepKind.git) return await _mirrorGit();
+      return await _mirrorCipd();
+    } on DepsError catch (e) {
+      stderr.writeln('riptide deps: mirror $path: ${e.message}');
+      return false;
+    }
+  }
+
+  Future<bool> _mirrorGit() async {
+    if (!Directory(dir).existsSync()) throw DepsError('not on disk');
+    final head = await gitOut(['rev-parse', 'HEAD'], dir);
+    if (inStore) {
+      // Already from the store: make sure the pin is there.
+      final repo = Uri.parse(url!).toFilePath();
+      if (rev != null && !await gitOk(['cat-file', '-e', '$rev^{commit}'], repo)) {
+        throw DepsError('the store repo $repo lacks $rev');
+      }
+      return true;
+    }
+    if (rev != null && await peeled(rev!, dir) != head) throw DepsError('the checkout is at $head, not the pin $rev');
+    final dirty = await gitOut(['status', '--porcelain', '--untracked-files=no'], dir);
+    if ((dirty ?? '').isNotEmpty) throw DepsError('has uncommitted changes; commit them on a riptide branch first');
+    final repo = '$storeGit/$storeName.git';
+    if (!Directory(repo).existsSync()) {
+      await git(['init', '-q', '--bare', repo], storeGit);
+      await git(['config', 'receive.shallowUpdate', 'true'], repo);
+      await git(['config', 'uploadpack.allowReachableSHA1InWant', 'true'], repo);
+      await git(['config', 'uploadpack.allowAnySHA1InWant', 'true'], repo);
+      await git(['config', 'riptide.upstream', url!], repo);
+    }
+    // The pin itself (a commit, or a tag object pointing at one) under refs/pins/, so a fetch by its id works.
+    final pin = rev != null && isSha(rev!) ? rev! : head!;
+    if (!await gitOk(['show-ref', '-q', '--verify', 'refs/pins/$pin'], repo)) {
+      await git(['push', '-q', repo, '$pin:refs/pins/$pin'], dir);
+    }
+    if (!await gitOk(['show-ref', '-q', '--verify', 'refs/heads/upstream'], repo)) {
+      await git(['update-ref', 'refs/heads/upstream', head!], repo);
+      await git(['symbolic-ref', 'HEAD', 'refs/heads/upstream'], repo);
+    }
+    stdout.writeln('  $path -> $storeName.git @ ${head!.substring(0, 12)}');
+    return true;
+  }
+
+  Future<bool> _mirrorCipd() async {
+    for (final p in packages) {
+      final tar = File(cipdArchive(p));
+      if (tar.existsSync() && File(cipdManifest(p)).existsSync()) continue;
+      final installed = cipdInstalled(checkout.root, path, p.name);
+      if (installed == null) throw DepsError('${p.name} is not installed here (no .cipd/pkgs entry)');
+      tar.parent.createSync(recursive: true);
+      final list = File('${tar.path}.files');
+      list.writeAsStringSync('${installed.files.join('\n')}\n');
+      final tmp = '${tar.path}.tmp';
+      final r = await Process.run('tar', ['-cf', tmp, '-C', dir, '-T', list.path]);
+      list.deleteSync();
+      if (r.exitCode != 0) throw DepsError('tar -c: ${r.stderr}');
+      File(tmp).renameSync(tar.path);
+      File(cipdManifest(p)).writeAsStringSync(const JsonEncoder.withIndent('  ').convert({
+        'package': p.name,
+        'version': p.version,
+        'instance_id': installed.instanceId,
+        'files': installed.files,
+      }));
+      stdout.writeln('  $path -> cipd/${p.name}/${safeVersion(p.version)}.tar (${installed.files.length} files)');
+    }
+    return true;
+  }
+}
+
+bool isSha(String s) => RegExp(r'^[0-9a-f]{40}$').hasMatch(s);
+
+String cipdPlatform(String package) {
+  final os = Platform.isMacOS ? 'mac' : Platform.isLinux ? 'linux' : 'windows';
+  final cpu = switch (_hostCpuCached) { 'x64' => 'amd64', 'x86' => '386', final c => c };
+  return package.replaceAll(r'${platform}', '$os-$cpu').replaceAll(r'${os}', os).replaceAll(r'${arch}', cpu);
+}
+
+final String _hostCpuCached = _hostCpu();
+
+String safeVersion(String v) => v.replaceAllMapped(RegExp(r'[^A-Za-z0-9._-]'), (m) => '+${m[0]!.codeUnitAt(0).toRadixString(16)}');
+String cipdArchive(Package p) => '$storeCipd/${p.name}/${safeVersion(p.version)}.tar';
+String cipdManifest(Package p) => '$storeCipd/${p.name}/${safeVersion(p.version)}.json';
+
+class Installed {
+  Installed(this.instanceId, this.files);
+  final String instanceId;
+  final List<String> files;
+}
+
+// What CIPD installed for <package> at <subdir>: the instance and its file list, from <root>/.cipd/pkgs.
+Installed? cipdInstalled(String root, String subdir, String package) {
+  final pkgs = Directory('$root/.cipd/pkgs');
+  if (!pkgs.existsSync()) return null;
+  for (final d in pkgs.listSync().whereType<Directory>()) {
+    final desc = File('${d.path}/description.json');
+    if (!desc.existsSync()) continue;
+    final m = jsonDecode(desc.readAsStringSync()) as Map;
+    if (m['subdir'] != subdir || m['package_name'] != package) continue;
+    final current = Link('${d.path}/_current');
+    final instance = current.existsSync() ? current.targetSync() : File('${d.path}/_current').readAsStringSync().trim();
+    final manifest = File('${d.path}/$instance/.cipdpkg/manifest.json');
+    if (!manifest.existsSync()) return null;
+    final files = [
+      for (final f in ((jsonDecode(manifest.readAsStringSync()) as Map)['files'] as List)) (f as Map)['name'] as String,
+    ];
+    return Installed(instance, files);
+  }
+  return null;
+}
+
+class StoreIndex {
+  StoreIndex(this.byUrl);
+  final Map<String, String> byUrl;
+
+  static String get path => '$storeGit/INDEX.tsv';
+
+  static StoreIndex load() {
+    final m = <String, String>{};
+    final f = File(path);
+    if (f.existsSync()) {
+      for (final line in f.readAsLinesSync()) {
+        final parts = line.split('\t');
+        if (parts.length == 2 && !line.startsWith('#')) m[parts[1]] = parts[0];
+      }
+    }
+    // Repos made before the index (the first eleven): read their recorded upstream, if any.
+    for (final d in Directory(storeGit).listSync().whereType<Directory>()) {
+      if (!d.path.endsWith('.git')) continue;
+      final name = d.path.split('/').last.replaceAll(RegExp(r'\.git$'), '');
+      if (m.containsValue(name)) continue;
+      final r = Process.runSync('git', ['config', 'riptide.upstream'], workingDirectory: d.path);
+      if (r.exitCode == 0) m[(r.stdout as String).trim()] = name;
+    }
+    return StoreIndex(m);
+  }
+
+  String nameFor(String url) {
+    final existing = byUrl[url];
+    if (existing != null) return existing;
+    final parts = Uri.parse(url).pathSegments.where((s) => s.isNotEmpty).toList();
+    String clean(String s) => s.replaceAll(RegExp(r'\.git$'), '').replaceAll(RegExp(r'\.dart$'), '');
+    final taken = byUrl.values.toSet()
+      ..addAll(Directory(storeGit).listSync().map((e) => e.path.split('/').last.replaceAll(RegExp(r'\.git$'), '')));
+    var name = clean(parts.last);
+    for (var i = parts.length - 2; taken.contains(name) && i >= 0; i--) {
+      name = '${clean(parts[i])}-$name';
+    }
+    byUrl[url] = name;
+    return name;
+  }
+
+  void save() {
+    final lines = ['# name\tupstream url (riptide deps mirror)', for (final e in byUrl.entries) '${e.value}\t${e.key}'];
+    File(path).writeAsStringSync('${lines.join('\n')}\n');
+  }
+}
+
+class Hook {
+  Hook({required this.name, required this.action, required this.condition, required this.cwd, required this.vars});
+  final String name;
+  final List<String> action;
+  final String? condition;
+  final String cwd;
+  final Map<String, Object?> vars;
+}
+
+class GnArgsFile {
+  GnArgsFile(this.path, this.names, this.vars);
+  final String path;
+  final List<String> names;
+  final Map<String, Object?> vars;
+
+  void write(String root) {
+    final b = StringBuffer("# Generated from 'DEPS'\n");
+    for (final n in names) {
+      final v = vars[n];
+      final value = v is bool ? (v ? 'true' : 'false') : v is String && isConditionLike(v)
+          ? (evalCondition(v, vars) ? 'true' : 'false')
+          : '"$v"';
+      b.writeln('$n = $value');
+    }
+    final f = File('$root/$path');
+    if (f.existsSync() && f.readAsStringSync() == b.toString()) return;
+    if (opts.dryRun) return;
+    f.parent.createSync(recursive: true);
+    f.writeAsStringSync(b.toString());
+  }
+}
+
+bool isConditionLike(String s) => RegExp(r'==|!=|\band\b|\bor\b|\bnot\b').hasMatch(s);
+
+// --- git -----------------------------------------------------------------------------------------------------------
+
+Future<void> git(List<String> args, String dir) async {
+  final r = await Process.run('git', args, workingDirectory: dir);
+  if (r.exitCode != 0) throw DepsError('git ${args.join(' ')} (in $dir): ${(r.stderr as String).trim()}');
+}
+
+Future<String?> gitOut(List<String> args, String dir, {bool allowFail = false}) async {
+  final r = await Process.run('git', args, workingDirectory: dir);
+  if (r.exitCode != 0) {
+    if (allowFail) return null;
+    throw DepsError('git ${args.join(' ')} (in $dir): ${(r.stderr as String).trim()}');
+  }
+  return (r.stdout as String).trim();
+}
+
+Future<bool> gitOk(List<String> args, String dir) async =>
+    (await Process.run('git', args, workingDirectory: dir)).exitCode == 0;
+
+Future<List<R>> pool<T, R>(List<T> items, int jobs, Future<R> Function(T) work) async {
+  final results = List<R?>.filled(items.length, null);
+  var next = 0;
+  Future<void> worker() async {
+    while (next < items.length) {
+      final i = next++;
+      results[i] = await work(items[i]);
+    }
+  }
+
+  await Future.wait([for (var i = 0; i < jobs; i++) worker()]);
+  return results.cast<R>();
+}
+
+// --- the DEPS language: a small literal-Python reader --------------------------------------------------------------
+
+class Token {
+  Token(this.kind, this.text, this.start, this.end, [this.value]);
+  final String kind; // str, name, num, op, eof
+  final String text;
+  final int start;
+  final int end;
+  final Object? value;
+}
+
+List<Token> tokenize(String src, String where) {
+  final tokens = <Token>[];
+  var i = 0;
+  while (i < src.length) {
+    final c = src[i];
+    if (c == '#') {
+      while (i < src.length && src[i] != '\n') {
+        i++;
+      }
+      continue;
+    }
+    if (c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\\') {
+      i++;
+      continue;
+    }
+    if (c == '"' || c == "'") {
+      final start = i;
+      final triple = src.startsWith(c * 3, i);
+      final quote = triple ? c * 3 : c;
+      i += quote.length;
+      final b = StringBuffer();
+      while (true) {
+        if (i >= src.length) throw DepsError('$where: unterminated string at $start');
+        if (src.startsWith(quote, i)) {
+          i += quote.length;
+          break;
+        }
+        final ch = src[i];
+        if (ch == '\\' && i + 1 < src.length) {
+          final n = src[i + 1];
+          b.write(switch (n) { 'n' => '\n', 't' => '\t', '\\' => '\\', "'" => "'", '"' => '"', '\n' => '', _ => '\\$n' });
+          i += 2;
+          continue;
+        }
+        b.write(ch);
+        i++;
+      }
+      tokens.add(Token('str', src.substring(start, i), start, i, b.toString()));
+      continue;
+    }
+    if (RegExp(r'[A-Za-z_]').hasMatch(c)) {
+      final start = i;
+      while (i < src.length && RegExp(r'[A-Za-z0-9_]').hasMatch(src[i])) {
+        i++;
+      }
+      tokens.add(Token('name', src.substring(start, i), start, i));
+      continue;
+    }
+    if (RegExp(r'[0-9]').hasMatch(c)) {
+      final start = i;
+      while (i < src.length && RegExp(r'[0-9.]').hasMatch(src[i])) {
+        i++;
+      }
+      tokens.add(Token('num', src.substring(start, i), start, i, num.parse(src.substring(start, i))));
+      continue;
+    }
+    for (final op in ['==', '!=', '{', '}', '[', ']', '(', ')', ':', ',', '+', '=', '<', '>']) {
+      if (src.startsWith(op, i)) {
+        tokens.add(Token('op', op, i, i + op.length));
+        i += op.length;
+        break;
+      }
+    }
+    if (tokens.isEmpty || tokens.last.end != i) {
+      throw DepsError('$where: unexpected "${src[i]}" at offset $i');
+    }
+  }
+  tokens.add(Token('eof', '', src.length, src.length));
+  return tokens;
+}
+
+sealed class Node {
+  Node(this.start, this.end);
+  final int start;
+  final int end;
+}
+
+class StrNode extends Node {
+  StrNode(super.start, super.end, this.value);
+  final String value;
+}
+
+class LitNode extends Node {
+  LitNode(super.start, super.end, this.value);
+  final Object? value;
+}
+
+class NameNode extends Node {
+  NameNode(super.start, super.end, this.name);
+  final String name;
+}
+
+class ListNode extends Node {
+  ListNode(super.start, super.end, this.items);
+  final List<Node> items;
+}
+
+class DictNode extends Node {
+  DictNode(super.start, super.end, this.entries);
+  final List<(Node, Node)> entries;
+}
+
+class CallNode extends Node {
+  CallNode(super.start, super.end, this.name, this.args);
+  final String name;
+  final List<Node> args;
+}
+
+class AddNode extends Node {
+  AddNode(super.start, super.end, this.left, this.right);
+  final Node left;
+  final Node right;
+}
+
+class Parser {
+  Parser(this.tokens, this.where);
+  final List<Token> tokens;
+  final String where;
+  var pos = 0;
+
+  Token get peek => tokens[pos];
+  Token take() => tokens[pos++];
+
+  Token expect(String text) {
+    final t = take();
+    if (t.text != text) throw DepsError('$where: expected "$text" at offset ${t.start}, found "${t.text}"');
+    return t;
+  }
+
+  Map<String, Node> module() {
+    final out = <String, Node>{};
+    while (peek.kind != 'eof') {
+      final name = take();
+      if (name.kind != 'name') throw DepsError('$where: expected a name at offset ${name.start}');
+      expect('=');
+      out[name.text] = expr();
+    }
+    return out;
+  }
+
+  Node expr() {
+    var left = atom();
+    while (peek.text == '+' || peek.kind == 'str' && left is StrNode) {
+      if (peek.text == '+') take();
+      final right = atom();
+      left = AddNode(left.start, right.end, left, right);
+    }
+    return left;
+  }
+
+  Node atom() {
+    final t = take();
+    switch (t.kind) {
+      case 'str':
+        return StrNode(t.start, t.end, t.value as String);
+      case 'num':
+        return LitNode(t.start, t.end, t.value);
+      case 'name':
+        if (t.text == 'True') return LitNode(t.start, t.end, true);
+        if (t.text == 'False') return LitNode(t.start, t.end, false);
+        if (t.text == 'None') return LitNode(t.start, t.end, null);
+        if (peek.text == '(') {
+          take();
+          final args = <Node>[];
+          while (peek.text != ')') {
+            args.add(expr());
+            if (peek.text == ',') take();
+          }
+          final close = expect(')');
+          return CallNode(t.start, close.end, t.text, args);
+        }
+        return NameNode(t.start, t.end, t.text);
+      case 'op':
+        if (t.text == '(') {
+          final e = expr();
+          expect(')');
+          return e;
+        }
+        if (t.text == '[') {
+          final items = <Node>[];
+          while (peek.text != ']') {
+            items.add(expr());
+            if (peek.text == ',') take();
+          }
+          final close = expect(']');
+          return ListNode(t.start, close.end, items);
+        }
+        if (t.text == '{') {
+          final entries = <(Node, Node)>[];
+          while (peek.text != '}') {
+            final k = expr();
+            expect(':');
+            final v = expr();
+            entries.add((k, v));
+            if (peek.text == ',') take();
+          }
+          final close = expect('}');
+          return DictNode(t.start, close.end, entries);
+        }
+    }
+    throw DepsError('$where: unexpected "${t.text}" at offset ${t.start}');
+  }
+}
+
+class DepEntry {
+  DepEntry(this.value, this.node);
+  final Object? value;
+  final Node node; // the value's node, for --rewrite
+}
+
+class DepsFile {
+  DepsFile(this.path, this.source, this.module);
+
+  final String path;
+  final String source;
+  final Map<String, Node> module;
+  Map<String, Object?> vars = {};
+  final Map<String, Object?> env = {};
+
+  static DepsFile parse(String path, String source) =>
+      DepsFile(path, source, Parser(tokenize(source, path), path).module());
+
+  // Evaluates every top-level assignment. vars first (custom_vars override, built-ins underneath), so Var() works
+  // anywhere.
+  Map<String, Object?> evaluateTop(Map<String, Object?> builtins, Map<String, Object?> customVars) {
+    vars = {...builtins};
+    final varsNode = module['vars'];
+    if (varsNode != null) vars.addAll((eval(varsNode) as Map).cast<String, Object?>());
+    vars.addAll(customVars);
+    for (final e in module.entries) {
+      env[e.key] = e.key == 'vars' ? vars : eval(e.value);
+    }
+    return env;
+  }
+
+  Object? eval(Node n) {
+    switch (n) {
+      case StrNode(:final value):
+        return value;
+      case LitNode(:final value):
+        return value;
+      case NameNode(:final name):
+        throw DepsError('$path: unknown name $name');
+      case ListNode(:final items):
+        return [for (final i in items) eval(i)];
+      case DictNode(:final entries):
+        return {for (final (k, v) in entries) eval(k): eval(v)};
+      case AddNode(:final left, :final right):
+        final l = eval(left), r = eval(right);
+        if (l is String && r is String) return l + r;
+        if (l is List && r is List) return [...l, ...r];
+        throw DepsError('$path: can\'t add ${l.runtimeType} and ${r.runtimeType}');
+      case CallNode(:final name, :final args):
+        if (name == 'Var') {
+          final v = eval(args.single) as String;
+          if (!vars.containsKey(v)) throw DepsError('$path: Var($v) is not defined');
+          // gclient: Var('x') is the placeholder '{x}', filled in when the string is formatted. Keeping the
+          // placeholder means '{{' escapes in the same string survive exactly as in gclient.
+          return '{$v}';
+        }
+        if (name == 'Str') return eval(args.single) as String;
+        throw DepsError('$path: unknown function $name()');
+    }
+  }
+
+  // gclient's str.format(**vars): {name} -> the var's value (Python's str() of it), {{ and }} -> { and }.
+  String format(String s, Map<String, Object?> vars) {
+    final b = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      final c = s[i];
+      if (c == '{' && i + 1 < s.length && s[i + 1] == '{') {
+        b.write('{');
+        i++;
+      } else if (c == '}' && i + 1 < s.length && s[i + 1] == '}') {
+        b.write('}');
+        i++;
+      } else if (c == '{') {
+        final close = s.indexOf('}', i);
+        if (close < 0) throw DepsError('$path: unbalanced { in "$s"');
+        final name = s.substring(i + 1, close);
+        if (!vars.containsKey(name)) throw DepsError('$path: {$name} is not a var (in "$s")');
+        final v = vars[name];
+        b.write(v is bool ? (v ? 'True' : 'False') : v is String ? format(v, vars) : '$v');
+        i = close;
+      } else {
+        b.write(c);
+      }
+    }
+    return b.toString();
+  }
+
+  // The deps dict (or deps_os[os]) with each value's node kept for rewriting.
+  Map<Object?, DepEntry> depsEntries(String name, [String? os]) {
+    var node = module[name];
+    if (node == null) return {};
+    if (os != null) {
+      node = (node as DictNode).entries.firstWhere((e) => eval(e.$1) == os).$2;
+    }
+    return {for (final (k, v) in (node as DictNode).entries) eval(k): DepEntry(eval(v), v)};
+  }
+
+  // Points each git dep at its store repo: the URL becomes Var('riptide_deps_git') + '/<name>.git@<rev>', with the
+  // revision kept as written (a Var stays a Var). Adds the riptide_deps_git var when missing.
+  void rewriteToStore(List<Dep> deps) {
+    if (deps.isEmpty) return;
+    final edits = <(int, int, String)>[];
+    for (final d in deps) {
+      final node = d.entry.node;
+      final Node urlNode;
+      if (node is DictNode) {
+        urlNode = node.entries.firstWhere((e) => eval(e.$1) == 'url').$2;
+      } else {
+        urlNode = node;
+      }
+      edits.add((urlNode.start, urlNode.end, "Var('riptide_deps_git') + '/${d.storeName}.git' + '@' + ${revExpr(urlNode)}"));
+    }
+    var out = source;
+    edits.sort((a, b) => b.$1.compareTo(a.$1));
+    for (final (s, e, text) in edits) {
+      out = out.replaceRange(s, e, text);
+    }
+    if (!vars.containsKey('riptide_deps_git') || !source.contains("'riptide_deps_git'")) {
+      final varsNode = module['vars'] as DictNode;
+      final insertAt = out.indexOf('{', varsNode.start) + 1;
+      out = out.replaceRange(insertAt, insertAt,
+          "\n  # riptide deps: every git dependency comes from the local store (RiptideCode/git/riptide/deps).\n"
+          "  'riptide_deps_git': 'file://$storeGit',\n");
+    }
+    File(path).writeAsStringSync(out);
+    stdout.writeln('riptide deps: rewrote ${deps.length} URLs in $path');
+  }
+
+  // The revision part of a URL expression, as source text: the expression after the last '@' piece.
+  String revExpr(Node urlNode) {
+    // Flatten a + b + c.
+    final parts = <Node>[];
+    void flat(Node n) {
+      if (n is AddNode) {
+        flat(n.left);
+        flat(n.right);
+      } else {
+        parts.add(n);
+      }
+    }
+
+    flat(urlNode);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      final p = parts[i];
+      if (p is StrNode && p.value.contains('@')) {
+        final after = p.value.substring(p.value.lastIndexOf('@') + 1);
+        final rest = parts.sublist(i + 1).map((n) => source.substring(n.start, n.end));
+        // '{x}@{rev}' format strings (vulkan-deps): keep the placeholder as a format string.
+        return [if (after.isNotEmpty) pyLiteral(after), ...rest].join(' + ');
+      }
+    }
+    throw DepsError('$path: no @revision in ${source.substring(urlNode.start, urlNode.end)}');
+  }
+}
+
+String pyLiteral(String s) => "'${s.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'";
+
+// --- conditions ----------------------------------------------------------------------------------------------------
+
+bool evalCondition(String condition, Map<String, Object?> vars) {
+  final c = _Cond(tokenize(condition, 'condition "$condition"'), vars, condition);
+  final v = c.or();
+  if (c.peek.kind != 'eof') throw DepsError('condition "$condition": trailing "${c.peek.text}"');
+  return _truthy(v, vars);
+}
+
+bool _truthy(Object? v, Map<String, Object?> vars) {
+  if (v is bool) return v;
+  if (v is String) return isConditionLike(v) ? evalCondition(v, vars) : v.isNotEmpty;
+  return v != null;
+}
+
+class _Cond {
+  _Cond(this.tokens, this.vars, this.text);
+  final List<Token> tokens;
+  final Map<String, Object?> vars;
+  final String text;
+  var pos = 0;
+  Token get peek => tokens[pos];
+
+  Object? or() {
+    var v = and();
+    while (peek.text == 'or') {
+      pos++;
+      final r = and();
+      v = _truthy(v, vars) || _truthy(r, vars);
+    }
+    return v;
+  }
+
+  Object? and() {
+    var v = not();
+    while (peek.text == 'and') {
+      pos++;
+      final r = not();
+      v = _truthy(v, vars) && _truthy(r, vars);
+    }
+    return v;
+  }
+
+  Object? not() {
+    if (peek.text == 'not') {
+      pos++;
+      return !_truthy(not(), vars);
+    }
+    return compare();
+  }
+
+  Object? compare() {
+    final l = atom(inCompare: peek.kind == 'name' && (tokens[pos + 1].text == '==' || tokens[pos + 1].text == '!='));
+    if (peek.text == '==' || peek.text == '!=') {
+      final op = tokens[pos++].text;
+      final r = atom(inCompare: true);
+      final eq = '$l' == '$r';
+      return op == '==' ? eq : !eq;
+    }
+    return l;
+  }
+
+  Object? atom({bool inCompare = false}) {
+    final t = tokens[pos++];
+    if (t.kind == 'str') return t.value;
+    if (t.text == '(') {
+      final v = or();
+      if (tokens[pos++].text != ')') throw DepsError('condition "$text": missing )');
+      return v;
+    }
+    if (t.kind == 'name') {
+      if (t.text == 'True') return true;
+      if (t.text == 'False') return false;
+      if (vars.containsKey(t.text)) {
+        final v = vars[t.text];
+        // A string var used as a value in a comparison is its text; on its own it is a condition.
+        if (v is String && !inCompare) return isConditionLike(v) ? evalCondition(v, vars) : v;
+        return v;
+      }
+      // gclient compares an unknown bare name as its own text (host_os == linux).
+      if (inCompare) return t.text;
+      throw DepsError('condition "$text": unknown name ${t.text}');
+    }
+    throw DepsError('condition "$text": unexpected "${t.text}"');
+  }
+}
+
+// The commit a revision names in <dir> (a tag object peels to its commit), or null when <dir> doesn't have it.
+Future<String?> peeled(String rev, String dir) =>
+    gitOut(['rev-parse', '--verify', '-q', '$rev^{commit}'], dir, allowFail: true);

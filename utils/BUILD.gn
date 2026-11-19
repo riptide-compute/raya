@@ -95,5 +95,5 @@ aot_compile_using_prebuilt_sdk("bootstrap_gen_kernel.exe") {
 # Does not write to the file if the content is unchanged.
 generated_file("git_version") {
   outputs = [ "$target_gen_dir/git_version" ]
-  contents = exec_script("../tools/make_version.py", [], "trim string")
+  contents = exec_script("../tools/make_version.ray", [], "trim string")
 }
