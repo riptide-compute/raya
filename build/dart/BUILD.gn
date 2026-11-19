@@ -4,6 +4,6 @@
 
 if (current_toolchain == default_toolchain) {
   pool("dart_action_pool") {
-    depth = exec_script("num_cpus.py", [], "value")
+    depth = exec_script("num_cpus.ray", [], "value")
   }
 }

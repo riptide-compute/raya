@@ -1,0 +1,14 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Lists the .cpp and .h files in a directory, sorted (GN exec_script). Replaces list_sources.py.
+
+import 'raya:io';
+
+void main(List<String> args) {
+  final names = Directory(args.first).listSync().map((e) => e.path.split('/').last).toList()..sort();
+  for (final name in names) {
+    if (name.endsWith('.cpp') || name.endsWith('.h')) stdout.writeln(name);
+  }
+}

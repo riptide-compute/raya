@@ -409,13 +409,12 @@ shared_library("dart_jit_library") {
 
 action("generate_version_cc_file") {
   inputs = [
-    "../tools/utils.py",
     "../tools/VERSION",
     "vm/version_in.cc",
   ]
 
   # This list must be kept in sync with the VM_SNAPSHOT_FILES in
-  # tools/make_version.py.
+  # tools/make_version.ray.
   inputs += [
     "vm/app_snapshot.cc",
     "vm/app_snapshot.h",
@@ -437,7 +436,7 @@ action("generate_version_cc_file") {
   output = "$target_gen_dir/version.cc"
   outputs = [ output ]
 
-  script = "../tools/make_version.py"
+  script = "../tools/make_version.ray"
   args = [
     "--quiet",
     "--output",

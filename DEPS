@@ -24,6 +24,9 @@ allowed_hosts = [
 ]
 
 vars = {
+  # riptide deps: every git dependency comes from the local store (RiptideCode/git/riptide/deps).
+  'riptide_deps_git': 'file:///Volumes/RiptideCode/git/riptide/deps',
+
   # The dart_root is the root of our sdk checkout. This is normally
   # simply sdk, but if using special gclient specs it can be different.
   "dart_root": "sdk",
@@ -177,8 +180,7 @@ gclient_gn_args = [
 deps = {
   # Stuff needed for GN build.
   Var("dart_root") + "/buildtools/clang_format/script":
-    Var("chromium_git") + "/chromium/llvm-project/cfe/tools/clang-format.git" +
-    "@" + Var("clang_format_scripts_rev"),
+    Var('riptide_deps_git') + '/clang-format.git' + '@' + Var("clang_format_scripts_rev"),
 
   Var("dart_root") + "/benchmarks-internal": {
     "url": Var("dart_internal_git") + "/benchmarks-internal.git" +
@@ -249,31 +251,26 @@ deps = {
       "dep_type": "cipd",
   },
   Var("dart_root") + "/third_party/markupsafe":
-      Var("chromium_git") + "/chromium/src/third_party/markupsafe.git" +
-      "@" + Var("markupsafe_rev"),
+      Var('riptide_deps_git') + '/markupsafe.git' + '@' + Var("markupsafe_rev"),
   Var("dart_root") + "/third_party/zlib":
-      Var("chromium_git") + "/chromium/src/third_party/zlib.git" +
-      "@" + Var("zlib_rev"),
+      Var('riptide_deps_git') + '/zlib.git' + '@' + Var("zlib_rev"),
   Var("dart_root") + "/third_party/cpu_features/src":
-      Var("chromium_git") + "/external/github.com/google/cpu_features.git" +
-      "@" + Var("cpu_features_rev"),
+      Var('riptide_deps_git') + '/cpu_features.git' + '@' + Var("cpu_features_rev"),
 
   Var("dart_root") + "/third_party/libcxx":
-      Var("llvm_git") + "/llvm-project/libcxx" + "@" + Var("libcxx_rev"),
+      Var('riptide_deps_git') + '/libcxx.git' + '@' + Var("libcxx_rev"),
 
   Var("dart_root") + "/third_party/libcxxabi":
-      Var("llvm_git") + "/llvm-project/libcxxabi" + "@" + Var("libcxxabi_rev"),
+      Var('riptide_deps_git') + '/libcxxabi.git' + '@' + Var("libcxxabi_rev"),
 
   Var("dart_root") + "/third_party/libc":
-      Var("llvm_git") + "/llvm-project/libc" + "@" + Var("libc_rev"),
+      Var('riptide_deps_git') + '/libc.git' + '@' + Var("libc_rev"),
 
   Var("dart_root") + "/third_party/boringssl/src":
-      "https://boringssl.googlesource.com/boringssl.git" +
-      "@" + Var("boringssl_rev"),
+      Var('riptide_deps_git') + '/boringssl.git' + '@' + Var("boringssl_rev"),
 
   Var("dart_root") + "/third_party/binaryen/src" :
-      Var("chromium_git") + "/external/github.com/WebAssembly/binaryen.git" +
-      "@" + Var("binaryen_rev"),
+      Var('riptide_deps_git') + '/binaryen.git' + '@' + Var("binaryen_rev"),
 
   Var("dart_root") + "/third_party/gsutil": {
       "packages": [{
@@ -284,8 +281,7 @@ deps = {
   },
 
   Var("dart_root") + "/third_party/emsdk":
-      Var("dart_git") + "external/github.com/emscripten-core/emsdk.git" +
-      "@" + Var("emsdk_rev"),
+      Var('riptide_deps_git') + '/emsdk.git' + '@' + Var("emsdk_rev"),
 
   Var("dart_root") + "/third_party/flutter": {
       "url": Var("dart_git") + "external/github.com/flutter/flutter.git" +
@@ -294,27 +290,22 @@ deps = {
   },
 
   Var("dart_root") + "/third_party/jinja2":
-      Var("chromium_git") + "/chromium/src/third_party/jinja2.git" +
-      "@" + Var("jinja2_rev"),
+      Var('riptide_deps_git') + '/jinja2.git' + '@' + Var("jinja2_rev"),
 
   Var("dart_root") + "/third_party/perfetto/src":
-      Var("chromium_git") + "/external/github.com/google/perfetto" +
-      "@" + Var("perfetto_rev"),
+      Var('riptide_deps_git') + '/perfetto.git' + '@' + Var("perfetto_rev"),
 
   Var("dart_root") + "/third_party/ply":
-      Var("chromium_git") + "/chromium/src/third_party/ply.git" +
-      "@" + Var("ply_rev"),
+      Var('riptide_deps_git') + '/ply.git' + '@' + Var("ply_rev"),
 
   Var("dart_root") + "/third_party/icu":
-      Var("chromium_git") + "/chromium/deps/icu.git" +
-      "@" + Var("icu_rev"),
+      Var('riptide_deps_git') + '/icu.git' + '@' + Var("icu_rev"),
 
   Var("dart_root") + "/third_party/WebCore":
-      Var("dart_git") + "webcore.git" + "@" + Var("WebCore_rev"),
+      Var('riptide_deps_git') + '/webcore.git' + '@' + Var("WebCore_rev"),
 
   Var("dart_root") + "/third_party/mdn/browser-compat-data/src":
-      Var('chromium_git') + '/external/github.com/mdn/browser-compat-data' +
-      "@" + Var("browser-compat-data_tag"),
+      Var('riptide_deps_git') + '/browser-compat-data.git' + '@' + Var("browser-compat-data_tag"),
 
   Var("dart_root") + "/third_party/flute": {
     "url": Var("dart_git") + "flute.git" + "@" + Var("flute_rev"),
@@ -616,28 +607,44 @@ deps_os = {
 }
 
 hooks = [
+  # Raya: the Mac and Linux hooks run on Raya (tools/raya_hooks.ray, tools/generate_package_config.ray), not python3.
+  {
+    # Install the bootstrap Raya SDK (tools/sdks/dart-sdk) the other hooks and the build run on.
+    'name': 'Install the Raya bootstrap',
+    'pattern': '.',
+    'action': [Var("dart_root") + '/tool/raya_bootstrap.sh'],
+  },
   {
     # Generate the .dart_tool/package_confg.json file.
     'name': 'Generate .dart_tool/package_confg.json',
     'pattern': '.',
-    'action': ['python3', Var("dart_root") + '/tools/generate_package_config.py'],
+    'action': [Var("dart_root") + '/tools/sdks/dart-sdk/bin/raya',
+               '--packages=' + Var("dart_root") + '/tools/empty_package_config.json',
+               Var("dart_root") + '/tools/generate_package_config.ray'],
   },
   {
     # Generate the sdk/version file.
     'name': 'Generate sdk/version',
     'pattern': '.',
-    'action': ['python3', Var("dart_root") + '/tools/generate_sdk_version_file.py'],
+    'action': [Var("dart_root") + '/tools/sdks/dart-sdk/bin/raya',
+               '--packages=' + Var("dart_root") + '/tools/empty_package_config.json',
+               Var("dart_root") + '/tools/raya_hooks.ray', 'sdk-version'],
   },
   {
     # Generate large tests.
     'name': 'Generate large tests',
     'pattern': '.',
-    'action': ['python3', Var("dart_root") + '/tools/generate_large_tests.py'],
+    'action': [Var("dart_root") + '/tools/sdks/dart-sdk/bin/raya',
+               '--packages=' + Var("dart_root") + '/tools/empty_package_config.json',
+               Var("dart_root") + '/tools/raya_hooks.ray', 'large-tests'],
   },
   {
     'name': 'buildtools',
     'pattern': '.',
-    'action': ['python3', Var("dart_root") + '/tools/buildtools/update.py'],
+    'action': [Var("dart_root") + '/tools/sdks/dart-sdk/bin/raya',
+               '--packages=' + Var("dart_root") + '/tools/empty_package_config.json',
+               Var("dart_root") + '/tools/raya_hooks.ray', 'buildtools-links'],
+    'condition': 'host_os != "win"',
   },
   {
     # Update the Windows toolchain if necessary.

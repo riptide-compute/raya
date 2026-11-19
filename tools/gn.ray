@@ -1,0 +1,686 @@
+// Copyright 2016 The Dart project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// Raya: tools/gn.py in Raya. Runs `gn gen` for each configuration the flags pick (modes x archs x oses x
+// sanitizers), with the same flags, args and out directories as the Python script it replaces:
+//
+//   raya tools/gn.ray -m release -a arm64 [--no-rbe] [--gn-args=...] [--test] ...
+//
+// exec_script() and action() scripts run under tools/riptide-script: .ray scripts on Raya, others on python3.
+
+import 'raya:async';
+import 'raya:io';
+
+final String dartRoot = File.fromUri(Platform.script).parent.parent.absolute.path;
+final String hostOs = guessOs();
+final List<String> hostArchitectures = getHostArchitectures();
+String get hostArch => hostArchitectures.first;
+
+const archFamily = {
+  'ia32': 'ia32',
+  'x64': 'ia32',
+  'arm': 'arm',
+  'arm64': 'arm',
+  'arm_x64': 'arm',
+  'arm_arm64': 'arm',
+  'simarm': 'ia32',
+  'simarm64': 'ia32',
+  'simarm_x64': 'ia32',
+  'simarm_arm64': 'arm',
+  'x64c': 'ia32',
+  'arm64c': 'arm',
+  'simarm64c': 'ia32',
+  'simriscv32': 'ia32',
+  'simriscv64': 'ia32',
+  'simx64': 'arm',
+  'simx64c': 'arm',
+  'riscv32': 'riscv',
+  'riscv64': 'riscv',
+};
+
+const buildModes = {'debug': 'Debug', 'release': 'Release', 'product': 'Product'};
+const buildSanitizers = {
+  'none': '',
+  'asan': 'ASAN',
+  'hwasan': 'HWASAN',
+  'lsan': 'LSAN',
+  'msan': 'MSAN',
+  'tsan': 'TSAN',
+  'ubsan': 'UBSAN',
+};
+const buildRoot = {'win32': 'out', 'linux': 'out', 'freebsd': 'out', 'macos': 'xcodebuild'};
+
+// Environment variables for default settings.
+const dartUseToolchain = 'DART_USE_TOOLCHAIN'; // Instead of --toolchain-prefix.
+const dartUseSysroot = 'DART_USE_SYSROOT'; // Instead of --target-sysroot.
+const dartUseCrashpad = 'DART_USE_CRASHPAD'; // Instead of --use-crashpad.
+const dartGnArgs = 'DART_GN_ARGS';
+
+Map<String, String> get env => Platform.environment;
+
+// --- the host (utils.py) -------------------------------------------------------------------------------------------
+
+String guessOs() {
+  if (Platform.isLinux) return 'linux';
+  if (Platform.isMacOS) return 'macos';
+  if (Platform.isWindows) return 'win32';
+  return Platform.operatingSystem;
+}
+
+bool isRosetta() {
+  if (!Platform.isMacOS) return false;
+  final r = Process.runSync('sysctl', ['-in', 'sysctl.proc_translated']);
+  return '${r.stdout}${r.stderr}'.trim() == '1';
+}
+
+// The architectures that can run on this machine.
+List<String> getHostArchitectures() {
+  final m = (Process.runSync('uname', ['-m']).stdout as String).trim();
+  if (Platform.isMacOS) {
+    if (m == 'arm64' || isRosetta()) return ['arm64', 'x64']; // ARM64 Macs also run x64.
+    if (m == 'x86_64') return ['x64']; // x64 Macs no longer run ia32.
+  }
+  if (['aarch64', 'arm64', 'arm64e', 'ARM64'].contains(m)) return ['arm64'];
+  if (['armv7l', 'armv8l'].contains(m)) return ['arm'];
+  if (['i386', 'i686', 'ia32', 'x86'].contains(m)) return ['x86', 'ia32'];
+  if (['x64', 'x86-64', 'x86_64', 'amd64', 'AMD64'].contains(m)) return ['x64', 'x86', 'ia32'];
+  if (m == 'riscv64') return ['riscv64'];
+  throw StateError('Failed to determine host architectures for $m ${Platform.operatingSystem}');
+}
+
+bool isCrossBuild(String? targetOs, String arch) {
+  if (targetOs != null && targetOs != 'host' && targetOs != guessOs()) return true;
+  if (arch.startsWith('sim')) return false;
+  if (arch.endsWith('c')) arch = arch.substring(0, arch.length - 1); // The 'compressed' suffix.
+  return !hostArchitectures.contains(arch);
+}
+
+String _title(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1).toLowerCase();
+
+String getBuildConf(String mode, String arch, String? confOs, String? sanitizer) {
+  final sanitizerName = buildSanitizers[sanitizer ?? 'none']!;
+  if (confOs != null && confOs != guessOs() && confOs != 'host') {
+    var osFragment = confOs.split('_').map(_title).join('_');
+    if (confOs == 'ios_simulator') osFragment = 'IosSim';
+    if (confOs == 'watchos_simulator') osFragment = 'WatchosSim';
+    return '${buildModes[mode]}$osFragment$sanitizerName${arch.toUpperCase()}';
+  }
+  // A cross build when the host and target architectures differ.
+  final crossBuild = isCrossBuild(confOs, arch) ? 'X' : '';
+  return '${buildModes[mode]}$sanitizerName$crossBuild${arch.toUpperCase()}';
+}
+
+String getOutDir(String mode, String arch, String targetOs, String sanitizer) =>
+    '${buildRoot[hostOs]}/${getBuildConf(mode, arch, targetOs, sanitizer)}';
+
+// --- flags ---------------------------------------------------------------------------------------------------------
+
+class Options {
+  String arch = '';
+  String mode = 'debug';
+  String os = 'host';
+  String sanitizer = 'none';
+  late bool rbe;
+  String? rbeExpensiveExecStrategy;
+  bool? verifySdkHash;
+  bool? gitVersion;
+  bool clang = true;
+  bool useCrashpad = false;
+  bool useQemu = false;
+  bool excludeKernelService = false;
+  String armFloatAbi = '';
+  bool codeCoverage = false;
+  bool dartDynamicModules = false;
+  String? debugOptLevel;
+  List<String>? gnArgs;
+  String? toolchainPrefix;
+  late bool ide;
+  bool exportCompileCommands = false;
+  String? targetSysroot;
+  String? codesigningIdentity;
+  bool includeExperimentalVmService = false;
+  bool verbose = false;
+  bool test = false;
+
+  late List<String> modes;
+  late List<String> archs;
+  late List<String> oses;
+  late List<String> sanitizers;
+}
+
+class UsageException implements Exception {
+  UsageException(this.message);
+  final String message;
+}
+
+typedef _Flag = ({List<String> names, bool takesValue, void Function(Options, String?) apply});
+
+_Flag _bool(List<String> names, void Function(Options) set) =>
+    (names: names, takesValue: false, apply: (o, _) => set(o));
+_Flag _value(List<String> names, void Function(Options, String) set) =>
+    (names: names, takesValue: true, apply: (o, v) => set(o, v!));
+
+final List<_Flag> _flags = [
+  _value(['-a', '--arch'], (o, v) => o.arch = v),
+  _value(['--mode', '-m'], (o, v) => o.mode = v),
+  _value(['--os'], (o, v) => o.os = v),
+  _value(['--sanitizer'], (o, v) => o.sanitizer = v),
+  _bool(['--rbe'], (o) => o.rbe = true),
+  _bool(['--no-rbe'], (o) => o.rbe = false),
+  _value(['--rbe-expensive-exec-strategy'], (o, v) => o.rbeExpensiveExecStrategy = v),
+  _bool(['--verify-sdk-hash'], (o) => o.verifySdkHash = true),
+  _bool(['-nvh', '--no-verify-sdk-hash'], (o) => o.verifySdkHash = false),
+  _bool(['--git-version'], (o) => o.gitVersion = true),
+  _bool(['-ngv', '--no-git-version'], (o) => o.gitVersion = false),
+  _bool(['--clang'], (o) => o.clang = true),
+  _bool(['--no-clang'], (o) => o.clang = false),
+  _bool(['--use-crashpad'], (o) => o.useCrashpad = true),
+  _bool(['--use-qemu'], (o) => o.useQemu = true),
+  _bool(['--exclude-kernel-service'], (o) => o.excludeKernelService = true),
+  _value(['--arm-float-abi'], (o, v) => o.armFloatAbi = v),
+  _bool(['--code-coverage'], (o) => o.codeCoverage = true),
+  _bool(['--dart-dynamic-modules'], (o) => o.dartDynamicModules = true),
+  _value(['--debug-opt-level', '-d'], (o, v) => o.debugOptLevel = v),
+  _value(['--gn-args'], (o, v) => (o.gnArgs ??= []).add(v)),
+  _value(['--toolchain-prefix', '-t'], (o, v) => o.toolchainPrefix = v),
+  _bool(['--ide'], (o) => o.ide = true),
+  _bool(['--export-compile-commands'], (o) => o.exportCompileCommands = true),
+  _value(['--target-sysroot', '-s'], (o, v) => o.targetSysroot = v),
+  _value(['--codesigning-identity'], (o, v) => o.codesigningIdentity = v),
+  _bool(['--include-experimental-vm-service'], (o) => o.includeExperimentalVmService = true),
+  _bool(['-v', '--verbose'], (o) => o.verbose = true),
+  _bool(['--test'], (o) => o.test = true),
+];
+
+// argparse rules: -x value, -xvalue, --flag value, --flag=value, and an unambiguous prefix of a long flag.
+Options parseArgs(List<String> argv, [List<String>? positional]) {
+  final o = Options()
+    ..arch = hostArch
+    ..rbe = env['RBE'] == '1' || env['DART_RBE'] == '1' || env['RBE_cfg'] != null
+    ..rbeExpensiveExecStrategy = env['RBE_expensive_exec_strategy']
+    ..ide = osHasIde(hostOs);
+  for (var i = 0; i < argv.length; i++) {
+    final raw = argv[i];
+    String? inline;
+    _Flag? flag;
+    if (raw.startsWith('--')) {
+      final eq = raw.indexOf('=');
+      final name = eq < 0 ? raw : raw.substring(0, eq);
+      if (eq >= 0) inline = raw.substring(eq + 1);
+      var matches = _flags.where((f) => f.names.contains(name)).toList();
+      if (matches.isEmpty) matches = _flags.where((f) => f.names.any((n) => n.startsWith('--') && n.startsWith(name))).toList();
+      if (matches.length > 1) throw UsageException('ambiguous option: $name');
+      flag = matches.isEmpty ? null : matches.single;
+    } else if (raw.startsWith('-')) {
+      flag = _flags.where((f) => f.names.contains(raw)).firstOrNull;
+      if (flag == null && raw.length > 2) {
+        // -mrelease: a one-letter flag with its value attached.
+        flag = _flags.where((f) => f.takesValue && f.names.contains(raw.substring(0, 2))).firstOrNull;
+        if (flag != null) inline = raw.substring(2);
+      }
+    }
+    if (flag == null && positional != null && !raw.startsWith('-')) {
+      positional.add(raw);
+      continue;
+    }
+    if (flag == null) throw UsageException('unrecognized arguments: $raw');
+    if (flag.takesValue) {
+      final value = inline ?? (i + 1 < argv.length ? argv[++i] : throw UsageException('$raw: expected one argument'));
+      flag.apply(o, value);
+    } else {
+      if (inline != null) throw UsageException('$raw: ignored explicit argument');
+      flag.apply(o, null);
+    }
+  }
+  return o;
+}
+
+bool osHasIde(String os) => os.startsWith('win') || os.startsWith('mac');
+
+String ideSwitch(String os) => os.startsWith('win') ? '--ide=vs' : os.startsWith('mac') ? '--ide=xcode' : '--ide=json';
+
+String processOsOption(String osName) => osName == 'host' ? hostOs : osName;
+
+bool processOptions(Options o) {
+  o.verifySdkHash ??= !o.rbe;
+  o.gitVersion ??= !o.rbe;
+  if (o.arch == 'all') {
+    // No 32-bit targets on macOS (utils.py HostArchitectures).
+    o.arch = Platform.isMacOS
+        ? 'x64,simarm64,x64c,simarm64c,simriscv64'
+        : 'ia32,x64,simarm,simarm64,x64c,simarm64c,simriscv32,simriscv64';
+  }
+  if (o.mode == 'all') o.mode = 'debug,release,product';
+  if (o.os == 'all') o.os = 'host,android,fuchsia';
+  if (o.sanitizer == 'all') o.sanitizer = 'none,asan,lsan,msan,tsan,ubsan';
+  o.modes = o.mode.split(',');
+  o.archs = [for (final a in o.arch.split(',')) a.toLowerCase()];
+  o.oses = o.os.split(',');
+  o.sanitizers = o.sanitizer.split(',');
+  for (final mode in o.modes) {
+    if (!['debug', 'release', 'product'].contains(mode)) {
+      stdout.writeln('Unknown mode $mode');
+      return false;
+    }
+  }
+  // As in gn.py, the per-OS architecture checks below look at the last architecture given.
+  final arch = o.archs.last;
+  for (final osName in o.oses.map(processOsOption)) {
+    if (!['android', 'freebsd', 'linux', 'macos', 'win32', 'fuchsia', 'ios', 'ios_simulator', 'watchos',
+          'watchos_simulator'].contains(osName)) {
+      stdout.writeln('Unknown os $osName');
+      return false;
+    }
+    if (osName == 'android') {
+      if (!['linux', 'macos'].contains(hostOs)) {
+        stdout.writeln('Cross-compilation to $osName is not supported on host os $hostOs.');
+        return false;
+      }
+      if (!['ia32', 'x64', 'arm', 'arm_x64', 'arm64', 'x64c', 'arm64c', 'riscv64'].contains(arch)) {
+        stdout.writeln('Cross-compilation to $osName is not supported for architecture $arch.');
+        return false;
+      }
+    } else if (osName == 'fuchsia') {
+      if (!['linux', 'macos'].contains(hostOs)) {
+        stdout.writeln('Cross-compilation to $osName is not supported on host os $hostOs.');
+        return false;
+      }
+      if (!['x64', 'arm64', 'x64c', 'arm64c', 'riscv64'].contains(arch)) {
+        stdout.writeln('Cross-compilation to $osName is not supported for architecture $arch.');
+        return false;
+      }
+    } else if (['ios', 'ios_simulator', 'watchos', 'watchos_simulator'].contains(osName)) {
+      if (hostOs != 'macos') {
+        stdout.writeln('Target os $osName is only supported on macOS');
+        return false;
+      }
+    } else if (osName != hostOs) {
+      stdout.writeln('Unsupported target os $osName');
+      return false;
+    }
+  }
+  if (hostOs != 'win' && o.useCrashpad) {
+    stdout.writeln('Crashpad is only supported on Windows');
+    return false;
+  }
+  return true;
+}
+
+// --- the GN args ---------------------------------------------------------------------------------------------------
+
+String? toolchainPrefix(Options o) => (o.toolchainPrefix?.isNotEmpty ?? false) ? o.toolchainPrefix : env[dartUseToolchain];
+String? targetSysroot(Options o) => (o.targetSysroot?.isNotEmpty ?? false) ? o.targetSysroot : env[dartUseSysroot];
+List<String> getGnArgs(Options o) => o.gnArgs ?? (env[dartGnArgs] ?? '').split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
+
+// The C compiler's target under the host toolchain (DART_HOST_ARCH_***).
+String hostCpuForArch(String arch) {
+  arch = arch.split('_').last;
+  // Same architecture first, then the same word size (arm and riscv have simulators), then any (AOT only).
+  final List<String> candidates;
+  if (arch == 'ia32') {
+    candidates = ['x86'];
+  } else if (['x64', 'x64c', 'simx64', 'simx64c'].contains(arch)) {
+    candidates = ['x64', 'arm64'];
+  } else if (['arm', 'simarm'].contains(arch)) {
+    candidates = ['arm', 'x86', 'riscv32', 'arm64', 'x64', 'riscv64'];
+  } else if (['arm64', 'arm64c', 'simarm64', 'simarm64c'].contains(arch)) {
+    candidates = ['arm64', 'x64', 'riscv64'];
+  } else if (['riscv32', 'simriscv32'].contains(arch)) {
+    candidates = ['riscv32', 'arm', 'x86', 'riscv64', 'arm64', 'x64'];
+  } else if (['riscv64', 'simriscv64'].contains(arch)) {
+    candidates = ['riscv64', 'arm64', 'x64'];
+  } else {
+    throw StateError('Unknown Dart architecture: $arch');
+  }
+  for (final c in candidates) {
+    if (hostArchitectures.contains(c)) return c;
+  }
+  throw StateError('Failed to find a C host architecture for $arch. Need one of $candidates but only '
+      '$hostArchitectures are available.');
+}
+
+// The C compiler's target under the target toolchain.
+String targetCpuForArch(String arch) {
+  if (arch.startsWith('ia32')) return 'x86';
+  if (arch.startsWith('x64')) return 'x64';
+  if (arch.startsWith('arm64')) return 'arm64';
+  if (arch.startsWith('arm')) return 'arm';
+  if (arch.startsWith('riscv32')) return 'riscv32';
+  if (arch.startsWith('riscv64')) return 'riscv64';
+  // Simulators.
+  if (arch.endsWith('_x64')) return 'x64';
+  if (arch.endsWith('_arm64')) return 'arm64';
+  if (arch.endsWith('_riscv64')) return 'riscv64';
+  final List<String> candidates;
+  if (['simarm', 'simriscv32'].contains(arch)) {
+    candidates = ['arm', 'riscv32', 'x86'];
+  } else if (['simx64', 'simx64c', 'simarm64', 'simarm64c', 'simriscv64'].contains(arch)) {
+    candidates = ['arm64', 'riscv64', 'x64'];
+  } else {
+    throw StateError('Unknown Dart architecture: $arch');
+  }
+  for (final c in candidates) {
+    if (hostArchitectures.contains(c)) return c;
+  }
+  throw StateError('Failed to find a C target architecture for $arch. Need one of $candidates but only '
+      '$hostArchitectures are available.');
+}
+
+// The Dart compiler's target (DART_TARGET_ARCH_***).
+String dartTargetCpuForArch(String arch) {
+  arch = arch.split('_').first;
+  if (arch.startsWith('sim')) arch = arch.substring(3);
+  if (arch.endsWith('c')) arch = arch.substring(0, arch.length - 1);
+  return arch;
+}
+
+bool isCompressedPointerArch(String arch) => arch.contains('64c');
+
+String hostOsForGn(String os) => os.startsWith('macos') ? 'mac' : os.startsWith('win') ? 'win' : os;
+
+// X1=Y1,X2=Y2: the Y for key X.
+String? parseStringMap(String key, String stringMap) {
+  for (final m in stringMap.split(',')) {
+    final l = m.split('=');
+    if (l.first == key) return l[1];
+  }
+  return null;
+}
+
+bool useSysroot(Options o, Map<String, Object> gnArgs) {
+  // No Linux sysroot off Linux.
+  if (gnArgs['target_os'] != 'linux' && hostOs != 'linux') return false;
+  // Not with another sysroot or toolchain.
+  if (targetSysroot(o) != null) return false;
+  if (gnArgs['is_clang'] != true) return false;
+  // Fuchsia's Linux sysroot has no RISCV32.
+  if (gnArgs['target_cpu'] == 'riscv32') return false;
+  return true;
+}
+
+Map<String, Object> toGnArgs(Options o, String mode, String arch, String targetOs, String sanitizer) {
+  final gnArgs = <String, Object>{};
+  final gnHostOs = hostOsForGn(hostOs);
+  if (targetOs == 'host') {
+    gnArgs['target_os'] = gnHostOs;
+  } else if (targetOs == 'ios_simulator') {
+    gnArgs['target_os'] = 'ios';
+    gnArgs['use_simulator'] = true;
+  } else if (targetOs == 'watchos_simulator') {
+    gnArgs['target_os'] = 'watchos';
+    gnArgs['use_simulator'] = true;
+  } else {
+    gnArgs['target_os'] = targetOs;
+  }
+
+  gnArgs['host_cpu'] = hostCpuForArch(arch);
+  gnArgs['target_cpu'] = targetCpuForArch(arch);
+  gnArgs['dart_target_arch'] = dartTargetCpuForArch(arch);
+  if (gnArgs['target_cpu'] == gnArgs['dart_target_arch'] && arch.startsWith('sim')) {
+    gnArgs['dart_force_simulator'] = true;
+  }
+  gnArgs['dart_use_compressed_pointers'] = isCompressedPointerArch(arch);
+
+  // Crashpad, never with ubsan (the VM exits with code 3 there).
+  gnArgs['dart_use_crashpad'] = (o.useCrashpad || env.containsKey(dartUseCrashpad)) &&
+      ['x86', 'x64'].contains(gnArgs['target_cpu']) &&
+      sanitizer != 'ubsan';
+  if (gnArgs['dart_use_crashpad'] == true) gnArgs['crashpad_dependencies'] = 'dart';
+
+  // App-jit training under a simulator is slow: kernel snapshots there.
+  gnArgs['dart_snapshot_kind'] = dartTargetCpuForArch(arch) != hostCpuForArch(arch) ? 'kernel' : 'app-jit';
+
+  if (gnArgs['target_os'] == 'linux' && gnArgs['target_cpu'] == 'arm') {
+    // -mfloat-abi=hard and -mfpu=neon by default (a gnueabihf compiler).
+    gnArgs['arm_version'] = 7;
+    gnArgs['arm_float_abi'] = o.armFloatAbi == '' ? 'hard' : o.armFloatAbi;
+    gnArgs['arm_use_neon'] = true;
+  }
+
+  gnArgs['is_debug'] = mode == 'debug';
+  gnArgs['is_release'] = mode == 'release';
+  gnArgs['is_product'] = mode == 'product';
+  gnArgs['dart_debug'] = mode == 'debug';
+
+  // Only meaningful for Flutter; standalone VM builds stay 'develop' and follow is_debug/is_release/is_product.
+  gnArgs['dart_runtime_mode'] = mode == 'product' ? 'release' : 'develop';
+
+  gnArgs['exclude_kernel_service'] = o.excludeKernelService;
+  gnArgs['is_clang'] = o.clang;
+  final enableCodeCoverage = o.codeCoverage && o.clang;
+  gnArgs['dart_vm_code_coverage'] = enableCodeCoverage;
+  gnArgs['dart_dynamic_modules'] = o.dartDynamicModules;
+
+  gnArgs['is_asan'] = sanitizer == 'asan';
+  gnArgs['is_lsan'] = sanitizer == 'lsan';
+  gnArgs['is_msan'] = sanitizer == 'msan';
+  gnArgs['is_tsan'] = sanitizer == 'tsan';
+  gnArgs['is_ubsan'] = sanitizer == 'ubsan';
+  gnArgs['is_hwasan'] = sanitizer == 'hwasan';
+  gnArgs['is_qemu'] = o.useQemu;
+
+  if (o.includeExperimentalVmService) gnArgs['include_experimental_vm_service'] = true;
+
+  // No stripping on Windows.
+  if (gnHostOs != 'win') {
+    gnArgs['dart_stripped_binary'] = 'exe.stripped/dart';
+    gnArgs['dartvm_stripped_binary'] = 'exe.stripped/dartvm';
+    gnArgs['dart_aotruntime_stripped_binary'] = 'exe.stripped/dartaotruntime_product';
+    gnArgs['gen_snapshot_stripped_binary'] = 'exe.stripped/gen_snapshot_product';
+    gnArgs['analyze_snapshot_binary'] = 'exe.stripped/analyze_snapshot';
+    gnArgs['wasm_opt_stripped_binary'] = 'exe.stripped/wasm-opt';
+  }
+
+  // The user-defined sysroot.
+  if (useSysroot(o, gnArgs)) {
+    gnArgs['dart_sysroot'] = 'debian';
+  } else {
+    final sysroot = targetSysroot(o);
+    if (sysroot != null) {
+      final s = parseStringMap(arch, sysroot);
+      gnArgs['target_sysroot'] = s ?? _PyNone();
+    }
+    final toolchain = toolchainPrefix(o);
+    if (toolchain != null) {
+      for (final a in ['ia32', 'x64', 'arm', 'arm64', 'riscv32', 'riscv64']) {
+        final prefix = parseStringMap(a, toolchain);
+        if (prefix != null) gnArgs['${a}_toolchain_prefix'] = prefix;
+      }
+    }
+  }
+
+  gnArgs['use_rbe'] = o.rbe;
+  if (o.rbeExpensiveExecStrategy?.isNotEmpty ?? false) {
+    gnArgs['rbe_expensive_exec_strategy'] = o.rbeExpensiveExecStrategy!;
+  }
+
+  // Code coverage needs -O0.
+  if (enableCodeCoverage) {
+    gnArgs['dart_debug_optimization_level'] = 0;
+    gnArgs['debug_optimization_level'] = 0;
+  } else if (o.debugOptLevel?.isNotEmpty ?? false) {
+    gnArgs['dart_debug_optimization_level'] = o.debugOptLevel!;
+    gnArgs['debug_optimization_level'] = o.debugOptLevel!;
+  }
+
+  gnArgs['verify_sdk_hash'] = o.verifySdkHash!;
+  gnArgs['dart_version_git_info'] = o.gitVersion!;
+
+  if (o.codesigningIdentity?.isNotEmpty ?? false) {
+    gnArgs['codesigning_identity'] = o.codesigningIdentity!;
+  } else if (sanitizer == 'none') {
+    // Ad-hoc signing by default; not for sanitizer builds (their dynamic libraries fail library validation under
+    // the hardened runtime).
+    gnArgs['codesigning_identity'] = '-';
+  }
+  return gnArgs;
+}
+
+class _PyNone {
+  @override
+  String toString() => 'None';
+}
+
+List<String> toCommandLine(Map<String, Object> gnArgs) => [
+      for (final MapEntry(:key, :value) in gnArgs.entries)
+        value is bool ? '$key=${value ? 'true' : 'false'}' : value is int ? '$key=$value' : '$key="$value"',
+    ];
+
+// --- running gn ----------------------------------------------------------------------------------------------------
+
+void initializeRbe(String outDir, Map<String, String> env) {
+  final rbeCfg = hostOs == 'win32' ? 'RBE_CFG' : 'RBE_cfg';
+  final rbeServerAddress = hostOs == 'win32' ? 'RBE_SERVER_ADDRESS' : 'RBE_server_address';
+  // RBE_cfg defaults to the platform's configuration file.
+  env.putIfAbsent(rbeCfg, () => '${Directory.current.path}/build/rbe/${hostOs == 'win32' ? 'windows.cfg' : 'unix.cfg'}');
+  // RBE_server_address defaults to a socket in the build directory.
+  if (!env.containsKey(rbeServerAddress)) {
+    final lines = File(env[rbeCfg]!).readAsLinesSync();
+    if (!lines.any((l) => l.startsWith('server_address'))) {
+      env[rbeServerAddress] = 'unix://${Directory.current.path}/$outDir/reproxy.sock';
+    }
+  }
+}
+
+List<String> buildGnCommand(Options o, String mode, String arch, String targetOs, String sanitizer, String outDir) {
+  final gn = Platform.isWindows ? '$dartRoot/buildtools/win/gn.exe' : '$dartRoot/buildtools/gn';
+  if (!File(gn).existsSync()) throw StateError("Couldn't find the gn binary at path: $gn");
+  // TODO(infra): Re-enable --check (dartbug.com/32364).
+  final command = [gn, 'gen', outDir];
+  final gnArgs = [...toCommandLine(toGnArgs(o, mode, arch, targetOs, sanitizer)), ...getGnArgs(o)];
+  if (o.ide) command.add(ideSwitch(hostOs));
+  if (o.exportCompileCommands) command.add('--export-compile-commands');
+  // Raya: exec_script() and action() scripts run under tools/riptide-script (.ray on Raya, others on python3).
+  if (!Platform.isWindows) command.add('--script-executable=$dartRoot/tools/riptide-script');
+  command.add('--args=${gnArgs.join(' ')}');
+  return command;
+}
+
+Future<int> runGnOnConfiguredConfigurations(Options o, [Map<String, String>? env]) async {
+  // gn.py ran gn with this (by default empty) environment; so does this.
+  env ??= {};
+  var initializedRbe = false;
+  final commands = <List<String>>[];
+  for (final targetOs in o.oses) {
+    for (final mode in o.modes) {
+      for (final arch in o.archs) {
+        for (final sanitizer in o.sanitizers) {
+          final outDir = getOutDir(mode, arch, targetOs, sanitizer);
+          if (o.rbe && !initializedRbe) {
+            initializeRbe(outDir, env);
+            initializedRbe = true;
+          }
+          commands.add(buildGnCommand(o, mode, arch, targetOs, sanitizer, outDir));
+          if (o.verbose) stdout.writeln('gn gen --check in $outDir');
+        }
+      }
+    }
+  }
+  final running = <(List<String>, Process)>[];
+  for (final command in commands) {
+    try {
+      final p = await Process.start(command.first, command.sublist(1),
+          workingDirectory: dartRoot, environment: env, includeParentEnvironment: false, mode: ProcessStartMode.inheritStdio);
+      running.add((command, p));
+    } catch (e) {
+      stdout.writeln('Error: $e');
+      stdout.writeln('Command failed: ${command.join(' ')}');
+      for (final (_, p) in running) {
+        p.kill();
+      }
+      return 1;
+    }
+  }
+  final codes = await Future.wait([
+    for (final (command, p) in running)
+      p.exitCode.then((code) {
+        if (code != 0) {
+          stdout.writeln('Command failed: ${command.join(' ')}');
+          for (final (_, other) in running) {
+            other.kill();
+          }
+        }
+        return code;
+      }),
+  ]);
+  return codes.any((c) => c != 0) ? 1 : 0;
+}
+
+// --- self test (--test) --------------------------------------------------------------------------------------------
+
+void expectEquals(Object? actual, Object? expected) {
+  if (actual != expected) throw StateError('Actual: $actual Expected: $expected');
+}
+
+void runTests() {
+  final hostArchOrX64 = hostArchitectures.contains('x64') ? 'x64' : hostArch; // Rosetta builds x64 directly.
+  expectEquals(hostCpuForArch('arm64'), hostArch);
+  expectEquals(hostCpuForArch('arm64c'), hostArch);
+  expectEquals(hostCpuForArch('simarm64'), hostArch);
+  expectEquals(hostCpuForArch('simarm64_x64'), hostArchOrX64);
+  expectEquals(hostCpuForArch('simarm64_arm64'), hostArch);
+  expectEquals(hostCpuForArch('simarm64_riscv64'), hostArch);
+  expectEquals(hostCpuForArch('x64'), hostArchOrX64);
+  expectEquals(hostCpuForArch('simx64'), hostArchOrX64);
+  expectEquals(hostCpuForArch('simx64_x64'), hostArchOrX64);
+  expectEquals(hostCpuForArch('simx64_arm64'), hostArch);
+  expectEquals(hostCpuForArch('simx64_riscv64'), hostArch);
+
+  expectEquals(targetCpuForArch('arm64'), 'arm64');
+  expectEquals(targetCpuForArch('arm64c'), 'arm64');
+  expectEquals(targetCpuForArch('simarm64'), hostArch);
+  expectEquals(targetCpuForArch('simarm64_x64'), 'x64');
+  expectEquals(targetCpuForArch('simarm64_arm64'), 'arm64');
+  expectEquals(targetCpuForArch('simarm64_riscv64'), 'riscv64');
+  expectEquals(targetCpuForArch('x64'), 'x64');
+  expectEquals(targetCpuForArch('simx64'), hostArch);
+  expectEquals(targetCpuForArch('simx64_x64'), 'x64');
+  expectEquals(targetCpuForArch('simx64_arm64'), 'arm64');
+  expectEquals(targetCpuForArch('simx64_riscv64'), 'riscv64');
+
+  for (final a in ['arm64', 'arm64c', 'simarm64', 'simarm64_x64', 'simarm64_arm64', 'simarm64_riscv64']) {
+    expectEquals(dartTargetCpuForArch(a), 'arm64');
+  }
+  for (final a in ['x64', 'simx64', 'simx64_x64', 'simx64_arm64', 'simx64_riscv64']) {
+    expectEquals(dartTargetCpuForArch(a), 'x64');
+  }
+  for (final a in ['arm64c', 'simarm64c', 'simarm64c_x64', 'x64c', 'simx64c', 'simx64c_x64']) {
+    expectEquals(isCompressedPointerArch(a), true);
+  }
+  for (final a in ['arm64', 'simarm64', 'simarm64_x64', 'x64', 'simx64', 'simx64_x64']) {
+    expectEquals(isCompressedPointerArch(a), false);
+  }
+  // The Android bots.
+  expectEquals(hostCpuForArch('arm_x64'), hostArchOrX64);
+  expectEquals(targetCpuForArch('arm_x64'), 'arm');
+  expectEquals(dartTargetCpuForArch('arm_x64'), 'arm');
+}
+
+Future<int> run(List<String> argv) async {
+  final start = DateTime.now();
+  final Options o;
+  try {
+    o = parseArgs(argv);
+  } on UsageException catch (e) {
+    stderr.writeln('gn.ray: error: ${e.message}');
+    return 2;
+  }
+  if (!processOptions(o)) return 1;
+  if (o.test) {
+    runTests();
+    stdout.writeln('Tests passed.');
+    return 0;
+  }
+  final result = await runGnOnConfiguredConfigurations(o);
+  if (o.verbose) {
+    stdout.writeln('GN Time: ${(DateTime.now().difference(start).inMilliseconds / 1000).toStringAsFixed(3)} seconds');
+  }
+  return result;
+}
+
+Future<void> main(List<String> argv) async {
+  final code = await run(argv);
+  await stdout.flush();
+  exit(code);
+}

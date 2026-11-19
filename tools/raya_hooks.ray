@@ -1,0 +1,108 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Raya's DEPS hooks in Raya (they ran under python3):
+//
+//   raya --packages=tools/empty_package_config.json tools/raya_hooks.ray <hook>
+//
+//   sdk-version       sdk/version is MAJOR.MINOR.0 from tools/VERSION        (was tools/generate_sdk_version_file.py)
+//   large-tests       runtime/tests/vm/dart/generated/*_test.ray from each   (was tools/generate_large_tests.py)
+//                     *_generator.ray there
+//   buildtools-links  buildtools/<mac|linux64>/{clang-format,gn} links       (was tools/buildtools/update.py)
+//
+// Only raya: libraries, so it runs on the bootstrap SDK before any package is resolved.
+
+import 'raya:io';
+
+final String toolsDir = File.fromUri(Platform.script).parent.absolute.path;
+final String dartDir = Directory(toolsDir).parent.path;
+
+Future<void> main(List<String> args) async {
+  final code = switch (args.firstOrNull) {
+    'sdk-version' => sdkVersion(),
+    'large-tests' => await largeTests(),
+    'buildtools-links' => buildtoolsLinks(),
+    _ => _usage(),
+  };
+  exit(code);
+}
+
+int _usage() {
+  stderr.writeln('usage: raya_hooks.ray <sdk-version|large-tests|buildtools-links>');
+  return 2;
+}
+
+int sdkVersion() {
+  final content = File('$toolsDir/VERSION').readAsStringSync();
+  String? field(String name) => RegExp('^$name (\\d+)\$', multiLine: true).firstMatch(content)?.group(1);
+  final major = field('MAJOR'), minor = field('MINOR');
+  if (major == null || minor == null) {
+    stderr.writeln('raya_hooks: tools/VERSION has no MAJOR/MINOR');
+    return 1;
+  }
+  File('$dartDir/sdk/version').writeAsStringSync('$major.$minor.0\n');
+  return 0;
+}
+
+// Each xyz_test.ray is the output of xyz_generator.ray, run on the checked-in SDK. Old tests go first, in case
+// their generator was deleted or renamed.
+Future<int> largeTests() async {
+  final testsDir = Directory('$dartDir/runtime/tests/vm/dart/generated');
+  for (final f in testsDir.listSync().whereType<File>()) {
+    if (f.path.endsWith('_test.ray')) f.deleteSync();
+  }
+  final raya = '$toolsDir/sdks/dart-sdk/bin/raya';
+  final generators = testsDir.listSync().whereType<File>().where((f) => f.path.endsWith('_generator.ray'));
+  final results = await Future.wait([
+    for (final gen in generators)
+      Process.run(raya, ['--packages=$toolsDir/empty_package_config.json', gen.path], stdoutEncoding: null)
+          .then((r) {
+        final name = gen.path.split('/').last;
+        if (r.exitCode != 0) {
+          stdout.writeln('$name failed');
+          stdout.writeln(String.fromCharCodes(r.stdout as List<int>));
+          stdout.writeln(r.stderr);
+          return r.exitCode;
+        }
+        File(gen.path.replaceAll('_generator.ray', '_test.ray')).writeAsBytesSync([
+          ...'// GENERATED FILE: DO NOT EDIT\n// Edit $name instead and re-run `riptide deps hooks`\n\n'.codeUnits,
+          ...r.stdout as List<int>,
+        ]);
+        return 0;
+      }),
+  ]);
+  return results.firstWhere((c) => c != 0, orElse: () => 0);
+}
+
+// Links for `git cl format`: buildtools/<tools>/clang-format and buildtools/<tools>/gn.
+int buildtoolsLinks() {
+  final String tools, toolchain;
+  if (Platform.isMacOS) {
+    tools = 'mac';
+    toolchain = 'mac-x64';
+  } else if (Platform.isLinux) {
+    final machine = (Process.runSync('uname', ['-m']).stdout as String).trim();
+    // No buildtools binaries on arm Linux.
+    if (machine.startsWith('arm') || machine.startsWith('aarch64')) {
+      stdout.writeln('Not downloading buildtools binaries for $machine');
+      return 0;
+    }
+    tools = 'linux64';
+    toolchain = 'linux-x64';
+  } else {
+    stdout.writeln('Unknown platform: ${Platform.operatingSystem}');
+    return 1;
+  }
+  final buildtools = '$dartDir/buildtools';
+  final dest = Directory('$buildtools/$tools')..createSync(recursive: true);
+  void link(String target, String name) {
+    final l = Link('${dest.path}/$name');
+    if (l.existsSync() || File(l.path).existsSync()) l.deleteSync();
+    l.createSync(target);
+  }
+
+  link('$buildtools/$toolchain/clang/bin/clang-format', 'clang-format');
+  link('$buildtools/gn', 'gn');
+  return 0;
+}

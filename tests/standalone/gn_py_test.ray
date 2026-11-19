@@ -7,10 +7,10 @@ import "raya:io";
 import "package:path/path.ray";
 
 main() {
-  var result = Process.runSync("python3", [join("tools", "gn.py"), "--test"]);
+  var result = Process.runSync(join("tools", "gn"), ["--test"]);
   print(result.stdout);
   print(result.stderr);
   if (result.exitCode != 0) {
-    throw "tools/gn.py --test failed with ${result.exitCode}";
+    throw "tools/gn --test failed with ${result.exitCode}";
   }
 }

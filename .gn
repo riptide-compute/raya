@@ -14,6 +14,8 @@ buildconfig = "//build/config/BUILDCONFIG.gn"
 secondary_source = "//build/secondary/"
 
 # Override the default script executable to always be python3.
+# tools/gn.ray passes --script-executable=tools/riptide-script (.ray scripts on Raya, others on python3);
+# this is the fallback for a bare `gn gen`.
 script_executable = "python3"
 
 default_args = {
