@@ -65,7 +65,7 @@ if (ios_sdk_path == "") {
 
   _find_sdk_args += [ "--platform=$platform" ]
   _find_sdk_result =
-      exec_script("//build/mac/find_sdk.py", _find_sdk_args, "list lines")
+      exec_script("//build/mac/find_sdk.ray", _find_sdk_args, "list lines")
   platform_sdk_path = _find_sdk_result[0]
 
   if (use_simulator && is_watchos) {

@@ -11,6 +11,6 @@ if (current_toolchain == host_toolchain) {
   }
 
   pool("gnu_link_pool") {
-    depth = exec_script("get_concurrent_links.py", [], "value")
+    depth = exec_script("get_concurrent_links.ray", [], "value")
   }
 }
