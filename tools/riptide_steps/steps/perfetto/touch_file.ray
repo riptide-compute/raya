@@ -1,0 +1,18 @@
+// Creates a file if needed and sets its times to now (port of
+// flutter/third_party/dart/third_party/perfetto/src/tools/touch_file.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('touch_file.py', const [
+    Arg(['--output'], 'output'),
+  ], argv);
+  final file = File(a.str('output')!);
+  file.openSync(mode: FileMode.append).closeSync();
+  final now = DateTime.now();
+  file.setLastAccessedSync(now);
+  file.setLastModifiedSync(now);
+  return 0;
+});

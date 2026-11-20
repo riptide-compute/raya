@@ -1,0 +1,122 @@
+// Checks that the helpers the steps share give Python's results (posixpath, argparse, json.dumps,
+// fnmatch, shlex, hashlib, zlib.crc32). The patch-22d guard runs it:
+//
+//   raya --packages=<empty package config> tools/riptide_steps/test/unit.ray
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../common/digest.ray';
+import '../common/pyargs.ray';
+import '../common/pyjson.ray';
+import '../common/pypath.ray';
+import '../common/pytext.ray';
+import '../common/pyzip.ray';
+
+var _failures = 0;
+
+void _expect(Object? actual, Object? expected, String what) {
+  if ('$actual' != '$expected') {
+    _failures++;
+    stderr.writeln('FAIL $what: got $actual, expected $expected');
+  }
+}
+
+String _md5(String s) => (Md5()..update(utf8.encode(s))).hexdigest();
+String _sha1(String s) => (Sha1()..update(utf8.encode(s))).hexdigest();
+
+void main() {
+  // posixpath.
+  _expect(normpath('a//b/./c/../d'), 'a/b/d', 'normpath');
+  _expect(normpath('//a/b'), '//a/b', 'normpath two slashes');
+  _expect(normpath('///a'), '/a', 'normpath three slashes');
+  _expect(normpath('../../x'), '../../x', 'normpath leading ..');
+  _expect(normpath(''), '.', 'normpath empty');
+  _expect(relpath('/a/b/c', '/a/d'), '../b/c', 'relpath');
+  _expect(relpath('/a', '/a'), '.', 'relpath same');
+  _expect(dirname('/a/b/'), '/a/b', 'dirname trailing slash');
+  _expect(dirname('//x'), '//', 'dirname root');
+  _expect(splitext('a/.bashrc'), ('a/.bashrc', ''), 'splitext dotfile');
+  _expect(splitext('a/b.tar.gz'), ('a/b.tar', '.gz'), 'splitext');
+  _expect(join('a', '/b', 'c'), '/b/c', 'join absolute part');
+
+  // argparse.
+  final ParsedArgs a = parseArgs(
+    't',
+    const <Arg>[
+      Arg(<String>['--exclude_patterns', '-e'], 'exclude'),
+      Arg(<String>['-I'], 'include', kind: ArgKind.append),
+      Arg(<String>['-i'], 'pairs', kind: ArgKind.appendN, n: 2),
+      Arg(<String>['--flag'], 'flag', kind: ArgKind.storeTrue),
+    ],
+    <String>['--exclude=x,y', '-I../..', '-I', 'gen', '-i', 'a', 'b', '--fl', 'pos'],
+    known: true,
+  );
+  _expect(a.str('exclude'), 'x,y', 'argparse abbreviation with =');
+  _expect(a.list('include'), <String>['../..', 'gen'], 'argparse attached short value');
+  _expect(a.lists('pairs'), <List<String>>[
+    <String>['a', 'b'],
+  ], 'argparse nargs=2');
+  _expect(a.flag('flag'), true, 'argparse store_true abbreviation');
+  _expect(a.positionals, <String>['pos'], 'argparse positionals');
+
+  // json.dumps.
+  _expect(
+    pyDumps(<String, Object?>{
+      'b': 1,
+      'a': <Object?>[true, null, 'é"'],
+    }),
+    r'{"b": 1, "a": [true, null, "\u00e9\""]}',
+    'json.dumps',
+  );
+  _expect(
+    pyDumps(<String, Object?>{'b': 1, 'a': <String, Object?>{}}, indent: ' ', sortKeys: true),
+    '{\n "a": {},\n "b": 1\n}',
+    'json.dumps indent sort_keys',
+  );
+
+  // fnmatch and shlex.
+  _expect(fnmatch('a.py', '*.py'), true, 'fnmatch *');
+  _expect(fnmatch('doc', '[!a]oc'), true, 'fnmatch [!seq]');
+  _expect(fnmatch('x.pyc', '*.py'), false, 'fnmatch anchored');
+  _expect(
+    shlexSplit(
+      r'a "b c" d\ e'
+      " 'f g'",
+    ),
+    <String>['a', 'b c', 'd e', 'f g'],
+    'shlex.split',
+  );
+
+  // hashlib and zlib.crc32 test vectors.
+  _expect(_md5(''), 'd41d8cd98f00b204e9800998ecf8427e', 'md5 empty');
+  _expect(_md5('abc'), '900150983cd24fb0d6963f7d28e17f72', 'md5 abc');
+  _expect(_md5('a' * 1000), 'cabe45dcc9ae5b66ba86600cca6b8ba8', 'md5 multi-block');
+  _expect(_sha1('abc'), 'a9993e364706816aba3e25717850c26c9cd0d89d', 'sha1 abc');
+  _expect(
+    _sha1('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq'),
+    '84983e441c3bd26ebaae4aa1f95129e5e54670f1',
+    'sha1 two blocks',
+  );
+  _expect(crc32(utf8.encode('123456789')).toRadixString(16), 'cbf43926', 'crc32');
+
+  // A zip with a deflated file and a symlink entry must pass unzip's own test.
+  final Directory tmp = Directory.systemTemp.createTempSync('riptide_steps_unit');
+  try {
+    final zip = PyZipFile('${tmp.path}/t.zip');
+    File('${tmp.path}/a.txt').writeAsStringSync('hello zip ' * 100);
+    zip.write('${tmp.path}/a.txt', 'dir/a.txt');
+    zip.writestrInfo('dir/link', utf8.encode('a.txt'), (0xA000 | 0x1FF) << 16);
+    zip.close();
+    final ProcessResult r = Process.runSync('/usr/bin/unzip', <String>['-tq', '${tmp.path}/t.zip']);
+    _expect(r.exitCode, 0, 'unzip -t: ${r.stdout}${r.stderr}');
+  } finally {
+    tmp.deleteSync(recursive: true);
+  }
+
+  if (_failures > 0) {
+    stderr.writeln('$_failures check(s) failed');
+    exit(1);
+  }
+  stdout.writeln('riptide_steps unit checks passed');
+}

@@ -1,0 +1,231 @@
+// riptide-steps: the engine build's script executable (GN's script_executable and python_path). GN
+// and ninja run every action, exec_script() and the Swift tool as `riptide-steps <script> [args...]`;
+// this runs the script's Raya port in-process. README.md lists the ports.
+//
+// <script> is a step in steps/ (.ray: our GN files name these), or the path of a third-party Python
+// script whose Raya port is below (Raya's own tools, ANGLE, Vulkan, SPIRV-Tools: their BUILD.gn files
+// still name the .py). Any other .ray script (Raya's gen-time scripts, get_tool_mtime.ray) runs on the
+// engine's bootstrap Raya, as tools/riptide-script runs it.
+//
+// A Python script without a port goes to tools/riptide-python (RIPTIDE_STEPS_STRICT=1 makes that an error
+// instead), and so does everything on hosts other than macOS. If a step's source is newer than this
+// binary, the step runs from source on the bootstrap Raya until the binary is rebuilt
+// (`raya tool/evelyn_hooks.ray riptide-steps`).
+
+import 'raya:io';
+
+import 'common/pypath.ray';
+import 'common/srcroot.ray';
+import 'steps/angle/commit_id.ray' as angle_commit_id;
+import 'steps/angle/embed_in_header.ray' as angle_embed_in_header;
+import 'steps/angle/metal_wrapper.ray' as angle_metal_wrapper;
+import 'steps/angle/program_serialize_data_version.ray' as angle_program_version;
+import 'steps/binaryen/generate_needed_files.ray' as binaryen_needed_files;
+import 'steps/build/write_buildflag_header.ray' as chromium_buildflag_header;
+import 'steps/copy_info_plist.ray' as copy_info_plist;
+import 'steps/cp.ray' as cp;
+import 'steps/create_macos_binary.ray' as create_macos_binary;
+import 'steps/create_xcframework.ray' as create_xcframework;
+import 'steps/dart/bin_to_assembly.ray' as dart_bin_to_assembly;
+import 'steps/dart/codesign.ray' as dart_codesign;
+import 'steps/dart/copy_and_codesign.ray' as dart_copy_and_codesign;
+import 'steps/dart/copy_tree.ray' as dart_copy_tree;
+import 'steps/dart/gn_run_binary.ray' as dart_gn_run_binary;
+import 'steps/dart/list_dart_files_as_depfile.ray' as dart_list_files;
+import 'steps/dart/profiler_symbols.ray' as dart_profiler_symbols;
+import 'steps/dart/write_dartdoc_options_file.ray' as dart_write_dartdoc_options;
+import 'steps/dart/write_revision_file.ray' as dart_write_revision;
+import 'steps/dart/write_version_file.ray' as dart_write_version;
+import 'steps/dart_pkg.ray' as dart_pkg;
+import 'steps/gen_executable_call.ray' as gen_executable_call;
+import 'steps/gn_run_binary.ray' as gn_run_binary;
+import 'steps/install_framework_headers.ray' as install_framework_headers;
+import 'steps/metal_library.ray' as metal_library;
+import 'steps/package_framework.ray' as package_framework;
+import 'steps/perfetto/touch_file.ray' as perfetto_touch_file;
+import 'steps/perfetto/write_buildflag_header.ray' as perfetto_buildflag_header;
+import 'steps/spirv/generate_language_headers.ray' as spirv_language_headers;
+import 'steps/spirv/generate_registry_tables.ray' as spirv_registry_tables;
+import 'steps/spirv/ggt.ray' as spirv_ggt;
+import 'steps/spirv/update_build_version.ray' as spirv_build_version;
+import 'steps/swiftc.ray' as swiftc;
+import 'steps/vulkan/build_info.ray' as glslang_build_info;
+import 'steps/vulkan/gen_extension_headers.ray' as glslang_extension_headers;
+import 'steps/vulkan/generate_vulkan_icd_json.ray' as vulkan_icd_json;
+import 'steps/vulkan/write_icd_json.ray' as swiftshader_icd_json;
+import 'steps/xxd.ray' as xxd;
+import 'steps/zip.ray' as zip_step;
+
+/// A step's entry point: Python's sys.argv[1:] in, exit code out.
+typedef Step = Future<int> Function(List<String> argv);
+
+const _here = 'flutter/tools/riptide_steps';
+const _spirvVulkan = 'flutter/third_party/vulkan-deps/spirv-tools/src/utils';
+const _spirvSwiftShader = 'flutter/third_party/swiftshader/third_party/SPIRV-Tools/utils';
+const _metalShaders = 'flutter/third_party/angle/src/libANGLE/renderer/metal/shaders';
+
+/// Script path relative to engine/src -> its Raya port.
+final Map<String, Step> steps = <String, Step>{
+  // Ours: GN names the .ray.
+  '$_here/steps/copy_info_plist.ray': copy_info_plist.run,
+  '$_here/steps/cp.ray': cp.run,
+  '$_here/steps/create_macos_binary.ray': create_macos_binary.run,
+  '$_here/steps/create_xcframework.ray': create_xcframework.run,
+  '$_here/steps/dart_pkg.ray': dart_pkg.run,
+  '$_here/steps/gen_executable_call.ray': gen_executable_call.run,
+  '$_here/steps/gn_run_binary.ray': gn_run_binary.run,
+  '$_here/steps/install_framework_headers.ray': install_framework_headers.run,
+  '$_here/steps/metal_library.ray': metal_library.run,
+  '$_here/steps/package_framework.ray': package_framework.run,
+  '$_here/steps/swiftc.ray': swiftc.run,
+  '$_here/steps/xxd.ray': xxd.run,
+  '$_here/steps/zip.ray': zip_step.run,
+  // Raya's build tools (flutter/third_party/dart).
+  'flutter/third_party/dart/build/gn_run_binary.py': dart_gn_run_binary.run,
+  'flutter/third_party/dart/third_party/binaryen/generate_needed_files.py':
+      binaryen_needed_files.run,
+  'flutter/third_party/dart/third_party/perfetto/src/gn/write_buildflag_header.py':
+      perfetto_buildflag_header.run,
+  'flutter/third_party/dart/third_party/perfetto/src/tools/touch_file.py': perfetto_touch_file.run,
+  // Chromium's build/ (engine/src/build).
+  'build/write_buildflag_header.py': chromium_buildflag_header.run,
+  'flutter/third_party/dart/runtime/tools/bin_to_assembly.py': dart_bin_to_assembly.run,
+  'flutter/third_party/dart/runtime/tools/dart_codesign.py': dart_codesign.run,
+  'flutter/third_party/dart/runtime/tools/dart_copy_and_codesign.py': dart_copy_and_codesign.run,
+  'flutter/third_party/dart/runtime/tools/dart_profiler_symbols.py': dart_profiler_symbols.run,
+  'flutter/third_party/dart/tools/copy_tree.py': dart_copy_tree.run,
+  'flutter/third_party/dart/tools/list_dart_files_as_depfile.py': dart_list_files.run,
+  'flutter/third_party/dart/tools/write_dartdoc_options_file.py': dart_write_dartdoc_options.run,
+  'flutter/third_party/dart/tools/write_revision_file.py': dart_write_revision.run,
+  'flutter/third_party/dart/tools/write_version_file.py': dart_write_version.run,
+  // ANGLE.
+  'flutter/third_party/angle/src/commit_id.py': angle_commit_id.run,
+  'flutter/third_party/angle/src/program_serialize_data_version.py': angle_program_version.run,
+  '$_metalShaders/embed_in_header.py': angle_embed_in_header.run,
+  '$_metalShaders/metal_wrapper.py': angle_metal_wrapper.run,
+  // Vulkan, SwiftShader, glslang.
+  'flutter/third_party/vulkan-deps/vulkan-tools/src/scripts/gn/generate_vulkan_icd_json.py':
+      vulkan_icd_json.run,
+  'flutter/third_party/swiftshader/src/Vulkan/write_icd_json.py': swiftshader_icd_json.run,
+  'flutter/third_party/vulkan-deps/glslang/src/build_info.py': glslang_build_info.run,
+  'flutter/third_party/vulkan-deps/glslang/src/gen_extension_headers.py':
+      glslang_extension_headers.run,
+  // SPIRV-Tools, in vulkan-deps and in SwiftShader (identical scripts).
+  '$_spirvVulkan/generate_language_headers.py': spirv_language_headers.run,
+  '$_spirvVulkan/generate_registry_tables.py': spirv_registry_tables.run,
+  '$_spirvVulkan/ggt.py': spirv_ggt.run,
+  '$_spirvVulkan/update_build_version.py': spirv_build_version.run,
+  '$_spirvSwiftShader/generate_language_headers.py': spirv_language_headers.run,
+  '$_spirvSwiftShader/generate_registry_tables.py': spirv_registry_tables.run,
+  '$_spirvSwiftShader/ggt.py': spirv_ggt.run,
+  '$_spirvSwiftShader/update_build_version.py': spirv_build_version.run,
+};
+
+/// The compiled binary's file name (in flutter/tools/riptide_steps/.bin/).
+const binaryName = 'riptide-steps';
+
+bool get _compiled => basename(Platform.resolvedExecutable) == binaryName;
+
+/// This directory (the binary lives in its .bin/).
+String _findStepsDir() {
+  if (_compiled) {
+    return normpath(join(dirname(Platform.resolvedExecutable), '..'));
+  }
+  return dirname(File.fromUri(Platform.script).resolveSymbolicLinksSync());
+}
+
+/// The same tool runs in two trees: Evelyn's engine (engine/src/flutter/tools/riptide_steps, Raya at
+/// flutter/third_party/dart) and Raya (tools/riptide_steps at the repository root, a copy kept identical).
+late final bool _inRaya;
+late final String _stepsDir;
+
+void _findRoots() {
+  _stepsDir = _findStepsDir();
+  _inRaya = !_stepsDir.endsWith('/flutter/tools/riptide_steps');
+  srcRoot = normpath(join(_stepsDir, _inRaya ? '../..' : '../../..'));
+  dartRoot = _inRaya ? srcRoot : join(srcRoot, 'flutter/third_party/dart');
+}
+
+/// The [steps] key for [rel] (relative to [srcRoot]): keys are Evelyn engine/src paths, so in Raya a path
+/// under tools/riptide_steps maps to flutter/tools/riptide_steps and any other to flutter/third_party/dart.
+String _key(String rel) {
+  if (!_inRaya) {
+    return rel;
+  }
+  return rel.startsWith('tools/riptide_steps/') ? 'flutter/$rel' : 'flutter/third_party/dart/$rel';
+}
+
+/// The newest modification time of the step sources, to notice a binary older than its sources.
+DateTime _newestSource() {
+  var newest = DateTime.fromMillisecondsSinceEpoch(0);
+  final dir = Directory(_stepsDir);
+  for (final FileSystemEntity e in dir.listSync(recursive: true, followLinks: false)) {
+    if (e is File && e.path.endsWith('.ray')) {
+      final DateTime m = e.lastModifiedSync();
+      if (m.isAfter(newest)) {
+        newest = m;
+      }
+    }
+  }
+  return newest;
+}
+
+/// Runs a Raya script on the engine's bootstrap Raya with no packages, as tools/riptide-script does.
+Future<int> _runOnRaya(List<String> args) {
+  return _passThrough(join(dartRoot, 'tools/sdks/dart-sdk/bin/raya'), <String>[
+    '--packages=${join(dartRoot, 'tools/empty_package_config.json')}',
+    ...args,
+  ]);
+}
+
+Future<int> _passThrough(String executable, List<String> args) async {
+  final Process p = await Process.start(executable, args, mode: ProcessStartMode.inheritStdio);
+  return p.exitCode;
+}
+
+Future<int> _dispatch(List<String> args) async {
+  _findRoots();
+  // Evelyn's vpython3 replacement; Raya has none (its tools/riptide-script sends non-Mac hosts to python3).
+  final String riptidePython = _inRaya
+      ? 'python3'
+      : join(srcRoot, 'flutter/tools/riptide-python/riptide-python');
+  if (args.isEmpty) {
+    stderr.writeln('usage: $binaryName <script> [args...]');
+    return 2;
+  }
+  final String script = args.first;
+  // vpython3 flags, or a host the ports don't cover: riptide-python handles it as before.
+  if (script.startsWith('-') || !Platform.isMacOS) {
+    return _passThrough(riptidePython, args);
+  }
+  Step? step = steps[_key(relpath(abspath(script), srcRoot))];
+  step ??= steps[_key(relpath(realpath(script), realpath(srcRoot)))];
+  if (step == null) {
+    // A Raya script without an in-process port (Raya's own gen-time scripts, get_tool_mtime.ray) runs on Raya.
+    if (script.endsWith('.ray')) {
+      return _runOnRaya(args);
+    }
+    if (Platform.environment['RIPTIDE_STEPS_STRICT'] == '1') {
+      stderr.writeln('$binaryName: $script has no Raya port (RIPTIDE_STEPS_STRICT=1)');
+      return 1;
+    }
+    return _passThrough(riptidePython, args);
+  }
+  if (_compiled && _newestSource().isAfter(File(Platform.resolvedExecutable).lastModifiedSync())) {
+    return _runOnRaya(<String>[join(_stepsDir, 'riptide_steps.ray'), ...args]);
+  }
+  try {
+    return await step(args.sublist(1));
+  } catch (e, st) {
+    stderr.writeln('$binaryName: $script failed: $e');
+    stderr.writeln(st);
+    return 1;
+  }
+}
+
+Future<void> main(List<String> args) async {
+  final int code = await _dispatch(args);
+  await stdout.flush();
+  await stderr.flush();
+  exit(code & 0xFF);
+}

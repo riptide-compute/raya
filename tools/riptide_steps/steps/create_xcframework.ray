@@ -1,0 +1,44 @@
+// Creates an XCFramework from frameworks with xcodebuild (was flutter/sky/tools/create_xcframework.py,
+// which the release packaging scripts still import).
+//
+//   create_xcframework.ray --frameworks <fw>... --name <name> --location <dir>
+
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('create_xcframework.py', const <Arg>[
+    Arg(<String>['--frameworks'], 'frameworks', kind: ArgKind.plus, required: true),
+    Arg(<String>['--name'], 'name', required: true),
+    Arg(<String>['--location'], 'location', required: true),
+  ], argv);
+  final String outputDir = abspath(a.str('location')!);
+  final String output = join(outputDir, '${a.str('name')}.xcframework');
+  if (!exists(outputDir)) {
+    Directory(outputDir).createSync(recursive: true);
+  }
+  if (exists(output)) {
+    rmtree(output);
+  }
+  final command = <String>[
+    'xcrun',
+    'xcodebuild',
+    '-quiet',
+    '-create-xcframework',
+    '-output',
+    output,
+  ];
+  for (final String framework in a.list('frameworks')!) {
+    command.addAll(<String>['-framework', abspath(framework)]);
+  }
+  final int code = await runInherited(command, discardStdout: true);
+  if (code != 0) {
+    stderr.writeln("Command '${command.join(' ')}' returned non-zero exit status $code.");
+    return 1;
+  }
+  return 0;
+});

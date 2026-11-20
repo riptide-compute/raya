@@ -1,0 +1,93 @@
+// Generates a C header of enums from an extended-instruction-set JSON grammar (port of
+// SPIRV-Tools' utils/generate_language_headers.py, in vulkan-deps and swiftshader).
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyjson.ray';
+import '../../common/pypath.ray';
+
+String _enumValue(String prefix, String name, Object? value) {
+  final useName = RegExp('^[A-Z]').hasMatch(name) ? name : '_$name';
+  return '    $prefix$useName = $value,';
+}
+
+String _constDefinition(String prefix, String v, Object? value) =>
+    'enum { $prefix$v = $value, $prefix${v}_BitWidthPadding = 0x7fffffff };';
+
+String _enumEnd(String prefix, String e) => '    $prefix${e}Max = 0x7ffffff\n};\n';
+
+/// Python truthiness of a JSON value.
+bool _truthy(Object? v) => switch (v) {
+  null || false || 0 || '' => false,
+  final List<Object?> l => l.isNotEmpty,
+  final Map<Object?, Object?> m => m.isNotEmpty,
+  _ => true,
+};
+
+List<Json> _objects(Object? list) => (list! as List<Object?>).cast<Json>();
+
+String _generate(String name, Json grammar) {
+  final parts = <String>[];
+  final Object? copyright = grammar['copyright'];
+  if (_truthy(copyright)) {
+    parts.addAll((copyright! as List<Object?>).map((Object? f) => '// $f'));
+  }
+  parts.add('');
+  final guard = 'SPIRV_EXTINST_${name}_H_';
+  parts
+    ..add('#ifndef $guard')
+    ..add('#define $guard')
+    ..add('')
+    ..add('#ifdef __cplusplus\nextern "C" {\n#endif\n');
+  if (_truthy(grammar['version'])) {
+    parts.add(_constDefinition(name, 'Version', grammar['version']));
+  }
+  if (grammar['revision'] != null) {
+    parts.add(_constDefinition(name, 'Revision', grammar['revision']));
+  }
+  parts.add('');
+  if (_truthy(grammar['instructions'])) {
+    parts.add('enum ${name}Instructions {');
+    for (final Json inst in _objects(grammar['instructions'])) {
+      parts.add(_enumValue(name, inst['opname']! as String, inst['opcode']));
+    }
+    parts
+      ..add(_enumEnd(name, 'Instructions'))
+      ..add('');
+  }
+  if (_truthy(grammar['operand_kinds'])) {
+    for (final Json kind in _objects(grammar['operand_kinds'])) {
+      parts.add('enum $name${kind['kind']} {');
+      for (final Json e in _objects(kind['enumerants'])) {
+        parts.add(_enumValue(name, e['enumerant']! as String, e['value']));
+      }
+      parts.add(_enumEnd(name, kind['kind']! as String));
+    }
+    parts.add('');
+  }
+  parts
+    ..add('#ifdef __cplusplus\n}\n#endif\n')
+    ..add('#endif // $guard');
+  return parts.join('\n');
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('generate_language_headers.py', const <Arg>[
+    Arg(<String>['--extinst-grammar'], 'extinst_grammar', required: true),
+    Arg(<String>['--extinst-output-path'], 'extinst_output_path', required: true),
+  ], argv);
+  final String output = a.str('extinst_output_path')!;
+  final grammar = jsonDecode(File(a.str('extinst_grammar')!).readAsStringSync()) as Json;
+  final String name = splitext(basename(output)).$1;
+  for (final key in <String>['copyright', 'instructions', 'operand_kinds', 'version', 'revision']) {
+    if (!grammar.containsKey(key)) {
+      throw StateError("KeyError: '$key'");
+    }
+  }
+  makedirs(dirname(abspath(output)));
+  File(output).writeAsStringSync(_generate(name, grammar));
+  return 0;
+});

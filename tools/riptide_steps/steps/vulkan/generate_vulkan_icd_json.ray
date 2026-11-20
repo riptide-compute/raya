@@ -1,0 +1,84 @@
+// Copies Vulkan layer/ICD JSON files without library paths and expands .json.in templates (port of
+// flutter/third_party/vulkan-deps/vulkan-tools/src/scripts/gn/generate_vulkan_icd_json.py).
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyfs.ray';
+import '../../common/pyjson.ray';
+import '../../common/pypath.ray';
+
+/// glob(join(dir, '*' + suffix)) as a set (hidden files excluded, as glob does).
+Set<String> _glob(String dir, String suffix) => <String>{
+  for (final FileSystemEntity e in Directory(dir).listSync(followLinks: false))
+    if (basename(e.path).endsWith(suffix) && !basename(e.path).startsWith('.'))
+      join(dir, basename(e.path)),
+};
+
+bool _sameSet(Set<String> a, List<String> b) => a.length == b.toSet().length && a.containsAll(b);
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('generate_vulkan_icd_json.py', const <Arg>[
+    Arg(<String>['--icd'], 'icd', kind: ArgKind.storeTrue),
+    Arg(<String>['--no-path-prefix'], 'no_path_prefix', kind: ArgKind.storeTrue),
+    Arg(<String>['--platform'], 'platform', defaultValue: 'Darwin'),
+  ], argv);
+  if (a.positionals.length < 2) {
+    throw UsageError(
+      'generate_vulkan_icd_json.py: error: the following arguments are required: '
+      'source_dir, target_dir',
+    );
+  }
+  final String sourceDir = a.positionals[0];
+  final String targetDir = a.positionals[1];
+  final List<String> jsonArgs = a.positionals.sublist(2);
+  final List<String> jsonFiles = jsonArgs.where((String j) => j.endsWith('.json')).toList();
+  final List<String> jsonInFiles = jsonArgs.where((String j) => j.endsWith('.json.in')).toList();
+  final dataKey = a.flag('icd') ? 'ICD' : 'layer';
+  if (!isdir(sourceDir)) {
+    stderr.writeln('$sourceDir is not a directory.');
+    return 1;
+  }
+  if (!exists(targetDir)) {
+    Directory(targetDir).createSync(recursive: true);
+  }
+  final Set<String> globJson = _glob(sourceDir, '.json');
+  if (!_sameSet(globJson, jsonFiles)) {
+    stdout.writeln('[${globJson.map((String s) => "'$s'").join(', ')}]');
+    stderr.writeln('.json list in gn file is out-of-date');
+    return 1;
+  }
+  for (final name in jsonFiles) {
+    final data = jsonDecode(File(name).readAsStringSync()) as Json;
+    if (!data.containsKey(dataKey)) {
+      throw StateError("Could not find '$dataKey' key in $name");
+    }
+    final entry = data[dataKey]! as Json;
+    if (entry.containsKey('library_path')) {
+      entry['library_path'] = basename(entry['library_path']! as String);
+    }
+    File(join(targetDir, basename(name))).writeAsStringSync(pyDumps(data));
+  }
+  final String platform = a.str('platform')!;
+  final prefix = a.flag('no_path_prefix') ? '' : (platform == 'Windows' ? r'..\\' : '../lib');
+  final String suffix = switch (platform) {
+    'Windows' => '.dll',
+    'Darwin' => '.dylib',
+    _ => '.so',
+  };
+  if (!_sameSet(_glob(sourceDir, '.json.in'), jsonInFiles)) {
+    stderr.writeln('.json.in list in gn file is out-of-date');
+    return 1;
+  }
+  for (final name in jsonInFiles) {
+    final String file = basename(name);
+    final String layer = file.substring(0, file.length - '.json.in'.length);
+    final String out = join(targetDir, file.substring(0, file.length - '.in'.length));
+    File(
+      out,
+    ).writeAsStringSync(readText(name).replaceAll('@JSON_LIBRARY_PATH@', '$prefix$layer$suffix'));
+  }
+  return 0;
+});

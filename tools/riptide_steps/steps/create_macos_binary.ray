@@ -1,0 +1,37 @@
+// Creates a universal binary from arm64 and x64 binaries with lipo (was flutter/sky/tools/create_macos_binary.py).
+//
+//   create_macos_binary.ray --in-arm64 <bin> --in-x64 <bin> --out <bin>
+
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('create_macos_binary.py', const [
+    Arg(['--in-arm64'], 'in_arm64', required: true),
+    Arg(['--in-x64'], 'in_x64', required: true),
+    Arg(['--out'], 'out', required: true),
+  ], argv);
+  for (final (path, arch) in [(a.str('in_arm64')!, 'arm64'), (a.str('in_x64')!, 'x64')]) {
+    if (!isfile(path)) {
+      stdout.writeln('Cannot find macOS $arch binary at $path');
+      return 1;
+    }
+  }
+  final List<String> command = [
+    'lipo',
+    a.str('in_arm64')!,
+    a.str('in_x64')!,
+    '-create',
+    '-output',
+    a.str('out')!,
+  ];
+  final int code = await runInherited(command);
+  if (code != 0) {
+    stderr.writeln("Command '${command.join(' ')}' returned non-zero exit status $code.");
+    return 1;
+  }
+  return 0;
+});

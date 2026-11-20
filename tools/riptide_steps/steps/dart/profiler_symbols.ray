@@ -1,0 +1,75 @@
+// Writes the profiler's symbol table (.sym) for a Mac binary from `nm` (port of
+// flutter/third_party/dart/runtime/tools/dart_profiler_symbols.py): u32 count, then (offset, size, name offset)
+// per function, then the NUL-terminated names, all little-endian.
+
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
+
+import '../../common/pyargs.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('dart_profiler_symbols.py', const [
+    Arg(['--nm'], 'nm'),
+    Arg(['--binary'], 'binary'),
+    Arg(['--output'], 'output'),
+  ], argv);
+  final String? nm = a.str('nm'), binary = a.str('binary'), output = a.str('output');
+  if (nm == null || nm.isEmpty) {
+    throw StateError('--nm not specified');
+  }
+  if (binary == null || binary.isEmpty) {
+    throw StateError('--binary not specified');
+  }
+  if (output == null || output.isEmpty) {
+    throw StateError('--output not specified');
+  }
+  // stderr merged into the parsed output, as the Python's Popen(stderr=STDOUT).
+  final Process p = await Process.start(nm, [
+    '--demangle',
+    '--numeric-sort',
+    '--print-size',
+    binary,
+  ]);
+  final bytes = <int>[];
+  await Future.wait([p.stdout.forEach(bytes.addAll), p.stderr.forEach(bytes.addAll)]);
+  await p.exitCode;
+  final regex = RegExp(r'^([0-9A-Za-z]+) ([0-9A-Za-z]+) (t|T|w|W) (.*)');
+  final symbols = <(int, int, List<int>)>[];
+  for (final String line in utf8.decode(bytes, allowMalformed: true).split('\n')) {
+    final RegExpMatch? m = regex.firstMatch(line);
+    if (m == null) {
+      continue;
+    }
+    int offset = int.parse(m.group(1)!, radix: 16);
+    if (offset > 0x100000000) {
+      offset -= 0x100000000;
+    }
+    final int size = int.parse(m.group(2)!, radix: 16);
+    final String name = m.group(4)!.split('(').first;
+    if (name == '__mh_execute_header') {
+      continue;
+    }
+    symbols.add((offset, size, utf8.encode(name)));
+  }
+  if (symbols.isEmpty) {
+    throw StateError('$binary has no symbols');
+  }
+  final out = BytesBuilder(copy: false);
+  void u32(int v) => out.add((ByteData(4)..setUint32(0, v, Endian.little)).buffer.asUint8List());
+  u32(symbols.length);
+  var nameOffset = 0;
+  for (final (int offset, int size, List<int> name) in symbols) {
+    u32(offset);
+    u32(size);
+    u32(nameOffset);
+    nameOffset += name.length + 1;
+  }
+  for (final (_, _, List<int> name) in symbols) {
+    out
+      ..add(name)
+      ..addByte(0);
+  }
+  File(output).writeAsBytesSync(out.takeBytes());
+  return 0;
+});

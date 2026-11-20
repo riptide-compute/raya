@@ -1,0 +1,145 @@
+// Lays out a Raya package (sky_engine) with its sdk_ext sources (port of the former
+// flutter/build/dart/tools/dart_pkg.py; GN names this file directly).
+
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray' as fs;
+import '../common/pyjson.ray';
+import '../common/pypath.ray';
+
+bool _dartFilter(String path) =>
+    isdir(path) || path.endsWith('.ray') && !basename(path).startsWith('.ray');
+
+void _ensureDir(String path) {
+  final String p = abspath(path);
+  if (!exists(p)) {
+    makedirs(p);
+  }
+}
+
+/// os.walk(top) with the filter applied to files and to the directories walked into.
+Iterable<String> _walk(String top, bool Function(String)? filter) sync* {
+  final List<FileSystemEntity> entries;
+  try {
+    entries = Directory(top).listSync(followLinks: false);
+  } on FileSystemException {
+    return;
+  }
+  final dirs = <String>[];
+  for (final e in entries) {
+    final String path = join(top, basename(e.path));
+    final bool isDir = isdir(path);
+    if (filter != null && !filter(path)) {
+      continue;
+    }
+    if (isDir) {
+      if (!islink(path)) {
+        dirs.add(path);
+      }
+    } else {
+      yield path;
+    }
+  }
+  for (final d in dirs) {
+    yield* _walk(d, filter);
+  }
+}
+
+void _copy(String fromRoot, String toRoot) {
+  if (!exists(fromRoot)) {
+    return;
+  }
+  if (isfile(fromRoot)) {
+    _ensureDir(dirname(toRoot));
+    fs.copy(fromRoot, toRoot);
+    return;
+  }
+  _ensureDir(toRoot);
+  for (final String from in _walk(fromRoot, null)) {
+    final String to = join(toRoot, relpath(from, fromRoot));
+    final String toDir = dirname(to);
+    if (!exists(toDir)) {
+      makedirs(toDir);
+    }
+    fs.copy(from, to);
+  }
+}
+
+/// os.path.commonprefix: the longest common string prefix.
+String _commonPrefix(List<String> paths) {
+  if (paths.isEmpty) {
+    return '';
+  }
+  String prefix = paths.first;
+  for (final String p in paths.skip(1)) {
+    var i = 0;
+    while (i < prefix.length && i < p.length && prefix.codeUnitAt(i) == p.codeUnitAt(i)) {
+      i++;
+    }
+    prefix = prefix.substring(0, i);
+  }
+  return prefix;
+}
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('dart_pkg.py', const [
+    Arg(['--dart-sdk'], 'dart_sdk'),
+    Arg(['--package-name'], 'package_name', required: true),
+    Arg(['--pkg-directory'], 'pkg_directory', required: true),
+    Arg(['--stamp-file'], 'stamp_file', required: true),
+    Arg(['--package-sources'], 'package_sources', kind: ArgKind.plus),
+    Arg(
+      ['--sdk-ext-directories'],
+      'sdk_ext_directories',
+      kind: ArgKind.star,
+      defaultValue: <String>[],
+    ),
+    Arg(['--sdk-ext-files'], 'sdk_ext_files', kind: ArgKind.star, defaultValue: <String>[]),
+    Arg(['--sdk-ext-mappings'], 'sdk_ext_mappings', kind: ArgKind.star, defaultValue: <String>[]),
+    Arg(['--read_only'], 'read_only', kind: ArgKind.storeTrue),
+  ], argv);
+  final List<String> packageSources = a.list('package_sources') ?? const [];
+  if (!packageSources.any((p) => basename(p) == 'pubspec.yaml')) {
+    stderr.writeln('dart_pkg: --package-sources has no pubspec.yaml');
+    return 1;
+  }
+  final String targetDir = join(a.str('pkg_directory')!, a.str('package_name'));
+  final String libPath = join(targetDir, 'lib');
+  _ensureDir(libPath);
+
+  final mappings = <String, Object?>{};
+  for (final String mapping in a.list('sdk_ext_mappings')!) {
+    final int comma = mapping.indexOf(',');
+    mappings[mapping.substring(0, comma)] = '../sdk_ext/${mapping.substring(comma + 1)}';
+  }
+  final String sdkextPath = join(libPath, '_sdkext');
+  if (mappings.isNotEmpty) {
+    File(sdkextPath).writeAsStringSync(pyDumps(mappings, indent: '  ', sortKeys: true));
+  } else if (lexists(sdkextPath)) {
+    File(sdkextPath).deleteSync();
+  }
+
+  String common = dirname(_commonPrefix(packageSources));
+  for (final source in packageSources) {
+    _copy(source, join(targetDir, relpath(source, common)));
+  }
+
+  final String sdkExtDir = join(targetDir, 'sdk_ext');
+  for (final String directory in a.list('sdk_ext_directories')!) {
+    final List<String> sources = _walk(directory, _dartFilter).toList();
+    final String prefix = _commonPrefix(sources);
+    for (final source in sources) {
+      _copy(source, join(sdkExtDir, relpath(source, prefix)));
+    }
+  }
+
+  final List<String> extFiles = a.list('sdk_ext_files')!;
+  common = dirname(_commonPrefix(extFiles));
+  for (final source in extFiles) {
+    _copy(source, join(sdkExtDir, relpath(source, common)));
+  }
+
+  File(a.str('stamp_file')!).writeAsStringSync('');
+  return 0;
+});

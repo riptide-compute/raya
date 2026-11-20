@@ -1,0 +1,41 @@
+// Writes binaryen's WasmIntrinsics.cpp and config.h (port of
+// flutter/third_party/dart/third_party/binaryen/generate_needed_files.py).
+
+import 'raya:io';
+
+import '../../common/pypath.ray';
+
+Future<int> run(List<String> argv) async {
+  final List<int> wat = File(argv[0]).readAsBytesSync();
+  final String watHex = wat.map((b) => '0x${b.toRadixString(16)}').join(',');
+  File(argv[2]).writeAsStringSync(
+    File(argv[1])
+        .readAsStringSync()
+        .replaceAll('@WASM_INTRINSICS_SIZE@', '${wat.length}')
+        .replaceAll('@WASM_INTRINSICS_EMBED@', watHex),
+  );
+  final String cmakeIn = argv[3];
+  final String cmake = File(cmakeIn).readAsStringSync();
+  final RegExpMatch m = RegExp(
+    r'project\(binaryen LANGUAGES C CXX VERSION (?<version>[0-9]+)\)',
+  ).firstMatch(cmake)!;
+  String version = m.namedGroup('version')!;
+  try {
+    final ProcessResult r = await Process.run('git', [
+      'rev-parse',
+      'HEAD',
+    ], workingDirectory: dirname(cmakeIn));
+    if (r.exitCode == 0) {
+      version = '$version (${(r.stdout as String).trim()})';
+    }
+  } on ProcessException {
+    // git missing: the bare version, as the Python's bare except.
+  }
+  File(argv[5]).writeAsStringSync(
+    File(argv[4])
+        .readAsStringSync()
+        .replaceAll('#cmakedefine', '#define')
+        .replaceAll(r'${PROJECT_VERSION}', version),
+  );
+  return 0;
+}

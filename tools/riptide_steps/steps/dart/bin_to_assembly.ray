@@ -1,0 +1,190 @@
+// Turns a binary blob into an assembly file that defines a symbol for it (and optionally its size)
+// (port of flutter/third_party/dart/runtime/tools/bin_to_assembly.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+
+const _darwin = <String>['mac', 'ios', 'watchos'];
+const _noDebugInfo = <String>['mac', 'ios', 'watchos', 'win', 'win_gnu'];
+
+int _fail(String message) {
+  stderr.write('$message\n');
+  stdout.write('Usage: bin_to_assembly.py [options]\n');
+  return 255;
+}
+
+void _header(StringBuffer w, String os, String symbol, bool executable) {
+  if (_darwin.contains(os)) {
+    w
+      ..write(executable ? '.text\n' : '.const\n')
+      ..write('.global _$symbol\n')
+      ..write('.balign 64\n')
+      ..write('_$symbol:\n');
+  } else if (os == 'win') {
+    w
+      ..write('ifndef _ML64_X64\n')
+      ..write('.model flat, C\n')
+      ..write('endif\n')
+      ..write(executable ? '.code\n' : '.const\n')
+      ..write('public $symbol\n')
+      ..write('$symbol label byte\n');
+  } else if (os == 'win_gnu') {
+    w
+      ..write(executable ? '.text\n' : '.section .rodata\n')
+      ..write('.global $symbol\n')
+      ..write('.balign 64\n')
+      ..write('$symbol:\n');
+  } else {
+    if (executable) {
+      w
+        ..write('.text\n')
+        ..write('.type $symbol STT_FUNC\n');
+    } else {
+      w
+        ..write('.section .rodata\n')
+        ..write('.type $symbol STT_OBJECT\n');
+    }
+    w
+      ..write('.global $symbol\n')
+      ..write('.balign 64\n')
+      ..write('$symbol:\n');
+  }
+}
+
+void _debugInfo(StringBuffer w, String output, String symbol, bool is64) {
+  w
+    ..write('.section .debug_abbrev,""\n')
+    ..write('.uleb128 1    // define abbreviation code\n')
+    ..write('.uleb128 0x11 // DW_TAG_compile_unit\n')
+    ..write('.byte 1       // DW_CHILDREN_yes\n')
+    ..write('.uleb128 0x3  // DW_AT_name\n')
+    ..write('.uleb128 0x8  // DW_FORM_string\n')
+    ..write('.uleb128 0x1b // DW_AT_comp_dir\n')
+    ..write('.uleb128 0x8  // DW_FORM_string\n')
+    ..write('.uleb128 0    // End of attributes\n')
+    ..write('.uleb128 0    // End of attributes\n')
+    ..write('.uleb128 2    // define abbreviation code\n')
+    ..write('.uleb128 0x34 // DW_TAG_variable\n')
+    ..write('.byte 0       // DW_CHILDREN_no\n')
+    ..write('.uleb128 0x3  // DW_AT_name\n')
+    ..write('.uleb128 0x8  // DW_FORM_STRING\n')
+    ..write('.uleb128 0x3f // DW_AT_external\n')
+    ..write('.uleb128 0xc  // DW_FORM_flag\n')
+    ..write('.uleb128 0x2  // DW_AT_location\n')
+    ..write('.uleb128 0x18 // DW_FORM_exprloc\n')
+    ..write('.uleb128 0    // End of attributes\n')
+    ..write('.uleb128 0    // End of attributes\n')
+    ..write('.uleb128 0    // End abbreviations\n')
+    ..write('.section .debug_info,""\n')
+    ..write('.4byte .Ldebug_info_end - .Ldebug_info_start\n')
+    ..write('.Ldebug_info_start:\n')
+    ..write('.2byte 5 // DWARF version 5\n')
+    ..write('.byte 1  // DW_UT_compile\n')
+    ..write('.byte ${is64 ? 8 : 4} // address size\n')
+    ..write('.4byte .debug_abbrev // debug_abbr_offset\n')
+    ..write('.uleb128 1     // use abbreviation code\n')
+    ..write('.string "$output" // DW_AT_name\n')
+    ..write('.string ""   // DW_AT_comp_dir\n')
+    ..write('.uleb128 2     // use abbreviation code\n')
+    ..write('.string "$symbol" // DW_AT_name\n')
+    ..write('.byte 1        // DW_AT_external\n');
+  if (is64) {
+    w
+      ..write('.uleb128 9   // DW_AT_location\n')
+      ..write('.uleb128 0x3 // DW_OP_addr \n')
+      ..write('.8byte $symbol\n');
+  } else {
+    w
+      ..write('.uleb128 5   // DW_AT_location\n')
+      ..write('.uleb128 0x3 // DW_OP_addr \n')
+      ..write('.4byte $symbol\n');
+  }
+  w
+    ..write('.uleb128 0 // end children\n')
+    ..write('.uleb128 0 // end entries\n')
+    ..write('.Ldebug_info_end:\n');
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('bin_to_assembly.py', const <Arg>[
+    Arg(<String>['--output'], 'output'),
+    Arg(<String>['--input'], 'input'),
+    Arg(<String>['--symbol_name'], 'symbol_name'),
+    Arg(<String>['--executable'], 'executable', kind: ArgKind.storeTrue),
+    Arg(<String>['--target_os'], 'target_os'),
+    Arg(<String>['--size_symbol_name'], 'size_symbol_name'),
+    Arg(<String>['--target_arch'], 'target_arch'),
+    Arg(<String>['--incbin'], 'incbin', kind: ArgKind.storeTrue),
+  ], argv);
+  String? opt(String n) => (a.str(n)?.isEmpty ?? true) ? null : a.str(n);
+  final String? output = opt('output');
+  final String? input = opt('input');
+  final String? symbol = opt('symbol_name');
+  final String? os = opt('target_os');
+  if (output == null) {
+    return _fail('--output not specified');
+  }
+  if (input == null) {
+    return _fail('--input not specified');
+  }
+  if (!isfile(input)) {
+    return _fail('input file does not exist: $input');
+  }
+  if (symbol == null) {
+    return _fail('--symbol_name not specified');
+  }
+  if (os == null) {
+    return _fail('--target_os not specified');
+  }
+  final bool executable = a.flag('executable');
+  final String? arch = a.str('target_arch');
+  final String? sizeSymbol = opt('size_symbol_name');
+  final w = StringBuffer();
+  _header(w, os, symbol, executable);
+  final int size = File(input).lengthSync();
+  if (a.flag('incbin')) {
+    w.write('.incbin "$input"\n');
+  } else {
+    final prefix = os == 'win' ? 'byte' : '.byte';
+    for (final int byte in File(input).readAsBytesSync()) {
+      w.write('$prefix $byte\n');
+    }
+  }
+  if (!_noDebugInfo.contains(os)) {
+    w.write('.size $symbol, .-$symbol\n');
+  }
+  final bool is64 = arch != null && <String>['arm64', 'x64', 'riscv64'].contains(arch);
+  if (sizeSymbol != null) {
+    if (arch == null || arch.isEmpty) {
+      return _fail('--target_arch not specified');
+    }
+    if (os == 'win') {
+      w
+        ..write('public $sizeSymbol\n')
+        ..write('$sizeSymbol label byte\n')
+        ..write(is64 ? 'qword $size\n' : 'dword $size\n');
+    } else {
+      if (_darwin.contains(os)) {
+        w
+          ..write('.global _$sizeSymbol\n')
+          ..write('_$sizeSymbol:\n');
+      } else {
+        w
+          ..write('.global $sizeSymbol\n')
+          ..write('$sizeSymbol:\n');
+      }
+      w.write(is64 ? '.quad $size\n' : '.long $size\n');
+    }
+  }
+  if (!executable && arch != null && !_noDebugInfo.contains(os)) {
+    _debugInfo(w, output, symbol, is64);
+  }
+  if (os == 'win') {
+    w.write('end\n');
+  }
+  File(output).writeAsStringSync(w.toString());
+  return 0;
+});

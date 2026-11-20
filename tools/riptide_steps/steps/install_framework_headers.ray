@@ -1,0 +1,30 @@
+// Replaces a framework's Headers directory with the given headers (was
+// flutter/sky/tools/install_framework_headers.py).
+//
+//   install_framework_headers.ray --location <dir> --headers <h>...
+
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('install_framework_headers.py', const <Arg>[
+    Arg(<String>['--headers'], 'headers', kind: ArgKind.plus, required: true),
+    Arg(<String>['--location'], 'location', required: true),
+  ], argv);
+  final String location = a.str('location')!;
+  // shutil.rmtree(normpath(location)), ignoring only a missing directory.
+  if (lexists(normpath(location))) {
+    rmtree(normpath(location));
+  }
+  if (!isdir(location)) {
+    Directory(location).createSync(recursive: true);
+  }
+  for (final String header in a.list('headers')!) {
+    copyfile(header, join(location, basename(header)));
+  }
+  return 0;
+});

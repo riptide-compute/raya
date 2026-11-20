@@ -1,9 +1,18 @@
 #!/bin/sh
 # GN's script_executable for Raya (tools/gn.ray passes it as --script-executable): runs every exec_script() and
-# action() script. A .ray script runs on the checked-in bootstrap Raya with no packages; any other script on python3
-# until it is moved to Raya. (gn runs with an empty environment: python3 comes from the default PATH.)
+# action() script. On the Mac every script goes to riptide-steps (tools/riptide_steps, the same tool as Evelyn's
+# engine/src/flutter/tools/riptide_steps, kept identical): Raya ports of the build steps run in-process, any other
+# .ray script on Raya, and a Python script without a port on python3 (RIPTIDE_STEPS_STRICT=1 makes that an error).
+# Elsewhere a .ray script runs on the checked-in bootstrap Raya with no packages and any other script on python3.
+# (gn runs with an empty environment: python3 comes from the default PATH.)
 here="$(cd "$(dirname "$0")" && pwd)"
+raya() { exec "$here/sdks/dart-sdk/bin/raya" --packages="$here/empty_package_config.json" "$@"; }
+if [ "$(uname -s)" = Darwin ]; then
+  # tools/raya_hooks.ray riptide-steps builds the binary; without it the dispatcher runs from source.
+  if [ -x "$here/riptide_steps/.bin/riptide-steps" ]; then exec "$here/riptide_steps/.bin/riptide-steps" "$@"; fi
+  raya "$here/riptide_steps/riptide_steps.ray" "$@"
+fi
 case "$1" in
-  *.ray) exec "$here/sdks/dart-sdk/bin/raya" --packages="$here/empty_package_config.json" "$@" ;;
+  *.ray) raya "$@" ;;
   *) exec python3 "$@" ;;
 esac

@@ -1,0 +1,29 @@
+// Writes ANGLEShaderProgramVersion.h: an MD5 over the names and text of the files in a response file
+// (port of flutter/third_party/angle/src/program_serialize_data_version.py).
+//
+//   program_serialize_data_version.ray <output header> <response file>
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/digest.ray';
+import '../../common/pyfs.ray';
+import '../../common/pytext.ray';
+
+Future<int> run(List<String> argv) async {
+  if (argv.length != 2) {
+    stderr.writeln('usage: program_serialize_data_version.py [-h] output_file response_file_name');
+    return 2;
+  }
+  final List<String> files = shlexSplit(File(argv[1]).readAsStringSync());
+  final md5 = Md5();
+  for (final file in files) {
+    md5.update(utf8.encode(file));
+    md5.update(utf8.encode(readText(file)));
+  }
+  File(argv[0]).writeAsStringSync(
+    '#define ANGLE_PROGRAM_VERSION "${md5.hexdigest()}"\n'
+    '#define ANGLE_PROGRAM_VERSION_HASH_SIZE 16\n',
+  );
+  return 0;
+}

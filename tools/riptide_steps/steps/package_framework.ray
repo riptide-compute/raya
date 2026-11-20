@@ -1,0 +1,58 @@
+// Creates the Versions/Current and top-level symlinks of a Mac framework and writes a stamp
+// (was build/config/mac/package_framework.py).
+//
+//   package_framework.ray --framework <fw> [--version <v>] [--contents <item>...] --stamp <file>
+
+import 'raya:io';
+
+import '../common/posix.ray';
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+void _relink(String dest, String link) {
+  if (lexists(link)) {
+    try {
+      unlink(link);
+    } on FileSystemException {
+      rmtree(link);
+    }
+  }
+  Link(link).createSync(dest);
+}
+
+String _pyRepr(Object? v) => switch (v) {
+  null => 'None',
+  final String s => "'${s.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}'",
+  final List<Object?> l => '[${l.map(_pyRepr).join(', ')}]',
+  _ => '$v',
+};
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('package_framework.py', const [
+    Arg(['--framework'], 'framework', required: true),
+    Arg(['--version'], 'version'),
+    Arg(['--contents'], 'contents', kind: ArgKind.plus),
+    Arg(['--stamp'], 'stamp', required: true),
+  ], argv);
+  final String framework = a.str('framework')!;
+  final String? version = a.str('version');
+  if (version != null) {
+    final String dir = join(framework, 'Versions', version);
+    if (!lexists(dir)) {
+      Directory(dir).createSync(recursive: true);
+      // os.makedirs(..., 744): the decimal mode the script passes, i.e. 0o1350, under the umask.
+      chmod(dir, 744 & ~currentUmask());
+    }
+    _relink(version, join(framework, 'Versions', 'Current'));
+  }
+  for (final String item in a.list('contents') ?? const <String>[]) {
+    _relink(join('Versions', 'Current', item), join(framework, item));
+  }
+  final String stamp = a.str('stamp')!;
+  File(stamp).writeAsStringSync(
+    'Namespace(framework=${_pyRepr(framework)}, version=${_pyRepr(version)}, '
+    'contents=${_pyRepr(a.list('contents'))}, stamp=${_pyRepr(stamp)})',
+  );
+  return 0;
+});

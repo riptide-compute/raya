@@ -1,0 +1,7 @@
+// Where the build runs: set once by riptide_steps.ray before any step.
+
+/// The build's source root: engine/src in Evelyn, the repository root in Raya.
+late String srcRoot;
+
+/// Raya's source tree: engine/src/flutter/third_party/dart in Evelyn, the repository root in Raya.
+late String dartRoot;

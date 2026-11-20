@@ -1,0 +1,52 @@
+// Hard-links a binary to its output and signs it (port of
+// flutter/third_party/dart/runtime/tools/dart_copy_and_codesign.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+
+Future<bool> _run(List<String> cmd) async {
+  final ProcessResult r = await Process.run(cmd.first, cmd.sublist(1));
+  if (r.exitCode == 0) {
+    return true;
+  }
+  print('failed to run: ${cmd.join(' ')}');
+  print('exit code: ${r.exitCode}');
+  print('stdout:');
+  print(r.stdout);
+  print('stdout:');
+  print(r.stderr);
+  return false;
+}
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('dart_copy_and_codesign.py', const [
+    Arg(['--identity'], 'identity'),
+    Arg(['--input'], 'input'),
+    Arg(['--output'], 'output'),
+  ], argv);
+  final String? identity = a.str('identity'), input = a.str('input'), output = a.str('output');
+  if (identity == null || identity.isEmpty) {
+    throw StateError('Missing code signing identity (--identity)');
+  }
+  if (input == null || input.isEmpty || output == null || output.isEmpty) {
+    throw StateError('Missing binaries to sign (--input)');
+  }
+  if (!await _run(['ln', '-f', input, output])) {
+    throw StateError('failed to copy');
+  }
+  const signArgs = [
+    '--deep',
+    '--force',
+    '--verify',
+    '--verbose',
+    '--timestamp',
+    '--options',
+    'runtime',
+    '--sign',
+  ];
+  if (!await _run(['codesign', ...signArgs, identity, output])) {
+    throw StateError('failed to codesign');
+  }
+  return 0;
+});

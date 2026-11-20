@@ -1,0 +1,23 @@
+// Copies a file with its permission bits, replacing a destination that is a link to the source
+// (was flutter/sky/tools/cp.py).
+//
+//   cp.ray <src> <dst>
+
+import '../common/posix.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+Future<int> run(List<String> argv) async {
+  final String src = argv[0], dst = normpath(argv[1]);
+  try {
+    copy(src, dst);
+  } on SameFileError {
+    final PosixStat st = lstatPath(dst)!;
+    if (!(st.isLink || statPath(dst)!.nlink > 1)) {
+      rethrow;
+    }
+    unlink(dst);
+    copy(src, dst);
+  }
+  return 0;
+}

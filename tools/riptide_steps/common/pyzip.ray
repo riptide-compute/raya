@@ -1,0 +1,213 @@
+// A zip writer that lays out bytes the way Python's zipfile.ZipFile(path, 'w', ZIP_DEFLATED) does for write() and
+// writestr(ZipInfo): local header, raw deflate at zlib's default level, central directory, end record. ZIP64 extra
+// fields are written past 2 GiB as zipfile does; archives that need the ZIP64 end record are refused.
+
+import 'raya:io';
+import 'raya:typed_data';
+
+import 'posix.ray';
+import 'pypath.ray';
+
+const int _zip64Limit = (1 << 31) - 1;
+const _stored = 0, _deflated = 8;
+
+final class _Entry {
+  _Entry(
+    this.name,
+    this.dosTime,
+    this.dosDate,
+    this.method,
+    this.crc,
+    this.compressedSize,
+    this.size,
+    this.externalAttr,
+    this.offset,
+    this.createSystem,
+  );
+  final List<int> name;
+  final int dosTime, dosDate, method, crc, compressedSize, size, externalAttr, offset, createSystem;
+}
+
+final class PyZipFile {
+  PyZipFile(String path) : _out = File(path).openSync(mode: FileMode.writeOnly);
+
+  final RandomAccessFile _out;
+  final _entries = <_Entry>[];
+
+  /// ZipFile.write(filename, arcname).
+  void write(String filename, String arcname) {
+    final PosixStat st = statPath(filename)!;
+    final t = DateTime.fromMicrosecondsSinceEpoch(st.mtimeNs ~/ 1000);
+    String name = normpath(arcname);
+    while (name.startsWith('/')) {
+      name = name.substring(1);
+    }
+    final int attr = (st.mode & 0xFFFF) << 16;
+    if (st.isDir) {
+      _add('$name/', t, _stored, Uint8List(0), attr | 0x10, 3);
+    } else {
+      _add(name, t, _deflated, File(filename).readAsBytesSync(), attr, 3);
+    }
+  }
+
+  /// ZipFile.writestr(ZipInfo(name) with create_system 3 and [externalAttr], data): stored, dated 1980-01-01.
+  void writestrInfo(String name, List<int> data, int externalAttr) =>
+      _add(name, DateTime(1980), _stored, Uint8List.fromList(data), externalAttr, 3);
+
+  void _add(
+    String name,
+    DateTime t,
+    int method,
+    Uint8List data,
+    int externalAttr,
+    int createSystem,
+  ) {
+    if (t.year < 1980) {
+      throw ArgumentError('ZIP does not support timestamps before 1980');
+    }
+    final List<int> nameBytes = _encodeName(name);
+    final int crc = crc32(data);
+    final List<int> compressed = method == _deflated ? ZLibEncoder(raw: true).convert(data) : data;
+    final int dosDate = (t.year - 1980) << 9 | t.month << 5 | t.day;
+    final int dosTime = t.hour << 11 | t.minute << 5 | (t.second ~/ 2);
+    final bool zip64 = data.length * 1.05 > _zip64Limit;
+    final int offset = _out.positionSync();
+    final extra = BytesBuilder();
+    int size = data.length, csize = compressed.length;
+    if (zip64) {
+      extra.add(_le16(1));
+      extra.add(_le16(16));
+      extra.add(_le64(size));
+      extra.add(_le64(csize));
+      size = csize = 0xFFFFFFFF;
+    }
+    final Uint8List extraBytes = extra.takeBytes();
+    final header = BytesBuilder()
+      ..add([0x50, 0x4b, 0x03, 0x04])
+      ..add(_le16(zip64 ? 45 : 20))
+      ..add(_le16(0)) // flag bits
+      ..add(_le16(method))
+      ..add(_le16(dosTime))
+      ..add(_le16(dosDate))
+      ..add(_le32(crc))
+      ..add(_le32(csize))
+      ..add(_le32(size))
+      ..add(_le16(nameBytes.length))
+      ..add(_le16(extraBytes.length))
+      ..add(nameBytes)
+      ..add(extraBytes);
+    _out.writeFromSync(header.takeBytes());
+    _out.writeFromSync(compressed);
+    _entries.add(
+      _Entry(
+        nameBytes,
+        dosTime,
+        dosDate,
+        method,
+        crc,
+        compressed.length,
+        data.length,
+        externalAttr,
+        offset,
+        createSystem,
+      ),
+    );
+  }
+
+  void close() {
+    final int start = _out.positionSync();
+    for (final _Entry e in _entries) {
+      final extra = <int>[];
+      int size = e.size, csize = e.compressedSize, offset = e.offset;
+      if (e.size > _zip64Limit || e.compressedSize > _zip64Limit) {
+        extra.addAll([e.size, e.compressedSize]);
+        size = csize = 0xFFFFFFFF;
+      }
+      if (e.offset > _zip64Limit) {
+        extra.add(e.offset);
+        offset = 0xFFFFFFFF;
+      }
+      final extraBytes = BytesBuilder();
+      if (extra.isNotEmpty) {
+        extraBytes.add(_le16(1));
+        extraBytes.add(_le16(8 * extra.length));
+        for (final v in extra) {
+          extraBytes.add(_le64(v));
+        }
+      }
+      final Uint8List x = extraBytes.takeBytes();
+      final version = extra.isNotEmpty ? 45 : 20;
+      final record = BytesBuilder()
+        ..add([0x50, 0x4b, 0x01, 0x02])
+        ..add([version, e.createSystem, version, 0])
+        ..add(_le16(0))
+        ..add(_le16(e.method))
+        ..add(_le16(e.dosTime))
+        ..add(_le16(e.dosDate))
+        ..add(_le32(e.crc))
+        ..add(_le32(csize))
+        ..add(_le32(size))
+        ..add(_le16(e.name.length))
+        ..add(_le16(x.length))
+        ..add(_le16(0))
+        ..add(_le16(0))
+        ..add(_le16(0))
+        ..add(_le32(e.externalAttr))
+        ..add(_le32(offset))
+        ..add(e.name)
+        ..add(x);
+      _out.writeFromSync(record.takeBytes());
+    }
+    final int end = _out.positionSync();
+    if (_entries.length > 0xFFFF || start > _zip64Limit || end - start > _zip64Limit) {
+      throw UnsupportedError('archive needs the ZIP64 end record');
+    }
+    final eocd = BytesBuilder()
+      ..add([0x50, 0x4b, 0x05, 0x06])
+      ..add(_le16(0))
+      ..add(_le16(0))
+      ..add(_le16(_entries.length))
+      ..add(_le16(_entries.length))
+      ..add(_le32(end - start))
+      ..add(_le32(start))
+      ..add(_le16(0));
+    _out.writeFromSync(eocd.takeBytes());
+    _out.truncateSync(_out.positionSync());
+    _out.closeSync();
+  }
+}
+
+/// ZipInfo._encodeFilenameFlags with flag_bits 0: ASCII names as they are; others as UTF-8 (the 0x800 flag is then
+/// set by zipfile; no step here archives non-ASCII names, so that is refused rather than emulated).
+List<int> _encodeName(String name) {
+  for (final int u in name.codeUnits) {
+    if (u > 0x7F) {
+      throw UnsupportedError('non-ASCII archive name: $name');
+    }
+  }
+  return name.codeUnits;
+}
+
+List<int> _le16(int v) => [v & 0xFF, (v >> 8) & 0xFF];
+List<int> _le32(int v) => [v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF];
+List<int> _le64(int v) => [for (var i = 0; i < 8; i++) (v >> (8 * i)) & 0xFF];
+
+final Uint32List _crcTable = () {
+  final table = Uint32List(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) {
+      c = (c & 1) != 0 ? 0xEDB88320 ^ (c >> 1) : c >> 1;
+    }
+    table[n] = c;
+  }
+  return table;
+}();
+
+int crc32(List<int> data) {
+  var c = 0xFFFFFFFF;
+  for (final b in data) {
+    c = _crcTable[(c ^ b) & 0xFF] ^ (c >> 8);
+  }
+  return c ^ 0xFFFFFFFF;
+}

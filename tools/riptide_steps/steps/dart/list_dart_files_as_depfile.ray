@@ -1,0 +1,58 @@
+// Writes a depfile listing a directory's .ray sources (not tests, .git, gen or test directories)
+// (port of flutter/third_party/dart/tools/list_dart_files_as_depfile.py).
+//
+//   list_dart_files_as_depfile.ray <depfile> <directory> [<top-level directory regexp>]
+
+import 'raya:io';
+
+import '../../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) async {
+  final String depfile = argv[0];
+  final String directory = isabs(argv[1]) ? argv[1] : realpath(argv[1]);
+  final RegExp? pattern = argv.length > 2 ? RegExp(argv[2]) : null;
+  final out = StringBuffer()
+    ..write(relpath(depfile))
+    ..write(':');
+  void walk(String root) {
+    final dirs = <String>[];
+    final files = <String>[];
+    // os.walk skips a directory it can't list (onerror=None), the top one included.
+    final List<FileSystemEntity> entries;
+    try {
+      entries = Directory(root).listSync(followLinks: false);
+    } on FileSystemException {
+      return;
+    }
+    for (final entity in entries) {
+      final String name = basename(entity.path);
+      if (isdir(join(root, name))) {
+        dirs.add(name);
+      } else {
+        files.add(name);
+      }
+    }
+    <String>['.git', 'gen', 'test'].forEach(dirs.remove);
+    if (pattern != null && root == directory) {
+      dirs.retainWhere((String d) => pattern.matchAsPrefix(d) != null);
+    }
+    for (final filename in files) {
+      if (filename.endsWith('.ray') && !filename.endsWith('_test.ray')) {
+        out
+          ..write(' ')
+          ..write(join(directory, root, filename).replaceAll(' ', r'\ '));
+      }
+    }
+    for (final d in dirs) {
+      if (!islink(join(root, d))) {
+        walk(join(root, d));
+      }
+    }
+  }
+
+  walk(directory);
+  out.write('\n');
+  File(depfile).writeAsStringSync(out.toString());
+  return 0;
+}

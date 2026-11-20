@@ -1,0 +1,25 @@
+// Writes SwiftShader's ICD JSON with the library path for the build
+// (port of flutter/third_party/swiftshader/src/Vulkan/write_icd_json.py).
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyjson.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('write_icd_json.py', const [
+    Arg(['--input'], 'input'),
+    Arg(['--output'], 'output'),
+    Arg(['--library_path'], 'library_path'),
+  ], argv);
+  final RandomAccessFile out = File(a.str('output')!).openSync(mode: FileMode.writeOnly);
+  try {
+    final data = jsonDecode(File(a.str('input')!).readAsStringSync()) as Json;
+    (data['ICD']! as Json)['library_path'] = a.str('library_path');
+    out.writeStringSync(pyDumps(data));
+  } finally {
+    out.closeSync();
+  }
+  return 0;
+});

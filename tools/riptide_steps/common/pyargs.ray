@@ -1,0 +1,226 @@
+// A command-line parser with the argparse/optparse behaviour the build steps' callers depend on: `--name value` and
+// `--name=value`, unique-prefix abbreviations of `--` options (`--exclude` for `--exclude_patterns`), single-dash
+// options with an attached value (`-I../..`), store_true, append, nargs=N / '+', positionals, and parse_known_args'
+// list of unknown arguments.
+
+import 'raya:io';
+
+enum ArgKind { store, storeTrue, append, appendN, plus, star }
+
+final class Arg {
+  const Arg(
+    this.flags,
+    this.dest, {
+    this.kind = ArgKind.store,
+    this.n = 1,
+    this.required = false,
+    this.defaultValue,
+    this.choices,
+  });
+  final List<String> flags;
+  final String dest;
+  final ArgKind kind;
+  final int n; // values per occurrence for appendN
+  final bool required;
+  final Object? defaultValue;
+  final List<String>? choices;
+}
+
+final class ParsedArgs {
+  ParsedArgs(this._values, this.positionals, this.extras);
+  final Map<String, Object?> _values;
+  final List<String> positionals;
+  final List<String> extras;
+
+  String? str(String dest) => _values[dest] as String?;
+  String strOr(String dest, String fallback) => (_values[dest] as String?) ?? fallback;
+  bool flag(String dest) => (_values[dest] as bool?) ?? false;
+  List<String>? list(String dest) => (_values[dest] as List?)?.cast<String>();
+  List<List<String>>? lists(String dest) => (_values[dest] as List?)?.cast<List<String>>();
+  bool has(String dest) => _values[dest] != null;
+}
+
+final class UsageError implements Exception {
+  UsageError(this.message);
+  final String message;
+  @override
+  @override
+  @override
+  @override
+  @override
+  String toString() => message;
+}
+
+final _negativeNumber = RegExp(r'^-\d+$|^-\d*\.\d+$');
+
+bool _looksLikeOption(String a) => a.startsWith('-') && a != '-' && !_negativeNumber.hasMatch(a);
+
+/// Parses [argv]. With [known] (parse_known_args), unknown options and surplus positionals go to `extras`;
+/// otherwise they're a UsageError.
+ParsedArgs parseArgs(
+  String prog,
+  List<Arg> spec,
+  List<String> argv, {
+  bool known = false,
+  bool abbrev = true,
+}) {
+  final values = <String, Object?>{};
+  for (final a in spec) {
+    values[a.dest] = switch (a.kind) {
+      ArgKind.storeTrue => a.defaultValue ?? false,
+      _ => a.defaultValue,
+    };
+  }
+  final Map<String, Arg> byFlag = {
+    for (final a in spec)
+      for (final f in a.flags) f: a,
+  };
+  final positionals = <String>[];
+  final extras = <String>[];
+  final seen = <Arg>{};
+
+  (Arg, String?)? resolve(String token) {
+    if (byFlag.containsKey(token)) {
+      return (byFlag[token]!, null);
+    }
+    final int eq = token.indexOf('=');
+    if (eq > 0) {
+      final String name = token.substring(0, eq), value = token.substring(eq + 1);
+      if (byFlag.containsKey(name)) {
+        return (byFlag[name]!, value);
+      }
+      if (abbrev && name.startsWith('--')) {
+        final Set<Arg> hits = {
+          for (final f in byFlag.keys)
+            if (f.startsWith(name)) byFlag[f]!,
+        };
+        if (hits.length == 1) {
+          return (hits.single, value);
+        }
+        if (hits.length > 1) {
+          throw UsageError('$prog: error: ambiguous option: $name');
+        }
+      }
+    }
+    if (token.startsWith('--')) {
+      if (!abbrev) {
+        return null;
+      }
+      final Set<Arg> hits = {
+        for (final f in byFlag.keys)
+          if (f.startsWith(token)) byFlag[f]!,
+      };
+      if (hits.length == 1) {
+        return (hits.single, null);
+      }
+      if (hits.length > 1) {
+        throw UsageError('$prog: error: ambiguous option: $token');
+      }
+      return null;
+    }
+    // Single dash: '-Xvalue' for a one-letter option -X.
+    final String short = token.substring(0, 2);
+    if (token.length > 2 && byFlag.containsKey(short)) {
+      return (byFlag[short]!, token.substring(2));
+    }
+    return null;
+  }
+
+  var i = 0;
+  var onlyPositionals = false;
+  while (i < argv.length) {
+    final String token = argv[i++];
+    if (onlyPositionals || !_looksLikeOption(token)) {
+      positionals.add(token);
+      continue;
+    }
+    if (token == '--') {
+      onlyPositionals = true;
+      continue;
+    }
+    final (Arg, String?)? hit = resolve(token);
+    if (hit == null) {
+      if (known) {
+        extras.add(token);
+        continue;
+      }
+      throw UsageError('$prog: error: unrecognized arguments: $token');
+    }
+    final (Arg arg, String? attached) = hit;
+    seen.add(arg);
+    String takeOne() {
+      if (attached != null) {
+        return attached;
+      }
+      if (i >= argv.length || _looksLikeOption(argv[i])) {
+        throw UsageError('$prog: error: argument ${arg.flags.join('/')}: expected one argument');
+      }
+      return argv[i++];
+    }
+
+    switch (arg.kind) {
+      case ArgKind.storeTrue:
+        if (attached != null) {
+          throw UsageError(
+            '$prog: error: argument ${arg.flags.join('/')}: ignored explicit argument',
+          );
+        }
+        values[arg.dest] = true;
+      case ArgKind.store:
+        final String v = takeOne();
+        if (arg.choices != null && !arg.choices!.contains(v)) {
+          throw UsageError("$prog: error: argument ${arg.flags.join('/')}: invalid choice: '$v'");
+        }
+        values[arg.dest] = v;
+      case ArgKind.append:
+        ((values[arg.dest] ??= <String>[]) as List<String>).add(takeOne());
+      case ArgKind.appendN:
+        final group = <String>[];
+        if (attached != null) {
+          group.add(attached);
+        }
+        while (group.length < arg.n) {
+          if (i >= argv.length || _looksLikeOption(argv[i])) {
+            throw UsageError(
+              '$prog: error: argument ${arg.flags.join('/')}: expected ${arg.n} arguments',
+            );
+          }
+          group.add(argv[i++]);
+        }
+        ((values[arg.dest] ??= <List<String>>[]) as List<List<String>>).add(group);
+      case ArgKind.star: // nargs='*': zero or more
+        final group = <String>[if (attached != null) attached];
+        while (i < argv.length && !_looksLikeOption(argv[i])) {
+          group.add(argv[i++]);
+        }
+        values[arg.dest] = group;
+      case ArgKind.plus:
+        final group = <String>[if (attached != null) attached];
+        while (i < argv.length && !_looksLikeOption(argv[i])) {
+          group.add(argv[i++]);
+        }
+        if (group.isEmpty) {
+          throw UsageError(
+            '$prog: error: argument ${arg.flags.join('/')}: expected at least one argument',
+          );
+        }
+        values[arg.dest] = group; // argparse keeps the last occurrence
+    }
+  }
+  for (final a in spec) {
+    if (a.required && !seen.contains(a)) {
+      throw UsageError('$prog: error: the following arguments are required: ${a.flags.join('/')}');
+    }
+  }
+  return ParsedArgs(values, positionals, extras);
+}
+
+/// Runs [body] with argparse's error convention: usage errors print to stderr and exit with 2.
+Future<int> withUsage(Future<int> Function() body) async {
+  try {
+    return await body();
+  } on UsageError catch (e) {
+    stderr.writeln(e.message);
+    return 2;
+  }
+}

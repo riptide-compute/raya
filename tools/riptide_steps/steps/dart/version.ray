@@ -1,0 +1,88 @@
+// The version helpers of flutter/third_party/dart/tools/utils.py that the version steps use.
+
+import 'raya:io';
+
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+import '../../common/srcroot.ray';
+
+/// utils.DART_DIR.
+String get dartDir => dartRoot;
+
+/// utils.Version.
+final class DartVersion {
+  DartVersion(
+    this.channel,
+    this.major,
+    this.minor,
+    this.patch,
+    this.prerelease,
+    this.prereleasePatch,
+  );
+  final String channel;
+  final String major;
+  final String minor;
+  final String patch;
+  final String prerelease;
+  final String prereleasePatch;
+}
+
+/// utils.ReadVersionFile.
+DartVersion? readVersionFile([String? versionFile]) {
+  final String path = versionFile ?? join(dartDir, 'tools', 'VERSION');
+  final String content;
+  try {
+    content = File(path).readAsStringSync();
+  } on FileSystemException {
+    stdout.writeln('Warning: Could not read VERSION file ($path)');
+    return null;
+  }
+  String? field(String pattern) => RegExp(pattern, multiLine: true).firstMatch(content)?[1];
+  final String? channel = field(r'^CHANNEL ([A-Za-z0-9]+)$');
+  final String? major = field(r'^MAJOR (\d+)$');
+  final String? minor = field(r'^MINOR (\d+)$');
+  final String? patch = field(r'^PATCH (\d+)$');
+  final String? prerelease = field(r'^PRERELEASE (\d+)$');
+  final String? prereleasePatch = field(r'^PRERELEASE_PATCH (\d+)$');
+  if (channel != null &&
+      major != null &&
+      minor != null &&
+      prerelease != null &&
+      prereleasePatch != null) {
+    return DartVersion(channel, major, minor, patch ?? 'None', prerelease, prereleasePatch);
+  }
+  stdout.writeln('Warning: VERSION file ($path) has wrong format');
+  return null;
+}
+
+/// utils.GetGitRevision.
+Future<String?> gitRevision() async {
+  final RunResult r = await runCapture(<String>[
+    'git',
+    'rev-parse',
+    'HEAD',
+  ], workingDirectory: dartDir);
+  final String revision = r.text.trim();
+  if (revision.length != 40) {
+    stderr.writeln('Warning: Could not parse git commit, output was $revision');
+    return null;
+  }
+  return revision;
+}
+
+/// utils.GetVersion.
+Future<String?> getVersion({bool noGitHash = false, String? versionFile}) async {
+  final DartVersion? v = readVersionFile(versionFile);
+  if (v == null) {
+    return null;
+  }
+  var suffix = '';
+  if (v.channel == 'main' || v.channel == 'be') {
+    suffix = noGitHash ? '-edge' : '-edge.${await gitRevision()}';
+  } else if (v.channel == 'beta' || v.channel == 'dev') {
+    suffix = '-${v.prerelease}.${v.prereleasePatch}.${v.channel}';
+  } else if (v.channel != 'stable') {
+    throw StateError('assert version.channel == stable');
+  }
+  return '${v.major}.${v.minor}.${v.patch}$suffix';
+}
