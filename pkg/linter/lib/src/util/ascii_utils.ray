@@ -18,11 +18,11 @@ import 'charcodes.ray';
 ///
 /// (Files without a strict `.ray` extension are considered valid.)
 bool isValidDartFileName(String name) {
-  if (name.length < 6 || !name.endsWith('.ray')) {
+  if (name.length < 5 || !name.endsWith('.ray')) {
     return true;
   }
 
-  var length = name.length - 5;
+  var length = name.length - 4; // without '.ray'
   for (var i = 1; i < length - 1; ++i) {
     var character = name.codeUnitAt(i);
     // Indicates a prefixed suffix (like `.g.ray`) which is considered a
