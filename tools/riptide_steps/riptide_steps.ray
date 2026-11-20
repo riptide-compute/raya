@@ -16,6 +16,13 @@ import 'raya:io';
 
 import 'common/pypath.ray';
 import 'common/srcroot.ray';
+import 'steps/android/android_artifacts.ray' as android_artifacts;
+import 'steps/android/android_illegal_imports.ray' as android_illegal_imports;
+import 'steps/android/create_flutter_jar.ray' as android_create_flutter_jar;
+import 'steps/android/gen_android_buildconfig.ray' as android_buildconfig;
+import 'steps/android/gen_javadoc.ray' as android_javadoc;
+import 'steps/android/generate_pom_file.ray' as android_pom_file;
+import 'steps/android/javac.ray' as android_javac;
 import 'steps/angle/commit_id.ray' as angle_commit_id;
 import 'steps/angle/embed_in_header.ray' as angle_embed_in_header;
 import 'steps/angle/metal_wrapper.ray' as angle_metal_wrapper;
@@ -67,6 +74,13 @@ const _metalShaders = 'flutter/third_party/angle/src/libANGLE/renderer/metal/sha
 /// Script path relative to engine/src -> its Raya port.
 final Map<String, Step> steps = <String, Step>{
   // Ours: GN names the .ray.
+  '$_here/steps/android/android_artifacts.ray': android_artifacts.run,
+  '$_here/steps/android/android_illegal_imports.ray': android_illegal_imports.run,
+  '$_here/steps/android/create_flutter_jar.ray': android_create_flutter_jar.run,
+  '$_here/steps/android/gen_android_buildconfig.ray': android_buildconfig.run,
+  '$_here/steps/android/gen_javadoc.ray': android_javadoc.run,
+  '$_here/steps/android/generate_pom_file.ray': android_pom_file.run,
+  '$_here/steps/android/javac.ray': android_javac.run,
   '$_here/steps/copy_info_plist.ray': copy_info_plist.run,
   '$_here/steps/cp.ray': cp.run,
   '$_here/steps/create_macos_binary.ray': create_macos_binary.run,

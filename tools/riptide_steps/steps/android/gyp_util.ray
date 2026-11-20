@@ -1,0 +1,99 @@
+// The parts of Chromium's build/android/gyp/util/build_utils.py that the engine's Android steps use.
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pypath.ray';
+import '../../common/pytext.ray';
+
+/// build_utils.ExpandFileArgs: replaces `@FileArg(file:key1:...:keyN)` with that JSON value.
+List<String> expandFileArgs(List<String> args) {
+  final re = RegExp(r'@FileArg\((.*?)\)');
+  final jsons = <String, Object?>{};
+  return <String>[
+    for (final arg in args)
+      () {
+        final RegExpMatch? m = re.firstMatch(arg);
+        if (m == null) {
+          return arg;
+        }
+        if (m.end != arg.length) {
+          throw StateError('Unexpected characters after FileArg: $arg');
+        }
+        final List<String> lookup = m.group(1)!.split(':');
+        Object? v = jsons.putIfAbsent(
+          lookup.first,
+          () => jsonDecode(File(lookup.first).readAsStringSync()),
+        );
+        for (final String k in lookup.skip(1)) {
+          v = (v! as Map<String, Object?>)[k];
+        }
+        return arg.substring(0, m.start) + (v is String ? v : jsonEncode(v));
+      }(),
+  ];
+}
+
+/// build_utils.ParseGypList: a GN list literal (`["a", "b"]`) or a shell-quoted string.
+List<String> parseGypList(String s) {
+  s = s.replaceAll('##', r'$');
+  if (!s.startsWith('[')) {
+    return shlexSplit(s);
+  }
+  final items = <String>[];
+  var i = 1;
+  while (true) {
+    while (i < s.length && (s[i] == ' ' || s[i] == ',' || s[i] == '\n')) {
+      i++;
+    }
+    if (i >= s.length) {
+      throw FormatException('unterminated GN list: $s');
+    }
+    if (s[i] == ']') {
+      return items;
+    }
+    if (s[i] != '"') {
+      throw FormatException('expected a string in GN list at $i: $s');
+    }
+    final b = StringBuffer();
+    i++;
+    while (s[i] != '"') {
+      if (s[i] == r'\' && i + 1 < s.length && r'"$\'.contains(s[i + 1])) {
+        i++;
+      }
+      b.write(s[i]);
+      i++;
+    }
+    i++;
+    items.add(b.toString());
+  }
+}
+
+/// build_utils.WriteDepfile, without GetPythonDependencies (the step's own sources are riptide-steps').
+void writeDepfile(String path, List<String> dependencies) =>
+    File(path).writeAsStringSync('$path: ${dependencies.join(' ')}\n');
+
+/// os.listdir: names in [dir] (any order, like Python's).
+List<String> listdir(String dir) => <String>[
+  for (final e in Directory(dir).listSync()) basename(e.path),
+];
+
+/// build_utils.FindInDirectory: files under [dir] whose name matches [pattern], in directory-walk order.
+List<String> findInDirectory(String dir, String pattern) {
+  final out = <String>[];
+  void walk(String d) {
+    final List<FileSystemEntity> entries = Directory(d).listSync(followLinks: false);
+    for (final e in entries) {
+      if (e is File && fnmatch(basename(e.path), pattern)) {
+        out.add(join(d, basename(e.path)));
+      }
+    }
+    for (final e in entries) {
+      if (e is Directory) {
+        walk(join(d, basename(e.path)));
+      }
+    }
+  }
+
+  walk(dir);
+  return out;
+}

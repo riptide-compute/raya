@@ -1,0 +1,202 @@
+// Compiles Java into a jar and a sources jar (was build/android/gyp/javac.py with jar.py, md5_check.py).
+//
+//   javac.ray [--depfile <d>] --jar-path <jar> [--jar-source-path <jar> --jar-source-base-dir <dir>]
+//             --classpath <gn list>... [--bootclasspath <gn list>...] [--java-version 1.8]
+//             [--javac-bin <javac>] [--jar-bin <jar>] [--src-gendirs <gn list>] [--javac-includes <gn list>]
+//             [--jar-excluded-classes <gn list>] [--additional-jar-files <gn list>...] [--classes-dir <dir>]
+//             [--chromium-code <int>] [--stamp <file>] <java>...
+//
+// javac.py's --java-srcjars, --main-class and --manifest-entry are unused by the engine and refused here.
+//
+// The <jar>.md5.stamp records hold the same digest md5_check.py writes. md5_check only skipped work when the
+// digest was unchanged, and every digest covered a fresh temporary directory, so both commands always ran; they
+// always run here.
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/digest.ray';
+import '../../common/pyargs.ray';
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+import '../../common/pytext.ray';
+import 'gyp_util.ray';
+
+/// md5_check: the digest of [inputPaths] (sorted; directories walked) and [inputStrings].
+String _md5Record(List<String> inputPaths, List<String> inputStrings) {
+  final md5 = Md5();
+  for (final p in [...inputPaths]..sort()) {
+    if (isdir(p)) {
+      for (final String f in findInDirectory(p, '*')) {
+        md5.update(File(f).readAsBytesSync());
+      }
+    } else {
+      md5.update(File(p).readAsBytesSync());
+    }
+  }
+  for (final s in inputStrings) {
+    md5.update(utf8.encode(s));
+  }
+  return md5.hexdigest();
+}
+
+/// build_utils.CheckOutput: runs [cmd]; on failure prints its output and throws; else forwards stderr
+/// (and stdout when [printStdout]).
+Future<void> _checkOutput(List<String> cmd, {String? cwd, bool printStdout = false}) async {
+  final ProcessResult r = await Process.run(cmd.first, cmd.sublist(1), workingDirectory: cwd);
+  final out = r.stdout as String, err = r.stderr as String;
+  if (r.exitCode != 0) {
+    stderr.write(out + err);
+    throw StateError('Command failed (${r.exitCode}): ${cmd.join(' ')}');
+  }
+  if (printStdout) {
+    stdout.write(out);
+  }
+  stderr.write(err);
+}
+
+/// jar.Jar: `jar cf0 <jar> <files relative to classesDir> <empty file>` in [classesDir], then its md5 record.
+Future<void> _jar(List<String> files, String classesDir, String jarPath, String jarBin) async {
+  jarPath = abspath(jarPath);
+  final cmd = <String>[jarBin, 'cf0', jarPath, for (final f in files) relpath(f, classesDir)];
+  // jar.py adds an empty file from its own fresh temporary directory (the jar keeps that path).
+  final Directory emptyDir = Directory.systemTemp.createTempSync('riptide-jar');
+  final String empty = join(emptyDir.path, '.empty');
+  File(empty).writeAsStringSync('');
+  cmd.add(relpath(empty, classesDir));
+  try {
+    await _checkOutput(cmd, cwd: classesDir);
+  } finally {
+    emptyDir.deleteSync(recursive: true);
+  }
+  File('$jarPath.md5.stamp').writeAsStringSync(_md5Record(files, cmd));
+  if (!exists(jarPath)) {
+    throw StateError('$jarPath is missing');
+  }
+  File(jarPath).setLastModifiedSync(DateTime.now());
+}
+
+List<String> _gypLists(List<String>? args) => <String>[
+  for (final a in args ?? const <String>[]) ...parseGypList(a),
+];
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('javac.py', const <Arg>[
+    Arg(<String>['--depfile'], 'depfile'),
+    Arg(<String>['--src-gendirs'], 'src_gendirs'),
+    Arg(<String>['--java-srcjars'], 'java_srcjars', kind: ArgKind.append),
+    Arg(<String>['--bootclasspath'], 'bootclasspath', kind: ArgKind.append),
+    Arg(<String>['--classpath'], 'classpath', kind: ArgKind.append),
+    Arg(<String>['--javac-includes'], 'javac_includes'),
+    Arg(<String>['--jar-excluded-classes'], 'jar_excluded_classes', defaultValue: ''),
+    Arg(<String>['--chromium-code'], 'chromium_code'),
+    Arg(<String>['--javac-bin'], 'javac_bin', defaultValue: 'javac'),
+    Arg(<String>['--jar-bin'], 'jar_bin', defaultValue: 'jar'),
+    Arg(<String>['--java-version'], 'java_version', defaultValue: '1.8'),
+    Arg(<String>['--classes-dir'], 'classes_dir'),
+    Arg(<String>['--jar-path'], 'jar_path'),
+    Arg(<String>['--jar-source-path'], 'jar_source_path'),
+    Arg(<String>['--jar-source-base-dir'], 'jar_source_base_dir'),
+    Arg(<String>['--main-class'], 'main_class'),
+    Arg(<String>['--manifest-entry'], 'manifest_entry', kind: ArgKind.append),
+    Arg(<String>['--additional-jar-files'], 'additional_jar_files', kind: ArgKind.append),
+    Arg(<String>['--stamp'], 'stamp'),
+  ], expandFileArgs(argv));
+  for (final unsupported in <String>['java_srcjars', 'main_class', 'manifest_entry']) {
+    if (a.has(unsupported) &&
+        (a.list(unsupported) ?? <String>[a.str(unsupported) ?? '']).any((v) => v.isNotEmpty)) {
+      throw UsageError('javac.ray: --${unsupported.replaceAll('_', '-')} is not supported');
+    }
+  }
+  final List<String> bootclasspath = _gypLists(a.list('bootclasspath'));
+  final List<String> classpath = _gypLists(a.list('classpath'));
+  var javaFiles = <String>[...a.positionals];
+  if (a.str('src_gendirs') != null) {
+    for (final String d in parseGypList(a.str('src_gendirs')!)) {
+      javaFiles.addAll(findInDirectory(d, '*.java'));
+    }
+  }
+  final List<String> additionalJarFiles = _gypLists(a.list('additional_jar_files'));
+  final inputFiles = <String>[...bootclasspath, ...classpath, ...javaFiles];
+  final String chromiumCode = a.str('chromium_code') ?? '';
+  final bool chromium = chromiumCode.isNotEmpty && int.parse(chromiumCode) != 0;
+  final String tempDir = Directory.systemTemp.createTempSync('riptide-javac').path;
+  try {
+    final String classesDir = join(tempDir, 'classes');
+    makedirs(classesDir);
+    if (a.str('javac_includes') != null) {
+      final List<String> includes = parseGypList(a.str('javac_includes')!);
+      javaFiles = <String>[
+        for (final f in javaFiles)
+          if (includes.any((p) => fnmatch(f, p))) f,
+      ];
+    }
+    if (javaFiles.isNotEmpty) {
+      final cmd = <String>[
+        a.str('javac_bin')!,
+        '-g',
+        '-encoding',
+        'UTF-8',
+        '-classpath',
+        classpath.join(':'),
+        '-d',
+        classesDir,
+        '-Xlint:-deprecation',
+        if (bootclasspath.isNotEmpty) ...<String>[
+          '-bootclasspath',
+          bootclasspath.join(':'),
+          '-source',
+          a.str('java_version')!,
+          '-target',
+          a.str('java_version')!,
+        ],
+        if (chromium) '-Xlint:unchecked' else '-XDignore.symbol.file',
+        ...javaFiles,
+      ];
+      await _checkOutput(cmd, printStdout: chromium);
+    }
+    final String? jarPath = a.str('jar_path');
+    if (jarPath != null) {
+      final String? base = a.str('jar_source_base_dir');
+      final relAdditional = <String>[];
+      for (final f in additionalJarFiles) {
+        final String rel = relpath(f, base);
+        copyfile(f, join(classesDir, rel));
+        relAdditional.add(rel);
+      }
+      final List<String> excluded = parseGypList(a.str('jar_excluded_classes')!);
+      final classFiles = <String>[
+        for (final f in findInDirectory(classesDir, '*.class'))
+          if (!excluded.any((p) => fnmatch(f, p))) f,
+      ];
+      // jar.Jar takes the additional files as already-relative names after the class files.
+      await _jar(
+        <String>[...classFiles, for (final r in relAdditional) join(classesDir, r)],
+        classesDir,
+        jarPath,
+        a.str('jar_bin')!,
+      );
+      if (a.str('jar_source_path') != null) {
+        await _jar(javaFiles, base!, a.str('jar_source_path')!, a.str('jar_bin')!);
+      }
+    }
+    if (a.str('classes_dir') != null) {
+      final String dst = a.str('classes_dir')!;
+      if (exists(dst)) {
+        rmtree(dst);
+      }
+      await runInherited(<String>['/bin/cp', '-R', classesDir, dst]);
+    }
+  } finally {
+    Directory(tempDir).deleteSync(recursive: true);
+  }
+  if (a.str('depfile') != null) {
+    writeDepfile(a.str('depfile')!, inputFiles);
+  }
+  if (a.str('stamp') != null) {
+    File(a.str('stamp')!).writeAsStringSync('', mode: FileMode.append);
+    File(a.str('stamp')!).setLastModifiedSync(DateTime.now());
+  }
+  return 0;
+});

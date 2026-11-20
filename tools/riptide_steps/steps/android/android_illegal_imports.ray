@@ -1,0 +1,64 @@
+// Checks the Flutter Android library for forbidden imports (was flutter/tools/android_illegal_imports.py).
+//
+//   android_illegal_imports.ray --stamp <stamp> --files <java>...
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+
+const String _androidLog = 'android.util.Log';
+const String _androidxTrace = 'androidx.tracing.Trace';
+const String _androidTrace = 'android.tracing.Trace';
+const String _versionCodes = 'VERSION_CODES';
+
+bool _checkBadFiles(List<String> badFiles, String badClass, String goodClass) {
+  if (badFiles.isEmpty) {
+    return false;
+  }
+  print('');
+  print('Illegal import $badClass detected in the following files:');
+  for (final f in badFiles) {
+    print('  - $f');
+  }
+  print('Use $goodClass instead.');
+  print('');
+  return true;
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('android_illegal_imports.py', const <Arg>[
+    Arg(<String>['--stamp'], 'stamp', required: true),
+    Arg(<String>['--files'], 'files', kind: ArgKind.plus, required: true),
+  ], argv);
+  File(a.str('stamp')!).writeAsStringSync('', mode: FileMode.append);
+  final badLog = <String>[];
+  final badTrace = <String>[];
+  final badVersionCodes = <String>[];
+  for (final String file in a.list('files')!) {
+    if (file.endsWith('io/flutter/Log.java') ||
+        file.endsWith('io/flutter/util/TraceSection.java') ||
+        file.endsWith('io/flutter/Build.java')) {
+      continue;
+    }
+    final String contents = File(file).readAsStringSync();
+    if (contents.contains(_androidLog)) {
+      badLog.add(file);
+    }
+    if (contents.contains(_androidxTrace) || contents.contains(_androidTrace)) {
+      badTrace.add(file);
+    }
+    if (contents.contains(_versionCodes)) {
+      badVersionCodes.add(file);
+    }
+  }
+  final bool bad =
+      _checkBadFiles(badLog, _androidLog, 'io.flutter.Log') ||
+      _checkBadFiles(badTrace, 'android[x].tracing.Trace', 'io.flutter.util.TraceSection') ||
+      _checkBadFiles(
+        badVersionCodes,
+        'android.os.Build.VERSION_CODES',
+        'io.flutter.Build.API_LEVELS',
+      );
+  return bad ? 1 : 0;
+});

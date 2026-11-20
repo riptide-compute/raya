@@ -13,7 +13,9 @@ binary is missing or older than its sources.
 - **Our steps** live in `steps/` and our GN files name the `.ray` directly: `gn_run_binary`, `xxd`,
   `metal_library`, `zip`, `cp`, `swiftc` (the Swift tool), `install_framework_headers`,
   `create_xcframework`, `create_macos_binary`, `copy_info_plist`, `package_framework`, `gen_executable_call`,
-  `dart_pkg`.
+  `dart_pkg`. The Android build's steps are in `steps/android` (`javac`, `create_flutter_jar`,
+  `generate_pom_file`, `gen_javadoc`, `gen_android_buildconfig`, `android_illegal_imports`,
+  `android_artifacts`); their Python originals, Chromium's `build/android/gyp` included, are deleted.
 - **Third-party steps** keep their `.py` paths, because their `BUILD.gn` files come from Raya's tree and
   from Google's ANGLE, Vulkan, SwiftShader and SPIRV-Tools checkouts. The debug and test builds add
   Chromium's `build/write_buildflag_header.py`, Perfetto's, binaryen's, glslang's extension headers and
