@@ -39,8 +39,9 @@ import 'raya:async';
 import 'raya:convert';
 import 'raya:io';
 
-const storeGit = '/Volumes/RiptideCode/git/riptide/deps';
-const storeCipd = '/Volumes/RiptideCode/cipd';
+// RIPTIDE_DEPS_STORE_GIT / RIPTIDE_DEPS_STORE_CIPD point at other stores (the tests' scratch ones).
+final storeGit = Platform.environment['RIPTIDE_DEPS_STORE_GIT'] ?? '/Volumes/RiptideCode/git/riptide/deps';
+final storeCipd = Platform.environment['RIPTIDE_DEPS_STORE_CIPD'] ?? '/Volumes/RiptideCode/cipd';
 
 late final Options opts;
 
@@ -280,10 +281,12 @@ class Checkout {
     required Map<String, Object?> customVars,
     required Map<String, Object?> customDeps,
     required String? parentCondition,
+    String? Function()? source,
   }) {
     final file = File(depsPath);
-    if (!file.existsSync()) return;
-    final deps = DepsFile.parse(depsPath, file.readAsStringSync());
+    final text = source != null ? source() : (file.existsSync() ? file.readAsStringSync() : null);
+    if (text == null) return;
+    final deps = DepsFile.parse(depsPath, text);
     files.add(deps);
     final env = deps.evaluateTop(builtinVars(), customVars);
     final vars = deps.vars;
@@ -326,6 +329,7 @@ class Checkout {
           customVars: const {},
           customDeps: const {},
           parentCondition: dep.condition,
+          source: () => nestedDepsSource('$root/$path', dep.rev),
         );
       }
     }
@@ -615,10 +619,11 @@ class Dep {
       final tar = File(cipdArchive(p));
       if (!tar.existsSync()) throw DepsError('${p.name}@${p.version} is not in the store ($storeCipd); riptide deps mirror');
       final manifest = jsonDecode(File(cipdManifest(p)).readAsStringSync()) as Map;
-      // Remove the previous version's files first (only the ones its manifest lists).
+      // Clear what is at each path the package writes (only the ones its manifest lists), so a file that became a
+      // link or a link that became a file unpacks cleanly. Links are removed as links, never followed: a link whose
+      // target went first is dangling, and a path an earlier, interrupted replace already removed is fine.
       for (final name in (manifest['files'] as List).cast<String>()) {
-        final f = File('$dir/$name');
-        if (f.existsSync() || Link('$dir/$name').existsSync()) f.deleteSync();
+        removeEntry('$dir/$name');
       }
       final r = await Process.run('tar', ['-xpf', tar.path, '-C', dir]);
       if (r.exitCode != 0) throw DepsError('tar -x ${tar.path}: ${r.stderr}');
@@ -1337,6 +1342,43 @@ class _Cond {
     }
     throw DepsError('condition "$text": unexpected "${t.text}"');
   }
+}
+
+// Removes the file or link at <path> without following links. Directories stay (tar merges into them); a path that
+// isn't there is already done, which makes an interrupted CIPD replace resumable.
+void removeEntry(String path) {
+  try {
+    switch (FileSystemEntity.typeSync(path, followLinks: false)) {
+      case FileSystemEntityType.link:
+        Link(path).deleteSync();
+      case FileSystemEntityType.file:
+        File(path).deleteSync();
+      default:
+        break;
+    }
+  } on PathNotFoundException {
+    // Gone between the check and the delete (or a parent directory went first).
+  }
+}
+
+// The DEPS of a recursedeps checkout at <rev>: from disk when the checkout is already there, else from the pinned
+// commit (git show), so a stale checkout's DEPS (other revisions, Google URLs) is never read. Null when the commit
+// isn't in the checkout yet: the sync moves it there and the next pass reads it.
+String? nestedDepsSource(String dir, String? rev) {
+  final onDisk = File('$dir/DEPS');
+  if (rev == null || !Directory('$dir/.git').existsSync() && !File('$dir/.git').existsSync()) {
+    return onDisk.existsSync() ? onDisk.readAsStringSync() : null;
+  }
+  String? out(List<String> args) {
+    final r = Process.runSync('git', args, workingDirectory: dir);
+    return r.exitCode == 0 ? (r.stdout as String) : null;
+  }
+
+  final want = out(['rev-parse', '--verify', '-q', '$rev^{commit}'])?.trim();
+  if (want == null) return null;
+  final head = out(['rev-parse', 'HEAD'])?.trim();
+  if (head == want) return onDisk.existsSync() ? onDisk.readAsStringSync() : null;
+  return out(['show', '$want:DEPS']);
 }
 
 // The commit a revision names in <dir> (a tag object peels to its commit), or null when <dir> doesn't have it.
