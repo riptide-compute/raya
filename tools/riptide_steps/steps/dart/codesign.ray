@@ -1,0 +1,56 @@
+// Signs binaries with the entitlements runtime/tools/entitlements/<name>.plist when there is one (port of
+// flutter/third_party/dart/runtime/tools/dart_codesign.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+import '../../common/srcroot.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('dart_codesign.py', const [
+    Arg(['--identity'], 'identity'),
+    Arg(['--binary'], 'binary', kind: ArgKind.append),
+  ], argv);
+  final String? identity = a.str('identity');
+  if (identity == null || identity.isEmpty) {
+    throw StateError('Missing code signing identity (--identity)');
+  }
+  final List<String> binaries = a.list('binary') ?? const [];
+  if (binaries.isEmpty) {
+    throw StateError('Missing binaries to sign (--binary)');
+  }
+  for (final binary in binaries) {
+    final cmd = <String>[
+      'codesign',
+      '--deep',
+      '--force',
+      '--verify',
+      '--verbose',
+      '--timestamp',
+      '--options',
+      'runtime', //
+      '--sign', identity,
+    ];
+    final String entitlements = join(
+      dartRoot,
+      'runtime/tools/entitlements',
+      '${basename(binary)}.plist',
+    );
+    if (exists(entitlements)) {
+      cmd.addAll(['--entitlements', entitlements]);
+    }
+    cmd.add(binary);
+    final ProcessResult r = await Process.run(cmd.first, cmd.sublist(1));
+    if (r.exitCode != 0) {
+      print('failed to run: ${cmd.join(' ')}');
+      print('exit code: ${r.exitCode}');
+      print('stdout:');
+      print(r.stdout);
+      print('stdout:');
+      print(r.stderr);
+      throw StateError('failed to codesign');
+    }
+  }
+  return 0;
+});

@@ -1,0 +1,123 @@
+// Writes ANGLE's commit header (hash, date, position) and its depfile on git's HEAD files (port of
+// flutter/third_party/angle/src/commit_id.py).
+//
+//   commit_id.ray position
+//   commit_id.ray gen <output> [depfile]
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pypath.ray';
+import '../../common/srcroot.ray';
+
+const _usage =
+    'Usage: commit_id.py position               - print commit position\n'
+    '       commit_id.py gen <output> [depfile] - generate commit.h';
+
+/// grab_output: `sh -c command` in [cwd], stdout stripped (stderr passes through, as with
+/// shell=True).
+Future<String> _grab(String command, String cwd) async {
+  final Process p = await Process.start('/bin/sh', <String>['-c', command], workingDirectory: cwd);
+  final out = <int>[];
+  await Future.wait(<Future<void>>[
+    p.stdout.forEach(out.addAll),
+    p.stderr.forEach(stderr.add),
+    p.stdin.close(),
+  ]);
+  await p.exitCode;
+  return utf8.decode(out).trim();
+}
+
+Future<bool> _gitDirExists(String cwd) async {
+  bool ret = exists(join(cwd, '.git', 'HEAD'));
+  if (!ret && exists(join(cwd, '.git'))) {
+    ret = await _grab('git rev-parse --is-inside-work-tree', cwd) == 'true';
+  }
+  return ret;
+}
+
+Future<List<String>> _gitInputs(String cwd) async {
+  final String storage = await _grab('git config --get extensions.refStorage', cwd);
+  final bool reftable = storage.isNotEmpty && storage == 'reftable';
+  final String gitDir = normpath(join(cwd, await _grab('git rev-parse --git-dir', cwd)));
+  final String head = join(gitDir, 'HEAD');
+  final ret = <String>[if (!reftable) head];
+  final String common = normpath(join(cwd, await _grab('git rev-parse --git-common-dir', cwd)));
+  final List<String> result = File(head).readAsStringSync().trim().split(RegExp(r'\s+'));
+  if (result[0] == 'ref:') {
+    if (reftable) {
+      ret.add(join(common, 'reftable', 'tables.list'));
+    } else {
+      final String refFile = result[1];
+      final String refPath = join(common, refFile);
+      if (!exists(refPath)) {
+        final List<String> refs = File(join(common, 'packed-refs'))
+            .readAsStringSync()
+            .trim()
+            .split('\n')
+            .where((String r) => r.trim()[0] != '#')
+            .map((String r) => r.split(' '))
+            .where((List<String> r) => r[1] == refFile)
+            .map((List<String> r) => r[0])
+            .toList();
+        if (refs.length != 1) {
+          throw StateError('assert len(refs) == 1');
+        }
+        File(refPath).writeAsStringSync('${refs[0]}\n');
+      }
+      ret.add(join(common, refFile));
+    }
+  }
+  return ret;
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) async {
+  if (argv.isEmpty) {
+    stderr.writeln(_usage);
+    return 1;
+  }
+  final String operation = argv[0];
+  final String aospAngle = join('.', 'external', 'angle');
+  final String cwd = exists(aospAngle)
+      ? aospAngle
+      : join(srcRoot, 'flutter/third_party/angle/src', '..');
+  final bool gitDirExists = await _gitDirExists(cwd);
+  if (operation == 'position') {
+    stdout.writeln(gitDirExists ? await _grab('git rev-list HEAD --count', cwd) : '0');
+    return 0;
+  }
+  if (argv.length < 2 || operation != 'gen') {
+    stderr.writeln(_usage);
+    return 1;
+  }
+  final String output = argv[1];
+  final String? depfile = argv.length == 3 ? argv[2] : null;
+  const size = 12;
+  var date = 'unknown date';
+  var position = '0';
+  String? id = Platform.environment['ANGLE_UPSTREAM_HASH'];
+  if (gitDirExists && (id == null || id.isEmpty)) {
+    id = await _grab('git rev-parse --short=$size HEAD', cwd);
+    final String d = await _grab('git show -s --format=%ci HEAD', cwd);
+    if (d.isNotEmpty) {
+      date = d;
+    }
+    final String p = await _grab('git rev-list HEAD --count', cwd);
+    if (p.isNotEmpty) {
+      position = p;
+    }
+  }
+  final String hash = (id == null || id.isEmpty) ? 'unknown hash' : id;
+  File(output).writeAsStringSync(
+    '#define ANGLE_COMMIT_HASH "$hash"\n'
+    '#define ANGLE_COMMIT_HASH_SIZE $size\n'
+    '#define ANGLE_COMMIT_DATE "$date"\n'
+    '#define ANGLE_COMMIT_POSITION $position\n',
+  );
+  if (depfile != null) {
+    final List<String> inputs = gitDirExists ? await _gitInputs(cwd) : const <String>[];
+    File(depfile).writeAsStringSync('$output: ${inputs.map(relpath).join(' ')}\n');
+  }
+  return 0;
+}

@@ -1,0 +1,754 @@
+// Generates SPIRV-Tools' compressed grammar tables (core_tables_body.inc / core_tables_header.inc)
+// from the SPIR-V JSON grammars (port of SPIRV-Tools' utils/ggt.py and its Table package, in
+// vulkan-deps and swiftshader). The string table's offsets depend on the order strings are first
+// added, so the calls below keep ggt.py's order.
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyjson.ray';
+import '../../common/pypath.ray';
+
+/// ggt.GrammarError.
+final class GrammarError implements Exception {
+  GrammarError(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+const _extensionsFromRegistry = <String>[
+  'SPV_AMD_gpu_shader_half_float',
+  'SPV_AMD_gpu_shader_int16',
+  'SPV_KHR_non_semantic_info',
+  'SPV_EXT_relaxed_printf_string_address_space',
+];
+
+/// Table.IndexRange.
+final class IR {
+  const IR(this.first, this.count);
+  final int first;
+  final int count;
+  @override
+  bool operator ==(Object other) => other is IR && other.first == first && other.count == count;
+  @override
+  int get hashCode => Object.hash(first, count);
+  @override
+  String toString() => 'IR($first, $count)';
+}
+
+/// Table.Context.
+final class Context {
+  int stringTotalLen = 0;
+  final List<String> stringBuffer = <String>[];
+  final Map<String, IR> strings = <String, IR>{};
+  final Map<IR, String> irToString = <IR, String>{};
+  final Map<String, List<IR>> rangeBuffer = <String, List<IR>>{};
+  final Map<String, Map<String, IR>> ranges = <String, Map<String, IR>>{};
+
+  String getString(IR ir) {
+    final String? s = irToString[ir];
+    if (s == null) {
+      throw StateError('unregistered index range $ir');
+    }
+    return s;
+  }
+
+  IR addString(String s) {
+    final IR? known = strings[s];
+    if (known != null) {
+      return known;
+    }
+    final int space = s.runes.length + 1;
+    final ir = IR(stringTotalLen, space);
+    strings[s] = ir;
+    irToString[ir] = s;
+    stringTotalLen += space;
+    stringBuffer.add(s);
+    return ir;
+  }
+
+  IR addStringList(String kind, List<String> words) {
+    // StringList key: list equality ([] and [''] differ).
+    final String key = words.map((String w) => '$w\u0000').join();
+    final Map<String, IR> entry = ranges.putIfAbsent(kind, () {
+      rangeBuffer[kind] = <IR>[];
+      return <String, IR>{};
+    });
+    final IR? known = entry[key];
+    if (known != null) {
+      return known;
+    }
+    final newRanges = <IR>[for (final s in words) addString(s)];
+    final List<IR> buffer = rangeBuffer[kind]!;
+    final ir = IR(buffer.length, newRanges.length);
+    buffer.addAll(newRanges);
+    entry[key] = ir;
+    return ir;
+  }
+}
+
+List<Json> _objects(Object? list) => ((list as List<Object?>?) ?? const <Object?>[]).cast<Json>();
+
+List<String> _strings(Json o, String key) =>
+    ((o[key] as List<Object?>?) ?? const <Object?>[]).cast<String>();
+
+int _int(Object? v) => v is int ? v : int.parse(v! as String);
+
+/// Table.Operand.value.
+int _operandValue(Json o) {
+  final Object? v = o['value'];
+  if (v is int) {
+    return v;
+  }
+  if (v is String) {
+    return v.startsWith('0x') ? int.parse(v.substring(2), radix: 16) : int.parse(v);
+  }
+  throw StateError('operand needs a value integer or string');
+}
+
+String _enumerant(Json o) {
+  final Object? r = o['enumerant'];
+  if (r == null) {
+    throw StateError('operand needs an enumerant string');
+  }
+  return r as String;
+}
+
+String _versionWord(Object? v) => 'SPV_SPIRV_VERSION_WORD(${(v! as String).replaceAll('.', ',')})';
+
+String _minVersion(Object? v) => switch (v) {
+  null => 'SPV_SPIRV_VERSION_WORD(1, 0)',
+  'None' => '0xffffffffu',
+  _ => _versionWord(v),
+};
+
+String _maxVersion(Object? v) => v == null ? '0xffffffffu' : _versionWord(v);
+
+String _cBool(bool b) => b ? 'true' : 'false';
+
+/// ggt.ctype.
+String ctype(String kind, String quantifier) {
+  if (kind.isEmpty) {
+    throw StateError("operand JSON object missing a 'kind' field");
+  }
+  String k = switch (kind) {
+    'IdResultType' => 'TypeId',
+    'IdResult' => 'ResultId',
+    'IdMemorySemantics' || 'MemorySemantics' => 'MemorySemanticsId',
+    'IdScope' || 'Scope' => 'ScopeId',
+    'IdRef' => 'Id',
+    'ImageOperands' => 'Image',
+    'Dim' => 'Dimensionality',
+    'ImageFormat' => 'SamplerImageFormat',
+    'KernelEnqueueFlags' => 'KernelEnqFlags',
+    'LiteralExtInstInteger' => 'ExtensionInstructionNumber',
+    'LiteralSpecConstantOpInteger' => 'SpecConstantOpNumber',
+    'LiteralContextDependentNumber' => 'TypedLiteralNumber',
+    'PairLiteralIntegerIdRef' => 'LiteralIntegerId',
+    'PairIdRefLiteralInteger' => 'IdLiteralInteger',
+    'PairIdRefIdRef' => 'Id',
+    _ => kind,
+  };
+  if (k == 'FPRoundingMode') {
+    k = 'FpRoundingMode';
+  } else if (k == 'FPFastMathMode') {
+    k = 'FpFastMathMode';
+  }
+  if (quantifier == '?') {
+    k = 'Optional$k';
+  } else if (quantifier == '*') {
+    k = 'Variable$k';
+  }
+  final String snake = k.replaceAllMapped(RegExp('([a-z])([A-Z])'), (Match m) => '${m[1]}_${m[2]}');
+  return 'SPV_OPERAND_TYPE_${snake.toUpperCase()}';
+}
+
+/// ggt.convert_operand_kind.
+String convertOperandKind(Json obj) =>
+    ctype((obj['kind'] as String?) ?? '', (obj['quantifier'] as String?) ?? '');
+
+/// ggt.to_safe_identifier.
+String toSafeIdentifier(String s) => 'k${s.replaceAll(RegExp('[^a-zA-Z0-9]'), '_')}';
+
+/// Python's sorted(items, key=key): stable.
+List<T> _sortedBy<T, K>(Iterable<T> items, K Function(T) key, int Function(K, K) compare) {
+  final indexed = <(int, T, K)>[for (final (int i, T x) in items.indexed) (i, x, key(x))];
+  indexed.sort(((int, T, K) a, (int, T, K) b) {
+    final int c = compare(a.$3, b.$3);
+    return c != 0 ? c : a.$1 - b.$1;
+  });
+  return <T>[for (final (int, T, K) e in indexed) e.$2];
+}
+
+int _cmpInt(int a, int b) => a - b;
+
+/// ggt.ExtInst.
+final class ExtInst {
+  factory ExtInst(String spec) {
+    final RegExpMatch? m = RegExp(r'^([^,]*),(.*)$').firstMatch(spec);
+    if (m == null) {
+      throw StateError('Invalid prefix and path: $spec');
+    }
+    final String prefix = m[1] ?? '';
+    final String file = m[2]!;
+    final Match? n = RegExp(r'.*extinst\.(.*)\.grammar.json').matchAsPrefix(file);
+    if (n == null) {
+      throw StateError('Invalid grammar file name: $file');
+    }
+    final String name = n[1]!.replaceAll('-', '_').replaceAll('.', '_');
+    String enumName = 'SPV_EXT_INST_TYPE_$name'.toUpperCase();
+    if (enumName == 'SPV_EXT_INST_TYPE_OPENCL_STD_100') {
+      enumName = 'SPV_EXT_INST_TYPE_OPENCL_STD';
+    }
+    final grammar = jsonDecode(File(file).readAsStringSync()) as Json;
+    if (prefix.isNotEmpty) {
+      _prefixOperandKindNames(prefix, grammar);
+    }
+    return ExtInst._(name, enumName, grammar);
+  }
+  ExtInst._(this.name, this.enumName, this.grammar);
+
+  final String name;
+  final String enumName;
+  final Json grammar;
+}
+
+void _prefixOperandKindNames(String prefix, Json json) {
+  final oldToNew = <String, String>{};
+  for (final Json kind in _objects(json['operand_kinds'])) {
+    final oldName = kind['kind']! as String;
+    kind['kind'] = prefix + oldName;
+    oldToNew[oldName] = prefix + oldName;
+  }
+  for (final Json inst in _objects(json['instructions'])) {
+    for (final Json operand in _objects(inst['operands'])) {
+      final String? replacement = oldToNew[operand['kind']];
+      if (replacement != null) {
+        operand['kind'] = replacement;
+      }
+    }
+  }
+}
+
+/// ggt.Grammar.
+final class Grammar {
+  Grammar(List<String> extensions, List<Json> operandKinds, List<String> printingClasses)
+    : extensions = <String>[...extensions]..sort(compareCodePoints),
+      operandKinds = _sortedBy(operandKinds, convertOperandKind, compareCodePoints),
+      printingClasses = printingClasses.map(toSafeIdentifier).toList()..sort(compareCodePoints) {
+    if (this.operandKinds.isEmpty) {
+      throw StateError('operand_kinds should be a non-empty list');
+    }
+    if (this.extensions.isEmpty) {
+      throw StateError('extensions should be a non-empty list');
+    }
+    _printingClassDecls();
+    _extensionDecls();
+  }
+
+  final Context context = Context();
+  final List<String> extensions;
+  final List<Json> operandKinds;
+  final List<String> printingClasses;
+  final List<String> headerDecls = <String>[];
+  final List<String> bodyDecls = <String>[];
+
+  static const _needingOptionalVariant = <String>[
+    'ImageOperands',
+    'AccessQualifier',
+    'MemoryAccess',
+    'PackedVectorFormat',
+    'CooperativeMatrixOperands',
+    'MatrixMultiplyAccumulateOperands',
+    'RawAccessChainOperands',
+    'FPEncoding',
+    'TensorOperands',
+    'Capability',
+  ];
+
+  void _printingClassDecls() {
+    headerDecls
+      ..add('enum class PrintingClass : uint32_t {')
+      ..addAll(printingClasses.map((String x) => '  $x,'))
+      ..add('};\n');
+  }
+
+  void _extensionDecls() {
+    headerDecls
+      ..add('enum Extension : uint32_t {')
+      ..addAll(extensions.map((String x) => '  ${toSafeIdentifier(x)},'))
+      ..add('};\n');
+
+    bodyDecls
+      ..add('// Returns the name of an extension, as an index into kStrings')
+      ..add('IndexRange ExtensionToIndexRange(Extension extension) {\n  switch(extension) {');
+    for (final String e in extensions) {
+      bodyDecls.add('    case Extension::k$e: return ${context.addString(e)};');
+    }
+    bodyDecls
+      ..add('    default: break;')
+      ..add('  }\n  return {};\n}\n')
+      ..add(
+        '// Extension names and values, ordered by name\n'
+        '// The fields in order are:\n'
+        '//   name, indexing into kStrings\n'
+        '//   enum value',
+      )
+      ..add('static const std::array<NameValue,${extensions.length}> kExtensionNames{{');
+    for (final String e in extensions) {
+      bodyDecls.add(
+        '    {${context.addString(e)}, static_cast<uint32_t>(${toSafeIdentifier(e)})},',
+      );
+    }
+    bodyDecls.add('}};\n');
+  }
+
+  static bool _shouldEmit(Json kind) =>
+      const <String>['ValueEnum', 'BitEnum'].contains(kind['category']);
+
+  void _rangeForKind(String signature, Map<String, IR> byKind, Map<String, IR>? optional) {
+    bodyDecls.add('$signature {\n  switch(type) {');
+    for (final MapEntry<String, IR> e in byKind.entries) {
+      bodyDecls.add('    case ${e.key}: return ${e.value};');
+    }
+    if (optional != null) {
+      for (final String kind in _needingOptionalVariant) {
+        final IR? ir = optional[ctype(kind, '')];
+        if (ir == null) {
+          throw StateError("KeyError: '${ctype(kind, '')}'");
+        }
+        bodyDecls.add('    case ${ctype(kind, '?')}: return $ir;');
+      }
+    }
+    bodyDecls
+      ..add('    default: break;')
+      ..add('  }\n  return IR(0,0);\n}\n');
+  }
+
+  /// Grammar.ComputeOperandTables.
+  void computeOperandTables() {
+    final operandsByValue = <String>[];
+    final byValueByKind = <String, IR>{};
+    final indexByKindAndValue = <String, int>{};
+    var index = 0;
+    for (final Json kindJson in operandKinds) {
+      final String kindKey = convertOperandKind(kindJson);
+      if (!_shouldEmit(kindJson)) {
+        continue;
+      }
+      final descs = <String>[];
+      for (final Json o in _sortedBy(_objects(kindJson['enumerants']), _operandValue, _cmpInt)) {
+        final sub = <String>[for (final Json p in _objects(o['parameters'])) convertOperandKind(p)];
+        final desc = <String>[
+          '${_operandValue(o)}',
+          '${context.addStringList('operand', sub)}',
+          '${context.addString(_enumerant(o))}/* ${_enumerant(o)} */',
+          '${context.addStringList('alias', _strings(o, 'aliases'))}',
+          '${context.addStringList('capability', _strings(o, 'capabilities'))}',
+          '${context.addStringList('extension', _strings(o, 'extensions'))}',
+          _minVersion(o['version']),
+          _maxVersion(o['lastVersion']),
+        ];
+        descs.add('{${desc.join(',')}}, // $kindKey');
+        indexByKindAndValue['$kindKey\u0000${_operandValue(o)}'] = index;
+        index++;
+      }
+      byValueByKind[kindKey] = IR(operandsByValue.length, descs.length);
+      operandsByValue.addAll(descs);
+    }
+
+    bodyDecls
+      ..add(
+        '// Operand descriptions, ordered by (operand kind, operand enum value).\n'
+        '// The fields in order are:\n'
+        '//   enum value\n'
+        '//   operands, an IndexRange into kOperandSpans\n'
+        '//   name, a character-counting IndexRange into kStrings\n'
+        '//   aliases, an IndexRange into kAliasSpans\n'
+        '//   capabilities, an IndexRange into kCapabilitySpans\n'
+        '//   extensions, as an IndexRange into kExtensionSpans\n'
+        '//   version, first version of SPIR-V that has it\n'
+        '//   lastVersion, last version of SPIR-V that has it',
+      )
+      ..add('static const std::array<OperandDesc, ${operandsByValue.length}> kOperandsByValue{{')
+      ..addAll(operandsByValue.map((String x) => '  $x'))
+      ..add('}};\n')
+      ..add(
+        '// Maps an operand kind to possible operands for that kind.\n'
+        '// The result is an IndexRange into kOperandsByValue, and the operands\n'
+        '// are sorted by value within that span.\n'
+        '// An optional variant of a kind maps to the details for the corresponding\n'
+        '// concrete operand kind.',
+      );
+    for (final String kind in _needingOptionalVariant) {
+      if (!byValueByKind.containsKey(ctype(kind, ''))) {
+        throw GrammarError(
+          'error: unknown operand type ${ctype(kind, '')}, from JSON grammar operand '
+          "'$kind': consider updating spv_operand_type_t in spirv-tools/libspirv.h",
+        );
+      }
+    }
+    _rangeForKind(
+      'IndexRange OperandByValueRangeForKind(spv_operand_type_t type)',
+      byValueByKind,
+      byValueByKind,
+    );
+
+    final operandNames = <(IR, int, String)>[];
+    final nameRangeForKind = <String, IR>{};
+    for (final Json kindJson in operandKinds) {
+      final String kindKey = convertOperandKind(kindJson);
+      if (!_shouldEmit(kindJson)) {
+        continue;
+      }
+      final tuples = <(String, int, String)>[];
+      for (final Json o in _objects(kindJson['enumerants'])) {
+        tuples.add((_enumerant(o), _operandValue(o), kindKey));
+        for (final String a in _strings(o, 'aliases')) {
+          tuples.add((a, _operandValue(o), kindKey));
+        }
+      }
+      final List<(String, int, String)> sorted = _sortedBy(
+        tuples,
+        ((String, int, String) t) => t.$1,
+        compareCodePoints,
+      );
+      final irTuples = <(IR, int, String)>[
+        for (final (String, int, String) t in sorted) (context.addString(t.$1), t.$2, t.$3),
+      ];
+      nameRangeForKind[kindKey] = IR(operandNames.length, irTuples.length);
+      operandNames.addAll(irTuples);
+    }
+    final nameStrings = <String>[];
+    for (var i = 0; i < operandNames.length; i++) {
+      final (IR ir, int value, String kindKey) = operandNames[i];
+      final int idx = indexByKindAndValue['$kindKey\u0000$value']!;
+      nameStrings.add('{$ir, $idx}, // $i ${context.getString(ir)} in $kindKey');
+    }
+    bodyDecls
+      ..add(
+        '// Operand names and index into kOperandsByValue, ordered by (operand kind, name)\n'
+        '// The fields in order are:\n'
+        '//   name, either the primary name or an alias, indexing into kStrings\n'
+        '//   index into the kOperandsByValue array',
+      )
+      ..add('static const std::array<NameIndex, ${nameStrings.length}> kOperandNames{{')
+      ..addAll(nameStrings.map((String x) => '  $x'))
+      ..add('}};\n');
+    // ggt.py builds a comment for the next function and then drops it; so does this.
+    _rangeForKind(
+      'IndexRange OperandNameRangeForKind(spv_operand_type_t type)',
+      nameRangeForKind,
+      nameRangeForKind,
+    );
+  }
+
+  /// Grammar.ComputeInstructionTables.
+  void computeInstructionTables(List<Json> insts) {
+    final lines = <String>[];
+    final indexByOpcode = <int, int>{};
+    for (final Json inst in _sortedBy(insts, (Json i) => _int(i['opcode']), _cmpInt)) {
+      final opname = inst['opname']! as String;
+      final operandKinds = <String>[
+        for (final Json o in _objects(inst['operands'])) convertOperandKind(o),
+      ];
+      if (opname == 'OpExtInst' && operandKinds.last == 'SPV_OPERAND_TYPE_VARIABLE_ID') {
+        operandKinds.removeLast();
+      }
+      final bool hasResult = operandKinds.contains('SPV_OPERAND_TYPE_RESULT_ID');
+      final bool hasType = operandKinds.contains('SPV_OPERAND_TYPE_TYPE_ID');
+      final aliases = <String>[for (final String n in _strings(inst, 'aliases')) n.substring(2)];
+      final parts = <String>[
+        'spv::Op::$opname',
+        _cBool(hasResult),
+        _cBool(hasType),
+        '${context.addStringList('operand', operandKinds)}',
+        '${context.addString(opname.substring(2))}',
+        '${context.addStringList('alias', aliases)}',
+        '${context.addStringList('capability', _strings(inst, 'capabilities'))}',
+        '${context.addStringList('extension', _strings(inst, 'extensions'))}',
+        _minVersion(inst['version']),
+        _maxVersion(inst['lastVersion']),
+        'PrintingClass::${toSafeIdentifier((inst['class'] as String?) ?? '@exclude')}',
+      ];
+      indexByOpcode[_int(inst['opcode'])] = lines.length;
+      lines.add('{${parts.join(', ')}},');
+    }
+    bodyDecls
+      ..add(
+        '// Instruction descriptions, ordered by opcode.\n'
+        '// The fields in order are:\n'
+        '//   opcode\n'
+        '//   a boolean indicating if the instruction produces a result ID\n'
+        '//   a boolean indicating if the instruction result ID has a type\n'
+        '//   operands, an IndexRange into kOperandSpans\n'
+        "//   opcode name (without the 'Op' prefix), a character-counting IndexRange into kStrings\n"
+        '//   aliases, an IndexRange into kAliasSpans\n'
+        '//   capabilities, an IndexRange into kCapabilitySpans\n'
+        '//   extensions, as an IndexRange into kExtensionSpans\n'
+        '//   version, first version of SPIR-V that has it\n'
+        '//   lastVersion, last version of SPIR-V that has it',
+      )
+      ..add('static const std::array<InstructionDesc, ${lines.length}> kInstructionDesc{{')
+      ..addAll(lines.map((String l) => '  $l'))
+      ..add('}};\n');
+
+    final pairs = <(String, int)>[];
+    for (final i in insts) {
+      pairs.add(((i['opname']! as String).substring(2), _int(i['opcode'])));
+      for (final String a in _strings(i, 'aliases')) {
+        pairs.add((a.substring(2), _int(i['opcode'])));
+      }
+    }
+    pairs.sort(((String, int) a, (String, int) b) {
+      final int c = compareCodePoints(a.$1, b.$1);
+      return c != 0 ? c : a.$2 - b.$2;
+    });
+    final nameStrings = <String>[];
+    for (var i = 0; i < pairs.length; i++) {
+      final (String name, int value) = pairs[i];
+      final IR ir = context.addString(name);
+      nameStrings.add('{$ir, ${indexByOpcode[value]}}, // $i $name');
+    }
+    bodyDecls
+      ..add(
+        "// Opcode strings (without the 'Op' prefix) and opcode values, ordered by name.\n"
+        '// The fields in order are:\n'
+        '//   name, either the primary name or an alias, indexing into kStrings\n'
+        '//   index into kInstructionDesc',
+      )
+      ..add('static const std::array<NameIndex, ${nameStrings.length}> kInstructionNames{{')
+      ..addAll(nameStrings.map((String x) => '  $x'))
+      ..add('}};\n');
+  }
+
+  /// Grammar.ComputeExtendedInstructions.
+  void computeExtendedInstructions(List<ExtInst> extinsts) {
+    final byValue = <String>[];
+    final byValueByKind = <String, IR>{};
+    final indexByKindAndOpcode = <String, int>{};
+    var index = 0;
+    for (final e in extinsts) {
+      final set = <String>[];
+      final List<Json> insts = _objects(e.grammar['instructions']);
+      for (final Json inst in _sortedBy(insts, (Json i) => _int(i['opcode']), _cmpInt)) {
+        final operands = <String>[
+          for (final Json o in _objects(inst['operands'])) convertOperandKind(o),
+        ];
+        final parts = <String>[
+          '${inst['opcode']}',
+          '${context.addStringList('operand', operands)}',
+          '${context.addString(inst['opname']! as String)}',
+          '${context.addStringList('capability', _strings(inst, 'capabilities'))}',
+        ];
+        set.add('    {${parts.join(',')}}, // ${inst['opname']} in ${e.name}');
+        indexByKindAndOpcode['${e.enumName}\u0000${_int(inst['opcode'])}'] = index;
+        index++;
+      }
+      byValueByKind[e.enumName] = IR(byValue.length, set.length);
+      byValue.addAll(set);
+    }
+    bodyDecls
+      ..add(
+        '// Extended instruction descriptions, ordered by (extinst enum, opcode value).\n'
+        '// The fields in order are:\n'
+        '//   enum value\n'
+        '//   operands, an IndexRange into kOperandSpans\n'
+        '//   name, a character-counting IndexRange into kStrings\n'
+        '//   capabilities, an IndexRange into kCapabilitySpans',
+      )
+      ..add('static const std::array<ExtInstDesc, ${byValue.length}> kExtInstByValue{{')
+      ..addAll(byValue)
+      ..add('}};\n');
+    _rangeForKind(
+      'IndexRange ExtInstByValueRangeForKind(spv_ext_inst_type_t type)',
+      byValueByKind,
+      null,
+    );
+
+    final byName = <String>[];
+    final byNameByKind = <String, IR>{};
+    for (final e in extinsts) {
+      final List<Json> insts = _objects(e.grammar['instructions']);
+      final set = <String>[];
+      for (final Json inst in _sortedBy(
+        insts,
+        (Json i) => i['opname']! as String,
+        compareCodePoints,
+      )) {
+        final int idx = indexByKindAndOpcode['${e.enumName}\u0000${_int(inst['opcode'])}']!;
+        final IR ir = context.addString(inst['opname']! as String);
+        set.add('    {$ir, $idx}, // ${inst['opname']} in ${e.name}');
+      }
+      byNameByKind[e.enumName] = IR(byName.length, set.length);
+      byName.addAll(set);
+    }
+    bodyDecls
+      ..add(
+        '// Extended instruction opcode names sorted by extended instruction kind, then opcode name.\n'
+        '// The fields in order are:\n'
+        '//   name\n'
+        '//   index into kExtInstByValue',
+      )
+      ..add('static const std::array<NameIndex, ${byName.length}> kExtInstNames{{')
+      ..addAll(byName)
+      ..add('}};\n');
+    _rangeForKind(
+      'IndexRange ExtInstNameRangeForKind(spv_ext_inst_type_t type)',
+      byNameByKind,
+      null,
+    );
+  }
+
+  /// Grammar.ComputeLeafTables.
+  void computeLeafTables() {
+    String cStr(String s) => '"${_stripQuotes(pyDumpsString(s))}\\0"';
+
+    bodyDecls
+      ..add('// Array of characters, referenced by IndexRanges elsewhere.')
+      ..add('// Each IndexRange denotes a string.')
+      ..add('static const char kStrings[] =')
+      ..addAll(context.stringBuffer.map((String s) => '  ${cStr(s)} // ${context.strings[s]}'))
+      ..add(';\n')
+      ..add(
+        '// Array of IndexRanges, where each represents a string by referencing\n'
+        '// the kStrings table.\n'
+        '// This array contains all sequences of alias strings used in the grammar.\n'
+        "// This table is referenced by an IndexRange elsewhere, i.e. by the 'aliases'\n"
+        '// field of an instruction or operand description.',
+      )
+      ..add('static const IndexRange kAliasSpans[] = {');
+    final List<IR> aliases = context.rangeBuffer['alias']!;
+    for (var i = 0; i < aliases.length; i++) {
+      bodyDecls.add('  ${aliases[i]}, // $i ${context.getString(aliases[i])}');
+    }
+    bodyDecls
+      ..add('};\n')
+      ..add('// Array of capabilities, referenced by IndexRanges elsewhere.')
+      ..add('// Contains all sequences of capabilities used in the grammar.')
+      ..add('static const spv::Capability kCapabilitySpans[] = {');
+    final List<IR> caps = context.rangeBuffer['capability']!;
+    for (var i = 0; i < caps.length; i++) {
+      bodyDecls.add('  spv::Capability::${context.getString(caps[i])}, // $i');
+    }
+    bodyDecls
+      ..add('};\n')
+      ..add('// Array of extensions, referenced by IndexRanges elsewhere.')
+      ..add('// Contains all sequences of extensions used in the grammar.')
+      ..add('static const spvtools::Extension kExtensionSpans[] = {');
+    final List<IR> exts = context.rangeBuffer['extension']!;
+    for (var i = 0; i < exts.length; i++) {
+      bodyDecls.add('  spvtools::Extension::k${context.getString(exts[i])}, // $i');
+    }
+    bodyDecls
+      ..add('};\n')
+      ..add('// Array of operand types, referenced by IndexRanges elsewhere.')
+      ..add('// Contains all sequences of operand types used in the grammar.')
+      ..add('static const spv_operand_type_t kOperandSpans[] = {');
+    final List<IR> ops = context.rangeBuffer['operand']!;
+    for (var i = 0; i < ops.length; i++) {
+      bodyDecls.add('  ${context.getString(ops[i])}, // $i');
+    }
+    bodyDecls.add('};\n');
+  }
+}
+
+/// str.strip('"').
+String _stripQuotes(String s) {
+  var start = 0;
+  int end = s.length;
+  while (start < end && s[start] == '"') {
+    start++;
+  }
+  while (end > start && s[end - 1] == '"') {
+    end--;
+  }
+  return s.substring(start, end);
+}
+
+List<String> _extensionList(List<Json> instructions, List<Json> operandKinds) {
+  final things = <Json>[
+    ...instructions,
+    for (final Json kind in operandKinds) ..._objects(kind['enumerants']),
+  ];
+  final extensions = <String>[
+    for (final Json item in things)
+      if (_strings(item, 'extensions').isNotEmpty) ..._strings(item, 'extensions'),
+  ];
+  for (final String item in _extensionsFromRegistry) {
+    if (extensions.contains(item)) {
+      throw StateError('Extension $item is already in a grammar file');
+    }
+  }
+  extensions
+    ..addAll(_extensionsFromRegistry)
+    ..add('SPV_VALIDATOR_ignore_type_decl_unique');
+  return extensions.toSet().toList()..sort(compareCodePoints);
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('ggt.py', const <Arg>[
+    Arg(<String>['--spirv-core-grammar'], 'spirv_core_grammar'),
+    Arg(<String>['--extinst'], 'extinst', kind: ArgKind.append),
+    Arg(<String>['--core-tables-body-output'], 'core_tables_body_output'),
+    Arg(<String>['--core-tables-header-output'], 'core_tables_header_output'),
+  ], argv);
+  final String? coreGrammar = a.str('spirv_core_grammar');
+  if (coreGrammar == null) {
+    stdout.writeln('error: missing --spirv-core-grammar ');
+    return 1;
+  }
+  final String? bodyOut = a.str('core_tables_body_output');
+  final String? headerOut = a.str('core_tables_header_output');
+  if (bodyOut == null && headerOut == null) {
+    stdout.writeln(
+      'error: need at least one of --core-tables-body-output --core-tables-header-output ',
+    );
+    return 1;
+  }
+  final List<String>? specs = a.list('extinst');
+  if (specs == null) {
+    throw StateError("TypeError: object of type 'NoneType' has no len()");
+  }
+  if (specs.isEmpty) {
+    stdout.writeln('error: missing --extinst ');
+    return 1;
+  }
+  final List<ExtInst> extinsts = _sortedBy(
+    <ExtInst>[for (final s in specs) ExtInst(s)],
+    (ExtInst e) => e.name,
+    compareCodePoints,
+  );
+  final core = jsonDecode(File(coreGrammar).readAsStringSync()) as Json;
+  final printingClass = <String>[
+    for (final Json e in _objects(core['instruction_printing_class'])) e['tag']! as String,
+  ];
+  final instructions = <Json>[..._objects(core['instructions'])];
+  final operandKinds = <Json>[..._objects(core['operand_kinds'])];
+  for (final e in extinsts) {
+    instructions.addAll(_objects(e.grammar['instructions']));
+    operandKinds.addAll(_objects(e.grammar['operand_kinds']));
+  }
+  try {
+    final g = Grammar(_extensionList(instructions, operandKinds), operandKinds, printingClass);
+    g.computeOperandTables();
+    g.computeInstructionTables(_objects(core['instructions']));
+    g.computeExtendedInstructions(extinsts);
+    g.computeLeafTables();
+    if (bodyOut != null) {
+      makedirs(dirname(abspath(bodyOut)));
+      File(bodyOut).writeAsStringSync(g.bodyDecls.join('\n'));
+    }
+    if (headerOut != null) {
+      makedirs(dirname(abspath(headerOut)));
+      File(headerOut).writeAsStringSync(g.headerDecls.join('\n'));
+    }
+  } on GrammarError catch (e) {
+    stdout.writeln(e.message);
+    return 1;
+  }
+  return 0;
+});

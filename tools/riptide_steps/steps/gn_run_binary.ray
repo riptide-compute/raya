@@ -1,0 +1,28 @@
+// Runs a binary from the build directory for GN's compiled_action, printing its output only if it
+// fails (was build/gn_run_binary.py).
+//
+//   gn_run_binary.ray <binary relative to the build directory> [args...]
+
+import 'raya:io';
+
+import '../common/pyfs.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) async {
+  final args = <String>['./${argv[0]}', ...argv.sublist(1)];
+  final RunResult result;
+  try {
+    result = await runMerged(args);
+  } on ProcessException catch (e) {
+    stdout.writeln('Command failed: ${args.join(' ')}');
+    stdout.writeln(e.message);
+    return 1;
+  }
+  if (result.exitCode != 0) {
+    stdout.writeln('Command failed: ${args.join(' ')}');
+    stdout.writeln('exitCode: ${result.exitCode}');
+    stdout.writeln(result.text);
+    return result.exitCode;
+  }
+  return 0;
+}

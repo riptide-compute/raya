@@ -1,0 +1,458 @@
+// Compiles a Swift module for GN's swift tool: writes the OutputFileMap and SwiftFileList, runs swiftc,
+// fixes the generated Objective-C header and writes a depfile relative to the build directory (was
+// build/toolchain/darwin/swiftc.py).
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../common/digest.ray';
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pyjson.ray';
+import '../common/pypath.ray';
+
+/// FileWriter: writes [content] only if the file doesn't already hold it.
+void _writeIfChanged(String path, String content) {
+  if (exists(path) && File(path).readAsStringSync() == content) {
+    return;
+  }
+  File(path).writeAsStringSync(content);
+}
+
+String _ensureDirectory(String path) {
+  if (!isdir(path)) {
+    Directory(path).createSync(recursive: true);
+  }
+  return path;
+}
+
+/// An ArgumentForwarder: the flag, whether a value goes to swift and to clang, and whether the value
+/// is attached to the flag for each.
+final class _Forwarder {
+  const _Forwarder(this.name, this.toSwift, this.toClang, this.joinSwift, this.joinClang);
+  final String name;
+  final bool Function(String) toSwift;
+  final bool Function(String) toClang;
+  final bool joinSwift;
+  final bool joinClang;
+
+  void forward(List<String> swiftcArgs, List<String>? values, String targetTriple) {
+    if (values == null || values.isEmpty) {
+      return;
+    }
+    final bool isCatalyst = targetTriple.endsWith('macabi');
+    for (final String value in values) {
+      if (toSwift(value)) {
+        if (joinSwift) {
+          swiftcArgs.add('$name$value');
+        } else {
+          swiftcArgs.addAll(<String>[name, value]);
+        }
+      }
+      if (toClang(value) && !isCatalyst) {
+        if (joinClang) {
+          swiftcArgs.addAll(<String>['-Xcc', '$name$value']);
+        } else {
+          swiftcArgs.addAll(<String>['-Xcc', name, '-Xcc', value]);
+        }
+      }
+    }
+  }
+}
+
+bool _always(String _) => true;
+bool _never(String _) => false;
+bool _noEquals(String v) => !v.contains('=');
+
+const List<(String, _Forwarder)> _forwarders = <(String, _Forwarder)>[
+  ('include_dirs', _Forwarder('-I', _always, _always, true, true)),
+  ('system_include_dirs', _Forwarder('-isystem', _never, _always, false, false)),
+  ('framework_dirs', _Forwarder('-F', _always, _always, true, true)),
+  ('system_framework_dirs', _Forwarder('-Fsystem', _always, _always, false, false)),
+  ('defines', _Forwarder('-D', _noEquals, _always, false, true)),
+];
+
+String _buildSignature(Map<String, String> env, List<String> args) {
+  final m = Sha1();
+  final List<String> keys = env.keys.toList()..sort(compareCodePoints);
+  for (final key in keys) {
+    if (key.endsWith('_VERSION') || key == 'DEVELOPER_DIR') {
+      m.update(utf8.encode('$key=${env[key]}'));
+    }
+  }
+  for (var i = 0; i < args.length; i++) {
+    m.update(utf8.encode('$i=${args[i]}'));
+  }
+  return m.hexdigest();
+}
+
+Json _outputFileMap(ParsedArgs a) {
+  final String targetOut = a.str('target_out_dir')!;
+  final String module = a.str('module_name')!;
+  final bool wmo = a.flag('whole_module_optimization');
+  final String moduleOut = join(targetOut, module);
+  final map = <String, Object?>{
+    '': wmo
+        ? <String, Object?>{
+            'const-values': '$moduleOut.swiftconstvalues',
+            'dependencies': '$moduleOut.d',
+            'diagnostics': '$moduleOut.dia',
+          }
+        : <String, Object?>{
+            'emit-module-dependencies': '$moduleOut.d',
+            'emit-module-diagnostics': '$moduleOut.dia',
+            'swift-dependencies': '$moduleOut.swiftdeps',
+          },
+  };
+  for (final String filename in a.positionals) {
+    if (splitext(filename).$2 != '.swift') {
+      throw StateError(filename);
+    }
+    final String out = join(targetOut, splitext(basename(filename)).$1);
+    map[filename] = <String, Object?>{
+      'index-unit-output-path': '/$out.o',
+      'object': '$out.o',
+      if (!wmo) ...<String, Object?>{
+        'const-values': '$out.swiftconstvalues',
+        'dependencies': '$out.d',
+        'diagnostics': '$out.dia',
+        'swift-dependencies': '$out.swiftdeps',
+      },
+    };
+  }
+  return map;
+}
+
+/// Python's iteration over a text file: lines keep their '\n'.
+List<String> _pyLines(String text) {
+  final lines = <String>[];
+  var start = 0;
+  while (start < text.length) {
+    final int nl = text.indexOf('\n', start);
+    final int end = nl < 0 ? text.length : nl + 1;
+    lines.add(text.substring(start, end));
+    start = end;
+  }
+  return lines;
+}
+
+final _importLine = RegExp(r'#import "([^"]*)"');
+
+/// Makes #import paths relative and adds an #else branch with #import for each @import of the
+/// modules section.
+void _fixGeneratedHeader(String headerPath, String outputPath, String srcDir, String genDir) {
+  final contents = <String>[];
+  (int, int)? importsSection;
+  for (String line in _pyLines(File(headerPath).readAsStringSync())) {
+    final Match? match = _importLine.matchAsPrefix(line);
+    if (match != null) {
+      String importPath = match[1]!;
+      for (final root in <String>[genDir, srcDir]) {
+        if (importPath.startsWith(root)) {
+          importPath = relpath(importPath, root);
+        }
+      }
+      if (importPath != match[1]) {
+        const prefix = '#import "';
+        line =
+            line.substring(0, match.start + prefix.length) +
+            importPath +
+            line.substring(match.end - 1);
+      }
+    }
+    if (line.startsWith('#if __has_feature(objc_modules)')) {
+      if (importsSection != null) {
+        throw StateError('nested objc_modules section');
+      }
+      importsSection = (contents.length + 1, 1);
+    } else if (importsSection != null) {
+      final (int sectionStart, int nesting) = importsSection;
+      if (line.startsWith('#if')) {
+        importsSection = (sectionStart, nesting + 1);
+      } else if (line.startsWith('#endif')) {
+        if (nesting > 1) {
+          importsSection = (sectionStart, nesting - 1);
+        } else {
+          importsSection = null;
+          final int sectionEnd = contents.length;
+          contents.add('#else\n');
+          for (var index = sectionStart; index < sectionEnd; index++) {
+            final String l = contents[index];
+            if (l.startsWith('@import')) {
+              final String name = l.trim().split(RegExp(r'\s+'))[1].split(';')[0];
+              if (name != 'ObjectiveC') {
+                contents.add('#import <$name/$name.h>\n');
+              }
+            } else {
+              contents.add(l);
+            }
+          }
+        }
+      }
+    }
+    contents.add(line);
+  }
+  _writeIfChanged(outputPath, contents.join());
+}
+
+/// str.split(sep, maxsplit).
+List<String> _pySplit(String s, String sep, int maxsplit) {
+  final parts = <String>[];
+  var start = 0;
+  while (parts.length < maxsplit) {
+    final int i = s.indexOf(sep, start);
+    if (i < 0) {
+      break;
+    }
+    parts.add(s.substring(start, i));
+    start = i + sep.length;
+  }
+  parts.add(s.substring(start));
+  return parts;
+}
+
+final _unescapedSpace = RegExp(r'(?<!\\) ');
+
+void _generateDepfile(ParsedArgs a, Json outputFileMap) {
+  final String sdkPath = a.str('sdk_path')!;
+  final xcodePaths = <String, String>{};
+  if (islink(sdkPath)) {
+    final String links = dirname(sdkPath);
+    final dir = Directory(links.isEmpty ? '.' : links);
+    for (final FileSystemEntity entity in dir.listSync(followLinks: false)) {
+      final String linkPath = join(links, basename(entity.path));
+      if (islink(linkPath)) {
+        xcodePaths['${realpath(linkPath)}/'] = '$linkPath/';
+      }
+    }
+  }
+  final outDir = '$cwd/';
+  final srcDir = '${abspath(a.str('src_dir')!)}/';
+  final depfile = <String, Set<String>>{};
+  for (final Object? value in outputFileMap.values) {
+    final partial = (value! as Json)['dependencies'] as String?;
+    if (partial == null || partial.isEmpty) {
+      continue;
+    }
+    // Lines keep their newline, so the last input of each line does too, as in swiftc.py.
+    for (final String line in _pyLines(File(partial).readAsStringSync())) {
+      final List<String> parts = _pySplit(line, ' : ', 2);
+      if (parts.length != 2) {
+        throw StateError('unexpected depfile line in $partial: $line');
+      }
+      final String output = relpath(parts[0], outDir);
+      for (String path in parts[1].split(_unescapedSpace)) {
+        for (final MapEntry<String, String> entry in xcodePaths.entries) {
+          if (path.startsWith(entry.key)) {
+            path = entry.value + path.substring(entry.key.length);
+          }
+        }
+        if (path.startsWith(srcDir) || path.startsWith(outDir)) {
+          path = relpath(path, outDir);
+        }
+        (depfile[output] ??= <String>{}).add(path);
+      }
+    }
+  }
+  final out = StringBuffer();
+  final List<String> outputs = depfile.keys.toList()..sort(compareCodePoints);
+  for (final output in outputs) {
+    final List<String> inputs = depfile[output]!.toList()..sort(compareCodePoints);
+    out.write('$output: ${inputs.join(' ')}\n');
+  }
+  _writeIfChanged(a.str('depfile_path')!, out.toString());
+}
+
+const List<Arg> _spec = <Arg>[
+  Arg(<String>['--module-name'], 'module_name', required: true),
+  Arg(<String>['--src-dir'], 'src_dir', required: true),
+  Arg(<String>['--gen-dir'], 'gen_dir', required: true),
+  Arg(<String>['--target-out-dir'], 'target_out_dir', required: true),
+  Arg(<String>['--header-path'], 'header_path', required: true),
+  Arg(<String>['--bridge-header'], 'bridge_header', required: true),
+  Arg(<String>['--depfile-path'], 'depfile_path', required: true),
+  Arg(<String>['--const-gather-protocols-file'], 'const_gather_protocols_file', required: true),
+  Arg(<String>['--derived-data-dir'], 'derived_data_dir'),
+  Arg(<String>['--fix-generated-header'], 'fix_generated_header', kind: ArgKind.storeTrue),
+  Arg(<String>['--swift-toolchain-path'], 'swift_toolchain_path', defaultValue: ''),
+  Arg(<String>['--mac-host-toolchain-path'], 'mac_host_toolchain_path', defaultValue: ''),
+  Arg(
+    <String>['--whole-module-optimization'],
+    'whole_module_optimization',
+    kind: ArgKind.storeTrue,
+  ),
+  Arg(<String>['--target-cpu'], 'target_cpu', required: true, choices: <String>['x64', 'arm64']),
+  Arg(<String>['--target-os'], 'target_os', required: true),
+  Arg(<String>['--deployment-target'], 'deployment_target', required: true),
+  Arg(<String>['--use-simulator'], 'use_simulator', kind: ArgKind.storeTrue),
+  Arg(<String>['-sdk'], 'sdk_path', required: true),
+  Arg(<String>['-I'], 'include_dirs', kind: ArgKind.append),
+  Arg(<String>['-isystem'], 'system_include_dirs', kind: ArgKind.append),
+  Arg(<String>['-F'], 'framework_dirs', kind: ArgKind.append),
+  Arg(<String>['-Fsystem'], 'system_framework_dirs', kind: ArgKind.append),
+  Arg(<String>['-D'], 'defines', kind: ArgKind.append),
+  Arg(<String>['-swift-version'], 'swift_version', defaultValue: '5'),
+  Arg(<String>['-file-prefix-map'], 'file_prefix_map'),
+];
+
+/// The build cache: a temporary directory, or --derived-data-dir/<build signature> pruned of
+/// anything else.
+(String, Directory?) _buildCacheDir(ParsedArgs a, List<String> argv) {
+  final String? derived = a.str('derived_data_dir');
+  if (derived == null || derived.isEmpty) {
+    final Directory temporary = Directory.systemTemp.createTempSync('tmp');
+    return (temporary.path, temporary);
+  }
+  final String signature = _buildSignature(Platform.environment, argv);
+  final stampName = '${a.str('module_name')}.stamp';
+  if (isdir(derived)) {
+    for (final FileSystemEntity entity in Directory(derived).listSync(followLinks: false)) {
+      final String name = basename(entity.path);
+      if (name == signature || name == stampName) {
+        continue;
+      }
+      final String path = join(derived, name);
+      if (isdir(path)) {
+        rmtree(path);
+      } else {
+        unlink(path);
+      }
+    }
+  }
+  _ensureDirectory(derived);
+  _writeIfChanged(join(derived, stampName), '');
+  return (_ensureDirectory(join(derived, signature)), null);
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('swiftc.py', _spec, argv, known: true, abbrev: false);
+  if (a.positionals.isEmpty) {
+    throw UsageError('swiftc.py: error: the following arguments are required: sources');
+  }
+  final String cpu = a.str('target_cpu') == 'x64' ? 'x86_64' : a.str('target_cpu')!;
+  final simulator = a.flag('use_simulator') ? '-simulator' : '';
+  final targetTriple = '$cpu-${a.str('target_os')}${a.str('deployment_target')}$simulator';
+  final String module = a.str('module_name')!;
+  final String targetOut = a.str('target_out_dir')!;
+
+  <String>[targetOut, dirname(a.str('header_path')!)].forEach(_ensureDirectory);
+  final Json outputFileMap = _outputFileMap(a);
+  final String outputFileMapPath = join(targetOut, '$module-OutputFileMap.json');
+  _writeIfChanged(outputFileMapPath, pyDumps(outputFileMap, indent: ' ', sortKeys: true));
+
+  final (String buildCacheDir, Directory? temporary) = _buildCacheDir(a, argv);
+  try {
+    final String swiftFileList = join(targetOut, '$module.SwiftFileList');
+    final sorted = <String>[...a.positionals]..sort(compareCodePoints);
+    _writeIfChanged(swiftFileList, sorted.map((String f) => '"$f"\n').join());
+
+    String headerPath = a.str('header_path')!;
+    if (a.flag('fix_generated_header')) {
+      headerPath = join(buildCacheDir, basename(headerPath));
+    }
+
+    final swiftcArgs = <String>[
+      '-parse-as-library',
+      '-module-name',
+      module,
+      '@$swiftFileList',
+      '-sdk',
+      a.str('sdk_path')!,
+      '-target',
+      targetTriple,
+      '-swift-version',
+      a.str('swift_version')!,
+      '-c',
+      '-output-file-map',
+      outputFileMapPath,
+      '-save-temps',
+      '-no-color-diagnostics',
+      '-serialize-diagnostics',
+      '-emit-dependencies',
+      '-emit-module',
+      '-emit-module-path',
+      join(targetOut, '$module.swiftmodule'),
+      '-emit-objc-header',
+      '-emit-objc-header-path',
+      headerPath,
+      '-working-directory',
+      cwd,
+      '-index-store-path',
+      _ensureDirectory(join(buildCacheDir, 'Index.noindex')),
+      '-module-cache-path',
+      _ensureDirectory(join(buildCacheDir, 'ModuleCache.noindex')),
+      '-pch-output-dir',
+      _ensureDirectory(join(buildCacheDir, 'PrecompiledHeaders')),
+    ];
+    final String bridge = a.str('bridge_header')!;
+    if (bridge.isNotEmpty) {
+      swiftcArgs.addAll(<String>['-import-objc-header', bridge]);
+    }
+    swiftcArgs.addAll(<String>['-emit-const-values']);
+    swiftcArgs.addAll(<String>[
+      '-Xfrontend',
+      '-const-gather-protocols-file',
+      '-Xfrontend',
+      a.str('const_gather_protocols_file')!,
+    ]);
+    for (final (String attr, _Forwarder forwarder) in _forwarders) {
+      forwarder.forward(swiftcArgs, a.list(attr), targetTriple);
+    }
+    final int half = Platform.numberOfProcessors ~/ 2;
+    final threads = half < 1 ? 1 : half;
+    if (a.flag('whole_module_optimization')) {
+      swiftcArgs.addAll(<String>[
+        '-whole-module-optimization',
+        '-no-emit-module-separately-wmo',
+        '-num-threads',
+        '$threads',
+      ]);
+    } else {
+      swiftcArgs.addAll(<String>[
+        '-enable-batch-mode',
+        '-incremental',
+        '-experimental-emit-module-separately',
+        '-disable-cmo',
+        '-j$threads',
+      ]);
+    }
+    final String? prefixMap = a.str('file_prefix_map');
+    if (prefixMap != null && prefixMap.isNotEmpty) {
+      swiftcArgs.addAll(<String>['-file-prefix-map', prefixMap]);
+    }
+    final String testingPlugins = join(
+      a.str('mac_host_toolchain_path')!,
+      'usr/lib/swift/host/plugins/testing',
+    );
+    if (isdir(testingPlugins)) {
+      swiftcArgs.addAll(<String>['-plugin-path', testingPlugins]);
+    }
+
+    String toolchain = a.str('swift_toolchain_path')!;
+    if (toolchain.isEmpty) {
+      toolchain = join(dirname(a.str('sdk_path')!), 'XcodeDefault.xctoolchain');
+      if (!isdir(toolchain)) {
+        toolchain = '';
+      }
+    }
+    final command = <String>['$toolchain/usr/bin/swiftc', ...swiftcArgs, ...a.extras];
+    final int code = await runInherited(command);
+    if (code != 0) {
+      return code;
+    }
+
+    if (a.flag('fix_generated_header')) {
+      _fixGeneratedHeader(
+        headerPath,
+        a.str('header_path')!,
+        '${abspath(a.str('src_dir')!)}/',
+        '${abspath(a.str('gen_dir')!)}/',
+      );
+    }
+  } finally {
+    temporary?.deleteSync(recursive: true);
+  }
+  _generateDepfile(a, outputFileMap);
+  return 0;
+});

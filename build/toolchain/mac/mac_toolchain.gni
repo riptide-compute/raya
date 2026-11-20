@@ -174,7 +174,9 @@ template("mac_toolchain") {
         # to the link step. Which means we can't specify per target
         # entitlement files - and instead rely on dart_codesign.py script to
         # match binaries to their entitlement files by name.
+        # Through tools/riptide-script (on the Mac: the Raya port in tools/riptide_steps), not the #! line.
         signing_script =
+            rebase_path("//tools/riptide-script", root_build_dir) + " " +
             rebase_path("//runtime/tools/dart_codesign.py", root_build_dir)
         command += " && $signing_script --identity $codesigning_identity --binary $dylib"
       }
@@ -221,7 +223,10 @@ template("mac_toolchain") {
 
       commands += [ "$dsymutil -o $dsymdir $outfile" ]
 
+      # Through tools/riptide-script (on the Mac: the Raya port in
+      # tools/riptide_steps), not the #! line.
       symbolizer_script =
+          rebase_path("//tools/riptide-script", root_build_dir) + " " +
           rebase_path("//runtime/tools/dart_profiler_symbols.py",
                       root_build_dir)
       commands +=
@@ -242,7 +247,9 @@ template("mac_toolchain") {
         # to the link step. Which means we can't specify per target
         # entitlement files - and instead rely on dart_codesign.py script to
         # match binaries to their entitlement files by name.
+        # Through tools/riptide-script (on the Mac: the Raya port in tools/riptide_steps), not the #! line.
         signing_script =
+            rebase_path("//tools/riptide-script", root_build_dir) + " " +
             rebase_path("//runtime/tools/dart_codesign.py", root_build_dir)
         binaries_to_sign = [
           "--binary",

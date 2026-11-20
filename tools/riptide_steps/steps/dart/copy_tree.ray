@@ -1,0 +1,94 @@
+// Copies a directory tree, skipping fnmatch patterns, and writes a depfile and stamp (port of
+// flutter/third_party/dart/tools/copy_tree.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+import '../../common/pytext.ray';
+
+List<String> _copyTree(String from, String to, List<String>? ignorePatterns) {
+  final copied = <String>[];
+  final errors = <(String, String, String)>[];
+  void copyTree(String src, String dst) {
+    final names = <String>[
+      for (final FileSystemEntity e in Directory(src).listSync(followLinks: false))
+        basename(e.path),
+    ];
+    final ignored = ignorePatterns == null
+        ? const <String>{}
+        : <String>{
+            for (final n in names)
+              if (ignorePatterns.any((String p) => fnmatch(n, p))) n,
+          };
+    if (!exists(dst)) {
+      Directory(dst).createSync(recursive: true);
+    }
+    for (final name in names) {
+      if (ignored.contains(name)) {
+        continue;
+      }
+      final String srcName = join(src, name);
+      final String dstName = join(dst, name);
+      try {
+        if (isdir(srcName)) {
+          copyTree(srcName, dstName);
+        } else {
+          copied.add(srcName);
+          copy(srcName, dstName);
+        }
+      } on Exception catch (why) {
+        errors.add((srcName, dstName, '$why'));
+      }
+    }
+    try {
+      copystat(src, dst);
+    } on FileSystemException catch (why) {
+      errors.add((src, dst, '$why'));
+    }
+  }
+
+  copyTree(from, to);
+  if (errors.isNotEmpty) {
+    final String failures = errors
+        .map(((String, String, String) e) => 'From: ${e.$1}\nTo:   ${e.$2}\n${e.$3}')
+        .join('\n\n');
+    throw StateError(<String>['Some file copies failed:', '=' * 78, failures].join('\n'));
+  }
+  return copied;
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('copy_tree.py', const <Arg>[
+    Arg(<String>['--depfile', '-d'], 'depfile'),
+    Arg(<String>['--exclude_patterns', '-e'], 'exclude_patterns'),
+    Arg(<String>['--from', '-f'], 'copy_from'),
+    Arg(<String>['--stamp', '-s'], 'stamp'),
+    Arg(<String>['--to', '-t'], 'to'),
+  ], argv);
+  final String? from = a.str('copy_from');
+  final String? to = a.str('to');
+  if (from == null || from.isEmpty || !isdir(from)) {
+    stdout.writeln('--from argument must refer to a directory');
+    return 255;
+  }
+  if (to == null || to.isEmpty) {
+    stdout.writeln('--to is required');
+    return 255;
+  }
+  final List<String>? patterns = a.str('exclude_patterns')?.split(',');
+  final List<String> copied = _copyTree(from, to, patterns);
+  final String? depfile = a.str('depfile');
+  final String? stamp = a.str('stamp');
+  if (depfile != null && depfile.isNotEmpty && stamp != null && stamp.isNotEmpty) {
+    makedirs(dirname(depfile));
+    final String deps = copied.map((String d) => relpath(d, cwd).replaceAll(' ', r'\ ')).join(' ');
+    File(depfile).writeAsStringSync('${relpath(stamp, cwd)}: $deps\n');
+  }
+  if (stamp != null && stamp.isNotEmpty) {
+    File(stamp).writeAsStringSync('');
+  }
+  return 0;
+});

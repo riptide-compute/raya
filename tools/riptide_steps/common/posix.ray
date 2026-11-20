@@ -1,0 +1,174 @@
+// The few libc calls the build steps need that raya:io doesn't offer: stat/lstat with inode, link count, flags and
+// nanosecond times; chmod; chflags; utimensat. macOS only (Darwin's 64-bit-inode struct stat layout); the
+// dispatcher sends every step to riptide-python on other hosts.
+
+import 'raya:convert';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:typed_data';
+
+final class _Libc {
+  _Libc() {
+    final lib = DynamicLibrary.process();
+    malloc = lib.lookupFunction<Pointer<Uint8> Function(IntPtr), Pointer<Uint8> Function(int)>(
+      'malloc',
+    );
+    free = lib.lookupFunction<Void Function(Pointer<Uint8>), void Function(Pointer<Uint8>)>('free');
+    stat = lib
+        .lookupFunction<
+          Int32 Function(Pointer<Uint8>, Pointer<Uint8>),
+          int Function(Pointer<Uint8>, Pointer<Uint8>)
+        >('stat');
+    lstat = lib
+        .lookupFunction<
+          Int32 Function(Pointer<Uint8>, Pointer<Uint8>),
+          int Function(Pointer<Uint8>, Pointer<Uint8>)
+        >('lstat');
+    chmod = lib
+        .lookupFunction<Int32 Function(Pointer<Uint8>, Uint16), int Function(Pointer<Uint8>, int)>(
+          'chmod',
+        );
+    chflags = lib
+        .lookupFunction<Int32 Function(Pointer<Uint8>, Uint32), int Function(Pointer<Uint8>, int)>(
+          'chflags',
+        );
+    umask = lib.lookupFunction<Uint16 Function(Uint16), int Function(int)>('umask');
+    utimensat = lib
+        .lookupFunction<
+          Int32 Function(Int32, Pointer<Uint8>, Pointer<Uint8>, Int32),
+          int Function(int, Pointer<Uint8>, Pointer<Uint8>, int)
+        >('utimensat');
+  }
+  late final Pointer<Uint8> Function(int) malloc;
+  late final void Function(Pointer<Uint8>) free;
+  late final int Function(Pointer<Uint8>, Pointer<Uint8>) stat;
+  late final int Function(Pointer<Uint8>, Pointer<Uint8>) lstat;
+  late final int Function(Pointer<Uint8>, int) chmod;
+  late final int Function(Pointer<Uint8>, int) chflags;
+  late final int Function(int, Pointer<Uint8>, Pointer<Uint8>, int) utimensat;
+  late final int Function(int) umask;
+}
+
+final _libc = _Libc();
+
+const _statSize = 144;
+const _atFdCwd = -2;
+
+Pointer<Uint8> _cString(String s) {
+  final Uint8List bytes = utf8.encode(s);
+  final Pointer<Uint8> p = _libc.malloc(bytes.length + 1);
+  for (var i = 0; i < bytes.length; i++) {
+    p[i] = bytes[i];
+  }
+  p[bytes.length] = 0;
+  return p;
+}
+
+int _u16(Pointer<Uint8> p, int at) => p[at] | p[at + 1] << 8;
+int _u32(Pointer<Uint8> p, int at) => _u16(p, at) | _u16(p, at + 2) << 16;
+int _i64(Pointer<Uint8> p, int at) => _u32(p, at) | _u32(p, at + 4) << 32;
+
+/// The fields of Darwin's struct stat the steps use.
+final class PosixStat {
+  PosixStat(
+    this.dev,
+    this.mode,
+    this.nlink,
+    this.ino,
+    this.atimeNs,
+    this.mtimeNs,
+    this.size,
+    this.flags,
+  );
+  final int dev, mode, nlink, ino, atimeNs, mtimeNs, size, flags;
+
+  static const _ifmt = 0xF000, _ifdir = 0x4000, _ifreg = 0x8000, _iflnk = 0xA000;
+  bool get isDir => mode & _ifmt == _ifdir;
+  bool get isFile => mode & _ifmt == _ifreg;
+  bool get isLink => mode & _ifmt == _iflnk;
+}
+
+PosixStat? _stat(String path, bool follow) {
+  final Pointer<Uint8> cpath = _cString(path);
+  final Pointer<Uint8> buf = _libc.malloc(_statSize);
+  try {
+    final int rc = follow ? _libc.stat(cpath, buf) : _libc.lstat(cpath, buf);
+    if (rc != 0) {
+      return null;
+    }
+    return PosixStat(
+      _u32(buf, 0),
+      _u16(buf, 4),
+      _u16(buf, 6),
+      _i64(buf, 8),
+      _i64(buf, 32) * 1000000000 + _i64(buf, 40),
+      _i64(buf, 48) * 1000000000 + _i64(buf, 56),
+      _i64(buf, 96),
+      _u32(buf, 116),
+    );
+  } finally {
+    _libc.free(buf);
+    _libc.free(cpath);
+  }
+}
+
+/// os.stat: follows symlinks; null when the path doesn't exist.
+PosixStat? statPath(String path) => _stat(path, true);
+
+/// os.lstat: doesn't follow a final symlink; null when the path doesn't exist.
+PosixStat? lstatPath(String path) => _stat(path, false);
+
+void _check(int rc, String what, String path) {
+  if (rc != 0) {
+    throw FileSystemException('$what failed', path);
+  }
+}
+
+/// os.chmod(path, mode) (follows symlinks).
+void chmod(String path, int mode) {
+  final Pointer<Uint8> cpath = _cString(path);
+  try {
+    _check(_libc.chmod(cpath, mode & 0xFFFF), 'chmod', path);
+  } finally {
+    _libc.free(cpath);
+  }
+}
+
+/// os.chflags(path, flags).
+void chflags(String path, int flags) {
+  final Pointer<Uint8> cpath = _cString(path);
+  try {
+    _check(_libc.chflags(cpath, flags), 'chflags', path);
+  } finally {
+    _libc.free(cpath);
+  }
+}
+
+/// os.utime(path, ns=(atimeNs, mtimeNs)).
+void utimeNs(String path, int atimeNs, int mtimeNs) {
+  final Pointer<Uint8> cpath = _cString(path);
+  final Pointer<Uint8> times = _libc.malloc(32);
+  void put64(int at, int v) {
+    for (var i = 0; i < 8; i++) {
+      times[at + i] = (v >> (8 * i)) & 0xFF;
+    }
+  }
+
+  put64(0, atimeNs ~/ 1000000000);
+  put64(8, atimeNs % 1000000000);
+  put64(16, mtimeNs ~/ 1000000000);
+  put64(24, mtimeNs % 1000000000);
+  try {
+    _check(_libc.utimensat(_atFdCwd, cpath, times, 0), 'utimensat', path);
+  } finally {
+    _libc.free(times);
+    _libc.free(cpath);
+  }
+}
+
+/// The process umask (read by setting and restoring it).
+int currentUmask() {
+  final int old = _libc.umask(0x12);
+  _libc.umask(old);
+  return old;
+}

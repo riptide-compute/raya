@@ -1,0 +1,105 @@
+// Fills glslang's build_info.h template with the version from CHANGES.md and the git description
+// (port of flutter/third_party/vulkan-deps/glslang/src/build_info.py).
+//
+//   build_info.ray <project-dir> [<input-string>] [-i <input-file>] [-o <output-file>]
+
+import 'raya:io';
+
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+
+final _version = RegExp(r'^#* +(\d+)\.(\d+)\.(\d+)(-\w+)? (\d\d\d\d-\d\d-\d\d)? *$');
+
+Future<String> _describe(String directory) async {
+  for (final command in <List<String>>[
+    <String>['git', 'describe'],
+    <String>['git', 'rev-parse', 'HEAD'],
+  ]) {
+    final RunResult r = await runCapture(command, workingDirectory: directory);
+    if (r.exitCode == 0) {
+      return r.text.trimRight();
+    }
+  }
+  final String? epoch = Platform.environment['SOURCE_DATE_EPOCH'];
+  final DateTime t = epoch != null
+      ? DateTime.fromMillisecondsSinceEpoch(int.parse(epoch) * 1000, isUtc: true)
+      : DateTime.now().toUtc();
+  String two(int v) => v.toString().padLeft(2, '0');
+  final date = '${t.year}-${two(t.month)}-${two(t.day)}';
+  return 'unknown hash, ${date}T${two(t.hour)}:${two(t.minute)}:${two(t.second)}+00:00';
+}
+
+Map<String, String> _softwareVersion(String directory) {
+  final String changes = join(directory, 'CHANGES.md');
+  for (final String line in readText(changes).split('\n')) {
+    final RegExpMatch? m = _version.firstMatch(line);
+    if (m != null) {
+      final String flavor = m[4] ?? '';
+      return <String, String>{
+        'major': m[1]!,
+        'minor': m[2]!,
+        'patch': m[3]!,
+        'flavor': flavor.replaceFirst(RegExp(r'^-+'), ''),
+        '-flavor': flavor,
+        'date': m[5]!,
+      };
+    }
+  }
+  throw StateError('No version number found in $changes');
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) async {
+  String? inputString;
+  String? inputFile;
+  String? outputFile;
+  if (argv.length < 2) {
+    stdout.writeln(argv.isEmpty ? 'Invalid number of arguments' : 'list index out of range');
+    stdout.writeln('\nUsage:\n');
+    return 1;
+  }
+  var i = 1;
+  if (!argv[i].startsWith('-')) {
+    inputString = argv[i++];
+  }
+  while (i < argv.length) {
+    final String opt = argv[i++];
+    if (opt == '-i' || opt == '-o') {
+      if (i == argv.length) {
+        stdout.writeln('Expected path after $opt');
+        stdout.writeln('\nUsage:\n');
+        return 1;
+      }
+      final String val = argv[i++];
+      if (opt == '-i') {
+        inputFile = val;
+      } else {
+        outputFile = val;
+      }
+    }
+  }
+  final String directory = argv[0];
+  final String template = inputString ?? readText(inputFile!);
+  final Map<String, String> v = _softwareVersion(directory);
+  final String commit = await _describe(directory);
+  final String output = template
+      .replaceAll('@major@', v['major']!)
+      .replaceAll('@minor@', v['minor']!)
+      .replaceAll('@patch@', v['patch']!)
+      .replaceAll('@flavor@', v['flavor']!)
+      .replaceAll('@-flavor@', v['-flavor']!)
+      .replaceAll('@date@', v['date']!)
+      .replaceAll('@commit@', commit);
+  if (outputFile == null) {
+    stdout.writeln(output);
+    return 0;
+  }
+  if (dirname(outputFile).isNotEmpty) {
+    makedirs(dirname(outputFile));
+  }
+  if (isfile(outputFile) && readText(outputFile) == output) {
+    return 0;
+  }
+  writeText(outputFile, output);
+  return 0;
+}

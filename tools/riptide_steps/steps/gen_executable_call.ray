@@ -1,0 +1,35 @@
+// Writes a shell script that runs a command from a directory (port of the former
+// flutter/build/dart/internal/gen_executable_call.py; GN names this file directly).
+
+import 'raya:io';
+
+import '../common/posix.ray';
+import '../common/pyargs.ray';
+import '../common/pypath.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('gen_executable_call.py', const [
+    Arg(['--output'], 'output', required: true),
+    Arg(['--command'], 'command', required: true),
+    Arg(['--cwd'], 'cwd'),
+  ], argv);
+  final String output = a.str('output')!;
+  final String outPath = dirname(output);
+  if (outPath.isNotEmpty && !exists(outPath)) {
+    makedirs(outPath);
+  }
+  final String cwd = a.str('cwd') ?? '';
+  File(output).writeAsStringSync(
+    '#!/bin/sh\n'
+    '\n'
+    'set -e\n'
+    '\n'
+    '# Set a trap to restore the working directory.\n'
+    'trap "popd > /dev/null" EXIT\n'
+    'pushd "$cwd" > /dev/null\n'
+    '\n'
+    '${a.str('command')} ${a.positionals.join(' ')}\n',
+  );
+  chmod(output, 0x1ed); // 0o755
+  return 0;
+});

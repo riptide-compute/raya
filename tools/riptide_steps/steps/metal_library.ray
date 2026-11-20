@@ -1,0 +1,62 @@
+// Compiles Metal shader sources into a .metallib with xcrun metal (was
+// flutter/impeller/tools/metal_library.py).
+//
+//   metal_library.ray --output <lib> --depfile <d> --source <s>... --platform mac|ios|ios-simulator
+//                     --metal-version <v> [--debug]
+
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('metal_library.py', const <Arg>[
+    Arg(<String>['--output'], 'output', required: true),
+    Arg(<String>['--depfile'], 'depfile', required: true),
+    Arg(<String>['--source'], 'source', kind: ArgKind.append, required: true),
+    Arg(
+      <String>['--platform'],
+      'platform',
+      required: true,
+      choices: <String>['mac', 'ios', 'ios-simulator'],
+    ),
+    Arg(<String>['--metal-version'], 'metal_version', required: true),
+    Arg(<String>['--debug'], 'debug', kind: ArgKind.storeTrue),
+  ], argv);
+  makedirs(dirname(a.str('depfile')!));
+  final String platform = a.str('platform')!;
+  final String version = a.str('metal_version')!;
+  final command = <String>[
+    'xcrun',
+    '-sdk',
+    switch (platform) {
+      'mac' => 'macosx',
+      'ios' => 'iphoneos',
+      _ => 'iphonesimulator',
+    },
+    'metal',
+    '-Wno-unused-variable',
+    '-MMD',
+    '-Oz',
+    '-ffast-math',
+    '-MF',
+    a.str('depfile')!,
+    '-o',
+    a.str('output')!,
+    if (a.flag('debug')) ...<String>['-g', '-frecord-sources'] else '-frecord-sources=flat',
+    ...switch (platform) {
+      'mac' => <String>['--std=macos-metal$version', '-mmacos-version-min=10.14'],
+      'ios' => <String>['--std=ios-metal$version', '-mios-version-min=11.0'],
+      _ => <String>['--std=ios-metal$version', '-miphonesimulator-version-min=11.0'],
+    },
+    ...a.list('source')!,
+  ];
+  final RunResult result = await runMerged(command);
+  if (result.exitCode != 0) {
+    stdout.writeln(result.text);
+    return result.exitCode;
+  }
+  return 0;
+});

@@ -1,0 +1,10 @@
+// Runs a Metal tool, discarding its standard output, and returns its exit code
+// (port of flutter/third_party/angle/src/libANGLE/renderer/metal/shaders/metal_wrapper.py).
+
+import 'raya:io';
+
+Future<int> run(List<String> argv) async {
+  final Process p = await Process.start(argv.first, argv.sublist(1));
+  await Future.wait([p.stdout.drain<void>(), p.stderr.forEach(stderr.add), p.stdin.close()]);
+  return p.exitCode;
+}

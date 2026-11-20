@@ -1,0 +1,142 @@
+// json.dumps with Python's output: ', ' and ': ' separators (',' and ': ' with an indent),
+// ensure_ascii escapes, optional indent string and sort_keys. Maps keep insertion order, as Python
+// dicts do.
+
+/// A decoded JSON object.
+typedef Json = Map<String, Object?>;
+
+/// json.dumps(value, indent=indent, sort_keys=sortKeys).
+String pyDumps(Object? value, {String? indent, bool sortKeys = false}) {
+  final out = StringBuffer();
+  _write(out, value, indent, sortKeys, 0);
+  return out.toString();
+}
+
+/// The JSON string literal for [s], quotes included, with ensure_ascii escapes.
+String pyDumpsString(String s) {
+  final out = StringBuffer('"');
+  for (final int unit in s.codeUnits) {
+    switch (unit) {
+      case 0x22:
+        out.write(r'\"');
+      case 0x5C:
+        out.write(r'\\');
+      case 0x0A:
+        out.write(r'\n');
+      case 0x0D:
+        out.write(r'\r');
+      case 0x09:
+        out.write(r'\t');
+      case 0x08:
+        out.write(r'\b');
+      case 0x0C:
+        out.write(r'\f');
+      default:
+        if (unit < 0x20 || unit > 0x7E) {
+          out.write('\\u${unit.toRadixString(16).padLeft(4, '0')}');
+        } else {
+          out.writeCharCode(unit);
+        }
+    }
+  }
+  out.write('"');
+  return out.toString();
+}
+
+String _number(num n) {
+  if (n is int) {
+    return '$n';
+  }
+  final double d = n.toDouble();
+  if (d.isNaN) {
+    return 'NaN';
+  }
+  if (d.isInfinite) {
+    return d > 0 ? 'Infinity' : '-Infinity';
+  }
+  if (d == d.truncateToDouble() && d.abs() < 1e16) {
+    return '${d.toInt()}.0';
+  }
+  // Python's float repr and Raya's agree between 1e-4 and 1e16; no grammar the steps read has
+  // floats outside that.
+  if (d.abs() < 1e-4 || d.abs() >= 1e16) {
+    throw ArgumentError('float $d has no Python-identical repr here');
+  }
+  return d.toString();
+}
+
+void _write(StringBuffer out, Object? v, String? indent, bool sortKeys, int level) {
+  switch (v) {
+    case null:
+      out.write('null');
+    case final bool b:
+      out.write(b ? 'true' : 'false');
+    case final num n:
+      out.write(_number(n));
+    case final String s:
+      out.write(pyDumpsString(s));
+    case final List<Object?> list:
+      if (list.isEmpty) {
+        out.write('[]');
+        return;
+      }
+      out.write('[');
+      for (var i = 0; i < list.length; i++) {
+        if (i > 0) {
+          out.write(indent == null ? ', ' : ',');
+        }
+        if (indent != null) {
+          out.write('\n${indent * (level + 1)}');
+        }
+        _write(out, list[i], indent, sortKeys, level + 1);
+      }
+      if (indent != null) {
+        out.write('\n${indent * level}');
+      }
+      out.write(']');
+    case final Map<Object?, Object?> map:
+      if (map.isEmpty) {
+        out.write('{}');
+        return;
+      }
+      final List<String> keys = map.keys.cast<String>().toList();
+      if (sortKeys) {
+        keys.sort(compareCodePoints);
+      }
+      out.write('{');
+      for (var i = 0; i < keys.length; i++) {
+        if (i > 0) {
+          out.write(indent == null ? ', ' : ',');
+        }
+        if (indent != null) {
+          out.write('\n${indent * (level + 1)}');
+        }
+        out.write(pyDumpsString(keys[i]));
+        out.write(': ');
+        _write(out, map[keys[i]], indent, sortKeys, level + 1);
+      }
+      if (indent != null) {
+        out.write('\n${indent * level}');
+      }
+      out.write('}');
+    default:
+      throw ArgumentError('not JSON serializable: ${v.runtimeType}');
+  }
+}
+
+/// Python's str ordering (by code point; Raya's compareTo is by UTF-16 unit, which differs only for
+/// astral characters).
+int compareCodePoints(String a, String b) {
+  final RuneIterator ra = a.runes.iterator;
+  final RuneIterator rb = b.runes.iterator;
+  while (true) {
+    final bool ha = ra.moveNext();
+    final bool hb = rb.moveNext();
+    if (!ha || !hb) {
+      return ha == hb ? 0 : (ha ? 1 : -1);
+    }
+    if (ra.current != rb.current) {
+      return ra.current - rb.current;
+    }
+  }
+}

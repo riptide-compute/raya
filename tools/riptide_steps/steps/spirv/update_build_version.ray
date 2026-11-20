@@ -1,0 +1,72 @@
+// Writes SPIRV-Tools' build-version.inc from CHANGES and git (port of utils/update_build_version.py,
+// identical in vulkan-deps' spirv-tools and SwiftShader's SPIRV-Tools).
+
+import 'raya:io';
+
+import '../../common/pypath.ray';
+
+Future<(bool, String)> _output(List<String> cmd, String dir) async {
+  try {
+    final ProcessResult r = await Process.run(cmd.first, cmd.sublist(1), workingDirectory: dir);
+    return (r.exitCode == 0, r.stdout as String);
+  } on ProcessException {
+    return (false, '');
+  }
+}
+
+Future<String> _describe(String repo) async {
+  var (bool ok, String out) = await _output(['git', 'rev-parse', '--show-toplevel'], repo);
+  if (ok) {
+    (ok, out) = await _output(['git', 'describe', '--tags', '--match=v*', '--long'], repo);
+    if (!ok) {
+      (ok, out) = await _output(['git', 'rev-parse', 'HEAD'], repo);
+    }
+    if (ok) {
+      return out.trimRight();
+    }
+  }
+  final String? epoch = Platform.environment['SOURCE_DATE_EPOCH'];
+  final int seconds = epoch != null
+      ? int.parse(epoch)
+      : DateTime.now().millisecondsSinceEpoch ~/ 1000;
+  final t = DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
+  String two(int n) => n.toString().padLeft(2, '0');
+  final iso =
+      '${t.year.toString().padLeft(4, '0')}-${two(t.month)}-${two(t.day)}'
+      'T${two(t.hour)}:${two(t.minute)}:${two(t.second)}+00:00';
+  return 'unknown hash, $iso';
+}
+
+Future<int> run(List<String> argv) async {
+  if (argv.length != 2) {
+    stderr.writeln('usage: update_build_version.py <repo-path> <output-file>');
+    return 1;
+  }
+  final String changes = realpath(argv[0]);
+  final String outputPath = argv[1];
+  final pattern = RegExp(r'^(v\d+\.\d+(-dev)?) \d\d\d\d-\d\d-\d\d\s*$');
+  String? version;
+  for (final String line in File(changes).readAsLinesSync()) {
+    final RegExpMatch? m = pattern.firstMatch(line);
+    if (m != null) {
+      version = m.group(1);
+      break;
+    }
+  }
+  if (version == null) {
+    stderr.writeln('Could not deduce latest release version from $changes.');
+    return 1;
+  }
+  final String description =
+      Platform.environment['FORCED_BUILD_VERSION_DESCRIPTION'] ?? await _describe(dirname(changes));
+  final content = '"$version", "SPIRV-Tools $version $description"\n';
+  if (isfile(outputPath) && File(outputPath).readAsStringSync() == content) {
+    return 0;
+  }
+  final String dir = dirname(outputPath);
+  if (dir.isNotEmpty) {
+    makedirs(dir);
+  }
+  File(outputPath).writeAsStringSync(content);
+  return 0;
+}

@@ -1,0 +1,19 @@
+// Writes the git revision (empty with --no-git-hash) to a file
+// (port of flutter/third_party/dart/tools/write_revision_file.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import 'version.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('write_revision_file.py', const [
+    Arg(['--output', '-o'], 'output', required: true),
+    Arg(['--no-git-hash'], 'no_git_hash', kind: ArgKind.storeTrue),
+  ], argv);
+  final String? revision = a.flag('no_git_hash') ? '' : await gitRevision();
+  if (revision != null) {
+    File(a.str('output')!).writeAsStringSync('$revision\n');
+  }
+  return 0;
+});

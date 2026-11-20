@@ -1,0 +1,64 @@
+// Copies a framework Info.plist, filling in the engine revision, clang version, minimum OS and build
+// mode (was flutter/build/copy_info_plist.py).
+//
+//   copy_info_plist.ray --source <template> --destination <plist> [--minversion <v>]
+//                       [--buildmode <mode>]
+
+import 'raya:ffi';
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyfs.ray';
+import '../common/pypath.ray';
+import '../common/srcroot.ray';
+
+/// str.format with only named fields: {name} is replaced, {{ and }} are literal braces.
+String _pyFormat(String template, Map<String, String> fields) =>
+    template.replaceAllMapped(RegExp(r'\{\{|\}\}|\{([A-Za-z_][A-Za-z_0-9]*)\}'), (Match m) {
+      final String t = m[0]!;
+      if (t == '{{') {
+        return '{';
+      }
+      if (t == '}}') {
+        return '}';
+      }
+      final String? v = fields[m[1]];
+      if (v == null) {
+        throw StateError('KeyError: ${m[1]}');
+      }
+      return v;
+    });
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('copy_info_plist.py', const <Arg>[
+    Arg(<String>['--source'], 'source', required: true),
+    Arg(<String>['--destination'], 'destination', required: true),
+    Arg(<String>['--minversion'], 'minversion'),
+    Arg(<String>['--buildmode'], 'buildmode'),
+  ], argv);
+  final String text = File(a.str('source')!).readAsStringSync();
+  final String enginePath = join(srcRoot, 'flutter');
+  if (!exists(enginePath)) {
+    throw StateError('path does not exist');
+  }
+  final RunResult rev = await runCapture(<String>['git', '-C', enginePath, 'rev-parse', 'HEAD']);
+  if (rev.exitCode != 0) {
+    throw StateError('git rev-parse HEAD failed in $enginePath');
+  }
+  final arch = Abi.current() == Abi.macosArm64 ? 'arm64' : 'x64';
+  final String clang = join(srcRoot, 'flutter', 'buildtools', 'mac-$arch/clang/bin/clang++');
+  final RunResult version = await runCapture(<String>[clang, '--version']);
+  if (version.exitCode != 0) {
+    throw StateError('$clang --version failed');
+  }
+  final String out = _pyFormat(text, <String, String>{
+    'revision': rev.text.trim(),
+    'clang_version': version.text.split('\n').first,
+    // Python formats a missing option as None.
+    'min_version': a.str('minversion') ?? 'None',
+    'build_mode': a.str('buildmode') ?? 'None',
+  });
+  writeText(a.str('destination')!, out);
+  return 0;
+});

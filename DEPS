@@ -647,6 +647,15 @@ hooks = [
     'condition': 'host_os != "win"',
   },
   {
+    # The build's script executable on the Mac (tools/riptide-script -> tools/riptide_steps).
+    'name': 'riptide-steps',
+    'pattern': '.',
+    'action': [Var("dart_root") + '/tools/sdks/dart-sdk/bin/raya',
+               '--packages=' + Var("dart_root") + '/tools/empty_package_config.json',
+               Var("dart_root") + '/tools/raya_hooks.ray', 'riptide-steps'],
+    'condition': 'host_os == "mac"',
+  },
+  {
     # Update the Windows toolchain if necessary.
     'name': 'win_toolchain',
     'pattern': '.',

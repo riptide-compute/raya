@@ -1,0 +1,140 @@
+// POSIX path functions with the exact results of Python's os.path (posixpath), so the ported steps
+// write the same paths into depfiles, headers and archives as the Python scripts did.
+
+import 'raya:io';
+
+import 'posix.ray';
+
+/// os.getcwd().
+String get cwd => Directory.current.path;
+
+/// os.path.isabs.
+bool isabs(String p) => p.startsWith('/');
+
+/// os.path.join with up to four parts.
+String join(String a, [String? b, String? c, String? d]) {
+  var path = a;
+  for (final part in <String?>[b, c, d]) {
+    if (part == null) {
+      continue;
+    }
+    if (part.startsWith('/')) {
+      path = part;
+    } else if (path.isEmpty || path.endsWith('/')) {
+      path += part;
+    } else {
+      path += '/$part';
+    }
+  }
+  return path;
+}
+
+/// posixpath.normpath.
+String normpath(String path) {
+  if (path.isEmpty) {
+    return '.';
+  }
+  var initialSlashes = path.startsWith('/') ? 1 : 0;
+  // POSIX allows one or two initial slashes, but treats three or more as one.
+  if (initialSlashes == 1 && path.startsWith('//') && !path.startsWith('///')) {
+    initialSlashes = 2;
+  }
+  final newComps = <String>[];
+  for (final String comp in path.split('/')) {
+    if (comp.isEmpty || comp == '.') {
+      continue;
+    }
+    if (comp != '..' ||
+        (initialSlashes == 0 && newComps.isEmpty) ||
+        (newComps.isNotEmpty && newComps.last == '..')) {
+      newComps.add(comp);
+    } else if (newComps.isNotEmpty) {
+      newComps.removeLast();
+    }
+  }
+  final String result = ('/' * initialSlashes) + newComps.join('/');
+  return result.isEmpty ? '.' : result;
+}
+
+/// posixpath.abspath.
+String abspath(String path) => normpath(isabs(path) ? path : join(cwd, path));
+
+/// posixpath.relpath.
+String relpath(String path, [String? start]) {
+  if (path.isEmpty) {
+    throw ArgumentError('no path specified');
+  }
+  final List<String> startList = abspath(
+    start ?? '.',
+  ).split('/').where((String x) => x.isNotEmpty).toList();
+  final List<String> pathList = abspath(path).split('/').where((String x) => x.isNotEmpty).toList();
+  var i = 0;
+  while (i < startList.length && i < pathList.length && startList[i] == pathList[i]) {
+    i++;
+  }
+  final rel = <String>[for (var j = i; j < startList.length; j++) '..', ...pathList.sublist(i)];
+  return rel.isEmpty ? '.' : rel.join('/');
+}
+
+/// posixpath.dirname.
+String dirname(String p) {
+  final int i = p.lastIndexOf('/') + 1;
+  String head = p.substring(0, i);
+  if (head.isNotEmpty && head != '/' * head.length) {
+    head = head.replaceFirst(RegExp(r'/+$'), '');
+  }
+  return head;
+}
+
+/// posixpath.basename.
+String basename(String p) => p.substring(p.lastIndexOf('/') + 1);
+
+/// posixpath.splitext: (root, ext); leading dots of the basename don't start an extension.
+(String, String) splitext(String p) {
+  final int sep = p.lastIndexOf('/');
+  final int dot = p.lastIndexOf('.');
+  if (dot > sep) {
+    int filenameIndex = sep + 1;
+    while (filenameIndex < dot) {
+      if (p[filenameIndex] != '.') {
+        return (p.substring(0, dot), p.substring(dot));
+      }
+      filenameIndex++;
+    }
+  }
+  return (p, '');
+}
+
+/// os.path.exists (follows symlinks).
+bool exists(String p) => statPath(p) != null;
+
+/// os.path.lexists.
+bool lexists(String p) => lstatPath(p) != null;
+
+/// os.path.isdir (follows symlinks).
+bool isdir(String p) => statPath(p)?.isDir ?? false;
+
+/// os.path.isfile (follows symlinks).
+bool isfile(String p) => statPath(p)?.isFile ?? false;
+
+/// os.path.islink.
+bool islink(String p) => lstatPath(p)?.isLink ?? false;
+
+/// os.makedirs(path, exist_ok=True).
+void makedirs(String path) {
+  if (!isdir(path)) {
+    Directory(path).createSync(recursive: true);
+  }
+}
+
+/// os.readlink.
+String readlink(String p) => Link(p).targetSync();
+
+/// os.path.realpath of an existing path.
+String realpath(String p) {
+  try {
+    return File(p).resolveSymbolicLinksSync();
+  } on FileSystemException {
+    return abspath(p);
+  }
+}

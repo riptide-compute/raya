@@ -1,0 +1,203 @@
+// fnmatch, shlex.split (POSIX mode) and the slice of xml.etree the steps use (elements and attributes
+// in document order), with Python's results.
+
+/// fnmatch.fnmatch on POSIX (case-sensitive): *, ?, [seq], [!seq].
+bool fnmatch(String name, String pattern) => _fnmatchRegExp(pattern).hasMatch(name);
+
+final _fnCache = <String, RegExp>{};
+
+RegExp _fnmatchRegExp(String pat) => _fnCache.putIfAbsent(pat, () {
+  final out = StringBuffer('^');
+  var i = 0;
+  while (i < pat.length) {
+    final String c = pat[i++];
+    if (c == '*') {
+      out.write('.*');
+    } else if (c == '?') {
+      out.write('.');
+    } else if (c == '[') {
+      var j = i;
+      if (j < pat.length && pat[j] == '!') {
+        j++;
+      }
+      if (j < pat.length && pat[j] == ']') {
+        j++;
+      }
+      while (j < pat.length && pat[j] != ']') {
+        j++;
+      }
+      if (j >= pat.length) {
+        out.write(r'\[');
+      } else {
+        String stuff = pat.substring(i, j).replaceAll(r'\', r'\\');
+        i = j + 1;
+        if (stuff.startsWith('!')) {
+          stuff = '^${stuff.substring(1)}';
+        } else if (stuff.startsWith('^')) {
+          stuff = '\\$stuff';
+        }
+        out.write('[$stuff]');
+      }
+    } else {
+      out.write(RegExp.escape(c));
+    }
+  }
+  out.write(r'$');
+  return RegExp(out.toString(), dotAll: true);
+});
+
+/// shlex.split(s) (posix=True, comments=False).
+List<String> shlexSplit(String s) {
+  final words = <String>[];
+  final word = StringBuffer();
+  var inWord = false;
+  var i = 0;
+  while (i < s.length) {
+    final String c = s[i];
+    if (c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+      if (inWord) {
+        words.add(word.toString());
+        word.clear();
+        inWord = false;
+      }
+      i++;
+    } else if (c == "'") {
+      inWord = true;
+      final int end = s.indexOf("'", i + 1);
+      if (end < 0) {
+        throw const FormatException('No closing quotation');
+      }
+      word.write(s.substring(i + 1, end));
+      i = end + 1;
+    } else if (c == '"') {
+      inWord = true;
+      i++;
+      while (true) {
+        if (i >= s.length) {
+          throw const FormatException('No closing quotation');
+        }
+        final String d = s[i];
+        if (d == '"') {
+          i++;
+          break;
+        }
+        if (d == r'\' && i + 1 < s.length && (s[i + 1] == '"' || s[i + 1] == r'\')) {
+          word.write(s[i + 1]);
+          i += 2;
+        } else {
+          word.write(d);
+          i++;
+        }
+      }
+    } else if (c == r'\') {
+      inWord = true;
+      if (i + 1 >= s.length) {
+        throw const FormatException('No escaped character');
+      }
+      word.write(s[i + 1]);
+      i += 2;
+    } else {
+      inWord = true;
+      word.write(c);
+      i++;
+    }
+  }
+  if (inWord) {
+    words.add(word.toString());
+  }
+  return words;
+}
+
+/// An XML element's tag, attributes (entities decoded) and enclosing elements.
+final class XmlElement {
+  XmlElement(this.tag, this.attrib, this.ancestors);
+  final String tag;
+  final Map<String, String> attrib;
+
+  /// Outermost first.
+  final List<XmlElement> ancestors;
+}
+
+/// Every element of [xml] in document order (what Element.iter() visits from the root), skipping
+/// comments, processing instructions, doctype and CDATA.
+List<XmlElement> xmlElements(String xml) {
+  final out = <XmlElement>[];
+  final open = <XmlElement>[];
+  var i = 0;
+  while (true) {
+    final int lt = xml.indexOf('<', i);
+    if (lt < 0) {
+      break;
+    }
+    if (xml.startsWith('<!--', lt)) {
+      i = xml.indexOf('-->', lt + 4) + 3;
+    } else if (xml.startsWith('<![CDATA[', lt)) {
+      i = xml.indexOf(']]>', lt + 9) + 3;
+    } else if (xml.startsWith('<?', lt)) {
+      i = xml.indexOf('?>', lt + 2) + 2;
+    } else if (xml.startsWith('<!', lt)) {
+      i = xml.indexOf('>', lt + 2) + 1;
+    } else if (xml.startsWith('</', lt)) {
+      if (open.isNotEmpty) {
+        open.removeLast();
+      }
+      i = xml.indexOf('>', lt + 2) + 1;
+    } else {
+      int j = lt + 1;
+      while (j < xml.length && !_isSpace(xml[j]) && xml[j] != '>' && xml[j] != '/') {
+        j++;
+      }
+      final String tag = xml.substring(lt + 1, j);
+      final attrib = <String, String>{};
+      while (true) {
+        while (j < xml.length && _isSpace(xml[j])) {
+          j++;
+        }
+        if (xml[j] == '>' || xml[j] == '/') {
+          break;
+        }
+        final int eq = xml.indexOf('=', j);
+        final String name = xml.substring(j, eq).trim();
+        int q = eq + 1;
+        while (_isSpace(xml[q])) {
+          q++;
+        }
+        final String quote = xml[q];
+        final int end = xml.indexOf(quote, q + 1);
+        attrib[name] = _decodeEntities(_normalizeAttr(xml.substring(q + 1, end)));
+        j = end + 1;
+      }
+      final element = XmlElement(tag, attrib, List<XmlElement>.of(open));
+      out.add(element);
+      if (xml[j] != '/') {
+        open.add(element);
+      }
+      i = xml.indexOf('>', j) + 1;
+    }
+    if (i <= 0) {
+      throw const FormatException('unterminated XML markup');
+    }
+  }
+  return out;
+}
+
+bool _isSpace(String c) => c == ' ' || c == '\t' || c == '\n' || c == '\r';
+
+// Attribute-value normalization: literal whitespace characters become spaces (before entities are
+// decoded).
+String _normalizeAttr(String v) => v.replaceAll(RegExp(r'[\t\n\r]'), ' ');
+
+String _decodeEntities(String v) =>
+    v.replaceAllMapped(RegExp(r'&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);'), (Match m) {
+      final String e = m[1]!;
+      return switch (e) {
+        'amp' => '&',
+        'lt' => '<',
+        'gt' => '>',
+        'quot' => '"',
+        'apos' => "'",
+        _ => String.fromCharCode(
+          e.startsWith('#x') ? int.parse(e.substring(2), radix: 16) : int.parse(e.substring(1)),
+        ),
+      };
+    });

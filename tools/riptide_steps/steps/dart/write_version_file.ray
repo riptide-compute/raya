@@ -1,0 +1,16 @@
+// Writes the SDK version string to a file (port of flutter/third_party/dart/tools/write_version_file.py).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import 'version.ray';
+
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('write_version_file.py', const [
+    Arg(['--output', '-o'], 'output', required: true),
+    Arg(['--no-git-hash'], 'no_git_hash', kind: ArgKind.storeTrue),
+  ], argv);
+  final String? version = await getVersion(noGitHash: a.flag('no_git_hash'));
+  File(a.str('output')!).writeAsStringSync('$version\n');
+  return 0;
+});

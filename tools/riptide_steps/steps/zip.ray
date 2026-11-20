@@ -1,0 +1,94 @@
+// Writes a zip archive of files, directories and symlinks (was flutter/build/zip.py).
+//
+//   zip.ray -o <out.zip> (-i <path> <name in archive>)... | -f <json list of {source, destination}>
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../common/pyargs.ray';
+import '../common/pyjson.ray';
+import '../common/pypath.ray';
+import '../common/pyzip.ray';
+
+// S_IFLNK | 0777, the mode zip.py gives every symlink entry.
+const int _symlinkAttr = (0xA000 | 0x1FF) << 16;
+
+void _addSymlink(PyZipFile zip, String source, String target) =>
+    zip.writestrInfo(target, utf8.encode(readlink(source)), _symlinkAttr);
+
+/// os.walk(path) top-down without following symlinked directories: symlinked directories and files
+/// become symlink entries, regular files are compressed, directories get no entry of their own.
+void _zipDir(String dirPath, PyZipFile zip, String prefix) {
+  final String path = dirPath.replaceFirst(RegExp(r'[/\\]+$'), '');
+  void walk(String root) {
+    final dirs = <String>[];
+    final files = <String>[];
+    // os.walk skips a directory it can't list (onerror=None), the top one included.
+    final List<FileSystemEntity> entries;
+    try {
+      entries = Directory(root).listSync(followLinks: false);
+    } on FileSystemException {
+      return;
+    }
+    for (final entity in entries) {
+      final String name = basename(entity.path);
+      if (isdir(join(root, name))) {
+        dirs.add(name);
+      } else {
+        files.add(name);
+      }
+    }
+    final String archiveRoot = root.replaceAll(path, prefix);
+    for (final d in dirs) {
+      if (islink(join(root, d))) {
+        _addSymlink(zip, join(root, d), join(archiveRoot, d));
+      }
+    }
+    for (final f in files) {
+      if (islink(join(root, f))) {
+        _addSymlink(zip, join(root, f), join(archiveRoot, f));
+      } else {
+        zip.write(join(root, f), join(archiveRoot, f));
+      }
+    }
+    for (final d in dirs) {
+      if (!islink(join(root, d))) {
+        walk(join(root, d));
+      }
+    }
+  }
+
+  walk(path);
+}
+
+void _addPath(PyZipFile zip, String source, String destination) {
+  if (islink(source)) {
+    _addSymlink(zip, source, destination);
+  } else if (isdir(source)) {
+    _zipDir(source, zip, destination);
+  } else {
+    zip.write(source, destination);
+  }
+}
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('zip.py', const <Arg>[
+    Arg(<String>['-o'], 'output'),
+    Arg(<String>['-i'], 'input_pairs', kind: ArgKind.appendN, n: 2),
+    Arg(<String>['-f'], 'source_file'),
+  ], argv);
+  final zip = PyZipFile(a.str('output')!);
+  if (a.has('source_file')) {
+    final list = jsonDecode(File(a.str('source_file')!).readAsStringSync()) as List<Object?>;
+    for (final Json entry in list.cast<Json>()) {
+      _addPath(zip, entry['source']! as String, entry['destination']! as String);
+    }
+  } else {
+    for (final List<String> pair in a.lists('input_pairs') ?? const <List<String>>[]) {
+      _addPath(zip, pair[0], pair[1]);
+    }
+  }
+  zip.close();
+  return 0;
+});

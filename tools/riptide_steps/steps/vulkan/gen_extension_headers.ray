@@ -1,0 +1,70 @@
+// Embeds glslang's intrinsic GLSL files in a C++ header (port of
+// flutter/third_party/vulkan-deps/glslang/src/gen_extension_headers.py).
+
+import 'raya:io';
+
+import '../../common/pypath.ray';
+
+Future<int> run(List<String> argv) async {
+  if (argv.isEmpty) {
+    throw ArgumentError('Invalid number of arguments');
+  }
+  String? inputDir, outputFile;
+  for (var i = 0; i < argv.length;) {
+    final String opt = argv[i++];
+    if (opt == '-i' || opt == '-o') {
+      if (i == argv.length) {
+        throw ArgumentError('Expected path after $opt');
+      }
+      final String val = argv[i++];
+      if (opt == '-i') {
+        inputDir = val;
+      } else {
+        outputFile = val;
+      }
+    }
+  }
+  // glob('<dir>/*.glsl'): directory order, hidden files skipped.
+  final glslFiles = <String>[
+    for (final e in Directory(inputDir!).listSync(followLinks: false))
+      if (basename(e.path).endsWith('.glsl') && !basename(e.path).startsWith('.'))
+        join(inputDir, basename(e.path)),
+  ];
+  final out = StringBuffer()
+    ..write('/***************************************************************************\n')
+    ..write(' *\n')
+    ..write(' * Copyright (c) 2015-2021 The Khronos Group Inc.\n')
+    ..write(' * Copyright (c) 2015-2021 Valve Corporation\n')
+    ..write(' * Copyright (c) 2015-2021 LunarG, Inc.\n')
+    ..write(' * Copyright (c) 2015-2021 Google Inc.\n')
+    ..write(' * Copyright (c) 2021 Advanced Micro Devices, Inc.All rights reserved.\n')
+    ..write(' *\n')
+    ..write(' ****************************************************************************/\n')
+    ..write('#pragma once\n\n')
+    ..write('#ifndef _INTRINSIC_EXTENSION_HEADER_H_\n')
+    ..write('#define _INTRINSIC_EXTENSION_HEADER_H_\n\n');
+  final symbols = <String>[];
+  for (final f in glslFiles) {
+    final String symbol = basename(f).split('.').first;
+    symbols.add(symbol);
+    out.write('std::string ${symbol}_GLSL = R"(\n${File(f).readAsStringSync()}\n)";\n\n');
+  }
+  out
+    ..write('\n')
+    ..write('std::string getIntrinsic(const char* const* shaders, int n) {\n')
+    ..write('\tstd::string shaderString = "";\n')
+    ..write('\tfor (int i = 0; i < n; i++) {\n');
+  for (final s in symbols) {
+    out
+      ..write('\t\tif (strstr(shaders[i], "$s") != nullptr) {\n')
+      ..write('\t\t    shaderString.append(${s}_GLSL);\n')
+      ..write('\t\t}\n');
+  }
+  out
+    ..write('\t}\n')
+    ..write('\treturn shaderString;\n')
+    ..write('}\n')
+    ..write('\n#endif\n');
+  File(outputFile!).writeAsStringSync(out.toString());
+  return 0;
+}

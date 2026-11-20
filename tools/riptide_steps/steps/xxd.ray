@@ -1,0 +1,57 @@
+// Embeds a file's bytes in a C++ source and header pair for Impeller (was
+// flutter/impeller/tools/xxd.py).
+//
+//   xxd.ray --symbol-name <name> --output-header <h> --output-source <cc> --source <file>
+
+import 'raya:io';
+import 'raya:typed_data';
+
+import '../common/pyargs.ray';
+import '../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('xxd.py', const <Arg>[
+    Arg(<String>['--symbol-name'], 'symbol_name', required: true),
+    Arg(<String>['--output-header'], 'output_header', required: true),
+    Arg(<String>['--output-source'], 'output_source', required: true),
+    Arg(<String>['--source'], 'source', required: true),
+  ], argv);
+  final String source = a.str('source')!;
+  final String symbol = a.str('symbol_name')!;
+  if (!exists(source)) {
+    throw StateError('assert os.path.exists($source)');
+  }
+  final String outputHeader = abspath(a.str('output_header')!);
+  final String outputSource = abspath(a.str('output_source')!);
+  final String headerBasename = outputHeader.substring(outputHeader.lastIndexOf('/') + 1);
+  makedirs(dirname(outputHeader));
+  makedirs(dirname(outputSource));
+  final Uint8List bytes = File(source).readAsBytesSync();
+  final out = StringBuffer()
+    ..write('#include "$headerBasename"\n')
+    ..write('#include <cstddef>\n')
+    ..write('alignas(std::max_align_t) const unsigned char impeller_${symbol}_data[] =\n')
+    ..write('{\n');
+  for (final b in bytes) {
+    out
+      ..write(b)
+      ..write(',');
+  }
+  out
+    ..write('};\n')
+    ..write('const unsigned long impeller_${symbol}_length = ${bytes.length};\n');
+  File(outputSource).writeAsStringSync(out.toString());
+  File(outputHeader).writeAsStringSync(
+    '#pragma once\n'
+    '#ifdef __cplusplus\n'
+    'extern "C" {\n'
+    '#endif\n\n'
+    'extern const unsigned char impeller_${symbol}_data[];\n'
+    'extern const unsigned long impeller_${symbol}_length;\n\n'
+    '#ifdef __cplusplus\n'
+    '}\n'
+    '#endif\n',
+  );
+  return 0;
+});

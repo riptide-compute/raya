@@ -1,0 +1,39 @@
+// Generates the vendor/tool table from the SPIR-V XML registry (port of SPIRV-Tools'
+// utils/generate_registry_tables.py, in vulkan-deps and swiftshader).
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+import '../../common/pytext.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('generate_registry_tables.py', const <Arg>[
+    Arg(<String>['--xml'], 'xml', required: true),
+    Arg(<String>['--generator-output'], 'generator_output', required: true),
+  ], argv);
+  final List<XmlElement> elements = xmlElements(File(a.str('xml')!).readAsStringSync());
+  // registry.iter('ids') then ids.iter('id'): each <id> once per vendor <ids> it sits in, in
+  // document order.
+  final lines = <String>[];
+  for (final XmlElement ids in elements.where(
+    (XmlElement e) => e.tag == 'ids' && e.attrib['type'] == 'vendor',
+  )) {
+    for (final XmlElement e in elements.where(
+      (XmlElement e) => e.tag == 'id' && e.ancestors.contains(ids),
+    )) {
+      final String value = e.attrib['value']!;
+      final String vendor = e.attrib['vendor']!;
+      final String tool = e.attrib['tool'] ?? '';
+      final vendorTool = e.attrib.containsKey('tool') ? '$vendor $tool' : vendor;
+      lines.add('{$value, "$vendor", "$tool", "$vendorTool"},');
+    }
+  }
+  final String output = a.str('generator_output')!;
+  if (dirname(output).isNotEmpty) {
+    makedirs(dirname(output));
+  }
+  File(output).writeAsStringSync(lines.join('\n'));
+  return 0;
+});
