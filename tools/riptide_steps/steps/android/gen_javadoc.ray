@@ -1,0 +1,100 @@
+// Runs javadoc on the Flutter Android libraries (was flutter/tools/javadoc/gen_javadoc.py).
+//
+//   gen_javadoc.ray --out-dir <dir> [--android-source-root <dir>] [--build-config-path <dir>] [--src-dir <dir>]
+//                   [--quiet]
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+import '../../common/srcroot.ray';
+
+const List<String> _packages = <String>[
+  'io.flutter.app',
+  'io.flutter.embedding.android',
+  'io.flutter.embedding.engine',
+  'io.flutter.embedding.engine.dart',
+  'io.flutter.embedding.engine.loader',
+  'io.flutter.embedding.engine.mutatorsstack',
+  'io.flutter.embedding.engine.plugins',
+  'io.flutter.embedding.engine.plugins.activity',
+  'io.flutter.embedding.engine.plugins.broadcastreceiver',
+  'io.flutter.embedding.engine.plugins.contentprovider',
+  'io.flutter.embedding.engine.plugins.lifecycle',
+  'io.flutter.embedding.engine.plugins.service',
+  'io.flutter.embedding.engine.renderer',
+  'io.flutter.embedding.engine.systemchannels',
+  'io.flutter.plugin.common',
+  'io.flutter.plugin.editing',
+  'io.flutter.plugin.platform',
+  'io.flutter.util',
+  'io.flutter.view',
+];
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('gen_javadoc.py', const <Arg>[
+    Arg(<String>['--out-dir'], 'out_dir', required: true),
+    Arg(
+      <String>['--android-source-root'],
+      'android_source_root',
+      defaultValue: 'flutter/shell/platform/android',
+    ),
+    Arg(<String>['--build-config-path'], 'build_config_path'),
+    Arg(<String>['--src-dir'], 'src_dir', defaultValue: '.'),
+    Arg(<String>['--quiet'], 'quiet', kind: ArgKind.storeTrue),
+  ], argv);
+  final String sourceRoot = a.str('android_source_root')!;
+  final String outDir = a.str('out_dir')!;
+  final String srcDir = a.str('src_dir')!;
+  final bool quiet = a.flag('quiet');
+  if (!exists(sourceRoot)) {
+    print(
+      'This script must be run at the root of the Flutter source tree, or '
+      'the --android-source-root must be set.',
+    );
+    return 1;
+  }
+  makedirs(outDir);
+  final String androidJar = join(
+    srcDir,
+    'flutter/third_party/android_tools/sdk/platforms/android-36/android.jar',
+  );
+  if (!exists(androidJar)) {
+    print('Android SDK not found at $androidJar');
+    return 1;
+  }
+  final classpath = <String>[
+    sourceRoot,
+    androidJar,
+    join(srcDir, 'flutter/third_party/android_embedding_dependencies/lib/*'),
+    if (a.str('build_config_path') != null) a.str('build_config_path')!,
+  ];
+  final String scriptDir = join(srcRoot, 'flutter/tools/javadoc');
+  final String javadoc = Platform.isMacOS
+      ? join(scriptDir, '../../third_party/java/openjdk/Contents/Home/bin/javadoc')
+      : join(scriptDir, '../../third_party/java/openjdk/bin/javadoc');
+  final command = <String>[
+    javadoc,
+    '-classpath',
+    classpath.join(':'),
+    '-d',
+    outDir,
+    '-linkoffline',
+    'https://developer.android.com/reference/',
+    join(scriptDir, 'android_reference'),
+    '-source',
+    '1.8',
+    ..._packages,
+  ];
+  if (!quiet) {
+    print(command.join(' '));
+  }
+  final RunResult r = await runMerged(command);
+  if (r.exitCode != 0 || !quiet) {
+    stdout.write(utf8.decode(r.output, allowMalformed: true));
+  }
+  return r.exitCode;
+});

@@ -7,9 +7,10 @@
 //   raya --packages=tools/empty_package_config.json tools/raya_hooks.ray <hook>
 //
 //   sdk-version       sdk/version is MAJOR.MINOR.0 from tools/VERSION        (was tools/generate_sdk_version_file.py)
-//   raya_hooks.ray <sdk-version|large-tests|buildtools-links|riptide-steps>       runtime/tests/vm/dart/generated/*_test.ray from each   (was tools/generate_large_tests.py)
+//   large-tests       runtime/tests/vm/dart/generated/*_test.ray from each   (was tools/generate_large_tests.py)
 //                     *_generator.ray there
 //   buildtools-links  buildtools/<mac|linux64>/{clang-format,gn} links       (was tools/buildtools/update.py)
+//   riptide-steps     tools/riptide_steps/.bin/riptide-steps, the Mac build's script executable (compiled when stale)
 //
 // Only raya: libraries, so it runs on the bootstrap SDK before any package is resolved.
 
@@ -30,7 +31,7 @@ Future<void> main(List<String> args) async {
 }
 
 int _usage() {
-  stderr.writeln('usage: raya_hooks.ray <sdk-version|large-tests|buildtools-links>');
+  stderr.writeln('usage: raya_hooks.ray <sdk-version|large-tests|buildtools-links|riptide-steps>');
   return 2;
 }
 

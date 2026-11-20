@@ -1,0 +1,46 @@
+// Generates io/flutter/BuildConfig.java (was flutter/tools/gen_android_buildconfig.py).
+//
+//   gen_android_buildconfig.ray --runtime-mode <mode> --out <BuildConfig.java>
+
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('gen_android_buildconfig.py', const <Arg>[
+    Arg(<String>['--runtime-mode'], 'runtime_mode', required: true),
+    Arg(<String>['--out'], 'out', required: true),
+  ], argv);
+  final String mode = a.str('runtime_mode')!.toLowerCase();
+  final bool jitRelease = mode.contains('jit_release');
+  final bool release = !jitRelease && mode.contains('release');
+  final bool profile = mode.contains('profile');
+  final bool debug = mode.contains('debug');
+  if (!(debug || profile || release || jitRelease)) {
+    throw StateError('assert debug or profile or release or jit_release');
+  }
+  // The Python template's text, including its leading newline.
+  File(abspath(a.str('out')!)).writeAsStringSync('''
+
+// Copyright 2013 The Flutter Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+
+// THIS FILE IS AUTO_GENERATED
+// DO NOT EDIT THE VALUES HERE - SEE \$flutter_root/tools/riptide_steps/steps/android/gen_android_buildconfig.ray
+package io.flutter;
+
+public final class BuildConfig {
+  private BuildConfig() {}
+
+  public final static boolean DEBUG = $debug;
+  public final static boolean PROFILE = $profile;
+  public final static boolean RELEASE = $release;
+  public final static boolean JIT_RELEASE = $jitRelease;
+}
+''');
+  return 0;
+});

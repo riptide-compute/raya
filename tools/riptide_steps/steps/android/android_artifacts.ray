@@ -1,0 +1,19 @@
+// Copies and renames Android artifacts (was flutter/build/android_artifacts.py).
+//
+//   android_artifacts.ray -i <src> <dst> [-i <src> <dst> ...]
+
+import '../../common/pyargs.ray';
+import '../../common/pyfs.ray';
+import '../../common/pypath.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('android_artifacts.py', const <Arg>[
+    Arg(<String>['-i'], 'input_pairs', kind: ArgKind.appendN, n: 2),
+  ], argv);
+  for (final List<String> pair in a.lists('input_pairs') ?? const <List<String>>[]) {
+    makedirs(dirname(pair[1]));
+    copyfile(pair[0], pair[1]);
+  }
+  return 0;
+});

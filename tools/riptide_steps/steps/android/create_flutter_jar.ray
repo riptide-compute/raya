@@ -1,0 +1,62 @@
+// Creates flutter.jar (the embedding's classes plus libflutter.so) and the per-ABI native jar (was
+// build/android/gyp/create_flutter_jar.py).
+//
+//   create_flutter_jar.ray --output <jar> [--output_native_jar <jar>] --dist_jar <jar> --native_lib <so>...
+//                          --android_abi <abi> [--asset_dir <dir>] [--depfile <d>]
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+import '../../common/pyzip.ray';
+import 'gyp_util.ray';
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final ParsedArgs a = parseArgs('create_flutter_jar.py', const <Arg>[
+    Arg(<String>['--depfile'], 'depfile'),
+    Arg(<String>['--output'], 'output'),
+    Arg(<String>['--output_native_jar'], 'output_native_jar'),
+    Arg(<String>['--dist_jar'], 'dist_jar'),
+    Arg(<String>['--native_lib'], 'native_lib', kind: ArgKind.append),
+    Arg(<String>['--android_abi'], 'android_abi'),
+    Arg(<String>['--asset_dir'], 'asset_dir'),
+  ], expandFileArgs(argv));
+  for (final o in <String>['output', 'dist_jar', 'native_lib', 'android_abi']) {
+    if (!a.has(o)) {
+      throw UsageError('Option --$o is required.');
+    }
+  }
+  final String abi = a.str('android_abi')!;
+  final List<String> nativeLibs = a.list('native_lib')!;
+  final inputDeps = <String>[];
+  final out = PyZipFile(a.str('output')!);
+  inputDeps.add(a.str('dist_jar')!);
+  for (final ZipMember m in readZip(a.str('dist_jar')!)) {
+    if (m.name.endsWith('.class')) {
+      out.writestr(m.name, m.data);
+    }
+  }
+  for (final lib in nativeLibs) {
+    inputDeps.add(lib);
+    out.write(lib, 'lib/$abi/${basename(lib)}');
+  }
+  final String? assetDir = a.str('asset_dir');
+  if (assetDir != null) {
+    for (final String asset in listdir(assetDir)) {
+      inputDeps.add(asset);
+      out.write(join(assetDir, asset), 'assets/flutter_shared/$asset');
+    }
+  }
+  out.close();
+  final String? nativeJar = a.str('output_native_jar');
+  if (nativeJar != null) {
+    final z = PyZipFile(nativeJar);
+    for (final lib in nativeLibs) {
+      z.write(lib, 'lib/$abi/${basename(lib)}');
+    }
+    z.close();
+  }
+  if (a.str('depfile') != null) {
+    writeDepfile(a.str('depfile')!, inputDeps);
+  }
+  return 0;
+});

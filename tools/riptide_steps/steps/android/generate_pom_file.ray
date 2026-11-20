@@ -1,0 +1,121 @@
+// Writes the Maven POM and maven-metadata.xml for an engine artifact (was flutter/tools/androidx/generate_pom_file.py).
+//
+//   generate_pom_file.ray --engine-artifact-id <id> --engine-version <hash> --destination <dir>
+//                         [--include-embedding-dependencies <any non-empty value>]
+
+import 'raya:convert';
+import 'raya:io';
+
+import '../../common/pyargs.ray';
+import '../../common/pypath.ray';
+import '../../common/srcroot.ray';
+
+// The templates are the Python script's, verbatim ({0}, {1}, {2} are its str.format fields).
+const String _pomFileContent = r'''
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.flutter</groupId>
+  <artifactId>{0}</artifactId>
+  <version>{1}</version>
+  <packaging>jar</packaging>
+  <dependencies>
+    {2}
+  </dependencies>
+</project>
+''';
+
+const String _pomDependency = r'''
+
+    <dependency>
+      <groupId>{0}</groupId>
+      <artifactId>{1}</artifactId>
+      <version>{2}</version>
+      <scope>compile</scope>
+    </dependency>
+''';
+
+const String _mavenMetadataContent = r'''
+
+<metadata xmlns="http://maven.apache.org/METADATA/1.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/METADATA/1.1.0 http://maven.apache.org/xsd/metadata-1.1.0.xsd" modelVersion="1.1.0">
+  <groupId>io.flutter</groupId>
+  <artifactId>{0}</artifactId>
+  <version>{1}</version>
+  <versioning>
+    <versions>
+      <version>{1}</version>
+    </versions>
+    <snapshot>
+      <timestamp>{2}</timestamp>
+      <buildNumber>0</buildNumber>
+    </snapshot>
+    <snapshotVersions>
+      <snapshotVersion>
+        <extension>jar</extension>
+        <value>{1}</value>
+      </snapshotVersion>
+      <snapshotVersion>
+        <extension>pom</extension>
+        <value>{1}</value>
+      </snapshotVersion>
+    </snapshotVersions>
+  </versioning>
+</metadata>
+''';
+
+String _format(String template, List<String> values) {
+  var s = template;
+  for (var i = 0; i < values.length; i++) {
+    s = s.replaceAll('{$i}', values[i]);
+  }
+  return s;
+}
+
+String _two(int n) => n.toString().padLeft(2, '0');
+
+/// Runs the step.
+Future<int> run(List<String> argv) => withUsage(() async {
+  final dependencies =
+      jsonDecode(File(join(srcRoot, 'flutter/tools/androidx/files.json')).readAsStringSync())
+          as List<Object?>;
+  final ParsedArgs a = parseArgs('generate_pom_file.py', const <Arg>[
+    Arg(<String>['--engine-artifact-id'], 'engine_artifact_id', required: true),
+    Arg(<String>['--engine-version'], 'engine_version', required: true),
+    Arg(<String>['--destination'], 'destination', required: true),
+    Arg(<String>['--include-embedding-dependencies'], 'include_embedding_dependencies'),
+  ], argv);
+  final String artifactId = a.str('engine_artifact_id')!;
+  final artifactVersion = '1.0.0-${a.str('engine_version')!}';
+  final String destination = a.str('destination')!;
+  // argparse's type=bool: any non-empty value is true.
+  final bool includeDeps = (a.str('include_embedding_dependencies') ?? '').isNotEmpty;
+  final pomDependencies = StringBuffer();
+  if (includeDeps) {
+    for (final d in dependencies) {
+      final dep = d! as Map<String, Object?>;
+      final Object? provides = dep['provides'];
+      if (provides == null ||
+          (provides is List && provides.isEmpty) ||
+          provides == false ||
+          provides == '') {
+        continue;
+      }
+      final List<String> parts = (dep['maven_dependency']! as String).split(':');
+      if (parts.length != 3) {
+        throw StateError('too many values to unpack (expected 3): ${dep['maven_dependency']}');
+      }
+      pomDependencies.write(_format(_pomDependency, parts));
+    }
+  }
+  File(join(destination, '$artifactId.pom')).writeAsStringSync(
+    _format(_pomFileContent, <String>[artifactId, artifactVersion, pomDependencies.toString()]),
+  );
+  final DateTime t = DateTime.now().toUtc();
+  final timestamp =
+      '${t.year}${_two(t.month)}${_two(t.day)}.${_two(t.hour)}${_two(t.minute)}${_two(t.second)}';
+  File(join(destination, '$artifactId.maven-metadata.xml')).writeAsStringSync(
+    _format(_mavenMetadataContent, <String>[artifactId, artifactVersion, timestamp]),
+  );
+  return 0;
+});

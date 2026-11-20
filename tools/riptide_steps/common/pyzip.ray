@@ -50,6 +50,10 @@ final class PyZipFile {
     }
   }
 
+  /// ZipFile.writestr(name, data) on a ZIP_DEFLATED archive: deflated, dated now (local time), mode 0600.
+  void writestr(String name, List<int> data) =>
+      _add(name, DateTime.now(), _deflated, Uint8List.fromList(data), 0x180 << 16, 3);
+
   /// ZipFile.writestr(ZipInfo(name) with create_system 3 and [externalAttr], data): stored, dated 1980-01-01.
   void writestrInfo(String name, List<int> data, int externalAttr) =>
       _add(name, DateTime(1980), _stored, Uint8List.fromList(data), externalAttr, 3);
@@ -210,4 +214,47 @@ int crc32(List<int> data) {
     c = _crcTable[(c ^ b) & 0xFF] ^ (c >> 8);
   }
   return c ^ 0xFFFFFFFF;
+}
+
+/// One member of an archive read by [readZip].
+final class ZipMember {
+  ZipMember(this.name, this.data);
+  final String name;
+  final Uint8List data;
+}
+
+/// Reads every member of the archive at [path] in central-directory order (what zipfile's infolist() gives):
+/// stored and deflated members, no ZIP64 or encryption (jars and the engine's archives need neither).
+List<ZipMember> readZip(String path) {
+  final Uint8List b = File(path).readAsBytesSync();
+  int u16(int o) => b[o] | b[o + 1] << 8;
+  int u32(int o) => u16(o) | u16(o + 2) << 16;
+  int end = b.length - 22;
+  while (end >= 0 && u32(end) != 0x06054b50) {
+    end--;
+  }
+  if (end < 0) {
+    throw FormatException('File is not a zip file: $path');
+  }
+  final int count = u16(end + 10);
+  int p = u32(end + 16);
+  final members = <ZipMember>[];
+  for (var i = 0; i < count; i++) {
+    if (u32(p) != 0x02014b50) {
+      throw FormatException('Bad magic number for central directory: $path');
+    }
+    final int method = u16(p + 10), csize = u32(p + 20), nameLen = u16(p + 28);
+    final int extraLen = u16(p + 30), commentLen = u16(p + 32), local = u32(p + 42);
+    final name = String.fromCharCodes(b, p + 46, p + 46 + nameLen);
+    final int dataStart = local + 30 + u16(local + 26) + u16(local + 28);
+    final raw = Uint8List.sublistView(b, dataStart, dataStart + csize);
+    final Uint8List data = switch (method) {
+      _stored => Uint8List.fromList(raw),
+      _deflated => Uint8List.fromList(ZLibDecoder(raw: true).convert(raw)),
+      _ => throw UnsupportedError('compression method $method in $path'),
+    };
+    members.add(ZipMember(name, data));
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  return members;
 }
