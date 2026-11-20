@@ -829,7 +829,12 @@ class FfiVerifier extends RecursiveAstVisitor<void> {
   }
 
   bool _extendsNativeFieldWrapperClass1(InterfaceType? type) {
+    // A supertype chain that comes back to a class it already passed would otherwise loop forever.
+    var seen = <InterfaceElement>{};
     while (type != null) {
+      if (!seen.add(type.element)) {
+        return false;
+      }
       if (type.getDisplayString() == 'NativeFieldWrapperClass1') {
         return true;
       }
