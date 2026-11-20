@@ -7,6 +7,7 @@ import 'package:analyzer/analysis_rule/rule_context.ray';
 import 'package:analyzer/analysis_rule/rule_visitor_registry.ray';
 import 'package:analyzer/dart/ast/ast.ray';
 import 'package:analyzer/dart/ast/visitor.ray';
+import 'package:analyzer/dart/element/element.ray';
 import 'package:analyzer/dart/element/type.ray';
 import 'package:analyzer/error/error.ray';
 
@@ -84,7 +85,10 @@ class _Visitor extends SimpleAstVisitor<void> {
     }
 
     InterfaceType? current = type;
-    while (current != null) {
+    // A superclass chain that comes back to a class it already passed (seen in the engine workspace, whose core
+    // libraries the analysis server builds from source) would otherwise make this loop forever.
+    final seen = <InterfaceElement>{};
+    while (current != null && seen.add(current.element)) {
       if (current.element.metadata.hasImmutable) return true;
       current = current.superclass;
     }
