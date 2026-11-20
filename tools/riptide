@@ -11,5 +11,6 @@ fi
 RAYA="${RAYA:-raya}"
 case "${1:-}" in
   deps) shift; exec "$RAYA" --packages="$here/empty_package_config.json" "$here/riptide_deps.ray" "$@" ;;
-  *) echo "usage: riptide deps <init|sync|hooks|list|verify|mirror|rewrite> [options]" >&2; exit 2 ;;
+  test-deps) shift; exec "$RAYA" --packages="$here/empty_package_config.json" "$here/riptide_deps_test.ray" "$@" ;;
+  *) echo "usage: riptide deps <init|sync|hooks|list|verify|mirror|rewrite> [options] | riptide test-deps" >&2; exit 2 ;;
 esac

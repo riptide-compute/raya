@@ -1,0 +1,149 @@
+// Tests for riptide deps (tool/riptide_deps.ray), run against scratch stores:
+//
+//   tool/riptide test-deps        (or: raya --packages=tool/riptide_empty_package_config.json tool/riptide_deps_test.ray)
+//
+// 1. A recursedeps checkout left at an old revision whose DEPS names a dependency outside the store: sync reads the
+//    nested DEPS of the pinned revision, not the stale one on disk (with the pinned commit already fetched, and without).
+// 2. Replacing a CIPD package over a tree with a link whose target the manifest removes first (a dangling link), and
+//    resuming a replace that was interrupted half way.
+
+import 'raya:convert';
+import 'raya:io';
+
+late final String tool;
+late final String raya;
+late final String packages;
+var failures = 0;
+
+Future<void> main() async {
+  final here = File(Platform.script.toFilePath()).parent.path;
+  tool = '$here/riptide_deps.ray';
+  raya = Platform.resolvedExecutable;
+  // Evelyn's tool/ calls it riptide_empty_package_config.json, Raya's tools/ empty_package_config.json.
+  packages = ['riptide_empty_package_config.json', 'empty_package_config.json']
+      .map((n) => '$here/$n')
+      .firstWhere((p) => File(p).existsSync());
+  final tmp = Directory.systemTemp.createTempSync('riptide_deps_test.');
+  try {
+    await nestedStale(tmp.path, fetchedPin: true);
+    await nestedStale(tmp.path, fetchedPin: false);
+    await cipdDanglingLink(tmp.path);
+  } finally {
+    tmp.deleteSync(recursive: true);
+  }
+  stdout.writeln(failures == 0 ? 'riptide deps tests: all passed' : 'riptide deps tests: $failures failed');
+  exit(failures == 0 ? 0 : 1);
+}
+
+void check(bool ok, String what) {
+  stdout.writeln('${ok ? 'ok  ' : 'FAIL'}  $what');
+  if (!ok) failures++;
+}
+
+String git(List<String> args, String dir) {
+  final r = Process.runSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'init.defaultBranch=main', ...args],
+      workingDirectory: dir);
+  if (r.exitCode != 0) throw StateError('git ${args.join(' ')} in $dir: ${r.stderr}');
+  return (r.stdout as String).trim();
+}
+
+// A bare store repo with one commit per entry of <files> (each a map of path -> content); returns the commit ids.
+List<String> storeRepo(String store, String name, List<Map<String, String>> commits, {List<String>? branches}) {
+  final bare = '$store/$name.git';
+  final work = Directory('$store/work-$name')..createSync(recursive: true);
+  git(['init', '-q', '--bare', bare], store);
+  git(['init', '-q'], work.path);
+  final ids = <String>[];
+  for (var i = 0; i < commits.length; i++) {
+    commits[i].forEach((p, c) => File('${work.path}/$p').writeAsStringSync(c));
+    git(['add', '-A'], work.path);
+    git(['commit', '-q', '-m', 'c$i'], work.path);
+    ids.add(git(['rev-parse', 'HEAD'], work.path));
+    if (branches != null) git(['branch', '-f', branches[i], 'HEAD'], work.path);
+  }
+  git(['push', '-q', bare, 'HEAD:refs/heads/main', if (branches != null) for (final b in branches) '$b:refs/heads/$b'],
+      work.path);
+  work.deleteSync(recursive: true);
+  return ids;
+}
+
+Future<ProcessResult> deps(List<String> args, String root, {required String storeGit, String? storeCipd}) =>
+    Process.run(raya, ['--packages=$packages', tool, ...args, '--root', root],
+        environment: {
+          'RIPTIDE_DEPS_STORE_GIT': storeGit,
+          if (storeCipd != null) 'RIPTIDE_DEPS_STORE_CIPD': storeCipd,
+        });
+
+void writeConfig(String root, String url) => File('$root/.riptide-deps').writeAsStringSync(
+    "solutions = [{'name': '.', 'url': '$url', 'deps_file': 'DEPS', 'custom_vars': {}}]\n");
+
+Future<void> nestedStale(String tmp, {required bool fetchedPin}) async {
+  final label = fetchedPin ? 'pinned commit fetched' : 'pinned commit not fetched';
+  final store = '$tmp/nested-${fetchedPin ? 'a' : 'b'}';
+  Directory(store).createSync(recursive: true);
+  final child = storeRepo(store, 'child', [
+    {'README': 'child'}
+  ]).single;
+  // sub at its old revision names child at Google; at the pinned one, in the store.
+  final sub = storeRepo(store, 'sub', [
+    {'DEPS': "deps = {'child': 'https://chromium.googlesource.com/child.git@${'0' * 40}'}\n"},
+    {'DEPS': "use_relative_paths = True\ndeps = {'child': 'file://$store/child.git@$child'}\n"},
+  ], branches: ['old', 'pinned']);
+  final root = '$store/root';
+  Directory(root).createSync();
+  git(['init', '-q'], root);
+  File('$root/DEPS').writeAsStringSync("deps = {'sub': 'file://$store/sub.git@${sub[1]}'}\nrecursedeps = ['sub']\n");
+  writeConfig(root, 'file://$store/root.git');
+  // The stale nested checkout: at the old revision, with or without the pinned commit.
+  git(['clone', '-q', if (!fetchedPin) ...['--single-branch', '-b', 'old'], 'file://$store/sub.git', 'sub'], root);
+  git(['checkout', '-q', '--detach', sub[0]], '$root/sub');
+
+  final r = await deps(['sync', '--no-hooks'], root, storeGit: store);
+  check(r.exitCode == 0, 'nested stale ($label): sync succeeds${r.exitCode == 0 ? '' : ': ${r.stderr}'}');
+  if (r.exitCode != 0) return;
+  check(git(['rev-parse', 'HEAD'], '$root/sub') == sub[1], 'nested stale ($label): sub is at its pin');
+  check(Directory('$root/sub/child').existsSync() && git(['rev-parse', 'HEAD'], '$root/sub/child') == child,
+      'nested stale ($label): child comes from the pinned DEPS');
+}
+
+Future<void> cipdDanglingLink(String tmp) async {
+  final store = '$tmp/cipd-store';
+  final cipd = '$tmp/cipd';
+  Directory(store).createSync(recursive: true);
+  // The package: bin/clang (a file) and bin/clang++ (a link to it), as an NDK lays them out.
+  final src = Directory('$tmp/cipd-src/bin')..createSync(recursive: true);
+  File('${src.path}/clang').writeAsStringSync('new clang\n');
+  Link('${src.path}/clang++').createSync('clang');
+  final pkgDir = Directory('$cipd/tools/ndk')..createSync(recursive: true);
+  final tar = Process.runSync('tar', ['-cf', '${pkgDir.path}/version+3a2.tar', '-C', '$tmp/cipd-src', 'bin']);
+  if (tar.exitCode != 0) throw StateError('tar: ${tar.stderr}');
+  File('${pkgDir.path}/version+3a2.json').writeAsStringSync(jsonEncode({
+    'instance_id': 'test',
+    'files': ['bin/clang', 'bin/clang++', 'bin/gone'],
+  }));
+
+  final root = '$tmp/cipd-root';
+  Directory('$root/ndk/bin').createSync(recursive: true);
+  git(['init', '-q'], root);
+  File('$root/DEPS').writeAsStringSync(
+      "deps = {'ndk': {'dep_type': 'cipd', 'packages': [{'package': 'tools/ndk', 'version': 'version:2'}]}}\n");
+  writeConfig(root, 'file://$store/root.git');
+  // The old version: the same link, so removing bin/clang first leaves bin/clang++ dangling.
+  File('$root/ndk/bin/clang').writeAsStringSync('old clang\n');
+  Link('$root/ndk/bin/clang++').createSync('clang');
+
+  final r = await deps(['sync', '--no-hooks'], root, storeGit: store, storeCipd: cipd);
+  check(r.exitCode == 0, 'cipd dangling link: sync succeeds${r.exitCode == 0 ? '' : ': ${r.stderr}'}');
+  check(File('$root/ndk/bin/clang').existsSync() && File('$root/ndk/bin/clang').readAsStringSync() == 'new clang\n',
+      'cipd dangling link: the new package is unpacked');
+  check(FileSystemEntity.isLinkSync('$root/ndk/bin/clang++') && Link('$root/ndk/bin/clang++').targetSync() == 'clang',
+      'cipd dangling link: the link is a link to clang');
+
+  // Interrupted half way: bin/clang already removed, no marker. A second sync finishes the job.
+  final marker = File('$root/ndk/.riptide-cipd');
+  if (marker.existsSync()) marker.deleteSync();
+  File('$root/ndk/bin/clang').deleteSync();
+  final again = await deps(['sync', '--no-hooks'], root, storeGit: store, storeCipd: cipd);
+  check(again.exitCode == 0 && File('$root/ndk/bin/clang').existsSync(),
+      'cipd interrupted replace: a second sync resumes${again.exitCode == 0 ? '' : ': ${again.stderr}'}');
+}
