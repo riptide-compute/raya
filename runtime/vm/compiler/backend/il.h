@@ -11264,7 +11264,12 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
   OP(2, _, RayaFloat64x2GreaterThan, (Float64x2, Float64x2), Int32x4)            \
   OP(2, _, RayaFloat64x2GreaterThanOrEqual, (Float64x2, Float64x2), Int32x4)     \
   OP(2, _, RayaFloat64x2LessThan, (Float64x2, Float64x2), Int32x4)               \
-  OP(2, _, RayaFloat64x2LessThanOrEqual, (Float64x2, Float64x2), Int32x4)
+  OP(2, _, RayaFloat64x2LessThanOrEqual, (Float64x2, Float64x2), Int32x4)     \
+  OP(3, _, RayaInt32x4Sdot, (Int32x4, Int32x4, Int32x4), Int32x4)              \
+  OP(3, _, RayaInt32x4Udot, (Int32x4, Int32x4, Int32x4), Int32x4)              \
+  OP(3, _, RayaInt32x4Smmla, (Int32x4, Int32x4, Int32x4), Int32x4)             \
+  OP(3, _, RayaInt32x4Ummla, (Int32x4, Int32x4, Int32x4), Int32x4)             \
+  OP(3, _, RayaInt32x4Usmmla, (Int32x4, Int32x4, Int32x4), Int32x4)
 
 class SimdOpInstr : public Definition {
  public:

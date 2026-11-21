@@ -1,0 +1,163 @@
+// Raya (SP-018) guarding test: int8 dot products and int8 matrix
+// multiply-accumulate. Each extension member is the one package:riptide_simd
+// ships (same pragma, same Raya body). On arm64 Raya replaces calls with one
+// instruction (SDOT/UDOT with --raya-simd-dotprod, the default; SMMLA/UMMLA/
+// USMMLA with --raya-simd-i8mm); elsewhere the body runs. Either way the result
+// must equal an independent reference built from Int8List/Uint8List views of
+// the same bytes, which also pins the byte order: byte k of a vector is byte
+// k % 4 (little-endian) of lane k ~/ 4. Lanes wrap modulo 2^32 like the
+// hardware.
+//
+// VMOptions=
+// VMOptions=--raya-simd-i8mm
+// VMOptions=--no-raya-simd-dotprod --raya-simd-i8mm
+// VMOptions=--no-raya-simd
+
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+int _s8(int lane, int k) => (((lane >> (8 * k)) & 0xff) ^ 0x80) - 0x80;
+int _u8(int lane, int k) => (lane >> (8 * k)) & 0xff;
+
+extension RayaInt8Ops on Int32x4 {
+  /// Lane i plus the dot product of signed bytes 4i .. 4i + 3 of [a] and [b].
+  @pragma('raya:simd', 'i32x4.sdot')
+  Int32x4 sdot(Int32x4 a, Int32x4 b) {
+    int lane(int acc, int p, int q) =>
+        acc + _s8(p, 0) * _s8(q, 0) + _s8(p, 1) * _s8(q, 1) + _s8(p, 2) * _s8(q, 2) + _s8(p, 3) * _s8(q, 3);
+    return Int32x4(lane(x, a.x, b.x), lane(y, a.y, b.y), lane(z, a.z, b.z), lane(w, a.w, b.w));
+  }
+
+  /// [sdot] with unsigned bytes.
+  @pragma('raya:simd', 'i32x4.udot')
+  Int32x4 udot(Int32x4 a, Int32x4 b) {
+    int lane(int acc, int p, int q) =>
+        acc + _u8(p, 0) * _u8(q, 0) + _u8(p, 1) * _u8(q, 1) + _u8(p, 2) * _u8(q, 2) + _u8(p, 3) * _u8(q, 3);
+    return Int32x4(lane(x, a.x, b.x), lane(y, a.y, b.y), lane(z, a.z, b.z), lane(w, a.w, b.w));
+  }
+
+  /// This as a 2 x 2 matrix (x y / z w) plus A·Bᵀ, where A and B are 2 x 8
+  /// signed byte matrices (row r = bytes 8r .. 8r + 7).
+  @pragma('raya:simd', 'i32x4.smmla')
+  Int32x4 smmla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _s8, _s8);
+
+  /// [smmla] with unsigned bytes.
+  @pragma('raya:simd', 'i32x4.ummla')
+  Int32x4 ummla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _u8, _u8);
+
+  /// [smmla] with A unsigned and B signed.
+  @pragma('raya:simd', 'i32x4.usmmla')
+  Int32x4 usmmla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _u8, _s8);
+}
+
+Int32x4 _mmla(Int32x4 acc, Int32x4 a, Int32x4 b, int Function(int, int) fa, int Function(int, int) fb) {
+  final al = [a.x, a.y, a.z, a.w], bl = [b.x, b.y, b.z, b.w];
+  int row(int r, int c) {
+    var s = 0;
+    for (var k = 0; k < 8; k++) {
+      s += fa(al[2 * r + (k >> 2)], k & 3) * fb(bl[2 * c + (k >> 2)], k & 3);
+    }
+    return s;
+  }
+
+  return Int32x4(acc.x + row(0, 0), acc.y + row(0, 1), acc.z + row(1, 0), acc.w + row(1, 1));
+}
+
+// ---- independent reference over byte views ----
+
+int _wrap(int v) => v.toSigned(32);
+
+List<int> refDot(Int32x4List acc, Int32x4List a, Int32x4List b, bool signed) {
+  final ab = signed ? Int8List.view(a.buffer) : Uint8List.view(a.buffer);
+  final bb = signed ? Int8List.view(b.buffer) : Uint8List.view(b.buffer);
+  final c = Int32List.view(acc.buffer);
+  return [
+    for (var i = 0; i < 4; i++)
+      _wrap(c[i] + ab[4 * i] * bb[4 * i] + ab[4 * i + 1] * bb[4 * i + 1] + ab[4 * i + 2] * bb[4 * i + 2] + ab[4 * i + 3] * bb[4 * i + 3]),
+  ];
+}
+
+List<int> refMmla(Int32x4List acc, Int32x4List a, Int32x4List b, bool aSigned, bool bSigned) {
+  final ab = aSigned ? Int8List.view(a.buffer) : Uint8List.view(a.buffer);
+  final bb = bSigned ? Int8List.view(b.buffer) : Uint8List.view(b.buffer);
+  final c = Int32List.view(acc.buffer);
+  final out = <int>[];
+  for (var r = 0; r < 2; r++) {
+    for (var col = 0; col < 2; col++) {
+      var s = c[2 * r + col];
+      for (var k = 0; k < 8; k++) s += ab[8 * r + k] * bb[8 * col + k];
+      out.add(_wrap(s));
+    }
+  }
+  return out;
+}
+
+List<int> lanes(Int32x4 v) => [v.x, v.y, v.z, v.w];
+
+Int32x4List randomVector(Random r, int mode) {
+  final v = Int32x4List(1);
+  final bytes = Uint8List.view(v.buffer);
+  for (var i = 0; i < 16; i++) {
+    bytes[i] = switch (mode) {
+      0 => r.nextInt(256),
+      1 => const [0x00, 0x7f, 0x80, 0xff][r.nextInt(4)], // extremes
+      _ => 0x80, // every byte -128 (or 128 unsigned)
+    };
+  }
+  return v;
+}
+
+Int32x4List randomAcc(Random r, int mode) {
+  final v = Int32x4List(1);
+  final c = Int32List.view(v.buffer);
+  for (var i = 0; i < 4; i++) {
+    c[i] = switch (mode) {
+      0 => r.nextInt(1 << 32) - (1 << 31),
+      1 => const [0x7fffffff, -0x80000000, 0, -1][r.nextInt(4)], // wrap-around
+      _ => 0,
+    };
+  }
+  return v;
+}
+
+@pragma('vm:never-inline')
+void check(Random r, int mode) {
+  final acc = randomAcc(r, mode), a = randomVector(r, mode), b = randomVector(r, mode);
+  final c = acc[0], x = a[0], y = b[0];
+  Expect.listEquals(refDot(acc, a, b, true), lanes(c.sdot(x, y)), 'sdot');
+  Expect.listEquals(refDot(acc, a, b, false), lanes(c.udot(x, y)), 'udot');
+  Expect.listEquals(refMmla(acc, a, b, true, true), lanes(c.smmla(x, y)), 'smmla');
+  Expect.listEquals(refMmla(acc, a, b, false, false), lanes(c.ummla(x, y)), 'ummla');
+  Expect.listEquals(refMmla(acc, a, b, false, true), lanes(c.usmmla(x, y)), 'usmmla');
+}
+
+// A dot-product loop of the kind real kernels run: 64-byte rows, 4 vectors each.
+@pragma('vm:never-inline')
+int rowDot(Int32x4List p, Int32x4List q) {
+  var acc = Int32x4(0, 0, 0, 0);
+  for (var i = 0; i < p.length; i++) {
+    acc = acc.sdot(p[i], q[i]);
+  }
+  return acc.x + acc.y + acc.z + acc.w;
+}
+
+void main() {
+  final r = Random(2026);
+  for (var i = 0; i < 20000; i++) {
+    check(r, i % 3);
+  }
+  // Long row against a plain scalar loop over Int8List.
+  final p = Int32x4List(64), q = Int32x4List(64);
+  final pb = Int8List.view(p.buffer), qb = Int8List.view(q.buffer);
+  for (var i = 0; i < pb.length; i++) {
+    pb[i] = r.nextInt(256) - 128;
+    qb[i] = r.nextInt(256) - 128;
+  }
+  var want = 0;
+  for (var i = 0; i < pb.length; i++) want += pb[i] * qb[i];
+  for (var rep = 0; rep < 200; rep++) {
+    Expect.equals(want, rowDot(p, q));
+  }
+}
