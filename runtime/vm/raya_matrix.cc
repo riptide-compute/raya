@@ -13,7 +13,7 @@
 // (n x k, so C = A · Bᵀ: dot products of rows, the Gram matrix X · Xᵀ when
 // B == A), 0 when B is an ordinary k x n matrix.
 //
-// On arm64 CPUs with SME (Apple M4/M5, A18 and later) the work runs on the
+// On Apple arm64 CPUs with SME (M4/M5, A18 and later) the work runs on the
 // CPU's matrix unit: outer products (FMOPA/SMOPA) into the ZA tiles, 2 x 2
 // tiles per block, operands packed into k-major panels first. int16 -> int64
 // needs FEAT_SME_I16I64. Everywhere else a portable loop computes the same
@@ -31,11 +31,13 @@
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
 #endif
-#if defined(__linux__) && defined(__aarch64__)
-#include <sys/auxv.h>
-#endif
 
-#if defined(__aarch64__) && defined(__clang__) && __clang_major__ >= 18
+// SME only on Apple: clang's streaming functions call the runtime helper
+// __arm_get_current_vg (unwind info), which Apple's runtime provides and the
+// Android NDK's doesn't (an Android debug engine failed to link). Linux and
+// Android use the portable path.
+#if defined(__aarch64__) && defined(__APPLE__) && defined(__clang__) &&        \
+    __clang_major__ >= 18
 #define RAYA_MATRIX_SME 1
 #include <arm_sme.h>
 #endif
@@ -67,14 +69,6 @@ int32_t DetectFeatures() {
     if (has("hw.optional.arm.SME_F32F32")) f |= kSmeF32;
     if (has("hw.optional.arm.SME_I8I32")) f |= kSmeI8;
     if (has("hw.optional.arm.FEAT_SME_I16I64")) f |= kSmeI16I64;
-  }
-#elif defined(__linux__) && defined(AT_HWCAP2) && defined(HWCAP2_SME)
-  const unsigned long hw = getauxval(AT_HWCAP2);
-  if (hw & HWCAP2_SME) {
-    f |= kSmeF32 | kSmeI8;  // Both are part of base SME.
-#if defined(HWCAP2_SME_I16I64)
-    if (hw & HWCAP2_SME_I16I64) f |= kSmeI16I64;
-#endif
   }
 #endif
 #endif
