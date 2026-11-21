@@ -58,12 +58,19 @@ config("export_api_symbols") {
     # Export everything so the sanitizers can intercept whatever they want.
     ldflags = [ "-rdynamic" ]
   } else if (is_mac || is_ios) {
+    # Raya (SP-019): raya_* too (raya_matmul_* in vm/raya_matrix.cc, bound by
+    # Raya code through leaf @Native calls).
     ldflags = [
       "-Wl,-exported_symbol",
       "-Wl,_Dart_*",
+      "-Wl,-exported_symbol",
+      "-Wl,_raya_*",
     ]
   } else {
-    ldflags = [ "-Wl,--export-dynamic-symbol=Dart_*" ]
+    ldflags = [
+      "-Wl,--export-dynamic-symbol=Dart_*",
+      "-Wl,--export-dynamic-symbol=raya_*",
+    ]
   }
 }
 

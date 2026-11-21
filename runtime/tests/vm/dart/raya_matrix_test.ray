@@ -1,0 +1,120 @@
+// Raya (SP-019) guarding test: the CPU matrix unit from Raya. The VM exports
+// raya_matmul_{f32,i8,i16} and raya_matrix_features (runtime/vm/raya_matrix.cc);
+// Raya code binds them with leaf @Native calls and passes typed data by
+// address. On CPUs with SME the work runs on the matrix unit, elsewhere on a
+// portable loop; either way int8 -> int32 and int16 -> int64 must be exact and
+// f32 within the rounding bound of a k-term sum. Shapes cover every block edge
+// (rows, columns and k that are not multiples of the tile or of 4) and both
+// layouts of B.
+
+import 'raya:ffi';
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+@Native<Int32 Function()>(symbol: 'raya_matrix_features', isLeaf: true)
+external int matrixFeatures();
+
+@Native<Void Function(Pointer<Float>, Pointer<Float>, Pointer<Float>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_f32', isLeaf: true)
+external void _f32(Pointer<Float> a, Pointer<Float> b, Pointer<Float> c, int m, int n, int k, int bRows);
+
+@Native<Void Function(Pointer<Int8>, Pointer<Int8>, Pointer<Int32>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_i8', isLeaf: true)
+external void _i8(Pointer<Int8> a, Pointer<Int8> b, Pointer<Int32> c, int m, int n, int k, int bRows);
+
+@Native<Void Function(Pointer<Int16>, Pointer<Int16>, Pointer<Int64>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_i16', isLeaf: true)
+external void _i16(Pointer<Int16> a, Pointer<Int16> b, Pointer<Int64> c, int m, int n, int k, int bRows);
+
+// B element (q, j) of op(B): B is n x k ("rows") or k x n.
+int bIndex(bool bRows, int n, int k, int q, int j) => bRows ? j * k + q : q * n + j;
+
+void checkInts(Random r, int m, int n, int k, bool bRows) {
+  final a8 = Int8List(m * k), b8 = Int8List(n * k), c8 = Int32List(m * n);
+  final a16 = Int16List(m * k), b16 = Int16List(n * k), c16 = Int64List(m * n);
+  const edges8 = [-128, 127, -1, 0];
+  const edges16 = [-32768, 32767, -1, 0];
+  for (var i = 0; i < a8.length; i++) {
+    a8[i] = r.nextInt(4) == 0 ? edges8[r.nextInt(4)] : r.nextInt(256) - 128;
+    a16[i] = r.nextInt(4) == 0 ? edges16[r.nextInt(4)] : r.nextInt(65536) - 32768;
+  }
+  for (var i = 0; i < b8.length; i++) {
+    b8[i] = r.nextInt(4) == 0 ? edges8[r.nextInt(4)] : r.nextInt(256) - 128;
+    b16[i] = r.nextInt(4) == 0 ? edges16[r.nextInt(4)] : r.nextInt(65536) - 32768;
+  }
+  c8.fillRange(0, c8.length, 0x5a5a5a5a); // every element must be written
+  c16.fillRange(0, c16.length, 0x5a5a5a5a);
+  _i8(a8.address, b8.address, c8.address, m, n, k, bRows ? 1 : 0);
+  _i16(a16.address, b16.address, c16.address, m, n, k, bRows ? 1 : 0);
+  for (var i = 0; i < m; i++) {
+    for (var j = 0; j < n; j++) {
+      var s8 = 0, s16 = 0;
+      for (var q = 0; q < k; q++) {
+        final bi = bIndex(bRows, n, k, q, j);
+        s8 += a8[i * k + q] * b8[bi];
+        s16 += a16[i * k + q] * b16[bi];
+      }
+      Expect.equals(s8, c8[i * n + j], 'int8 m=$m n=$n k=$k bRows=$bRows at ($i, $j)');
+      Expect.equals(s16, c16[i * n + j], 'int16 m=$m n=$n k=$k bRows=$bRows at ($i, $j)');
+    }
+  }
+}
+
+void checkF32(Random r, int m, int n, int k, bool bRows) {
+  final a = Float32List(m * k), b = Float32List(n * k), c = Float32List(m * n);
+  for (var i = 0; i < a.length; i++) a[i] = r.nextDouble() * 2 - 1;
+  for (var i = 0; i < b.length; i++) b[i] = r.nextDouble() * 2 - 1;
+  c.fillRange(0, c.length, double.nan);
+  _f32(a.address, b.address, c.address, m, n, k, bRows ? 1 : 0);
+  const eps = 1.1920929e-7; // 2^-23
+  for (var i = 0; i < m; i++) {
+    for (var j = 0; j < n; j++) {
+      var exact = 0.0, mag = 0.0;
+      for (var q = 0; q < k; q++) {
+        final p = a[i * k + q] * b[bIndex(bRows, n, k, q, j)];
+        exact += p;
+        mag += p.abs();
+      }
+      // Any order of k float roundings stays within k * eps * sum |a_q b_q|.
+      final got = c[i * n + j];
+      Expect.isFalse(got.isNaN, 'f32 not written at ($i, $j)');
+      Expect.isTrue((got - exact).abs() <= (k + 1) * eps * mag + 1e-30,
+          'f32 m=$m n=$n k=$k bRows=$bRows at ($i, $j): $got vs $exact');
+    }
+  }
+}
+
+void main() {
+  final features = matrixFeatures();
+  print('raya_matrix_features: $features (bit 0 SME f32, 1 SME int8, 2 SME int16->int64)');
+  final r = Random(2026);
+  const sizes = [1, 3, 16, 31, 33, 65];
+  const ks = [1, 3, 4, 5, 64, 129];
+  for (final m in sizes) {
+    for (final n in sizes) {
+      for (final k in ks) {
+        for (final bRows in [true, false]) {
+          checkInts(r, m, n, k, bRows);
+          checkF32(r, m, n, k, bRows);
+        }
+      }
+    }
+  }
+  // A larger square case, and the Gram matrix of one operand (B == A).
+  checkInts(r, 100, 97, 300, true);
+  checkF32(r, 100, 97, 300, false);
+  final x = Int16List(40 * 70);
+  for (var i = 0; i < x.length; i++) x[i] = r.nextInt(65536) - 32768;
+  final g = Int64List(40 * 40);
+  _i16(x.address, x.address, g.address, 40, 40, 70, 1);
+  for (var i = 0; i < 40; i++) {
+    for (var j = 0; j < 40; j++) {
+      var s = 0;
+      for (var q = 0; q < 70; q++) s += x[i * 70 + q] * x[j * 70 + q];
+      Expect.equals(s, g[i * 40 + j]);
+      Expect.equals(g[i * 40 + j], g[j * 40 + i]);
+    }
+  }
+}

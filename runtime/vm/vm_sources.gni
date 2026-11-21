@@ -263,6 +263,7 @@ vm_sources = [
   "random.h",
   "raw_object.cc",
   "raw_object.h",
+  "raya_matrix.cc",
   "raw_object_fields.cc",
   "raw_object_fields.h",
   "report.cc",
