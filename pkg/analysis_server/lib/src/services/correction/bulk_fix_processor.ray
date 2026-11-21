@@ -36,6 +36,7 @@ import 'package:analyzer/src/analysis_rule/rule_context.ray';
 import 'package:analyzer/src/dart/analysis/analysis_context_collection.ray';
 import 'package:analyzer/src/dart/analysis/byte_store.ray';
 import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
+import 'package:analyzer/src/error/listener.ray' show lintDiagnosticReporter;
 import 'package:analyzer/src/lint/linter_visitor.ray';
 import 'package:analyzer/src/lint/registry.ray';
 import 'package:analyzer/src/pubspec/validators/missing_dependency_validator.ray';
@@ -274,9 +275,11 @@ class BulkFixProcessor {
           var contextUnits = <RuleContextUnit>[];
 
           for (var parsedUnit in parsedLibrary.units) {
-            var diagnosticReporter = DiagnosticReporter(
+            // Raya: no lints inside synthesized data class members.
+            var diagnosticReporter = lintDiagnosticReporter(
               diagnosticListener,
               StringSource(parsedUnit.content, null),
+              parsedUnit.content,
             );
             contextUnits.add(
               RuleContextUnit(

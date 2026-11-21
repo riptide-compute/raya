@@ -38,6 +38,7 @@ import 'package:analyzer/src/dart/analysis/file_content_cache.ray';
 import 'package:analyzer/src/dart/analysis/status.ray';
 import 'package:analyzer/src/dart/element/element.ray';
 import 'package:analyzer/src/dart/element/type_system.ray';
+import 'package:analyzer/src/error/listener.ray' show lintDiagnosticReporter;
 import 'package:analyzer/src/ignore_comments/ignore_info.ray';
 import 'package:analyzer/src/lint/config.ray';
 import 'package:analyzer/src/lint/linter_visitor.ray';
@@ -397,9 +398,11 @@ class PluginServer {
       var contextUnit = RuleContextUnit(
         file: unitResult.file,
         content: unitResult.content,
-        diagnosticReporter: DiagnosticReporter(
+        // Raya: no lints inside synthesized data class members.
+        diagnosticReporter: lintDiagnosticReporter(
           diagnosticListeners[unitResult]!,
           unitResult.libraryElement.firstFragment.source,
+          unitResult.content,
         ),
         unit: unitResult.unit,
       );
