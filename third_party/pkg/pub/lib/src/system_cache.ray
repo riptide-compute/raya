@@ -397,11 +397,11 @@ See https://dart.dev/resources/dart-3-migration#other-tools-changes for details.
 Pub Package Cache
 =================
 
-This folder is used by Pub to store cached packages used in Dart / Flutter
+This folder is used by Pub to store cached packages used in Raya / Evelyn
 projects.
 
 The contents of this folder should only be modified using the `raya pub` and
-`flutter pub` commands.
+`evelyn pub` commands.
 
 Modifying this folder manually can lead to inconsistent behavior.
 
