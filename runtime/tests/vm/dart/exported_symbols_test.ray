@@ -372,6 +372,11 @@ main() {
     "Dart_WriteCallbackStub",
     "Dart_WriteHeapSnapshot",
     "Dart_WriteProfileToTimeline",
+    // Raya (SP-019): the CPU matrix unit, bound by Raya code with leaf @Native calls.
+    "raya_matmul_f32",
+    "raya_matmul_i16",
+    "raya_matmul_i8",
+    "raya_matrix_features",
     if (isAOTRuntime) ...[
       "Dart_LoadELF",
       "Dart_LoadELF_Memory",
