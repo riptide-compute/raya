@@ -1,9 +1,9 @@
 // Copyright (c) 2026, SplitClub. Raya: data class equality.
 //
 // Called by the `==` and `hashCode` of data classes for fields that can hold
-// collections (pkg/vm's data_class transformation). Lists compare in order,
-// sets and maps regardless of order, all by content and recursively; anything
-// else uses its own `==` and `hashCode`.
+// collections (pkg/kernel's raya_data_class transformation, run by every
+// target). Lists compare in order, sets and maps regardless of order, all by
+// content and recursively; anything else uses its own `==` and `hashCode`.
 
 part of ray._internal;
 

@@ -20,6 +20,9 @@ import 'package:kernel/core_types.ray';
 import 'package:kernel/reference_from_index.ray';
 import 'package:kernel/target/changed_structure_notifier.ray';
 import 'package:kernel/target/targets.ray';
+// Raya: data class equality and JSON, the same as on the VM (t_1c5cb2b1).
+import 'package:kernel/transformations/raya_data_class.ray' as raya_data_class;
+import 'package:kernel/transformations/raya_data_json.ray' as raya_data_json;
 import 'package:kernel/type_environment.ray';
 
 import '../options.ray';
@@ -190,6 +193,11 @@ class Dart2jsTarget extends Target {
         jsUtilOptimizer.visitLibrary(library);
       }
     }
+    // Raya: data classes compare collection fields by content and get their
+    // toJson/fromJson bodies, as on the VM.
+    raya_data_class.transformLibraries(libraries, coreTypes);
+    raya_data_json.transformLibraries(libraries, coreTypes);
+    logger?.call("Transformed data classes");
     modular_transforms.transformLibraries(
       libraries,
       coreTypes,

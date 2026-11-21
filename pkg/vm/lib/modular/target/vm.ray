@@ -9,14 +9,15 @@ import 'package:kernel/core_types.ray';
 import 'package:kernel/reference_from_index.ray';
 import 'package:kernel/target/changed_structure_notifier.ray';
 import 'package:kernel/target/targets.ray';
+// Raya: data class equality and JSON, shared with the web targets.
+import 'package:kernel/transformations/raya_data_class.ray' as data_class;
+import 'package:kernel/transformations/raya_data_json.ray' as data_json;
 import 'package:kernel/transformations/track_widget_constructor_locations.ray';
 
 import '../transformations/call_site_annotator.ray' as callSiteAnnotator;
 import '../transformations/deeply_immutable.ray' as deeply_immutable;
 // Raya (SP-002).
 import '../transformations/raya_value.ray' as raya_value;
-import '../transformations/data_class.ray' as data_class;
-import '../transformations/data_json.ray' as data_json;
 // Raya (SP-007).
 import '../transformations/raya_loops.ray' as raya_loops;
 // Raya (#2154).
