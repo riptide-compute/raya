@@ -536,3 +536,44 @@ extension LiterateDiagnosticReporter on DiagnosticReporter {
     return diagnostic;
   }
 }
+
+/// Raya (SP-004): drops lint diagnostics inside members that a `data class`
+/// synthesizes (`==`, `hashCode`, `toString`, `copyWith`, `toJson`,
+/// `fromJson`).
+///
+/// The shared parser places synthesized tokens past the end of the file
+/// (pkg/_fe_analyzer_shared/lib/src/parser/raya_data_class.ray), so a
+/// diagnostic that starts after [contentLength] can't come from code the user
+/// wrote. Lint rules see that code like any other AST (for example the
+/// `this.` that `copyWith` needs, or the `new` in its `throw`); without this
+/// filter rules such as `unnecessary_this`, `unnecessary_new` and
+/// `unnecessary_const` report at offsets no editor can show (t_702b4214).
+class SynthesizedCodeLintFilter implements DiagnosticListener {
+  final DiagnosticListener _listener;
+
+  /// The length of the file's content. The end-of-file token is at this
+  /// offset; synthesized tokens start one past it.
+  final int contentLength;
+
+  SynthesizedCodeLintFilter(this._listener, this.contentLength);
+
+  @override
+  void onDiagnostic(Diagnostic diagnostic) {
+    if (diagnostic.offset > contentLength) return;
+    _listener.onDiagnostic(diagnostic);
+  }
+}
+
+/// A [DiagnosticReporter] for lint rules on a file with [content]: it reports
+/// to [listener], minus diagnostics inside synthesized `data class` members
+/// (see [SynthesizedCodeLintFilter]).
+DiagnosticReporter lintDiagnosticReporter(
+  DiagnosticListener listener,
+  Source source,
+  String content,
+) {
+  return DiagnosticReporter(
+    SynthesizedCodeLintFilter(listener, content.length),
+    source,
+  );
+}

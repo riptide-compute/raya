@@ -1,0 +1,84 @@
+// Raya (SP-004, t_702b4214): lint rules don't report inside the members a
+// `data class` synthesizes (==, hashCode, toString, copyWith, toJson,
+// fromJson). Those members use `this.`, `new` and `const` where hand-written
+// code wouldn't need them, and their tokens sit past the end of the file, so
+// a lint there is at an offset no editor can show. Lints in the user's own
+// code in the same class still report.
+
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../rule_test_support.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(RayaDataClassUnnecessaryThisTest);
+    defineReflectiveTests(RayaDataClassUnnecessaryNewTest);
+    defineReflectiveTests(RayaDataClassUnnecessaryConstTest);
+  });
+}
+
+const _dataClasses = r'''
+data class Point(final int x, final int y, {final String? label});
+data class const Tag(final String name);
+''';
+
+@reflectiveTest
+class RayaDataClassUnnecessaryConstTest extends LintRuleTest {
+  @override
+  List<String> get experiments => [...super.experiments, 'raya-data-classes'];
+
+  @override
+  String get lintRule => LintNames.unnecessary_const;
+
+  test_synthesizedMembers() async {
+    await assertNoDiagnostics(_dataClasses);
+  }
+
+  test_userCode() async {
+    await assertDiagnosticsFromMarkup('''
+$_dataClasses
+const t = [!const!] Tag('a');
+''');
+  }
+}
+
+@reflectiveTest
+class RayaDataClassUnnecessaryNewTest extends LintRuleTest {
+  @override
+  List<String> get experiments => [...super.experiments, 'raya-data-classes'];
+
+  @override
+  String get lintRule => LintNames.unnecessary_new;
+
+  test_synthesizedMembers() async {
+    await assertNoDiagnostics(_dataClasses);
+  }
+
+  test_userCode() async {
+    await assertDiagnosticsFromMarkup('''
+$_dataClasses
+var p = [!new!] Point(1, 2);
+''');
+  }
+}
+
+@reflectiveTest
+class RayaDataClassUnnecessaryThisTest extends LintRuleTest {
+  @override
+  List<String> get experiments => [...super.experiments, 'raya-data-classes'];
+
+  @override
+  String get lintRule => LintNames.unnecessary_this;
+
+  test_synthesizedMembers() async {
+    await assertNoDiagnostics(_dataClasses);
+  }
+
+  test_userCode() async {
+    await assertDiagnosticsFromMarkup(r'''
+data class Point(final int x, final int y) {
+  int get sum => [!this!].x + y;
+}
+''');
+  }
+}

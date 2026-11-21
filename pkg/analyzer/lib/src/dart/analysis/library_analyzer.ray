@@ -407,7 +407,12 @@ class LibraryAnalyzer {
         file: fileAnalysis.file.resource,
         content: fileAnalysis.file.content,
         unit: fileAnalysis.unit,
-        diagnosticReporter: fileAnalysis.diagnosticReporter,
+        // Raya: no lints inside synthesized data class members.
+        diagnosticReporter: lintDiagnosticReporter(
+          fileAnalysis.diagnosticListener,
+          fileAnalysis.file.source,
+          fileAnalysis.file.content,
+        ),
       );
       analysesToContextUnits[fileAnalysis] = linterContextUnit;
       if (fileAnalysis.unit.declaredFragment == definingUnit) {
