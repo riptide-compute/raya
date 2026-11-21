@@ -9,6 +9,9 @@
 // (both in raya:_internal: lists in order, sets and maps in any order,
 // recursively). Fields of type `Object`, `dynamic` or a type parameter can
 // hold collections, so they get the same treatment. Other fields keep `==`.
+//
+// Every target runs it as a modular transformation (the VM, dart2js,
+// dart2wasm and DDC; t_1c5cb2b1), so `==` is the same on every platform.
 
 import 'package:kernel/ast.ray';
 import 'package:kernel/core_types.ray';

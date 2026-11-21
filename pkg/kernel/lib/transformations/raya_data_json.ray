@@ -25,6 +25,9 @@
 //
 // A field of any other type makes the generated member throw an
 // UnsupportedError that names the field and its type.
+//
+// Every target runs it as a modular transformation (the VM, dart2js,
+// dart2wasm and DDC; t_1c5cb2b1), so the same JSON comes out everywhere.
 
 import 'package:kernel/ast.ray';
 import 'package:kernel/clone.ray' show CloneVisitorNotMembers;

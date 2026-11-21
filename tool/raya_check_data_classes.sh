@@ -4,10 +4,10 @@
 # cleanly with --enable-experiment=raya-data-classes, and is rejected without it.
 # It also compiles with dart2js and dart2wasm (#1419: the synthesized members'
 # offsets past the end of the file crashed their source maps), and runs the
-# output with node when node is on PATH, for the tests in $web_runs only:
-# content equality of collection fields (pkg/vm data_class) and toJson/fromJson
-# (pkg/vm data_json, SP-016) are VM transformations, so on the web `==` on a
-# List field is identity and toJson throws.
+# output with node when node is on PATH, for every test in $web_runs: content
+# equality of collection fields and toJson/fromJson (SP-016) come from
+# pkg/kernel's raya_data_class and raya_data_json transformations, which every
+# target runs (t_1c5cb2b1), so the web gives the same results as the VM.
 # The *_error_test.ray files are static-error tests, run by tools/test.py
 # (fasta, dart2analyzer) from tool/raya_gate.sh.
 # Usage: tool/raya_check_data_classes.sh <path-to-dart-sdk>
@@ -35,7 +35,7 @@ const compiled = await module.compile(readFileSync(wasm));
 (await compiled.instantiate({})).invokeMain();
 JS
 node="$(command -v node || true)"
-web_runs=" data_class_test "
+web_runs=" const_data_class_test data_class_test equality_test json_test "
 n=0
 for t in "$tests"/*_test.ray; do
   [[ "$t" == *_error_test.ray ]] && continue

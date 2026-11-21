@@ -28,8 +28,8 @@
 //
 // SP-016: non-generic data classes also get `Map<String, Object?> toJson()`
 // and `factory C.fromJson(Map<String, Object?> json)`, marked
-// `@pragma('raya:json')`; pkg/vm's data_json transformation writes their
-// bodies.
+// `@pragma('raya:json')`; pkg/kernel's raya_data_json transformation writes
+// their bodies, on every target (the VM, dart2js, dart2wasm, DDC).
 //
 // copyWith: every parameter is `Object?` and defaults to a private sentinel,
 // so leaving a parameter out keeps the field and an explicit `null` clears a
@@ -422,18 +422,21 @@ String _generate(
       out.write('$self copyWith({$params}) => $self($args); ');
     }
   }
-  // SP-016: JSON. Only the signatures are written here; the VM's data_json
-  // transformation fills in the bodies from the field types. Generic data
-  // classes don't get JSON yet (fromJson would need the type arguments).
+  // SP-016: JSON. Only the signatures are written here; pkg/kernel's
+  // raya_data_json transformation fills in the bodies from the field types on
+  // every target. Generic data classes don't get JSON yet (fromJson would
+  // need the type arguments).
   if (typeArgs.isEmpty) {
     if (!declared.contains('toJson')) {
       out.write("@pragma('raya:json') Map<String, Object?> toJson() => "
-          "throw new UnsupportedError('$name.toJson needs the Raya VM'); ");
+          "throw new UnsupportedError('$name.toJson needs the Raya "
+          "compiler'); ");
     }
     if (!declared.contains('fromJson')) {
       out.write("@pragma('raya:json') factory $name.fromJson("
           "Map<String, Object?> json) => "
-          "throw new UnsupportedError('$name.fromJson needs the Raya VM'); ");
+          "throw new UnsupportedError('$name.fromJson needs the Raya "
+          "compiler'); ");
     }
   }
   return out.toString();
