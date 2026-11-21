@@ -20,6 +20,18 @@ DEFINE_FLAG(bool,
             true,
             "Raya: vectorise element-wise typed-data loops (AOT, arm64).");
 DEFINE_FLAG(bool, trace_raya_simd, false, "Raya: trace the RayaSimd pass.");
+DEFINE_FLAG(bool,
+            raya_simd_dotprod,
+            true,
+            "Raya: int8 dot-product intrinsics (SDOT/UDOT, FEAT_DotProd: every "
+            "Apple arm64 chip from A13 and M1). Off: their Raya bodies run.");
+DEFINE_FLAG(bool,
+            raya_simd_i8mm,
+            false,
+            "Raya: int8 matrix multiply-accumulate intrinsics (SMMLA/UMMLA/USMMLA, "
+            "FEAT_I8MM: Apple A15 and M2 onwards). Off by default because M1 and "
+            "A14 lack it; their Raya bodies run instead.");
+
 
 #if defined(TARGET_ARCH_ARM64)
 
@@ -102,6 +114,17 @@ const Intrinsic kIntrinsics[] = {
     // mask.selectF64(t, f): lanes of t where the 64-bit mask lane is set.
     {"i32x4.selectF64", K(RayaFloat64x2Select), 3, {I, D, D}, D, {0, 1, 2},
      false},
+    // Raya (SP-018). Each Int32x4 is 16 int8 (or uint8) lanes, byte k of
+    // the vector is byte k % 4 of lane k ~/ 4 (little-endian).
+    // acc.sdot(a, b): lane i += sum over k < 4 of a.byte(4i + k) * b.byte(4i + k).
+    {"i32x4.sdot", K(RayaInt32x4Sdot), 3, {I, I, I}, I, {0, 1, 2}, false},
+    {"i32x4.udot", K(RayaInt32x4Udot), 3, {I, I, I}, I, {0, 1, 2}, false},
+    // acc.smmla(a, b): acc as a 2 x 2 matrix (x y / z w) += A Bᵀ, where A
+    // and B are 2 x 8 byte matrices (row r = bytes 8r .. 8r + 7).
+    {"i32x4.smmla", K(RayaInt32x4Smmla), 3, {I, I, I}, I, {0, 1, 2}, false},
+    {"i32x4.ummla", K(RayaInt32x4Ummla), 3, {I, I, I}, I, {0, 1, 2}, false},
+    // usmmla: A unsigned, B signed.
+    {"i32x4.usmmla", K(RayaInt32x4Usmmla), 3, {I, I, I}, I, {0, 1, 2}, false},
 };
 
 #undef F
@@ -111,6 +134,21 @@ const Intrinsic kIntrinsics[] = {
 #undef N
 #undef X
 #undef K
+
+// Raya (SP-018): ops that need an optional arm64 feature.
+bool FeatureEnabled(const Intrinsic& in) {
+  switch (in.kind) {
+    case SimdOpInstr::kRayaInt32x4Sdot:
+    case SimdOpInstr::kRayaInt32x4Udot:
+      return FLAG_raya_simd_dotprod;
+    case SimdOpInstr::kRayaInt32x4Smmla:
+    case SimdOpInstr::kRayaInt32x4Ummla:
+    case SimdOpInstr::kRayaInt32x4Usmmla:
+      return FLAG_raya_simd_i8mm;
+    default:
+      return true;
+  }
+}
 
 const Intrinsic* LookupIntrinsic(const char* name) {
   for (const Intrinsic& in : kIntrinsics) {
@@ -1020,6 +1058,11 @@ bool RayaSimd::TryReplaceStaticCall(FlowGraph* flow_graph,
   if (in == nullptr || function.NumParameters() != in->arity ||
       call->ArgumentCount() != in->arity || call->type_args_len() != 0) {
     TRACE("RayaSimd: %s: no intrinsic for '%s' with this signature\n",
+          function.ToCString(), name);
+    return false;
+  }
+  if (!FeatureEnabled(*in)) {
+    TRACE("RayaSimd: %s: '%s' is off for this target (its Raya body runs)\n",
           function.ToCString(), name);
     return false;
   }

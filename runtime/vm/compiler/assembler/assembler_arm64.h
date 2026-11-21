@@ -1509,6 +1509,26 @@ class Assembler : public AssemblerBase {
   void vfmlad(VRegister vd, VRegister vn, VRegister vm) {
     EmitRayaNeon(0x4E60CC00, vd, vn, vm);
   }
+  // Raya (SP-018): int8 dot products and int8 matrix multiply-accumulate.
+  // Vd.4S += per lane the dot product of 4 bytes of Vn.16B and Vm.16B
+  // (FEAT_DotProd; signed and unsigned).
+  void vsdot(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x4E809400, vd, vn, vm);
+  }
+  void vudot(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x6E809400, vd, vn, vm);
+  }
+  // Vd.4S (2 x 2) += Vn (2 x 8 rows) times Vm (2 x 8 rows) transposed
+  // (FEAT_I8MM; signed, unsigned, unsigned x signed).
+  void vsmmla(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x4E80A400, vd, vn, vm);
+  }
+  void vummla(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x6E80A400, vd, vn, vm);
+  }
+  void vusmmla(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x4E80AC00, vd, vn, vm);
+  }
   // Vd = (Vd & Vn) | (~Vd & Vm).
   void vbsl(VRegister vd, VRegister vn, VRegister vm) {
     EmitRayaNeon(0x6E601C00, vd, vn, vm);

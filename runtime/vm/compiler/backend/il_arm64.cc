@@ -4492,6 +4492,31 @@ DEFINE_EMIT(RayaFma, (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)
   }
 }
 
+// Raya (SP-018): int8 dot products (SDOT/UDOT) and 2 x 2 int8 matrix
+// multiply-accumulate (SMMLA/UMMLA/USMMLA); the result replaces acc.
+DEFINE_EMIT(RayaInt8Dot,
+            (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
+  switch (instr->kind()) {
+    case SimdOpInstr::kRayaInt32x4Sdot:
+      __ vsdot(acc, a, b);
+      break;
+    case SimdOpInstr::kRayaInt32x4Udot:
+      __ vudot(acc, a, b);
+      break;
+    case SimdOpInstr::kRayaInt32x4Smmla:
+      __ vsmmla(acc, a, b);
+      break;
+    case SimdOpInstr::kRayaInt32x4Ummla:
+      __ vummla(acc, a, b);
+      break;
+    case SimdOpInstr::kRayaInt32x4Usmmla:
+      __ vusmmla(acc, a, b);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
 DEFINE_EMIT(Int32x4WithFlag,
             (SameAsFirstInput, VRegister mask, Register flag)) {
   const VRegister result = mask;
@@ -4625,6 +4650,12 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(RayaFloat32x4Fma)                                                         \
   CASE(RayaFloat64x2Fma)                                                         \
   ____(RayaFma)                                                                  \
+  CASE(RayaInt32x4Sdot)                                                          \
+  CASE(RayaInt32x4Udot)                                                          \
+  CASE(RayaInt32x4Smmla)                                                         \
+  CASE(RayaInt32x4Ummla)                                                         \
+  CASE(RayaInt32x4Usmmla)                                                        \
+  ____(RayaInt8Dot)                                                              \
   CASE(Int32x4WithFlagX)                                                       \
   CASE(Int32x4WithFlagY)                                                       \
   CASE(Int32x4WithFlagZ)                                                       \
