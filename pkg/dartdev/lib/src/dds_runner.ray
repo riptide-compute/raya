@@ -54,7 +54,7 @@ class DDSRunner {
     // NOTE: update pkg/dartdev/lib/src/commands/run.ray if this message
     // is changed to ensure consistency.
     const devToolsMessagePrefix =
-        'The Dart DevTools debugger and profiler is available at:';
+        'The Raya DevTools debugger and profiler is available at:';
     if (debugDds) {
       late final StreamSubscription<String> stdoutSub;
       stdoutSub = process.stdout

@@ -222,7 +222,7 @@ abstract class LaunchingVMServiceHelper extends VMServiceHelper {
         .transform(new LineSplitter())
         .listen((line) {
           const kDartVMServiceListening =
-              'The Dart VM service is listening on ';
+              'The Raya VM service is listening on ';
           if (line.startsWith(kDartVMServiceListening)) {
             Uri observatoryUri = Uri.parse(
               line.substring(kDartVMServiceListening.length),

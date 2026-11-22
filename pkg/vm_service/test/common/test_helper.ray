@@ -249,7 +249,7 @@ class _ServiceTesteeLauncher {
           .transform(utf8.decoder)
           .transform(LineSplitter())
           .listen((line) {
-        const kDartVMServiceListening = 'The Dart VM service is listening on ';
+        const kDartVMServiceListening = 'The Raya VM service is listening on ';
         if (line.startsWith(kDartVMServiceListening)) {
           uri = Uri.parse(line.substring(kDartVMServiceListening.length));
         }

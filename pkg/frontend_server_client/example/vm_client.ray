@@ -56,7 +56,7 @@ void main(List<String> args) async {
             sawHelloWorld.complete();
           }
           if (line.startsWith(
-            'The Dart DevTools debugger and profiler is available at:',
+            'The Raya DevTools debugger and profiler is available at:',
           )) {
             final observatoryUri =
                 '${line.split(' ').last.replaceFirst('http', 'ws')}ws';

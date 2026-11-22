@@ -29,7 +29,7 @@ Future<void> streamHistoryTest(
   service.onEvent(stream).listen((event) async {
     final string = decodeBase64(event.bytes!);
     if (!string.startsWith(stream)) {
-      // Likely "The Dart VM service is listening..." or one of the other
+      // Likely "The Raya VM service is listening..." or one of the other
       // messages printed when the VM service is enabled.
       return;
     }

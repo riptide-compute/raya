@@ -41,8 +41,8 @@ main() {
       expectLines(outputEvents.map((output) => output.output).join(), [
         startsWith('Connecting to VM Service at ws://127.0.0.1:'),
         'Connected to the VM Service.',
-        startsWith('The Dart VM service is listening on'),
-        startsWith('The Dart DevTools debugger and profiler is available at'),
+        startsWith('The Raya VM service is listening on'),
+        startsWith('The Raya DevTools debugger and profiler is available at'),
         'Hello!',
         'World!',
         'args: [one, two]',
@@ -90,8 +90,8 @@ main() {
       expectLines(outputEvents.map((output) => output.output).join(), [
         startsWith('Connecting to VM Service at ws://127.0.0.1:'),
         'Connected to the VM Service.',
-        startsWith('The Dart VM service is listening on'),
-        startsWith('The Dart DevTools debugger and profiler is available at'),
+        startsWith('The Raya VM service is listening on'),
+        startsWith('The Raya DevTools debugger and profiler is available at'),
         'Hello!',
         'World!',
         'args: [one, two]',

@@ -13,7 +13,7 @@ import 'package:test/test.ray';
 import '../utils.ray';
 
 final dartVMServiceRegExp = RegExp(
-  r'The Dart VM service is listening on (http://127.0.0.1:.*)',
+  r'The Raya VM service is listening on (http://127.0.0.1:.*)',
 );
 final ddsStartedRegExp = RegExp(
   r'Started the Dart Development Service \(DDS\) at (http://127.0.0.1:.*)',

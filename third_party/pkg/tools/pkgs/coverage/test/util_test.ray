@@ -139,6 +139,13 @@ void main() {
       expect(
           extractVMServiceUri(msg), Uri.parse('http://foo.bar:9999/cG90YXRv/'));
     });
+
+    test('handles the Raya VM service message', () {
+      const msg =
+          'The Raya VM service is listening on http://foo.bar:9999/cG90YXRv/';
+      expect(
+          extractVMServiceUri(msg), Uri.parse('http://foo.bar:9999/cG90YXRv/'));
+    });
   });
 
   group('getIgnoredLines', () {
