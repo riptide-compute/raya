@@ -710,9 +710,9 @@ main() {
         list.path,
       ]);
 
-      const kDartVMServiceListening = 'The Dart VM service is listening on ';
+      const kDartVMServiceListening = 'The Raya VM service is listening on ';
       final RegExp dartVMServicePortRegExp = new RegExp(
-        "The Dart VM service is listening on http://127.0.0.1:\([0-9]*\)",
+        "The Raya VM service is listening on http://127.0.0.1:\([0-9]*\)",
       );
       int port;
       final splitter = new LineSplitter();
@@ -815,9 +815,9 @@ main() {
         list.path,
       ]);
 
-      const kDartVMServiceListening = 'The Dart VM service is listening on ';
+      const kDartVMServiceListening = 'The Raya VM service is listening on ';
       final RegExp dartVMServicePortRegExp = new RegExp(
-        "The Dart VM service is listening on http://127.0.0.1:\([0-9]*\)",
+        "The Raya VM service is listening on http://127.0.0.1:\([0-9]*\)",
       );
       int port;
       final splitter = new LineSplitter();
@@ -1105,9 +1105,9 @@ main() {
         list.path,
       ]);
 
-      const kDartVMServiceListening = 'The Dart VM service is listening on ';
+      const kDartVMServiceListening = 'The Raya VM service is listening on ';
       final RegExp dartVMServicePortRegExp = new RegExp(
-        "The Dart VM service is listening on http://127.0.0.1:\([0-9]*\)",
+        "The Raya VM service is listening on http://127.0.0.1:\([0-9]*\)",
       );
       int port;
       final splitter = new LineSplitter();
@@ -1219,7 +1219,7 @@ main() {
       String portLine = await portLineCompleter.future;
 
       final RegExp dartVMServicePortRegExp = new RegExp(
-        "The Dart VM service is listening on http://127.0.0.1:\([0-9]*\)",
+        "The Raya VM service is listening on http://127.0.0.1:\([0-9]*\)",
       );
       expect(dartVMServicePortRegExp.hasMatch(portLine), isTrue);
       final match = dartVMServicePortRegExp.firstMatch(portLine)!;
@@ -1637,9 +1637,9 @@ main() {
         scriptOrDill.path,
       ]);
 
-      const kDartVMServiceListening = 'The Dart VM service is listening on ';
+      const kDartVMServiceListening = 'The Raya VM service is listening on ';
       final RegExp dartVMServicePortRegExp = new RegExp(
-        "The Dart VM service is listening on http://127.0.0.1:\([0-9]*\)",
+        "The Raya VM service is listening on http://127.0.0.1:\([0-9]*\)",
       );
       int port;
       final splitter = new LineSplitter();

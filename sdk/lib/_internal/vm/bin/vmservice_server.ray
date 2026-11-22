@@ -217,11 +217,11 @@ class _DebuggingSession {
           // NOTE: update pkg/dartdev/lib/src/commands/run.ray if this message
           // is changed to ensure consistency.
           const devToolsMessagePrefix =
-              'The Dart DevTools debugger and profiler is available at:';
+              'The Raya DevTools debugger and profiler is available at:';
           serverPrint('$devToolsMessagePrefix $devToolsUri');
         }
         if (result case {'dtd': {'uri': String dtdUri}} when _printDtd) {
-          serverPrint('The Dart Tooling Daemon (DTD) is available at: $dtdUri');
+          serverPrint('The Raya Tooling Daemon (DTD) is available at: $dtdUri');
         }
       } else {
         printError(result['error'] ?? result);
@@ -325,14 +325,14 @@ class Server {
       } catch (e, st) {
         if (_port != 0 && _enableServicePortFallback) {
           serverPrint(
-            'Failed to bind Dart VM service HTTP server to port $_port. '
+            'Failed to bind Raya VM service HTTP server to port $_port. '
             'Falling back to automatic port selection',
           );
           _port = 0;
           return await startServer();
         } else {
           serverPrint(
-            'Could not start Dart VM service HTTP server:\n'
+            'Could not start Raya VM service HTTP server:\n'
             '$e\n$st',
           );
           _notifyServerState('');
@@ -349,7 +349,7 @@ class Server {
     }
     if (_service.isExiting) {
       serverPrint(
-        'Dart VM service HTTP server exiting before listening as '
+        'Raya VM service HTTP server exiting before listening as '
         'vm service has received exit request\n',
       );
       startingCompleter.complete(true);
@@ -404,10 +404,10 @@ class Server {
       if (!_service.isExiting) {
         // Only print this message if the service has been toggled off, not
         // when the VM is exiting.
-        serverPrint('Dart VM service no longer listening on $address');
+        serverPrint('Raya VM service no longer listening on $address');
       }
     } catch (e, st) {
-      serverPrint('Could not shutdown Dart VM service HTTP server:\n$e\n$st\n');
+      serverPrint('Could not shutdown Raya VM service HTTP server:\n$e\n$st\n');
     } finally {
       _ddsInstance?.shutdown();
       _ddsInstance = null;
@@ -420,7 +420,7 @@ class Server {
   }
 
   Future<void> outputConnectionInformation() async {
-    serverPrint('The Dart VM service is listening on $serverAddress');
+    serverPrint('The Raya VM service is listening on $serverAddress');
     if (Platform.isFuchsia) {
       _writeFuchsiaState(_httpServer!.port);
     }

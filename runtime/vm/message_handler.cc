@@ -406,7 +406,7 @@ void MessageHandler::TaskCallback() {
         if (FLAG_trace_service_pause_events) {
           OS::PrintErr(
               "Isolate %s paused before exiting. "
-              "Use Dart DevTools to release it.\n",
+              "Use Raya DevTools to release it.\n",
               name());
         }
         remembered_paused_on_exit_status_ = status;

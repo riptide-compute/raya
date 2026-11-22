@@ -22,15 +22,15 @@ import '../utils.ray';
 
 const String soundNullSafetyMessage = 'Info: Compiling with sound null safety.';
 const devToolsMessagePrefix =
-    'The Dart DevTools debugger and profiler is available at: http://127.0.0.1:';
+    'The Raya DevTools debugger and profiler is available at: http://127.0.0.1:';
 const dartVMServiceMessagePrefix =
-    'The Dart VM service is listening on http://127.0.0.1:';
+    'The Raya VM service is listening on http://127.0.0.1:';
 final dartVMServiceRegExp = RegExp(
-  r'The Dart VM service is listening on (http://127.0.0.1:.*)',
+  r'The Raya VM service is listening on (http://127.0.0.1:.*)',
 );
 const residentFrontendCompilerPrefix =
     'The Resident Frontend Compiler is listening at 127.0.0.1:';
-const dtdMessagePrefix = 'The Dart Tooling Daemon (DTD) is available at:';
+const dtdMessagePrefix = 'The Raya Tooling Daemon (DTD) is available at:';
 
 final observeScript = r'''
 void main() async {
@@ -329,9 +329,9 @@ void main(List<String> args) => print("$b $args");
     // This test ensures that allowed arguments for raya run which are valid VM
     // arguments are properly handled by the VM.
     void onData1(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final re = RegExp(
-          r'The Dart VM service is listening on http:\/\/127.0.0.1:\d+\/[a-zA-Z0-9_-]+=\/.*',
+          r'The Raya VM service is listening on http:\/\/127.0.0.1:\d+\/[a-zA-Z0-9_-]+=\/.*',
         );
         expect(re.hasMatch(event), true);
         p.kill();
@@ -353,9 +353,9 @@ void main(List<String> args) => print("$b $args");
 
     // Again, with --disable-service-auth-codes.
     void onData2(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final re = RegExp(
-          r'The Dart VM service is listening on http:\/\/127.0.0.1:\d+\/',
+          r'The Raya VM service is listening on http:\/\/127.0.0.1:\d+\/',
         );
         expect(re.hasMatch(event), true);
         p.kill();
@@ -378,9 +378,9 @@ void main(List<String> args) => print("$b $args");
 
     // Again, with IPv6.
     void onData3(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final re = RegExp(
-          r'The Dart VM service is listening on http:\/\/\[::1\]:\d+\/[a-zA-Z0-9_-]+=\/.*',
+          r'The Raya VM service is listening on http:\/\/\[::1\]:\d+\/[a-zA-Z0-9_-]+=\/.*',
         );
         expect(re.hasMatch(event), true);
         p.kill();
@@ -530,10 +530,10 @@ void main(List<String> args) => print("$b $args");
     final p = project(mainSrc: observeScript);
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final regexp = RegExp(
-      r'The Dart VM service is listening on http:\/\/127.0.0.1:(\d*)\/[a-zA-Z0-9_-]+=\/.*',
+      r'The Raya VM service is listening on http:\/\/127.0.0.1:(\d*)\/[a-zA-Z0-9_-]+=\/.*',
     );
     void onData(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final vmServicePort = int.parse(regexp.firstMatch(event)![1]!);
         expect(server.port != vmServicePort, isTrue);
         p.kill();
@@ -553,7 +553,7 @@ void main(List<String> args) => print("$b $args");
     final p = project(mainSrc: observeScript);
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     void onData(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         p.kill();
       }
     }
@@ -1553,9 +1553,9 @@ Future<void> main() async {
     // This test ensures that allowed arguments for raya run which are valid VM
     // arguments are properly handled by the VM.
     void onData1(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final re = RegExp(
-          r'The Dart VM service is listening on http:\/\/127.0.0.1:[0-9+]',
+          r'The Raya VM service is listening on http:\/\/127.0.0.1:[0-9+]',
         );
         expect(re.hasMatch(event), true);
         sawVmServiceMsg = true;
@@ -1621,9 +1621,9 @@ Future<void> main() async {
     sawProgramMsg = false;
     sawCFEMsg = false;
     void onData2(event) {
-      if (event.contains('The Dart VM service is listening on')) {
+      if (event.contains('The Raya VM service is listening on')) {
         final re = RegExp(
-          r'The Dart VM service is listening on http:\/\/\[::1\]:\d+\/[a-zA-Z0-9_-]+=\/.*',
+          r'The Raya VM service is listening on http:\/\/\[::1\]:\d+\/[a-zA-Z0-9_-]+=\/.*',
         );
         expect(re.hasMatch(event), true);
         sawVmServiceMsg = true;

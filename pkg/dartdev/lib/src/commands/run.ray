@@ -162,7 +162,7 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
       ..addFlag(
         'serve-devtools',
         help:
-            'Serves an instance of the Dart DevTools debugger and profiler '
+            'Serves an instance of the Raya DevTools debugger and profiler '
             'via the VM service at <vm-service-uri>/devtools.',
         defaultsTo: true,
         hide: !verbose,
@@ -324,7 +324,7 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
         help:
             'Outputs information necessary to connect to the VM service to '
             'specified file in JSON format. Useful for clients which are '
-            'unable to listen to stdout for the Dart VM service listening '
+            'unable to listen to stdout for the Raya VM service listening '
             'message.',
         valueHelp: 'file',
         hide: !verbose,
@@ -348,8 +348,8 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
         'print-dtd',
         hide: !verbose,
         help:
-            'Prints connection details for the Dart Tooling Daemon (DTD). '
-            'Useful for Dart DevTools extension authors working with DTD in the '
+            'Prints connection details for the Raya Tooling Daemon (DTD). '
+            'Useful for Raya DevTools extension authors working with DTD in the '
             'extension development environment.',
       )
       ..addFlag('debug-dds', hide: true)

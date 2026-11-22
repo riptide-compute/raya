@@ -492,7 +492,7 @@ class DartDev {
     if (dartvm_path.get() == nullptr ||
         !CheckForInvalidPath(dartvm_path.get())) {
       // Free environment if any.
-      Syslog::PrintErr("Unable to locate the Dart VM executable");
+      Syslog::PrintErr("Unable to locate the Raya VM executable");
       Options::Cleanup();
       Platform::Exit(kErrorExitCode);
     }
@@ -603,7 +603,7 @@ class DartDev {
     auto dartvm_path = DartDev::ResolvedDartVmPath();
     if (dartvm_path.get() == nullptr ||
         !CheckForInvalidPath(dartvm_path.get())) {
-      Syslog::PrintErr("Unable to locate the Dart VM executable");
+      Syslog::PrintErr("Unable to locate the Raya VM executable");
       Platform::Exit(kErrorExitCode);
     }
 
