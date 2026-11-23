@@ -1,0 +1,689 @@
+// Raya writes every CPU matrix multiply as LLVM IR: one spec per number type.
+//
+//   raya run tools/raya_matrix_gen/matrix_gen.ray            (from the SDK root)
+//
+// writes runtime/vm/raya_matrix_kernels_apple_arm64.S: the IR below, turned into assembly by the SDK's own clang.
+// The build compiles that file like any other source (Apple arm64 only; elsewhere raya_matrix.cc's portable loop).
+//
+// For each spec it emits
+//   raya_matmul_<name>(a, b, c, m, n, k, b_rows)   C = A · op(B), row-major; b_rows = 1: B is n x k (C = A · Bᵀ)
+// which runs on the CPU's matrix unit (Arm SME outer products into ZA tiles, 2 x 2 tiles per block, operands packed
+// into k-major panels) when the CPU has that mode, and on a portable loop otherwise (same result for integers).
+// Plus raya_matrix_modes(): one bit per spec the current CPU runs on the matrix unit.
+//
+// Only LLVM turns the IR into machine code; everything else (kernels, packing, dispatch, feature detection) is here.
+import 'raya:io';
+
+/// One matrix-multiply mode.
+final class Spec {
+  const Spec(this.name, this.elem, this.elemBits, this.acc, this.accBits, this.mopa, this.feature,
+      {this.kind = 'int', this.signA = true, this.signB = true});
+  final String name; // exported as raya_matmul_<name>
+  final String elem; // LLVM element type of the inputs
+  final int elemBits;
+  final String acc; // LLVM type of the result
+  final int accBits;
+  final String mopa; // SME outer-product intrinsic (without the llvm.aarch64.sme. prefix)
+  final String feature; // sysctl hw.optional.arm.<feature>
+  final String kind; // int, float, bin
+  final bool signA, signB;
+
+  int get lanes => 128 ~/ elemBits; // input elements per vector, per vscale
+  int get tileRows => 128 ~/ accBits; // rows (= columns) of one ZA tile, per vscale
+  int get group => lanes ~/ tileRows; // k values summed per lane per instruction
+  int get rowTiles => accBits == 16 ? 1 : 2; // ZA16 has only 2 tiles
+  int get colTiles => 2;
+  String get vec => '<vscale x $lanes x $elem>';
+  String get pred => '<vscale x $lanes x i1>';
+  String get accPred => '<vscale x $tileRows x i1>';
+  String get store => switch (accBits) { 16 => 'st1h', 32 => 'st1w', _ => 'st1d' };
+  String get bits => 'i$elemBits'; // packing copies raw bits
+}
+
+const specs = <Spec>[
+  // Integers: exact.
+  Spec('s8s8_i32', 'i8', 8, 'i32', 32, 'smopa.wide.nxv16i8', 'SME_I8I32'),
+  Spec('u8u8_i32', 'i8', 8, 'i32', 32, 'umopa.wide.nxv16i8', 'SME_I8I32', signA: false, signB: false),
+  Spec('s8u8_i32', 'i8', 8, 'i32', 32, 'sumopa.wide.nxv16i8', 'SME_I8I32', signB: false),
+  Spec('u8s8_i32', 'i8', 8, 'i32', 32, 'usmopa.wide.nxv16i8', 'SME_I8I32', signA: false),
+  Spec('s16s16_i32', 'i16', 16, 'i32', 32, 'smopa.za32.nxv8i16', 'SME_I16I32'),
+  Spec('u16u16_i32', 'i16', 16, 'i32', 32, 'umopa.za32.nxv8i16', 'SME_I16I32', signA: false, signB: false),
+  Spec('s16s16_i64', 'i16', 16, 'i64', 64, 'smopa.wide.nxv8i16', 'FEAT_SME_I16I64'),
+  Spec('u16u16_i64', 'i16', 16, 'i64', 64, 'umopa.wide.nxv8i16', 'FEAT_SME_I16I64', signA: false, signB: false),
+  Spec('s16u16_i64', 'i16', 16, 'i64', 64, 'sumopa.wide.nxv8i16', 'FEAT_SME_I16I64', signB: false),
+  Spec('u16s16_i64', 'i16', 16, 'i64', 64, 'usmopa.wide.nxv8i16', 'FEAT_SME_I16I64', signA: false),
+  // Floating point: rounded like any float GEMM.
+  Spec('f32_f32', 'float', 32, 'float', 32, 'mopa.nxv4f32', 'SME_F32F32', kind: 'float'),
+  Spec('f64_f64', 'double', 64, 'double', 64, 'mopa.nxv2f64', 'FEAT_SME_F64F64', kind: 'float'),
+  Spec('f16_f32', 'half', 16, 'float', 32, 'mopa.wide.nxv8f16', 'SME_F16F32', kind: 'float'),
+  Spec('bf16_f32', 'bfloat', 16, 'float', 32, 'mopa.wide.nxv8bf16', 'SME_B16F32', kind: 'float'),
+  Spec('f16_f16', 'half', 16, 'half', 16, 'mopa.nxv8f16', 'FEAT_SME_F16F16', kind: 'float'),
+  Spec('bf16_bf16', 'bfloat', 16, 'bfloat', 16, 'mopa.nxv8bf16', 'FEAT_SME_B16B16', kind: 'float'),
+  // Binary: each 32-bit word is 32 one-bit values; the result counts agreeing bits (popcount of XNOR).
+  Spec('b32_i32', 'i32', 32, 'i32', 32, 'bmopa.za32.nxv4i32', 'SME_BI32I32', kind: 'bin', signA: false, signB: false),
+];
+
+const smeAttrs = '"aarch64_pstate_sm_body" "aarch64_new_za" "target-cpu"="apple-m1" '
+    '"target-features"="+neon,+fullfp16,+bf16,+dotprod,+i8mm,+sme,+sme2,+sme-i16i64,+sme-f64f64,+sme-f16f16,+sme-b16b16"';
+const plainAttrs = '"target-cpu"="apple-m1" "target-features"="+neon,+fullfp16,+bf16,+dotprod,+i8mm"';
+
+/// A function body built from blocks; loop counters live in allocas (LLVM's SROA turns them into registers).
+final class Fn {
+  final _b = StringBuffer();
+  final _allocas = StringBuffer();
+  var _t = 0;
+  var _l = 0;
+  String t() => '%t${_t++}';
+  String label(String hint) => '${hint}_${_l++}';
+  void op(String s) => _b.writeln('  $s');
+  String val(String s) {
+    final r = t();
+    op('$r = $s');
+    return r;
+  }
+
+  void block(String l) => _b.writeln('$l:');
+  String alloca(String name) {
+    _allocas.writeln('  %$name = alloca i64');
+    return '%$name';
+  }
+
+  String load(String v) => val('load i64, ptr $v');
+  void set(String v, String x) => op('store i64 $x, ptr $v');
+
+  /// for (v = from; v < to; v += step) body
+  void loop(String v, String from, String to, String step, void Function() body) {
+    final head = label('head'), bodyL = label('body'), done = label('done');
+    set(v, from);
+    op('br label %$head');
+    block(head);
+    final cur = load(v);
+    final c = val('icmp slt i64 $cur, $to');
+    op('br i1 $c, label %$bodyL, label %$done');
+    block(bodyL);
+    body();
+    final cur2 = load(v);
+    op('store i64 ${val('add i64 $cur2, $step')}, ptr $v');
+    op('br label %$head');
+    block(done);
+  }
+
+  /// if (cond) body
+  void when(String cond, void Function() body) {
+    final yes = label('then'), next = label('endif');
+    op('br i1 $cond, label %$yes, label %$next');
+    block(yes);
+    body();
+    op('br label %$next');
+    block(next);
+  }
+
+  String done(String header) => '$header {\nentry:\n$_allocas$_b  ret void\n}\n';
+}
+
+/// Packs `rows` rows of the operand (rows of A, or columns of the product taken from B) into k-major panels: for
+/// block bi and k-group q, `blk` rows x `g` elements, row by row. Rows and k past the end are zero.
+/// byRow: the operand row r, element q is src[r * k + q]; otherwise src[q * total + r] (B as k x n).
+String packFn(Spec s, bool byRow) {
+  final f = Fn();
+  final ty = s.bits;
+  final i = f.alloca('i'), q = f.alloca('q'), rr = f.alloca('rr'), gg = f.alloca('gg');
+  final kg = f.val('udiv i64 ${f.val('add i64 %k, ${s.group - 1}')}, ${s.group}');
+  f.loop(i, '%start', '%end', '%blk', () {
+    final row0 = f.load(i);
+    f.loop(q, '0', kg, '1', () {
+      final qv = f.load(q);
+      f.loop(rr, '0', '%blk', '1', () {
+        final rv = f.load(rr);
+        final row = f.val('add i64 $row0, $rv');
+        f.loop(gg, '0', '${s.group}', '1', () {
+          final gv = f.load(gg);
+          final kk = f.val('add i64 ${f.val('mul i64 $qv, ${s.group}')}, $gv');
+          final inRow = f.val('icmp slt i64 $row, %total');
+          final inK = f.val('icmp slt i64 $kk, %k');
+          final ok = f.val('and i1 $inRow, $inK');
+          // Clamp the index so the load is always in bounds; select zero when outside.
+          final rowC = f.val('select i1 $inRow, i64 $row, i64 0');
+          final kkC = f.val('select i1 $inK, i64 $kk, i64 0');
+          final idx = byRow
+              ? f.val('add i64 ${f.val('mul i64 $rowC, %k')}, $kkC')
+              : f.val('add i64 ${f.val('mul i64 $kkC, %total')}, $rowC');
+          final x = f.val('load $ty, ptr ${f.val('getelementptr $ty, ptr %src, i64 $idx')}');
+          final y = f.val('select i1 $ok, $ty $x, $ty 0');
+          // dst index: ((i / blk * kg + q) * blk + rr) * g + gg
+          final bi = f.val('udiv i64 $row0, %blk');
+          final d0 = f.val('add i64 ${f.val('mul i64 $bi, $kg')}, $qv');
+          final d1 = f.val('add i64 ${f.val('mul i64 $d0, %blk')}, $rv');
+          final d = f.val('add i64 ${f.val('mul i64 $d1, ${s.group}')}, $gv');
+          f.op('store $ty $y, ptr ${f.val('getelementptr $ty, ptr %dst, i64 $d')}');
+        });
+      });
+    });
+  });
+  return f.done('define internal void @pack_${s.name}_${byRow ? 'rows' : 'cols'}'
+      '(ptr %src, i64 %total, i64 %k, i64 %blk, ptr %dst, i64 %start, i64 %end) #1');
+}
+
+/// The matrix-unit kernel: walks every block of C over the packed panels.
+String smeKernel(Spec s) {
+  final f = Fn();
+  final i = f.alloca('i'), j = f.alloca('j'), q = f.alloca('q'), r = f.alloca('r');
+  final vs = f.val('call i64 @llvm.vscale.i64()');
+  final td = f.val('mul i64 $vs, ${s.tileRows}');
+  final bm = f.val('mul i64 $td, ${s.rowTiles}');
+  final bn = f.val('mul i64 $td, ${s.colTiles}');
+  final vbytes = f.val('mul i64 $vs, 16');
+  final accBytes = s.accBits ~/ 8;
+  // B is walked in chunks of ~2 MB of packed panels, kept in the cluster's L2 while every row block of this thread
+  // uses them; without this each row block streams all of B from memory.
+  final jc = f.alloca('jc');
+  final panel = f.val('mul i64 %kg, ${f.val('mul i64 $vbytes, ${s.colTiles}')}');
+  final nc0 = f.val('udiv i64 2097152, $panel');
+  final ncSmall = f.val('icmp ult i64 $nc0, 1');
+  final chunk = f.val('mul i64 ${f.val('select i1 $ncSmall, i64 1, i64 $nc0')}, $bn');
+  f.loop(jc, '0', '%n', chunk, () {
+  final jcv = f.load(jc);
+  final jEnd0 = f.val('add i64 $jcv, $chunk');
+  final jEndBig = f.val('icmp sgt i64 $jEnd0, %n');
+  final jEnd = f.val('select i1 $jEndBig, i64 %n, i64 $jEnd0');
+  f.loop(i, '%i0', '%i1', bm, () {
+    final iv = f.load(i);
+    final aBlock = f.val('mul i64 ${f.val('udiv i64 $iv, $bm')}, ${f.val('mul i64 %kg, ${f.val('mul i64 $vbytes, ${s.rowTiles}')}')}');
+    final aBase = f.val('getelementptr i8, ptr %ap, i64 $aBlock');
+    f.loop(j, jcv, jEnd, bn, () {
+      final jv = f.load(j);
+      final bBlock = f.val('mul i64 ${f.val('udiv i64 $jv, $bn')}, ${f.val('mul i64 %kg, ${f.val('mul i64 $vbytes, ${s.colTiles}')}')}');
+      final bBase = f.val('getelementptr i8, ptr %bp, i64 $bBlock');
+      f.op('call void @llvm.aarch64.sme.zero(i32 255)');
+      f.loop(q, '0', '%kg', '1', () {
+        final qv = f.load(q);
+        final aq = f.val('getelementptr i8, ptr $aBase, i64 ${f.val('mul i64 $qv, ${f.val('mul i64 $vbytes, ${s.rowTiles}')}')}');
+        final bq = f.val('getelementptr i8, ptr $bBase, i64 ${f.val('mul i64 $qv, ${f.val('mul i64 $vbytes, ${s.colTiles}')}')}');
+        final av = [
+          for (var t = 0; t < s.rowTiles; t++)
+            f.val('load ${s.vec}, ptr ${f.val('getelementptr i8, ptr $aq, i64 ${f.val('mul i64 $vbytes, $t')}')}')
+        ];
+        final bv = [
+          for (var t = 0; t < s.colTiles; t++)
+            f.val('load ${s.vec}, ptr ${f.val('getelementptr i8, ptr $bq, i64 ${f.val('mul i64 $vbytes, $t')}')}')
+        ];
+        for (var rt = 0; rt < s.rowTiles; rt++) {
+          for (var ct = 0; ct < s.colTiles; ct++) {
+            f.op('call void @llvm.aarch64.sme.${s.mopa}(i32 ${rt * s.colTiles + ct}, ${s.pred} splat (i1 true), '
+                '${s.pred} splat (i1 true), ${s.vec} ${av[rt]}, ${s.vec} ${bv[ct]})');
+          }
+        }
+      });
+      final colPred = [
+        for (var ct = 0; ct < s.colTiles; ct++)
+          f.val('call ${s.accPred} @llvm.aarch64.sve.whilelt.nxv${s.tileRows}i1.i64('
+              'i64 ${f.val('add i64 $jv, ${f.val('mul i64 $td, $ct')}')}, i64 %n)')
+      ];
+      f.loop(r, '0', td, '1', () {
+        final rv = f.load(r);
+        final slice = f.val('trunc i64 $rv to i32');
+        for (var rt = 0; rt < s.rowTiles; rt++) {
+          final row = f.val('add i64 ${f.val('add i64 $iv, ${f.val('mul i64 $td, $rt')}')}, $rv');
+          f.when(f.val('icmp slt i64 $row, %m'), () {
+            for (var ct = 0; ct < s.colTiles; ct++) {
+              final col = f.val('add i64 $jv, ${f.val('mul i64 $td, $ct')}');
+              final off = f.val('mul i64 ${f.val('add i64 ${f.val('mul i64 $row, %n')}, $col')}, $accBytes');
+              f.op('call void @llvm.aarch64.sme.${s.store}.horiz.p0(${s.accPred} ${colPred[ct]}, '
+                  'ptr ${f.val('getelementptr i8, ptr %c, i64 $off')}, i32 ${rt * s.colTiles + ct}, i32 $slice)');
+            }
+          });
+        }
+      });
+    });
+  });
+  });
+  return f.done('define internal void @sme_${s.name}(ptr %ap, ptr %bp, ptr %c, i64 %m, i64 %n, i64 %kg, i64 %i0, i64 %i1) #0');
+}
+
+/// Portable loop: the same sums with no matrix unit (integers: bit-identical).
+String portable(Spec s) {
+  final f = Fn();
+  final i = f.alloca('i'), j = f.alloca('j'), q = f.alloca('q');
+  final sum = '%sum';
+  f._allocas.writeln('  %sum = alloca ${s.acc}');
+  f.loop(i, '0', '%m', '1', () {
+    final iv = f.load(i);
+    f.loop(j, '0', '%n', '1', () {
+      final jv = f.load(j);
+      f.op('store ${s.acc} ${s.kind == 'float' ? (s.acc == 'bfloat' ? '0xR0000' : s.acc == 'half' ? '0xH0000' : '0.0') : '0'}, ptr $sum');
+      f.loop(q, '0', '%k', '1', () {
+        final qv = f.load(q);
+        final ai = f.val('add i64 ${f.val('mul i64 $iv, %k')}, $qv');
+        final bRow = f.val('add i64 ${f.val('mul i64 $jv, %k')}, $qv');
+        final bCol = f.val('add i64 ${f.val('mul i64 $qv, %n')}, $jv');
+        final bi = f.val('select i1 %b_rows_set, i64 $bRow, i64 $bCol');
+        final a = f.val('load ${s.elem}, ptr ${f.val('getelementptr ${s.elem}, ptr %a, i64 $ai')}');
+        final b = f.val('load ${s.elem}, ptr ${f.val('getelementptr ${s.elem}, ptr %b, i64 $bi')}');
+        final acc = f.val('load ${s.acc}, ptr $sum');
+        String next;
+        if (s.kind == 'bin') {
+          final x = f.val('xor i32 ${f.val('xor i32 $a, $b')}, -1');
+          next = f.val('add i32 $acc, ${f.val('call i32 @llvm.ctpop.i32(i32 $x)')}');
+        } else if (s.kind == 'int') {
+          final ea = s.elemBits == s.accBits ? a : f.val('${s.signA ? 'sext' : 'zext'} ${s.elem} $a to ${s.acc}');
+          final eb = s.elemBits == s.accBits ? b : f.val('${s.signB ? 'sext' : 'zext'} ${s.elem} $b to ${s.acc}');
+          next = f.val('add ${s.acc} $acc, ${f.val('mul ${s.acc} $ea, $eb')}');
+        } else {
+          final ea = s.elem == s.acc ? a : f.val('fpext ${s.elem} $a to ${s.acc}');
+          final eb = s.elem == s.acc ? b : f.val('fpext ${s.elem} $b to ${s.acc}');
+          next = f.val('fadd ${s.acc} $acc, ${f.val('fmul ${s.acc} $ea, $eb')}');
+        }
+        f.op('store ${s.acc} $next, ptr $sum');
+      });
+      final out = f.val('load ${s.acc}, ptr $sum');
+      final ci = f.val('add i64 ${f.val('mul i64 $iv, %n')}, $jv');
+      f.op('store ${s.acc} $out, ptr ${f.val('getelementptr ${s.acc}, ptr %c, i64 $ci')}');
+    });
+  });
+  return f.done('define internal void @portable_${s.name}(ptr %a, ptr %b, ptr %c, i64 %m, i64 %n, i64 %k, i1 %b_rows_set) #1');
+}
+
+/// The exported entry: matrix unit when the CPU has the mode, portable loop otherwise.
+String entry(Spec s, int bit) {
+  final f = Fn();
+  final brs = f.val('icmp ne i64 %b_rows, 0');
+  final modes = f.val('call i32 @raya_matrix_modes()');
+  final has = f.val('icmp ne i32 ${f.val('and i32 $modes, ${1 << bit}')}, 0');
+  final smeL = f.label('sme'), portL = f.label('portable');
+  f.op('br i1 $has, label %$smeL, label %$portL');
+  f.block(portL);
+  f.op('call void @portable_${s.name}(ptr %a, ptr %b, ptr %c, i64 %m, i64 %n, i64 %k, i1 $brs)');
+  f.op('ret void');
+  f.block(smeL);
+  final vs = f.val('call i64 @streaming_vscale()');
+  final td = f.val('mul i64 $vs, ${s.tileRows}');
+  final bm = f.val('mul i64 $td, ${s.rowTiles}');
+  final bn = f.val('mul i64 $td, ${s.colTiles}');
+  final kg = f.val('udiv i64 ${f.val('add i64 %k, ${s.group - 1}')}, ${s.group}');
+  final eb = s.elemBits ~/ 8;
+  final mr = f.val('mul i64 ${f.val('udiv i64 ${f.val('add i64 %m, ${f.val('sub i64 $bm, 1')}')}, $bm')}, $bm');
+  final nr = f.val('mul i64 ${f.val('udiv i64 ${f.val('add i64 %n, ${f.val('sub i64 $bn, 1')}')}, $bn')}, $bn');
+  final aBytes = f.val('mul i64 ${f.val('mul i64 $mr, $kg')}, ${s.group * eb}');
+  final bBytes = f.val('mul i64 ${f.val('mul i64 $nr, $kg')}, ${s.group * eb}');
+  final ap = f.val('call ptr @malloc(i64 $aBytes)');
+  final bp = f.val('call ptr @malloc(i64 $bBytes)');
+  // One thread per matrix unit (CPU cluster), each on a share of the row blocks: it packs its rows of A, then
+  // multiplies them. Small products stay on one thread.
+  final mb = f.val('udiv i64 $mr, $bm');
+  final work = f.val('mul i64 ${f.val('mul i64 %m, %n')}, %k');
+  final big = f.val('icmp uge i64 $work, 4194304');
+  final want = f.val('select i1 $big, i64 ${f.val('call i64 @raya_matrix_threads()')}, i64 1');
+  final lt = f.val('icmp ult i64 $want, $mb');
+  final threads = f.val('select i1 $lt, i64 $want, i64 $mb');
+  final jobs = f.t();
+  f._allocas.writeln('  $jobs = alloca %job, i64 16');
+  final tids = f.t();
+  f._allocas.writeln('  $tids = alloca ptr, i64 16');
+  final tv = f.alloca('tv');
+  final nb = f.val('udiv i64 $nr, $bn');
+  for (var phase = 0; phase < 2; phase++) {
+    f.loop(tv, '0', threads, '1', () {
+      final t = f.load(tv);
+      final t1 = f.val('add i64 $t, 1');
+      final i0 = f.val('mul i64 ${f.val('udiv i64 ${f.val('mul i64 $mb, $t')}, $threads')}, $bm');
+      final i1 = f.val('mul i64 ${f.val('udiv i64 ${f.val('mul i64 $mb, $t1')}, $threads')}, $bm');
+      final j0 = f.val('mul i64 ${f.val('udiv i64 ${f.val('mul i64 $nb, $t')}, $threads')}, $bn');
+      final j1 = f.val('mul i64 ${f.val('udiv i64 ${f.val('mul i64 $nb, $t1')}, $threads')}, $bn');
+      final jp = f.val('getelementptr %job, ptr $jobs, i64 $t');
+      final fields = ['ptr %a', 'ptr $ap', 'ptr $bp', 'ptr %c', 'i64 %m', 'i64 %n', 'i64 %k', 'i64 $kg', 'i64 $bm', 'i64 $i0',
+        'i64 $i1', 'ptr %b', 'i64 %b_rows', 'i64 $bn', 'i64 $j0', 'i64 $j1', 'i64 $phase'];
+      for (var x = 0; x < fields.length; x++) {
+        final parts = fields[x].split(' ');
+        f.op('store ${parts[0]} ${parts[1]}, ptr ${f.val('getelementptr %job, ptr $jp, i32 0, i32 $x')}');
+      }
+      final first = f.val('icmp eq i64 $t, 0');
+      final spawnL = f.label('spawn'), nextL = f.label('spawned');
+      f.op('br i1 $first, label %$nextL, label %$spawnL');
+      f.block(spawnL);
+      f.op('call i32 @pthread_create(ptr ${f.val('getelementptr ptr, ptr $tids, i64 $t')}, ptr null, ptr @work_${s.name}, ptr $jp)');
+      f.op('br label %$nextL');
+      f.block(nextL);
+    });
+    f.op('call ptr @work_${s.name}(ptr $jobs)');
+    f.loop(tv, '1', threads, '1', () {
+      final t = f.load(tv);
+      final tid = f.val('load ptr, ptr ${f.val('getelementptr ptr, ptr $tids, i64 $t')}');
+      f.op('call i32 @pthread_join(ptr $tid, ptr null)');
+    });
+  }
+  f.op('call void @free(ptr $ap)');
+  f.op('call void @free(ptr $bp)');
+  return f.done('define void @raya_matmul_${s.name}(ptr %a, ptr %b, ptr %c, i64 %m, i64 %n, i64 %k, i64 %b_rows) #1');
+}
+
+/// The thread body: pack this thread's rows of A, then multiply them.
+String worker(Spec s) {
+  final f = Fn();
+  String field(int x, String ty) => f.val('load $ty, ptr ${f.val('getelementptr %job, ptr %job, i32 0, i32 $x')}');
+  final a = field(0, 'ptr'), ap = field(1, 'ptr'), bp = field(2, 'ptr'), c = field(3, 'ptr');
+  final m = field(4, 'i64'), n = field(5, 'i64'), k = field(6, 'i64'), kg = field(7, 'i64'), bm = field(8, 'i64');
+  final i0 = field(9, 'i64'), i1 = field(10, 'i64');
+  final b = field(11, 'ptr'), bRows = field(12, 'i64'), bn = field(13, 'i64'), j0 = field(14, 'i64'), j1 = field(15, 'i64');
+  final phase = field(16, 'i64');
+  final packL = f.label('pack'), mulL = f.label('mul'), endL = f.label('end');
+  f.op('br i1 ${f.val('icmp eq i64 $phase, 0')}, label %$packL, label %$mulL');
+  f.block(packL);
+  f.op('call void @pack_${s.name}_rows(ptr $a, i64 $m, i64 $k, i64 $bm, ptr $ap, i64 $i0, i64 $i1)');
+  final rowsL = f.label('brows'), colsL = f.label('bcols');
+  f.op('br i1 ${f.val('icmp ne i64 $bRows, 0')}, label %$rowsL, label %$colsL');
+  f.block(rowsL);
+  f.op('call void @pack_${s.name}_rows(ptr $b, i64 $n, i64 $k, i64 $bn, ptr $bp, i64 $j0, i64 $j1)');
+  f.op('br label %$endL');
+  f.block(colsL);
+  f.op('call void @pack_${s.name}_cols(ptr $b, i64 $n, i64 $k, i64 $bn, ptr $bp, i64 $j0, i64 $j1)');
+  f.op('br label %$endL');
+  f.block(mulL);
+  f.op('call void @sme_${s.name}(ptr $ap, ptr $bp, ptr $c, i64 $m, i64 $n, i64 $kg, i64 $i0, i64 $i1)');
+  f.op('br label %$endL');
+  f.block(endL);
+  return f.done('define internal ptr @work_${s.name}(ptr %job) #1').replaceFirst('  ret void\n}', '  ret ptr null\n}');
+}
+
+/// raya_matrix_threads(): two per CPU cluster (each cluster has its own matrix unit; measured on the M5 Pro, 2 per
+/// cluster beat 1 and 3), from the perf levels' core and per-L2 counts; RAYA_MATRIX_THREADS=<n> overrides. 1 to 16.
+const threadsFn = r'''
+@threads_cache = internal global i64 0
+@s_threads = private constant [20 x i8] c"RAYA_MATRIX_THREADS\00"
+@s_levels = private constant [15 x i8] c"hw.nperflevels\00"
+@s_cpu = private constant [30 x i8] c"hw.perflevel%d.physicalcpu\00\00\00\00"
+@s_l2 = private constant [30 x i8] c"hw.perflevel%d.cpusperl2\00\00\00\00\00\00"
+define i64 @raya_matrix_threads() #1 {
+entry:
+  %name = alloca [40 x i8]
+  %cached = load i64, ptr @threads_cache
+  %known = icmp sgt i64 %cached, 0
+  br i1 %known, label %done, label %env
+done:
+  ret i64 %cached
+env:
+  %e = call ptr @getenv(ptr @s_threads)
+  %noenv = icmp eq ptr %e, null
+  br i1 %noenv, label %count, label %parse
+parse:
+  %pv = call i32 @atoi(ptr %e)
+  %p64 = sext i32 %pv to i64
+  br label %clamp
+count:
+  %levels = call i32 @sysint(ptr @s_levels)
+  br label %lv
+lv:
+  %l = phi i32 [ 0, %count ], [ %l1, %lvbody ]
+  %sum = phi i64 [ 0, %count ], [ %sum1, %lvbody ]
+  %more = icmp slt i32 %l, %levels
+  br i1 %more, label %lvbody, label %lvdone
+lvbody:
+  %n1 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr %name, i64 40, ptr @s_cpu, i32 %l)
+  %cpus = call i32 @sysint(ptr %name)
+  %n2 = call i32 (ptr, i64, ptr, ...) @snprintf(ptr %name, i64 40, ptr @s_l2, i32 %l)
+  %per = call i32 @sysint(ptr %name)
+  %perok = icmp sgt i32 %per, 0
+  %perd = select i1 %perok, i32 %per, i32 1
+  %cl = sdiv i32 %cpus, %perd
+  %cl64 = sext i32 %cl to i64
+  %cl2 = mul i64 %cl64, 2
+  %sum1 = add i64 %sum, %cl2
+  %l1 = add i32 %l, 1
+  br label %lv
+lvdone:
+  br label %clamp
+clamp:
+  %t = phi i64 [ %p64, %parse ], [ %sum, %lvdone ]
+  %lo = icmp slt i64 %t, 1
+  %t1 = select i1 %lo, i64 1, i64 %t
+  %hi = icmp sgt i64 %t1, 16
+  %t2 = select i1 %hi, i64 16, i64 %t1
+  store i64 %t2, ptr @threads_cache
+  ret i64 %t2
+}
+define internal i32 @sysint(ptr %name) #1 {
+entry:
+  %v = alloca i32
+  %len = alloca i64
+  store i32 0, ptr %v
+  store i64 4, ptr %len
+  %r = call i32 @sysctlbyname(ptr %name, ptr %v, ptr %len, ptr null, i64 0)
+  %x = load i32, ptr %v
+  ret i32 %x
+}
+''';
+
+/// raya_matrix_modes(): bit i set when spec i runs on the matrix unit. Cached; RAYA_MATRIX_PORTABLE=1 forces 0.
+String modesFn() {
+  final b = StringBuffer();
+  final strings = StringBuffer();
+  b.writeln('@modes_cache = internal global i32 -1');
+  b.writeln('define i32 @raya_matrix_modes() #1 {');
+  b.writeln('entry:');
+  b.writeln('  %cached = load i32, ptr @modes_cache');
+  b.writeln('  %known = icmp sge i32 %cached, 0');
+  b.writeln('  br i1 %known, label %ret_cached, label %detect');
+  b.writeln('ret_cached:');
+  b.writeln('  ret i32 %cached');
+  b.writeln('detect:');
+  b.writeln('  %env = call ptr @getenv(ptr @s_portable)');
+  b.writeln('  %noenv = icmp eq ptr %env, null');
+  b.writeln('  br i1 %noenv, label %probe, label %envset');
+  b.writeln('envset:');
+  b.writeln('  %ch = load i8, ptr %env');
+  b.writeln('  %is1 = icmp eq i8 %ch, 49');
+  b.writeln('  br i1 %is1, label %forced, label %probe');
+  b.writeln('forced:');
+  b.writeln('  store i32 0, ptr @modes_cache');
+  b.writeln('  ret i32 0');
+  b.writeln('probe:');
+  b.writeln('  %sme = call i1 @has(ptr @s_FEAT_SME)');
+  b.writeln('  br i1 %sme, label %each, label %none');
+  b.writeln('none:');
+  b.writeln('  store i32 0, ptr @modes_cache');
+  b.writeln('  ret i32 0');
+  b.writeln('each:');
+  strings.writeln('@s_portable = private constant [21 x i8] c"RAYA_MATRIX_PORTABLE\\00"');
+  final names = <String>{'FEAT_SME'};
+  var acc = '0';
+  for (var i = 0; i < specs.length; i++) {
+    names.add(specs[i].feature);
+    b.writeln('  %h$i = call i1 @has(ptr @s_${specs[i].feature})');
+    b.writeln('  %z$i = zext i1 %h$i to i32');
+    b.writeln('  %sh$i = shl i32 %z$i, $i');
+    b.writeln('  %m$i = or i32 $acc, %sh$i');
+    acc = '%m$i';
+  }
+  b.writeln('  store i32 $acc, ptr @modes_cache');
+  b.writeln('  ret i32 $acc');
+  b.writeln('}');
+  for (final n in names) {
+    final full = 'hw.optional.arm.$n';
+    strings.writeln('@s_$n = private constant [${full.length + 1} x i8] c"$full\\00"');
+  }
+  // has(name): sysctlbyname(name) == 0 && value != 0
+  b.writeln('define internal i1 @has(ptr %name) #1 {');
+  b.writeln('entry:');
+  b.writeln('  %v = alloca i32');
+  b.writeln('  %len = alloca i64');
+  b.writeln('  store i32 0, ptr %v');
+  b.writeln('  store i64 4, ptr %len');
+  b.writeln('  %r = call i32 @sysctlbyname(ptr %name, ptr %v, ptr %len, ptr null, i64 0)');
+  b.writeln('  %ok = icmp eq i32 %r, 0');
+  b.writeln('  %x = load i32, ptr %v');
+  b.writeln('  %nz = icmp ne i32 %x, 0');
+  b.writeln('  %y = and i1 %ok, %nz');
+  b.writeln('  ret i1 %y');
+  b.writeln('}');
+  return '$strings$b';
+}
+
+/// The SP-019 names: raya_matmul_f32 / i8 / i16 and raya_matrix_features (bit 0 f32, 1 int8, 2 int16 -> int64).
+String compat() {
+  final b = StringBuffer();
+  for (final (old, mode) in [('f32', 'f32_f32'), ('i8', 's8s8_i32'), ('i16', 's16s16_i64')]) {
+    b.writeln('define void @raya_matmul_$old(ptr %a, ptr %b, ptr %c, i64 %m, i64 %n, i64 %k, i64 %r) #1 {');
+    b.writeln('entry:');
+    b.writeln('  call void @raya_matmul_$mode(ptr %a, ptr %b, ptr %c, i64 %m, i64 %n, i64 %k, i64 %r)');
+    b.writeln('  ret void');
+    b.writeln('}');
+  }
+  int at(String name) => specs.indexWhere((s) => s.name == name);
+  b.writeln('define i32 @raya_matrix_features() #1 {');
+  b.writeln('entry:');
+  b.writeln('  %m = call i32 @raya_matrix_modes()');
+  var acc = '0';
+  for (final (bit, name) in [(0, 'f32_f32'), (1, 's8s8_i32'), (2, 's16s16_i64')]) {
+    b.writeln('  %x$bit = lshr i32 %m, ${at(name)}');
+    b.writeln('  %y$bit = and i32 %x$bit, 1');
+    b.writeln('  %z$bit = shl i32 %y$bit, $bit');
+    b.writeln('  %f$bit = or i32 $acc, %z$bit');
+    acc = '%f$bit';
+  }
+  b.writeln('  ret i32 $acc');
+  b.writeln('}');
+  return '$b';
+}
+
+/// raya_convert_<from>_<to>(src, dst, n): element-wise type conversion, like a tensor's .to(dtype).
+/// int -> int wraps (two's complement), float -> int saturates (NaN -> 0), int/float -> float rounds to nearest.
+const convertTypes = <(String, String, bool, bool)>[
+  // name, LLVM type, is float, is signed
+  ('i8', 'i8', false, true), ('u8', 'i8', false, false), ('i16', 'i16', false, true), ('u16', 'i16', false, false),
+  ('i32', 'i32', false, true), ('i64', 'i64', false, true), ('f16', 'half', true, true), ('bf16', 'bfloat', true, true),
+  ('f32', 'float', true, true), ('f64', 'double', true, true),
+];
+int _bits(String t) => switch (t) { 'i8' => 8, 'i16' || 'half' || 'bfloat' => 16, 'i32' || 'float' => 32, _ => 64 };
+
+String converts() {
+  final b = StringBuffer();
+  final declared = <String>{};
+  for (final (fn, ft, ff, fs) in convertTypes) {
+    for (final (tn, tt, tf, ts) in convertTypes) {
+      if (fn == tn) continue;
+      final body = <String>[];
+      if (!ff && !tf) {
+        final fb = _bits(ft), tb = _bits(tt);
+        body.add(fb == tb ? '%y = add $tt %x, 0' : fb > tb ? '%y = trunc $ft %x to $tt' : '%y = ${fs ? 'sext' : 'zext'} $ft %x to $tt');
+      } else if (!ff && tf) {
+        body.add('%y = ${fs ? 'sitofp' : 'uitofp'} $ft %x to $tt');
+      } else if (ff && !tf) {
+        final name = 'llvm.${ts ? 'fptosi' : 'fptoui'}.sat.$tt.${ft == 'half' ? 'f16' : ft == 'bfloat' ? 'bf16' : ft == 'float' ? 'f32' : 'f64'}';
+        final fixed = name.replaceAll('.sat.i', '.sat.i');
+        if (declared.add(fixed)) b.writeln('declare $tt @$fixed($ft)');
+        body.add('%y = call $tt @$fixed($ft %x)');
+      } else if (_bits(ft) == _bits(tt)) {
+        body..add('%w = fpext $ft %x to float')..add('%y = fptrunc float %w to $tt'); // half <-> bfloat
+      } else {
+        body.add(_bits(ft) > _bits(tt) ? '%y = fptrunc $ft %x to $tt' : '%y = fpext $ft %x to $tt');
+      }
+      b
+        ..writeln('define void @raya_convert_${fn}_$tn(ptr noalias %src, ptr noalias %dst, i64 %n) #1 {')
+        ..writeln('entry:')
+        ..writeln('  %any = icmp sgt i64 %n, 0')
+        ..writeln('  br i1 %any, label %loop, label %done')
+        ..writeln('loop:')
+        ..writeln('  %i = phi i64 [ 0, %entry ], [ %i1, %loop ]')
+        ..writeln('  %p = getelementptr $ft, ptr %src, i64 %i')
+        ..writeln('  %q = getelementptr $tt, ptr %dst, i64 %i')
+        ..writeln('  %x = load $ft, ptr %p');
+      for (final l in body) {
+        b.writeln('  $l');
+      }
+      b
+        ..writeln('  store $tt %y, ptr %q')
+        ..writeln('  %i1 = add i64 %i, 1')
+        ..writeln('  %more = icmp slt i64 %i1, %n')
+        ..writeln('  br i1 %more, label %loop, label %done')
+        ..writeln('done:')
+        ..writeln('  ret void')
+        ..writeln('}');
+    }
+  }
+  return '$b';
+}
+
+String generate() {
+  final out = StringBuffer()
+    ..writeln('; Generated by matrix_gen.ray (Raya). Do not edit: change the generator.')
+    ..writeln()
+    ..writeln('declare ptr @malloc(i64)')
+    ..writeln('declare void @free(ptr)')
+    ..writeln('declare ptr @getenv(ptr)')
+    ..writeln('declare i32 @sysctlbyname(ptr, ptr, ptr, ptr, i64)')
+    ..writeln('declare i64 @llvm.vscale.i64()')
+    ..writeln('declare i32 @llvm.ctpop.i32(i32)')
+    ..writeln('declare i32 @pthread_create(ptr, ptr, ptr, ptr)')
+    ..writeln('declare i32 @pthread_join(ptr, ptr)')
+    ..writeln('declare i32 @atoi(ptr)')
+    ..writeln('declare i32 @snprintf(ptr, i64, ptr, ...)')
+    ..writeln('%job = type { ptr, ptr, ptr, ptr, i64, i64, i64, i64, i64, i64, i64, ptr, i64, i64, i64, i64, i64 }')
+    ..writeln(threadsFn)
+    ..writeln('declare void @llvm.aarch64.sme.zero(i32 immarg)')
+    ..writeln()
+    // The streaming vector length (the matrix unit's), read inside streaming mode.
+    ..writeln('define internal i64 @streaming_vscale() #2 {')
+    ..writeln('entry:')
+    ..writeln('  %v = call i64 @llvm.vscale.i64()')
+    ..writeln('  ret i64 %v')
+    ..writeln('}')
+    ..writeln(modesFn());
+  final declared = <String>{};
+  for (var i = 0; i < specs.length; i++) {
+    final s = specs[i];
+    if (declared.add(s.mopa)) {
+      out.writeln('declare void @llvm.aarch64.sme.${s.mopa}(i32 immarg, ${s.pred}, ${s.pred}, ${s.vec}, ${s.vec})');
+    }
+    final st = '${s.store}.horiz';
+    if (declared.add(st)) {
+      out.writeln('declare void @llvm.aarch64.sme.$st.p0(${s.accPred}, ptr, i32 immarg, i32)');
+    }
+    final wl = 'whilelt${s.tileRows}';
+    if (declared.add(wl)) {
+      out.writeln('declare ${s.accPred} @llvm.aarch64.sve.whilelt.nxv${s.tileRows}i1.i64(i64, i64)');
+    }
+    out
+      ..writeln()
+      ..write(packFn(s, true))
+      ..write(packFn(s, false))
+      ..write(smeKernel(s))
+      ..write(worker(s))
+      ..write(portable(s))
+      ..write(entry(s, i));
+  }
+  out
+    ..writeln('attributes #0 = { nounwind vscale_range(1,16) $smeAttrs }')
+    ..writeln('attributes #1 = { nounwind $plainAttrs }')
+    ..writeln('attributes #2 = { nounwind vscale_range(1,16) "aarch64_pstate_sm_body" "target-cpu"="apple-m1" '
+        '"target-features"="+neon,+sme" }')
+    ..write(compat())
+    ..write(converts());
+  return '$out';
+}
+
+Future<void> main(List<String> args) async {
+  if (args.contains('--ir')) {
+    stdout.write(generate());
+    return;
+  }
+  // Run from the SDK root: IR -> assembly with the SDK's clang, written next to raya_matrix.cc.
+  final tmp = Directory.systemTemp.createTempSync('raya_matrix_');
+  final ll = File('${tmp.path}/raya_matrix_kernels.ll')..writeAsStringSync(generate());
+  final asmFile = '${tmp.path}/out.s';
+  final r = await Process.run('buildtools/mac-arm64/clang/bin/clang',
+      ['-S', '-O3', '-target', 'arm64-apple-macos14', ll.path, '-o', asmFile]);
+  if (r.exitCode != 0) {
+    stderr.write(r.stderr);
+    exitCode = 1;
+    return;
+  }
+  // The build version comes from the target being built (macOS or iOS), not from this file.
+  final body = File(asmFile).readAsLinesSync().where((l) => !l.trimLeft().startsWith('.build_version')).join('\n');
+  File('runtime/vm/raya_matrix_kernels_apple_arm64.S').writeAsStringSync(
+      '// Generated by tools/raya_matrix_gen/matrix_gen.ray (Raya). Do not edit: change the generator and rerun it.\n'
+      '#if defined(__APPLE__) && defined(__aarch64__)\n'
+      // The build assembles for a baseline arm64 CPU; these kernels only run when raya_matrix_modes() saw the unit.
+      '${['sve', 'sme', 'sme2', 'sme-i16i64', 'sme-f64f64', 'sme-f16f16', 'sme-b16b16', 'bf16', 'fp16', 'i8mm'].map((e) => '.arch_extension $e').join('\n')}\n'
+      '$body\n#endif\n');
+  tmp.deleteSync(recursive: true);
+  stdout.writeln('wrote runtime/vm/raya_matrix_kernels_apple_arm64.S (${specs.length} modes)');
+}
