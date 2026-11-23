@@ -392,6 +392,8 @@ main() {
       "raya_matmul_s16s16_i32",
       "raya_matmul_s16s16_i64",
       "raya_matmul_s16u16_i64",
+      "raya_matmul_s32s32_i64",
+      "raya_matmul_s64s64_i64",
       "raya_matmul_s8s8_i32",
       "raya_matmul_s8u8_i32",
       "raya_matmul_u16s16_i64",

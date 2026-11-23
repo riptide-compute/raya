@@ -35862,6 +35862,2051 @@ LBB147_13:                              ; %loop
 LBB147_14:                              ; %done
 	ret
                                         ; -- End function
+	.globl	_raya_matmul_s32s32_i64         ; -- Begin function raya_matmul_s32s32_i64
+	.p2align	2
+_raya_matmul_s32s32_i64:                ; @raya_matmul_s32s32_i64
+; %bb.0:                                ; %entry
+	sub	sp, sp, #144
+	stp	x28, x27, [sp, #48]             ; 16-byte Folded Spill
+	stp	x26, x25, [sp, #64]             ; 16-byte Folded Spill
+	stp	x24, x23, [sp, #80]             ; 16-byte Folded Spill
+	stp	x22, x21, [sp, #96]             ; 16-byte Folded Spill
+	stp	x20, x19, [sp, #112]            ; 16-byte Folded Spill
+	stp	x29, x30, [sp, #128]            ; 16-byte Folded Spill
+	mov	x23, x5
+	mov	x24, x4
+	mov	x25, x3
+	stp	x2, x1, [sp, #8]                ; 16-byte Folded Spill
+	mov	x20, x0
+	mul	x22, x5, x3
+	mul	x21, x5, x4
+	lsl	x27, x22, #1
+	mul	x8, x4, x3
+	lsl	x28, x21, #1
+	stp	x8, x6, [sp, #32]               ; 16-byte Folded Spill
+	lsl	x19, x8, #3
+	mov	x0, x2
+	mov	x1, x19
+	bl	_bzero
+	mov	x0, x19
+	bl	_malloc
+	mov	x19, x0
+	mov	x0, x27
+	bl	_malloc
+	str	x0, [sp, #24]                   ; 8-byte Spill
+	cmp	x22, #1
+	b.lt	LBB148_14
+; %bb.1:                                ; %iter.check
+	cmp	x22, #4
+	b.hs	LBB148_3
+; %bb.2:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_12
+LBB148_3:                               ; %vector.main.loop.iter.check
+	cmp	x22, #32
+	b.hs	LBB148_5
+; %bb.4:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_9
+LBB148_5:                               ; %vector.ph
+	and	x9, x22, #0x1c
+	and	x8, x22, #0x7fffffffffffffe0
+	add	x10, x20, #64
+	ldr	x11, [sp, #24]                  ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x22, #0x7fffffffffffffe0
+LBB148_6:                               ; %vector.body
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-64]
+	ldp	q3, q2, [x10, #-32]
+	ldp	q5, q4, [x10]
+	ldp	q7, q6, [x10, #32]
+	uzp1.8h	v0, v1, v0
+	uzp1.8h	v1, v3, v2
+	uzp1.8h	v2, v5, v4
+	uzp1.8h	v3, v7, v6
+	stp	q0, q1, [x11, #-32]
+	stp	q2, q3, [x11], #64
+	add	x10, x10, #128
+	subs	x12, x12, #32
+	b.ne	LBB148_6
+; %bb.7:                                ; %middle.block
+	cmp	x22, x8
+	b.eq	LBB148_14
+; %bb.8:                                ; %vec.epilog.iter.check
+	cbz	x9, LBB148_12
+LBB148_9:                               ; %vec.epilog.ph
+	mov	x11, x8
+	and	x8, x22, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp, #24]                  ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	add	x11, x20, x11, lsl #2
+LBB148_10:                              ; %vec.epilog.vector.body
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	q0, [x11], #16
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB148_10
+; %bb.11:                               ; %vec.epilog.middle.block
+	cmp	x22, x8
+	b.eq	LBB148_14
+LBB148_12:                              ; %loop.i.preheader
+	sub	x9, x22, x8
+	ldr	x10, [sp, #24]                  ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	add	x8, x20, x8, lsl #2
+LBB148_13:                              ; %loop.i
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	w11, [x8], #4
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB148_13
+LBB148_14:                              ; %split_s32s32_i64.exit
+	mov	x0, x28
+	bl	_malloc
+	mov	x26, x0
+	cmp	x21, #1
+	b.lt	LBB148_28
+; %bb.15:                               ; %iter.check105
+	cmp	x21, #4
+	b.hs	LBB148_17
+; %bb.16:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_26
+LBB148_17:                              ; %vector.main.loop.iter.check90
+	cmp	x21, #32
+	b.hs	LBB148_19
+; %bb.18:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_23
+LBB148_19:                              ; %vector.ph92
+	and	x9, x21, #0x1c
+	and	x8, x21, #0x7fffffffffffffe0
+	ldr	x10, [sp, #16]                  ; 8-byte Reload
+	add	x10, x10, #64
+	add	x11, x26, #32
+	and	x12, x21, #0x7fffffffffffffe0
+LBB148_20:                              ; %vector.body95
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-64]
+	ldp	q3, q2, [x10, #-32]
+	ldp	q5, q4, [x10]
+	ldp	q7, q6, [x10, #32]
+	uzp1.8h	v0, v1, v0
+	uzp1.8h	v1, v3, v2
+	uzp1.8h	v2, v5, v4
+	uzp1.8h	v3, v7, v6
+	stp	q0, q1, [x11, #-32]
+	stp	q2, q3, [x11], #64
+	add	x10, x10, #128
+	subs	x12, x12, #32
+	b.ne	LBB148_20
+; %bb.21:                               ; %middle.block102
+	cmp	x21, x8
+	b.eq	LBB148_28
+; %bb.22:                               ; %vec.epilog.iter.check107
+	cbz	x9, LBB148_26
+LBB148_23:                              ; %vec.epilog.ph109
+	mov	x11, x8
+	and	x8, x21, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	add	x10, x26, x11, lsl #1
+	ldr	x12, [sp, #16]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #2
+LBB148_24:                              ; %vec.epilog.vector.body112
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	q0, [x11], #16
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB148_24
+; %bb.25:                               ; %vec.epilog.middle.block116
+	cmp	x21, x8
+	b.eq	LBB148_28
+LBB148_26:                              ; %loop.i3.preheader
+	sub	x9, x21, x8
+	add	x10, x26, x8, lsl #1
+	ldr	x11, [sp, #16]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #2
+LBB148_27:                              ; %loop.i3
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	w11, [x8], #4
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB148_27
+LBB148_28:                              ; %split_s32s32_i64.exit11
+	mov	x0, x27
+	bl	_malloc
+	mov	x27, x0
+	cmp	x22, #1
+	b.lt	LBB148_42
+; %bb.29:                               ; %iter.check135
+	cmp	x22, #4
+	b.hs	LBB148_31
+; %bb.30:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_40
+LBB148_31:                              ; %vector.main.loop.iter.check120
+	cmp	x22, #32
+	b.hs	LBB148_33
+; %bb.32:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_37
+LBB148_33:                              ; %vector.ph122
+	and	x9, x22, #0x1c
+	and	x8, x22, #0x7fffffffffffffe0
+	add	x10, x20, #64
+	add	x11, x27, #32
+	and	x12, x22, #0x7fffffffffffffe0
+LBB148_34:                              ; %vector.body125
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-64]
+	ldp	q3, q2, [x10, #-32]
+	ldp	q5, q4, [x10]
+	ldp	q7, q6, [x10, #32]
+	uzp2.8h	v0, v1, v0
+	uzp2.8h	v1, v3, v2
+	uzp2.8h	v2, v5, v4
+	uzp2.8h	v3, v7, v6
+	stp	q0, q1, [x11, #-32]
+	stp	q2, q3, [x11], #64
+	add	x10, x10, #128
+	subs	x12, x12, #32
+	b.ne	LBB148_34
+; %bb.35:                               ; %middle.block132
+	cmp	x22, x8
+	b.eq	LBB148_42
+; %bb.36:                               ; %vec.epilog.iter.check137
+	cbz	x9, LBB148_40
+LBB148_37:                              ; %vec.epilog.ph139
+	mov	x11, x8
+	and	x8, x22, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	add	x10, x27, x11, lsl #1
+	add	x11, x20, x11, lsl #2
+LBB148_38:                              ; %vec.epilog.vector.body142
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	q0, [x11], #16
+	shrn.4h	v0, v0, #16
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB148_38
+; %bb.39:                               ; %vec.epilog.middle.block146
+	cmp	x22, x8
+	b.eq	LBB148_42
+LBB148_40:                              ; %loop.i14.preheader
+	sub	x9, x22, x8
+	add	x10, x27, x8, lsl #1
+	add	x8, x20, x8, lsl #2
+LBB148_41:                              ; %loop.i14
+                                        ; =>This Inner Loop Header: Depth=1
+	ldrh	w11, [x8, #2]
+	strh	w11, [x10], #2
+	add	x8, x8, #4
+	subs	x9, x9, #1
+	b.ne	LBB148_41
+LBB148_42:                              ; %split_s32s32_i64.exit22
+	mov	x0, x28
+	bl	_malloc
+	mov	x28, x0
+	cmp	x21, #1
+	ldr	x22, [sp, #8]                   ; 8-byte Reload
+	ldr	x20, [sp, #40]                  ; 8-byte Reload
+	b.lt	LBB148_56
+; %bb.43:                               ; %iter.check165
+	cmp	x21, #4
+	b.hs	LBB148_45
+; %bb.44:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_54
+LBB148_45:                              ; %vector.main.loop.iter.check150
+	cmp	x21, #32
+	b.hs	LBB148_47
+; %bb.46:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_51
+LBB148_47:                              ; %vector.ph152
+	and	x9, x21, #0x1c
+	and	x8, x21, #0x7fffffffffffffe0
+	ldr	x10, [sp, #16]                  ; 8-byte Reload
+	add	x10, x10, #64
+	add	x11, x28, #32
+	and	x12, x21, #0x7fffffffffffffe0
+LBB148_48:                              ; %vector.body155
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-64]
+	ldp	q3, q2, [x10, #-32]
+	ldp	q5, q4, [x10]
+	ldp	q7, q6, [x10, #32]
+	uzp2.8h	v0, v1, v0
+	uzp2.8h	v1, v3, v2
+	uzp2.8h	v2, v5, v4
+	uzp2.8h	v3, v7, v6
+	stp	q0, q1, [x11, #-32]
+	stp	q2, q3, [x11], #64
+	add	x10, x10, #128
+	subs	x12, x12, #32
+	b.ne	LBB148_48
+; %bb.49:                               ; %middle.block162
+	cmp	x21, x8
+	b.eq	LBB148_56
+; %bb.50:                               ; %vec.epilog.iter.check167
+	cbz	x9, LBB148_54
+LBB148_51:                              ; %vec.epilog.ph169
+	mov	x11, x8
+	and	x8, x21, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	add	x10, x28, x11, lsl #1
+	ldr	x12, [sp, #16]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #2
+LBB148_52:                              ; %vec.epilog.vector.body172
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	q0, [x11], #16
+	shrn.4h	v0, v0, #16
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB148_52
+; %bb.53:                               ; %vec.epilog.middle.block176
+	cmp	x21, x8
+	b.eq	LBB148_56
+LBB148_54:                              ; %loop.i25.preheader
+	sub	x9, x21, x8
+	add	x10, x28, x8, lsl #1
+	ldr	x11, [sp, #16]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #2
+LBB148_55:                              ; %loop.i25
+                                        ; =>This Inner Loop Header: Depth=1
+	ldrh	w11, [x8, #2]
+	strh	w11, [x10], #2
+	add	x8, x8, #4
+	subs	x9, x9, #1
+	b.ne	LBB148_55
+LBB148_56:                              ; %split_s32s32_i64.exit34
+	ldr	x21, [sp, #24]                  ; 8-byte Reload
+	mov	x0, x21
+	mov	x1, x26
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	mov	x6, x20
+	bl	_raya_matmul_u16u16_i64
+	ldr	x8, [sp, #32]                   ; 8-byte Reload
+	cmp	x8, #1
+	b.lt	LBB148_59
+; %bb.57:                               ; %loop.i36.preheader
+	mul	x20, x25, x24
+	cmp	x20, #8
+	b.hs	LBB148_60
+; %bb.58:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_63
+LBB148_59:                              ; %accumulate_shifted.exit66.thread
+	mov	x0, x21
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	mov	x6, x20
+	bl	_raya_matmul_u16s16_i64
+	mov	x0, x27
+	mov	x1, x26
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	mov	x6, x20
+	bl	_raya_matmul_s16u16_i64
+	mov	x0, x27
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	mov	x6, x20
+	bl	_raya_matmul_s16s16_i64
+	b	LBB148_86
+LBB148_60:                              ; %vector.ph180
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x22, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB148_61:                              ; %vector.body183
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB148_61
+; %bb.62:                               ; %middle.block194
+	cmp	x20, x8
+	b.eq	LBB148_65
+LBB148_63:                              ; %loop.i36.preheader255
+	ldr	x9, [sp, #32]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x22, x10
+LBB148_64:                              ; %loop.i36
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x12, x11
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB148_64
+LBB148_65:                              ; %accumulate_shifted.exit
+	mov	x0, x21
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	ldr	x6, [sp, #40]                   ; 8-byte Reload
+	bl	_raya_matmul_u16s16_i64
+	cmp	x20, #8
+	b.hs	LBB148_67
+; %bb.66:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_70
+LBB148_67:                              ; %vector.ph199
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x22, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB148_68:                              ; %vector.body202
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #16
+	shl.2d	v5, v5, #16
+	shl.2d	v6, v6, #16
+	shl.2d	v7, v7, #16
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB148_68
+; %bb.69:                               ; %middle.block213
+	cmp	x20, x8
+	b.eq	LBB148_72
+LBB148_70:                              ; %loop.i44.preheader
+	ldr	x9, [sp, #32]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x22, x10
+LBB148_71:                              ; %loop.i44
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #16
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB148_71
+LBB148_72:                              ; %accumulate_shifted.exit54
+	mov	x0, x27
+	mov	x1, x26
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	ldr	x6, [sp, #40]                   ; 8-byte Reload
+	bl	_raya_matmul_s16u16_i64
+	cmp	x20, #8
+	b.hs	LBB148_74
+; %bb.73:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_77
+LBB148_74:                              ; %vector.ph218
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x22, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB148_75:                              ; %vector.body221
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #16
+	shl.2d	v5, v5, #16
+	shl.2d	v6, v6, #16
+	shl.2d	v7, v7, #16
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB148_75
+; %bb.76:                               ; %middle.block232
+	cmp	x20, x8
+	b.eq	LBB148_79
+LBB148_77:                              ; %loop.i56.preheader
+	ldr	x9, [sp, #32]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x22, x10
+LBB148_78:                              ; %loop.i56
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #16
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB148_78
+LBB148_79:                              ; %accumulate_shifted.exit66
+	mov	x0, x27
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x25
+	mov	x4, x24
+	mov	x5, x23
+	ldr	x6, [sp, #40]                   ; 8-byte Reload
+	bl	_raya_matmul_s16s16_i64
+	cmp	x20, #8
+	b.hs	LBB148_81
+; %bb.80:
+	mov	x8, #0                          ; =0x0
+	b	LBB148_84
+LBB148_81:                              ; %vector.ph237
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x22, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB148_82:                              ; %vector.body240
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #32
+	shl.2d	v5, v5, #32
+	shl.2d	v6, v6, #32
+	shl.2d	v7, v7, #32
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB148_82
+; %bb.83:                               ; %middle.block251
+	cmp	x20, x8
+	b.eq	LBB148_86
+LBB148_84:                              ; %loop.i68.preheader
+	sub	x9, x20, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x22, x10
+LBB148_85:                              ; %loop.i68
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #32
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB148_85
+LBB148_86:                              ; %accumulate_shifted.exit78
+	mov	x0, x21
+	bl	_free
+	mov	x0, x26
+	bl	_free
+	mov	x0, x27
+	bl	_free
+	mov	x0, x28
+	bl	_free
+	mov	x0, x19
+	ldp	x29, x30, [sp, #128]            ; 16-byte Folded Reload
+	ldp	x20, x19, [sp, #112]            ; 16-byte Folded Reload
+	ldp	x22, x21, [sp, #96]             ; 16-byte Folded Reload
+	ldp	x24, x23, [sp, #80]             ; 16-byte Folded Reload
+	ldp	x26, x25, [sp, #64]             ; 16-byte Folded Reload
+	ldp	x28, x27, [sp, #48]             ; 16-byte Folded Reload
+	add	sp, sp, #144
+	b	_free
+                                        ; -- End function
+	.globl	_raya_matmul_s64s64_i64         ; -- Begin function raya_matmul_s64s64_i64
+	.p2align	2
+_raya_matmul_s64s64_i64:                ; @raya_matmul_s64s64_i64
+; %bb.0:                                ; %entry
+	sub	sp, sp, #176
+	stp	x28, x27, [sp, #80]             ; 16-byte Folded Spill
+	stp	x26, x25, [sp, #96]             ; 16-byte Folded Spill
+	stp	x24, x23, [sp, #112]            ; 16-byte Folded Spill
+	stp	x22, x21, [sp, #128]            ; 16-byte Folded Spill
+	stp	x20, x19, [sp, #144]            ; 16-byte Folded Spill
+	stp	x29, x30, [sp, #160]            ; 16-byte Folded Spill
+	mov	x21, x6
+	mov	x22, x5
+	mov	x23, x4
+	mov	x24, x3
+	mov	x25, x2
+	stp	x0, x1, [sp, #24]               ; 16-byte Folded Spill
+	mul	x28, x5, x3
+	mul	x20, x5, x4
+	lsl	x27, x28, #1
+	mul	x8, x4, x3
+	lsl	x26, x20, #1
+	str	x8, [sp, #72]                   ; 8-byte Spill
+	lsl	x19, x8, #3
+	mov	x0, x2
+	mov	x1, x19
+	bl	_bzero
+	mov	x0, x19
+	bl	_malloc
+	mov	x19, x0
+	mov	x0, x27
+	bl	_malloc
+	str	x0, [sp]                        ; 8-byte Spill
+	cmp	x28, #1
+	b.lt	LBB149_14
+; %bb.1:                                ; %iter.check
+	cmp	x28, #4
+	b.hs	LBB149_3
+; %bb.2:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_12
+LBB149_3:                               ; %vector.main.loop.iter.check
+	cmp	x28, #32
+	b.hs	LBB149_5
+; %bb.4:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_9
+LBB149_5:                               ; %vector.ph
+	and	x9, x28, #0x1c
+	and	x8, x28, #0x7fffffffffffffe0
+	ldr	x10, [sp, #24]                  ; 8-byte Reload
+	add	x10, x10, #128
+	ldr	x11, [sp]                       ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x28, #0x7fffffffffffffe0
+LBB149_6:                               ; %vector.body
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp1.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp1.4s	v0, v1, v0
+	uzp1.8h	v0, v0, v2
+	uzp1.4s	v1, v7, v6
+	uzp1.4s	v2, v5, v4
+	uzp1.8h	v1, v2, v1
+	uzp1.4s	v2, v19, v18
+	uzp1.4s	v4, v17, v16
+	uzp1.8h	v2, v4, v2
+	uzp1.4s	v3, v22, v3
+	uzp1.4s	v4, v21, v20
+	uzp1.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_6
+; %bb.7:                                ; %middle.block
+	cmp	x28, x8
+	b.eq	LBB149_14
+; %bb.8:                                ; %vec.epilog.iter.check
+	cbz	x9, LBB149_12
+LBB149_9:                               ; %vec.epilog.ph
+	mov	x11, x8
+	and	x8, x28, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp]                       ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	ldr	x12, [sp, #24]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_10:                              ; %vec.epilog.vector.body
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x11], #32
+	uzp1.4s	v0, v1, v0
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_10
+; %bb.11:                               ; %vec.epilog.middle.block
+	cmp	x28, x8
+	b.eq	LBB149_14
+LBB149_12:                              ; %loop.i.preheader
+	sub	x9, x28, x8
+	ldr	x10, [sp]                       ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	ldr	x11, [sp, #24]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_13:                              ; %loop.i
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x8], #8
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB149_13
+LBB149_14:                              ; %split_s64s64_i64.exit
+	mov	x0, x26
+	bl	_malloc
+	str	x0, [sp, #8]                    ; 8-byte Spill
+	cmp	x20, #1
+	b.lt	LBB149_28
+; %bb.15:                               ; %iter.check218
+	cmp	x20, #4
+	b.hs	LBB149_17
+; %bb.16:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_26
+LBB149_17:                              ; %vector.main.loop.iter.check203
+	cmp	x20, #32
+	b.hs	LBB149_19
+; %bb.18:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_23
+LBB149_19:                              ; %vector.ph205
+	and	x9, x20, #0x1c
+	and	x8, x20, #0x7fffffffffffffe0
+	ldr	x10, [sp, #32]                  ; 8-byte Reload
+	add	x10, x10, #128
+	ldr	x11, [sp, #8]                   ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x20, #0x7fffffffffffffe0
+LBB149_20:                              ; %vector.body208
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp1.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp1.4s	v0, v1, v0
+	uzp1.8h	v0, v0, v2
+	uzp1.4s	v1, v7, v6
+	uzp1.4s	v2, v5, v4
+	uzp1.8h	v1, v2, v1
+	uzp1.4s	v2, v19, v18
+	uzp1.4s	v4, v17, v16
+	uzp1.8h	v2, v4, v2
+	uzp1.4s	v3, v22, v3
+	uzp1.4s	v4, v21, v20
+	uzp1.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_20
+; %bb.21:                               ; %middle.block215
+	cmp	x20, x8
+	b.eq	LBB149_28
+; %bb.22:                               ; %vec.epilog.iter.check220
+	cbz	x9, LBB149_26
+LBB149_23:                              ; %vec.epilog.ph222
+	mov	x11, x8
+	and	x8, x20, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp, #8]                   ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	ldr	x12, [sp, #32]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_24:                              ; %vec.epilog.vector.body225
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x11], #32
+	uzp1.4s	v0, v1, v0
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_24
+; %bb.25:                               ; %vec.epilog.middle.block229
+	cmp	x20, x8
+	b.eq	LBB149_28
+LBB149_26:                              ; %loop.i2.preheader
+	sub	x9, x20, x8
+	ldr	x10, [sp, #8]                   ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	ldr	x11, [sp, #32]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_27:                              ; %loop.i2
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x8], #8
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB149_27
+LBB149_28:                              ; %split_s64s64_i64.exit10
+	mov	x0, x27
+	bl	_malloc
+	str	x0, [sp, #64]                   ; 8-byte Spill
+	cmp	x28, #1
+	b.lt	LBB149_42
+; %bb.29:                               ; %iter.check248
+	cmp	x28, #4
+	b.hs	LBB149_31
+; %bb.30:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_40
+LBB149_31:                              ; %vector.main.loop.iter.check233
+	cmp	x28, #32
+	b.hs	LBB149_33
+; %bb.32:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_37
+LBB149_33:                              ; %vector.ph235
+	and	x9, x28, #0x1c
+	and	x8, x28, #0x7fffffffffffffe0
+	ldr	x10, [sp, #24]                  ; 8-byte Reload
+	add	x10, x10, #128
+	ldr	x11, [sp, #64]                  ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x28, #0x7fffffffffffffe0
+LBB149_34:                              ; %vector.body238
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q2, [x10, #-128]
+	ldp	q3, q4, [x10, #-96]
+	ldp	q5, q6, [x10, #-64]
+	ldp	q7, q16, [x10, #-32]
+	ldp	q17, q18, [x10]
+	ldp	q19, q20, [x10, #32]
+	ldp	q0, q21, [x10, #64]
+	xtn.2s	v4, v4
+	ushr.2s	v4, v4, #16
+	xtn.2s	v3, v3
+	ushr.2s	v3, v3, #16
+	mov.d	v3[1], v4[0]
+	xtn.2s	v2, v2
+	ushr.2s	v2, v2, #16
+	xtn.2s	v1, v1
+	ushr.2s	v1, v1, #16
+	mov.d	v1[1], v2[0]
+	ldp	q2, q4, [x10, #96]
+	uzp1.8h	v1, v1, v3
+	xtn.2s	v3, v16
+	ushr.2s	v3, v3, #16
+	xtn.2s	v7, v7
+	ushr.2s	v7, v7, #16
+	mov.d	v7[1], v3[0]
+	xtn.2s	v3, v6
+	ushr.2s	v3, v3, #16
+	xtn.2s	v5, v5
+	ushr.2s	v5, v5, #16
+	mov.d	v5[1], v3[0]
+	uzp1.8h	v3, v5, v7
+	xtn.2s	v5, v20
+	ushr.2s	v5, v5, #16
+	xtn.2s	v6, v19
+	ushr.2s	v6, v6, #16
+	mov.d	v6[1], v5[0]
+	xtn.2s	v5, v18
+	ushr.2s	v5, v5, #16
+	xtn.2s	v7, v17
+	ushr.2s	v7, v7, #16
+	mov.d	v7[1], v5[0]
+	uzp1.8h	v5, v7, v6
+	xtn.2s	v4, v4
+	ushr.2s	v4, v4, #16
+	xtn.2s	v2, v2
+	ushr.2s	v2, v2, #16
+	mov.d	v2[1], v4[0]
+	xtn.2s	v4, v21
+	ushr.2s	v4, v4, #16
+	xtn.2s	v0, v0
+	ushr.2s	v0, v0, #16
+	mov.d	v0[1], v4[0]
+	stp	q1, q3, [x11, #-32]
+	uzp1.8h	v0, v0, v2
+	stp	q5, q0, [x11], #64
+	add	x10, x10, #256
+	subs	x12, x12, #32
+	b.ne	LBB149_34
+; %bb.35:                               ; %middle.block245
+	cmp	x28, x8
+	b.eq	LBB149_42
+; %bb.36:                               ; %vec.epilog.iter.check250
+	cbz	x9, LBB149_40
+LBB149_37:                              ; %vec.epilog.ph252
+	mov	x11, x8
+	and	x8, x28, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp, #64]                  ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	ldr	x12, [sp, #24]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_38:                              ; %vec.epilog.vector.body255
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x11], #32
+	xtn.2s	v1, v1
+	ushr.2s	v1, v1, #16
+	xtn.2s	v0, v0
+	ushr.2s	v0, v0, #16
+	uzp1.4h	v0, v0, v1
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_38
+; %bb.39:                               ; %vec.epilog.middle.block259
+	cmp	x28, x8
+	b.eq	LBB149_42
+LBB149_40:                              ; %loop.i12.preheader
+	sub	x9, x28, x8
+	ldr	x10, [sp, #64]                  ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	ldr	x11, [sp, #24]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_41:                              ; %loop.i12
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x8], #8
+	lsr	x11, x11, #16
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB149_41
+LBB149_42:                              ; %split_s64s64_i64.exit20
+	mov	x0, x26
+	bl	_malloc
+	str	x0, [sp, #56]                   ; 8-byte Spill
+	cmp	x20, #1
+	b.lt	LBB149_56
+; %bb.43:                               ; %iter.check278
+	cmp	x20, #4
+	b.hs	LBB149_45
+; %bb.44:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_54
+LBB149_45:                              ; %vector.main.loop.iter.check263
+	cmp	x20, #32
+	b.hs	LBB149_47
+; %bb.46:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_51
+LBB149_47:                              ; %vector.ph265
+	and	x9, x20, #0x1c
+	and	x8, x20, #0x7fffffffffffffe0
+	ldr	x10, [sp, #32]                  ; 8-byte Reload
+	add	x10, x10, #128
+	ldr	x11, [sp, #56]                  ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x20, #0x7fffffffffffffe0
+LBB149_48:                              ; %vector.body268
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q2, [x10, #-128]
+	ldp	q3, q4, [x10, #-96]
+	ldp	q5, q6, [x10, #-64]
+	ldp	q7, q16, [x10, #-32]
+	ldp	q17, q18, [x10]
+	ldp	q19, q20, [x10, #32]
+	ldp	q0, q21, [x10, #64]
+	xtn.2s	v4, v4
+	ushr.2s	v4, v4, #16
+	xtn.2s	v3, v3
+	ushr.2s	v3, v3, #16
+	mov.d	v3[1], v4[0]
+	xtn.2s	v2, v2
+	ushr.2s	v2, v2, #16
+	xtn.2s	v1, v1
+	ushr.2s	v1, v1, #16
+	mov.d	v1[1], v2[0]
+	ldp	q2, q4, [x10, #96]
+	uzp1.8h	v1, v1, v3
+	xtn.2s	v3, v16
+	ushr.2s	v3, v3, #16
+	xtn.2s	v7, v7
+	ushr.2s	v7, v7, #16
+	mov.d	v7[1], v3[0]
+	xtn.2s	v3, v6
+	ushr.2s	v3, v3, #16
+	xtn.2s	v5, v5
+	ushr.2s	v5, v5, #16
+	mov.d	v5[1], v3[0]
+	uzp1.8h	v3, v5, v7
+	xtn.2s	v5, v20
+	ushr.2s	v5, v5, #16
+	xtn.2s	v6, v19
+	ushr.2s	v6, v6, #16
+	mov.d	v6[1], v5[0]
+	xtn.2s	v5, v18
+	ushr.2s	v5, v5, #16
+	xtn.2s	v7, v17
+	ushr.2s	v7, v7, #16
+	mov.d	v7[1], v5[0]
+	uzp1.8h	v5, v7, v6
+	xtn.2s	v4, v4
+	ushr.2s	v4, v4, #16
+	xtn.2s	v2, v2
+	ushr.2s	v2, v2, #16
+	mov.d	v2[1], v4[0]
+	xtn.2s	v4, v21
+	ushr.2s	v4, v4, #16
+	xtn.2s	v0, v0
+	ushr.2s	v0, v0, #16
+	mov.d	v0[1], v4[0]
+	stp	q1, q3, [x11, #-32]
+	uzp1.8h	v0, v0, v2
+	stp	q5, q0, [x11], #64
+	add	x10, x10, #256
+	subs	x12, x12, #32
+	b.ne	LBB149_48
+; %bb.49:                               ; %middle.block275
+	cmp	x20, x8
+	b.eq	LBB149_56
+; %bb.50:                               ; %vec.epilog.iter.check280
+	cbz	x9, LBB149_54
+LBB149_51:                              ; %vec.epilog.ph282
+	mov	x11, x8
+	and	x8, x20, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp, #56]                  ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	ldr	x12, [sp, #32]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_52:                              ; %vec.epilog.vector.body285
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x11], #32
+	xtn.2s	v1, v1
+	ushr.2s	v1, v1, #16
+	xtn.2s	v0, v0
+	ushr.2s	v0, v0, #16
+	uzp1.4h	v0, v0, v1
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_52
+; %bb.53:                               ; %vec.epilog.middle.block289
+	cmp	x20, x8
+	b.eq	LBB149_56
+LBB149_54:                              ; %loop.i22.preheader
+	sub	x9, x20, x8
+	ldr	x10, [sp, #56]                  ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	ldr	x11, [sp, #32]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_55:                              ; %loop.i22
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x8], #8
+	lsr	x11, x11, #16
+	strh	w11, [x10], #2
+	subs	x9, x9, #1
+	b.ne	LBB149_55
+LBB149_56:                              ; %split_s64s64_i64.exit31
+	mov	x0, x27
+	bl	_malloc
+	str	x0, [sp, #48]                   ; 8-byte Spill
+	cmp	x28, #1
+	b.lt	LBB149_70
+; %bb.57:                               ; %iter.check308
+	cmp	x28, #4
+	b.hs	LBB149_59
+; %bb.58:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_68
+LBB149_59:                              ; %vector.main.loop.iter.check293
+	cmp	x28, #32
+	b.hs	LBB149_61
+; %bb.60:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_65
+LBB149_61:                              ; %vector.ph295
+	and	x9, x28, #0x1c
+	and	x8, x28, #0x7fffffffffffffe0
+	ldr	x10, [sp, #24]                  ; 8-byte Reload
+	add	x10, x10, #128
+	ldr	x11, [sp, #48]                  ; 8-byte Reload
+	add	x11, x11, #32
+	and	x12, x28, #0x7fffffffffffffe0
+LBB149_62:                              ; %vector.body298
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp2.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp2.4s	v0, v1, v0
+	uzp1.8h	v0, v0, v2
+	uzp2.4s	v1, v7, v6
+	uzp2.4s	v2, v5, v4
+	uzp1.8h	v1, v2, v1
+	uzp2.4s	v2, v19, v18
+	uzp2.4s	v4, v17, v16
+	uzp1.8h	v2, v4, v2
+	uzp2.4s	v3, v22, v3
+	uzp2.4s	v4, v21, v20
+	uzp1.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_62
+; %bb.63:                               ; %middle.block305
+	cmp	x28, x8
+	b.eq	LBB149_70
+; %bb.64:                               ; %vec.epilog.iter.check310
+	cbz	x9, LBB149_68
+LBB149_65:                              ; %vec.epilog.ph312
+	mov	x11, x8
+	and	x8, x28, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldr	x10, [sp, #48]                  ; 8-byte Reload
+	add	x10, x10, x11, lsl #1
+	ldr	x12, [sp, #24]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_66:                              ; %vec.epilog.vector.body315
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x11], #32
+	ushr.2d	v1, v1, #32
+	ushr.2d	v0, v0, #32
+	uzp1.4s	v0, v0, v1
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_66
+; %bb.67:                               ; %vec.epilog.middle.block319
+	cmp	x28, x8
+	b.eq	LBB149_70
+LBB149_68:                              ; %loop.i33.preheader
+	sub	x9, x28, x8
+	ldr	x10, [sp, #48]                  ; 8-byte Reload
+	add	x10, x10, x8, lsl #1
+	ldr	x11, [sp, #24]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_69:                              ; %loop.i33
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	w11, [x8, #4]
+	strh	w11, [x10], #2
+	add	x8, x8, #8
+	subs	x9, x9, #1
+	b.ne	LBB149_69
+LBB149_70:                              ; %split_s64s64_i64.exit42
+	mov	x0, x26
+	bl	_malloc
+	str	x0, [sp, #40]                   ; 8-byte Spill
+	cmp	x20, #1
+	b.lt	LBB149_84
+; %bb.71:                               ; %iter.check338
+	cmp	x20, #4
+	b.hs	LBB149_73
+; %bb.72:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_82
+LBB149_73:                              ; %vector.main.loop.iter.check323
+	cmp	x20, #32
+	b.hs	LBB149_75
+; %bb.74:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_79
+LBB149_75:                              ; %vector.ph325
+	and	x9, x20, #0x1c
+	and	x8, x20, #0x7fffffffffffffe0
+	ldp	x10, x11, [sp, #32]             ; 16-byte Folded Reload
+	add	x10, x10, #128
+	add	x11, x11, #32
+	and	x12, x20, #0x7fffffffffffffe0
+LBB149_76:                              ; %vector.body328
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp2.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp2.4s	v0, v1, v0
+	uzp1.8h	v0, v0, v2
+	uzp2.4s	v1, v7, v6
+	uzp2.4s	v2, v5, v4
+	uzp1.8h	v1, v2, v1
+	uzp2.4s	v2, v19, v18
+	uzp2.4s	v4, v17, v16
+	uzp1.8h	v2, v4, v2
+	uzp2.4s	v3, v22, v3
+	uzp2.4s	v4, v21, v20
+	uzp1.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_76
+; %bb.77:                               ; %middle.block335
+	cmp	x20, x8
+	b.eq	LBB149_84
+; %bb.78:                               ; %vec.epilog.iter.check340
+	cbz	x9, LBB149_82
+LBB149_79:                              ; %vec.epilog.ph342
+	mov	x11, x8
+	and	x8, x20, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldp	x12, x10, [sp, #32]             ; 16-byte Folded Reload
+	add	x10, x10, x11, lsl #1
+	add	x11, x12, x11, lsl #3
+LBB149_80:                              ; %vec.epilog.vector.body345
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x11], #32
+	ushr.2d	v1, v1, #32
+	ushr.2d	v0, v0, #32
+	uzp1.4s	v0, v0, v1
+	xtn.4h	v0, v0
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_80
+; %bb.81:                               ; %vec.epilog.middle.block349
+	cmp	x20, x8
+	b.eq	LBB149_84
+LBB149_82:                              ; %loop.i44.preheader
+	sub	x9, x20, x8
+	ldp	x11, x10, [sp, #32]             ; 16-byte Folded Reload
+	add	x10, x10, x8, lsl #1
+	add	x8, x11, x8, lsl #3
+LBB149_83:                              ; %loop.i44
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	w11, [x8, #4]
+	strh	w11, [x10], #2
+	add	x8, x8, #8
+	subs	x9, x9, #1
+	b.ne	LBB149_83
+LBB149_84:                              ; %split_s64s64_i64.exit53
+	mov	x0, x27
+	bl	_malloc
+	str	x0, [sp, #16]                   ; 8-byte Spill
+	cmp	x28, #1
+	ldr	x27, [sp]                       ; 8-byte Reload
+	b.lt	LBB149_98
+; %bb.85:                               ; %iter.check368
+	cmp	x28, #4
+	b.hs	LBB149_87
+; %bb.86:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_96
+LBB149_87:                              ; %vector.main.loop.iter.check353
+	cmp	x28, #32
+	b.hs	LBB149_89
+; %bb.88:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_93
+LBB149_89:                              ; %vector.ph355
+	and	x9, x28, #0x1c
+	and	x8, x28, #0x7fffffffffffffe0
+	ldp	x11, x10, [sp, #16]             ; 16-byte Folded Reload
+	add	x10, x10, #128
+	add	x11, x11, #32
+	and	x12, x28, #0x7fffffffffffffe0
+LBB149_90:                              ; %vector.body358
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp2.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp2.4s	v0, v1, v0
+	uzp2.8h	v0, v0, v2
+	uzp2.4s	v1, v7, v6
+	uzp2.4s	v2, v5, v4
+	uzp2.8h	v1, v2, v1
+	uzp2.4s	v2, v19, v18
+	uzp2.4s	v4, v17, v16
+	uzp2.8h	v2, v4, v2
+	uzp2.4s	v3, v22, v3
+	uzp2.4s	v4, v21, v20
+	uzp2.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_90
+; %bb.91:                               ; %middle.block365
+	cmp	x28, x8
+	b.eq	LBB149_98
+; %bb.92:                               ; %vec.epilog.iter.check370
+	cbz	x9, LBB149_96
+LBB149_93:                              ; %vec.epilog.ph372
+	mov	x11, x8
+	and	x8, x28, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	ldp	x10, x12, [sp, #16]             ; 16-byte Folded Reload
+	add	x10, x10, x11, lsl #1
+	add	x11, x12, x11, lsl #3
+LBB149_94:                              ; %vec.epilog.vector.body375
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x11], #32
+	uzp2.4s	v0, v1, v0
+	shrn.4h	v0, v0, #16
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_94
+; %bb.95:                               ; %vec.epilog.middle.block379
+	cmp	x28, x8
+	b.eq	LBB149_98
+LBB149_96:                              ; %loop.i55.preheader
+	sub	x9, x28, x8
+	ldp	x10, x11, [sp, #16]             ; 16-byte Folded Reload
+	add	x10, x10, x8, lsl #1
+	add	x8, x11, x8, lsl #3
+LBB149_97:                              ; %loop.i55
+                                        ; =>This Inner Loop Header: Depth=1
+	ldrh	w11, [x8, #6]
+	strh	w11, [x10], #2
+	add	x8, x8, #8
+	subs	x9, x9, #1
+	b.ne	LBB149_97
+LBB149_98:                              ; %split_s64s64_i64.exit64
+	mov	x0, x26
+	bl	_malloc
+	mov	x26, x0
+	cmp	x20, #1
+	ldr	x28, [sp, #8]                   ; 8-byte Reload
+	b.lt	LBB149_112
+; %bb.99:                               ; %iter.check398
+	cmp	x20, #4
+	b.hs	LBB149_101
+; %bb.100:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_110
+LBB149_101:                             ; %vector.main.loop.iter.check383
+	cmp	x20, #32
+	b.hs	LBB149_103
+; %bb.102:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_107
+LBB149_103:                             ; %vector.ph385
+	and	x9, x20, #0x1c
+	and	x8, x20, #0x7fffffffffffffe0
+	ldr	x10, [sp, #32]                  ; 8-byte Reload
+	add	x10, x10, #128
+	add	x11, x26, #32
+	and	x12, x20, #0x7fffffffffffffe0
+LBB149_104:                             ; %vector.body388
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x10, #-128]
+	ldp	q3, q2, [x10, #-96]
+	ldp	q5, q4, [x10, #-64]
+	ldp	q7, q6, [x10, #-32]
+	ldp	q17, q16, [x10]
+	ldp	q19, q18, [x10, #32]
+	ldp	q21, q20, [x10, #64]
+	uzp2.4s	v2, v3, v2
+	ldp	q22, q3, [x10, #96]
+	uzp2.4s	v0, v1, v0
+	uzp2.8h	v0, v0, v2
+	uzp2.4s	v1, v7, v6
+	uzp2.4s	v2, v5, v4
+	uzp2.8h	v1, v2, v1
+	uzp2.4s	v2, v19, v18
+	uzp2.4s	v4, v17, v16
+	uzp2.8h	v2, v4, v2
+	uzp2.4s	v3, v22, v3
+	uzp2.4s	v4, v21, v20
+	uzp2.8h	v3, v4, v3
+	stp	q0, q1, [x11, #-32]
+	add	x10, x10, #256
+	stp	q2, q3, [x11], #64
+	subs	x12, x12, #32
+	b.ne	LBB149_104
+; %bb.105:                              ; %middle.block395
+	cmp	x20, x8
+	b.eq	LBB149_112
+; %bb.106:                              ; %vec.epilog.iter.check400
+	cbz	x9, LBB149_110
+LBB149_107:                             ; %vec.epilog.ph402
+	mov	x11, x8
+	and	x8, x20, #0x7ffffffffffffffc
+	sub	x9, x11, x8
+	add	x10, x26, x11, lsl #1
+	ldr	x12, [sp, #32]                  ; 8-byte Reload
+	add	x11, x12, x11, lsl #3
+LBB149_108:                             ; %vec.epilog.vector.body405
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q1, q0, [x11], #32
+	uzp2.4s	v0, v1, v0
+	shrn.4h	v0, v0, #16
+	str	d0, [x10], #8
+	adds	x9, x9, #4
+	b.ne	LBB149_108
+; %bb.109:                              ; %vec.epilog.middle.block409
+	cmp	x20, x8
+	b.eq	LBB149_112
+LBB149_110:                             ; %loop.i66.preheader
+	sub	x9, x20, x8
+	add	x10, x26, x8, lsl #1
+	ldr	x11, [sp, #32]                  ; 8-byte Reload
+	add	x8, x11, x8, lsl #3
+LBB149_111:                             ; %loop.i66
+                                        ; =>This Inner Loop Header: Depth=1
+	ldrh	w11, [x8, #6]
+	strh	w11, [x10], #2
+	add	x8, x8, #8
+	subs	x9, x9, #1
+	b.ne	LBB149_111
+LBB149_112:                             ; %split_s64s64_i64.exit75
+	mov	x0, x27
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	ldr	x8, [sp, #72]                   ; 8-byte Reload
+	cmp	x8, #1
+	b.lt	LBB149_115
+; %bb.113:                              ; %loop.i77.preheader
+	mul	x20, x24, x23
+	cmp	x20, #8
+	b.hs	LBB149_116
+; %bb.114:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_119
+LBB149_115:                             ; %accumulate_shifted.exit179.thread
+	mov	x0, x27
+	ldr	x25, [sp, #56]                  ; 8-byte Reload
+	mov	x1, x25
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	mov	x0, x27
+	mov	x28, x27
+	mov	x27, x26
+	ldr	x26, [sp, #40]                  ; 8-byte Reload
+	mov	x1, x26
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	mov	x0, x28
+	mov	x1, x27
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16s16_i64
+	ldr	x20, [sp, #64]                  ; 8-byte Reload
+	mov	x0, x20
+	ldr	x1, [sp, #8]                    ; 8-byte Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	mov	x0, x20
+	mov	x1, x25
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	mov	x0, x20
+	mov	x1, x26
+	mov	x26, x27
+	mov	x27, x28
+	ldr	x28, [sp, #8]                   ; 8-byte Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	ldr	x20, [sp, #48]                  ; 8-byte Reload
+	mov	x0, x20
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	mov	x0, x20
+	mov	x1, x25
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	ldr	x0, [sp, #16]                   ; 8-byte Reload
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_s16u16_i64
+	b	LBB149_184
+LBB149_116:                             ; %vector.ph413
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_117:                             ; %vector.body416
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_117
+; %bb.118:                              ; %middle.block427
+	cmp	x20, x8
+	b.eq	LBB149_121
+LBB149_119:                             ; %loop.i77.preheader602
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_120:                             ; %loop.i77
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x12, x11
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_120
+LBB149_121:                             ; %accumulate_shifted.exit
+	mov	x0, x27
+	ldr	x1, [sp, #56]                   ; 8-byte Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_123
+; %bb.122:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_126
+LBB149_123:                             ; %vector.ph432
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_124:                             ; %vector.body435
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #16
+	shl.2d	v5, v5, #16
+	shl.2d	v6, v6, #16
+	shl.2d	v7, v7, #16
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_124
+; %bb.125:                              ; %middle.block446
+	cmp	x20, x8
+	b.eq	LBB149_128
+LBB149_126:                             ; %loop.i85.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_127:                             ; %loop.i85
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #16
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_127
+LBB149_128:                             ; %accumulate_shifted.exit95
+	mov	x0, x27
+	ldr	x1, [sp, #40]                   ; 8-byte Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_130
+; %bb.129:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_133
+LBB149_130:                             ; %vector.ph451
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_131:                             ; %vector.body454
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #32
+	shl.2d	v5, v5, #32
+	shl.2d	v6, v6, #32
+	shl.2d	v7, v7, #32
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_131
+; %bb.132:                              ; %middle.block465
+	cmp	x20, x8
+	b.eq	LBB149_135
+LBB149_133:                             ; %loop.i97.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_134:                             ; %loop.i97
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #32
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_134
+LBB149_135:                             ; %accumulate_shifted.exit107
+	mov	x0, x27
+	mov	x1, x26
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16s16_i64
+	cmp	x20, #8
+	b.hs	LBB149_137
+; %bb.136:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_140
+LBB149_137:                             ; %vector.ph470
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_138:                             ; %vector.body473
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #48
+	shl.2d	v5, v5, #48
+	shl.2d	v6, v6, #48
+	shl.2d	v7, v7, #48
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_138
+; %bb.139:                              ; %middle.block484
+	cmp	x20, x8
+	b.eq	LBB149_142
+LBB149_140:                             ; %loop.i109.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_141:                             ; %loop.i109
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #48
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_141
+LBB149_142:                             ; %accumulate_shifted.exit119
+	ldr	x0, [sp, #64]                   ; 8-byte Reload
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_144
+; %bb.143:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_147
+LBB149_144:                             ; %vector.ph489
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_145:                             ; %vector.body492
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #16
+	shl.2d	v5, v5, #16
+	shl.2d	v6, v6, #16
+	shl.2d	v7, v7, #16
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_145
+; %bb.146:                              ; %middle.block503
+	cmp	x20, x8
+	b.eq	LBB149_149
+LBB149_147:                             ; %loop.i121.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_148:                             ; %loop.i121
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #16
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_148
+LBB149_149:                             ; %accumulate_shifted.exit131
+	ldp	x1, x0, [sp, #56]               ; 16-byte Folded Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_151
+; %bb.150:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_154
+LBB149_151:                             ; %vector.ph508
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_152:                             ; %vector.body511
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #32
+	shl.2d	v5, v5, #32
+	shl.2d	v6, v6, #32
+	shl.2d	v7, v7, #32
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_152
+; %bb.153:                              ; %middle.block522
+	cmp	x20, x8
+	b.eq	LBB149_156
+LBB149_154:                             ; %loop.i133.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_155:                             ; %loop.i133
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #32
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_155
+LBB149_156:                             ; %accumulate_shifted.exit143
+	ldr	x0, [sp, #64]                   ; 8-byte Reload
+	ldr	x1, [sp, #40]                   ; 8-byte Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_158
+; %bb.157:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_161
+LBB149_158:                             ; %vector.ph527
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_159:                             ; %vector.body530
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #48
+	shl.2d	v5, v5, #48
+	shl.2d	v6, v6, #48
+	shl.2d	v7, v7, #48
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_159
+; %bb.160:                              ; %middle.block541
+	cmp	x20, x8
+	b.eq	LBB149_163
+LBB149_161:                             ; %loop.i145.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_162:                             ; %loop.i145
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #48
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_162
+LBB149_163:                             ; %accumulate_shifted.exit155
+	ldr	x0, [sp, #48]                   ; 8-byte Reload
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_165
+; %bb.164:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_168
+LBB149_165:                             ; %vector.ph546
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_166:                             ; %vector.body549
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #32
+	shl.2d	v5, v5, #32
+	shl.2d	v6, v6, #32
+	shl.2d	v7, v7, #32
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_166
+; %bb.167:                              ; %middle.block560
+	cmp	x20, x8
+	b.eq	LBB149_170
+LBB149_168:                             ; %loop.i157.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_169:                             ; %loop.i157
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #32
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_169
+LBB149_170:                             ; %accumulate_shifted.exit167
+	ldp	x0, x1, [sp, #48]               ; 16-byte Folded Reload
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_u16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_172
+; %bb.171:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_175
+LBB149_172:                             ; %vector.ph565
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_173:                             ; %vector.body568
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #48
+	shl.2d	v5, v5, #48
+	shl.2d	v6, v6, #48
+	shl.2d	v7, v7, #48
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_173
+; %bb.174:                              ; %middle.block579
+	cmp	x20, x8
+	b.eq	LBB149_177
+LBB149_175:                             ; %loop.i169.preheader
+	ldr	x9, [sp, #72]                   ; 8-byte Reload
+	sub	x9, x9, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_176:                             ; %loop.i169
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #48
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_176
+LBB149_177:                             ; %accumulate_shifted.exit179
+	ldr	x0, [sp, #16]                   ; 8-byte Reload
+	mov	x1, x28
+	mov	x2, x19
+	mov	x3, x24
+	mov	x4, x23
+	mov	x5, x22
+	mov	x6, x21
+	bl	_raya_matmul_s16u16_i64
+	cmp	x20, #8
+	b.hs	LBB149_179
+; %bb.178:
+	mov	x8, #0                          ; =0x0
+	b	LBB149_182
+LBB149_179:                             ; %vector.ph584
+	and	x8, x20, #0xfffffffffffffff8
+	add	x9, x25, #32
+	add	x10, x19, #32
+	and	x11, x20, #0xfffffffffffffff8
+LBB149_180:                             ; %vector.body587
+                                        ; =>This Inner Loop Header: Depth=1
+	ldp	q0, q1, [x9, #-32]
+	ldp	q2, q3, [x9]
+	ldp	q4, q5, [x10, #-32]
+	ldp	q6, q7, [x10], #64
+	shl.2d	v4, v4, #48
+	shl.2d	v5, v5, #48
+	shl.2d	v6, v6, #48
+	shl.2d	v7, v7, #48
+	add.2d	v0, v4, v0
+	add.2d	v1, v5, v1
+	add.2d	v2, v6, v2
+	add.2d	v3, v7, v3
+	stp	q0, q1, [x9, #-32]
+	stp	q2, q3, [x9], #64
+	subs	x11, x11, #8
+	b.ne	LBB149_180
+; %bb.181:                              ; %middle.block598
+	cmp	x20, x8
+	b.eq	LBB149_184
+LBB149_182:                             ; %loop.i181.preheader
+	sub	x9, x20, x8
+	lsl	x10, x8, #3
+	add	x8, x19, x10
+	add	x10, x25, x10
+LBB149_183:                             ; %loop.i181
+                                        ; =>This Inner Loop Header: Depth=1
+	ldr	x11, [x10]
+	ldr	x12, [x8], #8
+	add	x11, x11, x12, lsl #48
+	str	x11, [x10], #8
+	subs	x9, x9, #1
+	b.ne	LBB149_183
+LBB149_184:                             ; %accumulate_shifted.exit191
+	mov	x0, x27
+	bl	_free
+	mov	x0, x28
+	bl	_free
+	ldr	x0, [sp, #64]                   ; 8-byte Reload
+	bl	_free
+	ldr	x0, [sp, #56]                   ; 8-byte Reload
+	bl	_free
+	ldr	x0, [sp, #48]                   ; 8-byte Reload
+	bl	_free
+	ldr	x0, [sp, #40]                   ; 8-byte Reload
+	bl	_free
+	ldr	x0, [sp, #16]                   ; 8-byte Reload
+	bl	_free
+	mov	x0, x26
+	bl	_free
+	mov	x0, x19
+	ldp	x29, x30, [sp, #160]            ; 16-byte Folded Reload
+	ldp	x20, x19, [sp, #144]            ; 16-byte Folded Reload
+	ldp	x22, x21, [sp, #128]            ; 16-byte Folded Reload
+	ldp	x24, x23, [sp, #112]            ; 16-byte Folded Reload
+	ldp	x26, x25, [sp, #96]             ; 16-byte Folded Reload
+	ldp	x28, x27, [sp, #80]             ; 16-byte Folded Reload
+	add	sp, sp, #176
+	b	_free
+                                        ; -- End function
 .zerofill __DATA,__bss,_threads_cache,8,3 ; @threads_cache
 	.section	__TEXT,__const
 	.p2align	4, 0x0                          ; @s_threads
