@@ -8,6 +8,9 @@ import 'package:path/path.ray' as p;
 
 import "use_flag_test_helper.ray";
 
+const _convertTypes = ['i8', 'u8', 'i16', 'u16', 'i32', 'i64', 'f16', 'bf16', 'f32', 'f64'];
+final bool _appleArm64 = (Platform.isMacOS || Platform.isIOS) && Platform.version.contains('arm64');
+
 main() {
   if (Platform.isWindows) return;
   if (Platform.isAndroid) return; // no nm available on test device
@@ -377,6 +380,31 @@ main() {
     "raya_matmul_i16",
     "raya_matmul_i8",
     "raya_matrix_features",
+    // Apple arm64: the Raya-generated kernels (raya_matrix_kernels_apple_arm64.S), one per mode.
+    if (_appleArm64) ...[
+      "raya_matmul_b32_i32",
+      "raya_matmul_bf16_bf16",
+      "raya_matmul_bf16_f32",
+      "raya_matmul_f16_f16",
+      "raya_matmul_f16_f32",
+      "raya_matmul_f32_f32",
+      "raya_matmul_f64_f64",
+      "raya_matmul_s16s16_i32",
+      "raya_matmul_s16s16_i64",
+      "raya_matmul_s16u16_i64",
+      "raya_matmul_s8s8_i32",
+      "raya_matmul_s8u8_i32",
+      "raya_matmul_u16s16_i64",
+      "raya_matmul_u16u16_i32",
+      "raya_matmul_u16u16_i64",
+      "raya_matmul_u8s8_i32",
+      "raya_matmul_u8u8_i32",
+      "raya_matrix_modes",
+      "raya_matrix_threads",
+      for (final from in _convertTypes)
+        for (final to in _convertTypes)
+          if (from != to) "raya_convert_${from}_$to",
+    ],
     if (isAOTRuntime) ...[
       "Dart_LoadELF",
       "Dart_LoadELF_Memory",

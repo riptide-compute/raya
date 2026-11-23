@@ -24,6 +24,11 @@
 // raya_matrix_features() reports what the current CPU uses (bit 0: SME f32,
 // bit 1: SME int8, bit 2: SME int16 -> int64).
 
+// Apple arm64 (macOS, iOS): every raya_matmul_* comes from raya_matrix_kernels_apple_arm64.S, which Raya generates
+// (tools/raya_matrix_gen/matrix_gen.ray): 17 modes on the CPU's matrix unit, all cores, with a portable fallback.
+// Everywhere else this file's portable path provides raya_matmul_f32 / i8 / i16.
+#if !(defined(__APPLE__) && defined(__aarch64__))
+
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -357,3 +362,5 @@ RAYA_MATRIX_EXPORT void raya_matmul_i16(const int16_t* a,
 #endif
   Portable<int16_t, int64_t, int64_t>(a, b, c, m, n, k, b_rows != 0);
 }
+
+#endif  // !(defined(__APPLE__) && defined(__aarch64__))
