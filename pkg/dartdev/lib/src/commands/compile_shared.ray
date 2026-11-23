@@ -20,6 +20,10 @@ class CompileSharedCommand extends DartdevCommand {
   CompileSharedCommand({bool verbose = false})
       : super(cmdName, 'Compile a Raya library to a C shared library (.dylib / .so).', verbose) {
     argParser
+      ..addFlag('obfuscate',
+          negatable: false,
+          help: 'For distribution: rename every library, class and member and strip symbols, paths and debug '
+              'info from the snapshot; writes <output>.obfuscation.json and <output>.debug, which stay private.')
       ..addOption('output', abbr: 'o', help: 'The shared library to write, e.g. build/libfoo.dylib.', valueHelp: 'path')
       ..addMultiOption('init',
           help: "Also compile this library and run its @pragma('raya:init') functions at startup.",
@@ -72,8 +76,13 @@ class CompileSharedCommand extends DartdevCommand {
       final entry = File(path.join(work.path, '$base.entry.ray'))
         ..writeAsStringSync(entrySource(input.uri.toString(), exports, inits));
       final wrapper = File(path.join(work.path, '$base.c'))..writeAsStringSync(wrapperSource(snapshotName, exports));
-      var r = await Process.run(Platform.resolvedExecutable,
-          ['compile', 'aot-snapshot', entry.path, '-o', path.join(outDir.path, snapshotName)]);
+      final obfuscate = argResults!.flag('obfuscate');
+      var r = await Process.run(Platform.resolvedExecutable, [
+        'compile', 'aot-snapshot', entry.path, '-o', path.join(outDir.path, snapshotName),
+        if (obfuscate)
+          '--extra-gen-snapshot-options=--obfuscate,--save-obfuscation-map=${output.path}.obfuscation.json,'
+              '--dwarf-stack-traces,--strip,--save-debugging-info=${output.path}.debug',
+      ]);
       if (r.exitCode != 0) {
         stderr..write(r.stdout)..write(r.stderr);
         return r.exitCode;
