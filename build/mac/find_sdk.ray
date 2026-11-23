@@ -81,7 +81,11 @@ String run(List<String> argv) {
     stderr.writeln(job.stderr);
     throw StateError('Error ${job.exitCode} running xcode-select');
   }
-  final sdkDir = Directory('${(job.stdout as String).trimRight()}/Platforms/$platform.platform/Developer/SDKs');
+  final devDir = (job.stdout as String).trimRight();
+  var sdkDir = Directory('$devDir/Platforms/$platform.platform/Developer/SDKs');
+  // No Xcode (Command Line Tools only): macOS builds use the tools' own macOS SDKs. iOS still needs Xcode.
+  final cltOnly = !sdkDir.existsSync() && platform == 'MacOSX' && Directory('$devDir/SDKs').existsSync();
+  if (cltOnly) sdkDir = Directory('$devDir/SDKs');
   if (!sdkDir.existsSync()) {
     throw StateError('Install Xcode, launch it, accept the license agreement, and run '
         '`sudo xcode-select -s /path/to/Xcode.app` to continue.');
@@ -103,7 +107,10 @@ String run(List<String> argv) {
         "                                           ^^^^^^^'\n");
     return minSdkVersion;
   }
-  if (printSdkPath) {
+  if (printSdkPath && cltOnly) {
+    final path = '${sdkDir.path}/$platform$bestSdk.sdk';
+    out.writeln(createSymlinkAt != null ? createSymlinkForSdkAt(path, createSymlinkAt) : path);
+  } else if (printSdkPath) {
     final r = Process.runSync('/usr/bin/xcodebuild', ['-version', '-sdk', '${platform.toLowerCase()}$bestSdk', 'Path']);
     if (r.exitCode != 0) throw StateError('xcodebuild -version -sdk failed: ${r.stderr}');
     final path = (r.stdout as String).trim();
