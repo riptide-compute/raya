@@ -48,6 +48,23 @@ Riptide writes everything it can in Raya, from apps to the operating system:
 - **RiptideOS's ACPI interpreter** (`riptide_acpi`): written from the public ACPI 6.5 specification in
   about 4,600 lines of Raya (6,400 with its tests), replacing the role of uACPI, a C library of about
   35,000 lines. No dependencies beyond `raya:`.
+- **A real-time 3D graphics engine** (`riptide_render`, on Evelyn's GPU layer: Metal on Apple, Vulkan elsewhere;
+  the engine code is Raya, with its shaders alongside):
+  - physically based materials, image-based lighting (GPU-prefiltered environments, spherical-harmonics
+    irradiance), cascaded sun shadows with soft PCF / PCSS penumbrae;
+  - bloom, ACES / AgX / PBR Neutral tone mapping, FXAA and 4× MSAA;
+  - a glTF 2.0 and KTX2 loader;
+  - character animation: animation state machines with any-state transitions and events, 1D and 2D blend
+    spaces, additive layers, root motion, GPU skinning (linear and dual-quaternion), morph targets, and IK
+    (FABRIK, CCD, two-bone);
+  - automatic levels of detail (quadric mesh simplification) and meshlets with cone culling;
+  - digital humans: one skeleton for body, hands and face, sparse blend shapes in compute, and a parametric
+    human body model built from scratch from anthropometric survey data.
+- **Physics** (`riptide_physics`): rigid bodies with contacts and joints, XPBD cloth and soft bodies, SPH and
+  stable fluids, finite elements and heat conduction, orbital mechanics, and typed SI units with CODATA
+  constants.
+- **A 2D scene and game layer** (`riptide_stage`, `riptide_game_kit`) for animated graphics inside apps and for
+  games, with a game loop that draws nothing while nothing moves.
 - **Riptide Lab**: physics and mathematics, classic and rational, side by side; about 3,000 `.ray` files.
 - **Evelyn** apps and the Riptide build tools.
 
