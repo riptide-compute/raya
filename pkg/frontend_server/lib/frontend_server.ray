@@ -152,7 +152,9 @@ ArgParser argParser = new ArgParser(allowTrailingOptions: true)
   )
   ..addOption(
     'packages',
-    help: '.dart_tool/package_config.json file to use for compilation',
+    help:
+        '.raya_tool/package_config.json (or .dart_tool/package_config.json) '
+        'file to use for compilation',
     defaultsTo: null,
   )
   ..addMultiOption(
@@ -1076,8 +1078,7 @@ class FrontendCompiler implements CompilerInterface {
     List<String>? extraDdcOptions,
   }) async {
     PackageConfig packageConfig = await loadPackageConfigUri(
-      _compilerOptions.packagesFileUri ??
-          new File('.dart_tool/package_config.json').absolute.uri,
+      _compilerOptions.packagesFileUri ?? _defaultPackageConfigUri(),
     );
     final Component component = results.component!;
 
@@ -2102,4 +2103,14 @@ Future<void> processJsonInput(
     compiler.reportError("Unsupported type '$type' in json input.");
     return;
   }
+}
+
+/// The package config in the current directory: `.raya_tool/package_config.json`,
+/// or the old `.dart_tool/package_config.json` when only that one exists.
+Uri _defaultPackageConfigUri() {
+  final File raya = new File('.raya_tool/package_config.json');
+  final File legacy = new File('.dart_tool/package_config.json');
+  return (!raya.existsSync() && legacy.existsSync() ? legacy : raya)
+      .absolute
+      .uri;
 }
