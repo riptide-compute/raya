@@ -111,7 +111,8 @@ class CacheGcCommand extends PubCommand {
       for (final packageConfigPath in validActiveRoots) {
         final parts = p.split(packageConfigPath);
         var projectDir = packageConfigPath;
-        if (parts[parts.length - 2] == '.dart_tool' &&
+        if ((parts[parts.length - 2] == '.raya_tool' ||
+                parts[parts.length - 2] == '.dart_tool') &&
             parts[parts.length - 1] == 'package_config.json') {
           projectDir = p.joinAll(parts.sublist(0, parts.length - 2));
         }

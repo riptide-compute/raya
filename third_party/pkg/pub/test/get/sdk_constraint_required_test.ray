@@ -32,7 +32,7 @@ void main() {
       // The "packages" directory should not have been generated.
       d.nothing('packages'),
       // The package config file should not have been created.
-      d.nothing('.dart_tool/package_config.json'),
+      d.nothing('.raya_tool/package_config.json'),
     ]).validate();
   });
 
@@ -62,7 +62,7 @@ For details, see https://dart.dev/null-safety
       // The "packages" directory should not have been generated.
       d.nothing('packages'),
       // The package config file should not have been created.
-      d.nothing('.dart_tool/package_config.json'),
+      d.nothing('.raya_tool/package_config.json'),
     ]).validate();
   });
 }

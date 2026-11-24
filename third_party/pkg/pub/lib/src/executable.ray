@@ -19,6 +19,7 @@ import 'log.ray';
 import 'package_config.ray';
 import 'path.ray';
 import 'platform_info.ray';
+import 'raya_tool.ray';
 import 'sdk.ray';
 import 'system_cache.ray';
 import 'utils.ray';
@@ -140,7 +141,7 @@ Future<int> runExecutable(
 /// Runs the dart program (can be a snapshot) at [path] with [args] and hooks
 /// its stdout, stderr, and stdin to this process's.
 ///
-/// [packageConfig] is the path to the ".dart_tool/package_config.json" file.
+/// [packageConfig] is the path to the ".raya_tool/package_config.json" file.
 ///
 /// If [enableAsserts] is set, runs the program with assertions enabled.
 ///
@@ -329,11 +330,7 @@ Future<DartExecutableWithPackageConfig> getExecutableForCommand(
   }
   // Find the first directory from [rootOrCurrent] to [workspaceRootDir] (both
   // inclusive) that contains a package from the package config.
-  final packageConfigDir = p.join(
-    workspaceRootDir,
-    '.dart_tool',
-    'package_config.json',
-  );
+  final packageConfigDir = packageConfigPathToRead(workspaceRootDir);
 
   final rootPackageName =
       maxBy<(String, String), int>(
@@ -352,11 +349,7 @@ Future<DartExecutableWithPackageConfig> getExecutableForCommand(
       )?.$1;
 
   if (rootPackageName == null) {
-    final packageConfigPath = p.join(
-      workspaceRootDir,
-      '.dart_tool',
-      'package_config.json',
-    );
+    final packageConfigPath = packageConfigPathToRead(workspaceRootDir);
     throw CommandResolutionFailedException._(
       '$packageConfigPath did not contain its own root package',
       CommandResolutionIssue.fileNotFound,
@@ -388,12 +381,7 @@ Future<DartExecutableWithPackageConfig> getExecutableForCommand(
   }
   final executable = Executable(package, p.join('bin', '$command.ray'));
   final packageConfigPath = p.normalize(
-    p.join(
-      rootOrCurrent,
-      workspaceRootDir,
-      '.dart_tool',
-      'package_config.json',
-    ),
+    p.join(rootOrCurrent, packageConfigPathToRead(workspaceRootDir)),
   );
   final path = executable.resolve(packageConfig, packageConfigPath);
   if (!fileExists(p.join(rootOrCurrent, path))) {
@@ -547,7 +535,8 @@ class Executable {
 
     return p.join(
       rootDir,
-      '.dart_tool/pub',
+      rayaToolDirName,
+      'pub',
       'bin',
       package,
       '${p.basename(relativePath)}-$versionSuffix.snapshot',

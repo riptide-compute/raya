@@ -61,7 +61,7 @@ void main() {
           appPath,
           'pkgs',
           'a',
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'workspace_ref.json',
         ),
@@ -70,7 +70,7 @@ void main() {
     expect(workspaceRefA, {'workspaceRoot': p.join('..', '..', '..', '..')});
     final workspaceRefMyApp = jsonDecode(
       File(
-        p.join(sandbox, appPath, '.dart_tool', 'pub', 'workspace_ref.json'),
+        p.join(sandbox, appPath, '.raya_tool', 'pub', 'workspace_ref.json'),
       ).readAsStringSync(),
     );
     expect(workspaceRefMyApp, {'workspaceRoot': p.join('..', '..')});
@@ -859,7 +859,7 @@ foo:foomain''',
       void createLockFileAndPackageConfig(String dir) {
         File(p.join(dir, 'pubspec.lock')).createSync(recursive: true);
         File(
-          p.join(dir, '.dart_tool', 'package_config.json'),
+          p.join(dir, '.raya_tool', 'package_config.json'),
         ).createSync(recursive: true);
       }
 
@@ -870,7 +870,7 @@ foo:foomain''',
         expect(File(p.join(dir, 'pubspec.lock')).statSync().type, state);
         expect(
           File(
-            p.join(dir, '.dart_tool', 'package_config.json'),
+            p.join(dir, '.raya_tool', 'package_config.json'),
           ).statSync().type,
           state,
         );
@@ -888,12 +888,12 @@ foo:foomain''',
           isNot(contains('.${s}pkgs${s}b${s}pubspec.lock')),
           contains(
             'Deleting old package config: '
-            '`.${s}pkgs${s}a$s.dart_tool${s}package_config.json`',
+            '`.${s}pkgs${s}a$s.raya_tool${s}package_config.json`',
           ),
           contains('Deleting old lock-file: `.${s}pkgs${s}pubspec.lock'),
           contains(
             'Deleting old package config: '
-            '`.${s}pkgs$s.dart_tool${s}package_config.json`',
+            '`.${s}pkgs$s.raya_tool${s}package_config.json`',
           ),
           contains(
             'See https://dart.dev/go/workspaces-stray-files for details.',

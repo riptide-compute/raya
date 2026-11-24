@@ -52,7 +52,7 @@ Future<Duration> timeCompilation(
       executablePath: executable,
       name: 'abc',
       outputPath: outputPath(),
-      packageConfigPath: path('app/.dart_tool/package_config.json'),
+      packageConfigPath: path('app/.raya_tool/package_config.json'),
     );
   }
 

@@ -68,7 +68,7 @@ class PackageConfig {
 
     Never throwFormatException(String property, String mustBe) =>
         throw FormatException(
-          '"$property" in .dart_tool/package_config.json $mustBe',
+          '"$property" in .raya_tool/package_config.json $mustBe',
         );
 
     /// Read the 'configVersion' property
@@ -197,7 +197,7 @@ class PackageConfigEntry {
 
     Never throwFormatException(String property, String mustBe) =>
         throw FormatException(
-          '"packages[].$property" in .dart_tool/package_config.json $mustBe',
+          '"packages[].$property" in .raya_tool/package_config.json $mustBe',
         );
 
     final name = root['name'];

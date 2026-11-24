@@ -70,23 +70,23 @@ d.DirectoryDescriptor configDir(Iterable<d.Descriptor> contents) =>
 /// directory.
 const String appPath = 'myapp';
 
-/// The path of the ".dart_tool/package_config.json" file in the mock app used
+/// The path of the ".raya_tool/package_config.json" file in the mock app used
 /// for tests, relative to the sandbox directory.
 String packageConfigFilePath = p.join(
   appPath,
-  '.dart_tool',
+  '.raya_tool',
   'package_config.json',
 );
 
-/// The path of the ".dart_tool/package_graph.json" file in the mock app used
+/// The path of the ".raya_tool/package_graph.json" file in the mock app used
 /// for tests, relative to the sandbox directory.
 String packageGraphFilePath = p.join(
   appPath,
-  '.dart_tool',
+  '.raya_tool',
   'package_graph.json',
 );
 
-/// The entry from the `.dart_tool/package_config.json` file for [packageName].
+/// The entry from the `.raya_tool/package_config.json` file for [packageName].
 Map<String, dynamic> packageSpec(String packageName) => dig(
   json.decode(File(d.path(packageConfigFilePath)).readAsStringSync()),
   ['packages', ('name', packageName)],

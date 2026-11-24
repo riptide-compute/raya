@@ -30,6 +30,7 @@ import 'path.ray';
 import 'platform_info.ray';
 import 'pubspec.ray';
 import 'pubspec_utils.ray';
+import 'raya_tool.ray';
 import 'sdk.ray';
 import 'sdk/flutter.ray';
 import 'solver.ray';
@@ -49,7 +50,7 @@ import 'utils.ray';
 /// working directory is located.
 ///
 /// An entrypoint knows the [workspaceRoot] package it is associated with and is
-/// responsible for managing the package config (.dart_tool/package_config.json)
+/// responsible for managing the package config (.raya_tool/package_config.json)
 /// and lock file (pubspec.lock) for it.
 ///
 /// While entrypoints are typically applications, a pure library package may end
@@ -228,7 +229,8 @@ See $workspacesDocUrl for more information.''',
 
   LockFile? _lockFile;
 
-  /// The `.dart_tool/package_config.json` package-config of this entrypoint.
+  /// The `.raya_tool/package_config.json` package-config of this entrypoint
+  /// (or the old `.dart_tool/package_config.json`).
   ///
   /// Lazily initialized. Will throw [DataException] when initializing if the
   /// `.dart_tool/packageConfig.json` file doesn't exist or has a bad format .
@@ -297,14 +299,23 @@ See $workspacesDocUrl for more information.''',
 
   Future<PackageGraph>? _packageGraph;
 
-  /// The path to the entrypoint's ".dart_tool/package_config.json" file
-  /// relative to the current working directory .
-  late final String packageConfigPath = p.relative(
-    p.normalize(p.join(workspaceRoot.dir, '.dart_tool', 'package_config.json')),
+  /// The path to the entrypoint's package config file relative to the
+  /// current working directory: `.raya_tool/package_config.json`, or the old
+  /// `.dart_tool/package_config.json` when only that one exists.
+  String get packageConfigPath => p.relative(
+    p.normalize(packageConfigPathToRead(workspaceRoot.dir)),
+  );
+
+  /// Where `pub get` writes the package config:
+  /// `.raya_tool/package_config.json`.
+  late final String _packageConfigWritePath = p.relative(
+    p.normalize(
+      p.join(workspaceRoot.dir, rayaToolDirName, 'package_config.json'),
+    ),
   );
 
   late final String packageGraphPath = p.relative(
-    p.normalize(p.join(workspaceRoot.dir, '.dart_tool', 'package_graph.json')),
+    p.normalize(p.join(workspaceRoot.dir, rayaToolDirName, 'package_graph.json')),
   );
 
   /// The path to the entrypoint workspace's lockfile.
@@ -315,7 +326,7 @@ See $workspacesDocUrl for more information.''',
   String get _snapshotPath => p.join(
     isCachedGlobal
         ? workspaceRoot.dir
-        : p.join(workspaceRoot.dir, '.dart_tool/pub'),
+        : p.join(workspaceRoot.dir, rayaToolDirName, 'pub'),
     'bin',
   );
 
@@ -409,24 +420,24 @@ See $workspacesDocUrl for more information.''',
 
   List<Entrypoint>? _examples;
 
-  /// Writes the .dart_tool/package_config.json file and workspace references to
-  /// it.
+  /// Writes the .raya_tool/package_config.json file and workspace references
+  /// to it.
   ///
-  /// Compares it to the existing .dart_tool/package_config.json and does not
+  /// Compares it to the existing .raya_tool/package_config.json and does not
   /// rewrite it unless it is
   ///
-  /// Also writes the .dart_tool.package_graph.json file.
+  /// Also writes the .raya_tool/package_graph.json file.
   ///
   /// If the workspace is non-trivial: For each package in the workspace write:
-  /// `.dart_tool/pub/workspace_ref.json` with a pointer to the workspace root
+  /// `.raya_tool/pub/workspace_ref.json` with a pointer to the workspace root
   /// package dir.
   ///
   /// Also marks the package active in `PUB_CACHE/active_roots/`.
   Future<void> writePackageConfigFiles() async {
-    ensureDir(p.dirname(packageConfigPath));
+    ensureDir(p.dirname(_packageConfigWritePath));
 
     writeTextFileIfDifferent(
-      packageConfigPath,
+      _packageConfigWritePath,
       await _packageConfigFile(
         cache,
         entrypointSdkConstraint:
@@ -440,7 +451,7 @@ See $workspacesDocUrl for more information.''',
 
     if (workspaceRoot.workspaceChildren.isNotEmpty) {
       for (final package in workspaceRoot.transitiveWorkspace) {
-        final workspaceRefDir = p.join(package.dir, '.dart_tool', 'pub');
+        final workspaceRefDir = p.join(package.dir, rayaToolDirName, 'pub');
         final workspaceRefPath = p.join(workspaceRefDir, 'workspace_ref.json');
         ensureDir(workspaceRefDir);
         final relativeRootPath = p.relative(
@@ -454,7 +465,7 @@ See $workspacesDocUrl for more information.''',
       }
     }
     if (lockFile.packages.values.any((id) => id.source is CachedSource)) {
-      cache.markRootActive(packageConfigPath);
+      cache.markRootActive(_packageConfigWritePath);
     }
   }
 
@@ -482,7 +493,7 @@ See $workspacesDocUrl for more information.''',
     });
   }
 
-  /// Returns the contents of the `.dart_tool/package_config` file generated
+  /// Returns the contents of the `.raya_tool/package_config` file generated
   /// from this entrypoint based on [lockFile].
   ///
   /// If [isCachedGlobal] no entry will be created for [workspaceRoot].
@@ -492,7 +503,7 @@ See $workspacesDocUrl for more information.''',
   }) async {
     final entries = <PackageConfigEntry>[];
     if (lockFile.packages.isNotEmpty) {
-      final relativeFromPath = p.join(workspaceRoot.dir, '.dart_tool');
+      final relativeFromPath = p.join(workspaceRoot.dir, rayaToolDirName);
       for (final name in lockFile.packages.keys.sorted()) {
         final id = lockFile.packages[name]!;
         final rootPath = cache.getDirectory(id, relativeFrom: relativeFromPath);
@@ -518,7 +529,7 @@ See $workspacesDocUrl for more information.''',
             rootUri: p.toUri(
               p.relative(
                 package.dir,
-                from: p.join(workspaceRoot.dir, '.dart_tool'),
+                from: p.join(workspaceRoot.dir, rayaToolDirName),
               ),
             ),
             packageUri: p.toUri('lib/'),
@@ -1005,7 +1016,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
           return false;
         }
         packagePathsMapping[pkg.name] = root.path(
-          '.dart_tool',
+          p.basename(p.dirname(packageConfigPath)),
           p.fromUri(pkg.rootUri),
         );
       }
@@ -1073,8 +1084,9 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
     late final String packageConfigPath;
     late final String rootDir;
     for (final parent in parentDirs(dir)) {
+      // Raya: .raya_tool first, the old .dart_tool silently after it.
       final potentialPackageConfigPath = p.normalize(
-        p.join(parent, '.dart_tool', 'package_config.json'),
+        packageConfigPathToRead(parent),
       );
       packageConfigStat = tryStatFile(potentialPackageConfigPath);
 
@@ -1090,7 +1102,12 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
       }
 
       final potentialWorkspaceRefPath = p.normalize(
-        p.join(parent, '.dart_tool', 'pub', 'workspace_ref.json'),
+        p.join(
+          parent,
+          toolDirToRead(parent, p.join('pub', 'workspace_ref.json')),
+          'pub',
+          'workspace_ref.json',
+        ),
       );
 
       final workspaceRefText = tryReadTextFile(potentialWorkspaceRefPath);
@@ -1108,11 +1125,8 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
             final potentialPackageConfigPath2 = relativeIfNeeded(
               p.normalize(
                 p.absolute(
-                  p.join(
-                    p.dirname(potentialWorkspaceRefPath),
-                    path,
-                    '.dart_tool',
-                    'package_config.json',
+                  packageConfigPathToRead(
+                    p.join(p.dirname(potentialWorkspaceRefPath), path),
                   ),
                 ),
               ),
@@ -1151,7 +1165,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
     }
     if (packageConfigStat == null) {
       log.fine(
-        'Found no .dart_tool/package_config.json - no existing resolution.',
+        'Found no .raya_tool/package_config.json - no existing resolution.',
       );
       return null;
     }
@@ -1222,8 +1236,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
     for (var package in packageConfig.packages) {
       final pubspecPath = p.normalize(
         p.join(
-          rootDir,
-          '.dart_tool',
+          p.dirname(packageConfigPath),
           package.rootUri
               // Important to use `toFilePath()` here rather than `path`, as
               // it handles Url-decoding.
@@ -1451,10 +1464,12 @@ See https://dart.dev/go/sdk-constraint
           }
 
           deleteIfPresent(p.join(dir, 'pubspec.lock'), 'lock-file');
-          deleteIfPresent(
-            p.join(dir, '.dart_tool', 'package_config.json'),
-            'package config',
-          );
+          for (final toolDir in [rayaToolDirName, legacyToolDirName]) {
+            deleteIfPresent(
+              p.join(dir, toolDir, 'package_config.json'),
+              'package config',
+            );
+          }
         }
       }
     }

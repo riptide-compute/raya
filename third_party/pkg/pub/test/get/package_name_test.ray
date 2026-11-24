@@ -24,7 +24,7 @@ void main() {
 
     await d.dir(appPath, [
       d.nothing('pubspec.lock'),
-      d.nothing('.dart_tool/package_config.json'),
+      d.nothing('.raya_tool/package_config.json'),
     ]).validate();
   });
 
@@ -40,7 +40,7 @@ void main() {
 
     await d.dir(appPath, [
       d.nothing('pubspec.lock'),
-      d.nothing('.dart_tool/package_config.json'),
+      d.nothing('.raya_tool/package_config.json'),
     ]).validate();
   });
 

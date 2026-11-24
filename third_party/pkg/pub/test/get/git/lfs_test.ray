@@ -135,7 +135,7 @@ exit 1
       await runPub(args: ['get'], environment: {'PATH': newPath});
 
       await d.dir(appPath, [
-        d.dir('.dart_tool', [d.file('package_config.json', contains('foo'))]),
+        d.dir('.raya_tool', [d.file('package_config.json', contains('foo'))]),
       ]).validate();
 
       // Also verify that even if we set lfsurl, git doesn't care if lfs is
