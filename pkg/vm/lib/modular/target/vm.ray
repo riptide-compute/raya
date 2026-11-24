@@ -20,6 +20,8 @@ import '../transformations/deeply_immutable.ray' as deeply_immutable;
 import '../transformations/raya_value.ray' as raya_value;
 // Raya (SP-007).
 import '../transformations/raya_loops.ray' as raya_loops;
+// Raya native: numeric code compiled by LLVM (raya compile exe only).
+import '../transformations/raya_native.ray' as raya_native;
 // Raya (#2154).
 import '../transformations/raya_async_return.ray' as raya_async_return;
 import '../transformations/raya_string_interpolation.ray'
@@ -212,6 +214,17 @@ class VmTarget extends Target {
       referenceFromIndex,
     );
     logger?.call("Transformed mixin applications");
+
+    // Raya native: before the FFI transforms, which lower the leaf calls it
+    // writes. Only when `raya compile exe` asks (-Draya.native.ir=<file>).
+    raya_native.transformLibraries(
+      component,
+      libraries,
+      coreTypes,
+      hierarchy,
+      environmentDefines,
+    );
+    logger?.call("Transformed raya native code");
 
     List<Library>? transitiveImportingDartFfi = ffiHelper
         .calculateTransitiveImportsOfDartFfiIfUsed(component, libraries);

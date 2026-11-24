@@ -1,0 +1,2181 @@
+// Copyright (c) 2026, SplitClub. Raya native: numeric Raya code compiled by
+// LLVM. Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+//
+// Enabled by `raya compile exe` (gen_kernel `-Draya.native.ir=<file.ll>`);
+// `raya run` and the JIT never see it.
+//
+// What qualifies (checked on the typed kernel, before the FFI transforms):
+//
+//  * Functions: top-level or static functions whose parameters are `int`,
+//    `double`, `bool` or a typed list (`Float64List`, `Float32List`,
+//    `Int8List` ... `Uint64List`) and that return `int`, `double`, `bool` or
+//    `void`, built only from local variables of those types, arithmetic,
+//    comparisons, `&&`/`||`/`?:`, typed-list `[]`, `[]=` and `length`,
+//    `for`/`while`/`do`/`for-in` over typed lists, `if`, `break`/`continue`,
+//    `return`, `raya:math` functions (`sqrt`, `sin` ... `min`, `max`), the
+//    double methods `toInt`, `floor`, `abs` ... and calls to other functions
+//    that qualify. No allocation, no strings, no objects, no closures.
+//    A qualifying function becomes an *entry* (its body is replaced by one
+//    FFI leaf call) when it has `@pragma('raya:native')`, or automatically
+//    when it contains a loop or calls one that does. Every other qualifying
+//    function is only compiled into the entries that call it (LLVM inlines).
+//  * Loops: in any other function, the outermost `for`/`while`/`do` loop
+//    whose body qualifies and whose free variables are `int`/`double`/`bool`
+//    locals or parameters, or typed lists that the loop doesn't reassign, is
+//    outlined into a native function. Variables the loop assigns are written
+//    back after it.
+//  * `@pragma('raya:no-native')` on a function keeps it and its loops on the
+//    Raya compiler.
+//
+// Semantics are Raya's: 64-bit wrapping int arithmetic, `~/` and `%` as in
+// Raya (`%` is never negative, `x ~/ -1` wraps), shifts by 64 or more, IEEE
+// doubles without fast-math, saturating `toInt`. Every typed-list access is
+// bounds checked; in counted loops (`for (var i = a; i < b; i++)`) whose
+// accesses are `list[i + c]` the checks are proven once before the loop and
+// the loop runs without them. An index out of range, `~/ 0`, a negative
+// shift or `toInt` of NaN/infinity stops the native code and the Raya caller
+// throws the same error the Raya compiler would. With `fma` on (the default,
+// like clang's -ffp-contract=on) `a * b + c` inside one expression may be one
+// fused multiply-add; `-Draya.native.fma=false` makes double results
+// bit-identical to the Raya compiler.
+
+import 'raya:io';
+import 'raya:typed_data' show ByteData;
+
+import 'package:kernel/ast.ray';
+import 'package:kernel/class_hierarchy.ray';
+import 'package:kernel/core_types.ray';
+import 'package:kernel/library_index.ray';
+import 'package:kernel/type_environment.ray';
+
+/// Compiles the qualifying code of [libraries] to LLVM IR written to the file
+/// named by the `raya.native.ir` define, and rewrites it into FFI leaf calls.
+void transformLibraries(
+  Component component,
+  List<Library> libraries,
+  CoreTypes coreTypes,
+  ClassHierarchy hierarchy,
+  Map<String, String>? defines,
+) {
+  final irPath = defines?['raya.native.ir'];
+  if (irPath == null || irPath.isEmpty) return;
+  final native = _RayaNative(
+    LibraryIndex(component, ['raya:core', 'raya:ffi', 'raya:typed_data']),
+    coreTypes,
+    hierarchy,
+    fma: defines!['raya.native.fma'] != 'false',
+    auto: defines['raya.native.auto'] != 'false',
+  );
+  final user = [
+    for (final l in libraries)
+      if (!l.importUri.isScheme('raya') && !l.importUri.isScheme('dart')) l,
+  ];
+  native.run(user);
+  File(irPath).writeAsStringSync(native.module());
+  File('$irPath.report').writeAsStringSync(native.report.toString());
+}
+
+class _Unsupported implements Exception {
+  final String why;
+  _Unsupported(this.why);
+  @override
+  String toString() => why;
+}
+
+Never _no(String why) => throw _Unsupported(why);
+
+enum _Ty {
+  i64('i64'),
+  f64('double'),
+  i1('i1');
+
+  final String ll;
+  const _Ty(this.ll);
+}
+
+/// An SSA value (or constant) and its type.
+class _Val {
+  final String r;
+  final _Ty t;
+  const _Val(this.r, this.t);
+}
+
+/// A typed-list class: element type in memory and in Raya.
+class _TypedList {
+  final Class cls;
+  final String elem; // LLVM memory type
+  final bool signed;
+  final bool float;
+  final String ffiElem; // raya:ffi native type class
+  final Procedure address; // `<List>Address|get#address`
+  _TypedList(
+    this.cls,
+    this.elem,
+    this.signed,
+    this.float,
+    this.ffiElem,
+    this.address,
+  );
+  _Ty get ty => float ? _Ty.f64 : _Ty.i64;
+}
+
+/// A typed list inside native code: data pointer and length.
+class _Arr {
+  final String ptr, len;
+  final _TypedList td;
+  _Arr(this.ptr, this.len, this.td);
+}
+
+/// A scalar local: its stack slot (mem2reg turns it into SSA).
+class _Slot {
+  final String ptr;
+  final _Ty t;
+  _Slot(this.ptr, this.t);
+}
+
+enum _State { compiling, ok, failed }
+
+class _FnInfo {
+  final Procedure proc;
+  _State state = _State.compiling;
+  String why = '';
+  String ll = '';
+  String name = '';
+  bool canFail = false;
+  bool hasLoop = false; // contains a loop or calls a function that does
+  _Ty? ret; // null = void
+  List<Object> params = const []; // _Ty or _TypedList
+  _FnInfo(this.proc);
+}
+
+/// One outlined loop or entry function, waiting for its kernel rewrite.
+class _Rewrite {
+  final void Function() apply;
+  _Rewrite(this.apply);
+}
+
+class _RayaNative {
+  final LibraryIndex index;
+  final CoreTypes coreTypes;
+  final ClassHierarchy hierarchy;
+  final TypeEnvironment env;
+  final bool fma;
+  final bool auto;
+  final report = StringBuffer();
+
+  final Map<Procedure, _FnInfo> _fns = {};
+  final List<String> _exported = [];
+  final Set<String> _declares = {};
+  final List<_Rewrite> _rewrites = [];
+  int _symbols = 0;
+
+  _RayaNative(this.index, this.coreTypes, this.hierarchy, {required this.fma, required this.auto})
+    : env = TypeEnvironment(coreTypes, hierarchy);
+
+  // ---------------------------------------------------------------- types
+
+  late final Map<Class, _TypedList> _typedLists = () {
+    final m = <Class, _TypedList>{};
+    void add(String name, String elem, bool signed, bool float, String ffi) {
+      final cls = index.getClass('raya:typed_data', name);
+      m[cls] = _TypedList(
+        cls,
+        elem,
+        signed,
+        float,
+        ffi,
+        index.getProcedure('raya:ffi', '${name}Address', 'get:address'),
+      );
+    }
+
+    add('Float64List', 'double', true, true, 'Double');
+    add('Float32List', 'float', true, true, 'Float');
+    add('Int8List', 'i8', true, false, 'Int8');
+    add('Uint8List', 'i8', false, false, 'Uint8');
+    add('Int16List', 'i16', true, false, 'Int16');
+    add('Uint16List', 'i16', false, false, 'Uint16');
+    add('Int32List', 'i32', true, false, 'Int32');
+    add('Uint32List', 'i32', false, false, 'Uint32');
+    add('Int64List', 'i64', true, false, 'Int64');
+    add('Uint64List', 'i64', false, false, 'Uint64');
+    return m;
+  }();
+
+  /// int/double/bool, or null.
+  _Ty? _scalar(DartType t) {
+    if (t is! InterfaceType || t.nullability != Nullability.nonNullable) {
+      return null;
+    }
+    if (t.classNode == coreTypes.intClass) return _Ty.i64;
+    if (t.classNode == coreTypes.doubleClass) return _Ty.f64;
+    if (t.classNode == coreTypes.boolClass) return _Ty.i1;
+    return null;
+  }
+
+  _TypedList? _typedList(DartType t) {
+    if (t is! InterfaceType || t.nullability != Nullability.nonNullable) {
+      return null;
+    }
+    return _typedLists[t.classNode];
+  }
+
+  bool _hasPragma(Annotatable node, String name) {
+    for (final a in node.annotations) {
+      if (a is ConstantExpression) {
+        final c = a.constant;
+        if (c is InstanceConstant && c.classNode == coreTypes.pragmaClass) {
+          final n = c.fieldValues[coreTypes.pragmaName.fieldReference];
+          if (n is StringConstant && n.value == name) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------- driver
+
+  void run(List<Library> libraries) {
+    for (final lib in libraries) {
+      final procs = [
+        ...lib.procedures,
+        for (final c in lib.classes) ...c.procedures,
+      ];
+      final entries = <_FnInfo>[];
+      // 1. Functions.
+      for (final p in procs) {
+        if (_hasPragma(p, 'raya:no-native')) continue;
+        final info = _function(p);
+        if (info == null) continue;
+        final wanted = _hasPragma(p, 'raya:native') || (auto && info.hasLoop);
+        if (info.state == _State.ok && wanted) {
+          entries.add(info);
+        } else if (info.state == _State.failed &&
+            _hasPragma(p, 'raya:native')) {
+          report.writeln('not native: ${_where(p)}: ${info.why}');
+        }
+      }
+      for (final e in entries) {
+        _entry(lib, e);
+      }
+      // 2. Loops in everything else.
+      final entryProcs = {for (final e in entries) e.proc};
+      for (final p in procs) {
+        if (entryProcs.contains(p) || p.isExternal || p.isAbstract) continue;
+        if (_hasPragma(p, 'raya:no-native')) continue;
+        final body = p.function.body;
+        if (body == null) continue;
+        _Outliner(this, lib, p).visit(body);
+      }
+      for (final c in lib.classes) {
+        for (final k in c.constructors) {
+          if (_hasPragma(k, 'raya:no-native')) continue;
+          final body = k.function.body;
+          if (body != null) _Outliner(this, lib, k).visit(body);
+        }
+      }
+    }
+    // Rewrites last: compiling reads the original bodies.
+    for (final r in _rewrites) {
+      r.apply();
+    }
+  }
+
+  String _where(Member m) {
+    final loc = m.location;
+    final cls = m.enclosingClass;
+    return '${cls != null ? '${cls.name}.' : ''}${m.name.text}'
+        '${loc != null ? ' (${loc.file.pathSegments.last}:${loc.line})' : ''}';
+  }
+
+  /// Compiles [p] as an internal LLVM function; null if its signature can't
+  /// qualify.
+  _FnInfo? _function(Procedure p) {
+    final cached = _fns[p];
+    if (cached != null) return cached;
+    if (!p.isStatic ||
+        p.kind != ProcedureKind.Method ||
+        p.isExternal ||
+        p.isAbstract ||
+        p.function.body == null ||
+        p.function.asyncMarker != AsyncMarker.Sync ||
+        p.function.typeParameters.isNotEmpty ||
+        p.function.namedParameters.isNotEmpty ||
+        p.function.requiredParameterCount !=
+            p.function.positionalParameters.length ||
+        p.enclosingLibrary.importUri.isScheme('raya')) {
+      return null;
+    }
+    final params = <Object>[];
+    for (final v in p.function.positionalParameters) {
+      final s = _scalar(v.type);
+      final td = _typedList(v.type);
+      if (s != null) {
+        params.add(s);
+      } else if (td != null) {
+        params.add(td);
+      } else {
+        return null;
+      }
+    }
+    final rt = p.function.returnType;
+    final ret = _scalar(rt);
+    if (ret == null && rt is! VoidType) return null;
+    final info = _FnInfo(p)
+      ..params = params
+      ..ret = ret
+      ..name = '"rn.${_symbols++}.${p.name.text}"';
+    _fns[p] = info;
+    try {
+      final g = _Gen(this, p, info);
+      info.ll = g.function();
+      info.canFail = g.canFail;
+      info.hasLoop = g.hasLoop;
+      info.state = _State.ok;
+    } on _Unsupported catch (e) {
+      info.state = _State.failed;
+      info.why = e.why;
+    }
+    return info;
+  }
+
+  String _symbol(Library lib, String what) {
+    final base = lib.importUri.pathSegments.isEmpty
+        ? 'lib'
+        : lib.importUri.pathSegments.last.replaceAll(RegExp(r'\.ray$'), '');
+    final clean = '${base}_$what'.replaceAll(RegExp(r'[^A-Za-z0-9_]'), '_');
+    return 'raya_native_${clean}_${_symbols++}';
+  }
+
+  /// Exports [info] as a C function and replaces its body with a leaf call.
+  void _entry(Library lib, _FnInfo info) {
+    final p = info.proc;
+    final sym = _symbol(lib, p.name.text);
+    final params = <String>[], args = <String>[];
+    for (var i = 0; i < info.params.length; i++) {
+      final k = info.params[i];
+      if (k is _TypedList) {
+        params..add('ptr %a$i')..add('i64 %a$i.n');
+        args..add('ptr %a$i')..add('i64 %a$i.n');
+      } else if (k == _Ty.i1) {
+        params.add('i64 %a$i');
+        args.add('i1 %b$i');
+      } else {
+        params.add('${(k as _Ty).ll} %a$i');
+        args.add('${k.ll} %a$i');
+      }
+    }
+    final ret = info.ret == null ? 'void' : (info.ret == _Ty.i1 ? 'i64' : info.ret!.ll);
+    final b = StringBuffer()
+      ..writeln('define $ret @$sym(${params.join(', ')}) #0 {')
+      ..writeln('entry:')
+      ..writeln('  %err = alloca [3 x i64], align 8')
+      ..writeln('  store i64 0, ptr %err, align 8');
+    for (var i = 0; i < info.params.length; i++) {
+      if (info.params[i] == _Ty.i1) b.writeln('  %b$i = icmp ne i64 %a$i, 0');
+    }
+    final inner = info.ret == null ? 'void' : info.ret!.ll;
+    final call = 'call $inner @${info.name}(${[...args, 'ptr %err'].join(', ')})';
+    b.writeln(info.ret == null ? '  $call' : '  %r = $call');
+    if (info.canFail) b.writeln('  call void @rn.publish(ptr %err)');
+    if (info.ret == null) {
+      b.writeln('  ret void');
+    } else if (info.ret == _Ty.i1) {
+      b..writeln('  %rz = zext i1 %r to i64')..writeln('  ret i64 %rz');
+    } else {
+      b.writeln('  ret $ret %r');
+    }
+    b.writeln('}');
+    _exported.add(b.toString());
+    _roots.add(info);
+    report.writeln('native function: ${_where(p)} -> $sym');
+
+    final k = _Kernel(this, lib);
+    _rewrites.add(_Rewrite(() {
+      final ffiParams = <DartType>[], dartParams = <DartType>[];
+      final callArgs = <Expression>[];
+      for (var i = 0; i < info.params.length; i++) {
+        final v = p.function.positionalParameters[i];
+        final t = info.params[i];
+        if (t is _TypedList) {
+          ffiParams..add(k.pointerOf(t))..add(k.ffi('Int64'));
+          dartParams..add(k.pointerOf(t))..add(k.intType);
+          callArgs..add(k.address(t, VariableGet(v)))..add(k.length(t, VariableGet(v)));
+        } else if (t == _Ty.i1) {
+          ffiParams.add(k.ffi('Int64'));
+          dartParams.add(k.intType);
+          callArgs.add(k.boolToInt(VariableGet(v)));
+        } else {
+          ffiParams.add(k.ffi(t == _Ty.f64 ? 'Double' : 'Int64'));
+          dartParams.add(t == _Ty.f64 ? k.doubleType : k.intType);
+          callArgs.add(VariableGet(v));
+        }
+      }
+      final r = info.ret;
+      final ext = k.external(
+        sym,
+        ffiParams,
+        dartParams,
+        r == null ? k.ffi('Void') : k.ffi(r == _Ty.f64 ? 'Double' : 'Int64'),
+        r == null ? const VoidType() : (r == _Ty.f64 ? k.doubleType : k.intType),
+      );
+      Expression call = StaticInvocation(ext, Arguments(callArgs))
+        ..fileOffset = p.fileOffset;
+      if (r == _Ty.i1) call = k.intToBool(call);
+      final stmts = <Statement>[];
+      if (r == null) {
+        stmts.add(ExpressionStatement(call));
+        if (info.canFail) stmts.add(k.check());
+      } else if (info.canFail) {
+        final tmp = SyntheticVariable(
+          cosmeticName: ':raya-native-result',
+          initializer: call,
+          type: p.function.returnType,
+          isFinal: true,
+        );
+        stmts
+          ..add(VariableStatement(VariableDeclaration(tmp)))
+          ..add(k.check())
+          ..add(ReturnStatement(VariableGet(tmp)));
+      } else {
+        stmts.add(ReturnStatement(call));
+      }
+      p.function.body = Block(stmts)..parent = p.function;
+    }));
+  }
+
+  /// Tries to outline [loop] (a statement of [member]); true on success.
+  bool outlineLoop(Library lib, Member member, Statement loop) {
+    final free = _FreeVars()..scan(loop);
+    final inputs = <Variable>[], outputs = <Variable>[];
+    for (final v in free.used) {
+      if (free.declared.contains(v)) continue;
+      if (v is LateVariable || v is ThisVariable || v is LocalFunctionVariable ||
+          v is ConstVariable || v is CatchVariable) {
+        return false;
+      }
+      final s = _scalar(v.type);
+      final td = _typedList(v.type);
+      if (td != null) {
+        if (free.assigned.contains(v)) return false;
+      } else if (s == null) {
+        return false;
+      }
+      inputs.add(v);
+      if (s != null && free.assigned.contains(v)) outputs.add(v);
+    }
+    final sym = _symbol(lib, '${member.name.text}_loop');
+    final info = _FnInfo(member is Procedure ? member : _dummyProc)..name = sym;
+    String ll;
+    bool canFail;
+    try {
+      final g = _Gen(this, member, info);
+      ll = g.loopFunction(loop, inputs, outputs);
+      canFail = g.canFail;
+      if (!g.hasLoop) return false;
+    } on _Unsupported catch (e) {
+      if (_hasLoopInside(loop)) {
+        report.writeln('not native: loop in ${_where(member)}: ${e.why}');
+      }
+      return false;
+    }
+    _exported.add(ll);
+    report.writeln('native loop: ${_where(member)} line '
+        '${loop.location?.line ?? '?'} -> $sym');
+    final k = _Kernel(this, lib);
+    final parent = loop.parent;
+    _rewrites.add(_Rewrite(() {
+      final ffiParams = <DartType>[], dartParams = <DartType>[];
+      final callArgs = <Expression>[];
+      for (final v in inputs) {
+        final td = _typedList(v.type);
+        final s = _scalar(v.type);
+        if (td != null) {
+          ffiParams..add(k.pointerOf(td))..add(k.ffi('Int64'));
+          dartParams..add(k.pointerOf(td))..add(k.intType);
+          callArgs..add(k.address(td, VariableGet(v)))..add(k.length(td, VariableGet(v)));
+        } else if (s == _Ty.f64) {
+          ffiParams.add(k.ffi('Double'));
+          dartParams.add(k.doubleType);
+          callArgs.add(VariableGet(v));
+        } else {
+          ffiParams.add(k.ffi('Int64'));
+          dartParams.add(k.intType);
+          callArgs.add(s == _Ty.i1 ? k.boolToInt(VariableGet(v)) : VariableGet(v));
+        }
+      }
+      if (outputs.isNotEmpty) {
+        final td = _typedLists[index.getClass('raya:typed_data', 'Int64List')]!;
+        ffiParams.add(k.pointerOf(td));
+        dartParams.add(k.pointerOf(td));
+        callArgs.add(k.address(td, StaticGet(k.scratch(outputs.length))));
+      }
+      final ext = k.external(sym, ffiParams, dartParams, k.ffi('Void'), const VoidType());
+      final stmts = <Statement>[
+        ExpressionStatement(StaticInvocation(ext, Arguments(callArgs))..fileOffset = loop.fileOffset),
+      ];
+      for (var i = 0; i < outputs.length; i++) {
+        final v = outputs[i];
+        stmts.add(ExpressionStatement(VariableSet(v, k.readScratch(i, _scalar(v.type)!, outputs.length))));
+      }
+      if (canFail) stmts.add(k.check());
+      final block = Block(stmts)..fileOffset = loop.fileOffset;
+      _replaceStatement(parent!, loop, block);
+    }));
+    return true;
+  }
+
+  static final Procedure _dummyProc = Procedure(
+    Name('loop'),
+    ProcedureKind.Method,
+    FunctionNode(null),
+    fileUri: Uri(),
+  );
+
+  bool _hasLoopInside(Statement s) {
+    final f = _FreeVars()..scan(s);
+    return f.loops > 0;
+  }
+
+  // ---------------------------------------------------------------- module
+
+  String module() {
+    final b = StringBuffer()
+      ..writeln('; Raya native code: generated by raya compile exe from Raya source.')
+      ..writeln('@rn.err = internal thread_local global [3 x i64] zeroinitializer, align 8')
+      ..writeln()
+      ..writeln('define internal void @rn.publish(ptr %err) #1 {')
+      ..writeln('entry:')
+      ..writeln('  %c = load i64, ptr %err, align 8')
+      ..writeln('  %f = icmp ne i64 %c, 0')
+      ..writeln('  br i1 %f, label %pub, label %done')
+      ..writeln('pub:')
+      ..writeln('  %t = call ptr @llvm.threadlocal.address.p0(ptr @rn.err)')
+      ..writeln('  call void @llvm.memcpy.p0.p0.i64(ptr %t, ptr %err, i64 24, i1 false)')
+      ..writeln('  br label %done')
+      ..writeln('done:')
+      ..writeln('  ret void')
+      ..writeln('}')
+      ..writeln()
+      ..writeln('define i64 @raya_native_error(i64 %k) #0 {')
+      ..writeln('entry:')
+      ..writeln('  %t = call ptr @llvm.threadlocal.address.p0(ptr @rn.err)')
+      ..writeln('  %p = getelementptr [3 x i64], ptr %t, i64 0, i64 %k')
+      ..writeln('  %v = load i64, ptr %p, align 8')
+      ..writeln('  ret i64 %v')
+      ..writeln('}')
+      ..writeln()
+      ..writeln('define void @raya_native_clear() #0 {')
+      ..writeln('entry:')
+      ..writeln('  %t = call ptr @llvm.threadlocal.address.p0(ptr @rn.err)')
+      ..writeln('  store i64 0, ptr %t, align 8')
+      ..writeln('  ret void')
+      ..writeln('}')
+      ..writeln();
+    final used = <_FnInfo>{};
+    void mark(_FnInfo f) {
+      if (!used.add(f)) return;
+      for (final c in _calls[f] ?? const <_FnInfo>{}) {
+        mark(c);
+      }
+    }
+
+    for (final f in _roots) {
+      mark(f);
+    }
+    for (final f in _fns.values) {
+      if (f.state == _State.ok && used.contains(f)) b.writeln(f.ll);
+    }
+    for (final e in _exported) {
+      b.writeln(e);
+    }
+    b
+      ..writeln('declare ptr @llvm.threadlocal.address.p0(ptr)')
+      ..writeln('declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1)');
+    for (final d in _declares) {
+      b.writeln(d);
+    }
+    b
+      ..writeln('attributes #0 = { nounwind "frame-pointer"="non-leaf" }')
+      ..writeln('attributes #1 = { nounwind cold "frame-pointer"="non-leaf" }');
+    return b.toString();
+  }
+
+  /// Call graph between compiled functions, and the functions entries and
+  /// loops call, so only reachable ones are emitted.
+  final Map<_FnInfo, Set<_FnInfo>> _calls = {};
+  final Set<_FnInfo> _roots = {};
+}
+
+/// Variables a statement uses, declares and assigns; loops it contains.
+class _FreeVars extends RecursiveVisitor {
+  final Set<Variable> used = {};
+  final Set<Variable> declared = {};
+  final Set<Variable> assigned = {};
+  int loops = 0;
+
+  void scan(TreeNode n) => n.accept(this);
+
+  @override
+  void visitVariableGet(VariableGet node) {
+    used.add(node.variable);
+  }
+
+  @override
+  void visitVariableSet(VariableSet node) {
+    used.add(node.variable);
+    assigned.add(node.variable);
+    super.visitVariableSet(node);
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    declared.add(node.variable);
+    super.visitVariableDeclaration(node);
+  }
+
+  @override
+  void visitLet(Let node) {
+    declared.add(node.variable);
+    super.visitLet(node);
+  }
+
+  @override
+  void visitForInStatement(ForInStatement node) {
+    declared.add(node.variable);
+    loops++;
+    super.visitForInStatement(node);
+  }
+
+  @override
+  void visitForStatement(ForStatement node) {
+    loops++;
+    super.visitForStatement(node);
+  }
+
+  @override
+  void visitWhileStatement(WhileStatement node) {
+    loops++;
+    super.visitWhileStatement(node);
+  }
+
+  @override
+  void visitDoStatement(DoStatement node) {
+    loops++;
+    super.visitDoStatement(node);
+  }
+}
+
+void _replaceStatement(TreeNode parent, Statement old, Statement replacement) {
+  replacement.parent = parent;
+  if (parent is Block) {
+    final i = parent.statements.indexOf(old);
+    parent.statements[i] = replacement;
+  } else if (parent is LabeledStatement) {
+    parent.body = replacement;
+  } else if (parent is IfStatement) {
+    if (identical(parent.then, old)) {
+      parent.then = replacement;
+    } else {
+      parent.otherwise = replacement;
+    }
+  } else if (parent is ForStatement) {
+    parent.body = replacement;
+  } else if (parent is WhileStatement) {
+    parent.body = replacement;
+  } else if (parent is DoStatement) {
+    parent.body = replacement;
+  } else if (parent is ForInStatement) {
+    parent.body = replacement;
+  } else if (parent is FunctionNode) {
+    parent.body = replacement;
+  } else {
+    throw StateError('raya native: cannot replace a loop under ${parent.runtimeType}');
+  }
+}
+
+/// Finds the outermost loops that qualify.
+class _Outliner {
+  final _RayaNative n;
+  final Library lib;
+  final Member member;
+  _Outliner(this.n, this.lib, this.member);
+
+  void visit(Statement s) {
+    switch (s) {
+      case ForStatement() || WhileStatement() || DoStatement() || ForInStatement():
+        final target = s.parent is LabeledStatement ? s.parent as Statement : s;
+        if (n.outlineLoop(lib, member, target)) return;
+        switch (s) {
+          case ForStatement(:final body):
+            visit(body);
+          case WhileStatement(:final body):
+            visit(body);
+          case DoStatement(:final body):
+            visit(body);
+          case ForInStatement(:final body):
+            visit(body);
+          default:
+        }
+      case Block(:final statements):
+        for (final st in [...statements]) {
+          visit(st);
+        }
+      case LabeledStatement(:final body):
+        visit(body);
+      case IfStatement(:final then, :final otherwise):
+        visit(then);
+        if (otherwise != null) visit(otherwise);
+      case TryCatch(:final body, :final catches):
+        visit(body);
+        for (final c in catches) {
+          visit(c.body);
+        }
+      case TryFinally(:final body, :final finalizer):
+        visit(body);
+        visit(finalizer);
+      default:
+    }
+  }
+}
+
+/// Builds the kernel side: FFI declarations, calls, error checks.
+class _Kernel {
+  final _RayaNative n;
+  final Library lib;
+  _Kernel(this.n, this.lib);
+
+  CoreTypes get ct => n.coreTypes;
+  DartType get intType => ct.intNonNullableRawType;
+  DartType get doubleType => ct.doubleNonNullableRawType;
+  DartType get boolType => ct.boolNonNullableRawType;
+
+  static final Map<Library, Map<String, Member>> _perLibrary = {};
+  Map<String, Member> get _lib => _perLibrary.putIfAbsent(lib, () => {});
+
+  InterfaceType ffi(String name) => InterfaceType(
+    n.index.getClass('raya:ffi', name),
+    Nullability.nonNullable,
+  );
+
+  InterfaceType pointerOf(_TypedList td) => InterfaceType(
+    n.index.getClass('raya:ffi', 'Pointer'),
+    Nullability.nonNullable,
+    [ffi(td.ffiElem)],
+  );
+
+  Expression address(_TypedList td, Expression list) =>
+      StaticInvocation(td.address, Arguments([list]));
+
+  Expression length(_TypedList td, Expression list) => InstanceGet(
+    InstanceAccessKind.Instance,
+    list,
+    Name('length'),
+    interfaceTarget: n.hierarchy.getInterfaceMember(td.cls, Name('length'))!,
+    resultType: intType,
+  );
+
+  Expression boolToInt(Expression b) =>
+      ConditionalExpression(b, IntLiteral(1), IntLiteral(0), intType);
+
+  Expression intToBool(Expression i) => Not(_eq(i, IntLiteral(0)));
+
+  Expression _eq(Expression a, Expression b) => EqualsCall(
+    a,
+    b,
+    interfaceTarget: n.hierarchy.getInterfaceMember(ct.intClass, Name('==')) as Procedure,
+    functionType: FunctionType([ct.objectNonNullableRawType], boolType, Nullability.nonNullable),
+  );
+
+  Expression _op(Expression a, String op, List<Expression> args, Class cls, DartType result) {
+    final target = n.hierarchy.getInterfaceMember(cls, Name(op))!;
+    return InstanceInvocation(
+      InstanceAccessKind.Instance,
+      a,
+      Name(op),
+      Arguments(args),
+      interfaceTarget: target as Procedure,
+      functionType: FunctionType(
+        [for (final _ in args) cls == ct.doubleClass ? ct.numNonNullableRawType : intType],
+        result,
+        Nullability.nonNullable,
+      ),
+    );
+  }
+
+  /// `@Native<ffi>(symbol: sym, isLeaf: true) external R name(params);`
+  Procedure external(
+    String sym,
+    List<DartType> ffiParams,
+    List<DartType> dartParams,
+    DartType ffiRet,
+    DartType dartRet,
+  ) {
+    final existing = _lib['ext:$sym'];
+    if (existing != null) return existing as Procedure;
+    final fnType = FunctionType(ffiParams, ffiRet, Nullability.nonNullable);
+    final nativeClass = n.index.getClass('raya:ffi', 'Native');
+    final annotation = ConstantExpression(
+      InstanceConstant(nativeClass.reference, [fnType], {
+        n.index.getField('raya:ffi', 'Native', 'symbol').fieldReference: StringConstant(sym),
+        n.index.getField('raya:ffi', 'Native', 'assetId').fieldReference: NullConstant(),
+        n.index.getField('raya:ffi', 'Native', 'isLeaf').fieldReference: BoolConstant(true),
+      }),
+      InterfaceType(nativeClass, Nullability.nonNullable, [fnType]),
+    );
+    final proc = Procedure(
+      Name('_raya\$native\$$sym', lib),
+      ProcedureKind.Method,
+      FunctionNode(
+        null,
+        positionalParameters: [
+          for (var i = 0; i < dartParams.length; i++)
+            PositionalParameter(cosmeticName: 'a$i', type: dartParams[i]),
+        ],
+        returnType: dartRet,
+      ),
+      isStatic: true,
+      isExternal: true,
+      fileUri: lib.fileUri,
+    )..fileOffset = lib.fileOffset;
+    proc.addAnnotation(annotation);
+    lib.addProcedure(proc);
+    _ensureFfiImport();
+    _lib['ext:$sym'] = proc;
+    return proc;
+  }
+
+  void _ensureFfiImport() {
+    final ffiLib = n.index.getLibrary('raya:ffi');
+    for (final d in lib.dependencies) {
+      if (d.targetLibrary == ffiLib) return;
+    }
+    lib.addDependency(LibraryDependency.import(ffiLib));
+  }
+
+  /// Per-library `static final Int64List` holding loop results.
+  Field scratch(int size) {
+    final existing = _lib['scratch'] as Field?;
+    final want = size < 16 ? 16 : size;
+    if (existing != null) {
+      final cur = ((existing.initializer as StaticInvocation).arguments.positional.single as IntLiteral);
+      if (cur.value < want) cur.value = want;
+      return existing;
+    }
+    final cls = n.index.getClass('raya:typed_data', 'Int64List');
+    final field = Field.immutable(
+      Name('_raya\$native\$scratch', lib),
+      type: InterfaceType(cls, Nullability.nonNullable),
+      initializer: StaticInvocation(
+        n.index.getProcedure('raya:typed_data', 'Int64List', ''),
+        Arguments([IntLiteral(want)]),
+      ),
+      isStatic: true,
+      isFinal: true,
+      fileUri: lib.fileUri,
+    )..fileOffset = lib.fileOffset;
+    lib.addField(field);
+    _lib['scratch'] = field;
+    return field;
+  }
+
+  /// The i-th loop result, as an int, double (bits) or bool.
+  Expression readScratch(int i, _Ty t, int size) {
+    final cls = n.index.getClass('raya:typed_data', 'Int64List');
+    final get = InstanceInvocation(
+      InstanceAccessKind.Instance,
+      StaticGet(scratch(size)),
+      Name('[]'),
+      Arguments([IntLiteral(i)]),
+      interfaceTarget: n.hierarchy.getInterfaceMember(cls, Name('[]')) as Procedure,
+      functionType: FunctionType([intType], intType, Nullability.nonNullable),
+    );
+    switch (t) {
+      case _Ty.i64:
+        return get;
+      case _Ty.i1:
+        return intToBool(get);
+      case _Ty.f64:
+        // The native side stores the double's bits in an Int64List slot; read
+        // them back through a Float64List view of the same scratch buffer.
+        return StaticInvocation(_bitsToDouble(), Arguments([IntLiteral(i)]));
+    }
+  }
+
+  /// `double _raya$native$f64(int i)`: slot i of the scratch, as a double.
+  Procedure _bitsToDouble() {
+    final existing = _lib['f64'];
+    if (existing != null) return existing as Procedure;
+    final f64 = n.index.getClass('raya:typed_data', 'Float64List');
+    final i = PositionalParameter(cosmeticName: 'i', type: intType);
+    final view = StaticInvocation(
+      n.index.getProcedure('raya:typed_data', 'Float64List', 'view'),
+      Arguments([
+        InstanceGet(
+          InstanceAccessKind.Instance,
+          StaticGet(scratch(1)),
+          Name('buffer'),
+          interfaceTarget: n.hierarchy.getInterfaceMember(
+            n.index.getClass('raya:typed_data', 'Int64List'), Name('buffer'))!,
+          resultType: InterfaceType(n.index.getClass('raya:typed_data', 'ByteBuffer'), Nullability.nonNullable),
+        ),
+      ]),
+    );
+    final body = ReturnStatement(
+      InstanceInvocation(
+        InstanceAccessKind.Instance,
+        view,
+        Name('[]'),
+        Arguments([VariableGet(i)]),
+        interfaceTarget: n.hierarchy.getInterfaceMember(f64, Name('[]')) as Procedure,
+        functionType: FunctionType([intType], doubleType, Nullability.nonNullable),
+      ),
+    );
+    final proc = Procedure(
+      Name('_raya\$native\$f64', lib),
+      ProcedureKind.Method,
+      FunctionNode(Block([body]), positionalParameters: [i], returnType: doubleType),
+      isStatic: true,
+      fileUri: lib.fileUri,
+    )..fileOffset = lib.fileOffset;
+    lib.addProcedure(proc);
+    _lib['f64'] = proc;
+    return proc;
+  }
+
+  /// `_raya$native$check();`: throws the error the native code stopped on.
+  Statement check() => ExpressionStatement(StaticInvocation(_checkProc(), Arguments([])));
+
+  Procedure _checkProc() {
+    final existing = _lib['check'];
+    if (existing != null) return existing as Procedure;
+    final err = external('raya_native_error', [ffi('Int64')], [intType], ffi('Int64'), intType);
+    final clear = external('raya_native_clear', [], [], ffi('Void'), const VoidType());
+    Expression e(int k) => StaticInvocation(err, Arguments([IntLiteral(k)]));
+    VariableDeclaration local(String name, Expression init, DartType t) => VariableDeclaration(
+      SyntheticVariable(cosmeticName: name, initializer: init, type: t, isFinal: true),
+    );
+    final c = local(':raya-c', e(0), intType);
+    final a = local(':raya-a', e(1), intType);
+    final b = local(':raya-b', e(2), intType);
+    // The double for code >= 6 travels as its bits in slot 1.
+    final d = local(':raya-d', StaticInvocation(_bitsOf(), Arguments([VariableGet(a.variable)])), doubleType);
+    Statement when(int code, Expression throwing) => IfStatement(
+      _eq(VariableGet(c.variable), IntLiteral(code)),
+      ExpressionStatement(throwing),
+      null,
+    );
+    final A = () => VariableGet(a.variable), B = () => VariableGet(b.variable), D = () => VariableGet(d.variable);
+    final body = Block([
+      VariableStatement(c),
+      IfStatement(_eq(VariableGet(c.variable), IntLiteral(0)), ReturnStatement(), null),
+      VariableStatement(a),
+      VariableStatement(b),
+      ExpressionStatement(StaticInvocation(clear, Arguments([]))),
+      when(
+        1,
+        StaticInvocation(
+          n.index.getProcedure('raya:core', 'RangeError', 'checkValidIndex'),
+          Arguments([A(), NullLiteral(), StringLiteral('index'), B()]),
+        ),
+      ),
+      when(2, _op(A(), '~/', [B()], ct.intClass, intType)),
+      when(3, _op(A(), '<<', [B()], ct.intClass, intType)),
+      when(4, _op(A(), '>>', [B()], ct.intClass, intType)),
+      when(5, _op(A(), '>>>', [B()], ct.intClass, intType)),
+      VariableStatement(d),
+      when(6, _op(D(), 'toInt', [], ct.doubleClass, intType)),
+      when(7, _op(D(), 'floor', [], ct.doubleClass, intType)),
+      when(8, _op(D(), 'ceil', [], ct.doubleClass, intType)),
+      when(9, _op(D(), 'round', [], ct.doubleClass, intType)),
+      when(10, _op(D(), 'truncate', [], ct.doubleClass, intType)),
+      ExpressionStatement(
+        Throw(
+          ConstructorInvocation(
+            n.index.getConstructor('raya:core', 'StateError', ''),
+            Arguments([StringLiteral('raya native: unknown error')]),
+          ),
+        ),
+      ),
+    ]);
+    final proc = Procedure(
+      Name('_raya\$native\$check', lib),
+      ProcedureKind.Method,
+      FunctionNode(body, returnType: const VoidType()),
+      isStatic: true,
+      fileUri: lib.fileUri,
+    )..fileOffset = lib.fileOffset;
+    lib.addProcedure(proc);
+    _lib['check'] = proc;
+    return proc;
+  }
+
+  /// `double _raya$native$bits(int bits)` via a one-slot Int64List view.
+  Procedure _bitsOf() {
+    final existing = _lib['bits'];
+    if (existing != null) return existing as Procedure;
+    final i64 = n.index.getClass('raya:typed_data', 'Int64List');
+    final f64 = n.index.getClass('raya:typed_data', 'Float64List');
+    final bits = PositionalParameter(cosmeticName: 'bits', type: intType);
+    final list = SyntheticVariable(
+      cosmeticName: ':raya-l',
+      initializer: StaticInvocation(n.index.getProcedure('raya:typed_data', 'Int64List', ''), Arguments([IntLiteral(1)])),
+      type: InterfaceType(i64, Nullability.nonNullable),
+      isFinal: true,
+    );
+    final body = Block([
+      VariableStatement(VariableDeclaration(list)),
+      ExpressionStatement(InstanceInvocation(
+        InstanceAccessKind.Instance,
+        VariableGet(list),
+        Name('[]='),
+        Arguments([IntLiteral(0), VariableGet(bits)]),
+        interfaceTarget: n.hierarchy.getInterfaceMember(i64, Name('[]='), setter: false) as Procedure,
+        functionType: FunctionType([intType, intType], const VoidType(), Nullability.nonNullable),
+      )),
+      ReturnStatement(InstanceInvocation(
+        InstanceAccessKind.Instance,
+        StaticInvocation(
+          n.index.getProcedure('raya:typed_data', 'Float64List', 'view'),
+          Arguments([
+            InstanceGet(
+              InstanceAccessKind.Instance,
+              VariableGet(list),
+              Name('buffer'),
+              interfaceTarget: n.hierarchy.getInterfaceMember(i64, Name('buffer'))!,
+              resultType: InterfaceType(n.index.getClass('raya:typed_data', 'ByteBuffer'), Nullability.nonNullable),
+            ),
+          ]),
+        ),
+        Name('[]'),
+        Arguments([IntLiteral(0)]),
+        interfaceTarget: n.hierarchy.getInterfaceMember(f64, Name('[]')) as Procedure,
+        functionType: FunctionType([intType], doubleType, Nullability.nonNullable),
+      )),
+    ]);
+    final proc = Procedure(
+      Name('_raya\$native\$bits', lib),
+      ProcedureKind.Method,
+      FunctionNode(body, positionalParameters: [bits], returnType: doubleType),
+      isStatic: true,
+      fileUri: lib.fileUri,
+    )..fileOffset = lib.fileOffset;
+    lib.addProcedure(proc);
+    _lib['bits'] = proc;
+    return proc;
+  }
+}
+
+/// An index `i + k + c`: k a loop-invariant int variable (or none), c a
+/// constant.
+typedef _Off = (Variable? k, int c);
+
+/// A counted loop's proven-safe accesses: `list[i + k + c]` for i in the
+/// loop.
+class _Safe {
+  final Variable i;
+  final Set<(Variable, _Off)> accesses;
+  final _FreeVars scan; // what the loop declares and assigns
+  _Safe(this.i, this.accesses, this.scan);
+}
+
+/// Generates one LLVM function from kernel.
+class _Gen {
+  final _RayaNative n;
+  final Member member;
+  final _FnInfo info;
+  final StaticTypeContext ctx;
+  final StringBuffer _allocas = StringBuffer();
+  final StringBuffer _b = StringBuffer();
+  int _t = 0, _l = 0;
+  String _block = 'entry';
+  bool _terminated = false;
+  bool canFail = false;
+  bool hasLoop = false;
+  bool _inLoopFunction = false;
+
+  final Map<Variable, _Slot> _slots = {};
+  final Map<Variable, _Arr> _arrays = {};
+  final Map<LabeledStatement, String> _breaks = {};
+  final List<_Safe> _safe = [];
+
+  _Gen(this.n, this.member, this.info)
+    : ctx = StaticTypeContext(member, n.env);
+
+  String _tmp() => '%v${_t++}';
+  String _label(String hint) => '$hint${_l++}';
+
+  void _emit(String s) {
+    if (_terminated) _start(_label('dead'));
+    _b.writeln('  $s');
+  }
+
+  void _term(String s) {
+    if (_terminated) _start(_label('dead'));
+    _b.writeln('  $s');
+    _terminated = true;
+  }
+
+  void _start(String label) {
+    if (!_terminated) _b.writeln('  br label %$label');
+    _b.writeln('$label:');
+    _block = label;
+    _terminated = false;
+  }
+
+  String _alloca(String ty) {
+    final p = '%s${_t++}';
+    _allocas.writeln('  $p = alloca $ty, align 8');
+    return p;
+  }
+
+  // ------------------------------------------------------------ functions
+
+  String function() {
+    final p = member as Procedure;
+    final params = <String>[];
+    var i = 0;
+    for (final v in p.function.positionalParameters) {
+      final k = info.params[i];
+      if (k is _TypedList) {
+        params..add('ptr %p$i')..add('i64 %p$i.n');
+        _arrays[v] = _Arr('%p$i', '%p$i.n', k);
+      } else {
+        final t = k as _Ty;
+        params.add('${t.ll} %p$i');
+        final slot = _alloca(t.ll);
+        _allocas.writeln('  store ${t.ll} %p$i, ptr $slot');
+        _slots[v] = _Slot(slot, t);
+      }
+      i++;
+    }
+    params.add('ptr %err');
+    _stmt(p.function.body!);
+    if (!_terminated) {
+      _term(info.ret == null ? 'ret void' : 'ret ${info.ret!.ll} ${_zero(info.ret!)}');
+    }
+    final errExit = _errExitBody(() => info.ret == null ? 'ret void' : 'ret ${info.ret!.ll} ${_zero(info.ret!)}');
+    final ret = info.ret == null ? 'void' : info.ret!.ll;
+    return 'define internal $ret @${info.name}(${params.join(', ')}) #0 {\n'
+        'entry:\n$_allocas$_b$errExit}\n';
+  }
+
+  String _zero(_Ty t) => switch (t) {
+    _Ty.i64 => '0',
+    _Ty.f64 => '0.0',
+    _Ty.i1 => 'false',
+  };
+
+  String _errExitBody(String Function() ret) => canFail ? 'err.exit:\n  ${ret()}\n' : '';
+
+  /// An exported `void sym(inputs..., ptr out)` running [loop].
+  String loopFunction(Statement loop, List<Variable> inputs, List<Variable> outputs) {
+    _inLoopFunction = true;
+    final params = <String>[];
+    var i = 0;
+    for (final v in inputs) {
+      final td = n._typedList(v.type);
+      if (td != null) {
+        params..add('ptr %p$i')..add('i64 %p$i.n');
+        _arrays[v] = _Arr('%p$i', '%p$i.n', td);
+      } else {
+        final t = n._scalar(v.type)!;
+        final slot = _alloca(t.ll);
+        if (t == _Ty.i1) {
+          params.add('i64 %p$i');
+          _allocas
+            ..writeln('  %p$i.b = icmp ne i64 %p$i, 0')
+            ..writeln('  store i1 %p$i.b, ptr $slot');
+        } else {
+          params.add('${t.ll} %p$i');
+          _allocas.writeln('  store ${t.ll} %p$i, ptr $slot');
+        }
+        _slots[v] = _Slot(slot, t);
+      }
+      i++;
+    }
+    if (outputs.isNotEmpty) params.add('ptr %out');
+    _allocas
+      ..writeln('  %err = alloca [3 x i64], align 8')
+      ..writeln('  store i64 0, ptr %err, align 8');
+    _stmt(loop);
+    String writeBack() {
+      final w = StringBuffer();
+      for (var k = 0; k < outputs.length; k++) {
+        final s = _slots[outputs[k]]!;
+        final v = '%o${_t++}';
+        w.writeln('  $v = load ${s.t.ll}, ptr ${s.ptr}');
+        final slot = '%o${_t++}';
+        w.writeln('  $slot = getelementptr i64, ptr %out, i64 $k');
+        switch (s.t) {
+          case _Ty.i64:
+            w.writeln('  store i64 $v, ptr $slot, align 8');
+          case _Ty.f64:
+            w.writeln('  store double $v, ptr $slot, align 8');
+          case _Ty.i1:
+            final z = '%o${_t++}';
+            w
+              ..writeln('  $z = zext i1 $v to i64')
+              ..writeln('  store i64 $z, ptr $slot, align 8');
+        }
+      }
+      return w.toString();
+    }
+
+    if (!_terminated) {
+      _b.write(writeBack());
+      _term('ret void');
+    }
+    final errExit = canFail
+        ? 'err.exit:\n${writeBack()}  call void @rn.publish(ptr %err)\n  ret void\n'
+        : '';
+    n._roots.addAll(_callees);
+    return 'define void @${info.name}(${params.join(', ')}) #0 {\n'
+        'entry:\n$_allocas$_b$errExit}\n';
+  }
+
+  final Set<_FnInfo> _callees = {};
+
+  // ------------------------------------------------------------ errors
+
+  /// Stops with error [code]: Raya rethrows it from the payloads.
+  void _fail(String cond, int code, String a, String b) {
+    canFail = true;
+    final bad = _label('fail'), ok = _label('ok');
+    _term('br i1 $cond, label %$bad, label %$ok');
+    _b.writeln('$bad:');
+    _terminated = false;
+    _emit('store i64 $code, ptr %err, align 8');
+    final p1 = _tmp(), p2 = _tmp();
+    _emit('$p1 = getelementptr i64, ptr %err, i64 1');
+    _emit('store i64 $a, ptr $p1, align 8');
+    _emit('$p2 = getelementptr i64, ptr %err, i64 2');
+    _emit('store i64 $b, ptr $p2, align 8');
+    _term('br label %err.exit');
+    _b.writeln('$ok:');
+    _block = ok;
+    _terminated = false;
+  }
+
+  // ------------------------------------------------------------ statements
+
+  void _stmt(Statement s) {
+    switch (s) {
+      case Block(:final statements):
+        for (final st in statements) {
+          _stmt(st);
+        }
+      case EmptyStatement():
+        break;
+      case ExpressionStatement(:final expression):
+        _expr(expression, effect: true);
+      case VariableStatement(:final declaration):
+        _declare(declaration.variable);
+      case IfStatement(:final condition, :final then, :final otherwise):
+        final c = _bool(condition);
+        final t = _label('then'), e = _label('else'), j = _label('endif');
+        _term('br i1 ${c.r}, label %$t, label %${otherwise != null ? e : j}');
+        _start(t);
+        _stmt(then);
+        if (otherwise != null) {
+          if (!_terminated) _term('br label %$j');
+          _start(e);
+          _stmt(otherwise);
+        }
+        _start(j);
+      case LabeledStatement(:final body):
+        final exit = _label('brk');
+        _breaks[s] = exit;
+        _stmt(body);
+        _start(exit);
+      case BreakStatement(:final target):
+        final l = _breaks[target] ?? _no('break out of native code');
+        _term('br label %$l');
+      case ReturnStatement(:final expression):
+        if (_inLoopFunction) _no('return inside a loop');
+        if (expression == null) {
+          _term('ret void');
+        } else {
+          final v = _expr(expression)!;
+          final want = info.ret!;
+          _term('ret ${want.ll} ${_convert(v, want).r}');
+        }
+      case ForStatement():
+        _for(s);
+      case WhileStatement(:final condition, :final body):
+        hasLoop = true;
+        final c = _label('while'), b = _label('body'), x = _label('wend');
+        _start(c);
+        final v = _bool(condition);
+        _term('br i1 ${v.r}, label %$b, label %$x');
+        _start(b);
+        _stmt(body);
+        if (!_terminated) _term('br label %$c');
+        _start(x);
+      case DoStatement(:final body, :final condition):
+        hasLoop = true;
+        final b = _label('do'), c = _label('dcond'), x = _label('dend');
+        _start(b);
+        _stmt(body);
+        _start(c);
+        final v = _bool(condition);
+        _term('br i1 ${v.r}, label %$b, label %$x');
+        _start(x);
+      case ForInStatement():
+        _forIn(s);
+      default:
+        _no('statement ${s.runtimeType}');
+    }
+  }
+
+  void _declare(Variable v) {
+    if (v is LateVariable) _no('late variable');
+    final s = n._scalar(v.type);
+    if (s == null) {
+      final td = n._typedList(v.type);
+      final init = v.initializer;
+      if (td != null && v.isFinal && init is VariableGet && _arrays.containsKey(init.variable)) {
+        _arrays[v] = _arrays[init.variable]!;
+        return;
+      }
+      _no('local of type ${v.type}');
+    }
+    final slot = _alloca(s.ll);
+    _slots[v] = _Slot(slot, s);
+    final init = v.initializer;
+    if (init != null) {
+      final val = _convert(_expr(init)!, s);
+      _emit('store ${s.ll} ${val.r}, ptr $slot');
+    }
+  }
+
+  void _for(ForStatement f) {
+    hasLoop = true;
+    for (final d in f.variables) {
+      _declare(d.variable);
+    }
+    final safe = _countedLoop(f);
+    if (safe == null) {
+      _forCore(f);
+      return;
+    }
+    // Prove every list[i + k + c] in range once (in 128-bit arithmetic, so
+    // nothing wraps); run the unchecked copy if so.
+    final (i, bound, inclusive, accesses, scan) = safe;
+    final a = _tmp();
+    _emit('$a = load i64, ptr ${_slots[i]!.ptr}');
+    final b = _convert(_expr(bound)!, _Ty.i64).r;
+    final noRun = _tmp();
+    _emit('$noRun = icmp ${inclusive ? 'sgt' : 'sge'} i64 $a, $b');
+    String wide(String v) {
+      final r = _tmp();
+      _emit('$r = sext i64 $v to i128');
+      return r;
+    }
+
+    final a128 = wide(a), b128 = wide(b);
+    var ok = 'true';
+    for (final (arr, (k, c)) in accesses) {
+      final len = wide(_arrays[arr]!.len);
+      var off = '$c';
+      if (k != null) {
+        final kv = _tmp(), sum = _tmp();
+        _emit('$kv = load i64, ptr ${_slots[k]!.ptr}');
+        _emit('$sum = add i128 ${wide(kv)}, $c');
+        off = sum;
+      }
+      final first = _tmp(), last = _tmp(), lo = _tmp(), hi = _tmp(), both = _tmp(), next = _tmp();
+      // first index a + off >= 0; last index (b - 1 or b) + off < len.
+      _emit('$first = add i128 $a128, $off');
+      _emit('$lo = icmp sge i128 $first, 0');
+      _emit('$last = add i128 $b128, $off');
+      _emit('$hi = icmp ${inclusive ? 'slt' : 'sle'} i128 $last, $len');
+      _emit('$both = and i1 $lo, $hi');
+      _emit('$next = and i1 $ok, $both');
+      ok = next;
+    }
+    final go = _tmp();
+    _emit('$go = or i1 $noRun, $ok');
+    final fast = _label('fast'), slow = _label('slow'), join = _label('join');
+    _term('br i1 $go, label %$fast, label %$slow');
+    _start(fast);
+    _safe.add(_Safe(i, accesses, scan));
+    _forCore(f);
+    _safe.removeLast();
+    _term('br label %$join');
+    _start(slow);
+    _forCore(f);
+    _start(join);
+  }
+
+  void _forCore(ForStatement f) {
+    final c = _label('for'), b = _label('fbody'), u = _label('fnext'), x = _label('fend');
+    _start(c);
+    final cond = f.condition;
+    if (cond != null) {
+      final v = _bool(cond);
+      _term('br i1 ${v.r}, label %$b, label %$x');
+    } else {
+      _term('br label %$b');
+    }
+    _start(b);
+    _stmt(f.body);
+    _start(u);
+    for (final e in f.updates) {
+      _expr(e, effect: true);
+    }
+    _term('br label %$c');
+    _start(x);
+  }
+
+  /// `for (var i = a; i < b [&& ...]; i = i + 1)` with i not assigned in the
+  /// body and b loop-invariant: the variable, b, `<=`?, and the `list[i + c]`
+  /// accesses to prove.
+  (Variable, Expression, bool, Set<(Variable, _Off)>, _FreeVars)? _countedLoop(ForStatement f) {
+    if (f.variables.length != 1 || f.updates.length != 1) return null;
+    final i = f.variables.single.variable;
+    if (n._scalar(i.type) != _Ty.i64) return null;
+    final u = f.updates.single;
+    if (u is! VariableSet || u.variable != i || !_isPlusOne(u.value, i)) return null;
+    var cond = f.condition;
+    while (cond is LogicalExpression && cond.operatorEnum == LogicalExpressionOperator.AND) {
+      cond = cond.left;
+    }
+    if (cond is! InstanceInvocation) return null;
+    final op = cond.name.text;
+    if ((op != '<' && op != '<=') || !_isVar(cond.receiver, i)) return null;
+    final bound = cond.arguments.positional.single;
+    final scan = _FreeVars()..scan(f.body);
+    if (scan.assigned.contains(i)) return null;
+    scan.scan(f.condition!);
+    if (!_invariant(bound, scan.assigned)) return null;
+    final accesses = <(Variable, _Off)>{};
+    _collectAccesses(f.body, i, scan, accesses);
+    if (accesses.isEmpty) return null;
+    return (i, bound, op == '<=', accesses, scan);
+  }
+
+  bool _isVar(Expression e, Variable v) => e is VariableGet && e.variable == v;
+
+  int? _intConst(Expression e) {
+    if (e is IntLiteral) return e.value;
+    if (e is ConstantExpression && e.constant is IntConstant) return (e.constant as IntConstant).value;
+    return null;
+  }
+
+  bool _isPlusOne(Expression e, Variable i) =>
+      e is InstanceInvocation &&
+      e.name.text == '+' &&
+      _isVar(e.receiver, i) &&
+      _intConst(e.arguments.positional.single) == 1;
+
+  /// Pure int expression of invariant variables, constants and lengths.
+  bool _invariant(Expression e, Set<Variable> assigned) {
+    if (_intConst(e) != null) return true;
+    if (e is VariableGet) {
+      return !assigned.contains(e.variable) && n._scalar(e.variable.type) == _Ty.i64 && _slots.containsKey(e.variable);
+    }
+    if (e is InstanceGet && e.name.text == 'length' && e.receiver is VariableGet) {
+      return _arrays.containsKey((e.receiver as VariableGet).variable);
+    }
+    if (e is InstanceInvocation &&
+        const {'+', '-', '*'}.contains(e.name.text) &&
+        n._scalar(e.getStaticType(ctx)) == _Ty.i64 &&
+        n._scalar(e.receiver.getStaticType(ctx)) == _Ty.i64) {
+      return _invariant(e.receiver, assigned) && _invariant(e.arguments.positional.single, assigned);
+    }
+    return false;
+  }
+
+  /// The index as `i + k + c` (`i`, `i + c`, `c + i`, `i - c`, `i + k`,
+  /// `k + i`, `i + k + c`, through final locals like the `let` of `l[x] += v`),
+  /// where k is an int variable the loop neither declares nor assigns.
+  _Off? _offset(Expression idx, Variable i, _FreeVars scan) {
+    if (_isVar(idx, i)) return (null, 0);
+    if (idx is VariableGet) {
+      final v = idx.variable;
+      final init = v.initializer;
+      if (v.isFinal && init != null && (v is SyntheticVariable || v is LocalVariable)) {
+        return _offset(init, i, scan);
+      }
+      return null;
+    }
+    if (idx is! InstanceInvocation || idx.arguments.positional.length != 1) return null;
+    final name = idx.name.text;
+    if (name != '+' && name != '-') return null;
+    if (n._scalar(idx.receiver.getStaticType(ctx)) != _Ty.i64) return null;
+    final r = idx.receiver, a = idx.arguments.positional.single;
+    bool invariantVar(Expression e) =>
+        e is VariableGet &&
+        n._scalar(e.variable.type) == _Ty.i64 &&
+        !scan.assigned.contains(e.variable) &&
+        !scan.declared.contains(e.variable) &&
+        _slots.containsKey(e.variable);
+    _Off? plus(_Off? base, Expression e, bool negate) {
+      if (base == null) return null;
+      final k = _intConst(e);
+      if (k != null) {
+        final c = base.$2 + (negate ? -k : k);
+        return c.abs() < (1 << 40) ? (base.$1, c) : null;
+      }
+      if (!negate && base.$1 == null && invariantVar(e)) return ((e as VariableGet).variable, base.$2);
+      return null;
+    }
+
+    if (name == '+') {
+      final left = _offset(r, i, scan);
+      if (left != null) return plus(left, a, false);
+      final right = _offset(a, i, scan);
+      if (right != null) return plus(right, r, false);
+      return null;
+    }
+    return plus(_offset(r, i, scan), a, true);
+  }
+
+  void _collectAccesses(TreeNode body, Variable i, _FreeVars scan, Set<(Variable, _Off)> out) {
+    body.accept(_AccessFinder((recv, idx) {
+      if (recv is! VariableGet || !_arrays.containsKey(recv.variable)) return;
+      final o = _offset(idx, i, scan);
+      if (o != null) out.add((recv.variable, o));
+    }));
+  }
+
+  void _forIn(ForInStatement f) {
+    hasLoop = true;
+    if (f.isAsync) _no('await for');
+    final it = f.iterable;
+    if (it is! VariableGet || !_arrays.containsKey(it.variable)) _no('for-in over a non-typed list');
+    final arr = _arrays[it.variable]!;
+    final idx = _alloca('i64');
+    _emit('store i64 0, ptr $idx');
+    final v = f.variable;
+    final s = n._scalar(v.type) ?? _no('for-in variable type');
+    final slot = _alloca(s.ll);
+    _slots[v] = _Slot(slot, s);
+    final c = _label('fin'), b = _label('finbody'), x = _label('finend');
+    _start(c);
+    final i = _tmp(), go = _tmp();
+    _emit('$i = load i64, ptr $idx');
+    _emit('$go = icmp slt i64 $i, ${arr.len}');
+    _term('br i1 $go, label %$b, label %$x');
+    _start(b);
+    final e = _load(arr, i);
+    _emit('store ${s.ll} ${_convert(e, s).r}, ptr $slot');
+    final next = _tmp();
+    _emit('$next = add i64 $i, 1');
+    _emit('store i64 $next, ptr $idx');
+    _stmt(f.body);
+    _term('br label %$c');
+    _start(x);
+  }
+
+  // ------------------------------------------------------------ expressions
+
+  _Val _bool(Expression e) {
+    final v = _expr(e)!;
+    if (v.t != _Ty.i1) _no('condition is not a bool');
+    return v;
+  }
+
+  _Ty _staticTy(Expression e) {
+    final t = e.getStaticType(ctx);
+    return n._scalar(t) ?? _no('expression of type $t');
+  }
+
+  _Val _convert(_Val v, _Ty to) {
+    if (v.t == to) return v;
+    if (v.t == _Ty.i64 && to == _Ty.f64) {
+      final r = _tmp();
+      _emit('$r = sitofp i64 ${v.r} to double');
+      return _Val(r, _Ty.f64);
+    }
+    _no('cannot convert ${v.t} to $to');
+  }
+
+  _Val _f64(_Val v) => _convert(v, _Ty.f64);
+
+  String _dbl(double d) {
+    final bd = ByteData(8)..setFloat64(0, d);
+    return '0x${bd.getUint32(0).toRadixString(16).padLeft(8, '0')}'
+            '${bd.getUint32(4).toRadixString(16).padLeft(8, '0')}'
+        .toUpperCase()
+        .replaceFirst('0X', '0x');
+  }
+
+  /// Emits [e]; null for void.
+  _Val? _expr(Expression e, {bool effect = false}) {
+    switch (e) {
+      case IntLiteral(:final value):
+        return _Val('$value', _Ty.i64);
+      case DoubleLiteral(:final value):
+        return _Val(_dbl(value), _Ty.f64);
+      case BoolLiteral(:final value):
+        return _Val('$value', _Ty.i1);
+      case ConstantExpression(:final constant):
+        return switch (constant) {
+          IntConstant(:final value) => _Val('$value', _Ty.i64),
+          DoubleConstant(:final value) => _Val(_dbl(value), _Ty.f64),
+          BoolConstant(:final value) => _Val('$value', _Ty.i1),
+          _ => _no('constant ${constant.runtimeType}'),
+        };
+      case VariableGet(:final variable):
+        final s = _slots[variable] ?? _no('variable ${variable.cosmeticName}');
+        final r = _tmp();
+        _emit('$r = load ${s.t.ll}, ptr ${s.ptr}');
+        return _Val(r, s.t);
+      case VariableSet(:final variable, :final value):
+        final s = _slots[variable] ?? _no('assignment to ${variable.cosmeticName}');
+        final v = _convert(_expr(value)!, s.t);
+        _emit('store ${s.t.ll} ${v.r}, ptr ${s.ptr}');
+        return v;
+      case Let(:final variable, :final body):
+        _declare(variable);
+        return _expr(body, effect: effect);
+      case BlockExpression(:final body, :final value):
+        _stmt(body);
+        return _expr(value, effect: effect);
+      case Not(:final operand):
+        final v = _bool(operand);
+        final r = _tmp();
+        _emit('$r = xor i1 ${v.r}, true');
+        return _Val(r, _Ty.i1);
+      case LogicalExpression(:final left, :final operatorEnum, :final right):
+        final l = _bool(left);
+        final from = _block;
+        final rhs = _label('rhs'), j = _label('logic');
+        final and = operatorEnum == LogicalExpressionOperator.AND;
+        _term(and ? 'br i1 ${l.r}, label %$rhs, label %$j' : 'br i1 ${l.r}, label %$j, label %$rhs');
+        _start(rhs);
+        final r = _bool(right);
+        final rFrom = _block;
+        _term('br label %$j');
+        _start(j);
+        final p = _tmp();
+        _emit('$p = phi i1 [ ${and ? 'false' : 'true'}, %$from ], [ ${r.r}, %$rFrom ]');
+        return _Val(p, _Ty.i1);
+      case ConditionalExpression(:final condition, :final then, :final otherwise):
+        final t = n._scalar(e.staticType) ?? _no('conditional of type ${e.staticType}');
+        final c = _bool(condition);
+        final a = _label('cthen'), b = _label('celse'), j = _label('cend');
+        _term('br i1 ${c.r}, label %$a, label %$b');
+        _start(a);
+        final va = _convert(_expr(then)!, t);
+        final fa = _block;
+        _term('br label %$j');
+        _start(b);
+        final vb = _convert(_expr(otherwise)!, t);
+        final fb = _block;
+        _term('br label %$j');
+        _start(j);
+        final p = _tmp();
+        _emit('$p = phi ${t.ll} [ ${va.r}, %$fa ], [ ${vb.r}, %$fb ]');
+        return _Val(p, t);
+      case EqualsCall(:final left, :final right):
+        final a = _expr(left)!, b = _expr(right)!;
+        if (a.t != b.t) _no('== between int and double');
+        final r = _tmp();
+        _emit(a.t == _Ty.f64
+            ? '$r = fcmp oeq double ${a.r}, ${b.r}'
+            : '$r = icmp eq ${a.t.ll} ${a.r}, ${b.r}');
+        return _Val(r, _Ty.i1);
+      case InstanceGet(:final receiver, :final name):
+        return _get(receiver, name.text);
+      case InstanceInvocation():
+        return _invoke(e);
+      case StaticInvocation():
+        return _static(e);
+      case AsExpression(:final operand):
+        final want = _staticTy(e);
+        final v = _expr(operand)!;
+        if (v.t != want) _no('cast');
+        return v;
+      default:
+        _no('expression ${e.runtimeType}');
+    }
+  }
+
+  _Val _get(Expression receiver, String name) {
+    if (name == 'length' && receiver is VariableGet && _arrays.containsKey(receiver.variable)) {
+      return _Val(_arrays[receiver.variable]!.len, _Ty.i64);
+    }
+    final rt = _staticTy(receiver);
+    final v = _expr(receiver)!;
+    final r = _tmp();
+    if (rt == _Ty.f64) {
+      switch (name) {
+        case 'isNaN':
+          _emit('$r = fcmp uno double ${v.r}, 0.0');
+        case 'isInfinite':
+          final a = _fabs(v.r);
+          _emit('$r = fcmp oeq double $a, 0x7FF0000000000000');
+        case 'isFinite':
+          final a = _fabs(v.r);
+          _emit('$r = fcmp olt double $a, 0x7FF0000000000000');
+        case 'isNegative':
+          // Raya: true for negative numbers and -0.0, false for NaN.
+          final bits = _tmp(), neg = _tmp(), nan = _tmp();
+          _emit('$bits = bitcast double ${v.r} to i64');
+          _emit('$neg = icmp slt i64 $bits, 0');
+          _emit('$nan = fcmp ord double ${v.r}, 0.0');
+          _emit('$r = and i1 $neg, $nan');
+        default:
+          _no('double.$name');
+      }
+      return _Val(r, _Ty.i1);
+    }
+    if (rt == _Ty.i64) {
+      switch (name) {
+        case 'isEven' || 'isOdd':
+          final b = _tmp();
+          _emit('$b = and i64 ${v.r}, 1');
+          _emit('$r = icmp ${name == 'isEven' ? 'eq' : 'ne'} i64 $b, 0');
+          return _Val(r, _Ty.i1);
+        case 'isNegative':
+          _emit('$r = icmp slt i64 ${v.r}, 0');
+          return _Val(r, _Ty.i1);
+        default:
+          _no('int.$name');
+      }
+    }
+    _no('getter $name');
+  }
+
+  String _fabs(String x) {
+    n._declares.add('declare double @llvm.fabs.f64(double)');
+    final r = _tmp();
+    _emit('$r = call double @llvm.fabs.f64(double $x)');
+    return r;
+  }
+
+  String _call1(String fn, String x) {
+    n._declares.add('declare double @$fn(double)');
+    final r = _tmp();
+    _emit('$r = call double @$fn(double $x)');
+    return r;
+  }
+
+  // Typed lists.
+
+  bool _proven(VariableGet recv, Expression idx) {
+    for (final s in _safe.reversed) {
+      final o = _offset(idx, s.i, s.scan);
+      if (o != null && s.accesses.contains((recv.variable, o))) return true;
+    }
+    return false;
+  }
+
+  String _elemPtr(_Arr a, String idx) {
+    final p = _tmp();
+    _emit('$p = getelementptr inbounds ${a.td.elem}, ptr ${a.ptr}, i64 $idx');
+    return p;
+  }
+
+  _Val _load(_Arr a, String idx) {
+    final p = _elemPtr(a, idx);
+    final raw = _tmp();
+    _emit('$raw = load ${a.td.elem}, ptr $p');
+    switch (a.td.elem) {
+      case 'double' || 'i64':
+        return _Val(raw, a.td.ty);
+      case 'float':
+        final r = _tmp();
+        _emit('$r = fpext float $raw to double');
+        return _Val(r, _Ty.f64);
+      default:
+        final r = _tmp();
+        _emit('$r = ${a.td.signed ? 'sext' : 'zext'} ${a.td.elem} $raw to i64');
+        return _Val(r, _Ty.i64);
+    }
+  }
+
+  void _store(_Arr a, String idx, _Val v) {
+    final p = _elemPtr(a, idx);
+    switch (a.td.elem) {
+      case 'double':
+        _emit('store double ${_f64(v).r}, ptr $p');
+      case 'float':
+        final f = _tmp();
+        _emit('$f = fptrunc double ${_f64(v).r} to float');
+        _emit('store float $f, ptr $p');
+      case 'i64':
+        if (v.t != _Ty.i64) _no('double stored in an int list');
+        _emit('store i64 ${v.r}, ptr $p');
+      default:
+        if (v.t != _Ty.i64) _no('double stored in an int list');
+        final t = _tmp();
+        _emit('$t = trunc i64 ${v.r} to ${a.td.elem}');
+        _emit('store ${a.td.elem} $t, ptr $p');
+    }
+  }
+
+  void _boundsCheck(_Arr a, String idx) {
+    final bad = _tmp();
+    _emit('$bad = icmp uge i64 $idx, ${a.len}');
+    _fail(bad, 1, idx, a.len);
+  }
+
+  // Calls.
+
+  _Val? _invoke(InstanceInvocation e) {
+    final recv = e.receiver;
+    final name = e.name.text;
+    final args = e.arguments.positional;
+    if (e.arguments.named.isNotEmpty || e.arguments.types.isNotEmpty) _no('named or type arguments');
+    if (recv is VariableGet && _arrays.containsKey(recv.variable)) {
+      final a = _arrays[recv.variable]!;
+      if (name == '[]') {
+        final idx = _convert(_expr(args[0])!, _Ty.i64).r;
+        if (!_proven(recv, args[0])) _boundsCheck(a, idx);
+        return _load(a, idx);
+      }
+      if (name == '[]=') {
+        final idx = _convert(_expr(args[0])!, _Ty.i64).r;
+        final v = _expr(args[1])!;
+        if (!_proven(recv, args[0])) _boundsCheck(a, idx);
+        _store(a, idx, v);
+        return null;
+      }
+      _no('typed list .$name');
+    }
+    final rt = _staticTy(recv);
+    if (args.isEmpty) return _unary(e, rt, name);
+    if (args.length != 1) _no('$name with ${args.length} arguments');
+    return _binary(e, rt, name, args.single);
+  }
+
+  _Val _unary(InstanceInvocation e, _Ty rt, String name) {
+    final v = _expr(e.receiver)!;
+    final r = _tmp();
+    switch ((rt, name)) {
+      case (_Ty.i64, 'unary-'):
+        _emit('$r = sub i64 0, ${v.r}');
+        return _Val(r, _Ty.i64);
+      case (_Ty.i64, '~'):
+        _emit('$r = xor i64 ${v.r}, -1');
+        return _Val(r, _Ty.i64);
+      case (_Ty.i64, 'toDouble'):
+        return _f64(v);
+      case (_Ty.i64, 'toInt' || 'floor' || 'ceil' || 'round' || 'truncate'):
+        return v;
+      case (_Ty.i64, 'abs'):
+        n._declares.add('declare i64 @llvm.abs.i64(i64, i1)');
+        _emit('$r = call i64 @llvm.abs.i64(i64 ${v.r}, i1 false)');
+        return _Val(r, _Ty.i64);
+      case (_Ty.f64, 'unary-'):
+        _emit('$r = fneg double ${v.r}');
+        return _Val(r, _Ty.f64);
+      case (_Ty.f64, 'abs'):
+        return _Val(_fabs(v.r), _Ty.f64);
+      case (_Ty.f64, 'toDouble'):
+        return v;
+      case (_Ty.f64, 'floorToDouble'):
+        return _Val(_call1('llvm.floor.f64', v.r), _Ty.f64);
+      case (_Ty.f64, 'ceilToDouble'):
+        return _Val(_call1('llvm.ceil.f64', v.r), _Ty.f64);
+      case (_Ty.f64, 'truncateToDouble'):
+        return _Val(_call1('llvm.trunc.f64', v.r), _Ty.f64);
+      case (_Ty.f64, 'roundToDouble'):
+        return _Val(_call1('llvm.round.f64', v.r), _Ty.f64);
+      case (_Ty.f64, 'toInt' || 'floor' || 'ceil' || 'round' || 'truncate'):
+        final rounded = switch (name) {
+          'floor' => _call1('llvm.floor.f64', v.r),
+          'ceil' => _call1('llvm.ceil.f64', v.r),
+          'round' => _call1('llvm.round.f64', v.r),
+          _ => v.r,
+        };
+        final code = const {'toInt': 6, 'floor': 7, 'ceil': 8, 'round': 9, 'truncate': 10}[name]!;
+        final a = _fabs(v.r);
+        final bad = _tmp(), bits = _tmp();
+        _emit('$bad = fcmp ueq double $a, 0x7FF0000000000000');
+        _emit('$bits = bitcast double ${v.r} to i64');
+        // NaN: ueq is true for unordered too.
+        _fail(bad, code, bits, '0');
+        n._declares.add('declare i64 @llvm.fptosi.sat.i64.f64(double)');
+        _emit('$r = call i64 @llvm.fptosi.sat.i64.f64(double $rounded)');
+        return _Val(r, _Ty.i64);
+      default:
+        _no('${rt == _Ty.f64 ? 'double' : 'int'}.$name()');
+    }
+  }
+
+  bool _isDoubleMul(Expression e) =>
+      e is InstanceInvocation &&
+      e.name.text == '*' &&
+      e.arguments.positional.length == 1 &&
+      n._scalar(e.getStaticType(ctx)) == _Ty.f64;
+
+  bool _accumulates(InstanceInvocation e) {
+    final parent = e.parent;
+    if (parent is! VariableSet) return false;
+    final v = parent.variable;
+    return _isVar(e.receiver, v) || _isVar(e.arguments.positional.single, v);
+  }
+
+  _Val _fmuladd(_Val a, _Val b, _Val c) {
+    n._declares.add('declare double @llvm.fmuladd.f64(double, double, double)');
+    final r = _tmp();
+    _emit('$r = call double @llvm.fmuladd.f64(double ${_f64(a).r}, double ${_f64(b).r}, double ${_f64(c).r})');
+    return _Val(r, _Ty.f64);
+  }
+
+  _Val _neg(_Val v) {
+    final r = _tmp();
+    _emit('$r = fneg double ${_f64(v).r}');
+    return _Val(r, _Ty.f64);
+  }
+
+  _Val _binary(InstanceInvocation e, _Ty rt, String name, Expression arg) {
+    final result = n._scalar(e.getStaticType(ctx));
+    // a * b + c, c + a * b, a * b - c, c - a * b: one fused multiply-add when
+    // fma is on (clang's -ffp-contract=on does the same within an expression).
+    // Not for an accumulation `s = s + a * b`: there the fused chain is the
+    // loop-carried dependency and an fma's latency is longer than an add's.
+    if (n.fma && result == _Ty.f64 && (name == '+' || name == '-') && !_accumulates(e)) {
+      final recv = e.receiver;
+      if (_isDoubleMul(recv)) {
+        final m = recv as InstanceInvocation;
+        final a = _expr(m.receiver)!, b = _expr(m.arguments.positional.single)!;
+        final c = _expr(arg)!;
+        return _fmuladd(a, b, name == '+' ? c : _neg(c));
+      }
+      if (_isDoubleMul(arg)) {
+        final c = _expr(recv)!;
+        final m = arg as InstanceInvocation;
+        final a = _expr(m.receiver)!, b = _expr(m.arguments.positional.single)!;
+        return _fmuladd(name == '+' ? a : _neg(a), b, c);
+      }
+    }
+    final a = _expr(e.receiver)!;
+    final b = _expr(arg)!;
+    final r = _tmp();
+    final ints = a.t == _Ty.i64 && b.t == _Ty.i64;
+    final anyBool = a.t == _Ty.i1 || b.t == _Ty.i1;
+    if (anyBool) {
+      switch (name) {
+        case '&' || '|' || '^':
+          if (a.t != b.t) _no('bool $name non-bool');
+          final op = const {'&': 'and', '|': 'or', '^': 'xor'}[name]!;
+          _emit('$r = $op i1 ${a.r}, ${b.r}');
+          return _Val(r, _Ty.i1);
+        default:
+          _no('bool.$name');
+      }
+    }
+    switch (name) {
+      case '+' || '-' || '*':
+        if (ints) {
+          final op = const {'+': 'add', '-': 'sub', '*': 'mul'}[name]!;
+          _emit('$r = $op i64 ${a.r}, ${b.r}');
+          return _Val(r, _Ty.i64);
+        }
+        final op = const {'+': 'fadd', '-': 'fsub', '*': 'fmul'}[name]!;
+        final x = _f64(a), y = _f64(b);
+        _emit('$r = $op double ${x.r}, ${y.r}');
+        return _Val(r, _Ty.f64);
+      case '/':
+        final x = _f64(a), y = _f64(b);
+        _emit('$r = fdiv double ${x.r}, ${y.r}');
+        return _Val(r, _Ty.f64);
+      case '~/':
+        if (!ints) _no('double ~/');
+        return _intDiv(a, b, mod: false);
+      case '%':
+        if (!ints) _no('double %');
+        return _intDiv(a, b, mod: true);
+      case 'remainder':
+        if (!ints) _no('double remainder');
+        return _intRem(a, b);
+      case '<' || '<=' || '>' || '>=':
+        if (a.t != b.t) _no('$name between int and double');
+        if (ints) {
+          final op = const {'<': 'slt', '<=': 'sle', '>': 'sgt', '>=': 'sge'}[name]!;
+          _emit('$r = icmp $op i64 ${a.r}, ${b.r}');
+        } else {
+          final op = const {'<': 'olt', '<=': 'ole', '>': 'ogt', '>=': 'oge'}[name]!;
+          _emit('$r = fcmp $op double ${a.r}, ${b.r}');
+        }
+        return _Val(r, _Ty.i1);
+      case '&' || '|' || '^':
+        if (!ints) _no('bitwise on double');
+        final op = const {'&': 'and', '|': 'or', '^': 'xor'}[name]!;
+        _emit('$r = $op i64 ${a.r}, ${b.r}');
+        return _Val(r, _Ty.i64);
+      case '<<' || '>>' || '>>>':
+        if (!ints) _no('shift on double');
+        return _shift(a, b, name);
+      default:
+        _no('${a.t == _Ty.f64 ? 'double' : 'int'}.$name');
+    }
+  }
+
+  int? _constOf(_Val v) => v.t == _Ty.i64 ? int.tryParse(v.r) : null;
+
+  _Val _intDiv(_Val a, _Val b, {required bool mod}) {
+    final k = _constOf(b);
+    final r = _tmp();
+    if (k != null && k != 0 && k != -1) {
+      if (!mod) {
+        _emit('$r = sdiv i64 ${a.r}, $k');
+        return _Val(r, _Ty.i64);
+      }
+      final rem = _tmp(), neg = _tmp(), adj = _tmp();
+      _emit('$rem = srem i64 ${a.r}, $k');
+      _emit('$neg = icmp slt i64 $rem, 0');
+      _emit('$adj = add i64 $rem, ${k.abs()}');
+      _emit('$r = select i1 $neg, i64 $adj, i64 $rem');
+      return _Val(r, _Ty.i64);
+    }
+    final zero = _tmp();
+    _emit('$zero = icmp eq i64 ${b.r}, 0');
+    _fail(zero, 2, a.r, b.r);
+    final m1 = _tmp(), safe = _tmp();
+    _emit('$m1 = icmp eq i64 ${b.r}, -1');
+    _emit('$safe = select i1 $m1, i64 1, i64 ${b.r}');
+    if (!mod) {
+      final q = _tmp(), negA = _tmp();
+      _emit('$q = sdiv i64 ${a.r}, $safe');
+      _emit('$negA = sub i64 0, ${a.r}');
+      _emit('$r = select i1 $m1, i64 $negA, i64 $q');
+      return _Val(r, _Ty.i64);
+    }
+    final rem = _tmp(), neg = _tmp(), bneg = _tmp(), sub = _tmp(), add = _tmp(), adj = _tmp();
+    _emit('$rem = srem i64 ${a.r}, $safe');
+    _emit('$neg = icmp slt i64 $rem, 0');
+    _emit('$bneg = icmp slt i64 ${b.r}, 0');
+    _emit('$sub = sub i64 $rem, ${b.r}');
+    _emit('$add = add i64 $rem, ${b.r}');
+    _emit('$adj = select i1 $bneg, i64 $sub, i64 $add');
+    _emit('$r = select i1 $neg, i64 $adj, i64 $rem');
+    return _Val(r, _Ty.i64);
+  }
+
+  _Val _intRem(_Val a, _Val b) {
+    final zero = _tmp();
+    _emit('$zero = icmp eq i64 ${b.r}, 0');
+    _fail(zero, 2, a.r, b.r);
+    final m1 = _tmp(), safe = _tmp(), rem = _tmp(), r = _tmp();
+    _emit('$m1 = icmp eq i64 ${b.r}, -1');
+    _emit('$safe = select i1 $m1, i64 1, i64 ${b.r}');
+    _emit('$rem = srem i64 ${a.r}, $safe');
+    _emit('$r = select i1 $m1, i64 0, i64 $rem');
+    return _Val(r, _Ty.i64);
+  }
+
+  _Val _shift(_Val a, _Val b, String op) {
+    final ll = const {'<<': 'shl', '>>': 'ashr', '>>>': 'lshr'}[op]!;
+    final k = _constOf(b);
+    final r = _tmp();
+    if (k != null && k >= 0 && k < 64) {
+      _emit('$r = $ll i64 ${a.r}, $k');
+      return _Val(r, _Ty.i64);
+    }
+    final neg = _tmp();
+    _emit('$neg = icmp slt i64 ${b.r}, 0');
+    _fail(neg, const {'<<': 3, '>>': 4, '>>>': 5}[op]!, a.r, b.r);
+    final big = _tmp(), amt = _tmp(), s = _tmp();
+    _emit('$big = icmp sgt i64 ${b.r}, 63');
+    _emit('$amt = select i1 $big, i64 63, i64 ${b.r}');
+    _emit('$s = $ll i64 ${a.r}, $amt');
+    // `>>` by 64 or more is the sign; `<<` and `>>>` are 0.
+    _emit(op == '>>' ? '$r = select i1 $big, i64 $s, i64 $s' : '$r = select i1 $big, i64 0, i64 $s');
+    return _Val(r, _Ty.i64);
+  }
+
+  static const _libm = {'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'exp', 'log'};
+
+  _Val? _static(StaticInvocation e) {
+    final target = e.target;
+    final args = e.arguments.positional;
+    if (e.arguments.named.isNotEmpty) _no('named arguments');
+    if (target.enclosingLibrary.importUri.toString() == 'raya:math' && target.enclosingClass == null) {
+      final name = target.name.text;
+      if (name == 'sqrt' && args.length == 1) {
+        final x = _f64(_expr(args[0])!);
+        return _Val(_call1('llvm.sqrt.f64', x.r), _Ty.f64);
+      }
+      if (_libm.contains(name) && args.length == 1) {
+        final x = _f64(_expr(args[0])!);
+        return _Val(_call1(name, x.r), _Ty.f64);
+      }
+      if (name == 'atan2' && args.length == 2) {
+        final y = _f64(_expr(args[0])!), x = _f64(_expr(args[1])!);
+        n._declares.add('declare double @atan2(double, double)');
+        final r = _tmp();
+        _emit('$r = call double @atan2(double ${y.r}, double ${x.r})');
+        return _Val(r, _Ty.f64);
+      }
+      if ((name == 'min' || name == 'max') && args.length == 2) {
+        final a = _expr(args[0])!, b = _expr(args[1])!;
+        if (a.t != b.t) _no('$name of int and double');
+        final r = _tmp();
+        if (a.t == _Ty.i64) {
+          final c = _tmp();
+          _emit('$c = icmp ${name == 'min' ? 'slt' : 'sgt'} i64 ${a.r}, ${b.r}');
+          _emit('$r = select i1 $c, i64 ${a.r}, i64 ${b.r}');
+          return _Val(r, _Ty.i64);
+        }
+        // Raya: NaN wins, -0.0 < 0.0 (IEEE 754-2019 minimum/maximum).
+        final fn = name == 'min' ? 'llvm.minimum.f64' : 'llvm.maximum.f64';
+        n._declares.add('declare double @$fn(double, double)');
+        _emit('$r = call double @$fn(double ${a.r}, double ${b.r})');
+        return _Val(r, _Ty.f64);
+      }
+      _no('raya:math $name');
+    }
+    if (target.enclosingLibrary.importUri.isScheme('raya')) _no('call to ${target.name.text}');
+    if (target is Procedure && n._hasPragma(target, 'raya:no-native')) _no('call to raya:no-native ${target.name.text}');
+    final callee = (target is Procedure ? n._function(target) : null) ?? _no('call to ${target.name.text}');
+    if (callee.state == _State.compiling) _no('recursive call to ${target.name.text}');
+    if (callee.state == _State.failed) _no('call to ${target.name.text} (${callee.why})');
+    final argv = <String>[];
+    for (var i = 0; i < args.length; i++) {
+      final k = callee.params[i];
+      if (k is _TypedList) {
+        final a = args[i];
+        if (a is! VariableGet || !_arrays.containsKey(a.variable)) _no('typed list argument');
+        final arr = _arrays[a.variable]!;
+        if (arr.td != k) _no('typed list argument type');
+        argv..add('ptr ${arr.ptr}')..add('i64 ${arr.len}');
+      } else {
+        final v = _convert(_expr(args[i])!, k as _Ty);
+        argv.add('${k.ll} ${v.r}');
+      }
+    }
+    argv.add('ptr %err');
+    if (callee.hasLoop) hasLoop = true;
+    (n._calls[info] ??= {}).add(callee);
+    _callees.add(callee);
+    if (callee.canFail) canFail = true;
+    _Val? result;
+    if (callee.ret == null) {
+      _emit('call void @${callee.name}(${argv.join(', ')})');
+    } else {
+      final r = _tmp();
+      _emit('$r = call ${callee.ret!.ll} @${callee.name}(${argv.join(', ')})');
+      result = _Val(r, callee.ret!);
+    }
+    if (callee.canFail) {
+      final c = _tmp(), f = _tmp();
+      _emit('$c = load i64, ptr %err, align 8');
+      _emit('$f = icmp ne i64 $c, 0');
+      final ok = _label('cok');
+      _term('br i1 $f, label %err.exit, label %$ok');
+      _start(ok);
+    }
+    return result;
+  }
+}
+
+/// Calls [f] for every `list[index]` / `list[index] = v` under a node.
+class _AccessFinder extends RecursiveVisitor {
+  final void Function(Expression receiver, Expression index) f;
+  _AccessFinder(this.f);
+
+  @override
+  void visitInstanceInvocation(InstanceInvocation node) {
+    final name = node.name.text;
+    if ((name == '[]' || name == '[]=') && node.arguments.positional.isNotEmpty) {
+      f(node.receiver, node.arguments.positional.first);
+    }
+    super.visitInstanceInvocation(node);
+  }
+}
