@@ -11,6 +11,7 @@ import 'package:front_end/src/api_prototype/compiler_options.ray'
 import 'package:path/path.ray' as path;
 
 import 'dart2native.ray';
+import 'sdk.ray';
 import 'src/generate_utils.ray';
 
 /// The kinds of native executables supported by [KernelGenerator].
@@ -225,6 +226,7 @@ class _Generator {
         '--invocation-modes=compile',
         '--verbosity=$_verbosity',
         if (_depFile != null) '--depfile-target=${_outputFile ?? _outputPath}',
+        if (_nativeIr != null) '-Draya.native.ir=$_nativeIr',
         ...?extraOptions,
       ],
       recordedUsagesFile: recordedUsagesFile,
@@ -298,7 +300,7 @@ class _Generator {
         _log('Generating executable.');
       }
       await writeAppendedExecutable(
-        _targetDartAotRuntime,
+        await _linkNative() ?? _targetDartAotRuntime,
         snapshotFile,
         outputPath,
         _targetOS!,
@@ -315,6 +317,77 @@ class _Generator {
     if (_verbosity != Verbosity.error.name) {
       _log('Generated: $outputPath');
     }
+  }
+
+  /// Raya native: the folder with the relinkable AOT runtime.
+  String get _nativeKit =>
+      path.join(sdk.sdkPath, 'lib', '_internal', 'raya_native');
+
+  /// Raya native: where gen_kernel writes the LLVM IR of the program's
+  /// numeric code (macOS executables; `RAYA_NATIVE=0` turns it off).
+  late final String? _nativeIr =
+      _kind == Kind.exe &&
+          _targetOS == OS.macOS &&
+          Platform.isMacOS &&
+          Platform.environment['RAYA_NATIVE'] != '0' &&
+          File(path.join(_nativeKit, 'link.txt')).existsSync()
+      ? path.join(_tempDir.path, 'native.ll')
+      : null;
+
+  /// Raya native: compiles the IR with clang -O3 and links it into a copy of
+  /// the AOT runtime, whose `raya_native_*` symbols the program's FFI leaf
+  /// calls find. Null when no code qualified (the stock runtime is used).
+  Future<String?> _linkNative() async {
+    final ir = _nativeIr;
+    if (ir == null || !File(ir).existsSync()) return null;
+    final report = File('$ir.report');
+    final lines = report.existsSync() ? report.readAsLinesSync() : <String>[];
+    if (_verbose) {
+      for (final line in lines) {
+        _log('raya native: $line');
+      }
+    }
+    if (!lines.any((l) => l.startsWith('native '))) return null;
+    final env = Platform.environment;
+    final clang = env['RAYA_CLANG'] ?? 'clang';
+    final clangxx = env['RAYA_CLANGXX'] ?? '$clang++';
+    final cpu = env['RAYA_NATIVE_CPU'] ?? 'apple-m1';
+    const target = ['-target', 'arm64-apple-macos14.0'];
+    Future<void> tool(String exe, List<String> args) async {
+      if (_verbose) _log('raya native: $exe ${args.join(' ')}');
+      final r = await Process.run(exe, args);
+      if (r.exitCode != 0) {
+        await _forwardOutput(r);
+        throw StateError('raya native: $exe failed');
+      }
+    }
+
+    final object = path.join(_tempDir.path, 'native.o');
+    await tool(clang, [
+      '-O3',
+      '-mcpu=$cpu',
+      ...target,
+      '-Wno-override-module',
+      '-c',
+      ir,
+      '-o',
+      object,
+    ]);
+    final runtime = path.join(_tempDir.path, 'dartaotruntime');
+    final flags = File(path.join(_nativeKit, 'link.txt'))
+        .readAsLinesSync()
+        .where((l) => l.trim().isNotEmpty);
+    await tool(clangxx, [
+      ...target,
+      '-o',
+      runtime,
+      path.join(_nativeKit, 'raya_aot_runtime.o'),
+      object,
+      path.join(_nativeKit, 'libraya_aot_runtime.a'),
+      ...flags,
+    ]);
+    await tool('strip', ['-x', runtime]);
+    return runtime;
   }
 
   Future<String> _concatenateAssetsToKernel(String? nativeAssets) async {

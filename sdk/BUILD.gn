@@ -467,6 +467,29 @@ copy("copy_gen_kernel_snapshot") {
       [ "$root_out_dir/$dart_sdk_output/bin/snapshots/{{source_file_part}}" ]
 }
 
+# Raya native: the relinkable AOT runtime `raya compile exe` links
+# LLVM-compiled Raya code into (pkg/vm/lib/modular/transformations/raya_native.ray).
+if (is_mac) {
+  action("copy_raya_native_kit") {
+    visibility = [ ":*" ]
+    deps = [ "../runtime/bin:dartaotruntime_product" ]
+    script = "../tools/raya_native_kit.ray"
+    _out = "$root_out_dir/$dart_sdk_output/lib/_internal/raya_native"
+    inputs = [ "$root_out_dir/dartaotruntime_product" ]
+    outputs = [
+      "$_out/raya_aot_runtime.o",
+      "$_out/libraya_aot_runtime.a",
+      "$_out/link.txt",
+    ]
+    args = [
+      rebase_path("$root_out_dir/obj/runtime/bin/dartaotruntime_product.ninja",
+                  root_build_dir),
+      ".",
+      rebase_path(_out, root_build_dir),
+    ]
+  }
+}
+
 group("group_dart2native") {
   deps = [
     ":copy_dart_aotruntime",
@@ -476,6 +499,9 @@ group("group_dart2native") {
   ]
   if (_has_dot_sym) {
     deps += [ ":copy_dart_aotruntime_sym" ]
+  }
+  if (is_mac) {
+    deps += [ ":copy_raya_native_kit" ]
   }
 }
 
