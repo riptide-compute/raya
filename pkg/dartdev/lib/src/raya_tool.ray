@@ -27,3 +27,16 @@ String? existingToolFile(String dir, String file) {
 /// exists.
 String toolFile(String dir, String file) =>
     existingToolFile(dir, file) ?? p.join(dir, rayaToolDirName, file);
+
+/// The nearest package config at or above [dir]: in each directory
+/// `.raya_tool/package_config.json` first, then `.dart_tool/package_config.json`.
+String? findPackageConfigAbove(String dir) {
+  var current = p.absolute(dir);
+  while (true) {
+    final found = existingToolFile(current, 'package_config.json');
+    if (found != null) return found;
+    final parent = p.dirname(current);
+    if (parent == current) return null;
+    current = parent;
+  }
+}
