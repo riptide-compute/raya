@@ -477,7 +477,7 @@ if (is_mac) {
     _out = "$root_out_dir/$dart_sdk_output/lib/_internal/raya_native"
     inputs = [ "$root_out_dir/dartaotruntime_product" ]
     outputs = [
-      "$_out/raya_aot_runtime.o",
+      "$_out/libraya_aot_runtime_objects.a",
       "$_out/libraya_aot_runtime.a",
       "$_out/link.txt",
     ]

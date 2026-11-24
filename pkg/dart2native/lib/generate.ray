@@ -381,7 +381,7 @@ class _Generator {
       ...target,
       '-o',
       runtime,
-      path.join(_nativeKit, 'raya_aot_runtime.o'),
+      '-Wl,-force_load,${path.join(_nativeKit, 'libraya_aot_runtime_objects.a')}',
       object,
       path.join(_nativeKit, 'libraya_aot_runtime.a'),
       ...flags,

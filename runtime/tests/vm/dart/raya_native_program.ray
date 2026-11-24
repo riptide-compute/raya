@@ -1,0 +1,248 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// The program raya_native_test.ray compiles with and without Raya native
+// (numeric code compiled by LLVM) and compares. Every function and loop here
+// is meant to qualify, except noNative. Output lines: `I name int`,
+// `D name double` (shortest round-trip text), `S name text`.
+
+import 'raya:math';
+import 'raya:typed_data';
+
+void i(String name, int v) => print('I $name $v');
+void d(String name, double v) => print('D $name $v');
+void s(String name, Object v) => print('S $name $v');
+
+const minInt = -9223372036854775807 - 1;
+
+int intOps(int a, int b, int n) {
+  var h = 0;
+  for (var i = 0; i < n; i++) {
+    final x = a * i + b;
+    h = h * 31 + x ~/ 7 + x % 13 + x % -13 + (x << (i & 63)) + (x >> (i & 70)) + (x >>> (i % 66));
+    h += (x & 0xff) + (x | i) + (x ^ b) + (~x) + (-x) + x.abs() + (i.isEven ? 1 : 0) + (x.isOdd ? 2 : 0);
+    final dv = (i % 7) - 3;
+    if (dv != 0) h += x ~/ dv + x % dv + x.remainder(dv) + minInt ~/ dv + minInt % dv;
+    h ^= max(x, h) - min(x, -h);
+    if (x.isNegative) h += 5;
+  }
+  return h;
+}
+
+int lcg(int seed, int n) {
+  var x = seed;
+  for (var i = 0; i < n; i++) {
+    x = x * 6364136223846793005 + 1442695040888963407;
+  }
+  return x;
+}
+
+double dblOps(Float64List v, double scale) {
+  var acc = 0.0;
+  for (var i = 0; i < v.length; i++) {
+    // Two statements: no fused multiply-add, so floor/round see the same x.
+    final y = v[i] * scale;
+    final x = y + 0.5;
+    acc += sqrt(x.abs()) + sin(x) * cos(x) - x / (i + 1) + max(x, acc * 1e-3) - min(-x, 0.25);
+    acc += x.floorToDouble() + x.ceilToDouble() + x.roundToDouble() + x.truncateToDouble();
+    acc += exp(x * 1e-3) + log(x.abs() + 1) + atan2(x, 1.5) + tan(x * 0.1) + atan(x) + asin(0.5) + acos(0.25);
+    acc += x.floor() + x.ceil() + x.round() + x.truncate() + x.toInt() + i.toDouble();
+    if (x.isNaN || x.isInfinite || !x.isFinite) acc = 0;
+    if (x.isNegative) acc -= 1;
+  }
+  return acc;
+}
+
+// Raya: a typed-list element is converted on store and load.
+void fill(Int8List a, Uint8List b, Int16List c, Uint16List e, Int32List f, Uint32List g, Int64List h,
+    Uint64List k, Float32List p, Float64List q) {
+  for (var i = 0; i < a.length; i++) {
+    final x = i * 37 - 1000;
+    a[i] = x;
+    b[i] = x;
+    c[i] = x * 101;
+    e[i] = x * 101;
+    f[i] = x * 100003;
+    g[i] = x * 100003;
+    h[i] = x * x * x * x * x;
+    k[i] = -x;
+    p[i] = x / 3;
+    q[i] = x / 3;
+  }
+  for (var i = 1; i < a.length - 1; i++) {
+    a[i] += a[i - 1] + a[i + 1];
+    b[i] ^= b[i + 1];
+    p[i] = p[i - 1] * 0.5 + p[i + 1];
+    q[i] = q[i - 1] * 0.5 + q[i + 1];
+  }
+}
+
+int sumOf(Int32List l, int upTo) {
+  var t = 0;
+  for (var i = 0; i <= upTo; i++) {
+    t += l[i];
+  }
+  return t;
+}
+
+void writeUpTo(Float64List l, int n) {
+  for (var i = 0; i < n; i++) {
+    l[i] = i * 1.5;
+  }
+}
+
+int divideAll(Int64List l, int by) {
+  var t = 0;
+  for (final x in l) {
+    t += x ~/ by;
+  }
+  return t;
+}
+
+int shiftDown(int x, int n) {
+  var t = 0;
+  for (var i = 0; i < 3; i++) {
+    t += x << (n - i);
+  }
+  return t;
+}
+
+int toInts(Float64List l) {
+  var t = 0;
+  for (final x in l) {
+    t += x.toInt();
+  }
+  return t;
+}
+
+int floors(Float64List l) {
+  var t = 0;
+  for (final x in l) {
+    t += x.floor();
+  }
+  return t;
+}
+
+@pragma('raya:native')
+double hypot(double a, double b) => sqrt(a * a + b * b);
+
+double poly(double x) => ((x * 0.5 + 1.25) * x - 2.0) * x + 0.75;
+
+double integrate(int steps) {
+  var t = 0.0;
+  for (var i = 0; i < steps; i++) {
+    t += poly(i / steps) / steps;
+  }
+  return t;
+}
+
+@pragma('raya:no-native')
+int noNative(int n) {
+  var t = 0;
+  for (var i = 0; i < n; i++) {
+    t += i;
+  }
+  return t;
+}
+
+// Counted loops with list[i + k + c], proven or not (b reaches past the end).
+double stencil(Float64List src, Float64List dst, int k, int b) {
+  var t = 0.0;
+  for (var i = 1; i < b; i++) {
+    dst[i - 1] = src[i + k] * 0.25 + src[i - 1] + src[i];
+    t += dst[i - 1];
+  }
+  return t;
+}
+
+String caught(void Function() f) {
+  try {
+    f();
+    return 'no error';
+  } catch (e) {
+    return '${e.runtimeType}: $e';
+  }
+}
+
+void main() {
+  i('intOps', intOps(1234567, -99, 300));
+  i('intOps2', intOps(-77, minInt, 200));
+  i('lcg', lcg(42, 1000));
+  final v = Float64List(200);
+  for (var j = 0; j < v.length; j++) {
+    v[j] = (j * 7919 % 211 - 105) / 7.0;
+  }
+  d('dblOps', dblOps(v, 1.75));
+  d('dblOps2', dblOps(v, -0.03));
+
+  const n = 64;
+  final a = Int8List(n), b = Uint8List(n), c = Int16List(n), e = Uint16List(n), f = Int32List(n);
+  final g = Uint32List(n), h = Int64List(n), k = Uint64List(n), p = Float32List(n), q = Float64List(n);
+  fill(a, b, c, e, f, g, h, k, p, q);
+  s('lists', [a, b, c, e, f, g, h, k].map((l) => l.join(',')).join(';'));
+  s('floats', [...p, ...q].join(','));
+
+  i('sumOf', sumOf(f, n - 1));
+  s('sumOf.range', caught(() => sumOf(f, n)));
+  final w = Float64List(10);
+  s('writeUpTo.range', caught(() => writeUpTo(w, 12)));
+  s('writeUpTo.partial', w.join(','));
+  s('divideAll.zero', caught(() => divideAll(h, 0)));
+  i('divideAll', divideAll(h, -3));
+  s('shiftDown.negative', caught(() => shiftDown(5, 1)));
+  i('shiftDown', shiftDown(5, 70));
+  s('toInts.nan', caught(() => toInts(Float64List.fromList([1.5, double.nan]))));
+  s('floors.inf', caught(() => floors(Float64List.fromList([2.5, double.negativeInfinity]))));
+  i('toInts.sat', toInts(Float64List.fromList([1e300, -1e300, -0.0, 2.9, -2.9])));
+  d('hypot', hypot(3.0, 4.5));
+  d('integrate', integrate(100000));
+  i('noNative', noNative(1000));
+  final src = Float64List(100), dst = Float64List(100);
+  for (var j = 0; j < src.length; j++) {
+    src[j] = j * 0.5;
+  }
+  d('stencil', stencil(src, dst, 3, 97));
+  s('stencil.range', caught(() => stencil(src, dst, 3, 98)));
+  d('stencil.after', dst[95]);
+
+  // Loops outlined from main, with results written back.
+  var count = 0, total = 0.0, flag = false;
+  for (var j = 0; j < 1000; j++) {
+    if (j % 3 == 0) {
+      count++;
+      total += j * 0.25;
+    }
+    flag = flag || j == 500;
+  }
+  i('main.count', count);
+  d('main.total', total);
+  s('main.flag', flag);
+
+  var found = -1;
+  outer:
+  for (var x = 0; x < 50; x++) {
+    for (var y = 0; y < 50; y++) {
+      if (y > x) continue outer;
+      if (x * y == 391) {
+        found = x * 100 + y;
+        break outer;
+      }
+    }
+  }
+  i('main.found', found);
+
+  var steps = 0, x = 27;
+  while (x != 1) {
+    x = x.isEven ? x ~/ 2 : 3 * x + 1;
+    steps++;
+  }
+  do {
+    steps += 2;
+  } while (steps < 1000);
+  i('main.steps', steps);
+
+  var m = 1.0;
+  for (final y in q) {
+    m = m * 0.999 + y * 1e-3;
+  }
+  d('main.forin', m);
+}
