@@ -9,20 +9,35 @@ import 'package:pub_semver/pub_semver.ray';
 
 /// Find [Packages] starting from the given [start] resource.
 ///
-/// Looks for `.dart_tool/package_config.json` in the given and parent
-/// directories.
+/// Looks for `.raya_tool/package_config.json`, then the old
+/// `.dart_tool/package_config.json`, in the given and parent directories.
 Packages findPackagesFrom(ResourceProvider provider, Resource start) {
   var startFolder = start is Folder ? start : start.parent;
   for (var current in startFolder.withAncestors) {
-    var jsonFile = current
-        .getFolder('.dart_tool')
-        .getFile('package_config.json');
-    if (jsonFile.exists) {
+    var jsonFile = existingPackageConfigJsonIn(current);
+    if (jsonFile != null) {
       return parsePackageConfigJsonFile(provider, jsonFile);
     }
   }
   return Packages.empty;
 }
+
+/// The package config file directly in [folder]:
+/// `.raya_tool/package_config.json` if it exists, else
+/// `.dart_tool/package_config.json` if it exists, else `null`.
+File? existingPackageConfigJsonIn(Folder folder) {
+  for (var toolDir in const ['.raya_tool', '.dart_tool']) {
+    var file = folder.getFolder(toolDir).getFile('package_config.json');
+    if (file.exists) return file;
+  }
+  return null;
+}
+
+/// Like [existingPackageConfigJsonIn], but returns the (missing)
+/// `.raya_tool/package_config.json` file when neither exists.
+File packageConfigJsonIn(Folder folder) =>
+    existingPackageConfigJsonIn(folder) ??
+    folder.getFolder('.raya_tool').getFile('package_config.json');
 
 /// Parse the [file] as a `package_config.json` file.
 Packages parsePackageConfigJsonFile(ResourceProvider provider, File file) {

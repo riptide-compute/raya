@@ -9,6 +9,7 @@ import 'package:analysis_server/src/status/diagnostics.ray';
 import 'package:analysis_server/src/status/pages.ray';
 import 'package:analysis_server/src/status/utilities/library_cycle_extensions.ray';
 import 'package:analysis_server/src/status/utilities/string_extensions.ray';
+import 'package:analyzer/src/context/packages.ray' show packageConfigJsonIn;
 import 'package:analyzer/src/context/source.ray';
 import 'package:analyzer/src/dart/analysis/file_state.ray';
 import 'package:analyzer/src/dart/analysis/library_graph.ray';
@@ -84,9 +85,7 @@ class ContextsPage extends DiagnosticPageWithNav {
       }
     }
 
-    var packageConfig = workspaceFolder
-        .getFolder(file_paths.dotDartTool)
-        .getFile(file_paths.packageConfigJson);
+    var packageConfig = packageConfigJsonIn(workspaceFolder);
     buf.writeln(
       formatOption('Has package_config.json file', packageConfig.exists),
     );
