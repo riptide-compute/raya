@@ -26,7 +26,14 @@ const String blazeWorkspaceMarker = 'dart/config/ide/flutter.json';
 const String buildGn = 'BUILD.gn';
 
 /// The name of the `.dart_tool` directory.
+///
+/// Raya: still where `build_runner` output lives, and the silent fallback for
+/// the package config of older checkouts; see [dotRayaTool].
 const String dotDartTool = '.dart_tool';
+
+/// The name of the `.raya_tool` directory, where `raya pub get` writes the
+/// package config. It is looked for before [dotDartTool].
+const String dotRayaTool = '.raya_tool';
 
 /// The name of the data file used to specify data-driven fixes.
 const String fixDataYaml = 'fix_data.yaml';
@@ -104,12 +111,14 @@ bool isGenerated(String path) {
   return false;
 }
 
-/// Return `true` if [path] is a `.dart_tool/package_config.json` file.
+/// Return `true` if [path] is a `.raya_tool/package_config.json` or
+/// `.dart_tool/package_config.json` file.
 bool isPackageConfigJson(p.Context pathContext, String path) {
   var components = pathContext.split(path);
   return components.length > 2 &&
       components[components.length - 1] == packageConfigJson &&
-      components[components.length - 2] == dotDartTool;
+      (components[components.length - 2] == dotRayaTool ||
+          components[components.length - 2] == dotDartTool);
 }
 
 /// Return `true` if [path] is a `pubspec.yaml` file.

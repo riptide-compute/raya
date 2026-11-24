@@ -382,10 +382,8 @@ class PackageConfigWorkspace extends SimpleWorkspace {
   ) {
     var start = provider.getFolder(filePath);
     for (var current in start.withAncestors) {
-      var packageConfigFile = current
-          .getFolder(file_paths.dotDartTool)
-          .getFile(file_paths.packageConfigJson);
-      if (packageConfigFile.exists) {
+      var packageConfigFile = existingPackageConfigJsonIn(current);
+      if (packageConfigFile != null) {
         var root = current.path;
         return PackageConfigWorkspace(
           provider,

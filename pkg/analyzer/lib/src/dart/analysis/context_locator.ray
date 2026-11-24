@@ -548,14 +548,7 @@ class _ContextLocator {
   /// Returns the package config file in the given [folder], or `null` if the
   /// folder does not contain a package config file.
   File? _getPackageConfigFile(Folder folder) {
-    var file = folder
-        .getFolder(file_paths.dotDartTool)
-        .getFile(file_paths.packageConfigJson);
-    if (file.exists) {
-      return file;
-    }
-
-    return null;
+    return existingPackageConfigJsonIn(folder);
   }
 
   /// Load the `workspace` paths from the pubspec file in the given [root].

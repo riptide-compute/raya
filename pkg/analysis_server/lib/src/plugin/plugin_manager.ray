@@ -20,6 +20,7 @@ import 'package:analyzer/dart/analysis/context_root.ray' as analyzer;
 import 'package:analyzer/exception/exception.ray';
 import 'package:analyzer/file_system/file_system.ray';
 import 'package:analyzer/instrumentation/instrumentation.ray';
+import 'package:analyzer/src/context/packages.ray' show packageConfigJsonIn;
 import 'package:analyzer/src/generated/source.ray';
 import 'package:analyzer/src/util/file_paths.ray' as file_paths;
 import 'package:analyzer/src/util/glob.ray';
@@ -661,9 +662,7 @@ class PluginManager {
     if (!pluginFile.exists) {
       throw PluginException("File '${pluginFile.path}' does not exist.");
     }
-    File? packageConfigFile = pluginFolder
-        .getFolder(file_paths.dotDartTool)
-        .getFile(file_paths.packageConfigJson);
+    File? packageConfigFile = packageConfigJsonIn(pluginFolder);
 
     if (pubCommand != null) {
       var pubResult = _runPubCommand(
@@ -682,6 +681,8 @@ class PluginManager {
         buffer.writeln('  stderr = ${pubResult.stderr}');
         throw PluginException(buffer.toString());
       }
+      // `pub` wrote `.raya_tool/package_config.json`.
+      packageConfigFile = packageConfigJsonIn(pluginFolder);
       if (!packageConfigFile.exists) {
         exceptionReason ??= 'File "${packageConfigFile.path}" does not exist.';
         throw PluginException(exceptionReason);
