@@ -1036,8 +1036,11 @@ String? _findPackagesFilePath() {
 
   // Check for $cwd/.dart_tool/package_config.json
   while (true) {
-    var file = File.fromUri(dir.uri.resolve('.dart_tool/package_config.json'));
-    if (file.existsSync()) return file.path;
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    for (var toolDir in const ['.raya_tool', '.dart_tool']) {
+      var file = File.fromUri(dir.uri.resolve('$toolDir/package_config.json'));
+      if (file.existsSync()) return file.path;
+    }
 
     // If we didn't find it, search the parent directory.
     // Stop the search if we're already at the root.

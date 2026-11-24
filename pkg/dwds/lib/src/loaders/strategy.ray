@@ -105,8 +105,16 @@ abstract class LoadStrategy {
   }
 
   /// The default package config path if none is provided.
-  String get _defaultPackageConfigPath =>
-      p.join(DartUri.currentDirectory, '.dart_tool', 'package_config.json');
+  String get _defaultPackageConfigPath {
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    final raya =
+        p.join(DartUri.currentDirectory, '.raya_tool', 'package_config.json');
+    final legacy =
+        p.join(DartUri.currentDirectory, '.dart_tool', 'package_config.json');
+    return !File(raya).existsSync() && File(legacy).existsSync()
+        ? legacy
+        : raya;
+  }
 
   /// Returns the absolute file path of the `package_config.json` file in the
   /// `.dart_tool` directory, searching recursively from the current directory
@@ -115,12 +123,14 @@ abstract class LoadStrategy {
     var candidateDir = Directory(DartUri.currentDirectory).absolute;
 
     while (true) {
-      final candidatePackageConfigFile = File(
-        p.join(candidateDir.path, '.dart_tool', 'package_config.json'),
-      );
+      for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+        final candidatePackageConfigFile = File(
+          p.join(candidateDir.path, toolDir, 'package_config.json'),
+        );
 
-      if (candidatePackageConfigFile.existsSync()) {
-        return candidatePackageConfigFile.path;
+        if (candidatePackageConfigFile.existsSync()) {
+          return candidatePackageConfigFile.path;
+        }
       }
 
       final parentDir = candidateDir.parent;

@@ -2,6 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'raya:io' show File;
+
 import 'package:extension_discovery/extension_discovery.ray';
 import 'package:path/path.ray' as path;
 
@@ -10,8 +12,17 @@ class VsCodeExtensionsManager {
   /// project at [rootPath].
   Future<VsCodeExtensionResults> findVsCodeExtensions(String rootPath) async {
     const targetName = 'vs_code';
-    final packageConfig =
-        Uri.file(path.join(rootPath, '.dart_tool', 'package_config.json'));
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    final rayaPackageConfig =
+        path.join(rootPath, '.raya_tool', 'package_config.json');
+    final legacyPackageConfig =
+        path.join(rootPath, '.dart_tool', 'package_config.json');
+    final packageConfig = Uri.file(
+      !File(rayaPackageConfig).existsSync() &&
+              File(legacyPackageConfig).existsSync()
+          ? legacyPackageConfig
+          : rayaPackageConfig,
+    );
     final results = VsCodeExtensionResults();
 
     try {
