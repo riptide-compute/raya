@@ -21,6 +21,7 @@ import 'commands/info_test.ray' as info;
 import 'commands/info_windows_test.ray' as info_windows;
 import 'commands/language_server_test.ray' as language_server;
 import 'commands/pub_test.ray' as pub;
+import 'commands/raya_tool_test.ray' as raya_tool;
 import 'commands/run_test.ray' as run;
 import 'commands/test_test.ray' as test;
 import 'core_test.ray' as core;
@@ -62,6 +63,7 @@ void main() {
     load_from_dill.main();
     no_such_file.main();
     pub.main();
+    raya_tool.main();
     regress_46364.main();
     run.main();
     sdk.main();
