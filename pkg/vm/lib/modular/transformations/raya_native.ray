@@ -65,6 +65,7 @@ void transformLibraries(
     hierarchy,
     fma: defines!['raya.native.fma'] != 'false',
     auto: defines['raya.native.auto'] != 'false',
+    maxDepth: int.tryParse(defines['raya.native.depth'] ?? '') ?? 2,
   );
   final user = [
     for (final l in libraries)
@@ -143,6 +144,7 @@ class _FnInfo {
   String name = '';
   bool canFail = false;
   bool hasLoop = false; // contains a loop or calls a function that does
+  int depth = 0; // deepest loop nesting, through calls
   _Ty? ret; // null = void
   List<Object> params = const []; // _Ty or _TypedList
   _FnInfo(this.proc);
@@ -161,6 +163,7 @@ class _RayaNative {
   final TypeEnvironment env;
   final bool fma;
   final bool auto;
+  final int maxDepth;
   final report = StringBuffer();
 
   final Map<Procedure, _FnInfo> _fns = {};
@@ -169,7 +172,8 @@ class _RayaNative {
   final List<_Rewrite> _rewrites = [];
   int _symbols = 0;
 
-  _RayaNative(this.index, this.coreTypes, this.hierarchy, {required this.fma, required this.auto})
+  _RayaNative(this.index, this.coreTypes, this.hierarchy,
+      {required this.fma, required this.auto, required this.maxDepth})
     : env = TypeEnvironment(coreTypes, hierarchy);
 
   // ---------------------------------------------------------------- types
@@ -246,7 +250,10 @@ class _RayaNative {
         if (_hasPragma(p, 'raya:no-native')) continue;
         final info = _function(p);
         if (info == null) continue;
-        final wanted = _hasPragma(p, 'raya:native') || (auto && info.hasLoop);
+        // Automatic entries: loop nests up to maxDepth deep (one native call
+        // runs without a safepoint; deeper nests go native one level in).
+        final wanted = _hasPragma(p, 'raya:native') ||
+            (auto && info.hasLoop && info.depth <= maxDepth);
         if (info.state == _State.ok && wanted) {
           entries.add(info);
         } else if (info.state == _State.failed &&
@@ -330,6 +337,7 @@ class _RayaNative {
       info.ll = g.function();
       info.canFail = g.canFail;
       info.hasLoop = g.hasLoop;
+      info.depth = g.maxDepth;
       info.state = _State.ok;
     } on _Unsupported catch (e) {
       info.state = _State.failed;
@@ -472,6 +480,11 @@ class _RayaNative {
       ll = g.loopFunction(loop, inputs, outputs);
       canFail = g.canFail;
       if (!g.hasLoop) return false;
+      // A native call is a leaf call: it holds off every safepoint (GC,
+      // isolate spawns) of the isolate group while it runs. Deeper nests go
+      // native one level in, so the Raya loop around them reaches safepoints.
+      if (g.maxDepth > maxDepth) return false;
+      _roots.addAll(g._callees);
     } on _Unsupported catch (e) {
       if (_hasLoopInside(loop)) {
         report.writeln('not native: loop in ${_where(member)}: ${e.why}');
@@ -1101,6 +1114,16 @@ class _Gen {
   final Map<LabeledStatement, String> _breaks = {};
   final List<_Safe> _safe = [];
 
+  int _depth = 0;
+  int maxDepth = 0;
+
+  void _enterLoop() {
+    _depth++;
+    if (_depth > maxDepth) maxDepth = _depth;
+  }
+
+  void _leaveLoop() => _depth--;
+
   _Gen(this.n, this.member, this.info)
     : ctx = StaticTypeContext(member, n.env);
 
@@ -1231,7 +1254,6 @@ class _Gen {
     final errExit = canFail
         ? 'err.exit:\n${writeBack()}  call void @rn.publish(ptr %err)\n  ret void\n'
         : '';
-    n._roots.addAll(_callees);
     return 'define void @${info.name}(${params.join(', ')}) #0 {\n'
         'entry:\n$_allocas$_b$errExit}\n';
   }
@@ -1306,6 +1328,7 @@ class _Gen {
         _for(s);
       case WhileStatement(:final condition, :final body):
         hasLoop = true;
+        _enterLoop();
         final c = _label('while'), b = _label('body'), x = _label('wend');
         _start(c);
         final v = _bool(condition);
@@ -1313,15 +1336,18 @@ class _Gen {
         _start(b);
         _stmt(body);
         if (!_terminated) _term('br label %$c');
+        _leaveLoop();
         _start(x);
       case DoStatement(:final body, :final condition):
         hasLoop = true;
+        _enterLoop();
         final b = _label('do'), c = _label('dcond'), x = _label('dend');
         _start(b);
         _stmt(body);
         _start(c);
         final v = _bool(condition);
         _term('br i1 ${v.r}, label %$b, label %$x');
+        _leaveLoop();
         _start(x);
       case ForInStatement():
         _forIn(s);
@@ -1411,6 +1437,7 @@ class _Gen {
   }
 
   void _forCore(ForStatement f) {
+    _enterLoop();
     final c = _label('for'), b = _label('fbody'), u = _label('fnext'), x = _label('fend');
     _start(c);
     final cond = f.condition;
@@ -1427,6 +1454,7 @@ class _Gen {
       _expr(e, effect: true);
     }
     _term('br label %$c');
+    _leaveLoop();
     _start(x);
   }
 
@@ -1554,6 +1582,7 @@ class _Gen {
     final s = n._scalar(v.type) ?? _no('for-in variable type');
     final slot = _alloca(s.ll);
     _slots[v] = _Slot(slot, s);
+    _enterLoop();
     final c = _label('fin'), b = _label('finbody'), x = _label('finend');
     _start(c);
     final i = _tmp(), go = _tmp();
@@ -1568,6 +1597,7 @@ class _Gen {
     _emit('store i64 $next, ptr $idx');
     _stmt(f.body);
     _term('br label %$c');
+    _leaveLoop();
     _start(x);
   }
 
@@ -2145,6 +2175,7 @@ class _Gen {
     }
     argv.add('ptr %err');
     if (callee.hasLoop) hasLoop = true;
+    if (_depth + callee.depth > maxDepth) maxDepth = _depth + callee.depth;
     (n._calls[info] ??= {}).add(callee);
     _callees.add(callee);
     if (callee.canFail) canFail = true;
