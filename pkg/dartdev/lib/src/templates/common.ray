@@ -9,6 +9,7 @@ String get sdkConstraint => 'sdk: ^${sdk.version}';
 const String gitignore = '''
 # https://dart.dev/tools/private-files
 # Created by `raya pub`
+.raya_tool/
 .dart_tool/
 ''';
 

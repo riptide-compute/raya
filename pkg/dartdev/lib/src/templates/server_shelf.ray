@@ -167,6 +167,7 @@ final String _dockerignore = r'''
 .dockerignore
 Dockerfile
 build/
+.raya_tool/
 .dart_tool/
 .git/
 .github/
