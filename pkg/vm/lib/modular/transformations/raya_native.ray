@@ -1703,8 +1703,8 @@ class _Gen {
         _emit('$p = phi ${t.ll} [ ${va.r}, %$fa ], [ ${vb.r}, %$fb ]');
         return _Val(p, t);
       case EqualsCall(:final left, :final right):
-        final a = _expr(left)!, b = _expr(right)!;
-        if (a.t != b.t) _no('== between int and double');
+        var a = _expr(left)!, b = _expr(right)!;
+        (a, b) = _sameType(a, b, '==');
         final r = _tmp();
         _emit(a.t == _Ty.f64
             ? '$r = fcmp oeq double ${a.r}, ${b.r}'
@@ -2018,7 +2018,12 @@ class _Gen {
         if (!ints) _no('double remainder');
         return _intRem(a, b);
       case '<' || '<=' || '>' || '>=':
-        if (a.t != b.t) _no('$name between int and double');
+        final (x, y) = _sameType(a, b, name);
+        if (x.t == _Ty.f64 && !ints) {
+          final op = const {'<': 'olt', '<=': 'ole', '>': 'ogt', '>=': 'oge'}[name]!;
+          _emit('$r = fcmp $op double ${x.r}, ${y.r}');
+          return _Val(r, _Ty.i1);
+        }
         if (ints) {
           final op = const {'<': 'slt', '<=': 'sle', '>': 'sgt', '>=': 'sge'}[name]!;
           _emit('$r = icmp $op i64 ${a.r}, ${b.r}');
@@ -2041,6 +2046,21 @@ class _Gen {
   }
 
   int? _constOf(_Val v) => v.t == _Ty.i64 ? int.tryParse(v.r) : null;
+
+  /// An int constant next to a double becomes that double when it is exact
+  /// (|c| <= 2^53), as Raya compares them; other mixes don't qualify.
+  (_Val, _Val) _sameType(_Val a, _Val b, String op) {
+    if (a.t == b.t) return (a, b);
+    _Val exact(_Val v) {
+      final c = _constOf(v);
+      if (c == null || c.abs() > (1 << 53)) _no('$op between int and double');
+      return _Val(_dbl(c.toDouble()), _Ty.f64);
+    }
+
+    if (a.t == _Ty.f64 && b.t == _Ty.i64) return (a, exact(b));
+    if (a.t == _Ty.i64 && b.t == _Ty.f64) return (exact(a), b);
+    _no('$op between ${a.t} and ${b.t}');
+  }
 
   _Val _intDiv(_Val a, _Val b, {required bool mod}) {
     final k = _constOf(b);
