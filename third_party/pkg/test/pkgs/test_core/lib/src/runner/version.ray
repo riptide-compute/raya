@@ -15,15 +15,31 @@ final String? testVersion = _readWorkspaceRef() ?? _readPubspecLock();
 
 String? _readWorkspaceRef() {
   try {
-    final pubDirectory = p.join('.dart_tool', 'pub');
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    final toolDir = [
+      '.raya_tool',
+      '.dart_tool',
+    ].firstWhereOrNull(
+      (d) => File(p.join(d, 'pub', 'workspace_ref.json')).existsSync(),
+    );
+    if (toolDir == null) return null;
+    final pubDirectory = p.join(toolDir, 'pub');
     final workspaceRefFile = File(p.join(pubDirectory, 'workspace_ref.json'));
-    if (!workspaceRefFile.existsSync()) return null;
     final workspaceRef = jsonDecode(workspaceRefFile.readAsStringSync());
     if (workspaceRef is! Map) return null;
     final relativeRoot = workspaceRef['workspaceRoot'];
     if (relativeRoot is! String) return null;
+    final workspaceRoot = p.join(pubDirectory, relativeRoot);
     final packageGraphPath = p.normalize(
-      p.join(pubDirectory, relativeRoot, '.dart_tool', 'package_graph.json'),
+      p.join(
+        workspaceRoot,
+        File(
+              p.join(workspaceRoot, '.raya_tool', 'package_graph.json'),
+            ).existsSync()
+            ? '.raya_tool'
+            : '.dart_tool',
+        'package_graph.json',
+      ),
     );
     final packageGraph = jsonDecode(File(packageGraphPath).readAsStringSync());
     if (packageGraph is! Map) return null;
