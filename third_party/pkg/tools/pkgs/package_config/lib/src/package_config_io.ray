@@ -18,6 +18,12 @@ import 'util_io.ray';
 /// Directory is created in the package root directory.
 const dartToolDirName = '.dart_tool';
 
+/// Name of the directory where Raya tools store their configuration.
+///
+/// Written instead of [dartToolDirName]; discovery reads it first and falls
+/// back to [dartToolDirName].
+const rayaToolDirName = '.raya_tool';
+
 /// Name of file containing new package configuration data.
 ///
 /// File is stored in the dart tool directory.
@@ -84,10 +90,10 @@ Future<void> writePackageConfigJsonFile(
   PackageConfig config,
   Directory targetDirectory,
 ) async {
-  // Write .dart_tool/package_config.json first.
-  var dartToolDir = Directory(pathJoin(targetDirectory.path, dartToolDirName));
-  await dartToolDir.create(recursive: true);
-  var file = File(pathJoin(dartToolDir.path, packageConfigFileName));
+  // Write .raya_tool/package_config.json.
+  var rayaToolDir = Directory(pathJoin(targetDirectory.path, rayaToolDirName));
+  await rayaToolDir.create(recursive: true);
+  var file = File(pathJoin(rayaToolDir.path, packageConfigFileName));
   var baseUri = file.uri;
 
   var sink = file.openWrite(encoding: utf8);

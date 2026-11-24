@@ -62,6 +62,67 @@ void validatePackagesFile(PackageConfig resolver, Directory directory) {
 
 void main() {
   group('findPackages', () {
+    // Raya: `.raya_tool/package_config.json` is found.
+    fileTest(
+      'raya_tool package_config.json',
+      {
+        'script.ray': 'main(){}',
+        '.raya_tool': {'package_config.json': packageConfigFile},
+      },
+      (Directory directory) async {
+        var (:config, :file) = (await findPackageConfigAndFile(directory))!;
+        expect(config.version, PackageConfig.minVersion);
+        validatePackagesFile(config, directory);
+        expect(file.path, rayaConfigFile(directory).path);
+      },
+    );
+
+    // Raya: `.raya_tool/` wins over `.dart_tool/` in the same directory.
+    fileTest(
+      'raya_tool wins over dart_tool',
+      {
+        'script.ray': 'main(){}',
+        '.raya_tool': {'package_config.json': packageConfigFile},
+        '.dart_tool': {'package_config.json': 'not a JSON file'},
+      },
+      (Directory directory) async {
+        var (:config, :file) = (await findPackageConfigAndFile(directory))!;
+        validatePackagesFile(config, directory);
+        expect(file.path, rayaConfigFile(directory).path);
+      },
+    );
+
+    // Raya: `.raya_tool/` in a super-directory is found.
+    fileTest(
+      'raya_tool package_config.json recursive',
+      {
+        '.raya_tool': {'package_config.json': packageConfigFile},
+        'subdir': {'script.ray': 'main(){}'},
+      },
+      (Directory directory) async {
+        var (:config, :file) = (await findPackageConfigAndFile(
+          subDir(directory, 'subdir'),
+        ))!;
+        validatePackagesFile(config, directory);
+        expect(file.path, rayaConfigFile(directory).path);
+      },
+    );
+
+    // Raya: savePackageConfig writes `.raya_tool/package_config.json`.
+    fileTest('savePackageConfig writes raya_tool', {}, (
+      Directory directory,
+    ) async {
+      var config = PackageConfig([
+        Package('foo', Uri.directory(directory.path).resolve('foo/')),
+      ]);
+      await savePackageConfig(config, directory);
+      expect(rayaConfigFile(directory).existsSync(), isTrue);
+      expect(configFile(directory).existsSync(), isFalse);
+      var found = (await findPackageConfigAndFile(directory))!;
+      expect(found.file.path, rayaConfigFile(directory).path);
+      expect([for (var p in found.config.packages) p.name], ['foo']);
+    });
+
     // Finds package_config.json if there.
     fileTest(
       'package_config.json',
@@ -437,6 +498,14 @@ File configFile(Directory directory) {
   var path = directory.path;
   return File(
     '$path${path.endsWith(s) ? '' : s}.dart_tool${s}package_config.json',
+  );
+}
+
+File rayaConfigFile(Directory directory) {
+  var s = Platform.pathSeparator;
+  var path = directory.path;
+  return File(
+    '$path${path.endsWith(s) ? '' : s}.raya_tool${s}package_config.json',
   );
 }
 
