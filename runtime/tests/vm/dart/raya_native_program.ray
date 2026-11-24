@@ -48,6 +48,7 @@ double dblOps(Float64List v, double scale) {
     acc += x.floor() + x.ceil() + x.round() + x.truncate() + x.toInt() + i.toDouble();
     if (x.isNaN || x.isInfinite || !x.isFinite) acc = 0;
     if (x.isNegative) acc -= 1;
+    if (x > 3 || x == 2 || 1 >= x) acc += 0.125; // int constants next to doubles
   }
   return acc;
 }
