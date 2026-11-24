@@ -801,8 +801,9 @@ class ProcessedOptions {
   /// The [scriptUri] points to a Dart script with a valid scheme accepted by
   /// the [FileSystem].
   ///
-  /// This function tries to locate a `.dart_tool/package_config.json` file in
-  /// the `scriptUri` directory.
+  /// This function tries to locate a `.raya_tool/package_config.json` file,
+  /// then a `.dart_tool/package_config.json` file, in the `scriptUri`
+  /// directory.
   ///
   /// If that is not found, it starts checking parent directories, and stops if
   /// it finds it. Otherwise it gives up and returns [PackageConfig.empty].
@@ -821,9 +822,13 @@ class ProcessedOptions {
       return _PackageConfigAndUri.empty;
     }
 
+    // Raya: `.raya_tool/package_config.json` first, then the old
+    // `.dart_tool/package_config.json`, silently.
     Future<Uri?> checkInDir(Uri dir) async {
       Uri? candidate;
       try {
+        candidate = dir.resolve('.raya_tool/package_config.json');
+        if (await fileSystem.entityForUri(candidate).exists()) return candidate;
         candidate = dir.resolve('.dart_tool/package_config.json');
         if (await fileSystem.entityForUri(candidate).exists()) return candidate;
         return null;
