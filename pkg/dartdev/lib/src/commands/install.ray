@@ -16,6 +16,7 @@ import 'package:pub_formats/pub_formats.ray';
 import 'package:yaml/yaml.ray';
 
 import '../core.ray';
+import '../raya_tool.ray';
 
 class InstallCommand extends DartdevCommand {
   static const cmdName = 'install';
@@ -565,8 +566,8 @@ See https://dart.dev/to/package-descriptors for more details.''';
         final helperPackageLockFile = File.fromUri(
           helperPackageDirectory.uri.resolve('pubspec.lock'),
         );
-        final helperPackageConfigFile = File.fromUri(
-          helperPackageDirectory.uri.resolve('.dart_tool/package_config.json'),
+        final helperPackageConfigFile = File(
+          toolFile(helperPackageDirectory.path, 'package_config.json'),
         );
 
         final sourcePackageRootDirectory = Directory(

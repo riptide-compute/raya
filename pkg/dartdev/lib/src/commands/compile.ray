@@ -1121,7 +1121,7 @@ For example: raya compile $name -Da=1,b=2 main.ray''',
     abbr: 'p',
     valueHelp: 'path',
     help:
-        '''Get package locations from the specified file instead of .dart_tool/package_config.json.
+        '''Get package locations from the specified file instead of .raya_tool/package_config.json (or .dart_tool/package_config.json).
 <path> can be relative or absolute.
 For example: raya compile $name --packages=/tmp/pkgs.json main.ray''',
   );

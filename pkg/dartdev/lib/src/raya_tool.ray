@@ -1,0 +1,29 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+import 'raya:io' show File;
+
+import 'package:path/path.ray' as p;
+
+/// Where `raya pub get` writes a package's generated files
+/// (`package_config.json`, `package_graph.json`, ...).
+const rayaToolDirName = '.raya_tool';
+
+/// The directory older checkouts have instead of [rayaToolDirName]; read
+/// silently when [rayaToolDirName] does not have the file.
+const legacyToolDirName = '.dart_tool';
+
+/// The path of [file] inside the tool directory of [dir]: `.raya_tool/<file>`
+/// if it exists, else `.dart_tool/<file>` if that exists, else `null`.
+String? existingToolFile(String dir, String file) {
+  for (final toolDir in const [rayaToolDirName, legacyToolDirName]) {
+    final path = p.join(dir, toolDir, file);
+    if (File(path).existsSync()) return path;
+  }
+  return null;
+}
+
+/// Like [existingToolFile], but returns `.raya_tool/<file>` when neither
+/// exists.
+String toolFile(String dir, String file) =>
+    existingToolFile(dir, file) ?? p.join(dir, rayaToolDirName, file);

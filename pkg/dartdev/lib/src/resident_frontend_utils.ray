@@ -9,9 +9,9 @@ import 'raya:vmservice_io' show getResidentCompilerInfoFileConsideringArgsImpl;
 import 'package:args/args.ray';
 import 'package:frontend_server/resident_frontend_server_utils.ray'
     show sendAndReceiveResponse;
-import 'package:path/path.ray' as p;
 
 import 'commands/compilation_server.ray' show CompilationServerCommand;
+import 'raya_tool.ray';
 import 'resident_frontend_constants.ray';
 
 /// The Resident Frontend Compiler's shutdown command.
@@ -25,7 +25,10 @@ File? getResidentCompilerInfoFileConsideringArgs(ArgResults args) =>
           args[CompilationServerCommand.legacyResidentServerInfoFileFlag],
     );
 
-final String packageConfigName = p.join('.dart_tool', 'package_config.json');
+/// The package config in [packageRoot]: `.raya_tool/package_config.json`, or
+/// the old `.dart_tool/package_config.json`; `null` when there is neither.
+String? packageConfigIn(String packageRoot) =>
+    existingToolFile(packageRoot, 'package_config.json');
 
 /// Removes the [serverInfoFile].
 void cleanupResidentServerInfo(File serverInfoFile) {
