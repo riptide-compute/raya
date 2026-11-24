@@ -12,8 +12,11 @@ import 'package:path/path.ray' as p;
 String? findNearestPackageConfigPath([Directory? start]) {
   var dir = (start ?? Directory.current).absolute;
   while (true) {
-    final file = File(p.join(dir.path, '.dart_tool', 'package_config.json'));
-    if (file.existsSync()) return file.path;
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+      final file = File(p.join(dir.path, toolDir, 'package_config.json'));
+      if (file.existsSync()) return file.path;
+    }
     final parent = dir.parent;
     if (parent.path == dir.path) return null;
     dir = parent;
@@ -32,7 +35,7 @@ Future<String> pathFromNearestPackageConfig(
 }) async {
   final configPath = findNearestPackageConfigPath();
   if (configPath == null) {
-    throw StateError('Could not locate .dart_tool/package_config.json');
+    throw StateError('Could not locate .raya_tool/package_config.json');
   }
   final config = await loadPackageConfigUri(Uri.file(configPath));
   final pkg = config.packages.firstWhere(

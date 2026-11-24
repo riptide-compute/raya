@@ -387,18 +387,21 @@ class _Workspace {
   String _findPackageConfigFromEntrypoint(String entrypoint) {
     var parent = _rp.getFile(entrypoint).parent;
     do {
-      final pkgConfig = parent
-          .getFolder('.dart_tool')
-          .getFile('package_config.json');
+      // Raya: .raya_tool first, the old .dart_tool silently after it.
+      for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+        final pkgConfig = parent
+            .getFolder(toolDir)
+            .getFile('package_config.json');
 
-      if (pkgConfig.exists) {
-        return pkgConfig.path;
+        if (pkgConfig.exists) {
+          return pkgConfig.path;
+        }
       }
 
       parent = parent.parent;
     } while (!parent.isRoot);
     throw PackageConfigNotFoundException(
-      'Unable to find `.dart_tool/package_config.json` in any '
+      'Unable to find `.raya_tool/package_config.json` in any '
       'parent directory of `$entrypoint`.',
       data: {'entrypoint': entrypoint},
     );
