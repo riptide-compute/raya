@@ -20,6 +20,37 @@ class PackagesTest with ResourceProviderMixin {
     newFile('/test/lib/test.ray', '');
   }
 
+  /// Raya: `.raya_tool` wins over `.dart_tool` in the same folder.
+  void test_findPackagesFrom_rayaTool_both() {
+    _packageConfig('/test/.raya_tool/package_config.json', 'raya_pkg');
+    _packageConfig('/test/.dart_tool/package_config.json', 'dart_pkg');
+    var packages = findPackagesFrom(
+      resourceProvider,
+      getFile('/test/lib/a.ray'),
+    );
+    expect(packages.packages.map((p) => p.name), ['raya_pkg']);
+  }
+
+  /// Raya: an old checkout with only `.dart_tool` still works.
+  void test_findPackagesFrom_rayaTool_onlyDartTool() {
+    _packageConfig('/test/.dart_tool/package_config.json', 'dart_pkg');
+    var packages = findPackagesFrom(
+      resourceProvider,
+      getFile('/test/lib/a.ray'),
+    );
+    expect(packages.packages.map((p) => p.name), ['dart_pkg']);
+  }
+
+  /// Raya: `.raya_tool/package_config.json` is found.
+  void test_findPackagesFrom_rayaTool_onlyRayaTool() {
+    _packageConfig('/test/.raya_tool/package_config.json', 'raya_pkg');
+    var packages = findPackagesFrom(
+      resourceProvider,
+      getFile('/test/lib/a.ray'),
+    );
+    expect(packages.packages.map((p) => p.name), ['raya_pkg']);
+  }
+
   void test_findPackagesFrom_missing() {
     var packages = findPackagesFrom(
       resourceProvider,
@@ -147,5 +178,21 @@ class PackagesTest with ResourceProviderMixin {
     expect(package.name, name);
     expect(package.libFolder.path, convertPath(expectedLibPath));
     expect(package.languageVersion, expectedVersion);
+  }
+
+  void _packageConfig(String path, String packageName) {
+    newFile(path, '''
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "$packageName",
+      "rootUri": "../",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    }
+  ]
+}
+''');
   }
 }
