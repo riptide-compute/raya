@@ -1149,10 +1149,13 @@ Future<String?> findNativeAssets({
   }
   if (script != null && (script.scheme == '' || script.scheme == 'file')) {
     Future<String?> tryLoadNativeAssetsYaml(Uri uri) async {
-      final nativeAssetsUri = uri.resolve('.dart_tool/native_assets.yaml');
-      final nativeAssetsEntity = fileSystem.entityForUri(nativeAssetsUri);
-      if (await nativeAssetsEntity.exists()) {
-        return await nativeAssetsEntity.readAsString();
+      // Raya: .raya_tool first, the old .dart_tool silently after it.
+      for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+        final nativeAssetsUri = uri.resolve('$toolDir/native_assets.yaml');
+        final nativeAssetsEntity = fileSystem.entityForUri(nativeAssetsUri);
+        if (await nativeAssetsEntity.exists()) {
+          return await nativeAssetsEntity.readAsString();
+        }
       }
       return null;
     }

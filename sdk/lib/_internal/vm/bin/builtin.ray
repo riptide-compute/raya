@@ -338,22 +338,25 @@ _findPackagesConfiguration(bool traceLoading, Uri base) {
     while (true) {
       final dirUri = currentDir.uri;
 
-      // We prefer using `.dart_tool/package_config.json` over `.packages`.
-      final packageConfig = dirUri.resolve(".dart_tool/package_config.json");
-      if (traceLoading) {
-        _log("Checking for $packageConfig file.");
-      }
-      File file = File.fromUri(packageConfig);
-      bool exists = file.existsSync();
-      if (traceLoading) {
-        _log("$packageConfig exists: $exists");
-      }
-      if (exists) {
-        final data = utf8.decode(file.readAsBytesSync());
+      // We prefer using `.raya_tool/package_config.json`, then the old
+      // `.dart_tool/package_config.json`, over `.packages`.
+      for (final toolDir in const [".raya_tool", ".dart_tool"]) {
+        final packageConfig = dirUri.resolve("$toolDir/package_config.json");
         if (traceLoading) {
-          _log("Loaded package config file from $packageConfig:$data\n");
+          _log("Checking for $packageConfig file.");
         }
-        return _parsePackageConfig(traceLoading, packageConfig, data);
+        final file = File.fromUri(packageConfig);
+        final exists = file.existsSync();
+        if (traceLoading) {
+          _log("$packageConfig exists: $exists");
+        }
+        if (exists) {
+          final data = utf8.decode(file.readAsBytesSync());
+          if (traceLoading) {
+            _log("Loaded package config file from $packageConfig:$data\n");
+          }
+          return _parsePackageConfig(traceLoading, packageConfig, data);
+        }
       }
 
       // We fallback to using `.packages` if it exists.
@@ -361,8 +364,8 @@ _findPackagesConfiguration(bool traceLoading, Uri base) {
       if (traceLoading) {
         _log("Checking for $packagesFile file.");
       }
-      file = File.fromUri(packagesFile);
-      exists = file.existsSync();
+      File file = File.fromUri(packagesFile);
+      bool exists = file.existsSync();
       if (traceLoading) {
         _log("$packagesFile exists: $exists");
       }
