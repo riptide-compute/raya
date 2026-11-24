@@ -97,7 +97,7 @@ class _TestCompilerForLanguageVersion {
   // Used to create unique file names for final kernel files.
   int _compileNumber = 0;
   // The largest incremental dill file we created, will be cached under
-  // the `.dart_tool` dir at the end of compilation.
+  // the `.raya_tool` dir at the end of compilation.
   File? _dillToCache;
 
   _TestCompilerForLanguageVersion(
@@ -183,16 +183,15 @@ class _TestCompilerForLanguageVersion {
     final packageConfigUriAwaited = await packageConfigUri;
 
     // If we have native assets for the host os in JIT mode, they are either
-    // in the `.dart_tool/` in the root package or in the pub workspace.
+    // in the `.raya_tool/` (or old `.dart_tool/`) in the root package or in
+    // the pub workspace.
     Uri? nativeAssetsYaml;
-    final nativeAssetsYamlRootPackage = Directory.current.uri.resolve(
-      '.dart_tool/native_assets.yaml',
-    );
     final nativeAssetsYamlWorkspace = packageConfigUriAwaited.resolve(
       'native_assets.yaml',
     );
     for (final potentialNativeAssetsUri in [
-      nativeAssetsYamlRootPackage,
+      Directory.current.uri.resolve('.raya_tool/native_assets.yaml'),
+      Directory.current.uri.resolve('.dart_tool/native_assets.yaml'),
       nativeAssetsYamlWorkspace,
     ]) {
       if (await File.fromUri(potentialNativeAssetsUri).exists()) {
