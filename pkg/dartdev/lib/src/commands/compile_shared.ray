@@ -12,6 +12,7 @@ import 'raya:io';
 import 'package:path/path.ray' as path;
 
 import '../core.ray';
+import '../raya_tool.ray';
 import '../sdk.ray';
 
 class CompileSharedCommand extends DartdevCommand {
@@ -25,6 +26,10 @@ class CompileSharedCommand extends DartdevCommand {
           help: 'For distribution: rename every library, class and member and strip symbols, paths and debug '
               'info from the snapshot; writes <output>.obfuscation.json and <output>.debug, which stay private.')
       ..addOption('output', abbr: 'o', help: 'The shared library to write, e.g. build/libfoo.dylib.', valueHelp: 'path')
+      ..addOption('packages',
+          help: 'The package config to compile with. Default: the nearest .raya_tool/package_config.json '
+              '(or .dart_tool/package_config.json) at or above the library.',
+          valueHelp: 'path')
       ..addMultiOption('init',
           help: "Also compile this library and run its @pragma('raya:init') functions at startup.",
           valueHelp: 'path');
@@ -71,6 +76,10 @@ class CompileSharedCommand extends DartdevCommand {
       return 1;
     }
 
+    // The entry file lives in a temp dir, so package discovery from it would
+    // find nothing: resolve the library's own package config here.
+    final packages = args.option('packages') ?? findPackageConfigAbove(input.parent.path);
+
     final work = Directory.systemTemp.createTempSync('raya_shared_');
     try {
       final entry = File(path.join(work.path, '$base.entry.ray'))
@@ -79,6 +88,7 @@ class CompileSharedCommand extends DartdevCommand {
       final obfuscate = argResults!.flag('obfuscate');
       var r = await Process.run(Platform.resolvedExecutable, [
         'compile', 'aot-snapshot', entry.path, '-o', path.join(outDir.path, snapshotName),
+        if (packages != null) '--packages=$packages',
         if (obfuscate)
           '--extra-gen-snapshot-options=--obfuscate,--save-obfuscation-map=${output.path}.obfuscation.json,'
               '--dwarf-stack-traces,--strip,--save-debugging-info=${output.path}.debug',
