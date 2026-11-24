@@ -44,11 +44,11 @@ void testEnsurePubspecResolved() {
 
       test("there's no package_config.json", () async {
         File(
-          p.join(d.sandbox, 'myapp/.dart_tool/package_config.json'),
+          p.join(d.sandbox, 'myapp/.raya_tool/package_config.json'),
         ).deleteSync();
 
         await _implicitPubGet(
-          '`./pubspec.yaml` exists without corresponding `./pubspec.yaml` or `.dart_tool/pub/workspace_ref.json`.',
+          '`./pubspec.yaml` exists without corresponding `./pubspec.yaml` or `.raya_tool/pub/workspace_ref.json`.',
         );
       });
 
@@ -383,7 +383,7 @@ void testEnsurePubspecResolved() {
         await _touch('pubspec.yaml');
 
         await _touch('pubspec.lock');
-        await _touch('.dart_tool/package_config.json');
+        await _touch('.raya_tool/package_config.json');
 
         await _noImplicitPubGet();
       });
@@ -438,7 +438,7 @@ void testEnsurePubspecResolved() {
         await pubGet();
         // package_config.json should not be touched as nothing changed.
         final packageConfig = File(
-          p.join(d.sandbox, appPath, '.dart_tool', 'package_config.json'),
+          p.join(d.sandbox, appPath, '.raya_tool', 'package_config.json'),
         );
         final beforeStamp = packageConfig.statSync().modified;
 
@@ -526,7 +526,7 @@ Future<void> _noImplicitPubGet({Map<String, String?>? environment}) async {
       File(p.join(d.sandbox, 'myapp/pubspec.lock')).lastModifiedSync();
   final packageConfigModified =
       File(
-        p.join(d.sandbox, 'myapp/.dart_tool/package_config.json'),
+        p.join(d.sandbox, 'myapp/.raya_tool/package_config.json'),
       ).lastModifiedSync();
 
   expect(!pubspecModified.isAfter(lockFileModified), isTrue);

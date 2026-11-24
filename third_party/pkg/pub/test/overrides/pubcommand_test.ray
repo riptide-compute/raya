@@ -53,7 +53,7 @@ environment:
       expect(exitCode, 0);
 
       expect(
-        fs.file('/workspace/.dart_tool/package_config.json').existsSync(),
+        fs.file('/workspace/.raya_tool/package_config.json').existsSync(),
         isTrue,
       );
 

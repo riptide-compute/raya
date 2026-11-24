@@ -247,52 +247,52 @@ void testGetExecutableForCommand() {
         'myapp',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
           'myapp.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.resolution,
       );
       await testGetExecutable(
         'myapp:myapp',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
           'myapp.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
         ':myapp',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
           'myapp.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
         ':tool',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
           'tool.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
@@ -306,20 +306,20 @@ void testGetExecutableForCommand() {
           'bin',
           'foo.ray',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
         'foo',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'foo',
           'foo.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
@@ -333,20 +333,20 @@ void testGetExecutableForCommand() {
           'bin',
           'tool.ray',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
         'foo:tool',
         dir,
         executable: p.join(
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'foo',
           'tool.dart-3.1.2+3.snapshot',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
@@ -387,7 +387,7 @@ void testGetExecutableForCommand() {
           'transitive.ray',
         ),
         allowSnapshot: false,
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
     });
@@ -456,14 +456,14 @@ void testGetExecutableForCommand() {
         executable: p.join(
           '..',
           '..',
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
           'myapp.dart-3.5.0.snapshot',
         ),
         environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
-        packageConfig: p.join('..', '..', '.dart_tool', 'package_config.json'),
+        packageConfig: p.join('..', '..', '.raya_tool', 'package_config.json'),
         resolution: ResolutionAttempt.fastPath,
       );
       await testGetExecutable(
@@ -473,7 +473,7 @@ void testGetExecutableForCommand() {
           '..',
           '..',
           '..',
-          '.dart_tool',
+          '.raya_tool',
           'pub',
           'bin',
           'myapp',
@@ -484,7 +484,7 @@ void testGetExecutableForCommand() {
           '..',
           '..',
           '..',
-          '.dart_tool',
+          '.raya_tool',
           'package_config.json',
         ),
         resolution: ResolutionAttempt.fastPath,
@@ -495,7 +495,7 @@ void testGetExecutableForCommand() {
         p.join(d.sandbox, appPath, 'pkgs'),
         executable: p.join(d.sandbox, appPath, 'pkgs', 'a', 'bin', 'a.ray'),
         allowSnapshot: false,
-        packageConfig: p.join('..', '.dart_tool', 'package_config.json'),
+        packageConfig: p.join('..', '.raya_tool', 'package_config.json'),
         environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
         resolution: ResolutionAttempt.fastPath,
       );
@@ -504,7 +504,7 @@ void testGetExecutableForCommand() {
         p.join(d.sandbox, appPath),
         allowSnapshot: false,
         executable: p.join(d.sandbox, appPath, 'pkgs', 'b', 'bin', 'tool.ray'),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
         resolution: ResolutionAttempt.fastPath,
       );
@@ -519,7 +519,7 @@ void testGetExecutableForCommand() {
           'bin',
           'foo.ray',
         ),
-        packageConfig: p.join('.dart_tool', 'package_config.json'),
+        packageConfig: p.join('.raya_tool', 'package_config.json'),
         environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
         resolution: ResolutionAttempt.fastPath,
       );
@@ -528,7 +528,7 @@ void testGetExecutableForCommand() {
         p.join(d.sandbox, appPath, 'pkgs', 'a'),
         allowSnapshot: false,
         executable: p.join(d.sandbox, appPath, 'pkgs', 'a', 'bin', 'tool.ray'),
-        packageConfig: p.join('..', '..', '.dart_tool', 'package_config.json'),
+        packageConfig: p.join('..', '..', '.raya_tool', 'package_config.json'),
         environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},
         resolution: ResolutionAttempt.fastPath,
       );

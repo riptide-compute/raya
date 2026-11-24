@@ -16,14 +16,14 @@ import '../test_pub.ray';
 
 Future<void> main() async {
   test(
-    'Recreates .dart_tool/package_config.json, redownloads archives',
+    'Recreates .raya_tool/package_config.json, redownloads archives',
     () async {
       final server = await servePackages();
       server.serve('foo', '1.0.0');
       await appDir(dependencies: {'foo': 'any'}).create();
       await pubGet();
       final packageConfig = File(
-        path(p.join(appPath, '.dart_tool', 'package_config.json')),
+        path(p.join(appPath, '.raya_tool', 'package_config.json')),
       );
       packageConfig.deleteSync();
       await runPub(args: ['cache', 'clean', '-f']);

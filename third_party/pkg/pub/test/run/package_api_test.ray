@@ -43,7 +43,7 @@ void main() {
       pub.stdout,
       emitsThrough(
         p
-            .toUri(p.join(d.sandbox, 'myapp/.dart_tool/package_config.json'))
+            .toUri(p.join(d.sandbox, 'myapp/.raya_tool/package_config.json'))
             .toString(),
       ),
     );
@@ -82,7 +82,7 @@ void main() {
       pub.stdout,
       emits(
         p
-            .toUri(p.join(d.sandbox, 'myapp/.dart_tool/package_config.json'))
+            .toUri(p.join(d.sandbox, 'myapp/.raya_tool/package_config.json'))
             .toString(),
       ),
     );

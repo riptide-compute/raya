@@ -25,14 +25,14 @@ void main() {
 
     await d.dir(appPath, [
       d.file('pubspec.lock', contains('1.0.0')),
-      d.dir('.dart_tool'),
+      d.dir('.raya_tool'),
     ]).validate();
 
     // Change the pubspec.
     await d.appDir(dependencies: {'foo': 'any'}).create();
 
-    // Also delete the ".dart_tool" directory.
-    deleteEntry(p.join(d.sandbox, appPath, '.dart_tool'));
+    // Also delete the ".raya_tool" directory.
+    deleteEntry(p.join(d.sandbox, appPath, '.raya_tool'));
 
     // Do the dry run.
     await pubUpgrade(
@@ -46,8 +46,8 @@ void main() {
     await d.dir(appPath, [
       // The lockfile should be unmodified.
       d.file('pubspec.lock', contains('1.0.0')),
-      // The ".dart_tool" directory should not have been regenerated.
-      d.nothing('.dart_tool'),
+      // The ".raya_tool" directory should not have been regenerated.
+      d.nothing('.raya_tool'),
     ]).validate();
   });
 
@@ -62,11 +62,11 @@ void main() {
 
     await d.dir(appPath, [
       d.file('pubspec.lock', contains('1.0.0')),
-      d.dir('.dart_tool'),
+      d.dir('.raya_tool'),
     ]).validate();
 
-    // Also delete the ".dart_tool" directory.
-    deleteEntry(p.join(d.sandbox, appPath, '.dart_tool'));
+    // Also delete the ".raya_tool" directory.
+    deleteEntry(p.join(d.sandbox, appPath, '.raya_tool'));
 
     // Do the dry run.
     await pubUpgrade(
@@ -86,8 +86,8 @@ void main() {
       d.appPubspec(dependencies: {'foo': '^1.0.0'}),
       // The lockfile should not be modified.
       d.file('pubspec.lock', contains('1.0.0')),
-      // The ".dart_tool" directory should not have been regenerated.
-      d.nothing('.dart_tool'),
+      // The ".raya_tool" directory should not have been regenerated.
+      d.nothing('.raya_tool'),
     ]).validate();
 
     // Try without --dry-run
@@ -105,7 +105,7 @@ void main() {
     await d.dir(appPath, [
       d.appPubspec(dependencies: {'foo': '^2.0.0'}),
       d.file('pubspec.lock', contains('2.0.0')),
-      d.dir('.dart_tool'),
+      d.dir('.raya_tool'),
     ]).validate();
   });
 }

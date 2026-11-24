@@ -16,7 +16,7 @@ import 'utils.ray';
 /// Describes a package with dot-files in tree.
 td.DirectoryDescriptor get validPackageWithDotFiles => d.dir(appPath, [
   d.libPubspec('test_pkg', '1.0.0', sdk: '>=1.8.0 <=2.0.0'),
-  td.dir('.dart_tool', [td.file('package_config.json')]),
+  td.dir('.raya_tool', [td.file('package_config.json')]),
   td.dir('.github', [td.file('ignored.yml')]),
   td.file('.gitignore'),
   td.file('LICENSE', 'Eh, do what you want.'),
@@ -46,7 +46,7 @@ void main() {
     });
 
     expect(pub.stdout, emits('test_pkg.ray'));
-    expect(pub.stdout, neverEmits('.dart_tool'));
+    expect(pub.stdout, neverEmits('.raya_tool'));
     expect(pub.stdout, neverEmits('.github'));
     await pub.shouldExit(exit_codes.SUCCESS);
   });

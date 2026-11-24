@@ -40,7 +40,7 @@ void main() {
         ]),
       );
 
-      await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin'), [
+      await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin'), [
         d.dir('foo', [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello!')),
           d.file('goodbye.dart-$versionSuffix.snapshot', contains('goodbye!')),
@@ -86,7 +86,7 @@ void main() {
         ]),
       );
 
-      await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin'), [
+      await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin'), [
         d.dir('foo', [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello!')),
           d.file('goodbye.dart-$versionSuffix.snapshot', contains('goodbye!')),
@@ -124,7 +124,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello!')),
         ]).validate();
 
@@ -143,7 +143,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello 2!')),
         ]).validate();
 
@@ -186,7 +186,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello!')),
         ]).validate();
 
@@ -203,7 +203,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('hello 2!')),
         ]).validate();
 
@@ -235,7 +235,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('Hello!')),
         ]).validate();
 
@@ -250,7 +250,7 @@ void main() {
           output: contains('Built foo:hello.'),
         );
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin', 'foo'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin', 'foo'), [
           d.file('hello.dart-$versionSuffix.snapshot', contains('Goodbye!')),
         ]).validate();
 
@@ -275,7 +275,7 @@ void main() {
 
         await pubGet(args: ['--no-precompile']);
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin'), [
           d.dir('foo', [
             d.outOfDateSnapshot('hello.dart-$versionSuffix.snapshot'),
           ]),
@@ -289,7 +289,7 @@ void main() {
         expect(process.stdout, emitsThrough('hello!'));
         await process.shouldExit();
 
-        await d.dir(p.join(appPath, '.dart_tool', 'pub', 'bin'), [
+        await d.dir(p.join(appPath, '.raya_tool', 'pub', 'bin'), [
           d.dir('foo', [
             d.file('hello.dart-$versionSuffix.snapshot', contains('hello!')),
           ]),

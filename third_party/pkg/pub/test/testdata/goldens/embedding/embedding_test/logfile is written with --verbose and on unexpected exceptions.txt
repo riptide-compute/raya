@@ -94,7 +94,7 @@ MSG : Logs written to $SANDBOX/cache/log/pub_log.txt.
 [E]    |   version: "1.0.0"
 [E]    | sdks:
 [E]    |   dart: ">=3.0.2 <4.0.0"
-[E] IO  : Writing $N characters to text file .dart_tool/package_config.json.
+[E] IO  : Writing $N characters to text file .raya_tool/package_config.json.
 [E] FINE: Contents:
 [E]    | {
 [E]    |   "configVersion": 2,
@@ -116,7 +116,7 @@ MSG : Logs written to $SANDBOX/cache/log/pub_log.txt.
 [E]    |   "generatorVersion": "3.1.2+3",
 [E]    |   "pubCache": "file://$SANDBOX/cache"
 [E]    | }
-[E] IO  : Writing $N characters to text file .dart_tool/package_graph.json.
+[E] IO  : Writing $N characters to text file .raya_tool/package_graph.json.
 [E] FINE: Contents:
 [E]    | {
 [E]    |   "roots": [
@@ -141,7 +141,7 @@ MSG : Logs written to $SANDBOX/cache/log/pub_log.txt.
 [E]    | }
 [E] IO  : Writing $N characters to text file $SANDBOX/cache/active_roots/$HH/$HASH.
 [E] FINE: Contents:
-[E]    | {"package_config":"file://$SANDBOX/myapp/.dart_tool/package_config.json"}
+[E]    | {"package_config":"file://$SANDBOX/myapp/.raya_tool/package_config.json"}
 [E] IO  : Writing $N characters to text file $SANDBOX/cache/log/pub_log.txt.
 
 -------------------------------- END OF OUTPUT ---------------------------------
@@ -273,7 +273,7 @@ FINE: Contents:
    |   version: "1.0.0"
    | sdks:
    |   dart: ">=3.0.2 <4.0.0"
-IO  : Writing $N characters to text file .dart_tool/package_config.json.
+IO  : Writing $N characters to text file .raya_tool/package_config.json.
 FINE: Contents:
    | {
    |   "configVersion": 2,
@@ -295,7 +295,7 @@ FINE: Contents:
    |   "generatorVersion": "3.1.2+3",
    |   "pubCache": "file://$SANDBOX/cache"
    | }
-IO  : Writing $N characters to text file .dart_tool/package_graph.json.
+IO  : Writing $N characters to text file .raya_tool/package_graph.json.
 FINE: Contents:
    | {
    |   "roots": [
@@ -320,7 +320,7 @@ FINE: Contents:
    | }
 IO  : Writing $N characters to text file $SANDBOX/cache/active_roots/$HH/$HASH.
 FINE: Contents:
-   | {"package_config":"file://$SANDBOX/myapp/.dart_tool/package_config.json"}
+   | {"package_config":"file://$SANDBOX/myapp/.raya_tool/package_config.json"}
 ---- End log transcript ----
 -------------------------------- END OF OUTPUT ---------------------------------
 

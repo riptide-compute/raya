@@ -296,11 +296,11 @@ Descriptor tokensFile([Map<String, dynamic> contents = const {}]) {
 DirectoryDescriptor appDir({Map? dependencies, Map<String, Object>? pubspec}) =>
     dir(appPath, [appPubspec(dependencies: dependencies, extras: pubspec)]);
 
-/// Describes a `.dart_tools/package_config.json` file.
+/// Describes a `.raya_tool/package_config.json` file.
 ///
 /// [packages] is a list of packages included in the file.
 ///
-/// Validation checks that the `.dart_tools/package_config.json` file exists,
+/// Validation checks that the `.raya_tool/package_config.json` file exists,
 /// has the expected entries (one per key in [packages]), each with a path
 /// that matches the `rootUri` of that package.
 Descriptor packageConfigFile(

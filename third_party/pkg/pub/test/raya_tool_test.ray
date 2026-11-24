@@ -1,0 +1,90 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-023): `pub get` writes `.raya_tool/`; a checkout that only has the
+/// old `.dart_tool/package_config.json` keeps working, silently; when both
+/// exist `.raya_tool/` wins.
+@TestOn('vm')
+library;
+
+import 'raya:io';
+
+import 'package:pub/src/path.ray';
+import 'package:test/test.ray';
+
+import 'descriptor.ray' as d;
+import 'test_pub.ray';
+
+const _script = """
+import 'package:foo/foo.ray';
+
+main() => print('foo says \${foo()}');
+""";
+
+Future<void> _createApp() async {
+  final server = await servePackages();
+  server.serve(
+    'foo',
+    '1.0.0',
+    contents: [
+      d.dir('lib', [d.file('foo.ray', "String foo() => 'hi';")]),
+    ],
+  );
+  await d.dir(appPath, [
+    d.appPubspec(dependencies: {'foo': '1.0.0'}),
+    d.dir('bin', [d.file('script.ray', _script)]),
+  ]).create();
+}
+
+String _app(String path) => p.join(d.sandbox, appPath, path);
+
+void main() {
+  test('pub get writes .raya_tool and not .dart_tool', () async {
+    await _createApp();
+    await pubGet();
+    await d.dir(appPath, [
+      d.dir('.raya_tool', [
+        d.file('package_config.json', contains('"foo"')),
+        d.file('package_graph.json', contains('"foo"')),
+      ]),
+      d.nothing('.dart_tool'),
+    ]).validate();
+  });
+
+  test('an old checkout with only .dart_tool is used silently', () async {
+    await _createApp();
+    await pubGet();
+    Directory(_app('.raya_tool')).renameSync(_app('.dart_tool'));
+
+    await runPub(
+      args: ['check-resolution-up-to-date'],
+      output: contains('Resolution is up-to-date'),
+      error: isEmpty,
+    );
+    final pub = await pubRun(args: ['bin/script']);
+    expect(pub.stdout, emitsThrough('foo says hi'));
+    expect(pub.stderr, neverEmits(anything));
+    await pub.shouldExit(0);
+
+    // Up to date, so nothing was re-resolved: no new package config (the
+    // run's snapshot cache is the only thing in .raya_tool/).
+    await d.dir(appPath, [
+      d.nothing('.raya_tool/package_config.json'),
+      d.nothing('.raya_tool/package_graph.json'),
+    ]).validate();
+  });
+
+  test('.raya_tool wins over .dart_tool', () async {
+    await _createApp();
+    await pubGet();
+    // A stale .dart_tool that does not know package:foo at all.
+    Directory(_app('.dart_tool')).createSync();
+    File(_app('.dart_tool/package_config.json')).writeAsStringSync(
+      '{"configVersion": 2, "packages": []}',
+    );
+
+    final pub = await pubRun(args: ['bin/script']);
+    expect(pub.stdout, emitsThrough('foo says hi'));
+    await pub.shouldExit(0);
+  });
+}

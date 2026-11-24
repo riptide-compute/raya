@@ -179,12 +179,12 @@ void main() {
       );
 
       await d.dir(appPath, [
-        d.nothing('.dart_tool/package_config.json'),
+        d.nothing('.raya_tool/package_config.json'),
       ]).validate();
     });
 
     test(
-      '.dart_tool/package_config.json file has relative path to path dependency',
+      '.raya_tool/package_config.json file has relative path to path dependency',
       () async {
         await servePackages()
           ..serve(
@@ -334,14 +334,14 @@ void main() {
 
     await pubGet(environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'});
     final packageConfigFile = File(
-      p.join(sandbox, appPath, '.dart_tool', 'package_config.json'),
+      p.join(sandbox, appPath, '.raya_tool', 'package_config.json'),
     );
     final packageConfig = jsonDecode(packageConfigFile.readAsStringSync());
     final packageConfigTimestamp = packageConfigFile.lastModifiedSync();
     final lockFile = File(p.join(sandbox, appPath, 'pubspec.lock'));
     final lockfileTimestamp = lockFile.lastModifiedSync();
     final packageGraphFile = File(
-      p.join(sandbox, appPath, '.dart_tool', 'package_graph.json'),
+      p.join(sandbox, appPath, '.raya_tool', 'package_graph.json'),
     );
     final packageGraph = jsonDecode(packageGraphFile.readAsStringSync());
     final packageGraphTimestamp = packageGraphFile.lastModifiedSync();
@@ -350,7 +350,7 @@ void main() {
         sandbox,
         appPath,
         'foo',
-        '.dart_tool',
+        '.raya_tool',
         'pub',
         'workspace_ref.json',
       ),
@@ -360,10 +360,10 @@ void main() {
     await pubGet(
       silent: allOf(
         contains(
-          '`.dart_tool${s}package_config.json` is unchanged. Not rewriting.',
+          '`.raya_tool${s}package_config.json` is unchanged. Not rewriting.',
         ),
         contains(
-          '`.dart_tool${s}package_graph.json` is unchanged. Not rewriting.',
+          '`.raya_tool${s}package_graph.json` is unchanged. Not rewriting.',
         ),
       ),
       environment: {'_PUB_TEST_SDK_VERSION': '3.5.0'},

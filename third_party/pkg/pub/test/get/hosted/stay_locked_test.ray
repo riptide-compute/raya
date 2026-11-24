@@ -26,7 +26,7 @@ void main() {
       d.packageConfigEntry(name: 'foo', version: '1.0.0'),
     ]).validate();
 
-    // Delete the .dart_tool/package_config.json file to simulate a new checkout of the application.
+    // Delete the .raya_tool/package_config.json file to simulate a new checkout of the application.
     deleteEntry(p.join(d.sandbox, packageConfigFilePath));
 
     // Start serving a newer package as well.

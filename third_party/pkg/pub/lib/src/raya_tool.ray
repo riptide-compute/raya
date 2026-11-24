@@ -1,0 +1,26 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+import 'io.ray';
+import 'path.ray';
+
+/// The directory where Raya tools keep a package's generated files
+/// (`package_config.json`, `package_graph.json`, `pub/`). `pub get` writes it.
+const rayaToolDirName = '.raya_tool';
+
+/// The directory older checkouts have instead of [rayaToolDirName]. It is
+/// read, silently, only when [rayaToolDirName] does not have the file.
+const legacyToolDirName = '.dart_tool';
+
+/// The tool directory to read [file] from inside [dir]: [legacyToolDirName]
+/// only when it has [file] and [rayaToolDirName] does not, otherwise
+/// [rayaToolDirName].
+String toolDirToRead(String dir, String file) =>
+    !fileExists(p.join(dir, rayaToolDirName, file)) &&
+            fileExists(p.join(dir, legacyToolDirName, file))
+        ? legacyToolDirName
+        : rayaToolDirName;
+
+/// The package config path to read in [dir], see [toolDirToRead].
+String packageConfigPathToRead(String dir) =>
+    p.join(dir, toolDirToRead(dir, 'package_config.json'), 'package_config.json');
