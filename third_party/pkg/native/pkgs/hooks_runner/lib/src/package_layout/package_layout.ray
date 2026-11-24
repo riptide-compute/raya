@@ -86,12 +86,15 @@ class PackageLayout {
     FileSystem fileSystem,
     Uri rootPackageRoot,
   ) async {
-    final packageConfigUri = rootPackageRoot.resolve(
-      '.dart_tool/package_config.json',
-    );
-    final file = fileSystem.file(packageConfigUri);
-    if (await file.exists()) {
-      return file.uri;
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+      final packageConfigUri = rootPackageRoot.resolve(
+        '$toolDir/package_config.json',
+      );
+      final file = fileSystem.file(packageConfigUri);
+      if (await file.exists()) {
+        return file.uri;
+      }
     }
     final parentUri = rootPackageRoot.resolve('../');
     if (parentUri == rootPackageRoot) {

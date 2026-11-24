@@ -23,6 +23,7 @@ import '../core.ray';
 import '../experiments.ray';
 import '../generate_kernel.ray';
 import '../native_assets.ray';
+import '../raya_tool.ray';
 import '../resident_frontend_constants.ray';
 import '../resident_frontend_utils.ray';
 import '../utils.ray';
@@ -703,10 +704,8 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
         if (!appBundleDirectory.pubspecLockIsIdenticalTo(
           helperPackageLockFile,
         )) {
-          final helperPackageConfigFile = File.fromUri(
-            helperPackageDirectory.uri.resolve(
-              '.dart_tool/package_config.json',
-            ),
+          final helperPackageConfigFile = File(
+            toolFile(helperPackageDirectory.path, 'package_config.json'),
           );
 
           final sourcePackageRootDirectory = Directory(
