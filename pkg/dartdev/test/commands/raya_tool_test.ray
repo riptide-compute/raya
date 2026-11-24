@@ -1,0 +1,149 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-023): `raya run`, `raya compile exe` and `raya compile shared` find
+// `.raya_tool/package_config.json`, fall back silently to
+// `.dart_tool/package_config.json`, and prefer `.raya_tool` when both exist.
+
+import 'raya:convert';
+import 'raya:io';
+
+import 'package:path/path.ray' as path;
+import 'package:test/test.ray';
+
+import '../utils.ray';
+
+void main() {
+  ensureRunFromSdkBinDart();
+
+  group('package config discovery -', () {
+    for (final layout in _Layout.values) {
+      group(layout.name, () {
+        late _Scratch scratch;
+        setUp(() => scratch = _Scratch(layout));
+        tearDown(() => scratch.dispose());
+
+        test('raya run', () async {
+          final r = await scratch.raya(['run', 'bin/main.ray']);
+          expect(r.stderr, isEmpty);
+          expect(r.stdout.trim(), 'hello from ${layout.expected}');
+          expect(r.exitCode, 0);
+        });
+
+        test('raya compile exe', () async {
+          final exe = path.join(scratch.out, 'app');
+          final r = await scratch.raya([
+            'compile',
+            'exe',
+            'bin/main.ray',
+            '-o',
+            exe,
+          ]);
+          expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+          final run = await Process.run(exe, []);
+          expect(run.stdout.toString().trim(), 'hello from ${layout.expected}');
+        });
+
+        test('raya compile shared', () async {
+          final lib = path.join(scratch.out, 'libapp.dylib');
+          final r = await scratch.raya([
+            'compile',
+            'shared',
+            'lib/lib.ray',
+            '-o',
+            lib,
+          ]);
+          expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+          // A fresh process per library: one embedded Raya runtime each.
+          final call = await Process.run(Platform.resolvedExecutable, [
+            'run',
+            scratch.callAnswer,
+            lib,
+          ]);
+          expect(call.stdout.toString().trim(), '${layout.expected.length}');
+        }, skip: Platform.isMacOS ? false : 'compile shared builds a .dylib');
+      });
+    }
+  }, timeout: longTimeout);
+}
+
+/// Which package config files the scratch package has. `.raya_tool` maps
+/// `package:dep` to a library saying 'raya', `.dart_tool` to one saying
+/// 'dart_tool'.
+enum _Layout {
+  onlyRayaTool('raya'),
+  onlyDartTool('dart_tool'),
+  both('raya');
+
+  const _Layout(this.expected);
+
+  /// What `package:dep`'s `who()` returns when the right config is used.
+  final String expected;
+}
+
+class _Scratch {
+  _Scratch(_Layout layout) {
+    _file('dep_raya/lib/dep.ray', "String who() => 'raya';");
+    _file('dep_dart/lib/dep.ray', "String who() => 'dart_tool';");
+    _file('app/bin/main.ray', '''
+import 'package:dep/dep.ray';
+void main() => print('hello from \${who()}');
+''');
+    _file('app/lib/lib.ray', '''
+import 'package:dep/dep.ray';
+@pragma('raya:export')
+int answer() => who().length;
+''');
+    if (layout != _Layout.onlyDartTool) {
+      _file('app/.raya_tool/package_config.json', _config('dep_raya'));
+    }
+    if (layout != _Layout.onlyRayaTool) {
+      _file('app/.dart_tool/package_config.json', _config('dep_dart'));
+    }
+    _file('call_answer.ray', '''
+import 'raya:ffi';
+void main(List<String> args) => print(DynamicLibrary.open(args.single)
+    .lookupFunction<Int64 Function(), int Function()>('answer')());
+''');
+    Directory(out).createSync(recursive: true);
+  }
+
+  String get callAnswer => path.join(root.path, 'call_answer.ray');
+
+  final Directory root = Directory.systemTemp.createTempSync('raya_tool');
+
+  String get app => path.join(root.path, 'app');
+  String get out => path.join(root.path, 'out');
+
+  void _file(String name, String contents) {
+    File(path.join(root.path, name))
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync(contents);
+  }
+
+  static String _config(String depDir) => jsonEncode({
+    'configVersion': 2,
+    'packages': [
+      {
+        'name': 'dep',
+        'rootUri': '../../$depDir/',
+        'packageUri': 'lib/',
+        'languageVersion': '3.10',
+      },
+      {
+        'name': 'app',
+        'rootUri': '../',
+        'packageUri': 'lib/',
+        'languageVersion': '3.10',
+      },
+    ],
+  });
+
+  Future<ProcessResult> raya(List<String> args) => Process.run(
+    Platform.resolvedExecutable,
+    args,
+    workingDirectory: app,
+  );
+
+  void dispose() => root.deleteSync(recursive: true);
+}
