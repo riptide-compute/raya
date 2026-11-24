@@ -1,0 +1,117 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// Raya (SP-024) guarding test: the byte table lookup intrinsic. On arm64 Raya
+// replaces table.tbl(indices) with one TBL instruction; elsewhere (and with
+// --no-raya-simd) the Raya body runs. Either way byte k of the result must be
+// byte indices[k] of table, or 0 when that index is 16 or more, checked
+// against Uint8List views of the same bytes (byte k of a vector is byte k % 4,
+// little-endian, of lane k ~/ 4, as in SP-018). Also checks the fannkuch use:
+// reversing the first k + 1 bytes with a precomputed mask, repeatedly.
+//
+// VMOptions=
+// VMOptions=--no-raya-simd
+
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+int _byte(Int32x4 v, int k) {
+  final lane = switch (k >> 2) { 0 => v.x, 1 => v.y, 2 => v.z, _ => v.w };
+  return (lane >> (8 * (k & 3))) & 0xff;
+}
+
+extension RayaByteTable on Int32x4 {
+  /// Byte k of the result is byte `indices.byte(k)` of this vector, or 0 when
+  /// that index is 16 or more (arm64 TBL with one table register).
+  @pragma('raya:simd', 'i32x4.tbl')
+  Int32x4 tbl(Int32x4 indices) {
+    int lane(int l) {
+      var out = 0;
+      for (var b = 3; b >= 0; b--) {
+        final i = _byte(indices, 4 * l + b);
+        out = (out << 8) | (i < 16 ? _byte(this, i) : 0);
+      }
+      return out;
+    }
+
+    return Int32x4(lane(0), lane(1), lane(2), lane(3));
+  }
+}
+
+Int32x4List vector(Random r, int mode) {
+  final v = Int32x4List(1);
+  final bytes = Uint8List.view(v.buffer);
+  for (var i = 0; i < 16; i++) {
+    bytes[i] = switch (mode) {
+      0 => r.nextInt(256), // mostly out of range indices
+      1 => r.nextInt(16), // all in range
+      2 => const [0, 15, 16, 17, 0x7f, 0x80, 0xff][r.nextInt(7)], // edges
+      _ => r.nextInt(20), // mixed, near the limit
+    };
+  }
+  return v;
+}
+
+@pragma('vm:never-inline')
+Int32x4 lookup(Int32x4 t, Int32x4 m) => t.tbl(m);
+
+void check(Random r, int mode) {
+  final t = vector(r, 0), m = vector(r, mode);
+  final tb = Uint8List.view(t.buffer), mb = Uint8List.view(m.buffer);
+  final got = Int32x4List(1)..[0] = lookup(t[0], m[0]);
+  final gb = Uint8List.view(got.buffer);
+  for (var k = 0; k < 16; k++) {
+    Expect.equals(mb[k] < 16 ? tb[mb[k]] : 0, gb[k], 'byte $k, index ${mb[k]}, mode $mode');
+  }
+}
+
+/// Fannkuch's flip: reverse bytes 0..k with the k-th mask, until byte 0 is 0.
+@pragma('vm:never-inline')
+int flips(Int32x4 p, Int32x4List masks) {
+  var n = 0;
+  for (var k = p.x & 0xff; k != 0; k = p.x & 0xff) {
+    p = p.tbl(masks[k]);
+    n++;
+  }
+  return n;
+}
+
+int scalarFlips(List<int> p) {
+  p = [...p];
+  var n = 0;
+  for (var k = p[0]; k != 0; k = p[0]) {
+    for (var i = 0, j = k; i < j; i++, j--) {
+      final x = p[i];
+      p[i] = p[j];
+      p[j] = x;
+    }
+    n++;
+  }
+  return n;
+}
+
+void main() {
+  final r = Random(2024);
+  for (var i = 0; i < 20000; i++) {
+    check(r, i % 4);
+  }
+  // Prefix-reversal masks: mask k reverses bytes 0..k, keeps the rest.
+  final masks = Int32x4List(16);
+  final mb = Uint8List.view(masks.buffer);
+  for (var k = 0; k < 16; k++) {
+    for (var i = 0; i < 16; i++) {
+      mb[16 * k + i] = i <= k ? k - i : i;
+    }
+  }
+  for (var t = 0; t < 2000; t++) {
+    final n = 1 + r.nextInt(16);
+    final perm = [for (var i = 0; i < n; i++) i]..shuffle(r);
+    final v = Int32x4List(1);
+    final vb = Uint8List.view(v.buffer);
+    for (var i = 0; i < 16; i++) {
+      vb[i] = i < n ? perm[i] : i;
+    }
+    Expect.equals(scalarFlips(perm), flips(v[0], masks), 'flips of $perm');
+  }
+}

@@ -1529,6 +1529,11 @@ class Assembler : public AssemblerBase {
   void vusmmla(VRegister vd, VRegister vn, VRegister vm) {
     EmitRayaNeon(0x4E80AC00, vd, vn, vm);
   }
+  // Raya (SP-024): byte table lookup. Vd.16B byte k = Vn.16B byte Vm.16B[k],
+  // or 0 when that index is 16 or more (TBL, one table register).
+  void vtbl(VRegister vd, VRegister vn, VRegister vm) {
+    EmitRayaNeon(0x4E000000, vd, vn, vm);
+  }
   // Vd = (Vd & Vn) | (~Vd & Vm).
   void vbsl(VRegister vd, VRegister vn, VRegister vm) {
     EmitRayaNeon(0x6E601C00, vd, vn, vm);

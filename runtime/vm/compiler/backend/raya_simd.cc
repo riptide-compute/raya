@@ -125,6 +125,10 @@ const Intrinsic kIntrinsics[] = {
     {"i32x4.ummla", K(RayaInt32x4Ummla), 3, {I, I, I}, I, {0, 1, 2}, false},
     // usmmla: A unsigned, B signed.
     {"i32x4.usmmla", K(RayaInt32x4Usmmla), 3, {I, I, I}, I, {0, 1, 2}, false},
+    // Raya (SP-024). table.tbl(indices): byte k of the result is byte
+    // indices.byte(k) of table, or 0 when that index is 16 or more (TBL).
+    // Same byte order as SP-018.
+    {"i32x4.tbl", K(RayaInt32x4Tbl), 2, {I, I, X}, I, {0, 1, -1}, false},
 };
 
 #undef F
