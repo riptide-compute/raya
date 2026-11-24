@@ -1,0 +1,84 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// Raya native: the relinkable AOT runtime that `raya compile exe` links
+// LLVM-compiled Raya code into (see pkg/vm/lib/modular/transformations/
+// raya_native.ray). Run by the build (sdk/BUILD.gn, copy_raya_native_kit):
+//
+//   raya_native_kit.ray <dartaotruntime_product.ninja> <build dir> <out dir>
+//
+// Reads the dartaotruntime_product link step from its ninja file and writes:
+//   raya_aot_runtime.o      every object of the runtime, as one object
+//                           (`ld -r`; all of it is always linked, like before)
+//   libraya_aot_runtime.a   the runtime's archives and its libc++ (linked on
+//                           demand, like before)
+//   link.txt                the link flags, one per line
+//
+// macOS only (ld -r, libtool).
+
+import 'raya:io';
+
+Future<void> run(String exe, List<String> args, String cwd) async {
+  final r = await Process.run(exe, args, workingDirectory: cwd);
+  if (r.exitCode != 0) {
+    stderr.writeln('raya_native_kit: $exe failed (${r.exitCode})\n${r.stdout}${r.stderr}');
+    exit(1);
+  }
+}
+
+List<String> words(String s) {
+  // Ninja escapes spaces as `$ `; the runtime's paths have none.
+  return s.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+}
+
+Future<void> main(List<String> args) async {
+  if (args.length != 3) {
+    stderr.writeln('usage: raya_native_kit.ray <ninja file> <build dir> <out dir>');
+    exit(2);
+  }
+  final ninja = File(args[0]).readAsLinesSync();
+  final buildDir = Directory(args[1]).absolute.path;
+  final outDir = Directory(args[2])..createSync(recursive: true);
+  final out = outDir.absolute.path;
+
+  final link = ninja.firstWhere(
+    (l) => l.startsWith('build ./dartaotruntime_product ') || l.startsWith('build dartaotruntime_product '),
+    orElse: () => throw 'no dartaotruntime_product link step in ${args[0]}',
+  );
+  final inputs = words(link.substring(link.indexOf(': link ') + ': link '.length)).takeWhile((w) => !w.startsWith('|'));
+  final objects = [for (final i in inputs) if (i.endsWith('.o')) i];
+  final archives = [for (final i in inputs) if (i.endsWith('.a')) i];
+  String variable(String name) {
+    final line = ninja.firstWhere((l) => l.trimLeft().startsWith('$name = '), orElse: () => '');
+    return line.isEmpty ? '' : line.substring(line.indexOf('=') + 1).trim();
+  }
+
+  // The runtime's own libc++ (its headers and ABI), passed in ldflags.
+  final ldflags = words(variable('ldflags'));
+  final libcxx = [for (final f in ldflags) if (f.endsWith('libc++.a')) f];
+  // Flags the user's link keeps. Build-tree-only ones (lld's --icf, rpaths into
+  // the build tree, -oso_prefix, -L.) are dropped; the user's clang++ links.
+  final keep = <String>[];
+  for (var i = 0; i < ldflags.length; i++) {
+    final f = ldflags[i];
+    if (f.endsWith('libc++.a') ||
+        f.startsWith('--target=') ||
+        f == '-no-canonical-prefixes' ||
+        f.startsWith('-Wl,-oso_prefix') ||
+        f.startsWith('-Wl,--icf') ||
+        f.startsWith('-Wl,-rpath') ||
+        f == '-L.' ||
+        f == '-fPIE') {
+      continue;
+    }
+    keep.add(f.replaceAll(r'\*', '*'));
+  }
+  keep
+    ..addAll(words(variable('libs')))
+    ..addAll(words(variable('frameworks')));
+
+  await run('/usr/bin/xcrun', ['ld', '-r', '-keep_private_externs', '-o', '$out/raya_aot_runtime.o', ...objects], buildDir);
+  final lib = File('$out/libraya_aot_runtime.a');
+  if (lib.existsSync()) lib.deleteSync();
+  await run('/usr/bin/xcrun', ['libtool', '-static', '-no_warning_for_no_symbols', '-o', lib.path, ...archives, ...libcxx], buildDir);
+  File('$out/link.txt').writeAsStringSync('${keep.join('\n')}\n');
+}
