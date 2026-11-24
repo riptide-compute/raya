@@ -23,14 +23,17 @@ Uri? findPackageConfig(Uri packageDir) {
     packageDir = packageDir.replace(path: '${packageDir.path}/');
   }
   while (true) {
-    final packageConfigCandidate =
-        packageDir.resolve('.dart_tool/package_config.json');
-    try {
-      if (File.fromUri(packageConfigCandidate).existsSync()) {
-        return packageConfigCandidate;
+    // Raya: .raya_tool first, the old .dart_tool silently after it.
+    for (final toolDir in const ['.raya_tool', '.dart_tool']) {
+      final packageConfigCandidate =
+          packageDir.resolve('$toolDir/package_config.json');
+      try {
+        if (File.fromUri(packageConfigCandidate).existsSync()) {
+          return packageConfigCandidate;
+        }
+      } on IOException {
+        return null; // if we get a permission error, etc, we return null
       }
-    } on IOException {
-      return null; // if we get a permission error, etc, we return null
     }
     final next = packageDir.resolve('..');
     if (next == packageDir) return null;
