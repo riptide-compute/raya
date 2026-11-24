@@ -37,6 +37,7 @@ class PackageGenerator extends DefaultGenerator {
 final String _gitignore = '''
 # https://dart.dev/tools/private-files
 # Created by `raya pub`
+.raya_tool/
 .dart_tool/
 
 # Avoid committing pubspec.lock for library packages; see
