@@ -354,8 +354,8 @@ Future<PackageConfig?> findPackageConfigUri(
 
 /// Writes a package configuration to the provided directory.
 ///
-/// Writes `.dart_tool/package_config.json` relative to [directory].
-/// If the `.dart_tool/` directory does not exist, it is created.
+/// Writes `.raya_tool/package_config.json` relative to [directory].
+/// If the `.raya_tool/` directory does not exist, it is created.
 /// If it cannot be created, this operation fails.
 ///
 /// A comment is generated if `[PackageConfig.extraData]` contains a

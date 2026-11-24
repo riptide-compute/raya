@@ -12,8 +12,15 @@ import 'package_config_io.ray';
 import 'package_config_json.ray';
 import 'util_io.ray' show defaultLoader, pathJoin;
 
-/// URI used as argument to [Uri.resolveUri] to create package config path.
-final Uri _packageConfigJsonPath = Uri(path: '.dart_tool/package_config.json');
+/// URIs used as argument to [Uri.resolveUri] to create package config paths.
+///
+/// Raya: `.raya_tool/package_config.json` is looked for first in each
+/// directory; `.dart_tool/package_config.json` is the silent fallback for
+/// older checkouts.
+final List<Uri> _packageConfigJsonPaths = [
+  Uri(path: '.raya_tool/package_config.json'),
+  Uri(path: '.dart_tool/package_config.json'),
+];
 
 /// URI used as argument to [Uri.resolveUri] to convert a URI to a directory.
 final Uri _currentPath = Uri(path: '.');
@@ -27,7 +34,8 @@ final Uri _parentPath = Uri(path: '..');
 /// A package resolution strategy is found by going through the following steps,
 /// and stopping when something is found.
 ///
-/// * Check if a `.dart_tool/package_config.json` file exists in the directory.
+/// * Check if a `.raya_tool/package_config.json` file, or else a
+///   `.dart_tool/package_config.json` file, exists in the directory.
 /// * Repeat this check for the parent directories until reaching the
 ///   root directory if [recursive] is true.
 ///
@@ -102,9 +110,10 @@ Future<({PackageConfig config, Uri file})?> findPackageConfigUri(
     location = location.resolveUri(_currentPath);
   }
   while (true) {
-    var file = location.resolveUri(_packageConfigJsonPath);
-    var bytes = await loader(file);
-    if (bytes != null) {
+    for (var configPath in _packageConfigJsonPaths) {
+      var file = location.resolveUri(configPath);
+      var bytes = await loader(file);
+      if (bytes == null) continue;
       var config = parsePackageConfigBytes(
         bytes,
         file,
@@ -120,6 +129,7 @@ Future<({PackageConfig config, Uri file})?> findPackageConfigUri(
           file,
         );
       }
+      break;
     }
     if (!recursive) break;
     var parent = location.resolveUri(_parentPath);
@@ -129,7 +139,8 @@ Future<({PackageConfig config, Uri file})?> findPackageConfigUri(
   return null;
 }
 
-/// Finds a `.dart_tool/package_config.json` file in [directory].
+/// Finds a `.raya_tool/package_config.json` file, or else a
+/// `.dart_tool/package_config.json` file, in [directory].
 ///
 /// Loads the file, if it is there, and returns the resulting [PackageConfig].
 /// Returns `null` if the file isn't there.
@@ -173,10 +184,10 @@ Future<({PackageConfig config, File file})?> findPackageConfigInDirectory(
 
 Future<File?> checkForPackageConfigJsonFile(Directory directory) async {
   assert(directory.isAbsolute);
-  var file = File(
-    pathJoin(directory.path, '.dart_tool', 'package_config.json'),
-  );
-  if (await file.exists()) return file;
+  for (var toolDir in const ['.raya_tool', '.dart_tool']) {
+    var file = File(pathJoin(directory.path, toolDir, 'package_config.json'));
+    if (await file.exists()) return file;
+  }
   return null;
 }
 

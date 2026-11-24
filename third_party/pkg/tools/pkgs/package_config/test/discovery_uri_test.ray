@@ -59,6 +59,58 @@ void validatePackagesFile(PackageConfig resolver, Uri directory) {
 
 void main() {
   group('findPackages', () {
+    // Raya: `.raya_tool/package_config.json` is found.
+    loaderTest(
+      'raya_tool package_config.json',
+      {
+        'script.ray': 'main(){}',
+        '.raya_tool': {'package_config.json': packageConfigFile},
+      },
+      (directory, loader) async {
+        var (:config, :file) = (await findPackageConfigAndUri(
+          directory,
+          loader: loader,
+        ))!;
+        validatePackagesFile(config, directory);
+        expect(file, directory.resolve('.raya_tool/package_config.json'));
+      },
+    );
+
+    // Raya: `.raya_tool/` wins over `.dart_tool/` in the same directory.
+    loaderTest(
+      'raya_tool wins over dart_tool',
+      {
+        'script.ray': 'main(){}',
+        '.raya_tool': {'package_config.json': packageConfigFile},
+        '.dart_tool': {'package_config.json': 'not a JSON file'},
+      },
+      (directory, loader) async {
+        var (:config, :file) = (await findPackageConfigAndUri(
+          directory.resolve('./'),
+          loader: loader,
+        ))!;
+        validatePackagesFile(config, directory);
+        expect(file, directory.resolve('.raya_tool/package_config.json'));
+      },
+    );
+
+    // Raya: `.raya_tool/` in a super-directory is found.
+    loaderTest(
+      'raya_tool package_config.json recursive',
+      {
+        '.raya_tool': {'package_config.json': packageConfigFile},
+        'subdir': {'script.ray': 'main(){}'},
+      },
+      (directory, loader) async {
+        var (:config, :file) = (await findPackageConfigAndUri(
+          directory.resolve('subdir/'),
+          loader: loader,
+        ))!;
+        validatePackagesFile(config, directory);
+        expect(file, directory.resolve('.raya_tool/package_config.json'));
+      },
+    );
+
     // Finds package_config.json if there.
     loaderTest(
       'package_config.json',
