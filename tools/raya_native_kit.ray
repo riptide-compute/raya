@@ -7,13 +7,14 @@
 //   raya_native_kit.ray <dartaotruntime_product.ninja> <build dir> <out dir>
 //
 // Reads the dartaotruntime_product link step from its ninja file and writes:
-//   raya_aot_runtime.o      every object of the runtime, as one object
-//                           (`ld -r`; all of it is always linked, like before)
-//   libraya_aot_runtime.a   the runtime's archives and its libc++ (linked on
-//                           demand, like before)
-//   link.txt                the link flags, one per line
+//   libraya_aot_runtime_objects.a   every object of the runtime (force-loaded:
+//                                   all of it is linked, like before; not one
+//                                   `ld -r` object, which defeats dead_strip)
+//   libraya_aot_runtime.a           the runtime's archives and its libc++
+//                                   (linked on demand, like before)
+//   link.txt                        the link flags, one per line
 //
-// macOS only (ld -r, libtool).
+// macOS only (libtool, strip).
 
 import 'raya:io';
 
@@ -76,9 +77,17 @@ Future<void> main(List<String> args) async {
     ..addAll(words(variable('libs')))
     ..addAll(words(variable('frameworks')));
 
-  await run('/usr/bin/xcrun', ['ld', '-r', '-keep_private_externs', '-o', '$out/raya_aot_runtime.o', ...objects], buildDir);
+  final objs = File('$out/libraya_aot_runtime_objects.a');
   final lib = File('$out/libraya_aot_runtime.a');
-  if (lib.existsSync()) lib.deleteSync();
+  for (final f in [objs, lib]) {
+    if (f.existsSync()) f.deleteSync();
+  }
+  await run('/usr/bin/xcrun', ['libtool', '-static', '-no_warning_for_no_symbols', '-o', objs.path, ...objects], buildDir);
   await run('/usr/bin/xcrun', ['libtool', '-static', '-no_warning_for_no_symbols', '-o', lib.path, ...archives, ...libcxx], buildDir);
+  // No debug info: 268 MB of objects become 13 MB (the runtime's symbols for
+  // crash reports are in the SDK's dartaotruntime.sym already).
+  for (final f in [objs, lib]) {
+    await run('/usr/bin/xcrun', ['strip', '-S', '-no_uuid', f.path], buildDir);
+  }
   File('$out/link.txt').writeAsStringSync('${keep.join('\n')}\n');
 }

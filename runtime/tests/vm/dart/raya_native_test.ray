@@ -1,0 +1,103 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// Raya native: `raya compile exe` compiles qualifying numeric code with LLVM
+// (pkg/vm/lib/modular/transformations/raya_native.ray). This compiles
+// raya_native_program.ray three ways with the built SDK and compares the
+// output line by line with the Raya AOT compiler's (RAYA_NATIVE=0):
+//   -Draya.native.fma=false:                   identical, doubles bit for bit
+//   default (fused multiply-add allowed):      ints, errors and texts
+//                                              identical; doubles within
+//                                              1e-9 relative
+// The AOT output's numbers also equal `raya run` (the JIT); its error texts
+// may not (the JIT's unoptimized typed-list store throws IndexError, the
+// optimized bounds check RangeError). It checks with -v that the functions
+// and loops meant to go native did.
+
+import 'raya:io';
+
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as path;
+
+import 'use_flag_test_helper.ray';
+
+final sdkBin = path.join(buildDir, 'dart-sdk', 'bin');
+final raya = path.join(sdkBin, 'raya');
+final program = path.join(sdkDir, 'runtime', 'tests', 'vm', 'dart', 'raya_native_program.ray');
+
+Future<ProcessResult> runChecked(String exe, List<String> args, {Map<String, String>? env}) async {
+  final r = await Process.run(exe, args, environment: env);
+  if (r.exitCode != 0) {
+    print(r.stdout);
+    print(r.stderr);
+    throw '$exe ${args.join(' ')} failed with exit code ${r.exitCode}';
+  }
+  return r;
+}
+
+List<String> lines(ProcessResult r) =>
+    (r.stdout as String).split('\n').where((l) => l.isNotEmpty).toList();
+
+void compare(List<String> want, List<String> got, String what, {required bool exactDoubles}) {
+  Expect.equals(want.length, got.length, '$what: line count');
+  for (var k = 0; k < want.length; k++) {
+    final a = want[k], b = got[k];
+    if (a == b) continue;
+    if (!exactDoubles && a.startsWith('D ') && b.startsWith('D ')) {
+      final na = a.split(' '), nb = b.split(' ');
+      Expect.equals(na[1], nb[1], '$what: line $k');
+      final x = double.parse(na[2]), y = double.parse(nb[2]);
+      final tolerance = 1e-9 * (x.abs() > 1 ? x.abs() : 1);
+      Expect.isTrue((x - y).abs() <= tolerance, '$what: $a vs $b');
+      continue;
+    }
+    Expect.equals(a, b, '$what: line $k');
+  }
+}
+
+Future<void> main() async {
+  if (!Platform.isMacOS || !File(path.join(buildDir, 'dart-sdk', 'lib', '_internal', 'raya_native', 'link.txt')).existsSync()) {
+    print('raya native: macOS SDK builds only; skipped');
+    return;
+  }
+  if (!File(raya).existsSync()) {
+    print('no built SDK at $sdkBin; skipped');
+    return;
+  }
+  await withTempDir('raya_native', (dir) async {
+    final jit = lines(await runChecked(raya, ['run', program]));
+    Expect.equals(30, jit.length);
+
+    Future<List<String>> exe(String name, {List<String> defines = const [], bool native = true}) async {
+      final out = path.join(dir, name);
+      final r = await runChecked(raya, [
+        'compile',
+        'exe',
+        '-v',
+        ...defines,
+        program,
+        '-o',
+        out,
+      ], env: native ? null : {'RAYA_NATIVE': '0'});
+      final report = (r.stdout as String).split('\n').where((l) => l.startsWith('raya native: native ')).join('\n');
+      if (native) {
+        for (final name in [
+          'intOps', 'lcg', 'dblOps', 'fill', 'sumOf', 'writeUpTo', 'divideAll', 'shiftDown', 'toInts', //
+          'floors', 'hypot', 'integrate', 'stencil',
+        ]) {
+          Expect.isTrue(report.contains('native function: $name '), 'not native: $name\n$report');
+        }
+        Expect.isFalse(report.contains('noNative'), report);
+        Expect.isTrue(RegExp('native loop: main').allMatches(report).length >= 5, report);
+      } else {
+        Expect.equals('', report);
+      }
+      return lines(await runChecked(out, []));
+    }
+
+    final aot = await exe('aot', native: false);
+    bool numbers(String l) => !l.startsWith('S ');
+    compare(jit.where(numbers).toList(), aot.where(numbers).toList(), 'JIT vs AOT', exactDoubles: true);
+    compare(aot, await exe('native_exact', defines: ['-Draya.native.fma=false']), 'native, no fma', exactDoubles: true);
+    compare(aot, await exe('native'), 'native', exactDoubles: false);
+  });
+}

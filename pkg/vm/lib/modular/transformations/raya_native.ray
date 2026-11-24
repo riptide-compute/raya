@@ -971,11 +971,14 @@ class _Kernel {
       VariableStatement(a),
       VariableStatement(b),
       ExpressionStatement(StaticInvocation(clear, Arguments([]))),
+      // What the Raya compiler's bounds checks throw.
       when(
         1,
-        StaticInvocation(
-          n.index.getProcedure('raya:core', 'RangeError', 'checkValidIndex'),
-          Arguments([A(), NullLiteral(), StringLiteral('index'), B()]),
+        Throw(
+          ConstructorInvocation(
+            n.index.getConstructor('raya:core', 'RangeError', 'range'),
+            Arguments([A(), IntLiteral(0), _op(B(), '-', [IntLiteral(1)], ct.intClass, intType), StringLiteral('length')]),
+          ),
         ),
       ),
       when(2, _op(A(), '~/', [B()], ct.intClass, intType)),
