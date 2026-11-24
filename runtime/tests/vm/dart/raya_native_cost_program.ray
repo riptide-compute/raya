@@ -1,0 +1,46 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// Raya native's cost model (raya_native_cost_test.ray compiles this): the loop
+// around the permutations stays Raya code (three loop levels, and a labeled
+// break out of it), so the loops inside it would each be a native call per
+// permutation. The single loops (lines 18, 22 and 38) must stay Raya code; the
+// flip nest (line 24, two levels) and the top-level fill (line 15) go native.
+// fannkuch-redux(7): checksum 228, max flips 16.
+import 'raya:typed_data';
+
+void main() {
+  const n = 7;
+  final perm = Int32List(16), perm1 = Int32List(16), count = Int32List(16);
+  var maxFlips = 0, checksum = 0, permCount = 0, r = n;
+  for (var i = 0; i < n; i++) perm1[i] = i;
+  outer:
+  for (;;) {
+    while (r != 1) {
+      count[r - 1] = r;
+      r--;
+    }
+    for (var i = 0; i < n; i++) perm[i] = perm1[i];
+    var flips = 0;
+    for (var k = perm[0]; k != 0; k = perm[0]) {
+      final k2 = (k + 1) >> 1;
+      for (var i = 0; i < k2; i++) {
+        final x = perm[i];
+        perm[i] = perm[k - i];
+        perm[k - i] = x;
+      }
+      flips++;
+    }
+    if (flips > maxFlips) maxFlips = flips;
+    checksum += permCount.isEven ? flips : -flips;
+    for (;;) {
+      if (r == n) break outer;
+      final p0 = perm1[0];
+      for (var i = 0; i < r; i++) perm1[i] = perm1[i + 1];
+      perm1[r] = p0;
+      if (--count[r] > 0) break;
+      r++;
+    }
+    permCount++;
+  }
+  print('$checksum $maxFlips');
+}

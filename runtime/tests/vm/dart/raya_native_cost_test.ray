@@ -1,0 +1,51 @@
+// Copyright (c) 2026, the Raya project authors.
+
+// Raya native's cost model: a single loop inside a loop that stays Raya code
+// is not compiled natively (one native call per outer iteration costs more
+// than a few trips save; fannkuch-redux went from 150 to 198 ms that way).
+// Compiles raya_native_cost_program.ray with -v and checks which loops went
+// native, then that its output equals the Raya AOT compiler's and is right.
+
+import 'raya:io';
+
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as path;
+
+import 'use_flag_test_helper.ray';
+
+final raya = path.join(buildDir, 'dart-sdk', 'bin', 'raya');
+final program = path.join(sdkDir, 'runtime', 'tests', 'vm', 'dart', 'raya_native_cost_program.ray');
+
+Future<ProcessResult> runChecked(String exe, List<String> args, {Map<String, String>? env}) async {
+  final r = await Process.run(exe, args, environment: env);
+  if (r.exitCode != 0) {
+    print(r.stdout);
+    print(r.stderr);
+    throw '$exe ${args.join(' ')} failed with exit code ${r.exitCode}';
+  }
+  return r;
+}
+
+Future<void> main() async {
+  if (!Platform.isMacOS || !File(path.join(buildDir, 'dart-sdk', 'lib', '_internal', 'raya_native', 'link.txt')).existsSync()) {
+    print('raya native: macOS SDK builds only; skipped');
+    return;
+  }
+  await withTempDir('raya_native_cost', (dir) async {
+    final native = path.join(dir, 'native'), aot = path.join(dir, 'aot');
+    final r = await runChecked(raya, ['compile', 'exe', '-v', program, '-o', native]);
+    final report = (r.stdout as String).split('\n').where((l) => l.startsWith('raya native: ')).join('\n');
+    bool nativeAt(int line) => report.contains(RegExp('native loop: main \\(\\S+\\) line $line '));
+    bool rejectedAt(int line) => report.contains(RegExp('not native: loop in main \\(\\S+\\) line $line: a single loop inside a Raya loop'));
+    Expect.isTrue(nativeAt(15), 'top-level single loop should go native\n$report');
+    Expect.isTrue(nativeAt(24), 'two-level nest inside the Raya loop should go native\n$report');
+    for (final line in [18, 22, 38]) {
+      Expect.isFalse(nativeAt(line), 'line $line went native\n$report');
+      Expect.isTrue(rejectedAt(line), 'line $line: no cost-model reason\n$report');
+    }
+    await runChecked(raya, ['compile', 'exe', program, '-o', aot], env: {'RAYA_NATIVE': '0'});
+    final want = (await runChecked(aot, [])).stdout as String;
+    Expect.equals('228 16\n', want);
+    Expect.equals(want, (await runChecked(native, [])).stdout as String);
+  });
+}

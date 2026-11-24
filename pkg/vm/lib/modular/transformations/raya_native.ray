@@ -452,7 +452,9 @@ class _RayaNative {
   }
 
   /// Tries to outline [loop] (a statement of [member]); true on success.
-  bool outlineLoop(Library lib, Member member, Statement loop) {
+  /// [insideRayaLoop]: [loop] sits in the body of a loop that stays Raya code,
+  /// so the native call would run once per iteration of that loop.
+  bool outlineLoop(Library lib, Member member, Statement loop, {bool insideRayaLoop = false}) {
     final free = _FreeVars()..scan(loop);
     final inputs = <Variable>[], outputs = <Variable>[];
     for (final v in free.used) {
@@ -484,6 +486,18 @@ class _RayaNative {
       // isolate spawns) of the isolate group while it runs. Deeper nests go
       // native one level in, so the Raya loop around them reaches safepoints.
       if (g.maxDepth > maxDepth) return false;
+      // Cost model: a native call costs a fixed few nanoseconds (the leaf FFI
+      // call, the error check). A single loop called once per iteration of a
+      // Raya loop usually runs a few trips and loses that to the Raya AOT
+      // compiler's inline code (fannkuch-redux: 150 -> 198 ms with its four
+      // short inner loops native). Only a nest (two levels, calls included)
+      // does enough work per call there.
+      if (insideRayaLoop && g.maxDepth < 2) {
+        report.writeln('not native: loop in ${_where(member)} line '
+            '${loop.location?.line ?? '?'}: a single loop inside a Raya loop '
+            '(the call costs more than it saves)');
+        return false;
+      }
       _roots.addAll(g._callees);
     } on _Unsupported catch (e) {
       if (_hasLoopInside(loop)) {
@@ -713,39 +727,40 @@ class _Outliner {
   final Member member;
   _Outliner(this.n, this.lib, this.member);
 
-  void visit(Statement s) {
+  /// [inLoop]: [s] is inside a loop that stays Raya code.
+  void visit(Statement s, [bool inLoop = false]) {
     switch (s) {
       case ForStatement() || WhileStatement() || DoStatement() || ForInStatement():
         final target = s.parent is LabeledStatement ? s.parent as Statement : s;
-        if (n.outlineLoop(lib, member, target)) return;
+        if (n.outlineLoop(lib, member, target, insideRayaLoop: inLoop)) return;
         switch (s) {
           case ForStatement(:final body):
-            visit(body);
+            visit(body, true);
           case WhileStatement(:final body):
-            visit(body);
+            visit(body, true);
           case DoStatement(:final body):
-            visit(body);
+            visit(body, true);
           case ForInStatement(:final body):
-            visit(body);
+            visit(body, true);
           default:
         }
       case Block(:final statements):
         for (final st in [...statements]) {
-          visit(st);
+          visit(st, inLoop);
         }
       case LabeledStatement(:final body):
-        visit(body);
+        visit(body, inLoop);
       case IfStatement(:final then, :final otherwise):
-        visit(then);
-        if (otherwise != null) visit(otherwise);
+        visit(then, inLoop);
+        if (otherwise != null) visit(otherwise, inLoop);
       case TryCatch(:final body, :final catches):
-        visit(body);
+        visit(body, inLoop);
         for (final c in catches) {
-          visit(c.body);
+          visit(c.body, inLoop);
         }
       case TryFinally(:final body, :final finalizer):
-        visit(body);
-        visit(finalizer);
+        visit(body, inLoop);
+        visit(finalizer, inLoop);
       default:
     }
   }
