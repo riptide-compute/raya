@@ -4128,6 +4128,9 @@ DEFINE_EMIT(SimdBinaryOp, (VRegister result, VRegister left, VRegister right)) {
     case SimdOpInstr::kRayaInt32x4GreaterThan:
       __ vcmgtw(result, left, right);
       break;
+    case SimdOpInstr::kRayaInt32x4Tbl:
+      __ vtbl(result, left, right);
+      break;
     case SimdOpInstr::kRayaFloat64x2Equal:
       __ vfcmeqd(result, left, right);
       break;
@@ -4565,6 +4568,7 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(RayaInt32x4Mul)                                                           \
   CASE(RayaInt32x4Equal)                                                         \
   CASE(RayaInt32x4GreaterThan)                                                   \
+  CASE(RayaInt32x4Tbl)                                                           \
   CASE(RayaFloat64x2Equal)                                                       \
   CASE(RayaFloat64x2NotEqual)                                                    \
   CASE(RayaFloat64x2GreaterThan)                                                 \
