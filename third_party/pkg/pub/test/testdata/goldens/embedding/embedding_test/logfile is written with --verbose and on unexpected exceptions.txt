@@ -68,11 +68,11 @@ MSG : Logs written to $SANDBOX/cache/log/pub_log.txt.
 [E]    | Pub Package Cache
 [E]    | =================
 [E]    | 
-[E]    | This folder is used by Pub to store cached packages used in Dart / Flutter
+[E]    | This folder is used by Pub to store cached packages used in Raya / Evelyn
 [E]    | projects.
 [E]    | 
 [E]    | The contents of this folder should only be modified using the `raya pub` and
-[E]    | `flutter pub` commands.
+[E]    | `evelyn pub` commands.
 [E]    | 
 [E]    | Modifying this folder manually can lead to inconsistent behavior.
 [E]    | 
@@ -245,11 +245,11 @@ FINE: Contents:
    | Pub Package Cache
    | =================
    | 
-   | This folder is used by Pub to store cached packages used in Dart / Flutter
+   | This folder is used by Pub to store cached packages used in Raya / Evelyn
    | projects.
    | 
    | The contents of this folder should only be modified using the `raya pub` and
-   | `flutter pub` commands.
+   | `evelyn pub` commands.
    | 
    | Modifying this folder manually can lead to inconsistent behavior.
    | 
