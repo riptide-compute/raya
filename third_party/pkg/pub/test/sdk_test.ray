@@ -206,7 +206,7 @@ Because myapp depends on foo from sdk which doesn't exist (unknown SDK "unknown"
               Because myapp depends on foo from sdk which doesn't exist (the
                 Flutter SDK is not available), version solving failed.
 
-              Flutter users should use `flutter pub` instead of `raya pub`.
+              Evelyn apps use `evelyn pub` instead of `raya pub`.
             """),
             exitCode: exit_codes.UNAVAILABLE,
           );
