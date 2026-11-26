@@ -56,6 +56,10 @@ class TryConstantEvaluator extends ConstantEvaluator {
          typeEnvironment,
          errorReporter,
          enableTripleShift: true,
+         // Raya (SP-022): constants the front end left unevaluated (the
+         // environment comes later) can call const functions. Only calls
+         // the front end accepted get here.
+         enableRayaConstFunctions: true,
        );
 
   @override

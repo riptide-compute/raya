@@ -30,6 +30,9 @@ sdk="$out/dart-sdk"
 echo "== patch guards"
 tool/raya_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
 tool/raya_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
+# SP-022 const functions (C1 parser and front end, C2 evaluator: the language corpus under dartk, dartkp, dart2js
+# and fasta). tests/language/raya_const_functions joins tool/raya_gates.txt with C5 (dart2analyzer).
+tool/raya_check_const_functions.sh "$sdk" > "$log_dir/guard-SP-022.log" 2>&1 || fail "SP-022 guard (see $log_dir/guard-SP-022.log)"
 while read -r id selector; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # Language selectors: dartk runs them; fasta and dart2analyzer check the

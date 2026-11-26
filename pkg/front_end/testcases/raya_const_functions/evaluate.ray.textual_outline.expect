@@ -1,0 +1,21 @@
+const int square(int x) => x * x;
+
+const List<int> squares(int n) { final out = List<int>.filled(n, 0); for (var i = 0; i < n; i++) { out[i] = square(i); } return out; }
+
+const Map<String, Set<int>> groups(List<int> xs) { final m = <String, Set<int>>{}; for (final x in xs) { m.putIfAbsent(x.isEven ? 'even' : 'odd', () => <int>{}).add(x); } return m; }
+
+const String label(int n) { final sb = StringBuffer(); for (final s in squares(n)) { sb.write('$s;'); } return sb.toString(); }
+
+const int a = square(12);
+
+const List<int> b = squares(4);
+
+const List<int> c = squares(4);
+
+const List<int> d = [0, 1, 4, 9];
+
+const Map<String, Set<int>> e = groups([1, 2, 3, 4]);
+
+const String f = label(3);
+
+void main() {}

@@ -1,0 +1,55 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: an exception that leaves a const function is a compile-time error at
+// the constant, with the exception's toString() at the throw and each const
+// function call as a context message.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+const int check(int n) {
+  if (n > 2) throw StateError('too big: $n');
+//           ^
+// [context 1] Unhandled core exception: Bad state: too big: 5
+  return n;
+}
+
+const int outer(int n) => check(n) + 1;
+//                        ^
+// [context 1] While evaluating the call to 'check'.
+
+const int index(int i) => [1, 2, 3][i];
+//                                 ^
+// [context 2] Unhandled core exception: RangeError (length): Invalid value: Not in inclusive range 0..2: 7
+
+const int divide(int x) => x ~/ 0;
+//                           ^
+// [context 3] Binary operator '~/' on '1' requires non-zero divisor, but divisor was '0'.
+
+const int caught(int n) {
+  try {
+    return check(n);
+  } on StateError {
+    return -1;
+  }
+}
+
+const int ok = caught(5);
+
+const int a = outer(5);
+//            ^
+// [cfe 1] Constant evaluation error:
+// [context 1] While evaluating the call to 'outer'.
+
+const int b = index(7);
+//            ^
+// [cfe 2] Constant evaluation error:
+// [context 2] While evaluating the call to 'index'.
+
+const int c = divide(1);
+//        ^
+// [context 3] While analyzing:
+//            ^
+// [cfe 3] Constant evaluation error:
+// [context 3] While evaluating the call to 'divide'.
+
+void main() {
+  print(ok);
+}

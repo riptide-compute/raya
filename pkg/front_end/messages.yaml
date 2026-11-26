@@ -7909,3 +7909,46 @@ rayaConstFunctionMakeConst:
     String name: The name of the function.
   problemMessage: "Try making '#name' const."
   severity: CONTEXT
+
+# Raya (SP-022): evaluating const functions (C2: D4, D5). The analyzer reports
+# the same text when it evaluates them (C5).
+rayaConstEvalTooManySteps:
+  parameters:
+    String name: The name of the constant.
+    String count: The step limit, with thousands separators.
+  problemMessage: "Evaluating '#name' took more than #count steps."
+  correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+
+rayaConstEvalTooManyStepsUnnamed:
+  parameters:
+    String count: The step limit, with thousands separators.
+  problemMessage: "Evaluating this constant took more than #count steps."
+  correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+
+rayaConstEvalRunningLoop:
+  parameters: none
+  problemMessage: "This loop was running when the limit was reached."
+  severity: CONTEXT
+
+rayaConstEvalTooDeep:
+  parameters:
+    int count: The nesting limit.
+  problemMessage: "Const function calls are nested more than #count deep."
+  correctionMessage: "Try a loop instead of deep recursion."
+
+rayaConstEvalCallFrame:
+  parameters:
+    String name: The name of the called function.
+  problemMessage: "While evaluating the call to '#name'."
+  severity: CONTEXT
+
+rayaConstEvalNotSupported:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "'#name' can't be evaluated at compile time yet."
+
+rayaConstEvalValueCantLeave:
+  parameters:
+    Type type: The type of the value.
+  problemMessage: "A value of type '#type' can't be part of a constant."
+  correctionMessage: "Try converting it to a list, map, set, string or number before it leaves the const function."

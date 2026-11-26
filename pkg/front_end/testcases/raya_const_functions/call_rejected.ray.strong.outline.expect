@@ -2,10 +2,6 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:15:15: Error: Method invocation is not a constant expression.
-// const int a = square(3);
-//               ^^^^^^
-//
 // pkg/front_end/testcases/raya_const_functions/call_rejected.ray:16:15: Error: Method invocation is not a constant expression.
 // const int b = plain(3);
 //               ^^^^^
@@ -29,9 +25,7 @@ class C extends core::Object {
   static method plainStatic() → core::int
     ;
 }
-static const field core::int a = invalid-expression "pkg/front_end/testcases/raya_const_functions/call_rejected.ray:15:15: Error: Method invocation is not a constant expression.
-const int a = square(3);
-              ^^^^^^";
+static const field core::int a = self::square(3);
 static const field core::int b = invalid-expression "pkg/front_end/testcases/raya_const_functions/call_rejected.ray:16:15: Error: Method invocation is not a constant expression.
 const int b = plain(3);
               ^^^^^";

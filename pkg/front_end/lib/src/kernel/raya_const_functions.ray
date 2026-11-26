@@ -10,10 +10,13 @@
 //    source or from dill.
 //  - [checkRayaConstFunctionBodies]: the static checks on the bodies of const
 //    functions (D3), run once their bodies are built and inferred.
-// Evaluating calls to const functions is card C2.
+//  - [keepRayaConstFunctionBodies] and [rayaConstFunctionBody] (C2): the
+//    evaluator runs a const function's body as the front end built it, not
+//    as a backend lowered it for its runtime.
 
 import 'package:_fe_analyzer_shared/src/raya/const_allowlist.ray';
 import 'package:kernel/ast.ray';
+import 'package:kernel/clone.ray' show CloneVisitorNotMembers;
 import 'package:kernel/constructor_tearoff_lowering.ray'
     show isTearOffLowering;
 import 'package:kernel/core_types.ray';
@@ -24,6 +27,43 @@ import '../source/source_library_builder.ray';
 
 /// The name of the pragma that marks a const function's procedure (D6).
 const String rayaConstPragmaName = 'raya:const';
+
+/// The front end's version of each const function's body, kept before the
+/// backend's modular transformations lower it (`List.filled` becomes
+/// `_List.filled` on the VM, `List.generate` a loop over a `JSArray` in
+/// dart2js, for-in an iterator loop...). A constant compiled later in the
+/// same process (the incremental compiler, hot reload) evaluates these.
+final Expando<FunctionNode> _rayaFrontEndBodies = new Expando<FunctionNode>(
+  'Raya const function bodies',
+);
+
+/// Keeps the front end's body of every const function in [libraries] (C2).
+/// Runs after constant evaluation and before the backend's transformations.
+void keepRayaConstFunctionBodies(
+  Iterable<Library> libraries,
+  CoreTypes coreTypes,
+) {
+  for (Library library in libraries) {
+    for (Procedure procedure in _procedures(library)) {
+      if (procedure.function.body == null ||
+          !isRayaConstFunction(procedure, coreTypes)) {
+        continue;
+      }
+      FunctionNode copy = new CloneVisitorNotMembers().clone(
+        procedure.function,
+      );
+      // Locations in the copy resolve through the procedure's file.
+      copy.parent = procedure;
+      _rayaFrontEndBodies[procedure] = copy;
+    }
+  }
+}
+
+/// The function the evaluator runs for the const function [procedure]: the
+/// body kept by [keepRayaConstFunctionBodies], or (a library not yet
+/// transformed, or read from a dill) the procedure's own.
+FunctionNode rayaConstFunctionBody(Procedure procedure) =>
+    _rayaFrontEndBodies[procedure] ?? procedure.function;
 
 /// The functions marked `const` in source, by file and name offset.
 class RayaConstFunctionMarks {

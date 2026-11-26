@@ -311,6 +311,12 @@ ArgParser argParser = new ArgParser(allowTrailingOptions: true)
     help: 'Comma separated list of experimental features, e.g. set-literals.',
     hide: true,
   )
+  // Raya (SP-022): the step budget of a constant that calls const functions.
+  ..addOption(
+    'raya-const-steps',
+    help: 'The most steps one constant may take in const functions.',
+    hide: true,
+  )
   ..addMultiOption(
     'extra-ddc-options',
     help:
@@ -718,6 +724,8 @@ class FrontendCompiler implements CompilerInterface {
         parseExperimentalArguments(options['enable-experiment']),
         onError: (msg) => errors.add(msg),
       )
+      ..rayaConstSteps = // Raya (SP-022)
+          int.tryParse(options['raya-const-steps'] ?? '') ?? 10000000
       ..onDiagnostic = _onDiagnostic
       ..verbosity = Verbosity.parseArgument(
         options['verbosity'],

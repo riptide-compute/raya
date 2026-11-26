@@ -1,0 +1,4796 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// Design: riptide docs/engine/const-functions.md, card C2. The evaluator's
+// part of const functions:
+//  - calls to const functions from constant expressions run their bodies
+//    (gated on the `raya-const-functions` flag and the `@pragma('raya:const')`
+//    marker, D1 + D2); upstream's `const-functions` code paths are reused
+//    only while such a body runs;
+//  - scratch values (D4): growable and fixed lists, maps and sets made inside
+//    a const function, non-lazy iterables, `StringBuffer`, and the core
+//    exceptions; a scratch collection that leaves the evaluation is frozen,
+//    deeply, into a canonical constant;
+//  - the allowlist (D4, `const_allowlist.ray`): the members of `int`,
+//    `double`, `num`, `bool`, `String`, `List`, `Map`, `Set`, `Iterable`,
+//    `MapEntry`, `StringBuffer`, the core exceptions and `raya:math`'s `sqrt`,
+//    `min` and `max`, run natively (typed data and `BigInt` are card C3);
+//  - limits (D5): a step budget per constant, a depth limit, and errors that
+//    carry the const call stack;
+//  - speed (D8): a function body is compiled once into closures that keep
+//    variables in slots of a frame (no maps), return statuses instead of
+//    throwing, and dispatch on members resolved once.
+part of 'constant_evaluator.ray';
+
+/// The default step budget of one constant (D5).
+const int rayaDefaultConstSteps = 10000000;
+
+/// How deeply const function calls may nest (D5).
+const int rayaMaxConstCallDepth = 1000;
+
+/// How many calls of the const call stack an error shows.
+const int _rayaMaxFrames = 20;
+
+typedef _RayaExpr = Constant Function(_RayaFrame frame);
+typedef _RayaStmt = ExecutionStatus Function(_RayaFrame frame);
+
+const ProceedStatus _proceed = const ProceedStatus();
+
+// ---------------------------------------------------------------------------
+// Scratch values.
+
+/// A value that exists only while a const function runs (D4).
+abstract class _RayaScratch extends _EvaluatorConstant {
+  /// A constant that shows this value in diagnostics.
+  Constant get display;
+
+  @override
+  R accept<R>(ConstantVisitor<R> v) => display.accept(v);
+
+  @override
+  R accept1<R, A>(ConstantVisitor1<R, A> v, A arg) => display.accept1(v, arg);
+
+  @override
+  R acceptReference<R>(ConstantReferenceVisitor<R> v) =>
+      display.acceptReference(v);
+
+  @override
+  R acceptReference1<R, A>(ConstantReferenceVisitor1<R, A> v, A arg) =>
+      display.acceptReference1(v, arg);
+
+  @override
+  String leakingDebugToString() => display.leakingDebugToString();
+
+  @override
+  String toString() => display.toString();
+
+  @override
+  String toStringInternal() => display.toStringInternal();
+
+  @override
+  String toText(AstTextStrategy strategy) => display.toText(strategy);
+
+  @override
+  void toTextInternal(AstPrinter printer) => display.toTextInternal(printer);
+
+  @override
+  void visitChildren(Visitor<dynamic> v) => display.visitChildren(v);
+}
+
+bool _rayaIsScratch(Constant c) =>
+    c is MutableListConstant || c is _RayaScratch || c is FunctionValue;
+
+/// Key equality of scratch maps and sets: as `==` at run time. Numbers
+/// compare by value (`1 == 1.0`), scratch values by identity.
+bool _rayaKeyEquals(Constant a, Constant b) {
+  if (identical(a, b)) return true;
+  if (_rayaIsScratch(a) || _rayaIsScratch(b)) return false;
+  if (a is IntConstant || a is DoubleConstant) {
+    if (b is IntConstant || b is DoubleConstant) {
+      return (a as PrimitiveConstant<num>).value ==
+          (b as PrimitiveConstant<num>).value;
+    }
+    return false;
+  }
+  return a == b;
+}
+
+int _rayaKeyHash(Constant c) {
+  if (_rayaIsScratch(c)) return identityHashCode(c);
+  if (c is IntConstant) return c.value.hashCode;
+  if (c is DoubleConstant) return c.value.hashCode;
+  return c.hashCode;
+}
+
+LinkedHashMap<Constant, Constant> _rayaNewMap() =>
+    new LinkedHashMap<Constant, Constant>(
+      equals: _rayaKeyEquals,
+      hashCode: _rayaKeyHash,
+    );
+
+LinkedHashSet<Constant> _rayaNewSet() =>
+    new LinkedHashSet<Constant>(equals: _rayaKeyEquals, hashCode: _rayaKeyHash);
+
+/// A map made in a const function.
+class _RayaMap extends _RayaScratch {
+  final DartType keyType;
+  final DartType valueType;
+  final LinkedHashMap<Constant, Constant> map;
+  final InterfaceType _type;
+
+  _RayaMap(this.keyType, this.valueType, this.map, Class mapClass)
+    : _type = new InterfaceType(mapClass, Nullability.nonNullable, [
+        keyType,
+        valueType,
+      ]);
+
+  @override
+  DartType getType(StaticTypeContext context) => _type;
+
+  @override
+  Constant get display => new MapConstant(keyType, valueType, [
+    for (MapEntry<Constant, Constant> entry in map.entries)
+      new ConstantMapEntry(entry.key, entry.value),
+  ]);
+}
+
+/// A set made in a const function.
+class _RayaSet extends _RayaScratch {
+  final DartType elementType;
+  final LinkedHashSet<Constant> set;
+  final InterfaceType _type;
+
+  _RayaSet(this.elementType, this.set, Class setClass)
+    : _type = new InterfaceType(setClass, Nullability.nonNullable, [
+        elementType,
+      ]);
+
+  @override
+  DartType getType(StaticTypeContext context) => _type;
+
+  @override
+  Constant get display => new SetConstant(elementType, set.toList());
+}
+
+/// The result of a non-lazy `Iterable` member (`map`, `where`, `keys`, ...),
+/// computed eagerly.
+class _RayaIterable extends _RayaScratch {
+  final DartType elementType;
+  final List<Constant> elements;
+  final InterfaceType _type;
+
+  _RayaIterable(this.elementType, this.elements, Class iterableClass)
+    : _type = new InterfaceType(iterableClass, Nullability.nonNullable, [
+        elementType,
+      ]);
+
+  @override
+  DartType getType(StaticTypeContext context) => _type;
+
+  @override
+  Constant get display => new ListConstant(elementType, elements);
+}
+
+/// A host object standing for a scratch `StringBuffer`, a core exception
+/// made by a const function, or a stack trace.
+class _RayaHost extends _RayaScratch {
+  final Object value;
+  final InterfaceType type;
+
+  _RayaHost(this.value, this.type);
+
+  @override
+  DartType getType(StaticTypeContext context) => type;
+
+  @override
+  Constant get display => new StringConstant(value.toString());
+}
+
+/// A constant passed to a host exception, printed as Dart prints it.
+class _RayaShown {
+  final Constant constant;
+  final String text;
+
+  _RayaShown(this.constant, this.text);
+
+  @override
+  String toString() => text;
+}
+
+/// A string in a host collection used to print a scratch collection.
+class _RayaText {
+  final String text;
+
+  _RayaText(this.text);
+
+  @override
+  String toString() => text;
+}
+
+/// Carries an error out of a host callback (`sort`, `removeWhere`).
+class _RayaAbortSignal {
+  final AbortConstant abort;
+
+  _RayaAbortSignal(this.abort);
+}
+
+/// A call's evaluated type arguments and arguments.
+class _RayaArgs {
+  final List<DartType> types;
+  final List<Constant> positional;
+  final Map<String, Constant> named;
+
+  _RayaArgs(this.types, this.positional, this.named);
+}
+
+// ---------------------------------------------------------------------------
+// Frames and compiled code (D8).
+
+/// The variables of one call of a compiled function, in slots. Variables
+/// that the compiled code didn't give a slot (declared by code that falls
+/// back to the general evaluator) live in the inherited maps.
+class _RayaFrame extends EvaluationEnvironment {
+  final Map<Variable, int> layout;
+  final List<Constant?> slots;
+
+  _RayaFrame(this.layout, int size, EvaluationEnvironment? parent)
+    : slots = new List<Constant?>.filled(size, null),
+      super.withParent(parent);
+
+  @override
+  bool get isEmpty => false;
+
+  @override
+  void addVariableValue(Variable variable, Constant value) {
+    int? index = layout[variable];
+    if (index != null) {
+      Constant? old = slots[index];
+      if (old is _RayaCell) {
+        // A new variable for this iteration (it's captured: _RayaCell).
+        slots[index] = new _RayaCell(value);
+      } else {
+        slots[index] = value;
+      }
+    } else {
+      super.addVariableValue(variable, value);
+    }
+  }
+
+  @override
+  Constant? updateVariableValue(Variable variable, Constant value) {
+    int? index = layout[variable];
+    if (index != null) {
+      Constant? old = slots[index];
+      if (old is _RayaCell) {
+        old.value = value;
+      } else {
+        slots[index] = value;
+      }
+      return value;
+    }
+    return super.updateVariableValue(variable, value);
+  }
+
+  @override
+  Constant? lookupVariable(Variable variable) {
+    int? index = layout[variable];
+    if (index != null) {
+      Constant? value = slots[index];
+      return value is _RayaCell ? value.value : value;
+    }
+    return super.lookupVariable(variable);
+  }
+}
+
+/// The storage of a variable that is declared in a loop and captured by a
+/// closure: each iteration has its own variable, so each closure keeps the
+/// cell of the iteration that made it.
+class _RayaCell extends _RayaScratch {
+  Constant value;
+
+  _RayaCell(this.value);
+
+  @override
+  Constant get display => value;
+}
+
+/// The environment a closure made in a loop captures: the cells of the
+/// captured loop variables of that iteration, then the frame.
+class _RayaCellEnv extends EvaluationEnvironment {
+  final Map<Variable, _RayaCell> cells = new Map<Variable, _RayaCell>.identity();
+
+  _RayaCellEnv(EvaluationEnvironment parent) : super.withParent(parent);
+
+  @override
+  bool get isEmpty => false;
+
+  @override
+  Constant? updateVariableValue(Variable variable, Constant value) {
+    _RayaCell? cell = cells[variable];
+    if (cell != null) {
+      cell.value = value;
+      return value;
+    }
+    return super.updateVariableValue(variable, value);
+  }
+
+  @override
+  Constant? lookupVariable(Variable variable) =>
+      cells[variable]?.value ?? super.lookupVariable(variable);
+}
+
+/// A function body compiled once (D8).
+class _RayaCode {
+  final Map<Variable, int> layout;
+  final int size;
+  final List<int> positionalSlots;
+  final List<int> namedSlots;
+  final _RayaStmt body;
+
+  _RayaCode(
+    this.layout,
+    this.size,
+    this.positionalSlots,
+    this.namedSlots,
+    this.body,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// The evaluator.
+
+class _RayaConstEvaluator {
+  late final ConstantEvaluator ev;
+
+  /// The step budget of one constant (D5).
+  final int budget;
+
+  /// The steps taken by the current constant.
+  int steps = 0;
+
+  /// How many const function calls are running.
+  int depth = 0;
+
+  /// The innermost loop that is running, for the budget error.
+  TreeNode? runningLoop;
+
+  /// The constant being evaluated, and its name, for the budget error.
+  TreeNode? _constantNode;
+  String? _constantName;
+
+  /// Lowers a procedure's body (patterns) before it runs; set by the
+  /// transformer.
+  void Function(Procedure procedure)? ensureTransformed;
+
+  final Map<Member, int> _kinds = new Map<Member, int>.identity();
+  final Map<FunctionNode, _RayaCode?> _code =
+      new Map<FunctionNode, _RayaCode?>.identity();
+  final Map<Constant, LinkedHashMap<Constant, Constant>> _constMaps =
+      new Map<Constant, LinkedHashMap<Constant, Constant>>.identity();
+  final Map<Constant, LinkedHashSet<Constant>> _constSets =
+      new Map<Constant, LinkedHashSet<Constant>>.identity();
+
+  _RayaConstEvaluator(this.budget);
+
+  CoreTypes get coreTypes => ev.coreTypes;
+
+  late final Class _stringBufferClass = coreTypes.index.getClass(
+    'raya:core',
+    'StringBuffer',
+  );
+  late final Class _mapEntryClass = coreTypes.index.getClass(
+    'raya:core',
+    'MapEntry',
+  );
+  late final Field _mapEntryKey = _mapEntryClass.fields.firstWhere(
+    (Field f) => f.name.text == 'key',
+  );
+  late final Field _mapEntryValue = _mapEntryClass.fields.firstWhere(
+    (Field f) => f.name.text == 'value',
+  );
+  static final Arguments _noArguments = new Arguments([]);
+
+  // -------------------------------------------------------------------------
+  // Entering and leaving.
+
+  /// Called when a constant starts evaluating.
+  void startConstant(TreeNode? contextNode) {
+    if (depth != 0) return;
+    steps = 0;
+    runningLoop = null;
+    _constantNode = contextNode;
+    String? name;
+    if (contextNode is Field) {
+      name = contextNode.name.text;
+      Class? cls = contextNode.enclosingClass;
+      if (cls != null) name = '${cls.name}.$name';
+    } else if (contextNode is Variable) {
+      name = contextNode.cosmeticName;
+    }
+    _constantName = name;
+  }
+
+  /// Runs [evaluate] for the constant [node], turning a host stack overflow
+  /// or an unexpected host error inside a const function into an error at
+  /// the constant (never a compiler crash).
+  Constant guard(Expression node, Constant Function() evaluate) {
+    EvaluationEnvironment oldEnv = ev.env;
+    int oldDepth = depth;
+    try {
+      return evaluate();
+    } on StackOverflowError {
+      _reset(oldEnv, oldDepth);
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalTooDeep.withArguments(count: rayaMaxConstCallDepth),
+      );
+    } catch (e) {
+      if (depth == oldDepth) rethrow;
+      _reset(oldEnv, oldDepth);
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalError.withArguments(
+          message: 'The const function evaluator failed: $e',
+        ),
+      );
+    }
+  }
+
+  void _reset(EvaluationEnvironment env, int toDepth) {
+    ev.env = env;
+    depth = toDepth;
+    ev.enableConstFunctions = ev._upstreamConstFunctions || depth > 0;
+    runningLoop = null;
+  }
+
+  /// Runs [action] (the transformer lowering a const function's body) with
+  /// the evaluator's state set aside.
+  T suspended<T>(T Function() action) {
+    EvaluationEnvironment oldEnv = ev.env;
+    bool oldEnable = ev.enableConstFunctions;
+    int oldDepth = depth;
+    int oldSteps = steps;
+    TreeNode? oldLoop = runningLoop;
+    TreeNode? oldConstantNode = _constantNode;
+    String? oldConstantName = _constantName;
+    bool oldSeen = ev.seenUnevaluatedChild;
+    int oldLazy = ev.lazyDepth;
+    StaticTypeContext? oldContext = ev._staticTypeContext;
+    InstanceBuilder? oldBuilder = ev.instanceBuilder;
+    AbortConstant? oldGotError = ev._gotError;
+    ev.env = new EvaluationEnvironment();
+    depth = 0;
+    ev.enableConstFunctions = ev._upstreamConstFunctions;
+    ev._gotError = null;
+    T result = action();
+    ev.env = oldEnv;
+    ev.enableConstFunctions = oldEnable;
+    depth = oldDepth;
+    steps = oldSteps;
+    runningLoop = oldLoop;
+    _constantNode = oldConstantNode;
+    _constantName = oldConstantName;
+    ev.seenUnevaluatedChild = oldSeen;
+    ev.lazyDepth = oldLazy;
+    ev._staticTypeContext = oldContext;
+    ev.instanceBuilder = oldBuilder;
+    ev._gotError = oldGotError;
+    return result;
+  }
+
+  // -------------------------------------------------------------------------
+  // Limits and errors (D5).
+
+  AbortConstant overBudget(TreeNode node) {
+    TreeNode loop = runningLoop ?? node;
+    String count = _withSeparators(budget);
+    String? name = _constantName;
+    Message message = name != null
+        ? diag.rayaConstEvalTooManySteps.withArguments(name: name, count: count)
+        : diag.rayaConstEvalTooManyStepsUnnamed.withArguments(count: count);
+    return new _AbortDueToErrorConstant(
+      _constantNode ?? loop,
+      message,
+      context: [ev.createLocatedMessage(loop, diag.rayaConstEvalRunningLoop)],
+      isEvaluationError: true,
+    );
+  }
+
+  static String _withSeparators(int value) {
+    String digits = value.toString();
+    StringBuffer sb = new StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) sb.write(',');
+      sb.write(digits[i]);
+    }
+    return sb.toString();
+  }
+
+  AbortConstant notSupported(TreeNode node, String name) =>
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalNotSupported.withArguments(name: name),
+      );
+
+  AbortConstant notAllowed(TreeNode node, Member target) {
+    String name = rayaDisplayName(target);
+    Uri uri = target.enclosingLibrary.importUri;
+    if (uri.isScheme('raya') || uri.isScheme('dart') || target.isInstanceMember) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstFunctionCallNotAllowed.withArguments(name: name),
+      );
+    }
+    return ev.createEvaluationErrorConstant(
+      node,
+      diag.rayaConstFunctionNonConstCall.withArguments(name: name),
+    );
+  }
+
+  AbortConstant typeError(TreeNode node, Constant value, DartType expected) =>
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalInvalidType.withArguments(
+          constant: display(value),
+          expectedType: expected,
+          actualType: value.getType(ev.staticTypeContext),
+        ),
+      );
+
+  /// A host error, thrown from a const function (it can be caught there).
+  AbortConstant throwHost(TreeNode node, Object error) =>
+      new _AbortDueToThrowConstant(node, error);
+
+  void _addFrame(AbortConstant abort, String name, TreeNode site) {
+    List<LocatedMessage> frames = abort.rayaFrames ??= <LocatedMessage>[];
+    if (frames.length >= _rayaMaxFrames) return;
+    frames.add(
+      ev.createLocatedMessage(
+        site,
+        diag.rayaConstEvalCallFrame.withArguments(name: name),
+      ),
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Kinds of call targets, resolved once per member (D8).
+
+  static const int _kOther = 0;
+  static const int _kConst = 1;
+  static const int _kAllowed = 2;
+  static const int _kConstFactory = 3;
+  static const int _kTearOffLowering = 4;
+
+  int kindOf(Member member) => _kinds[member] ??= _computeKind(member);
+
+  /// `JSArray.allocateGrowable` and `JSArray.allocateFixed`: what dart2js
+  /// lowers `List.generate` to (not in the shared allowlist: the analyzer
+  /// never sees lowered code).
+  static bool _isJsArrayAllocation(Member member) =>
+      member is Procedure &&
+      member.isFactory &&
+      member.enclosingClass?.name == 'JSArray' &&
+      member.enclosingLibrary.importUri.toString() == 'raya:_interceptors' &&
+      (member.name.text == 'allocateGrowable' ||
+          member.name.text == 'allocateFixed');
+
+  int _computeKind(Member member) {
+    if (isRayaConstFunction(member, coreTypes)) return _kConst;
+    if (member is Procedure && isTearOffLowering(member)) {
+      return _kTearOffLowering;
+    }
+    if (_isJsArrayAllocation(member)) return _kAllowed;
+    String library = member.enclosingLibrary.importUri.toString();
+    if (isRayaConstRuntimeOnly(
+      library,
+      member.enclosingClass?.name,
+      member.name.text,
+    )) {
+      return _kOther;
+    }
+    if (isRayaConstAllowed(
+      library,
+      member.enclosingClass?.name,
+      member.name.text,
+    )) {
+      return _kAllowed;
+    }
+    if (member is Procedure && member.isFactory && member.isConst) {
+      return _kConstFactory;
+    }
+    return _kOther;
+  }
+
+  // -------------------------------------------------------------------------
+  // Calls.
+
+  void _enter() {
+    depth++;
+    ev.enableConstFunctions = true;
+  }
+
+  void _leave() {
+    depth--;
+    if (depth == 0) ev.enableConstFunctions = ev._upstreamConstFunctions;
+  }
+
+  _RayaCode? codeFor(FunctionNode function) {
+    if (_code.containsKey(function)) return _code[function];
+    _RayaCode? code = new _RayaCompiler(this).compile(function);
+    _code[function] = code;
+    return code;
+  }
+
+  /// Runs [function] (the body of [member], or a local function or closure
+  /// whose environment is [closureEnv]).
+  Constant callFunction(
+    Member? member,
+    FunctionNode function,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    EvaluationEnvironment? closureEnv,
+    TreeNode site,
+  ) {
+    if (++steps > budget) return overBudget(site);
+    if (depth >= rayaMaxConstCallDepth) {
+      return ev.createEvaluationErrorConstant(
+        site,
+        diag.rayaConstEvalTooDeep.withArguments(count: rayaMaxConstCallDepth),
+      );
+    }
+    if (member is Procedure) {
+      ensureTransformed?.call(member);
+      // The body as the front end built it, not a backend's lowering of it.
+      if (identical(function, member.function)) {
+        function = rayaConstFunctionBody(member);
+      }
+    }
+    Statement? body = function.body;
+    if (body == null) {
+      return notSupported(
+        site,
+        member != null ? rayaDisplayName(member) : '<function>',
+      );
+    }
+    EvaluationEnvironment oldEnv = ev.env;
+    _enter();
+    Constant result;
+    _RayaCode? code = codeFor(function);
+    if (code != null) {
+      _RayaFrame frame = new _RayaFrame(code.layout, code.size, closureEnv);
+      result = _bindTypes(frame, function, types, site) ?? _run(
+        frame,
+        code,
+        function,
+        positional,
+        named,
+      );
+    } else {
+      EvaluationEnvironment frame = new EvaluationEnvironment.withParent(
+        closureEnv,
+      );
+      result =
+          _bindTypes(frame, function, types, site) ??
+          _runGeneric(frame, function, body, positional, named);
+    }
+    ev.env = oldEnv;
+    _leave();
+    if (result is AbortConstant) {
+      String name = member != null
+          ? rayaDisplayName(member)
+          : _localName(function);
+      _addFrame(result, name, site);
+      return result;
+    }
+    if (result is NullConstant &&
+        function.returnType.nullability == Nullability.nonNullable &&
+        function.returnType is! VoidType) {
+      return typeError(site, result, function.returnType);
+    }
+    return result;
+  }
+
+  String _localName(FunctionNode function) {
+    TreeNode? parent = function.parent;
+    if (parent is FunctionDeclaration) {
+      return parent.variable.cosmeticName ?? '<function>';
+    }
+    return '<closure>';
+  }
+
+  AbortConstant? _bindTypes(
+    EvaluationEnvironment frame,
+    FunctionNode function,
+    List<DartType> types,
+    TreeNode site,
+  ) {
+    List<TypeParameter> parameters = function.typeParameters;
+    for (int i = 0; i < parameters.length; i++) {
+      frame.addTypeParameterValue(
+        parameters[i],
+        i < types.length ? types[i] : const DynamicType(),
+      );
+    }
+    return null;
+  }
+
+  Constant _run(
+    _RayaFrame frame,
+    _RayaCode code,
+    FunctionNode function,
+    List<Constant> positional,
+    Map<String, Constant> named,
+  ) {
+    ev.env = frame;
+    List<Constant?> slots = frame.slots;
+    List<PositionalParameter> positionalParameters =
+        function.positionalParameters;
+    for (int i = 0; i < positionalParameters.length; i++) {
+      Constant value;
+      if (i < positional.length) {
+        value = positional[i];
+      } else {
+        value = ev._evaluateNullableSubexpression(
+          positionalParameters[i].defaultValue,
+        );
+        if (value is AbortConstant) return value;
+      }
+      slots[code.positionalSlots[i]] = value;
+    }
+    List<NamedParameter> namedParameters = function.namedParameters;
+    for (int i = 0; i < namedParameters.length; i++) {
+      NamedParameter parameter = namedParameters[i];
+      Constant? value = named[parameter.cosmeticName];
+      if (value == null) {
+        value = ev._evaluateNullableSubexpression(parameter.defaultValue);
+        if (value is AbortConstant) return value;
+      }
+      slots[code.namedSlots[i]] = value;
+    }
+    return _statusValue(code.body(frame), function);
+  }
+
+  Constant _runGeneric(
+    EvaluationEnvironment frame,
+    FunctionNode function,
+    Statement body,
+    List<Constant> positional,
+    Map<String, Constant> named,
+  ) {
+    ev.env = frame;
+    List<PositionalParameter> positionalParameters =
+        function.positionalParameters;
+    for (int i = 0; i < positionalParameters.length; i++) {
+      Constant value = i < positional.length
+          ? positional[i]
+          : ev._evaluateNullableSubexpression(
+              positionalParameters[i].defaultValue,
+            );
+      if (value is AbortConstant) return value;
+      frame.addVariableValue(positionalParameters[i], value);
+    }
+    for (NamedParameter parameter in function.namedParameters) {
+      Constant value =
+          named[parameter.cosmeticName] ??
+          ev._evaluateNullableSubexpression(parameter.defaultValue);
+      if (value is AbortConstant) return value;
+      frame.addVariableValue(parameter, value);
+    }
+    return _statusValue(
+      body.accept(new StatementConstantEvaluator(ev)),
+      function,
+    );
+  }
+
+  Constant _statusValue(ExecutionStatus status, FunctionNode function) {
+    if (status is ReturnStatus) return status.value ?? ev.nullConstant;
+    if (status is AbortStatus) return status.error;
+    if (status is ProceedStatus) return ev.nullConstant;
+    return ev.createEvaluationErrorConstant(
+      function,
+      diag.constEvalError.withArguments(
+        message: 'A break left the function.',
+      ),
+    );
+  }
+
+  /// Calls [callee], a function value: a closure, a tear-off of a const
+  /// function, a const constructor or an allowlisted member.
+  Constant callValue(
+    Constant callee,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode site,
+  ) {
+    if (callee is FunctionValue) {
+      return callFunction(
+        null,
+        callee.function,
+        types,
+        positional,
+        named,
+        callee.environment,
+        site,
+      );
+    }
+    if (callee is InstantiationConstant) {
+      return callValue(
+        callee.tearOffConstant,
+        callee.types,
+        positional,
+        named,
+        site,
+      );
+    }
+    if (callee is TypedefTearOffConstant) {
+      List<DartType> typedefTypes = callee.types.every(isInstantiated)
+          ? callee.types
+          : types;
+      return callValue(
+        callee.tearOffConstant,
+        typedefTypes,
+        positional,
+        named,
+        site,
+      );
+    }
+    if (callee is StaticTearOffConstant) {
+      return staticCall(callee.target, types, positional, named, site);
+    }
+    if (callee is ConstructorTearOffConstant) {
+      Member target = callee.target;
+      if (target is Constructor) {
+        return constructorCall(target, types, positional, named, site);
+      }
+      if (target is Procedure) {
+        return staticCall(target, types, positional, named, site);
+      }
+    }
+    if (callee is RedirectingFactoryTearOffConstant) {
+      return staticCall(callee.target, types, positional, named, site);
+    }
+    if (callee is NullConstant) {
+      return ev.createEvaluationErrorConstant(site, diag.constEvalNullValue);
+    }
+    return ev.createEvaluationErrorConstant(
+      site,
+      diag.constEvalInvalidMethodInvocation.withArguments(
+        method: 'call',
+        receiver: display(callee),
+      ),
+    );
+  }
+
+  /// Calls the static [target] with evaluated arguments.
+  Constant staticCall(
+    Procedure target,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode site,
+  ) {
+    RedirectingFactoryTarget? redirect =
+        target.function.redirectingFactoryTarget;
+    if (redirect != null && redirect.target != null) {
+      Member redirectTarget = redirect.target!;
+      List<DartType> redirectTypes = types;
+      List<DartType>? redirectTypeArguments = redirect.typeArguments;
+      if (redirectTypeArguments != null) {
+        Substitution substitution = Substitution.fromPairs(
+          target.function.typeParameters,
+          [
+            for (int i = 0; i < target.function.typeParameters.length; i++)
+              i < types.length ? types[i] : const DynamicType(),
+          ],
+        );
+        redirectTypes = [
+          for (DartType type in redirectTypeArguments)
+            substitution.substituteType(type),
+        ];
+      }
+      if (redirectTarget is Constructor) {
+        return constructorCall(
+          redirectTarget,
+          redirectTypes,
+          positional,
+          named,
+          site,
+        );
+      }
+      if (redirectTarget is Procedure) {
+        return staticCall(
+          redirectTarget,
+          redirectTypes,
+          positional,
+          named,
+          site,
+        );
+      }
+    }
+    switch (kindOf(target)) {
+      case _kConst:
+      case _kTearOffLowering:
+      case _kConstFactory:
+        return callFunction(
+          target,
+          target.function,
+          types,
+          positional,
+          named,
+          null,
+          site,
+        );
+      case _kAllowed:
+        return staticNative(target, types, positional, named, site) ??
+            notSupported(site, rayaDisplayName(target));
+    }
+    return notAllowed(site, target);
+  }
+
+  /// Calls the constructor [target] with evaluated arguments.
+  Constant constructorCall(
+    Constructor target,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode site,
+  ) {
+    if (target.isConst) {
+      return constructConst(target, types, positional, named, site);
+    }
+    if (kindOf(target) == _kAllowed) {
+      return constructNative(target, types, positional, named, site) ??
+          notSupported(site, rayaDisplayName(target));
+    }
+    return notAllowed(site, target);
+  }
+
+  /// Runs the const constructor [constructor]. Arguments are frozen first:
+  /// a scratch collection stored in a field becomes a constant (D4).
+  Constant constructConst(
+    Constructor constructor,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode site,
+  ) {
+    List<Constant> frozenPositional = <Constant>[];
+    for (Constant argument in positional) {
+      Constant frozen = freeze(argument, site);
+      if (frozen is AbortConstant) return frozen;
+      frozenPositional.add(frozen);
+    }
+    Map<String, Constant> frozenNamed = <String, Constant>{};
+    for (MapEntry<String, Constant> entry in named.entries) {
+      Constant frozen = freeze(entry.value, site);
+      if (frozen is AbortConstant) return frozen;
+      frozenNamed[entry.key] = frozen;
+    }
+    AbortConstant? error = ev.checkConstructorConst(
+      site,
+      constructor,
+      diag.nonConstConstructor,
+    );
+    if (error != null) return error;
+    Class klass = constructor.enclosingClass;
+    if (klass.isAbstract) {
+      return ev.createExpressionErrorConstant(
+        site,
+        diag.abstractClassInstantiation.withArguments(name: klass.name),
+      );
+    }
+    if (klass == coreTypes.internalSymbolClass) {
+      Constant name = frozenPositional.single;
+      if (name is StringConstant) {
+        return ev.canonicalize(new SymbolConstant(name.value, null));
+      }
+      return ev.createEvaluationErrorConstant(
+        site,
+        diag.constEvalInvalidSymbolName.withArguments(name: name),
+      );
+    }
+    List<DartType> typeArguments = ev.convertTypes(types);
+    for (int i = typeArguments.length; i < klass.typeParameters.length; i++) {
+      typeArguments.add(const DynamicType());
+    }
+    return ev.withNewInstanceBuilder(klass, typeArguments, () {
+      AbortConstant? error = ev.handleConstructorInvocation(
+        constructor,
+        typeArguments,
+        frozenPositional,
+        frozenNamed,
+        site,
+      );
+      if (error != null) return error;
+      return ev.canonicalize(ev.instanceBuilder!.buildInstance());
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Freezing (D4): a scratch value that leaves the evaluation becomes a
+  // canonical constant, deeply.
+
+  Constant freeze(Constant value, TreeNode node) =>
+      _freeze(value, node, new Set<Constant>.identity());
+
+  Constant _freeze(Constant value, TreeNode node, Set<Constant> active) {
+    if (value is PrimitiveConstant) return ev.canonicalize(value);
+    if (value is MutableListConstant || value is _RayaIterable) {
+      if (!active.add(value)) return _cyclic(node, value);
+      DartType elementType;
+      List<Constant> elements;
+      if (value is _RayaIterable) {
+        elementType = value.elementType;
+        elements = value.elements;
+      } else {
+        elementType = (value as MutableListConstant).typeArgument;
+        elements = value.entries;
+      }
+      List<Constant> frozen = <Constant>[];
+      for (Constant element in elements) {
+        Constant f = _freeze(element, node, active);
+        if (f is AbortConstant) return f;
+        frozen.add(f);
+      }
+      active.remove(value);
+      return ev.lowerListConstant(new ListConstant(elementType, frozen));
+    }
+    if (value is _RayaSet) {
+      if (!active.add(value)) return _cyclic(node, value);
+      List<Constant> frozen = <Constant>[];
+      for (Constant element in value.set) {
+        Constant f = _freeze(element, node, active);
+        if (f is AbortConstant) return f;
+        if (!ev.hasPrimitiveEqual(f, staticTypeContext: ev.staticTypeContext)) {
+          return ev.createEvaluationErrorConstant(
+            node,
+            diag.constEvalElementNotPrimitiveEquality.withArguments(element: f),
+          );
+        }
+        frozen.add(f);
+      }
+      active.remove(value);
+      return ev.lowerSetConstant(new SetConstant(value.elementType, frozen));
+    }
+    if (value is _RayaMap) {
+      if (!active.add(value)) return _cyclic(node, value);
+      List<ConstantMapEntry> frozen = <ConstantMapEntry>[];
+      for (MapEntry<Constant, Constant> entry in value.map.entries) {
+        Constant key = _freeze(entry.key, node, active);
+        if (key is AbortConstant) return key;
+        if (!ev.hasPrimitiveEqual(
+          key,
+          staticTypeContext: ev.staticTypeContext,
+        )) {
+          return ev.createEvaluationErrorConstant(
+            node,
+            diag.constEvalKeyNotPrimitiveEquality.withArguments(key: key),
+          );
+        }
+        Constant v = _freeze(entry.value, node, active);
+        if (v is AbortConstant) return v;
+        frozen.add(new ConstantMapEntry(key, v));
+      }
+      active.remove(value);
+      return ev.lowerMapConstant(
+        new MapConstant(value.keyType, value.valueType, frozen),
+      );
+    }
+    if (value is RecordConstant) {
+      List<Constant> positional = <Constant>[];
+      for (Constant field in value.positional) {
+        Constant f = _freeze(field, node, active);
+        if (f is AbortConstant) return f;
+        positional.add(f);
+      }
+      Map<String, Constant> named = <String, Constant>{};
+      for (MapEntry<String, Constant> entry in value.named.entries) {
+        Constant f = _freeze(entry.value, node, active);
+        if (f is AbortConstant) return f;
+        named[entry.key] = f;
+      }
+      return ev.canonicalize(
+        new RecordConstant(positional, named, value.recordType),
+      );
+    }
+    if (value is InstanceConstant) {
+      bool changed = false;
+      Map<Reference, Constant> fields = <Reference, Constant>{};
+      for (MapEntry<Reference, Constant> entry in value.fieldValues.entries) {
+        Constant f = _freeze(entry.value, node, active);
+        if (f is AbortConstant) return f;
+        if (!identical(f, entry.value)) changed = true;
+        fields[entry.key] = f;
+      }
+      if (!changed) return ev.canonicalize(value);
+      return ev.canonicalize(
+        new InstanceConstant(value.classReference, value.typeArguments, fields),
+      );
+    }
+    if (value is FunctionValue) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalValueCantLeave.withArguments(
+          type: value.getType(ev.staticTypeContext),
+        ),
+      );
+    }
+    if (value is _RayaHost) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalValueCantLeave.withArguments(type: value.type),
+      );
+    }
+    return value;
+  }
+
+  AbortConstant _cyclic(TreeNode node, Constant value) =>
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalError.withArguments(
+          message: 'A collection that contains itself can\'t be a constant.',
+        ),
+      );
+
+  /// A constant that shows [value] in a diagnostic.
+  Constant display(Constant value) {
+    if (value is _RayaScratch) return value.display;
+    if (value is FunctionValue) {
+      return new StringConstant(
+        'Closure: ${value.getType(ev.staticTypeContext).toText(defaultAstTextStrategy)}',
+      );
+    }
+    if (value is _EvaluatorConstant) return new StringConstant('<value>');
+    return value;
+  }
+
+  // -------------------------------------------------------------------------
+  // toString, as Dart prints values. Null when it would call a user
+  // `toString`, which a const function can't call.
+
+  String? toStringOf(Constant value) {
+    if (value is NullConstant) return 'null';
+    if (value is BoolConstant) return value.value ? 'true' : 'false';
+    if (value is StringConstant) return value.value;
+    if (value is IntConstant || value is DoubleConstant) {
+      return numToString(value);
+    }
+    if (value is _RayaHost) return value.value.toString();
+    Constant unlowered = ev.unlower(value);
+    List<Object?>? texts = _hostTexts(unlowered);
+    if (texts != null) {
+      if (unlowered is ListConstant) return texts.toString();
+      if (unlowered is _RayaIterable) {
+        return Iterable.iterableToShortString(texts);
+      }
+      // A set prints as `{a, b}`.
+      return Iterable.iterableToFullString(texts, '{', '}');
+    }
+    List<(Constant, Constant)>? entries = mapEntriesOf(unlowered);
+    if (entries != null) {
+      Map<Object?, Object?> host = new LinkedHashMap<Object?, Object?>.identity();
+      for ((Constant, Constant) entry in entries) {
+        String? key = toStringOf(entry.$1);
+        String? v = toStringOf(entry.$2);
+        if (key == null || v == null) return null;
+        host[new _RayaText(key)] = new _RayaText(v);
+      }
+      return host.toString();
+    }
+    if (unlowered is RecordConstant) {
+      List<String> parts = <String>[];
+      for (Constant field in unlowered.positional) {
+        String? text = toStringOf(field);
+        if (text == null) return null;
+        parts.add(text);
+      }
+      for (MapEntry<String, Constant> entry in unlowered.named.entries) {
+        String? text = toStringOf(entry.value);
+        if (text == null) return null;
+        parts.add('${entry.key}: $text');
+      }
+      return '(${parts.join(', ')})';
+    }
+    if (unlowered is InstanceConstant) return _instanceToString(unlowered);
+    if (unlowered is SymbolConstant) return 'Symbol("${unlowered.name}")';
+    if (unlowered is TypeLiteralConstant) {
+      return unlowered.type.toText(defaultAstTextStrategy);
+    }
+    return null;
+  }
+
+  String? _instanceToString(InstanceConstant value) {
+    Class cls = value.classNode;
+    Constant? field(String name) {
+      for (MapEntry<Reference, Constant> entry in value.fieldValues.entries) {
+        if (entry.key.asField.name.text == name) return entry.value;
+      }
+      return null;
+    }
+
+    if (cls == _mapEntryClass) {
+      String? key = toStringOf(field('key') ?? ev.nullConstant);
+      String? v = toStringOf(field('value') ?? ev.nullConstant);
+      if (key == null || v == null) return null;
+      return 'MapEntry($key: $v)';
+    }
+    if (cls.isEnum) {
+      Constant? name = field('_name');
+      if (name is StringConstant) return '${cls.name}.${name.value}';
+    }
+    if (cls.enclosingLibrary == coreTypes.coreLibrary &&
+        cls.name == 'FormatException') {
+      Object? host(Constant? c) => c == null ? null : toHost(c);
+      Object? offset = host(field('offset'));
+      return new FormatException(
+        (host(field('message')) ?? '') as String,
+        host(field('source')),
+        offset is int ? offset : null,
+      ).toString();
+    }
+    // `Object.toString` unless the class overrides it.
+    Member? toStringMember = ev.typeEnvironment.hierarchy.getDispatchTarget(
+      cls,
+      new Name('toString'),
+    );
+    if (toStringMember == null ||
+        toStringMember.enclosingClass == coreTypes.objectClass) {
+      return "Instance of '${cls.name}'";
+    }
+    return null;
+  }
+
+  /// The text of an exception thrown and not caught (D5), or null.
+  String? thrownText(Object value) {
+    if (value is _RayaHost) return value.value.toString();
+    if (value is Constant) {
+      if (value is InstanceConstant &&
+          value.classNode.enclosingLibrary != coreTypes.coreLibrary) {
+        return null;
+      }
+      return toStringOf(value);
+    }
+    return value.toString();
+  }
+
+  /// The elements of a list, set or iterable as host objects that print as
+  /// Dart prints them, or null.
+  List<Object?>? _hostTexts(Constant value) {
+    List<Constant>? elements = iterationList(value);
+    if (elements == null) return null;
+    List<Object?> texts = <Object?>[];
+    for (Constant element in elements) {
+      String? text = toStringOf(element);
+      if (text == null) return null;
+      texts.add(new _RayaText(text));
+    }
+    return texts;
+  }
+
+  String numToString(Constant value) {
+    if (value is IntConstant) return value.value.toString();
+    double d = (value as DoubleConstant).value;
+    if (ev.targetingJavaScript && ev.intFolder.isInt(value)) {
+      // Web numbers: an integer-valued double prints without `.0`.
+      return new BigInt.from(d).toString();
+    }
+    return d.toString();
+  }
+
+  // -------------------------------------------------------------------------
+  // Conversions between constants and host values.
+
+  /// A host value for [value], for host operations: primitives as
+  /// themselves, anything else as an object that prints as Dart prints it.
+  Object? toHost(Constant value) {
+    if (value is NullConstant) return null;
+    if (value is PrimitiveConstant) return value.value;
+    if (value is _RayaHost) return value.value;
+    return new _RayaShown(value, toStringOf(value) ?? display(value).toString());
+  }
+
+  /// A constant for the host value [value].
+  Constant fromHost(Object? value) {
+    if (value == null) return ev.nullConstant;
+    if (value is bool) return ev.makeBoolConstant(value);
+    if (value is int) return ev.intFolder.makeIntConstant(value);
+    if (value is double) return new DoubleConstant(value);
+    if (value is String) return new StringConstant(value);
+    if (value is _RayaShown) return value.constant;
+    if (value is Constant) return value;
+    return new _RayaHost(value, _hostType(value));
+  }
+
+  Constant numResult(num value) => value is int
+      ? ev.intFolder.makeIntConstant(value)
+      : new DoubleConstant(value as double);
+
+  int? asInt(Constant value) => ev.intFolder.asInt(value);
+
+  num? asNum(Constant value) {
+    if (value is IntConstant) return value.value;
+    if (value is DoubleConstant) return value.value;
+    return null;
+  }
+
+  String? asString(Constant value) =>
+      value is StringConstant ? value.value : null;
+
+  /// The core class of a host exception, for `catch` and `is`.
+  InterfaceType _hostType(Object value) {
+    String name;
+    if (value is StringBuffer) {
+      name = 'StringBuffer';
+    } else if (value is StackTrace) {
+      name = 'StackTrace';
+    } else if (value is RangeError) {
+      name = 'RangeError';
+    } else if (value is ArgumentError) {
+      name = 'ArgumentError';
+    } else if (value is UnimplementedError) {
+      name = 'UnimplementedError';
+    } else if (value is UnsupportedError) {
+      name = 'UnsupportedError';
+    } else if (value is StateError) {
+      name = 'StateError';
+    } else if (value is ConcurrentModificationError) {
+      name = 'ConcurrentModificationError';
+    } else if (value is AssertionError) {
+      name = 'AssertionError';
+    } else if (value is TypeError) {
+      name = 'TypeError';
+    } else if (value is FormatException) {
+      name = 'FormatException';
+    } else if (value is Error) {
+      name = 'Error';
+    } else if (value is Exception) {
+      name = 'Exception';
+    } else {
+      name = 'Object';
+    }
+    Class cls =
+        coreTypes.index.tryGetClass('raya:core', name) ?? coreTypes.objectClass;
+    return new InterfaceType(cls, Nullability.nonNullable);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The evaluator's visitors call these (constant_evaluator.ray, marked
+// `// Raya (SP-022)`).
+
+extension _RayaHooks on _RayaConstEvaluator {
+  /// Evaluates the type arguments and arguments of a call.
+  Object evalArgs(TreeNode node, Arguments arguments) {
+    List<DartType>? types = ev._evaluateTypeArguments(node, arguments);
+    if (types == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    List<Constant>? positional = ev._evaluatePositionalArguments(
+      arguments.positional,
+    );
+    if (positional == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    Map<String, Constant>? named = ev._evaluateNamedArguments(arguments.named);
+    if (named == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    return new _RayaArgs(ev.convertTypes(types), positional, named);
+  }
+
+  /// A static invocation: a call to a const function (from a constant
+  /// expression or another const function), or, inside a const function,
+  /// a call to the allowlist. Null: the general evaluator handles it.
+  Constant? visitStaticInvocation(StaticInvocation node) {
+    Procedure target = node.target;
+    int kind = kindOf(target);
+    if (depth == 0) {
+      if (kind != _RayaConstEvaluator._kConst) return null;
+      Object args = evalArgs(node, node.arguments);
+      if (args is AbortConstant) return args;
+      args as _RayaArgs;
+      if (ev.shouldBeUnevaluated || !ev.hasEnvironment) {
+        // Evaluated once the environment is known.
+        return ev.unevaluated(
+          node,
+          new StaticInvocation(
+            target,
+            ev.unevaluatedArguments(
+              args.positional,
+              args.named,
+              node.arguments.types,
+            ),
+            isConst: node.isConst,
+          ),
+        );
+      }
+      ev.visitedLibraries.add(target.enclosingLibrary);
+      Constant result = callFunction(
+        target,
+        target.function,
+        args.types,
+        args.positional,
+        args.named,
+        null,
+        node,
+      );
+      if (result is AbortConstant) return result;
+      return freeze(result, node);
+    }
+    switch (kind) {
+      case _RayaConstEvaluator._kConst:
+      case _RayaConstEvaluator._kTearOffLowering:
+        Object args = evalArgs(node, node.arguments);
+        if (args is AbortConstant) return args;
+        args as _RayaArgs;
+        return callFunction(
+          target,
+          target.function,
+          args.types,
+          args.positional,
+          args.named,
+          null,
+          node,
+        );
+      case _RayaConstEvaluator._kAllowed:
+        Object args = evalArgs(node, node.arguments);
+        if (args is AbortConstant) return args;
+        args as _RayaArgs;
+        Constant? result = staticNative(
+          target,
+          args.types,
+          args.positional,
+          args.named,
+          node,
+        );
+        if (result != null) return result;
+        // `fromEnvironment` and `hasEnvironment`.
+        if (target.isFactory && target.isConst) return null;
+        return notSupported(node, rayaDisplayName(target));
+      case _RayaConstEvaluator._kConstFactory:
+        return null;
+    }
+    if (target.isExtensionTypeMember && target.isConst) return null;
+    return notAllowed(node, target);
+  }
+
+  /// A static get of a const getter. Null: the general evaluator handles it.
+  Constant? staticGet(StaticGet node) {
+    Member target = node.target;
+    if (target is! Procedure ||
+        target.kind != ProcedureKind.Getter ||
+        kindOf(target) != _RayaConstEvaluator._kConst) {
+      return null;
+    }
+    if (!ev.hasEnvironment && depth == 0) {
+      return ev.unevaluated(node, new StaticGet(target));
+    }
+    ev.visitedLibraries.add(target.enclosingLibrary);
+    Constant result = callFunction(
+      target,
+      target.function,
+      const [],
+      const [],
+      const {},
+      null,
+      node,
+    );
+    if (result is AbortConstant || depth > 0) return result;
+    return freeze(result, node);
+  }
+
+  Constant constructorInvocation(ConstructorInvocation node) {
+    Object args = evalArgs(node, node.arguments);
+    if (args is AbortConstant) return args;
+    args as _RayaArgs;
+    return constructorCall(
+      node.target,
+      args.types,
+      args.positional,
+      args.named,
+      node,
+    );
+  }
+
+  Constant visitInstanceInvocation(InstanceInvocation node) {
+    Constant receiver = ev._evaluateSubexpression(node.receiver);
+    if (receiver is AbortConstant) return receiver;
+    Object args = evalArgs(node, node.arguments);
+    if (args is AbortConstant) return args;
+    args as _RayaArgs;
+    return invoke(
+      node,
+      node.name.text,
+      receiver,
+      args.positional,
+      args.named,
+      args.types,
+    );
+  }
+
+  Constant visitFunctionInvocation(FunctionInvocation node) {
+    Constant receiver = ev._evaluateSubexpression(node.receiver);
+    if (receiver is AbortConstant) return receiver;
+    Object args = evalArgs(node, node.arguments);
+    if (args is AbortConstant) return args;
+    args as _RayaArgs;
+    return callValue(receiver, args.types, args.positional, args.named, node);
+  }
+
+  Constant visitLocalFunctionInvocation(LocalFunctionInvocation node) {
+    Constant? receiver = ev.env.lookupVariable(node.variable);
+    if (receiver == null) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalGetterNotFound.withArguments(
+          name: node.variable.cosmeticName ?? '',
+        ),
+      );
+    }
+    Object args = evalArgs(node, node.arguments);
+    if (args is AbortConstant) return args;
+    args as _RayaArgs;
+    return callValue(receiver, args.types, args.positional, args.named, node);
+  }
+
+  Constant visitInstanceGet(InstanceGet node) {
+    Constant receiver = ev._evaluateSubexpression(node.receiver);
+    if (receiver is AbortConstant) return receiver;
+    return getProperty(node, node.name.text, receiver, node.interfaceTarget);
+  }
+
+  Constant visitInstanceSet(InstanceSet node) {
+    Constant receiver = ev._evaluateSubexpression(node.receiver);
+    if (receiver is AbortConstant) return receiver;
+    Constant value = ev._evaluateSubexpression(node.value);
+    if (value is AbortConstant) return value;
+    return setProperty(node, node.name.text, receiver, value);
+  }
+
+  Constant instanceTearOff(InstanceTearOff node, Constant receiver) =>
+      notSupported(node, '${node.name.text} tear-off');
+
+  /// `==` as at run time: scratch values by identity, numbers by value.
+  Constant equals(Expression node, Constant left, Constant right) {
+    if (left is IntConstant && right is IntConstant) {
+      return ev.makeBoolConstant(left.value == right.value);
+    }
+    if (_rayaIsScratch(left) || _rayaIsScratch(right)) {
+      return ev.makeBoolConstant(identical(left, right));
+    }
+    if (left is NullConstant || right is NullConstant) {
+      return ev.makeBoolConstant(left is NullConstant && right is NullConstant);
+    }
+    if (left is StringConstant && right is StringConstant) {
+      return ev.makeBoolConstant(left.value == right.value);
+    }
+    if (left is BoolConstant && right is BoolConstant) {
+      return ev.makeBoolConstant(left.value == right.value);
+    }
+    Constant? special = ev.doubleSpecialCases(left, right);
+    if (special != null) return special;
+    if (left is DoubleConstant && right is DoubleConstant) {
+      return ev.makeBoolConstant(left.value == right.value);
+    }
+    return ev._handleEquals(node, left, right);
+  }
+
+  /// `identical`: by value for numbers, strings and booleans (the
+  /// evaluator doesn't canonicalize them while a const function runs).
+  Constant identicalOf(Constant left, Constant right) {
+    if (left is PrimitiveConstant && right is PrimitiveConstant) {
+      if (ev.targetingJavaScript) {
+        Constant? special = ev.doubleSpecialCases(left, right);
+        if (special != null) return special;
+      }
+      return ev.makeBoolConstant(left == right);
+    }
+    return ev.makeBoolConstant(identical(left, right));
+  }
+
+  Constant visitStringConcatenation(StringConcatenation node) {
+    StringBuffer sb = new StringBuffer();
+    for (Expression expression in node.expressions) {
+      Constant value = ev._evaluateSubexpression(expression);
+      if (value is AbortConstant) return value;
+      Object? text = interpolate(expression, value);
+      if (text is AbortConstant) return text;
+      sb.write(text);
+    }
+    return new StringConstant(sb.toString());
+  }
+
+  /// The text of [value] in a string interpolation, or an error.
+  Object interpolate(TreeNode node, Constant value) {
+    String? text = toStringOf(value);
+    if (text != null) return text;
+    if (value is InstanceConstant) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstFunctionCallNotAllowed.withArguments(
+          name: '${value.classNode.name}.toString',
+        ),
+      );
+    }
+    return ev.createEvaluationErrorConstant(
+      node,
+      diag.constEvalInvalidStringInterpolationOperand.withArguments(
+        constant: display(value),
+      ),
+    );
+  }
+
+  Constant visitRecordLiteral(RecordLiteral node) {
+    List<Constant>? positional = ev._evaluatePositionalArguments(
+      node.positional,
+    );
+    if (positional == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    Map<String, Constant>? named = ev._evaluateNamedArguments(node.named);
+    if (named == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    return new RecordConstant.fromTypeContext(
+      positional,
+      named,
+      ev.staticTypeContext,
+    );
+  }
+
+  Constant visitBlockExpression(BlockExpression node) {
+    return ev.withNewEnvironment(() {
+      ExecutionStatus status = node.body.accept(
+        new StatementConstantEvaluator(ev),
+      );
+      if (status is AbortStatus) return status.error;
+      if (status is! ProceedStatus) {
+        return ev.createEvaluationErrorConstant(
+          node,
+          diag.constEvalError.withArguments(
+            message: 'A block expression completed abruptly.',
+          ),
+        );
+      }
+      return ev._evaluateSubexpression(node.value);
+    });
+  }
+
+  DartType? _type(TreeNode node, DartType type) {
+    DartType? result = ev._evaluateDartType(node, type);
+    if (result == null) return null;
+    return ev.convertType(result);
+  }
+
+  Constant setLiteral(SetLiteral node) {
+    DartType? type = _type(node, node.typeArgument);
+    if (type == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    _RayaSet set = newSet(type);
+    for (Expression element in node.expressions) {
+      Constant value = ev._evaluateSubexpression(element);
+      if (value is AbortConstant) return value;
+      set.set.add(value);
+    }
+    return set;
+  }
+
+  Constant mapLiteral(MapLiteral node) {
+    DartType? keyType = _type(node, node.keyType);
+    DartType? valueType = keyType == null ? null : _type(node, node.valueType);
+    if (keyType == null || valueType == null) {
+      AbortConstant error = ev._gotError!;
+      ev._gotError = null;
+      return error;
+    }
+    _RayaMap map = newMap(keyType, valueType);
+    for (MapLiteralEntry entry in node.entries) {
+      Constant key = ev._evaluateSubexpression(entry.key);
+      if (key is AbortConstant) return key;
+      Constant value = ev._evaluateSubexpression(entry.value);
+      if (value is AbortConstant) return value;
+      map.map[key] = value;
+    }
+    return map;
+  }
+
+  _RayaSet newSet(DartType elementType) =>
+      new _RayaSet(elementType, _rayaNewSet(), coreTypes.setClass);
+
+  _RayaMap newMap(DartType keyType, DartType valueType) =>
+      new _RayaMap(keyType, valueType, _rayaNewMap(), coreTypes.mapClass);
+
+  _RayaIterable newIterable(DartType elementType, List<Constant> elements) =>
+      new _RayaIterable(elementType, elements, coreTypes.iterableClass);
+
+  MutableListConstant newList(
+    DartType elementType,
+    Iterable<Constant> elements, {
+    bool growable = true,
+  }) => new MutableListConstant(
+    elementType,
+    new List<Constant>.of(elements, growable: growable),
+  );
+
+  /// The elements of a list, set or iterable, or null.
+  List<Constant>? iterationList(Constant value) {
+    value = ev.unlower(value);
+    if (value is ListConstant) return value.entries;
+    if (value is _RayaIterable) return value.elements;
+    if (value is _RayaSet) return value.set.toList();
+    if (value is SetConstant) return value.entries;
+    if (ev.backend.isLoweredListConstant(value)) {
+      List<Constant> elements = <Constant>[];
+      ev.backend.forEachLoweredListConstantElement(value, elements.add);
+      return elements;
+    }
+    if (ev.backend.isLoweredSetConstant(value)) {
+      List<Constant> elements = <Constant>[];
+      ev.backend.forEachLoweredSetConstantElement(value, elements.add);
+      return elements;
+    }
+    return null;
+  }
+
+  /// The entries of a map, or null.
+  List<(Constant, Constant)>? mapEntriesOf(Constant value) {
+    value = ev.unlower(value);
+    if (value is _RayaMap) {
+      return [
+        for (MapEntry<Constant, Constant> entry in value.map.entries)
+          (entry.key, entry.value),
+      ];
+    }
+    if (value is MapConstant) {
+      return [
+        for (ConstantMapEntry entry in value.entries) (entry.key, entry.value),
+      ];
+    }
+    if (ev.backend.isLoweredMapConstant(value)) {
+      List<(Constant, Constant)> entries = <(Constant, Constant)>[];
+      ev.backend.forEachLoweredMapConstantEntry(value, (
+        Constant key,
+        Constant v,
+      ) {
+        entries.add((key, v));
+      });
+      return entries;
+    }
+    return null;
+  }
+
+  AbortConstant notIterable(TreeNode node, Constant value) =>
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalNotListOrSetInSpread,
+      );
+
+  /// A for-in loop run by the general evaluator.
+  ExecutionStatus genericForIn(
+    ForInStatement node,
+    StatementConstantEvaluator statements,
+  ) {
+    if (node.isAsync) {
+      return new AbortStatus(notSupported(node, 'await for'));
+    }
+    Constant iterable = ev._evaluateSubexpression(node.iterable);
+    if (iterable is AbortConstant) return new AbortStatus(iterable);
+    List<Constant>? elements = iterationList(iterable);
+    if (elements == null) {
+      return new AbortStatus(notIterable(node.iterable, iterable));
+    }
+    TreeNode? oldLoop = runningLoop;
+    runningLoop = node;
+    int length = elements.length;
+    for (int i = 0; i < elements.length; i++) {
+      if (elements.length != length) {
+        runningLoop = oldLoop;
+        return new AbortStatus(
+          throwHost(node, new ConcurrentModificationError(elements)),
+        );
+      }
+      if (++steps > budget) {
+        AbortConstant error = overBudget(node);
+        runningLoop = oldLoop;
+        return new AbortStatus(error);
+      }
+      Constant element = elements[i];
+      ExecutionStatus status = ev.withNewEnvironment(() {
+        ev.env.addVariableValue(node.variable, element);
+        return node.body.accept(statements);
+      });
+      if (status is! ProceedStatus) {
+        runningLoop = oldLoop;
+        return status;
+      }
+    }
+    runningLoop = oldLoop;
+    return _proceed;
+  }
+
+  /// The type and value a `catch` sees for a thrown [value].
+  (DartType, Constant) caught(Object value) {
+    if (value is Constant) return (value.getType(ev.staticTypeContext), value);
+    _RayaHost host = new _RayaHost(value, _hostType(value));
+    return (host.type, host);
+  }
+
+  bool catches(DartType thrown, DartType guard) =>
+      guard is DynamicType ||
+      ev.typeEnvironment.isSubtypeOf(thrown, guard);
+
+  Constant get stackTraceValue => new _RayaHost(
+    StackTrace.empty,
+    new InterfaceType(coreTypes.stackTraceClass, Nullability.nonNullable),
+  );
+
+  /// A try-catch run by the general evaluator, once the body threw.
+  ExecutionStatus genericCatch(
+    TryCatch node,
+    ExecutionStatus tryStatus,
+    StatementConstantEvaluator statements,
+  ) {
+    _AbortDueToThrowConstant error =
+        (tryStatus as AbortStatus).error as _AbortDueToThrowConstant;
+    var (DartType type, Constant value) = caught(error.throwValue);
+    for (Catch clause in node.catches) {
+      if (catches(type, clause.guard)) {
+        return ev.withNewEnvironment(() {
+          if (clause.exception != null) {
+            ev.env.addVariableValue(clause.exception!, value);
+          }
+          if (clause.stackTrace != null) {
+            ev.env.addVariableValue(clause.stackTrace!, stackTraceValue);
+          }
+          return clause.body.accept(statements);
+        });
+      }
+    }
+    return tryStatus;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The allowlist, run natively (D4).
+
+const Set<String> _rayaOperators = {
+  '+', '-', '*', '/', '~/', '%', '<', '<=', '>', '>=', '&', '|', '^', //
+  '<<', '>>', '>>>', 'unary-', '~',
+};
+
+extension _RayaNatives on _RayaConstEvaluator {
+  /// Runs a host operation. A host error is thrown into the const function
+  /// (where it can be caught), as at run time.
+  Constant hostOp(TreeNode node, Constant Function() operation) {
+    try {
+      return operation();
+    } on _RayaAbortSignal catch (signal) {
+      return signal.abort;
+    } on StackOverflowError {
+      rethrow;
+    } on OutOfMemoryError {
+      rethrow;
+    } on Error catch (e) {
+      return throwHost(node, e);
+    } on Exception catch (e) {
+      return throwHost(node, e);
+    }
+  }
+
+  /// Calls the function value [f] from inside a host operation.
+  Constant _call(Constant f, List<Constant> arguments, TreeNode node) {
+    Constant result = callValue(f, const [], arguments, const {}, node);
+    if (result is AbortConstant) throw new _RayaAbortSignal(result);
+    return result;
+  }
+
+  bool _callBool(Constant f, List<Constant> arguments, TreeNode node) {
+    Constant result = _call(f, arguments, node);
+    if (result is BoolConstant) return result.value;
+    throw new _RayaAbortSignal(
+      typeError(node, result, coreTypes.boolNonNullableRawType),
+    );
+  }
+
+  Constant _int(int value) => ev.intFolder.makeIntConstant(value);
+
+  Constant _bool(bool value) => ev.makeBoolConstant(value);
+
+  Constant _string(String value) => new StringConstant(value);
+
+  int _intArg(List<Constant> positional, int index, TreeNode node) {
+    int? value = index < positional.length ? asInt(positional[index]) : null;
+    if (value == null) {
+      throw new _RayaAbortSignal(
+        typeError(
+          node,
+          index < positional.length ? positional[index] : ev.nullConstant,
+          coreTypes.intNonNullableRawType,
+        ),
+      );
+    }
+    return value;
+  }
+
+  int? _optionalInt(List<Constant> positional, int index) =>
+      index < positional.length ? asInt(positional[index]) : null;
+
+  num _numArg(List<Constant> positional, int index, TreeNode node) {
+    num? value = index < positional.length ? asNum(positional[index]) : null;
+    if (value == null) {
+      throw new _RayaAbortSignal(
+        typeError(
+          node,
+          index < positional.length ? positional[index] : ev.nullConstant,
+          coreTypes.numNonNullableRawType,
+        ),
+      );
+    }
+    return value;
+  }
+
+  String _stringArg(List<Constant> positional, int index, TreeNode node) {
+    String? value = index < positional.length
+        ? asString(positional[index])
+        : null;
+    if (value == null) {
+      // A `Pattern` that isn't a string (a `RegExp`) can't be used.
+      throw new _RayaAbortSignal(notSupported(node, 'Pattern'));
+    }
+    return value;
+  }
+
+  List<Constant> _elements(Constant value, TreeNode node) {
+    List<Constant>? elements = iterationList(value);
+    if (elements == null) {
+      throw new _RayaAbortSignal(notIterable(node, value));
+    }
+    return elements;
+  }
+
+  /// Checks a value stored in a scratch collection, as at run time.
+  void _checkStore(Constant value, DartType type, TreeNode node) {
+    if (!_fits(value, type)) {
+      throw new _RayaAbortSignal(typeError(node, value, type));
+    }
+  }
+
+  bool _fits(Constant value, DartType type) {
+    if (type is DynamicType || type is VoidType) return true;
+    if (type is InterfaceType) {
+      Class cls = type.classNode;
+      if (value is NullConstant) {
+        return type.nullability == Nullability.nullable;
+      }
+      if (cls == coreTypes.objectClass) return true;
+      if (value is IntConstant) {
+        return cls == coreTypes.intClass || cls == coreTypes.numClass;
+      }
+      if (value is StringConstant) return cls == coreTypes.stringClass;
+      if (value is BoolConstant) return cls == coreTypes.boolClass;
+      if (value is DoubleConstant && !ev.targetingJavaScript) {
+        return cls == coreTypes.doubleClass || cls == coreTypes.numClass;
+      }
+    }
+    return ev.isSubtype(value, type);
+  }
+
+  /// A collection constant lowered by the backend, as a plain one.
+  Constant normalize(Constant value) {
+    value = ev.unlower(value);
+    if (value is ListConstant || value is SetConstant || value is MapConstant) {
+      return value;
+    }
+    if (ev.backend.isLoweredListConstant(value)) {
+      return new ListConstant(const DynamicType(), iterationList(value)!);
+    }
+    if (ev.backend.isLoweredSetConstant(value)) {
+      return new SetConstant(const DynamicType(), iterationList(value)!);
+    }
+    if (ev.backend.isLoweredMapConstant(value)) {
+      return new MapConstant(const DynamicType(), const DynamicType(), [
+        for ((Constant, Constant) entry in mapEntriesOf(value)!)
+          new ConstantMapEntry(entry.$1, entry.$2),
+      ]);
+    }
+    return value;
+  }
+
+  LinkedHashMap<Constant, Constant> constMap(MapConstant map) =>
+      _constMaps[map] ??= _rayaNewMap()
+        ..addEntries([
+          for (ConstantMapEntry entry in map.entries)
+            new MapEntry(entry.key, entry.value),
+        ]);
+
+  LinkedHashSet<Constant> constSet(SetConstant set) =>
+      _constSets[set] ??= _rayaNewSet()..addAll(set.entries);
+
+  int compareValues(Constant a, Constant b, TreeNode node) {
+    num? x = asNum(a);
+    num? y = asNum(b);
+    if (x != null && y != null) return x.compareTo(y);
+    if (a is StringConstant && b is StringConstant) {
+      return a.value.compareTo(b.value);
+    }
+    throw new _RayaAbortSignal(
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.constEvalInvalidMethodInvocation.withArguments(
+          method: 'compareTo',
+          receiver: display(a),
+        ),
+      ),
+    );
+  }
+
+  Constant join(List<Constant> elements, List<Constant> positional, TreeNode node) {
+    String separator = positional.isEmpty
+        ? ''
+        : asString(positional[0]) ?? '';
+    List<String> texts = <String>[];
+    for (Constant element in elements) {
+      Object text = interpolate(node, element);
+      if (text is AbortConstant) return text;
+      texts.add(text as String);
+    }
+    return _string(texts.join(separator));
+  }
+
+  InstanceConstant mapEntry(DartType keyType, DartType valueType, Constant key, Constant value) =>
+      new InstanceConstant(_mapEntryClass.reference, [keyType, valueType], {
+        _mapEntryKey.fieldReference: key,
+        _mapEntryValue.fieldReference: value,
+      });
+
+  (Constant, Constant) _entryOf(Constant entry, TreeNode node) {
+    if (entry is InstanceConstant && entry.classNode == _mapEntryClass) {
+      return (
+        entry.fieldValues[_mapEntryKey.fieldReference]!,
+        entry.fieldValues[_mapEntryValue.fieldReference]!,
+      );
+    }
+    throw new _RayaAbortSignal(
+      typeError(
+        node,
+        entry,
+        new InterfaceType(_mapEntryClass, Nullability.nonNullable, const [
+          const DynamicType(),
+          const DynamicType(),
+        ]),
+      ),
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // Static members and constructors.
+
+  Constant? staticNative(
+    Member target,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    String library = target.enclosingLibrary.importUri.toString();
+    String? cls = target.enclosingClass?.name;
+    String name = target.name.text;
+    if (library == 'raya:core') {
+      switch (cls) {
+        case null:
+          if (name == 'identical' && positional.length == 2) {
+            return identicalOf(positional[0], positional[1]);
+          }
+          return null;
+        case 'List':
+          return listFactory(name, types, positional, named, node);
+        case 'Map':
+          return mapFactory(name, types, positional, named, node);
+        case 'Set':
+          return setFactory(name, types, positional, named, node);
+        case 'int':
+        case 'double':
+        case 'num':
+          return numStatic(cls!, name, positional, named, node);
+        case 'String':
+          return stringStatic(name, positional, node);
+        case 'Comparable':
+          if (name != 'compare' || positional.length != 2) return null;
+          return hostOp(
+            node,
+            () => _int(compareValues(positional[0], positional[1], node)),
+          );
+        case 'MapEntry':
+          if (positional.length != 2) return null;
+          return mapEntry(
+            types.isNotEmpty ? types[0] : const DynamicType(),
+            types.length > 1 ? types[1] : const DynamicType(),
+            positional[0],
+            positional[1],
+          );
+        case 'StringBuffer':
+          return newStringBuffer(positional);
+        default:
+          return errorValue(cls!, name, positional, node);
+      }
+    }
+    if (_RayaConstEvaluator._isJsArrayAllocation(target)) {
+      // dart2js expands `List.generate(n, (i) => e)` into an allocation and
+      // a loop before constants are evaluated (ListFactorySpecializer).
+      DartType elementType = types.isEmpty ? const DynamicType() : types[0];
+      return hostOp(node, () {
+        int length = _intArg(positional, 0, node);
+        return new MutableListConstant(
+          elementType,
+          new List<Constant>.filled(
+            length,
+            ev.nullConstant,
+            growable: name == 'allocateGrowable',
+          ),
+        );
+      });
+    }
+    if (library == 'raya:collection') {
+      if (cls == 'LinkedHashMap') {
+        return mapFactory(name, types, positional, named, node);
+      }
+      if (cls == 'LinkedHashSet') {
+        return setFactory(name, types, positional, named, node);
+      }
+      return null;
+    }
+    if (library == 'raya:math' && cls == null) {
+      return mathNative(name, positional, node);
+    }
+    return null;
+  }
+
+  Constant? constructNative(
+    Constructor target,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    if (target.enclosingLibrary.importUri.toString() != 'raya:core') {
+      return null;
+    }
+    String cls = target.enclosingClass.name;
+    if (cls == 'StringBuffer') return newStringBuffer(positional);
+    return errorValue(cls, target.name.text, positional, node);
+  }
+
+  Constant newStringBuffer(List<Constant> positional) => new _RayaHost(
+    new StringBuffer(
+      positional.isEmpty ? '' : (toStringOf(positional[0]) ?? ''),
+    ),
+    new InterfaceType(_stringBufferClass, Nullability.nonNullable),
+  );
+
+  /// A core exception made by a const function, as the host object.
+  Constant? errorValue(
+    String cls,
+    String name,
+    List<Constant> positional,
+    TreeNode node,
+  ) {
+    List<Object?> a = [for (Constant c in positional) toHost(c)];
+    Object? at(int i) => i < a.length ? a[i] : null;
+    Object? error;
+    try {
+      switch (cls) {
+        case 'Exception':
+          error = new Exception(at(0));
+        case 'Error':
+          error = new Error();
+        case 'ArgumentError':
+          error = switch (name) {
+            '' => new ArgumentError(at(0), at(1) as String?),
+            'value' => new ArgumentError.value(at(0), at(1) as String?, at(2)),
+            'notNull' => new ArgumentError.notNull(at(0) as String?),
+            _ => null,
+          };
+        case 'RangeError':
+          int? length = at(4) as int?;
+          if (name == 'index' && length == null && positional.length > 1) {
+            length = iterationList(positional[1])?.length;
+          }
+          error = switch (name) {
+            '' => new RangeError(at(0)),
+            'value' => new RangeError.value(
+              at(0) as num,
+              at(1) as String?,
+              at(2) as String?,
+            ),
+            'range' => new RangeError.range(
+              at(0) as num,
+              at(1) as int?,
+              at(2) as int?,
+              at(3) as String?,
+              at(4) as String?,
+            ),
+            'index' => new IndexError.withLength(
+              at(0) as int,
+              length ?? 0,
+              indexable: at(1),
+              name: at(2) as String?,
+              message: at(3) as String?,
+            ),
+            _ => null,
+          };
+        case 'StateError':
+          error = new StateError(at(0) as String);
+        case 'UnsupportedError':
+          error = new UnsupportedError(at(0) as String);
+        case 'UnimplementedError':
+          error = new UnimplementedError(at(0) as String?);
+        case 'AssertionError':
+          error = new AssertionError(at(0));
+      }
+    } on TypeError {
+      return notSupported(node, '$cls${name.isEmpty ? '' : '.$name'}');
+    }
+    if (error == null) return null;
+    return new _RayaHost(error, _hostType(error));
+  }
+
+  Constant? listFactory(
+    String name,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    DartType elementType = types.isEmpty ? const DynamicType() : types[0];
+    bool growable(bool byDefault) {
+      Constant? value = named['growable'];
+      return value is BoolConstant ? value.value : byDefault;
+    }
+
+    switch (name) {
+      case 'filled':
+        return hostOp(node, () {
+          int length = _intArg(positional, 0, node);
+          _checkStore(positional[1], elementType, node);
+          return new MutableListConstant(
+            elementType,
+            new List<Constant>.filled(
+              length,
+              positional[1],
+              growable: growable(false),
+            ),
+          );
+        });
+      case 'generate':
+        return hostOp(node, () {
+          int length = _intArg(positional, 0, node);
+          // A negative length throws as at run time.
+          if (length < 0) new List<int>.generate(length, (int i) => i);
+          List<Constant> elements = <Constant>[];
+          for (int i = 0; i < length; i++) {
+            Constant element = _call(positional[1], [_int(i)], node);
+            _checkStore(element, elementType, node);
+            elements.add(element);
+          }
+          return newList(elementType, elements, growable: growable(true));
+        });
+      case 'of':
+      case 'from':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[0], node);
+          if (name == 'from') {
+            for (Constant element in elements) {
+              _checkStore(element, elementType, node);
+            }
+          }
+          return newList(elementType, elements, growable: growable(true));
+        });
+      case 'empty':
+        return newList(elementType, const [], growable: growable(false));
+    }
+    return null;
+  }
+
+  Constant? mapFactory(
+    String name,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    DartType keyType = types.isNotEmpty ? types[0] : const DynamicType();
+    DartType valueType = types.length > 1 ? types[1] : const DynamicType();
+    switch (name) {
+      case '':
+        for (Constant value in named.values) {
+          // Custom equality (`equals:`, `hashCode:`) isn't supported.
+          if (value is! NullConstant) return null;
+        }
+        return newMap(keyType, valueType);
+      case 'of':
+      case 'from':
+        return hostOp(node, () {
+          List<(Constant, Constant)>? entries = mapEntriesOf(positional[0]);
+          if (entries == null) {
+            throw new _RayaAbortSignal(notIterable(node, positional[0]));
+          }
+          _RayaMap map = newMap(keyType, valueType);
+          for ((Constant, Constant) entry in entries) {
+            if (name == 'from') {
+              _checkStore(entry.$1, keyType, node);
+              _checkStore(entry.$2, valueType, node);
+            }
+            map.map[entry.$1] = entry.$2;
+          }
+          return map;
+        });
+      case 'fromEntries':
+        return hostOp(node, () {
+          _RayaMap map = newMap(keyType, valueType);
+          for (Constant element in _elements(positional[0], node)) {
+            var (Constant key, Constant value) = _entryOf(element, node);
+            map.map[key] = value;
+          }
+          return map;
+        });
+    }
+    return null;
+  }
+
+  Constant? setFactory(
+    String name,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    DartType elementType = types.isNotEmpty ? types[0] : const DynamicType();
+    switch (name) {
+      case '':
+        for (Constant value in named.values) {
+          if (value is! NullConstant) return null;
+        }
+        return newSet(elementType);
+      case 'of':
+      case 'from':
+        return hostOp(node, () {
+          _RayaSet set = newSet(elementType);
+          for (Constant element in _elements(positional[0], node)) {
+            if (name == 'from') _checkStore(element, elementType, node);
+            set.set.add(element);
+          }
+          return set;
+        });
+    }
+    return null;
+  }
+
+  Constant? numStatic(
+    String cls,
+    String name,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    if (name != 'parse' && name != 'tryParse') return null;
+    return hostOp(node, () {
+      String source = _stringArg(positional, 0, node);
+      int? radix = named['radix'] == null ? null : asInt(named['radix']!);
+      Object? result = switch ((cls, name)) {
+        ('int', 'parse') => int.parse(source, radix: radix),
+        ('int', 'tryParse') => int.tryParse(source, radix: radix),
+        ('double', 'parse') => double.parse(source),
+        ('double', 'tryParse') => double.tryParse(source),
+        ('num', 'parse') => num.parse(source),
+        _ => num.tryParse(source),
+      };
+      return fromHost(result);
+    });
+  }
+
+  Constant? stringStatic(String name, List<Constant> positional, TreeNode node) {
+    switch (name) {
+      case 'fromCharCode':
+        return hostOp(
+          node,
+          () => _string(
+            new String.fromCharCode(_intArg(positional, 0, node)),
+          ),
+        );
+      case 'fromCharCodes':
+        return hostOp(node, () {
+          List<int> codes = [
+            for (Constant c in _elements(positional[0], node))
+              asInt(c) ??
+                  (throw new _RayaAbortSignal(
+                    typeError(node, c, coreTypes.intNonNullableRawType),
+                  )),
+          ];
+          return _string(
+            new String.fromCharCodes(
+              codes,
+              _optionalInt(positional, 1) ?? 0,
+              _optionalInt(positional, 2),
+            ),
+          );
+        });
+    }
+    return null;
+  }
+
+  /// `raya:math`: only the correctly rounded operations (D4).
+  Constant? mathNative(String name, List<Constant> positional, TreeNode node) {
+    switch (name) {
+      case 'sqrt':
+        return hostOp(
+          node,
+          () => new DoubleConstant(math.sqrt(_numArg(positional, 0, node))),
+        );
+      case 'min':
+        return hostOp(
+          node,
+          () => numResult(
+            math.min(_numArg(positional, 0, node), _numArg(positional, 1, node)),
+          ),
+        );
+      case 'max':
+        return hostOp(
+          node,
+          () => numResult(
+            math.max(_numArg(positional, 0, node), _numArg(positional, 1, node)),
+          ),
+        );
+    }
+    return null;
+  }
+
+  // -------------------------------------------------------------------------
+  // Instance members.
+
+  /// Invokes [op] on [receiver] (an instance method or operator).
+  Constant invoke(
+    Expression node,
+    String op,
+    Constant receiver,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    List<DartType> types,
+  ) {
+    receiver = normalize(receiver);
+    Constant? result;
+    if (op == '==' && positional.length == 1) {
+      return equals(node, receiver, positional[0]);
+    }
+    if (receiver is IntConstant || receiver is DoubleConstant) {
+      result = numInvoke(node, op, receiver, positional);
+    } else if (receiver is StringConstant) {
+      result = stringInvoke(node, op, receiver.value, positional);
+    } else if (receiver is BoolConstant) {
+      if (op == 'toString') {
+        result = _string(receiver.value ? 'true' : 'false');
+      } else if (positional.length == 1) {
+        return ev._handleInvocation(
+          node,
+          new Name(op),
+          receiver,
+          positional,
+          arguments: _RayaConstEvaluator._noArguments,
+        );
+      }
+    } else if (receiver is ListConstant) {
+      result = listInvoke(node, op, receiver, positional, named, types);
+    } else if (receiver is _RayaMap || receiver is MapConstant) {
+      result = mapInvoke(node, op, receiver, positional, named);
+    } else if (receiver is _RayaSet || receiver is SetConstant) {
+      result = setInvoke(node, op, receiver, positional, named, types);
+    } else if (receiver is _RayaIterable) {
+      result = iterableInvoke(
+        node,
+        op,
+        receiver.elementType,
+        receiver.elements,
+        positional,
+        named,
+        types,
+      );
+    } else if (receiver is _RayaHost) {
+      result = hostInvoke(node, op, receiver, positional);
+    } else if (receiver is NullConstant) {
+      if (op == 'toString') return _string('null');
+      return ev.createEvaluationErrorConstant(node, diag.constEvalNullValue);
+    } else if (op == 'call') {
+      return callValue(receiver, types, positional, named, node);
+    }
+    if (result != null) return result;
+    if (op == 'toString' && positional.isEmpty) {
+      Object text = interpolate(node, receiver);
+      if (text is AbortConstant) return text;
+      return _string(text as String);
+    }
+    if (receiver is InstanceConstant) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstFunctionCallNotAllowed.withArguments(
+          name: '${receiver.classNode.name}.$op',
+        ),
+      );
+    }
+    return ev.createEvaluationErrorConstant(
+      node,
+      diag.constEvalInvalidMethodInvocation.withArguments(
+        method: op,
+        receiver: display(receiver),
+      ),
+    );
+  }
+
+  /// Reads the property [name] of [receiver] (a getter or a field).
+  Constant getProperty(
+    Expression node,
+    String name,
+    Constant receiver,
+    Member? interfaceTarget,
+  ) {
+    receiver = normalize(receiver);
+    Constant? result;
+    if (receiver is IntConstant || receiver is DoubleConstant) {
+      result = numGet(name, receiver);
+    } else if (receiver is StringConstant) {
+      result = stringGet(name, receiver.value);
+    } else if (receiver is ListConstant) {
+      result = iterableGet(node, name, receiver.typeArgument, receiver.entries);
+      if (result == null && name == 'reversed') {
+        result = newIterable(
+          receiver.typeArgument,
+          receiver.entries.reversed.toList(),
+        );
+      }
+    } else if (receiver is _RayaMap || receiver is MapConstant) {
+      result = mapGet(name, receiver);
+    } else if (receiver is _RayaSet) {
+      result = iterableGet(
+        node,
+        name,
+        receiver.elementType,
+        receiver.set.toList(),
+      );
+    } else if (receiver is SetConstant) {
+      result = iterableGet(node, name, receiver.typeArgument, receiver.entries);
+    } else if (receiver is _RayaIterable) {
+      result = iterableGet(
+        node,
+        name,
+        receiver.elementType,
+        receiver.elements,
+      );
+    } else if (receiver is _RayaHost) {
+      result = hostGet(name, receiver);
+    } else if (receiver is InstanceConstant) {
+      if (interfaceTarget is Field) {
+        Constant? value = receiver.fieldValues[interfaceTarget.fieldReference];
+        if (value != null) return value;
+      }
+      for (MapEntry<Reference, Constant> entry
+          in receiver.fieldValues.entries) {
+        if (entry.key.asField.name.text == name) return entry.value;
+      }
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstFunctionCallNotAllowed.withArguments(
+          name: '${receiver.classNode.name}.$name',
+        ),
+      );
+    } else if (receiver is NullConstant) {
+      return ev.createEvaluationErrorConstant(node, diag.constEvalNullValue);
+    }
+    if (result != null) return result;
+    if (name == 'hashCode' || name == 'runtimeType') {
+      return notSupported(node, name);
+    }
+    return ev.createEvaluationErrorConstant(
+      node,
+      diag.constEvalInvalidPropertyGet.withArguments(
+        property: name,
+        receiver: display(receiver),
+      ),
+    );
+  }
+
+  /// Sets the property [name] of [receiver]: a list's `length`, `first` or
+  /// `last`.
+  Constant setProperty(
+    Expression node,
+    String name,
+    Constant receiver,
+    Constant value,
+  ) {
+    receiver = normalize(receiver);
+    if (receiver is ListConstant) {
+      bool mutable = receiver is MutableListConstant;
+      List<Constant> write = mutable ? receiver.entries : const <Constant>[];
+      DartType elementType = receiver.typeArgument;
+      switch (name) {
+        case 'length':
+          return hostOp(node, () {
+            int length = _intArg([value], 0, node);
+            if (mutable && length > write.length) {
+              _checkStore(ev.nullConstant, elementType, node);
+              // Grows only a growable list; a fixed one throws.
+              write.addAll(
+                new List<Constant>.filled(
+                  length - write.length,
+                  ev.nullConstant,
+                ),
+              );
+            } else {
+              write.length = length;
+            }
+            return value;
+          });
+        case 'first':
+        case 'last':
+          return hostOp(node, () {
+            if (mutable) _checkStore(value, elementType, node);
+            if (name == 'first') {
+              write.first = value;
+            } else {
+              write.last = value;
+            }
+            return value;
+          });
+      }
+    }
+    return ev.createEvaluationErrorConstant(
+      node,
+      diag.constEvalError.withArguments(message: "Can't set '$name'."),
+    );
+  }
+
+  Constant? numInvoke(
+    Expression node,
+    String op,
+    Constant receiver,
+    List<Constant> positional,
+  ) {
+    if (positional.length <= 1 && _rayaOperators.contains(op)) {
+      return ev._handleInvocation(
+        node,
+        new Name(op),
+        receiver,
+        positional,
+        arguments: _RayaConstEvaluator._noArguments,
+      );
+    }
+    num v = asNum(receiver)!;
+    bool isInt = ev.intFolder.isInt(receiver);
+    return switch (op) {
+      'abs' => numResult(v.abs()),
+      'ceil' => hostOp(node, () => numResult(v.ceil())),
+      'floor' => hostOp(node, () => numResult(v.floor())),
+      'round' => hostOp(node, () => numResult(v.round())),
+      'truncate' => hostOp(node, () => numResult(v.truncate())),
+      'ceilToDouble' => new DoubleConstant(v.ceilToDouble()),
+      'floorToDouble' => new DoubleConstant(v.floorToDouble()),
+      'roundToDouble' => new DoubleConstant(v.roundToDouble()),
+      'truncateToDouble' => new DoubleConstant(v.truncateToDouble()),
+      'toInt' => hostOp(node, () => numResult(v.toInt())),
+      'toDouble' => new DoubleConstant(v.toDouble()),
+      'toString' => _string(numToString(receiver)),
+      'toStringAsFixed' => hostOp(
+        node,
+        () => _string(v.toStringAsFixed(_intArg(positional, 0, node))),
+      ),
+      'toStringAsExponential' => hostOp(
+        node,
+        () => _string(v.toStringAsExponential(_optionalInt(positional, 0))),
+      ),
+      'toStringAsPrecision' => hostOp(
+        node,
+        () => _string(v.toStringAsPrecision(_intArg(positional, 0, node))),
+      ),
+      'compareTo' => hostOp(
+        node,
+        () => _int(v.compareTo(_numArg(positional, 0, node))),
+      ),
+      'clamp' => hostOp(
+        node,
+        () => numResult(
+          v.clamp(_numArg(positional, 0, node), _numArg(positional, 1, node)),
+        ),
+      ),
+      'remainder' => hostOp(
+        node,
+        () => numResult(v.remainder(_numArg(positional, 0, node))),
+      ),
+      'toRadixString' when isInt => hostOp(
+        node,
+        () => _string(v.toInt().toRadixString(_intArg(positional, 0, node))),
+      ),
+      'gcd' when isInt => hostOp(
+        node,
+        () => _int(v.toInt().gcd(_intArg(positional, 0, node))),
+      ),
+      'modPow' when isInt => hostOp(
+        node,
+        () => _int(
+          v.toInt().modPow(
+            _intArg(positional, 0, node),
+            _intArg(positional, 1, node),
+          ),
+        ),
+      ),
+      'modInverse' when isInt => hostOp(
+        node,
+        () => _int(v.toInt().modInverse(_intArg(positional, 0, node))),
+      ),
+      'toUnsigned' when isInt => hostOp(
+        node,
+        () => _int(v.toInt().toUnsigned(_intArg(positional, 0, node))),
+      ),
+      'toSigned' when isInt => hostOp(
+        node,
+        () => _int(v.toInt().toSigned(_intArg(positional, 0, node))),
+      ),
+      _ => null,
+    };
+  }
+
+  Constant? numGet(String name, Constant receiver) {
+    num v = asNum(receiver)!;
+    bool isInt = ev.intFolder.isInt(receiver);
+    return switch (name) {
+      'isNaN' => _bool(v.isNaN),
+      'isInfinite' => _bool(v.isInfinite),
+      'isFinite' => _bool(v.isFinite),
+      'isNegative' => _bool(v.isNegative),
+      'sign' => numResult(v.sign),
+      'isEven' when isInt => _bool(v.toInt().isEven),
+      'isOdd' when isInt => _bool(v.toInt().isOdd),
+      'bitLength' when isInt => _int(v.toInt().bitLength),
+      _ => null,
+    };
+  }
+
+  Constant? stringInvoke(
+    Expression node,
+    String op,
+    String s,
+    List<Constant> positional,
+  ) {
+    switch (op) {
+      case '+':
+        String? other = positional.isEmpty ? null : asString(positional[0]);
+        if (other == null) return null;
+        return _string(s + other);
+      case '[]':
+        return hostOp(node, () => _string(s[_intArg(positional, 0, node)]));
+      case '*':
+        return hostOp(node, () => _string(s * _intArg(positional, 0, node)));
+      case 'codeUnitAt':
+        return hostOp(
+          node,
+          () => _int(s.codeUnitAt(_intArg(positional, 0, node))),
+        );
+      case 'substring':
+        return hostOp(
+          node,
+          () => _string(
+            s.substring(
+              _intArg(positional, 0, node),
+              _optionalInt(positional, 1),
+            ),
+          ),
+        );
+      case 'indexOf':
+        return hostOp(
+          node,
+          () => _int(
+            s.indexOf(
+              _stringArg(positional, 0, node),
+              _optionalInt(positional, 1) ?? 0,
+            ),
+          ),
+        );
+      case 'lastIndexOf':
+        return hostOp(
+          node,
+          () => _int(
+            s.lastIndexOf(
+              _stringArg(positional, 0, node),
+              _optionalInt(positional, 1),
+            ),
+          ),
+        );
+      case 'contains':
+        return hostOp(
+          node,
+          () => _bool(
+            s.contains(
+              _stringArg(positional, 0, node),
+              _optionalInt(positional, 1) ?? 0,
+            ),
+          ),
+        );
+      case 'startsWith':
+        return hostOp(
+          node,
+          () => _bool(
+            s.startsWith(
+              _stringArg(positional, 0, node),
+              _optionalInt(positional, 1) ?? 0,
+            ),
+          ),
+        );
+      case 'endsWith':
+        return hostOp(
+          node,
+          () => _bool(s.endsWith(_stringArg(positional, 0, node))),
+        );
+      case 'toUpperCase':
+        return _string(s.toUpperCase());
+      case 'toLowerCase':
+        return _string(s.toLowerCase());
+      case 'trim':
+        return _string(s.trim());
+      case 'trimLeft':
+        return _string(s.trimLeft());
+      case 'trimRight':
+        return _string(s.trimRight());
+      case 'padLeft':
+      case 'padRight':
+        return hostOp(node, () {
+          int width = _intArg(positional, 0, node);
+          String padding = positional.length > 1
+              ? _stringArg(positional, 1, node)
+              : ' ';
+          return _string(
+            op == 'padLeft'
+                ? s.padLeft(width, padding)
+                : s.padRight(width, padding),
+          );
+        });
+      case 'split':
+        return hostOp(
+          node,
+          () => newList(coreTypes.stringNonNullableRawType, [
+            for (String part in s.split(_stringArg(positional, 0, node)))
+              _string(part),
+          ]),
+        );
+      case 'replaceAll':
+        return hostOp(
+          node,
+          () => _string(
+            s.replaceAll(
+              _stringArg(positional, 0, node),
+              _stringArg(positional, 1, node),
+            ),
+          ),
+        );
+      case 'replaceFirst':
+        return hostOp(
+          node,
+          () => _string(
+            s.replaceFirst(
+              _stringArg(positional, 0, node),
+              _stringArg(positional, 1, node),
+              _optionalInt(positional, 2) ?? 0,
+            ),
+          ),
+        );
+      case 'replaceRange':
+        return hostOp(
+          node,
+          () => _string(
+            s.replaceRange(
+              _intArg(positional, 0, node),
+              _optionalInt(positional, 1),
+              _stringArg(positional, 2, node),
+            ),
+          ),
+        );
+      case 'compareTo':
+        return hostOp(
+          node,
+          () => _int(s.compareTo(_stringArg(positional, 0, node))),
+        );
+      case 'toString':
+        return _string(s);
+    }
+    return null;
+  }
+
+  Constant? stringGet(String name, String s) {
+    switch (name) {
+      case 'length':
+        return _int(s.length);
+      case 'isEmpty':
+        return _bool(s.isEmpty);
+      case 'isNotEmpty':
+        return _bool(s.isNotEmpty);
+      case 'codeUnits':
+        return ev.lowerListConstant(
+          new ListConstant(coreTypes.intNonNullableRawType, [
+            for (int unit in s.codeUnits) ev.canonicalize(_int(unit)),
+          ]),
+        );
+      case 'runes':
+        return newIterable(coreTypes.intNonNullableRawType, [
+          for (int rune in s.runes) _int(rune),
+        ]);
+    }
+    return null;
+  }
+
+  Constant? listInvoke(
+    Expression node,
+    String op,
+    ListConstant list,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    List<DartType> types,
+  ) {
+    List<Constant> read = list.entries;
+    bool mutable = list is MutableListConstant;
+    // Changing a constant list throws as at run time.
+    List<Constant> write = mutable ? read : const <Constant>[];
+    DartType elementType = list.typeArgument;
+    void check(Constant value) {
+      if (mutable) _checkStore(value, elementType, node);
+    }
+
+    switch (op) {
+      case '[]':
+        return hostOp(node, () => read[_intArg(positional, 0, node)]);
+      case '[]=':
+        return hostOp(node, () {
+          int index = _intArg(positional, 0, node);
+          check(positional[1]);
+          write[index] = positional[1];
+          return ev.nullConstant;
+        });
+      case 'add':
+        return hostOp(node, () {
+          check(positional[0]);
+          write.add(positional[0]);
+          return ev.nullConstant;
+        });
+      case 'addAll':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[0], node);
+          elements.forEach(check);
+          write.addAll(elements);
+          return ev.nullConstant;
+        });
+      case 'clear':
+        return hostOp(node, () {
+          write.clear();
+          return ev.nullConstant;
+        });
+      case 'contains':
+        return _bool(_indexOf(read, positional[0], 0) >= 0);
+      case 'fillRange':
+        return hostOp(node, () {
+          Constant fill = positional.length > 2
+              ? positional[2]
+              : ev.nullConstant;
+          check(fill);
+          write.fillRange(
+            _intArg(positional, 0, node),
+            _intArg(positional, 1, node),
+            fill,
+          );
+          return ev.nullConstant;
+        });
+      case 'getRange':
+        return hostOp(
+          node,
+          () => newIterable(
+            elementType,
+            read
+                .getRange(
+                  _intArg(positional, 0, node),
+                  _intArg(positional, 1, node),
+                )
+                .toList(),
+          ),
+        );
+      case 'indexOf':
+        return _int(
+          _indexOf(read, positional[0], _optionalInt(positional, 1) ?? 0),
+        );
+      case 'lastIndexOf':
+        int start = _optionalInt(positional, 1) ?? read.length - 1;
+        if (start >= read.length) start = read.length - 1;
+        for (int i = start; i >= 0; i--) {
+          if (_rayaKeyEquals(read[i], positional[0])) return _int(i);
+        }
+        return _int(-1);
+      case 'insert':
+        return hostOp(node, () {
+          int index = _intArg(positional, 0, node);
+          check(positional[1]);
+          write.insert(index, positional[1]);
+          return ev.nullConstant;
+        });
+      case 'insertAll':
+        return hostOp(node, () {
+          int index = _intArg(positional, 0, node);
+          List<Constant> elements = _elements(positional[1], node);
+          elements.forEach(check);
+          write.insertAll(index, elements);
+          return ev.nullConstant;
+        });
+      case 'remove':
+        return hostOp(node, () {
+          if (!mutable) write.remove(positional[0]);
+          int index = _indexOf(read, positional[0], 0);
+          if (index < 0) return _bool(false);
+          write.removeAt(index);
+          return _bool(true);
+        });
+      case 'removeAt':
+        return hostOp(node, () => write.removeAt(_intArg(positional, 0, node)));
+      case 'removeLast':
+        return hostOp(node, () => write.removeLast());
+      case 'removeRange':
+        return hostOp(node, () {
+          write.removeRange(
+            _intArg(positional, 0, node),
+            _intArg(positional, 1, node),
+          );
+          return ev.nullConstant;
+        });
+      case 'removeWhere':
+      case 'retainWhere':
+        return hostOp(node, () {
+          bool test(Constant element) =>
+              _callBool(positional[0], [element], node);
+          if (op == 'removeWhere') {
+            write.removeWhere(test);
+          } else {
+            write.retainWhere(test);
+          }
+          return ev.nullConstant;
+        });
+      case 'setAll':
+        return hostOp(node, () {
+          int index = _intArg(positional, 0, node);
+          List<Constant> elements = _elements(positional[1], node);
+          elements.forEach(check);
+          write.setAll(index, elements);
+          return ev.nullConstant;
+        });
+      case 'setRange':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[2], node);
+          elements.forEach(check);
+          write.setRange(
+            _intArg(positional, 0, node),
+            _intArg(positional, 1, node),
+            elements,
+            _optionalInt(positional, 3) ?? 0,
+          );
+          return ev.nullConstant;
+        });
+      case 'sort':
+        return hostOp(node, () {
+          Constant? compare =
+              positional.isNotEmpty && positional[0] is! NullConstant
+              ? positional[0]
+              : null;
+          write.sort((Constant a, Constant b) {
+            if (compare == null) return compareValues(a, b, node);
+            Constant result = _call(compare, [a, b], node);
+            int? order = asInt(result);
+            if (order == null) {
+              throw new _RayaAbortSignal(
+                typeError(node, result, coreTypes.intNonNullableRawType),
+              );
+            }
+            return order;
+          });
+          return ev.nullConstant;
+        });
+      case 'sublist':
+        return hostOp(
+          node,
+          () => newList(
+            elementType,
+            read.sublist(
+              _intArg(positional, 0, node),
+              _optionalInt(positional, 1),
+            ),
+          ),
+        );
+      case '+':
+        Constant other = positional.isEmpty
+            ? ev.nullConstant
+            : normalize(positional[0]);
+        if (other is! ListConstant) return null;
+        return newList(elementType, [...read, ...other.entries]);
+    }
+    return iterableInvoke(
+      node,
+      op,
+      elementType,
+      read,
+      positional,
+      named,
+      types,
+    );
+  }
+
+  int _indexOf(List<Constant> elements, Constant value, int start) {
+    for (int i = start < 0 ? 0 : start; i < elements.length; i++) {
+      if (_rayaKeyEquals(elements[i], value)) return i;
+    }
+    return -1;
+  }
+
+  Constant? iterableInvoke(
+    Expression node,
+    String op,
+    DartType elementType,
+    List<Constant> elements,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    List<DartType> types,
+  ) {
+    switch (op) {
+      case 'contains':
+        return _bool(_indexOf(elements, positional[0], 0) >= 0);
+      case 'any':
+        return hostOp(
+          node,
+          () => _bool(
+            elements.any((Constant e) => _callBool(positional[0], [e], node)),
+          ),
+        );
+      case 'every':
+        return hostOp(
+          node,
+          () => _bool(
+            elements.every((Constant e) => _callBool(positional[0], [e], node)),
+          ),
+        );
+      case 'fold':
+        return hostOp(node, () {
+          Constant value = positional[0];
+          for (Constant element in elements.toList()) {
+            value = _call(positional[1], [value, element], node);
+          }
+          return value;
+        });
+      case 'reduce':
+        return hostOp(node, () {
+          if (elements.isEmpty) throw new StateError('No element');
+          List<Constant> copy = elements.toList();
+          Constant value = copy[0];
+          for (int i = 1; i < copy.length; i++) {
+            value = _call(positional[0], [value, copy[i]], node);
+          }
+          return value;
+        });
+      case 'join':
+        return join(elements, positional, node);
+      case 'map':
+        return hostOp(
+          node,
+          () => newIterable(
+            types.isNotEmpty ? types[0] : const DynamicType(),
+            [
+              for (Constant element in elements.toList())
+                _call(positional[0], [element], node),
+            ],
+          ),
+        );
+      case 'where':
+        return hostOp(
+          node,
+          () => newIterable(elementType, [
+            for (Constant element in elements.toList())
+              if (_callBool(positional[0], [element], node)) element,
+          ]),
+        );
+      case 'expand':
+        return hostOp(node, () {
+          List<Constant> result = <Constant>[];
+          for (Constant element in elements.toList()) {
+            result.addAll(
+              _elements(_call(positional[0], [element], node), node),
+            );
+          }
+          return newIterable(
+            types.isNotEmpty ? types[0] : const DynamicType(),
+            result,
+          );
+        });
+      case 'toList':
+        Constant? growable = named['growable'];
+        return newList(
+          elementType,
+          elements,
+          growable: growable is BoolConstant ? growable.value : true,
+        );
+      case 'toSet':
+        return newSet(elementType)..set.addAll(elements);
+    }
+    return null;
+  }
+
+  Constant? iterableGet(
+    Expression node,
+    String name,
+    DartType elementType,
+    List<Constant> elements,
+  ) {
+    switch (name) {
+      case 'length':
+        return _int(elements.length);
+      case 'isEmpty':
+        return _bool(elements.isEmpty);
+      case 'isNotEmpty':
+        return _bool(elements.isNotEmpty);
+      case 'first':
+        return hostOp(node, () => elements.first);
+      case 'last':
+        return hostOp(node, () => elements.last);
+      case 'single':
+        return hostOp(node, () => elements.single);
+    }
+    return null;
+  }
+
+  Constant? mapInvoke(
+    Expression node,
+    String op,
+    Constant receiver,
+    List<Constant> positional,
+    Map<String, Constant> named,
+  ) {
+    _RayaMap? scratch = receiver is _RayaMap ? receiver : null;
+    LinkedHashMap<Constant, Constant> read =
+        scratch?.map ?? constMap(receiver as MapConstant);
+    // Changing a constant map throws as at run time.
+    Map<Constant, Constant> write =
+        scratch?.map ?? const <Constant, Constant>{};
+    void check(Constant key, Constant value) {
+      if (scratch != null) {
+        _checkStore(key, scratch.keyType, node);
+        _checkStore(value, scratch.valueType, node);
+      }
+    }
+
+    switch (op) {
+      case '[]':
+        return read[positional[0]] ?? ev.nullConstant;
+      case '[]=':
+        return hostOp(node, () {
+          check(positional[0], positional[1]);
+          write[positional[0]] = positional[1];
+          return ev.nullConstant;
+        });
+      case 'addAll':
+        return hostOp(node, () {
+          List<(Constant, Constant)>? entries = mapEntriesOf(positional[0]);
+          if (entries == null) {
+            throw new _RayaAbortSignal(notIterable(node, positional[0]));
+          }
+          LinkedHashMap<Constant, Constant> other = _rayaNewMap();
+          for ((Constant, Constant) entry in entries) {
+            check(entry.$1, entry.$2);
+            other[entry.$1] = entry.$2;
+          }
+          write.addAll(other);
+          return ev.nullConstant;
+        });
+      case 'addEntries':
+        return hostOp(node, () {
+          List<MapEntry<Constant, Constant>> entries = [
+            for (Constant element in _elements(positional[0], node))
+              if (_entryOf(element, node) case (Constant k, Constant v))
+                new MapEntry(k, v),
+          ];
+          for (MapEntry<Constant, Constant> entry in entries) {
+            check(entry.key, entry.value);
+          }
+          write.addEntries(entries);
+          return ev.nullConstant;
+        });
+      case 'clear':
+        return hostOp(node, () {
+          write.clear();
+          return ev.nullConstant;
+        });
+      case 'containsKey':
+        return _bool(read.containsKey(positional[0]));
+      case 'containsValue':
+        return _bool(
+          read.values.any((Constant v) => _rayaKeyEquals(v, positional[0])),
+        );
+      case 'putIfAbsent':
+        return hostOp(node, () {
+          Constant? existing = read[positional[0]];
+          if (existing != null) return existing;
+          if (scratch == null) {
+            write.putIfAbsent(positional[0], () => ev.nullConstant);
+          }
+          Constant value = _call(positional[1], const [], node);
+          check(positional[0], value);
+          write[positional[0]] = value;
+          return value;
+        });
+      case 'remove':
+        return hostOp(node, () => write.remove(positional[0]) ?? ev.nullConstant);
+      case 'removeWhere':
+        return hostOp(node, () {
+          write.removeWhere(
+            (Constant k, Constant v) => _callBool(positional[0], [k, v], node),
+          );
+          return ev.nullConstant;
+        });
+      case 'update':
+        return hostOp(node, () {
+          Constant key = positional[0];
+          Constant? existing = read[key];
+          Constant value;
+          if (existing != null) {
+            value = _call(positional[1], [existing], node);
+          } else {
+            Constant? ifAbsent = named['ifAbsent'];
+            if (ifAbsent == null || ifAbsent is NullConstant) {
+              throw new ArgumentError.value(
+                toHost(key),
+                'key',
+                'Key not in map.',
+              );
+            }
+            value = _call(ifAbsent, const [], node);
+          }
+          check(key, value);
+          write[key] = value;
+          return value;
+        });
+      case 'updateAll':
+        return hostOp(node, () {
+          write.updateAll((Constant k, Constant v) {
+            Constant value = _call(positional[0], [k, v], node);
+            check(k, value);
+            return value;
+          });
+          return ev.nullConstant;
+        });
+    }
+    return null;
+  }
+
+  Constant? mapGet(String name, Constant receiver) {
+    _RayaMap? scratch = receiver is _RayaMap ? receiver : null;
+    LinkedHashMap<Constant, Constant> read =
+        scratch?.map ?? constMap(receiver as MapConstant);
+    DartType keyType = scratch?.keyType ?? (receiver as MapConstant).keyType;
+    DartType valueType =
+        scratch?.valueType ?? (receiver as MapConstant).valueType;
+    switch (name) {
+      case 'length':
+        return _int(read.length);
+      case 'isEmpty':
+        return _bool(read.isEmpty);
+      case 'isNotEmpty':
+        return _bool(read.isNotEmpty);
+      case 'keys':
+        return newIterable(keyType, read.keys.toList());
+      case 'values':
+        return newIterable(valueType, read.values.toList());
+      case 'entries':
+        return newIterable(
+          new InterfaceType(_mapEntryClass, Nullability.nonNullable, [
+            keyType,
+            valueType,
+          ]),
+          [
+            for (MapEntry<Constant, Constant> entry in read.entries)
+              mapEntry(keyType, valueType, entry.key, entry.value),
+          ],
+        );
+    }
+    return null;
+  }
+
+  Constant? setInvoke(
+    Expression node,
+    String op,
+    Constant receiver,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    List<DartType> types,
+  ) {
+    _RayaSet? scratch = receiver is _RayaSet ? receiver : null;
+    LinkedHashSet<Constant> read =
+        scratch?.set ?? constSet(receiver as SetConstant);
+    // Changing a constant set throws as at run time.
+    Set<Constant> write = scratch?.set ?? const <Constant>{};
+    DartType elementType =
+        scratch?.elementType ?? (receiver as SetConstant).typeArgument;
+    void check(Constant value) {
+      if (scratch != null) _checkStore(value, elementType, node);
+    }
+
+    LinkedHashSet<Constant> other() =>
+        _rayaNewSet()..addAll(_elements(positional[0], node));
+
+    switch (op) {
+      case 'add':
+        return hostOp(node, () {
+          check(positional[0]);
+          return _bool(write.add(positional[0]));
+        });
+      case 'addAll':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[0], node);
+          elements.forEach(check);
+          write.addAll(elements);
+          return ev.nullConstant;
+        });
+      case 'clear':
+        return hostOp(node, () {
+          write.clear();
+          return ev.nullConstant;
+        });
+      case 'contains':
+        return _bool(read.contains(positional[0]));
+      case 'containsAll':
+        return hostOp(
+          node,
+          () => _bool(read.containsAll(_elements(positional[0], node))),
+        );
+      case 'difference':
+        return hostOp(node, () {
+          LinkedHashSet<Constant> others = other();
+          return newSet(elementType)
+            ..set.addAll(read.where((Constant e) => !others.contains(e)));
+        });
+      case 'intersection':
+        return hostOp(node, () {
+          LinkedHashSet<Constant> others = other();
+          return newSet(elementType)
+            ..set.addAll(read.where(others.contains));
+        });
+      case 'union':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[0], node);
+          return newSet(elementType)
+            ..set.addAll(read)
+            ..set.addAll(elements);
+        });
+      case 'lookup':
+        return read.lookup(positional[0]) ?? ev.nullConstant;
+      case 'remove':
+        return hostOp(node, () => _bool(write.remove(positional[0])));
+      case 'toSet':
+        return newSet(elementType)..set.addAll(read);
+    }
+    return iterableInvoke(
+      node,
+      op,
+      elementType,
+      read.toList(),
+      positional,
+      named,
+      types,
+    );
+  }
+
+  Constant? hostInvoke(
+    Expression node,
+    String op,
+    _RayaHost receiver,
+    List<Constant> positional,
+  ) {
+    Object value = receiver.value;
+    if (value is StringBuffer) {
+      switch (op) {
+        case 'write':
+        case 'writeln':
+          if (positional.isEmpty) {
+            value.writeln();
+            return ev.nullConstant;
+          }
+          Object text = interpolate(node, positional[0]);
+          if (text is AbortConstant) return text;
+          if (op == 'write') {
+            value.write(text);
+          } else {
+            value.writeln(text);
+          }
+          return ev.nullConstant;
+        case 'writeCharCode':
+          return hostOp(node, () {
+            value.writeCharCode(_intArg(positional, 0, node));
+            return ev.nullConstant;
+          });
+        case 'writeAll':
+          List<Constant>? elements = iterationList(positional[0]);
+          if (elements == null) return notIterable(node, positional[0]);
+          String separator = positional.length > 1
+              ? asString(positional[1]) ?? ''
+              : '';
+          List<String> texts = <String>[];
+          for (Constant element in elements) {
+            Object text = interpolate(node, element);
+            if (text is AbortConstant) return text;
+            texts.add(text as String);
+          }
+          value.writeAll(texts, separator);
+          return ev.nullConstant;
+        case 'clear':
+          value.clear();
+          return ev.nullConstant;
+      }
+    }
+    if (op == 'toString') return _string(value.toString());
+    return null;
+  }
+
+  Constant? hostGet(String name, _RayaHost receiver) {
+    Object value = receiver.value;
+    if (value is StringBuffer) {
+      switch (name) {
+        case 'length':
+          return _int(value.length);
+        case 'isEmpty':
+          return _bool(value.isEmpty);
+        case 'isNotEmpty':
+          return _bool(value.isNotEmpty);
+      }
+      return null;
+    }
+    dynamic d = value;
+    try {
+      Object? result = switch (name) {
+        'message' => d.message,
+        'name' => d.name,
+        'invalidValue' => d.invalidValue,
+        'start' => d.start,
+        'end' => d.end,
+        'source' => d.source,
+        'offset' => d.offset,
+        _ => receiver,
+      };
+      if (identical(result, receiver)) return null;
+      return fromHost(result);
+    } on NoSuchMethodError {
+      return null;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The compiler (D8): a function body becomes closures over a frame of slots.
+
+/// The variables of a function that each loop iteration has its own copy of
+/// while a closure can see them: declared in a loop and captured by a
+/// nested function. The compiler keeps them in cells (_RayaCell).
+class _RayaCaptureCheck extends RecursiveVisitor {
+  int _functionDepth = 0;
+  int _loopDepth = 0;
+  final Map<Variable, bool> _inLoop = new Map<Variable, bool>.identity();
+  final Set<Variable> _captured = new Set<Variable>.identity();
+
+  static Set<Variable> boxedVariables(FunctionNode function) {
+    _RayaCaptureCheck check = new _RayaCaptureCheck();
+    function.body?.accept(check);
+    return new Set<Variable>.identity()..addAll([
+      for (Variable variable in check._captured)
+        if (check._inLoop[variable] ?? false) variable,
+    ]);
+  }
+
+  void _declare(Variable variable) {
+    if (_functionDepth == 0) _inLoop[variable] = _loopDepth > 0;
+  }
+
+  void _use(Variable variable) {
+    if (_functionDepth > 0) _captured.add(variable);
+  }
+
+  @override
+  void visitFunctionNode(FunctionNode node) {
+    _functionDepth++;
+    super.visitFunctionNode(node);
+    _functionDepth--;
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    _declare(node.variable);
+    super.visitVariableDeclaration(node);
+  }
+
+  @override
+  void visitFunctionDeclaration(FunctionDeclaration node) {
+    _declare(node.variable);
+    super.visitFunctionDeclaration(node);
+  }
+
+  @override
+  void visitLet(Let node) {
+    _declare(node.variable);
+    super.visitLet(node);
+  }
+
+  @override
+  void visitCatch(Catch node) {
+    if (node.exception != null) _declare(node.exception!);
+    if (node.stackTrace != null) _declare(node.stackTrace!);
+    super.visitCatch(node);
+  }
+
+  @override
+  void visitForStatement(ForStatement node) {
+    _loopDepth++;
+    super.visitForStatement(node);
+    _loopDepth--;
+  }
+
+  @override
+  void visitForInStatement(ForInStatement node) {
+    _loopDepth++;
+    _declare(node.variable);
+    super.visitForInStatement(node);
+    _loopDepth--;
+  }
+
+  @override
+  void visitWhileStatement(WhileStatement node) {
+    _loopDepth++;
+    super.visitWhileStatement(node);
+    _loopDepth--;
+  }
+
+  @override
+  void visitDoStatement(DoStatement node) {
+    _loopDepth++;
+    super.visitDoStatement(node);
+    _loopDepth--;
+  }
+
+  @override
+  void visitVariableGet(VariableGet node) {
+    _use(node.variable);
+    super.visitVariableGet(node);
+  }
+
+  @override
+  void visitVariableSet(VariableSet node) {
+    _use(node.variable);
+    super.visitVariableSet(node);
+  }
+
+  @override
+  void visitLocalFunctionInvocation(LocalFunctionInvocation node) {
+    _use(node.variable);
+    super.visitLocalFunctionInvocation(node);
+  }
+}
+
+// Integer operators folded inline.
+const int _opAdd = 0;
+const int _opSub = 1;
+const int _opMul = 2;
+const int _opLt = 3;
+const int _opLe = 4;
+const int _opGt = 5;
+const int _opGe = 6;
+const int _opAnd = 7;
+const int _opOr = 8;
+const int _opXor = 9;
+const int _opShl = 10;
+const int _opShr = 11;
+const int _opUshr = 12;
+const int _opMod = 13;
+const int _opTruncDiv = 14;
+const int _opDiv = 15;
+
+const Map<String, int> _rayaIntOps = {
+  '+': _opAdd,
+  '-': _opSub,
+  '*': _opMul,
+  '<': _opLt,
+  '<=': _opLe,
+  '>': _opGt,
+  '>=': _opGe,
+  '&': _opAnd,
+  '|': _opOr,
+  '^': _opXor,
+  '<<': _opShl,
+  '>>': _opShr,
+  '>>>': _opUshr,
+  '%': _opMod,
+  '~/': _opTruncDiv,
+  '/': _opDiv,
+};
+
+class _RayaCompiler {
+  final _RayaConstEvaluator r;
+  final ConstantEvaluator ev;
+  final Map<Variable, int> layout = new Map<Variable, int>.identity();
+  final Map<SwitchCase, _RayaStmt> _cases =
+      new Map<SwitchCase, _RayaStmt>.identity();
+  int _size = 0;
+  Set<Variable> _boxed = const {};
+
+  /// Whether [variable] lives in a cell (see _RayaCaptureCheck).
+  bool _isBoxed(Variable variable) => _boxed.contains(variable);
+
+  /// A closure's environment: the frame, and the cells of the loop
+  /// variables it can see when there are any.
+  EvaluationEnvironment Function(_RayaFrame f) _closureEnv() {
+    if (_boxed.isEmpty) return (_RayaFrame f) => f;
+    List<Variable> variables = [..._boxed];
+    List<int> slotsOf = [for (Variable v in variables) _slot(v)];
+    return (_RayaFrame f) {
+      _RayaCellEnv env = new _RayaCellEnv(f);
+      for (int i = 0; i < variables.length; i++) {
+        Constant? cell = f.slots[slotsOf[i]];
+        if (cell is _RayaCell) env.cells[variables[i]] = cell;
+      }
+      return env;
+    };
+  }
+  late final StatementConstantEvaluator _generic =
+      new StatementConstantEvaluator(ev);
+
+  _RayaCompiler(this.r) : ev = r.ev;
+
+  int _slot(Variable variable) => layout[variable] ??= _size++;
+
+  _RayaCode? compile(FunctionNode function) {
+    Statement? body = function.body;
+    if (body == null) return null;
+    _boxed = _RayaCaptureCheck.boxedVariables(function);
+    List<int> positional = [
+      for (PositionalParameter parameter in function.positionalParameters)
+        _slot(parameter),
+    ];
+    List<int> named = [
+      for (NamedParameter parameter in function.namedParameters)
+        _slot(parameter),
+    ];
+    _RayaStmt code = _stmt(body);
+    return new _RayaCode(layout, _size, positional, named, code);
+  }
+
+  AbortConstant _notBool(Expression node, Constant value) {
+    if (value is AbortConstant) return value;
+    return r.typeError(node, value, ev.coreTypes.boolNonNullableRawType);
+  }
+
+  // Statements.
+
+  _RayaStmt _stmt(Statement node) {
+    if (node is Block) return _block(node.statements, node);
+    if (node is ExpressionStatement) return _expressionStatement(node);
+    if (node is VariableStatement) {
+      return _variable(node.declaration.variable, node);
+    }
+    if (node is IfStatement) return _if(node);
+    if (node is WhileStatement) return _while(node);
+    if (node is DoStatement) return _do(node);
+    if (node is ForStatement) return _for(node);
+    if (node is ForInStatement && !node.isAsync) return _forIn(node);
+    if (node is ReturnStatement) return _return(node);
+    if (node is LabeledStatement) return _labeled(node);
+    if (node is BreakStatement) return _break(node);
+    if (node is EmptyStatement) return _empty(node);
+    if (node is FunctionDeclaration) return _functionDeclaration(node);
+    if (node is SwitchStatement) return _switch(node);
+    if (node is ContinueSwitchStatement) return _continueSwitch(node);
+    if (node is TryCatch) return _tryCatch(node);
+    if (node is TryFinally) return _tryFinally(node);
+    if (node is AssertStatement) return _assert(node);
+    return _genericStmt(node);
+  }
+
+  _RayaStmt _genericStmt(Statement node) {
+    _RayaConstEvaluator r = this.r;
+    StatementConstantEvaluator generic = _generic;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      return node.accept(generic);
+    };
+  }
+
+  _RayaStmt _block(List<Statement> statements, TreeNode node) {
+    List<_RayaStmt> code = [for (Statement s in statements) _stmt(s)];
+    _RayaConstEvaluator r = this.r;
+    int n = code.length;
+    if (n == 1) return code[0];
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      for (int i = 0; i < n; i++) {
+        ExecutionStatus status = code[i](f);
+        if (status is! ProceedStatus) return status;
+      }
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _expressionStatement(ExpressionStatement node) {
+    _RayaExpr e = _expr(node.expression);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant value = e(f);
+      if (value is AbortConstant) return new AbortStatus(value);
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _variable(Variable variable, TreeNode node) {
+    Expression? initializer = variable.initializer;
+    _RayaExpr? e = initializer == null ? null : _expr(initializer);
+    int slot = _slot(variable);
+    _RayaConstEvaluator r = this.r;
+    NullConstant nullConstant = ev.nullConstant;
+    bool boxed = _isBoxed(variable);
+    if (e == null) {
+      return (_RayaFrame f) {
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        f.slots[slot] = boxed ? new _RayaCell(nullConstant) : nullConstant;
+        return _proceed;
+      };
+    }
+    if (boxed) {
+      return (_RayaFrame f) {
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        // The cell exists before the initializer runs: a local function or
+        // closure in it can refer to the variable.
+        _RayaCell cell = new _RayaCell(nullConstant);
+        f.slots[slot] = cell;
+        Constant value = e(f);
+        if (value is AbortConstant) return new AbortStatus(value);
+        cell.value = value;
+        return _proceed;
+      };
+    }
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant value = e(f);
+      if (value is AbortConstant) return new AbortStatus(value);
+      f.slots[slot] = value;
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _if(IfStatement node) {
+    _RayaExpr condition = _expr(node.condition);
+    _RayaStmt then = _stmt(node.then);
+    _RayaStmt? otherwise = node.otherwise == null
+        ? null
+        : _stmt(node.otherwise!);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant c = condition(f);
+      if (c is BoolConstant) {
+        if (c.value) return then(f);
+        return otherwise == null ? _proceed : otherwise(f);
+      }
+      return new AbortStatus(_notBool(node.condition, c));
+    };
+  }
+
+  _RayaStmt _while(WhileStatement node) {
+    _RayaExpr condition = _expr(node.condition);
+    _RayaStmt body = _stmt(node.body);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      TreeNode? oldLoop = r.runningLoop;
+      r.runningLoop = node;
+      while (true) {
+        Constant c = condition(f);
+        if (c is! BoolConstant) {
+          r.runningLoop = oldLoop;
+          return new AbortStatus(_notBool(node.condition, c));
+        }
+        if (!c.value) break;
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        ExecutionStatus status = body(f);
+        if (status is! ProceedStatus) {
+          r.runningLoop = oldLoop;
+          return status;
+        }
+      }
+      r.runningLoop = oldLoop;
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _do(DoStatement node) {
+    _RayaExpr condition = _expr(node.condition);
+    _RayaStmt body = _stmt(node.body);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      TreeNode? oldLoop = r.runningLoop;
+      r.runningLoop = node;
+      while (true) {
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        ExecutionStatus status = body(f);
+        if (status is! ProceedStatus) {
+          r.runningLoop = oldLoop;
+          return status;
+        }
+        Constant c = condition(f);
+        if (c is! BoolConstant) {
+          r.runningLoop = oldLoop;
+          return new AbortStatus(_notBool(node.condition, c));
+        }
+        if (!c.value) break;
+      }
+      r.runningLoop = oldLoop;
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _for(ForStatement node) {
+    List<_RayaStmt> initializers = [
+      for (VariableDeclaration declaration in node.variables)
+        _variable(declaration.variable, declaration),
+    ];
+    _RayaExpr? condition = node.condition == null
+        ? null
+        : _expr(node.condition!);
+    List<_RayaExpr> updates = [for (Expression u in node.updates) _expr(u)];
+    _RayaStmt body = _stmt(node.body);
+    _RayaConstEvaluator r = this.r;
+    // Loop variables a closure captures: each iteration gets a new cell,
+    // holding the last value, before the updates run.
+    List<int> fresh = [
+      for (VariableDeclaration declaration in node.variables)
+        if (_isBoxed(declaration.variable)) _slot(declaration.variable),
+    ];
+    return (_RayaFrame f) {
+      for (_RayaStmt initializer in initializers) {
+        ExecutionStatus status = initializer(f);
+        if (status is! ProceedStatus) return status;
+      }
+      TreeNode? oldLoop = r.runningLoop;
+      r.runningLoop = node;
+      while (true) {
+        if (condition != null) {
+          Constant c = condition(f);
+          if (c is! BoolConstant) {
+            r.runningLoop = oldLoop;
+            return new AbortStatus(_notBool(node.condition!, c));
+          }
+          if (!c.value) break;
+        }
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        ExecutionStatus status = body(f);
+        if (status is! ProceedStatus) {
+          r.runningLoop = oldLoop;
+          return status;
+        }
+        for (int i = 0; i < fresh.length; i++) {
+          Constant? cell = f.slots[fresh[i]];
+          if (cell is _RayaCell) f.slots[fresh[i]] = new _RayaCell(cell.value);
+        }
+        for (int i = 0; i < updates.length; i++) {
+          Constant value = updates[i](f);
+          if (value is AbortConstant) {
+            r.runningLoop = oldLoop;
+            return new AbortStatus(value);
+          }
+        }
+      }
+      r.runningLoop = oldLoop;
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _forIn(ForInStatement node) {
+    _RayaExpr iterable = _expr(node.iterable);
+    int slot = _slot(node.variable);
+    bool boxed = _isBoxed(node.variable);
+    _RayaStmt body = _stmt(node.body);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant value = iterable(f);
+      if (value is AbortConstant) return new AbortStatus(value);
+      List<Constant>? elements = r.iterationList(value);
+      if (elements == null) {
+        return new AbortStatus(r.notIterable(node.iterable, value));
+      }
+      TreeNode? oldLoop = r.runningLoop;
+      r.runningLoop = node;
+      int length = elements.length;
+      for (int i = 0; i < elements.length; i++) {
+        if (elements.length != length) {
+          r.runningLoop = oldLoop;
+          return new AbortStatus(
+            r.throwHost(node, new ConcurrentModificationError(elements)),
+          );
+        }
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        f.slots[slot] = boxed ? new _RayaCell(elements[i]) : elements[i];
+        ExecutionStatus status = body(f);
+        if (status is! ProceedStatus) {
+          r.runningLoop = oldLoop;
+          return status;
+        }
+      }
+      r.runningLoop = oldLoop;
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _return(ReturnStatement node) {
+    _RayaConstEvaluator r = this.r;
+    Expression? expression = node.expression;
+    if (expression == null) {
+      return (_RayaFrame f) {
+        if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+        return new ReturnStatus(null);
+      };
+    }
+    _RayaExpr e = _expr(expression);
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant value = e(f);
+      if (value is AbortConstant) return new AbortStatus(value);
+      return new ReturnStatus(value);
+    };
+  }
+
+  _RayaStmt _labeled(LabeledStatement node) {
+    _RayaStmt body = _stmt(node.body);
+    return (_RayaFrame f) {
+      ExecutionStatus status = body(f);
+      if (status is BreakStatus && identical(status.target, node)) {
+        return _proceed;
+      }
+      return status;
+    };
+  }
+
+  _RayaStmt _break(BreakStatement node) {
+    BreakStatus status = new BreakStatus(node.target);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      return status;
+    };
+  }
+
+  _RayaStmt _empty(EmptyStatement node) {
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _functionDeclaration(FunctionDeclaration node) {
+    int slot = _slot(node.variable);
+    bool boxed = _isBoxed(node.variable);
+    FunctionNode function = node.function;
+    _RayaConstEvaluator r = this.r;
+    EvaluationEnvironment Function(_RayaFrame f) closureEnv = _closureEnv();
+    NullConstant nullConstant = ev.nullConstant;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      if (boxed) {
+        // The function can call itself: its cell comes first.
+        _RayaCell cell = new _RayaCell(nullConstant);
+        f.slots[slot] = cell;
+        cell.value = new FunctionValue(function, closureEnv(f));
+      } else {
+        f.slots[slot] = new FunctionValue(function, closureEnv(f));
+      }
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _switch(SwitchStatement node) {
+    _RayaExpr expression = _expr(node.expression);
+    List<SwitchCase> cases = node.cases;
+    List<List<_RayaExpr>> caseExpressions = [
+      for (SwitchCase c in cases) [for (Expression e in c.expressions) _expr(e)],
+    ];
+    List<_RayaStmt> bodies = <_RayaStmt>[];
+    for (SwitchCase c in cases) {
+      _RayaStmt body = _stmt(c.body);
+      _cases[c] = body;
+      bodies.add(body);
+    }
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      Constant value = expression(f);
+      if (value is AbortConstant) return new AbortStatus(value);
+      for (int i = 0; i < cases.length; i++) {
+        if (cases[i].isDefault) return bodies[i](f);
+        for (_RayaExpr e in caseExpressions[i]) {
+          Constant caseValue = e(f);
+          if (caseValue is AbortConstant) return new AbortStatus(caseValue);
+          if (value == caseValue) return bodies[i](f);
+        }
+      }
+      return _proceed;
+    };
+  }
+
+  _RayaStmt _continueSwitch(ContinueSwitchStatement node) {
+    Map<SwitchCase, _RayaStmt> cases = _cases;
+    SwitchCase target = node.target;
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      return cases[target]!(f);
+    };
+  }
+
+  _RayaStmt _tryCatch(TryCatch node) {
+    _RayaStmt body = _stmt(node.body);
+    List<Catch> catches = node.catches;
+    List<int?> exceptionSlots = [
+      for (Catch c in catches) c.exception == null ? null : _slot(c.exception!),
+    ];
+    List<int?> stackTraceSlots = [
+      for (Catch c in catches)
+        c.stackTrace == null ? null : _slot(c.stackTrace!),
+    ];
+    List<_RayaStmt> catchBodies = [for (Catch c in catches) _stmt(c.body)];
+    List<bool> exceptionBoxed = [
+      for (Catch c in catches) c.exception != null && _isBoxed(c.exception!),
+    ];
+    List<bool> stackTraceBoxed = [
+      for (Catch c in catches) c.stackTrace != null && _isBoxed(c.stackTrace!),
+    ];
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      ExecutionStatus status = body(f);
+      if (status is AbortStatus) {
+        AbortConstant error = status.error;
+        if (error is _AbortDueToThrowConstant) {
+          var (DartType type, Constant value) = r.caught(error.throwValue);
+          for (int i = 0; i < catches.length; i++) {
+            if (r.catches(type, catches[i].guard)) {
+              int? exceptionSlot = exceptionSlots[i];
+              if (exceptionSlot != null) {
+                f.slots[exceptionSlot] = exceptionBoxed[i]
+                    ? new _RayaCell(value)
+                    : value;
+              }
+              int? stackTraceSlot = stackTraceSlots[i];
+              if (stackTraceSlot != null) {
+                f.slots[stackTraceSlot] = stackTraceBoxed[i]
+                    ? new _RayaCell(r.stackTraceValue)
+                    : r.stackTraceValue;
+              }
+              return catchBodies[i](f);
+            }
+          }
+        }
+      }
+      return status;
+    };
+  }
+
+  _RayaStmt _tryFinally(TryFinally node) {
+    _RayaStmt body = _stmt(node.body);
+    _RayaStmt finalizer = _stmt(node.finalizer);
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      ExecutionStatus status = body(f);
+      ExecutionStatus finalStatus = finalizer(f);
+      if (finalStatus is! ProceedStatus) return finalStatus;
+      return status;
+    };
+  }
+
+  _RayaStmt _assert(AssertStatement node) {
+    _RayaConstEvaluator r = this.r;
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
+      AbortConstant? error = ev.checkAssert(node);
+      if (error != null) return new AbortStatus(error);
+      return _proceed;
+    };
+  }
+
+  // Expressions.
+
+  _RayaExpr _expr(Expression node) {
+    if (node is VariableGet) return _variableGet(node);
+    if (node is VariableSet) return _variableSet(node);
+    if (node is BasicLiteral) {
+      Constant value = node.accept(ev);
+      return (_RayaFrame f) => value;
+    }
+    if (node is ConstantExpression && node.constant is! UnevaluatedConstant) {
+      Constant value = ev.canonicalize(node.constant);
+      return (_RayaFrame f) => value;
+    }
+    if (node is InstanceInvocation) return _instanceInvocation(node);
+    if (node is InstanceGet) return _instanceGet(node);
+    if (node is EqualsCall) return _equalsCall(node);
+    if (node is EqualsNull) return _equalsNull(node);
+    if (node is Not) return _not(node);
+    if (node is LogicalExpression) return _logical(node);
+    if (node is ConditionalExpression) return _conditional(node);
+    if (node is StaticInvocation) return _staticInvocation(node);
+    if (node is LocalFunctionInvocation) return _localFunctionInvocation(node);
+    if (node is Let) return _let(node);
+    if (node is BlockExpression) return _blockExpression(node);
+    if (node is ListLiteral && !node.isConst) return _listLiteral(node);
+    if (node is StringConcatenation) return _stringConcatenation(node);
+    if (node is FunctionExpression) {
+      FunctionNode function = node.function;
+      EvaluationEnvironment Function(_RayaFrame f) closureEnv = _closureEnv();
+      return (_RayaFrame f) => new FunctionValue(function, closureEnv(f));
+    }
+    return _genericExpr(node);
+  }
+
+  _RayaExpr _genericExpr(Expression node) {
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) => ev._evaluateSubexpression(node);
+  }
+
+  /// The slot of [node] when it reads a local of this function.
+  int? _slotOf(Expression node) =>
+      node is VariableGet && !_isBoxed(node.variable)
+      ? layout[node.variable]
+      : null;
+
+  /// The value of [node] when it's an integer literal (or an int constant).
+  int? _intLiteralOf(Expression node) {
+    if (node is IntLiteral) return node.value;
+    if (node is ConstantExpression) {
+      Constant constant = node.constant;
+      if (constant is IntConstant) return constant.value;
+    }
+    return null;
+  }
+
+  AbortConstant _unset(VariableGet node) => ev.createEvaluationErrorConstant(
+    node,
+    diag.constEvalGetterNotFound.withArguments(
+      name: node.variable.cosmeticName ?? '',
+    ),
+  );
+
+  _RayaExpr _variableGet(VariableGet node) {
+    int? slot = layout[node.variable];
+    if (slot != null && _isBoxed(node.variable)) {
+      return (_RayaFrame f) {
+        Constant? value = f.slots[slot];
+        if (value is _RayaCell) return value.value;
+        return value ?? _unset(node);
+      };
+    }
+    if (slot != null) {
+      return (_RayaFrame f) => f.slots[slot] ?? _unset(node);
+    }
+    Variable variable = node.variable;
+    return (_RayaFrame f) => f.lookupVariable(variable) ?? _unset(node);
+  }
+
+  _RayaExpr _variableSet(VariableSet node) {
+    _RayaExpr e = _expr(node.value);
+    Variable variable = node.variable;
+    int? slot = layout[variable];
+    if (slot != null && _isBoxed(variable)) {
+      return (_RayaFrame f) {
+        Constant value = e(f);
+        if (value is AbortConstant) return value;
+        Constant? cell = f.slots[slot];
+        if (cell is _RayaCell) {
+          cell.value = value;
+        } else {
+          f.slots[slot] = new _RayaCell(value);
+        }
+        return value;
+      };
+    }
+    if (slot != null) {
+      return (_RayaFrame f) {
+        Constant value = e(f);
+        if (value is AbortConstant) return value;
+        f.slots[slot] = value;
+        return value;
+      };
+    }
+    return (_RayaFrame f) {
+      Constant value = e(f);
+      if (value is AbortConstant) return value;
+      return f.updateVariableValue(variable, value) ??
+          ev.createEvaluationErrorConstant(
+            node,
+            diag.constEvalError.withArguments(
+              message: 'Variable set of an unknown value.',
+            ),
+          );
+    };
+  }
+
+  /// [op] on two integers, or null when the general path should handle it
+  /// (an error, or web number semantics).
+  static Constant? _fold(int op, int a, int b, ConstantEvaluator ev) {
+    switch (op) {
+      case _opAdd:
+        return new IntConstant(a + b);
+      case _opSub:
+        return new IntConstant(a - b);
+      case _opMul:
+        return new IntConstant(a * b);
+      case _opLt:
+        return a < b ? ev.trueConstant : ev.falseConstant;
+      case _opLe:
+        return a <= b ? ev.trueConstant : ev.falseConstant;
+      case _opGt:
+        return a > b ? ev.trueConstant : ev.falseConstant;
+      case _opGe:
+        return a >= b ? ev.trueConstant : ev.falseConstant;
+      case _opAnd:
+        return new IntConstant(a & b);
+      case _opOr:
+        return new IntConstant(a | b);
+      case _opXor:
+        return new IntConstant(a ^ b);
+      case _opShl:
+        return b < 0 ? null : new IntConstant(a << b);
+      case _opShr:
+        return b < 0 ? null : new IntConstant(a >> b);
+      case _opUshr:
+        return b < 0 ? null : new IntConstant(a >>> b);
+      case _opMod:
+        return b == 0 ? null : new IntConstant(a % b);
+      case _opTruncDiv:
+        return b == 0 ? null : new IntConstant(a ~/ b);
+      case _opDiv:
+        return new DoubleConstant(a / b);
+    }
+    return null;
+  }
+
+  _RayaExpr _instanceInvocation(InstanceInvocation node) {
+    if (node.arguments.named.isNotEmpty || node.arguments.types.isNotEmpty) {
+      return _genericExpr(node);
+    }
+    _RayaExpr receiver = _expr(node.receiver);
+    List<_RayaExpr> arguments = [
+      for (Expression e in node.arguments.positional) _expr(e),
+    ];
+    String op = node.name.text;
+    _RayaConstEvaluator r = this.r;
+    ConstantEvaluator ev = this.ev;
+    bool vm = !ev.targetingJavaScript;
+    if (arguments.length == 1) {
+      _RayaExpr argument = arguments[0];
+      int? intOp = vm ? _rayaIntOps[op] : null;
+      if (intOp != null) {
+        // Superinstructions for the common shapes: a local and a local, a
+        // local and a literal, anything and a literal.
+        int? left = _slotOf(node.receiver);
+        int? right = _slotOf(node.arguments.positional[0]);
+        int? literal = _intLiteralOf(node.arguments.positional[0]);
+        if (left != null && right != null) {
+          int a = left;
+          int b = right;
+          return (_RayaFrame f) {
+            Constant x = f.slots[a] ?? _unset(node.receiver as VariableGet);
+            Constant y =
+                f.slots[b] ??
+                _unset(node.arguments.positional[0] as VariableGet);
+            if (x is IntConstant && y is IntConstant) {
+              Constant? result = _fold(intOp, x.value, y.value, ev);
+              if (result != null) return result;
+            }
+            if (x is AbortConstant) return x;
+            if (y is AbortConstant) return y;
+            return r.invoke(node, op, x, [y], const {}, const []);
+          };
+        }
+        if (left != null && literal != null) {
+          int a = left;
+          int c = literal;
+          Constant cConstant = ev.canonicalize(new IntConstant(c));
+          return (_RayaFrame f) {
+            Constant x = f.slots[a] ?? _unset(node.receiver as VariableGet);
+            if (x is IntConstant) {
+              Constant? result = _fold(intOp, x.value, c, ev);
+              if (result != null) return result;
+            }
+            if (x is AbortConstant) return x;
+            return r.invoke(node, op, x, [cConstant], const {}, const []);
+          };
+        }
+        if (literal != null) {
+          int c = literal;
+          Constant cConstant = ev.canonicalize(new IntConstant(c));
+          return (_RayaFrame f) {
+            Constant x = receiver(f);
+            if (x is IntConstant) {
+              Constant? result = _fold(intOp, x.value, c, ev);
+              if (result != null) return result;
+            }
+            if (x is AbortConstant) return x;
+            return r.invoke(node, op, x, [cConstant], const {}, const []);
+          };
+        }
+        return (_RayaFrame f) {
+          Constant a = receiver(f);
+          if (a is AbortConstant) return a;
+          Constant b = argument(f);
+          if (b is AbortConstant) return b;
+          if (a is IntConstant && b is IntConstant) {
+            Constant? result = _fold(intOp, a.value, b.value, ev);
+            if (result != null) return result;
+          }
+          return r.invoke(node, op, a, [b], const {}, const []);
+        };
+      }
+      if (op == '[]') {
+        return (_RayaFrame f) {
+          Constant a = receiver(f);
+          if (a is AbortConstant) return a;
+          Constant b = argument(f);
+          if (b is AbortConstant) return b;
+          if (a is ListConstant && b is IntConstant) {
+            List<Constant> entries = a.entries;
+            int index = b.value;
+            if (index >= 0 && index < entries.length) return entries[index];
+          }
+          return r.invoke(node, op, a, [b], const {}, const []);
+        };
+      }
+    }
+    if (arguments.length == 2 && op == '[]=') {
+      _RayaExpr index = arguments[0];
+      _RayaExpr value = arguments[1];
+      NullConstant nullConstant = ev.nullConstant;
+      return (_RayaFrame f) {
+        Constant a = receiver(f);
+        if (a is AbortConstant) return a;
+        Constant i = index(f);
+        if (i is AbortConstant) return i;
+        Constant v = value(f);
+        if (v is AbortConstant) return v;
+        if (a is MutableListConstant && i is IntConstant) {
+          List<Constant> entries = a.entries;
+          int at = i.value;
+          if (at >= 0 && at < entries.length && r._fits(v, a.typeArgument)) {
+            entries[at] = v;
+            return nullConstant;
+          }
+        }
+        return r.invoke(node, op, a, [i, v], const {}, const []);
+      };
+    }
+    int n = arguments.length;
+    return (_RayaFrame f) {
+      Constant a = receiver(f);
+      if (a is AbortConstant) return a;
+      List<Constant> values = new List<Constant>.filled(n, a);
+      for (int i = 0; i < n; i++) {
+        Constant value = arguments[i](f);
+        if (value is AbortConstant) return value;
+        values[i] = value;
+      }
+      return r.invoke(node, op, a, values, const {}, const []);
+    };
+  }
+
+  _RayaExpr _instanceGet(InstanceGet node) {
+    _RayaExpr receiver = _expr(node.receiver);
+    String name = node.name.text;
+    Member target = node.interfaceTarget;
+    _RayaConstEvaluator r = this.r;
+    if (name == 'length' && !ev.targetingJavaScript) {
+      return (_RayaFrame f) {
+        Constant a = receiver(f);
+        if (a is AbortConstant) return a;
+        if (a is ListConstant) return new IntConstant(a.entries.length);
+        return r.getProperty(node, name, a, target);
+      };
+    }
+    return (_RayaFrame f) {
+      Constant a = receiver(f);
+      if (a is AbortConstant) return a;
+      return r.getProperty(node, name, a, target);
+    };
+  }
+
+  _RayaExpr _equalsCall(EqualsCall node) {
+    _RayaExpr left = _expr(node.left);
+    _RayaExpr right = _expr(node.right);
+    _RayaConstEvaluator r = this.r;
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      Constant a = left(f);
+      if (a is AbortConstant) return a;
+      Constant b = right(f);
+      if (b is AbortConstant) return b;
+      if (a is IntConstant && b is IntConstant) {
+        return a.value == b.value ? ev.trueConstant : ev.falseConstant;
+      }
+      return r.equals(node, a, b);
+    };
+  }
+
+  _RayaExpr _equalsNull(EqualsNull node) {
+    _RayaExpr e = _expr(node.expression);
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      Constant value = e(f);
+      if (value is AbortConstant) return value;
+      return value is NullConstant ? ev.trueConstant : ev.falseConstant;
+    };
+  }
+
+  _RayaExpr _not(Not node) {
+    _RayaExpr e = _expr(node.operand);
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      Constant value = e(f);
+      if (value is BoolConstant) {
+        return value.value ? ev.falseConstant : ev.trueConstant;
+      }
+      return _notBool(node.operand, value);
+    };
+  }
+
+  _RayaExpr _logical(LogicalExpression node) {
+    _RayaExpr left = _expr(node.left);
+    _RayaExpr right = _expr(node.right);
+    bool isAnd = node.operatorEnum == LogicalExpressionOperator.AND;
+    return (_RayaFrame f) {
+      Constant a = left(f);
+      if (a is! BoolConstant) return _notBool(node.left, a);
+      if (isAnd ? !a.value : a.value) return a;
+      Constant b = right(f);
+      if (b is! BoolConstant) return _notBool(node.right, b);
+      return b;
+    };
+  }
+
+  _RayaExpr _conditional(ConditionalExpression node) {
+    _RayaExpr condition = _expr(node.condition);
+    _RayaExpr then = _expr(node.then);
+    _RayaExpr otherwise = _expr(node.otherwise);
+    return (_RayaFrame f) {
+      Constant c = condition(f);
+      if (c is BoolConstant) return c.value ? then(f) : otherwise(f);
+      return _notBool(node.condition, c);
+    };
+  }
+
+  /// Evaluates a call's type arguments in the frame (they can mention the
+  /// function's type parameters).
+  List<DartType>? Function(_RayaFrame f) _types(
+    TreeNode node,
+    List<DartType> types,
+  ) {
+    if (types.isEmpty) return (_RayaFrame f) => const <DartType>[];
+    if (types.every(isInstantiated)) {
+      List<DartType> converted = this.ev.convertTypes(types);
+      return (_RayaFrame f) => converted;
+    }
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      List<DartType>? result = ev._evaluateDartTypes(node, types);
+      return result == null ? null : ev.convertTypes(result);
+    };
+  }
+
+  AbortConstant _typeError() {
+    AbortConstant error = ev._gotError!;
+    ev._gotError = null;
+    return error;
+  }
+
+  _RayaExpr _staticInvocation(StaticInvocation node) {
+    Procedure target = node.target;
+    int kind = this.r.kindOf(target);
+    if (kind != _RayaConstEvaluator._kConst &&
+        kind != _RayaConstEvaluator._kTearOffLowering &&
+        kind != _RayaConstEvaluator._kAllowed) {
+      return _genericExpr(node);
+    }
+    List<_RayaExpr> positional = [
+      for (Expression e in node.arguments.positional) _expr(e),
+    ];
+    List<String> names = [
+      for (NamedExpression e in node.arguments.named) e.name,
+    ];
+    List<_RayaExpr> named = [
+      for (NamedExpression e in node.arguments.named) _expr(e.value),
+    ];
+    List<DartType>? Function(_RayaFrame f) types = _types(
+      node,
+      node.arguments.types,
+    );
+    _RayaConstEvaluator r = this.r;
+    ConstantEvaluator ev = this.ev;
+    bool isNative = kind == _RayaConstEvaluator._kAllowed;
+    FunctionNode function = target.function;
+    return (_RayaFrame f) {
+      List<DartType>? typeArguments = types(f);
+      if (typeArguments == null) return _typeError();
+      List<Constant> values = <Constant>[];
+      for (int i = 0; i < positional.length; i++) {
+        Constant value = positional[i](f);
+        if (value is AbortConstant) return value;
+        values.add(value);
+      }
+      Map<String, Constant> namedValues = const <String, Constant>{};
+      if (named.isNotEmpty) {
+        namedValues = <String, Constant>{};
+        for (int i = 0; i < named.length; i++) {
+          Constant value = named[i](f);
+          if (value is AbortConstant) return value;
+          namedValues[names[i]] = value;
+        }
+      }
+      if (!isNative) {
+        return r.callFunction(
+          target,
+          function,
+          typeArguments,
+          values,
+          namedValues,
+          null,
+          node,
+        );
+      }
+      Constant? result = r.staticNative(
+        target,
+        typeArguments,
+        values,
+        namedValues,
+        node,
+      );
+      if (result != null) return result;
+      if (target.isFactory && target.isConst) {
+        return ev._evaluateSubexpression(node);
+      }
+      return r.notSupported(node, rayaDisplayName(target));
+    };
+  }
+
+  _RayaExpr _localFunctionInvocation(LocalFunctionInvocation node) {
+    if (node.arguments.named.isNotEmpty) return _genericExpr(node);
+    Variable variable = node.variable;
+    int? slot = _isBoxed(variable) ? null : layout[variable];
+    List<_RayaExpr> positional = [
+      for (Expression e in node.arguments.positional) _expr(e),
+    ];
+    List<DartType>? Function(_RayaFrame f) types = _types(
+      node,
+      node.arguments.types,
+    );
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      Constant? callee = slot != null
+          ? f.slots[slot]
+          : f.lookupVariable(variable);
+      if (callee == null) {
+        return ev.createEvaluationErrorConstant(
+          node,
+          diag.constEvalGetterNotFound.withArguments(
+            name: variable.cosmeticName ?? '',
+          ),
+        );
+      }
+      List<DartType>? typeArguments = types(f);
+      if (typeArguments == null) return _typeError();
+      List<Constant> values = <Constant>[];
+      for (int i = 0; i < positional.length; i++) {
+        Constant value = positional[i](f);
+        if (value is AbortConstant) return value;
+        values.add(value);
+      }
+      return r.callValue(callee, typeArguments, values, const {}, node);
+    };
+  }
+
+  _RayaExpr _let(Let node) {
+    _RayaExpr initializer = _expr(node.variable.initializer!);
+    int slot = _slot(node.variable);
+    bool boxed = _isBoxed(node.variable);
+    _RayaExpr body = _expr(node.body);
+    return (_RayaFrame f) {
+      Constant value = initializer(f);
+      if (value is AbortConstant) return value;
+      f.slots[slot] = boxed ? new _RayaCell(value) : value;
+      return body(f);
+    };
+  }
+
+  _RayaExpr _blockExpression(BlockExpression node) {
+    _RayaStmt body = _block(node.body.statements, node.body);
+    _RayaExpr value = _expr(node.value);
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      ExecutionStatus status = body(f);
+      if (status is AbortStatus) return status.error;
+      if (status is! ProceedStatus) {
+        return ev.createEvaluationErrorConstant(
+          node,
+          diag.constEvalError.withArguments(
+            message: 'A block expression completed abruptly.',
+          ),
+        );
+      }
+      return value(f);
+    };
+  }
+
+  _RayaExpr _listLiteral(ListLiteral node) {
+    List<_RayaExpr> elements = [for (Expression e in node.expressions) _expr(e)];
+    DartType typeArgument = node.typeArgument;
+    DartType? fixedType = isInstantiated(typeArgument)
+        ? this.ev.convertType(typeArgument)
+        : null;
+    ConstantEvaluator ev = this.ev;
+    return (_RayaFrame f) {
+      DartType? type = fixedType;
+      if (type == null) {
+        DartType? t = ev._evaluateDartType(node, typeArgument);
+        if (t == null) return _typeError();
+        type = ev.convertType(t);
+      }
+      List<Constant> values = <Constant>[];
+      for (int i = 0; i < elements.length; i++) {
+        Constant value = elements[i](f);
+        if (value is AbortConstant) return value;
+        values.add(value);
+      }
+      return new MutableListConstant(type, values);
+    };
+  }
+
+  _RayaExpr _stringConcatenation(StringConcatenation node) {
+    List<_RayaExpr> parts = [for (Expression e in node.expressions) _expr(e)];
+    List<Expression> expressions = node.expressions;
+    _RayaConstEvaluator r = this.r;
+    return (_RayaFrame f) {
+      StringBuffer sb = new StringBuffer();
+      for (int i = 0; i < parts.length; i++) {
+        Constant value = parts[i](f);
+        if (value is AbortConstant) return value;
+        if (value is StringConstant) {
+          sb.write(value.value);
+          continue;
+        }
+        Object text = r.interpolate(expressions[i], value);
+        if (text is AbortConstant) return text;
+        sb.write(text);
+      }
+      return new StringConstant(sb.toString());
+    };
+  }
+}

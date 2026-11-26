@@ -19,10 +19,14 @@
 library;
 
 import 'raya:io' as io;
+// Raya (SP-022): const functions (C2).
+import 'raya:collection' show LinkedHashMap, LinkedHashSet;
+import 'raya:math' as math;
 
 import 'package:_fe_analyzer_shared/src/exhaustiveness/exhaustive.ray';
 import 'package:_fe_analyzer_shared/src/exhaustiveness/space.ray';
 import 'package:_fe_analyzer_shared/src/exhaustiveness/static_type.ray';
+import 'package:_fe_analyzer_shared/src/raya/const_allowlist.ray'; // Raya (SP-022)
 import 'package:front_end/src/codes/diagnostic.ray' as diag;
 import 'package:front_end/src/kernel/external_effect.ray' show ExternalEffect;
 import 'package:kernel/ast.ray';
@@ -45,10 +49,13 @@ import '../type_inference/matching_expressions.ray';
 import 'constant_int_folder.ray';
 import 'exhaustiveness.ray';
 import 'external_ast_helper.ray' as extern;
+import 'raya_const_functions.ray' // Raya (SP-022)
+    show isRayaConstFunction, rayaConstFunctionBody, rayaDisplayName;
 import 'record_use.ray' as RecordUse;
 import 'static_weak_references.ray' show StaticWeakReferences;
 
 part 'constant_collection_builders.ray';
+part 'raya_const_evaluator.ray'; // Raya (SP-022)
 
 ConstantEvaluationData transformLibraries(
   Component component,
@@ -63,6 +70,9 @@ ConstantEvaluationData transformLibraries(
   required bool errorOnUnevaluatedConstant,
   required bool enableConstructorTearOff,
   ExhaustivenessDataForTesting? exhaustivenessDataForTesting,
+  // Raya (SP-022): const functions and their step budget (D1, D5).
+  bool enableRayaConstFunctions = false,
+  int rayaConstSteps = rayaDefaultConstSteps,
 }) {
   final ConstantsTransformer constantsTransformer = new ConstantsTransformer(
     target,
@@ -76,7 +86,10 @@ ConstantEvaluationData transformLibraries(
     typeEnvironment,
     errorReporter,
     exhaustivenessDataForTesting: exhaustivenessDataForTesting,
+    enableRayaConstFunctions: enableRayaConstFunctions,
+    rayaConstSteps: rayaConstSteps,
   );
+  constantsTransformer._rayaLibraries = libraries.toSet(); // Raya (SP-022)
   for (final Library library in libraries) {
     constantsTransformer.convertLibrary(library);
   }
@@ -100,6 +113,9 @@ void transformProcedure(
   required bool enableConstFunctions,
   required bool enableConstructorTearOff,
   required bool errorOnUnevaluatedConstant,
+  // Raya (SP-022): const functions and their step budget (D1, D5).
+  bool enableRayaConstFunctions = false,
+  int rayaConstSteps = rayaDefaultConstSteps,
 }) {
   final ConstantsTransformer constantsTransformer = new ConstantsTransformer(
     target,
@@ -112,7 +128,10 @@ void transformProcedure(
     component,
     typeEnvironment,
     errorReporter,
+    enableRayaConstFunctions: enableRayaConstFunctions,
+    rayaConstSteps: rayaConstSteps,
   );
+  constantsTransformer._rayaLibraries = {procedure.enclosingLibrary}; // Raya
   constantsTransformer.convertProcedure(procedure);
 }
 
@@ -146,6 +165,8 @@ class ConstantsTransformer extends RemovingTransformer {
     this.typeEnvironment,
     ErrorReporter errorReporter, {
     ExhaustivenessDataForTesting? exhaustivenessDataForTesting,
+    bool enableRayaConstFunctions = false, // Raya (SP-022)
+    int rayaConstSteps = rayaDefaultConstSteps, // Raya (SP-022)
   }) : this.backend = target.constantsBackend,
        this.isLateLocalLoweringEnabled = target.isLateLocalLoweringEnabled(
          hasInitializer: true,
@@ -162,8 +183,36 @@ class ConstantsTransformer extends RemovingTransformer {
          enableTripleShift: enableTripleShift,
          enableConstFunctions: enableConstFunctions,
          errorOnUnevaluatedConstant: errorOnUnevaluatedConstant,
+         enableRayaConstFunctions: enableRayaConstFunctions,
+         rayaConstSteps: rayaConstSteps,
        ),
-       _exhaustivenessDataForTesting = exhaustivenessDataForTesting {}
+       _exhaustivenessDataForTesting = exhaustivenessDataForTesting {
+    // Raya (SP-022): a const function's body is lowered (patterns) before
+    // the evaluator runs it.
+    constantEvaluator._raya?.ensureTransformed = _rayaEnsureTransformed;
+  }
+
+  // Raya (SP-022): the libraries being transformed, and the procedures
+  // already transformed (a const function can be transformed early, when a
+  // constant calls it before the transformer reaches it).
+  Set<Library>? _rayaLibraries;
+  final Set<Procedure> _rayaTransformed = new Set<Procedure>.identity();
+
+  void _rayaEnsureTransformed(Procedure procedure) {
+    if (_rayaTransformed.contains(procedure) ||
+        !(_rayaLibraries?.contains(procedure.enclosingLibrary) ?? false)) {
+      return;
+    }
+    CfeExhaustivenessCache? oldExhaustivenessCache = _exhaustivenessCache;
+    int oldMatchCacheIndex = _matchCacheIndex;
+    _exhaustivenessCache = new CfeExhaustivenessCache(
+      constantEvaluator,
+      procedure.enclosingLibrary,
+    );
+    constantEvaluator._raya!.suspended(() => visitProcedure(procedure, null));
+    _exhaustivenessCache = oldExhaustivenessCache;
+    _matchCacheIndex = oldMatchCacheIndex;
+  }
 
   /// Whether to preserve constant [Field]s. All use-sites will be rewritten.
   bool get keepFields => backend.keepFields;
@@ -310,6 +359,8 @@ class ConstantsTransformer extends RemovingTransformer {
 
   @override
   Procedure visitProcedure(Procedure node, TreeNode? removalSentinel) {
+    // Raya (SP-022): transformed once, possibly early.
+    if (!_rayaTransformed.add(node)) return node;
     _matchCacheIndex = 0;
     StaticTypeContext? oldStaticTypeContext = _staticTypeContext;
     _staticTypeContext = new StaticTypeContext(node, typeEnvironment);
@@ -2601,7 +2652,11 @@ class ConstantEvaluator
 
   final bool enableTripleShift;
   final bool enableAsserts;
-  final bool enableConstFunctions;
+  // Raya (SP-022): true while the upstream `const-functions` experiment is on,
+  // or while the evaluator runs the body of a Raya const function (C2).
+  bool enableConstFunctions;
+  final bool _upstreamConstFunctions;
+  final _RayaConstEvaluator? _raya;
   bool inExtensionTypeConstConstructor = false;
 
   final Map<Constant, Constant> canonicalizationCache;
@@ -2645,14 +2700,22 @@ class ConstantEvaluator
     this.typeEnvironment,
     this.errorReporter, {
     this.enableTripleShift = false,
-    this.enableConstFunctions = false,
+    bool enableConstFunctions = false,
     this.enableAsserts = true,
     this.errorOnUnevaluatedConstant = false,
+    bool enableRayaConstFunctions = false, // Raya (SP-022)
+    int rayaConstSteps = rayaDefaultConstSteps, // Raya (SP-022)
   }) : numberSemantics = backend.numberSemantics,
        coreTypes = typeEnvironment.coreTypes,
        canonicalizationCache = <Constant, Constant>{},
        nodeCache = <Node, Constant?>{},
-       env = new EvaluationEnvironment() {
+       env = new EvaluationEnvironment(),
+       enableConstFunctions = enableConstFunctions,
+       _upstreamConstFunctions = enableConstFunctions,
+       _raya = enableRayaConstFunctions
+           ? new _RayaConstEvaluator(rayaConstSteps)
+           : null {
+    _raya?.ev = this; // Raya (SP-022)
     if (_environmentDefines == null && !backend.supportsUnevaluatedConstants) {
       throw new ArgumentError(
         "No 'environmentDefines' passed to the constant evaluator but the "
@@ -2797,8 +2860,14 @@ class ConstantEvaluator
   Constant _evaluate(Expression node, {TreeNode? contextNode}) {
     seenUnevaluatedChild = false;
     lazyDepth = 0;
-    Constant result = _evaluateSubexpression(node);
+    // Raya (SP-022): each constant gets its own step budget (D5).
+    _raya?.startConstant(contextNode);
+    Constant result = _raya != null
+        ? _raya.guard(node, () => _evaluateSubexpression(node))
+        : _evaluateSubexpression(node);
     if (result is AbortConstant) {
+      // Raya (SP-022): the const call stack, innermost call first (D5).
+      List<LocatedMessage>? rayaFrames = result.rayaFrames;
       switch (result) {
         case _AbortDueToErrorConstant():
           final LocatedMessage locatedMessageActualError = createLocatedMessage(
@@ -2813,6 +2882,8 @@ class ConstantEvaluator
               // Coverage-ignore-block(suite): Not run.
               contextMessages.addAll(result.context!);
             }
+            // Raya (SP-022): the const call stack (D5).
+            if (rayaFrames != null) contextMessages.addAll(rayaFrames);
             if (contextNode != null && contextNode != result.node) {
               contextMessages.add(
                 createLocatedMessage(contextNode, diag.constEvalContext),
@@ -2827,7 +2898,10 @@ class ConstantEvaluator
               errorReporter.report(locatedMessage, contextMessages);
             }
           } else {
-            errorReporter.report(locatedMessageActualError);
+            errorReporter.report(
+              locatedMessageActualError,
+              rayaFrames, // Raya (SP-022)
+            );
           }
           return new UnevaluatedConstant(
             new InvalidExpression(result.message.problemMessage),
@@ -2835,7 +2909,12 @@ class ConstantEvaluator
         case _AbortDueToThrowConstant():
           final Object value = result.throwValue;
           Message? message;
-          if (value is Constant) {
+          if (value is _RayaHost) {
+            // Raya (SP-022): an exception made by a const function.
+            message = diag.constEvalUnhandledCoreException.withArguments(
+              exceptionText: value.value.toString(),
+            );
+          } else if (value is Constant) {
             message = diag.constEvalUnhandledException.withArguments(
               exception: value,
             );
@@ -2843,15 +2922,20 @@ class ConstantEvaluator
             message = diag.constEvalUnhandledCoreException.withArguments(
               exceptionText: value.toString(),
             );
+          } else {
+            // Raya (SP-022): a host exception (FormatException, ...).
+            message = diag.constEvalUnhandledCoreException.withArguments(
+              exceptionText: value.toString(),
+            );
           }
-          assert(message != null);
 
           final LocatedMessage locatedMessageActualError = createLocatedMessage(
             result.node,
-            message!,
+            message,
           );
           final List<LocatedMessage> contextMessages = <LocatedMessage>[
             locatedMessageActualError,
+            ...?rayaFrames,
           ];
           {
             final LocatedMessage locatedMessage = createLocatedMessage(
@@ -2950,7 +3034,8 @@ class ConstantEvaluator
         "feature is enabled.",
       );
     }
-    final Statement body = constructor.function.body!;
+    final Statement? body = constructor.function.body; // Raya (SP-022)
+    if (body == null) return null;
     StatementConstantEvaluator statementEvaluator =
         new StatementConstantEvaluator(this);
     ExecutionStatus status = body.accept(statementEvaluator);
@@ -3108,7 +3193,12 @@ class ConstantEvaluator
     bool wasUnevaluated = seenUnevaluatedChild;
     seenUnevaluatedChild = false;
     Constant result;
-    if (env.isEmpty) {
+    if (_raya != null && _raya.depth > 0) {
+      // Raya (SP-022): inside a const function, recursion is bounded by the
+      // step budget and the depth limit (D5), so no circularity cache.
+      result = node.accept(this);
+      if (result is AbortConstant) return result;
+    } else if (env.isEmpty) {
       // We only try to evaluate the same [node] *once* within an empty
       // environment.
       // For const functions, recompute getters instead of using the cached
@@ -3289,6 +3379,9 @@ class ConstantEvaluator
 
   @override
   Constant visitRecordLiteral(RecordLiteral node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitRecordLiteral(node); // Raya (SP-022)
+    }
     // A record literal is a compile-time constant expression if and only
     // if all its field expressions are compile-time constant expressions.
     //
@@ -3356,6 +3449,9 @@ class ConstantEvaluator
 
   @override
   Constant visitSetLiteral(SetLiteral node) {
+    if (!node.isConst && _raya != null && _raya.depth > 0) {
+      return _raya.setLiteral(node); // Raya (SP-022): a scratch set.
+    }
     if (!node.isConst) {
       return createExpressionErrorConstant(
         node,
@@ -3417,6 +3513,9 @@ class ConstantEvaluator
 
   @override
   Constant visitMapLiteral(MapLiteral node) {
+    if (!node.isConst && _raya != null && _raya.depth > 0) {
+      return _raya.mapLiteral(node); // Raya (SP-022): a scratch map.
+    }
     if (!node.isConst) {
       return createExpressionErrorConstant(
         node,
@@ -3509,6 +3608,9 @@ class ConstantEvaluator
 
   @override
   Constant visitConstructorInvocation(ConstructorInvocation node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.constructorInvocation(node); // Raya (SP-022)
+    }
     if (!node.isConst && !enableConstFunctions) {
       return createExpressionErrorConstant(
         node,
@@ -4042,6 +4144,9 @@ class ConstantEvaluator
 
   @override
   Constant visitInstanceInvocation(InstanceInvocation node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitInstanceInvocation(node); // Raya (SP-022)
+    }
     // We have no support for generic method invocation at the moment.
     if (node.arguments.types.isNotEmpty) {
       return createExpressionErrorConstant(
@@ -4104,6 +4209,9 @@ class ConstantEvaluator
 
   @override
   Constant visitFunctionInvocation(FunctionInvocation node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitFunctionInvocation(node); // Raya (SP-022)
+    }
     if (!enableConstFunctions) {
       return createExpressionErrorConstant(
         node,
@@ -4121,6 +4229,9 @@ class ConstantEvaluator
 
   @override
   Constant visitLocalFunctionInvocation(LocalFunctionInvocation node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitLocalFunctionInvocation(node); // Raya (SP-022)
+    }
     if (!enableConstFunctions) {
       return createExpressionErrorConstant(
         node,
@@ -4214,6 +4325,9 @@ class ConstantEvaluator
       );
     }
 
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.equals(node, left, right); // Raya (SP-022)
+    }
     return _handleEquals(node, left, right);
   }
 
@@ -4704,6 +4818,9 @@ class ConstantEvaluator
 
   @override
   Constant visitInstanceGet(InstanceGet node) {
+    if (_raya != null && _raya.depth > 0 && !isThisExpression(node.receiver)) {
+      return _raya.visitInstanceGet(node); // Raya (SP-022)
+    }
     if (isThisExpression(node.receiver)) {
       // Coverage-ignore: Probably unreachable unless trying to evaluate
       // non-const stuff as const.
@@ -4882,6 +4999,9 @@ class ConstantEvaluator
   Constant visitInstanceTearOff(InstanceTearOff node) {
     final Constant receiver = _evaluateSubexpression(node.receiver);
     if (receiver is AbortConstant) return receiver;
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.instanceTearOff(node, receiver); // Raya (SP-022)
+    }
     return createEvaluationErrorConstant(
       node,
       diag.constEvalInvalidPropertyGet.withArguments(
@@ -4992,6 +5112,11 @@ class ConstantEvaluator
   @override
   Constant visitStaticGet(StaticGet node) {
     final Member target = node.target;
+    if (_raya != null) {
+      // Raya (SP-022): a const getter.
+      Constant? result = _raya.staticGet(node);
+      if (result != null) return result;
+    }
     visitedLibraries.add(target.enclosingLibrary);
     if (target is Field && target.isConst) {
       return withNewEnvironment(
@@ -5021,6 +5146,9 @@ class ConstantEvaluator
 
   @override
   Constant visitStringConcatenation(StringConcatenation node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitStringConcatenation(node); // Raya (SP-022)
+    }
     final List<Object> concatenated = <Object>[new StringBuffer()];
     for (int i = 0; i < node.expressions.length; i++) {
       Constant constant = _evaluateSubexpression(node.expressions[i]);
@@ -5158,6 +5286,12 @@ class ConstantEvaluator
 
   @override
   Constant visitStaticInvocation(StaticInvocation node) {
+    if (_raya != null) {
+      // Raya (SP-022): a call to a const function, or (inside one) to the
+      // allowlist (D2, D4).
+      Constant? result = _raya.visitStaticInvocation(node);
+      if (result != null) return result;
+    }
     final Procedure target = node.target;
     final Arguments arguments = node.arguments;
     List<DartType>? types = _evaluateTypeArguments(node, arguments);
@@ -5378,7 +5512,19 @@ class ConstantEvaluator
         env.addVariableValue(parameter, value);
       }
 
-      final Constant result = executeBody(function.body!);
+      // Raya (SP-022): an external function has no body to run (this was a
+      // compiler crash for List.filled and List.generate).
+      final Statement? body = function.body;
+      if (body == null) {
+        TreeNode? parent = function.parent;
+        return createEvaluationErrorConstant(
+          function,
+          diag.rayaConstEvalNotSupported.withArguments(
+            name: parent is Member ? rayaDisplayName(parent) : '<function>',
+          ),
+        );
+      }
+      final Constant result = executeBody(body);
       if (result is NullConstant &&
           function.returnType.nullability == Nullability.nonNullable) {
         // Coverage-ignore-block(suite): Not run.
@@ -5803,10 +5949,12 @@ class ConstantEvaluator
   Constant ensureIsSubtype(Constant constant, DartType type, TreeNode node) {
     bool result = isSubtype(constant, type);
     if (!result) {
+      // Raya (SP-022): a scratch value or a closure is shown as its snapshot.
+      Constant shown = _raya?.display(constant) ?? constant;
       return createEvaluationErrorConstant(
         node,
         diag.constEvalInvalidType.withArguments(
-          constant: constant,
+          constant: shown,
           expectedType: type,
           actualType: constant.getType(staticTypeContext),
         ),
@@ -6047,8 +6195,12 @@ class ConstantEvaluator
       _notAConstantExpression(node);
 
   @override
-  Constant visitBlockExpression(BlockExpression node) =>
-      _notAConstantExpression(node);
+  Constant visitBlockExpression(BlockExpression node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitBlockExpression(node); // Raya (SP-022)
+    }
+    return _notAConstantExpression(node);
+  }
 
   @override
   Constant visitDynamicSet(DynamicSet node) => _notAConstantExpression(node);
@@ -6058,7 +6210,12 @@ class ConstantEvaluator
       _notAConstantExpression(node);
 
   @override
-  Constant visitInstanceSet(InstanceSet node) => _notAConstantExpression(node);
+  Constant visitInstanceSet(InstanceSet node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.visitInstanceSet(node); // Raya (SP-022)
+    }
+    return _notAConstantExpression(node);
+  }
 
   @override
   Constant visitLoadLibrary(LoadLibrary node) => _notAConstantExpression(node);
@@ -6145,7 +6302,20 @@ class StatementConstantEvaluator
         VariableVisitor<ExecutionStatus> {
   ConstantEvaluator exprEvaluator;
 
-  new(this.exprEvaluator);
+  /// Raya (SP-022): counts steps against the budget (D5); null unless Raya
+  /// const functions are on.
+  final _RayaConstEvaluator? _raya;
+
+  new(this.exprEvaluator) : _raya = exprEvaluator._raya;
+
+  /// Raya (SP-022): one step for [node]; an error when over the budget.
+  AbortStatus? _step(TreeNode node) {
+    final _RayaConstEvaluator? raya = _raya;
+    if (raya != null && ++raya.steps > raya.budget) {
+      return new AbortStatus(raya.overBudget(node));
+    }
+    return null;
+  }
 
   /// Evaluate the expression using the [ConstantEvaluator].
   Constant evaluate(Expression expr) => expr.accept(exprEvaluator);
@@ -6170,6 +6340,8 @@ class StatementConstantEvaluator
   ExecutionStatus visitBlock(Block node) {
     return exprEvaluator.withNewEnvironment(() {
       for (Statement statement in node.statements) {
+        final AbortStatus? overBudget = _step(statement); // Raya (SP-022)
+        if (overBudget != null) return overBudget;
         final ExecutionStatus status = statement.accept(this);
         if (status is! ProceedStatus) return status;
       }
@@ -6189,6 +6361,8 @@ class StatementConstantEvaluator
   ExecutionStatus visitDoStatement(DoStatement node) {
     Constant condition;
     do {
+      final AbortStatus? overBudget = _step(node); // Raya (SP-022)
+      if (overBudget != null) return overBudget;
       ExecutionStatus status = node.body.accept(this);
       if (status is! ProceedStatus) return status;
       condition = evaluate(node.condition);
@@ -6253,6 +6427,8 @@ class StatementConstantEvaluator
     while (node.condition == null || condition is BoolConstant) {
       if (condition is BoolConstant && !condition.value) break;
 
+      final AbortStatus? overBudget = _step(node); // Raya (SP-022)
+      if (overBudget != null) return overBudget;
       final ExecutionStatus status = node.body.accept(this);
       if (status is! ProceedStatus) return status;
 
@@ -6330,6 +6506,11 @@ class StatementConstantEvaluator
         final DartType defaultType =
             exprEvaluator.typeEnvironment.coreTypes.objectNonNullableRawType;
 
+        if (_raya != null && _raya.depth > 0) {
+          // Raya (SP-022): exceptions made by const functions and by the
+          // evaluator itself.
+          return _raya.genericCatch(node, tryStatus, this);
+        }
         DartType? throwType;
         if (throwValue is Constant) {
           throwType = throwValue.getType(exprEvaluator.staticTypeContext);
@@ -6407,6 +6588,8 @@ class StatementConstantEvaluator
   ExecutionStatus visitWhileStatement(WhileStatement node) {
     Constant condition = evaluate(node.condition);
     while (condition is BoolConstant && condition.value) {
+      final AbortStatus? overBudget = _step(node); // Raya (SP-022)
+      if (overBudget != null) return overBudget;
       final ExecutionStatus status = node.body.accept(this);
       if (status is! ProceedStatus) return status;
       condition = evaluate(node.condition);
@@ -6422,6 +6605,9 @@ class StatementConstantEvaluator
   @override
   // Coverage-ignore(suite): Not run.
   ExecutionStatus visitForInStatement(ForInStatement node) {
+    if (_raya != null && _raya.depth > 0) {
+      return _raya.genericForIn(node, this); // Raya (SP-022)
+    }
     return new AbortStatus(
       exprEvaluator.createEvaluationErrorConstant(
         node,
@@ -6770,9 +6956,18 @@ abstract class _EvaluatorConstant implements AuxiliaryConstant {
 class FunctionValue(
   final FunctionNode function,
   final EvaluationEnvironment? environment,
-) extends _EvaluatorConstant;
+) extends _EvaluatorConstant {
+  // Raya (SP-022): `is` checks and `as` casts on closures (this threw).
+  @override
+  DartType getType(StaticTypeContext context) =>
+      function.computeFunctionType(Nullability.nonNullable);
+}
 
-sealed class AbortConstant extends _EvaluatorConstant;
+sealed class AbortConstant extends _EvaluatorConstant {
+  /// Raya (SP-022): the const calls the error passed through on its way out,
+  /// innermost first (D5).
+  List<LocatedMessage>? rayaFrames;
+}
 
 class _AbortDueToErrorConstant(
   final TreeNode node,

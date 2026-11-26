@@ -2,6 +2,11 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+// Raya (SP-022): `--enable-experiment=...` (raya-const-functions runs const
+// functions), `--entry-only` (time only the entry library's constants, not
+// the platform's) and "Fastest:" (the best of the runs), for the D8 numbers
+// in docs/engine/const-functions.md.
+
 import 'raya:io' show File;
 import 'raya:typed_data' show Uint8List;
 
@@ -9,7 +14,11 @@ import 'package:_fe_analyzer_shared/src/messages/codes.ray';
 import 'package:compiler/src/kernel/dart2js_target.ray' show Dart2jsTarget;
 import 'package:dev_compiler/src/kernel/target.ray' show DevCompilerTarget;
 import 'package:front_end/src/api_prototype/compiler_options.ray'
-    show CompilerOptions, CfeDiagnosticMessage;
+    show
+        CompilerOptions,
+        CfeDiagnosticMessage,
+        parseExperimentalArguments,
+        parseExperimentalFlags;
 import 'package:front_end/src/base/compiler_context.ray' show CompilerContext;
 import 'package:front_end/src/base/incremental_compiler.ray'
     show IncrementalCompiler;
@@ -19,7 +28,8 @@ import 'package:front_end/src/base/processed_options.ray'
 import 'package:front_end/src/kernel/constant_evaluator.ray'
     as constants
     show transformLibraries, ErrorReporter;
-import 'package:front_end/src/kernel/kernel_target.ray';
+import 'package:front_end/src/api_prototype/experimental_flags.ray'
+    show GlobalFeatures;
 import 'package:front_end/src/kernel/utils.ray' show serializeComponent;
 import 'package:kernel/ast.ray';
 import 'package:kernel/binary/ast_from_binary.ray';
@@ -39,9 +49,30 @@ bool verbose = false;
 bool skipNonNullEnvironment = false;
 bool skipNullEnvironment = false;
 
-void benchmark(Component component, List<Library> libraries) {
+// Raya (SP-022): `--enable-experiment=a,b` turns experiments on (for
+// `raya-const-functions`), and `--entry-only` evaluates only the constants of
+// the libraries that aren't platform libraries, so the time is the time of
+// the input's constants. The fastest run is printed last.
+List<String> experiments = <String>[];
+bool entryOnly = false;
+int? fastestMs;
+
+void benchmark(
+  Target backendTarget,
+  Component component,
+  List<Library> libraries,
+) {
   if (tryWithNoEnvironment == null) throw "tryWithNoEnvironment not set";
-  KernelTarget target = incrementalCompiler.kernelTargetForTesting!;
+  // Raya (SP-022): the kernel target isn't available while it builds, so the
+  // backend target is passed in and the features come from the options.
+  GlobalFeatures globalFeatures =
+      incrementalCompiler.context.options.globalFeatures;
+  Set<Uri> entryLibraries = {
+    for (Library library in libraries)
+      if (!library.importUri.isScheme('raya') &&
+          !library.importUri.isScheme('dart'))
+        library.importUri,
+  };
 
   Uint8List serializedComponent = serializeComponent(component);
 
@@ -83,18 +114,24 @@ void benchmark(Component component, List<Library> libraries) {
         stopwatch.reset();
         constants.transformLibraries(
           component,
-          component.libraries,
-          target.backendTarget,
+          entryOnly
+              ? [
+                  for (Library library in component.libraries)
+                    if (entryLibraries.contains(library.importUri)) library,
+                ]
+              : component.libraries,
+          backendTarget,
           environmentDefines,
           environment,
           new SilentErrorReporter(),
           evaluateAnnotations: true,
-          enableTripleShift: target.globalFeatures.tripleShift.isEnabled,
-          enableConstFunctions: target.globalFeatures.constFunctions.isEnabled,
+          enableTripleShift: globalFeatures.tripleShift.isEnabled,
+          enableConstFunctions: globalFeatures.constFunctions.isEnabled,
           enableConstructorTearOff:
-              target.globalFeatures.constructorTearoffs.isEnabled,
+              globalFeatures.constructorTearoffs.isEnabled,
           errorOnUnevaluatedConstant:
               incrementalCompiler.context.options.errorOnUnevaluatedConstant,
+          enableRayaConstFunctions: globalFeatures.rayaConstFunctions.isEnabled,
         );
         print(
           "Transformed constants with $environmentDefinesDescription"
@@ -102,6 +139,9 @@ void benchmark(Component component, List<Library> libraries) {
         );
         sum += stopwatch.elapsedMilliseconds;
         iterations++;
+        if (fastestMs == null || stopwatch.elapsedMilliseconds < fastestMs!) {
+          fastestMs = stopwatch.elapsedMilliseconds;
+        }
       }
       if (verbose) {
         print(
@@ -154,6 +194,10 @@ Future<void> main(List<String> arguments) async {
         targetString = "dart2js";
       } else if (arg == "-v") {
         verbose = true;
+      } else if (arg.startsWith("--enable-experiment=")) {
+        experiments.add(arg.substring("--enable-experiment=".length));
+      } else if (arg == "--entry-only") {
+        entryOnly = true;
       } else if (arg == "--skip-null-environment") {
         skipNullEnvironment = true;
       } else if (arg == "--skip-non-null-environment") {
@@ -186,6 +230,7 @@ Future<void> main(List<String> arguments) async {
     setupCompilerContext(targetString, false, platformUri, mainUri),
   );
   await incrementalCompiler.computeDelta();
+  print("Fastest: $fastestMs ms");
 }
 
 CompilerContext setupCompilerContext(
@@ -221,6 +266,10 @@ CompilerContext setupCompilerContext(
       throw "Unknown target '$targetString'";
   }
   options.target = target;
+  options.explicitExperimentalFlags = parseExperimentalFlags(
+    parseExperimentalArguments(experiments),
+    onError: (String message) => throw message,
+  );
   options.sdkRoot = null;
   options.sdkSummary = platformUri;
   options.omitPlatform = false;
@@ -256,7 +305,7 @@ class HookInVmTarget extends VmTarget {
       logger: logger,
       changedStructureNotifier: changedStructureNotifier,
     );
-    benchmark(component, libraries);
+    benchmark(this, component, libraries);
   }
 }
 
@@ -280,7 +329,7 @@ class HookInDart2jsTarget extends Dart2jsTarget {
       logger: logger,
       changedStructureNotifier: changedStructureNotifier,
     );
-    benchmark(component, libraries);
+    benchmark(this, component, libraries);
   }
 }
 
@@ -304,7 +353,7 @@ class HookInDevCompilerTarget extends DevCompilerTarget {
       logger: logger,
       changedStructureNotifier: changedStructureNotifier,
     );
-    benchmark(component, libraries);
+    benchmark(this, component, libraries);
   }
 }
 
@@ -328,6 +377,6 @@ class HookInFlutterTarget extends FlutterTarget {
       logger: logger,
       changedStructureNotifier: changedStructureNotifier,
     );
-    benchmark(component, libraries);
+    benchmark(this, component, libraries);
   }
 }
