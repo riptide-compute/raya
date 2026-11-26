@@ -45,8 +45,14 @@ class GnWorkspace extends Workspace {
   }
 
   @override
-  UriResolver get packageUriResolver =>
-      PackageMapUriResolver(provider, packageMap);
+  UriResolver get packageUriResolver => PackageMapUriResolver(
+    provider,
+    packageMap,
+    // Raya (SP-026)
+    generatedPackages: packages.packages.where(
+      (p) => p.generatedFiles.isNotEmpty,
+    ),
+  );
 
   @override
   SourceFactory createSourceFactory(
