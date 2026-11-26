@@ -122,10 +122,74 @@ static double axpy(void) {
   return s;
 }
 
+// 6-10. Raya (SP-022): M = 4096-element arrays, REPS runs per call (the
+// asm barrier keeps every run). sum_f64 and dot_f32 are the Dart loops in
+// double (a reduction: clang -O2 keeps them scalar without -ffast-math);
+// f32fma_opt is float, like the Dart kernel under raya:simd-f32.
+#define M 4096
+#define REPS 256
+static float fa[M], fb[M], fc[M], fo[M];
+static double da[M];
+
+static double f32add(void) {
+  for (int r = 0; r < REPS; r++) {
+    __asm__ volatile("" ::: "memory");
+    for (int i = 0; i < M; i++) fo[i] = fa[i] + fb[i];
+  }
+  return (double)fo[0] + fo[M / 2] + fo[M - 1];
+}
+
+static double f32fma_opt(void) {
+  for (int r = 0; r < REPS; r++) {
+    __asm__ volatile("" ::: "memory");
+    for (int i = 0; i < M; i++) fo[i] = fa[i] * fb[i] + fc[i];
+  }
+  return (double)fo[0] + fo[M / 2] + fo[M - 1];
+}
+
+static double sum_f64(void) {
+  double total = 0;
+  for (int r = 0; r < REPS; r++) {
+    __asm__ volatile("" ::: "memory");
+    double s = 0;
+    for (int i = 0; i < M; i++) s += da[i];
+    total += s;
+  }
+  return total;
+}
+
+static double dot_f32(void) {
+  double total = 0;
+  for (int r = 0; r < REPS; r++) {
+    __asm__ volatile("" ::: "memory");
+    double s = 0;
+    for (int i = 0; i < M; i++) s += (double)fa[i] * (double)fb[i];
+    total += s;
+  }
+  return total;
+}
+
+static double max_f64(void) {
+  double total = 0;
+  for (int r = 0; r < REPS; r++) {
+    __asm__ volatile("" ::: "memory");
+    double m = -INFINITY;
+    for (int i = 0; i < M; i++) m = fmax(m, da[i]);
+    total += m;
+  }
+  return total;
+}
+
 int main(void) {
   for (int i = 0; i < N * 4; i++) {
     a[i] = rnd();
     b[i] = rnd();
+  }
+  for (int i = 0; i < M; i++) {
+    fa[i] = rnd();
+    fb[i] = rnd();
+    fc[i] = rnd();
+    da[i] = rnd();
   }
   for (int i = 0; i < N; i++) {
     r[i] = rnd();
@@ -139,6 +203,11 @@ int main(void) {
   bench("luma/scalar", N, luma);
   bench("pack/scalar", N, pack);
   bench("axpy/scalar", N, axpy);
+  bench("f32add/scalar", M * REPS, f32add);
+  bench("f32fma_opt/scalar", M * REPS, f32fma_opt);
+  bench("sum_f64/scalar", M * REPS, sum_f64);
+  bench("dot_f32/scalar", M * REPS, dot_f32);
+  bench("max_f64/scalar", M * REPS, max_f64);
 #if defined(__aarch64__)
   bench("dot4/neon", N, dot4_neon);
   bench("dot/neon", N * 4, dot_neon);
