@@ -22,8 +22,102 @@ class Holder {
 
 const int helper(int x) => x + 1;
 
-const int everything(int n, List<int> input) { var total = 0; final int start = 1; const int scale = 2; int? maybe; maybe ??= start; total += maybe * scale; total++; total--; if (n > limit) { total += 1; } else { total -= 1; } switch (n) { case 0: total += 0; case int k when k > 5: total += k; default: break; } total += switch (Color.red) { Color.red => 1, Color.green => 2, }; var (a, b) = (1, 2); total += a + b; outer: for (var i = 0; i < n; i++) { for (final v in input) { if (v < 0) continue outer; if (v > 100) break outer; total += v; } } var w = 0; while (w < 3) { w++; } do { w--; } while (w > 0); assert(n >= 0, 'n must not be negative'); try { if (n < 0) throw ArgumentError('negative'); } on ArgumentError catch (e) { total += e.toString().length; } finally { total += 0; } final String label = 'n=$n total=${total + 1}'; final record = (count: n, label: label); final list = <int>[ 1, if (n > 2) 2, for (var i = 0; i < 3; i++) i, ...input, ]; final map = <String, int>{'a': 1, if (n > 0) 'b': 2}; final set = <int>{1, 2, ...list}; Object o = list; if (o is List<int>) total += o.length; total += (o as List<int>).first; const int local(int x) => x * 2; int closure(int x) => x + 3; final f = (int x) => x - 1; const p = Point(1, 2); final q = Point(3, 4); total += helper(1) + local(2) + closure(3) + f(4) + p.x + q.y; final filled = List<int>.filled(4, 0); filled[0] = 1; final generated = List<int>.generate(3, (i) => i * i); final copied = Map<String, int>.of(map); final unique = Set<int>.of(set); final buffer = StringBuffer()..write('x'); final big = BigInt.from(2).pow(70); final bytes = Uint8List(4); bytes[0] = 255; total += filled.length + generated.last + copied.length + unique.length; total += buffer.length + big.bitLength + bytes[0]; total += math.sqrt(16).toInt() + math.min<int>(1, 2) + math.max<int>(3, 4); total += (math.pi * 100).floor(); total += list.fold(0, (acc, v) => acc + v) + label.length; total += record.count + Holder.base + Color.green.index; return total; }
+const int everything(int n, List<int> input) {
+  var total = 0;
+  final int start = 1;
+  const int scale = 2;
+  int? maybe;
+  maybe ??= start;
+  total += maybe * scale;
+  total++;
+  total--;
+  if (n > limit) {
+    total += 1;
+  } else {
+    total -= 1;
+  }
+  switch (n) {
+    case 0:
+      total += 0;
+    case int k when k > 5:
+      total += k;
+    default:
+      break;
+  }
+  total += switch (Color.red) {
+    Color.red => 1,
+    Color.green => 2,
+  };
+  var (a, b) = (1, 2);
+  total += a + b;
+  outer:
+  for (var i = 0; i < n; i++) {
+    for (final v in input) {
+      if (v < 0) continue outer;
+      if (v > 100) break outer;
+      total += v;
+    }
+  }
+  var w = 0;
+  while (w < 3) {
+    w++;
+  }
+  do {
+    w--;
+  } while (w > 0);
+  assert(n >= 0, 'n must not be negative');
+  try {
+    if (n < 0) throw ArgumentError('negative');
+  } on ArgumentError catch (e) {
+    total += e.toString().length;
+  } finally {
+    total += 0;
+  }
+  final String label = 'n=$n total=${total + 1}';
+  final record = (count: n, label: label);
+  final list = <int>[1, if (n > 2) 2, for (var i = 0; i < 3; i++) i, ...input];
+  final map = <String, int>{'a': 1, if (n > 0) 'b': 2};
+  final set = <int>{1, 2, ...list};
+  Object o = list;
+  if (o is List<int>) total += o.length;
+  total += (o as List<int>).first;
+  const int local(int x) => x * 2;
+  int closure(int x) => x + 3;
+  final f = (int x) => x - 1;
+  const p = Point(1, 2);
+  final q = Point(3, 4);
+  total += helper(1) + local(2) + closure(3) + f(4) + p.x + q.y;
+  final filled = List<int>.filled(4, 0);
+  filled[0] = 1;
+  final generated = List<int>.generate(3, (i) => i * i);
+  final copied = Map<String, int>.of(map);
+  final unique = Set<int>.of(set);
+  final buffer = StringBuffer()..write('x');
+  final big = BigInt.from(2).pow(70);
+  final bytes = Uint8List(4);
+  bytes[0] = 255;
+  total += filled.length + generated.last + copied.length + unique.length;
+  total += buffer.length + big.bitLength + bytes[0];
+  total += math.sqrt(16).toInt() + math.min<int>(1, 2) + math.max<int>(3, 4);
+  total += (math.pi * 100).floor();
+  total += list.fold(0, (acc, v) => acc + v) + label.length;
+  total += record.count + Holder.base + Color.green.index;
+  return total;
+}
 
-const int tearOffs() { final generated = List<int>.generate(3, helper); final h = helper; final make = Point.new; final origin = Point.origin; final spot = Spot.zero; final root = math.sqrt; return generated.last + h(1) + make(1, 2).x + origin().y + spot().x + root(4).toInt(); }
+const int tearOffs() {
+  final generated = List<int>.generate(3, helper);
+  final h = helper;
+  final make = Point.new;
+  final origin = Point.origin;
+  final spot = Spot.zero;
+  final root = math.sqrt;
+  return generated.last +
+      h(1) +
+      make(1, 2).x +
+      origin().y +
+      spot().x +
+      root(4).toInt();
+}
 
 void main() {}

@@ -1,10 +1,28 @@
 const int square(int x) => x * x;
 
-const List<int> squares(int n) { final out = List<int>.filled(n, 0); for (var i = 0; i < n; i++) { out[i] = square(i); } return out; }
+const List<int> squares(int n) {
+  final out = List<int>.filled(n, 0);
+  for (var i = 0; i < n; i++) {
+    out[i] = square(i);
+  }
+  return out;
+}
 
-const Map<String, Set<int>> groups(List<int> xs) { final m = <String, Set<int>>{}; for (final x in xs) { m.putIfAbsent(x.isEven ? 'even' : 'odd', () => <int>{}).add(x); } return m; }
+const Map<String, Set<int>> groups(List<int> xs) {
+  final m = <String, Set<int>>{};
+  for (final x in xs) {
+    m.putIfAbsent(x.isEven ? 'even' : 'odd', () => <int>{}).add(x);
+  }
+  return m;
+}
 
-const String label(int n) { final sb = StringBuffer(); for (final s in squares(n)) { sb.write('$s;'); } return sb.toString(); }
+const String label(int n) {
+  final sb = StringBuffer();
+  for (final s in squares(n)) {
+    sb.write('$s;');
+  }
+  return sb.toString();
+}
 
 const int a = square(12);
 
