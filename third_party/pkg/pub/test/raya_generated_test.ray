@@ -69,8 +69,13 @@ const _index = '''
 }
 ''';
 
+// Each test runs `pub get` several times; the library's @Timeout is not read
+// when the file is run directly (tool/raya_check_hook_sources.sh does).
+void _test(String name, Future<void> Function() body) =>
+    test(name, body, timeout: const Timeout.factor(6));
+
 void main() {
-  test('pub get writes rayaGenerated from the index', () async {
+  _test('pub get writes rayaGenerated from the index', () async {
     await _createApp();
     _writeIndex(_index);
     await pubGet();
@@ -97,7 +102,7 @@ void main() {
     expect(packages['foo']!['packageUri'], 'lib/');
   });
 
-  test('pub get keeps the field across gets and follows the index', () async {
+  _test('pub get keeps the field across gets and follows the index', () async {
     await _createApp();
     _writeIndex(_index);
     await pubGet();
@@ -112,7 +117,7 @@ void main() {
     expect(packages['bar']!['rayaGenerated'], isNotNull);
   });
 
-  test('without an index the package config is unchanged', () async {
+  _test('without an index the package config is unchanged', () async {
     await _createApp();
     await pubGet();
     final before = _config();
@@ -132,7 +137,7 @@ void main() {
     expect(_config(), before);
   });
 
-  test('a malformed index is ignored with a warning', () async {
+  _test('a malformed index is ignored with a warning', () async {
     await _createApp();
     await pubGet();
     final before = _config();

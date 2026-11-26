@@ -30,6 +30,7 @@ sdk="$out/dart-sdk"
 echo "== patch guards"
 tool/raya_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
 tool/raya_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
+tool/raya_check_hook_sources.sh "$sdk" > "$log_dir/guard-SP-026.log" 2>&1 || fail "SP-026 guard (see $log_dir/guard-SP-026.log)"
 while read -r id selector; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # Language selectors: dartk runs them; fasta and dart2analyzer check the
