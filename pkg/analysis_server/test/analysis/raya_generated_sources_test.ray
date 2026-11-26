@@ -1,0 +1,106 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): hook-generated sources. A build hook's generated library
+// lives in `.raya_tool/raya_generated/<package>/` beside the package config.
+// When the package is opened on its own (the config is in the workspace root
+// above it) that folder is outside the analysis root; the server watches it
+// anyway, so rewriting a generated library updates the diagnostics of the
+// files that use it, like any edit.
+
+import 'package:analysis_server/protocol/protocol.ray';
+import 'package:analysis_server/protocol/protocol_constants.ray';
+import 'package:analysis_server/protocol/protocol_generated.ray';
+import 'package:analyzer/file_system/file_system.ray';
+import 'package:analyzer_plugin/protocol/protocol_common.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../analysis_server_base.ray';
+
+void main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(RayaGeneratedSourcesTest);
+  });
+}
+
+@reflectiveTest
+class RayaGeneratedSourcesTest extends PubPackageAnalysisServerTest {
+  Map<File, List<AnalysisError>?> filesErrors = {};
+
+  late File generated;
+
+  @override
+  void createDefaultFiles() {
+    // The package config is in the workspace root (/home), not in the test
+    // package, as in a pub workspace.
+    writeTestPackagePubspecYamlFile('name: $testPackageName');
+    newFile('$workspaceRootPath/.raya_tool/package_config.json', '''
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "$testPackageName",
+      "rootUri": "../$testPackageName",
+      "packageUri": "lib/",
+      "rayaGenerated": {
+        "rootUri": "raya_generated/$testPackageName/",
+        "files": ["src/gen.g.ray"]
+      }
+    }
+  ]
+}
+''');
+    generated = newFile(
+      '$workspaceRootPath/.raya_tool/raya_generated/$testPackageName/src/gen.g.ray',
+      'int generated() => 1;\n',
+    );
+  }
+
+  @override
+  void processNotification(Notification notification) {
+    if (notification.event == analysisNotificationErrors) {
+      var decoded = AnalysisErrorsParams.fromNotification(
+        notification,
+        clientUriConverter: server.uriConverter,
+      );
+      filesErrors[getFile(decoded.file)] = decoded.errors;
+    }
+  }
+
+  Future<void> test_generatedFileChanged_outsideAnalysisRoot() async {
+    await _checkUpdates(included: testPackageRootPath);
+  }
+
+  Future<void> test_generatedFileChanged_insideAnalysisRoot() async {
+    await _checkUpdates(included: workspaceRootPath);
+  }
+
+  Future<void> _checkUpdates({required String included}) async {
+    newFile(testFilePath, '''
+import 'src/gen.g.ray';
+import 'package:test/src/gen.g.ray' as gen;
+
+int f() => generated() + gen.generated();
+''');
+    await setRoots(included: [included], excluded: []);
+    await waitForTasksFinished();
+    await pumpEventQueue();
+    expect(filesErrors[testFile], isEmpty);
+
+    // The sources pass rewrites the generated library.
+    modifyFile2(generated, 'int renamed() => 1;\n');
+    await waitForTasksFinished();
+    await pumpEventQueue(times: 5000);
+    expect(
+      filesErrors[testFile]?.map((e) => e.code),
+      ['undefined_function', 'undefined_function'],
+    );
+
+    // And back.
+    modifyFile2(generated, 'int generated() => 2;\n');
+    await waitForTasksFinished();
+    await pumpEventQueue(times: 5000);
+    expect(filesErrors[testFile], isEmpty);
+  }
+}
