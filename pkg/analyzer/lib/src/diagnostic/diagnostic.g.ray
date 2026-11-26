@@ -14284,6 +14284,24 @@ privateSetter = DiagnosticWithArguments(
 );
 
 /// Parameters:
+/// String kind: What kind of function was declared const.
+const DiagnosticWithArguments<
+  LocatableDiagnostic Function({required String kind})
+>
+rayaConstFunctionNotAllowed = DiagnosticWithArguments(
+  name: 'raya_const_function_not_allowed',
+  problemMessage: "{0} can't be 'const'.",
+  correctionMessage:
+      "Try removing the 'const' keyword. Only top-level functions and "
+      "getters, static methods and getters, and local functions can be "
+      "const.",
+  type: DiagnosticType.SYNTACTIC_ERROR,
+  uniqueName: 'raya_const_function_not_allowed',
+  withArguments: _withArgumentsRayaConstFunctionNotAllowed,
+  expectedTypes: [ExpectedType.string],
+);
+
+/// Parameters:
 /// String name: the name of the variable
 const DiagnosticWithArguments<
   LocatableDiagnostic Function({required String name})
@@ -21611,6 +21629,12 @@ LocatableDiagnostic _withArgumentsPrivateNamedParameterDuplicatePublicName({
 
 LocatableDiagnostic _withArgumentsPrivateSetter({required String name}) {
   return LocatableDiagnosticImpl(diag.privateSetter, [name]);
+}
+
+LocatableDiagnostic _withArgumentsRayaConstFunctionNotAllowed({
+  required String kind,
+}) {
+  return LocatableDiagnosticImpl(diag.rayaConstFunctionNotAllowed, [kind]);
 }
 
 LocatableDiagnostic _withArgumentsReadPotentiallyUnassignedFinal({

@@ -1,0 +1,15 @@
+const int square(int x) => x * x;
+
+int plain(int x) => x;
+
+class C {
+  static int plainStatic() => 1;
+}
+
+const int a = square(3);
+
+const int b = plain(3);
+
+const int c = C.plainStatic();
+
+void main() {}

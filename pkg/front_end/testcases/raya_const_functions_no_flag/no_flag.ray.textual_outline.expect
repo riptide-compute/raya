@@ -1,0 +1,14 @@
+const int square(int x) => x * x;
+
+const int get answer => 42;
+
+class C {
+  static const int twice(int x) => x + x;
+  static const int get one => 1;
+}
+
+int f() {}
+
+const int stillAVariable = 7;
+
+void main() {}

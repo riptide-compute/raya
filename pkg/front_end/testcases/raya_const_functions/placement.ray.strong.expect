@@ -1,0 +1,91 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+class C extends core::Object {
+  synthetic constructor •() → self::C
+    : super core::Object::•()
+    ;
+  @#C3
+  static method twice(core::int x) → core::int
+    return x.{core::num::+}(x){(core::num) → core::int};
+  @#C3
+  static get one() → core::int
+    return 1;
+}
+abstract class M extends core::Object /*isMixinDeclaration*/  {
+  @#C3
+  static method three() → core::int
+    return 3;
+}
+class E extends core::_Enum /*isEnum*/  {
+  enum-element static const field self::E a = #C6;
+  static const field core::List<self::E> values = #C7;
+  const synthetic constructor •(core::int #index, core::String #name) → self::E
+    : super core::_Enum::•(#index, #name)
+    ;
+  method core::_enumToString() → core::String
+    return "E.${this.{core::_Enum::_name}{core::String}}";
+  @#C3
+  static method four() → core::int
+    return 4;
+}
+extension Ext on core::int {
+  static method five = self::Ext|five;
+}
+extension type ET(core::int value) {
+  abstract extension-type-member representation-field get value() → core::int;
+  static method six = self::ET|six;
+  constructor • = self::ET|constructor#;
+  constructor tearoff • = self::ET|constructor#_#new#tearOff;
+}
+static const field core::int notAFunction = #C8;
+@#C3
+static method square(core::int x) → core::int
+  return x.{core::num::*}(x){(core::num) → core::int};
+@#C3
+static get answer() → core::int
+  return 42;
+@#C3
+static method sumTo(core::int n) → core::int {
+  function step(core::int a, core::int b) → core::int
+    return a.{core::num::+}(b){(core::num) → core::int};
+  core::int s = 0;
+  for (core::int i = 1; i.{core::num::<=}(n){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
+    s = step(s, i){(core::int, core::int) → core::int};
+  }
+  return s;
+}
+@#C3
+static extension-member method Ext|five() → core::int
+  return 5;
+static extension-type-member method ET|constructor#(initializing-formal core::int value) → self::ET% /* erasure=core::int, declared=! */ {
+  lowered final self::ET% /* erasure=core::int, declared=! */ #this = value;
+  return #this;
+}
+static extension-type-member synthetic method ET|constructor#_#new#tearOff(core::int value) → self::ET% /* erasure=core::int, declared=! */
+  return self::ET|constructor#(value);
+@#C3
+static extension-type-member method ET|six() → core::int
+  return 6;
+static method main() → void {
+  core::print(self::square(2).{core::num::+}(self::answer){(core::num) → core::int}.{core::num::+}(self::sumTo(3)){(core::num) → core::int}.{core::num::+}(self::C::twice(1)){(core::num) → core::int}.{core::num::+}(self::C::one){(core::num) → core::int}.{core::num::+}(self::M::three()){(core::num) → core::int}.{core::num::+}(self::E::four()){(core::num) → core::int}.{core::num::+}(self::Ext|five()){(core::num) → core::int}.{core::num::+}(self::ET|six()){(core::num) → core::int}.{core::num::+}(#C8){(core::num) → core::int});
+}
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+  #C4 = 0
+  #C5 = "a"
+  #C6 = self::E {index:#C4, _name:#C5}
+  #C7 = <self::E>[#C6]
+  #C8 = 7
+}
+
+
+Constructor coverage from constants:
+org-dartlang-testcase:///placement.ray:
+- E. (from org-dartlang-testcase:///placement.ray:30:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)

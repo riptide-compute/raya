@@ -1,0 +1,40 @@
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math' as math;
+
+class Mutable {
+  Mutable();
+}
+
+class Point {
+  const Point(this.x);
+  final int x;
+  int twice() => x * 2;
+}
+
+class Store {
+  static int count = 0;
+  static set total(int v) {}
+}
+
+const int asyncInside() { Future<int> f() async => await Future.value(1); Iterable<int> g() sync* { yield 1; } return 0; }
+
+const int dynamicCalls(dynamic d) { d.foo(); d.bar = 1; return d.length; }
+
+const int lateLocal() { late int x; x = 1; return x; }
+
+const int nonConstCalls(Point p) { final m = Mutable(); print(m); return plain(1) + p.twice() + math.sin(1.0).toInt(); }
+
+const int readsVariables() => counter + finalTopLevel + Store.count;
+
+const int runtimeValues(Object o) { final a = identityHashCode(o); final b = DateTime.now().millisecond; final c = math.Random().nextInt(10); final d = Stopwatch()..start(); final e = Platform.numberOfProcessors; final f = Isolate.current; return a + b + c + d.elapsedMicroseconds + e + f.hashCode; }
+
+const int writesVariables() { counter = 1; Store.count = 2; Store.total = 3; return 0; }
+
+final int finalTopLevel = 1;
+
+int counter = 0;
+
+int plain(int x) => x;
+
+void main() {}

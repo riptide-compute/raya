@@ -373,6 +373,18 @@ class _TopLevelMethodChunk extends _ProcedureEtcChunk {
   new(Token startToken, Token endToken) : super(startToken, endToken);
 }
 
+/// Raya (SP-022): a const function's body is part of its library's API (D7):
+/// a change to it can change constants in other libraries, so the outline
+/// keeps it.
+class _RayaConstFunctionChunk extends _ProcedureEtcChunk {
+  new(Token startToken, Token endToken) : super(startToken, endToken);
+
+  @override
+  void _printOnWithoutHeaderAndMetadata(StringBuffer sb) {
+    printTokenRange(startToken, endToken, sb);
+  }
+}
+
 class _ClassFactoryMethodChunk extends _ProcedureEtcChunk {
   new(Token startToken, Token endToken) : super(startToken, endToken);
 }
@@ -850,18 +862,27 @@ class TextualOutlineListener extends Listener {
     Token? beginInitializers,
     Token endToken,
   ) {
-    elementStartToChunk[beginToken] = new _ClassMethodChunk(
-      beginToken,
-      endToken,
-    );
+    elementStartToChunk[beginToken] = _rayaConstPending
+        ? new _RayaConstFunctionChunk(beginToken, endToken)
+        : new _ClassMethodChunk(beginToken, endToken);
+    _rayaConstPending = false;
+  }
+
+  // Raya (SP-022): the parser calls this just before the end event of a const
+  // function.
+  bool _rayaConstPending = false;
+
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    _rayaConstPending = true;
   }
 
   @override
   void endTopLevelMethod(Token beginToken, Token? getOrSet, Token endToken) {
-    elementStartToChunk[beginToken] = new _TopLevelMethodChunk(
-      beginToken,
-      endToken,
-    );
+    elementStartToChunk[beginToken] = _rayaConstPending
+        ? new _RayaConstFunctionChunk(beginToken, endToken)
+        : new _TopLevelMethodChunk(beginToken, endToken);
+    _rayaConstPending = false;
   }
 
   @override

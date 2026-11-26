@@ -1,0 +1,53 @@
+library;
+//
+// Problems in library:
+//
+// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:15:15: Error: Method invocation is not a constant expression.
+// const int a = square(3);
+//               ^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:16:15: Error: Method invocation is not a constant expression.
+// const int b = plain(3);
+//               ^^^^^
+// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:9:5: Context: Try making 'plain' const.
+// int plain(int x) => x;
+//     ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:17:17: Error: Method invocation is not a constant expression.
+// const int c = C.plainStatic();
+//                 ^^^^^^^^^^^
+// pkg/front_end/testcases/raya_const_functions/call_rejected.ray:12:14: Context: Try making 'C.plainStatic' const.
+//   static int plainStatic() => 1;
+//              ^^^^^^^^^^^^^
+//
+import self as self;
+import "raya:core" as core;
+
+class C extends core::Object {
+  synthetic constructor •() → self::C
+    ;
+  static method plainStatic() → core::int
+    ;
+}
+static const field core::int a = invalid-expression "pkg/front_end/testcases/raya_const_functions/call_rejected.ray:15:15: Error: Method invocation is not a constant expression.
+const int a = square(3);
+              ^^^^^^";
+static const field core::int b = invalid-expression "pkg/front_end/testcases/raya_const_functions/call_rejected.ray:16:15: Error: Method invocation is not a constant expression.
+const int b = plain(3);
+              ^^^^^";
+static const field core::int c = invalid-expression "pkg/front_end/testcases/raya_const_functions/call_rejected.ray:17:17: Error: Method invocation is not a constant expression.
+const int c = C.plainStatic();
+                ^^^^^^^^^^^";
+@#C3
+static method square(core::int x) → core::int
+  ;
+static method plain(core::int x) → core::int
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}

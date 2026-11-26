@@ -2595,6 +2595,26 @@ const MessageCode privateNamedParameter = const MessageCode(
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String kind})>
+rayaConstFunctionNotAllowed = const Template(
+  "RayaConstFunctionNotAllowed",
+  withArguments: _withArgumentsRayaConstFunctionNotAllowed,
+  sharedCode: SharedCode.rayaConstFunctionNotAllowed,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionNotAllowed({required String kind}) {
+  var kind_0 = conversions.validateString(kind);
+  return new Message(
+    rayaConstFunctionNotAllowed,
+    problemMessage: """${kind_0} can't be 'const'.""",
+    correctionMessage:
+        """Try removing the 'const' keyword. Only top-level functions and getters, static methods and getters, and local functions can be const.""",
+    arguments: {'kind': kind},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const MessageCode
 recordLiteralOnePositionalFieldNoTrailingComma = const MessageCode(
   "RecordLiteralOnePositionalFieldNoTrailingComma",
@@ -3283,6 +3303,7 @@ enum SharedCode {
   prefixAfterCombinator,
   primaryConstructorBodyWithModifier,
   primaryConstructorBodyWithoutDeclaration,
+  rayaConstFunctionNotAllowed,
   recordLiteralOnePositionalNoTrailingComma,
   recordTypeOnePositionalNoTrailingComma,
   redirectGenerativeToNonGenerativeConstructor,

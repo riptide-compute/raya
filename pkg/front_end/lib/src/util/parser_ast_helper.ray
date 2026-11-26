@@ -2449,6 +2449,15 @@ abstract class AbstractParserAstListener implements Listener {
   }
 
   @override
+  void handleRayaConstFunction(Token constKeyword) {
+    RayaConstFunctionHandle data = new RayaConstFunctionHandle(
+      ParserAstType.HANDLE,
+      constKeyword: constKeyword,
+    );
+    seen(data);
+  }
+
+  @override
   void endTopLevelMethod(Token beginToken, Token? getOrSet, Token endToken) {
     TopLevelMethodEnd data = new TopLevelMethodEnd(
       ParserAstType.END,
@@ -7945,6 +7954,21 @@ class TopLevelMethodBegin extends ParserAstNode {
   R accept<R>(ParserAstVisitor<R> v) => v.visitTopLevelMethodBegin(this);
 }
 
+class RayaConstFunctionHandle extends ParserAstNode {
+  final Token constKeyword;
+
+  new(ParserAstType type, {required this.constKeyword})
+    : super("RayaConstFunction", type);
+
+  @override
+  Map<String, Object?> get deprecatedArguments => {
+    "constKeyword": constKeyword,
+  };
+
+  @override
+  R accept<R>(ParserAstVisitor<R> v) => v.visitRayaConstFunctionHandle(this);
+}
+
 class TopLevelMethodEnd extends ParserAstNode
     implements BeginAndEndTokenParserAstNode {
   @override
@@ -10770,6 +10794,7 @@ abstract class ParserAstVisitor<R> {
   R visitFieldsBegin(FieldsBegin node);
   R visitTopLevelFieldsEnd(TopLevelFieldsEnd node);
   R visitTopLevelMethodBegin(TopLevelMethodBegin node);
+  R visitRayaConstFunctionHandle(RayaConstFunctionHandle node);
   R visitTopLevelMethodEnd(TopLevelMethodEnd node);
   R visitTryStatementBegin(TryStatementBegin node);
   R visitCatchClauseBegin(CatchClauseBegin node);
@@ -11762,6 +11787,10 @@ class RecursiveParserAstVisitor implements ParserAstVisitor<void> {
 
   @override
   void visitTopLevelMethodBegin(TopLevelMethodBegin node) =>
+      node.visitChildren(this);
+
+  @override
+  void visitRayaConstFunctionHandle(RayaConstFunctionHandle node) =>
       node.visitChildren(this);
 
   @override
@@ -13238,6 +13267,10 @@ class RecursiveParserAstVisitorWithDefaultNodeAsync
 
   @override
   Future<void> visitTopLevelMethodBegin(TopLevelMethodBegin node) =>
+      defaultNode(node);
+
+  @override
+  Future<void> visitRayaConstFunctionHandle(RayaConstFunctionHandle node) =>
       defaultNode(node);
 
   @override

@@ -1,0 +1,44 @@
+library;
+//
+// Problems in library:
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:7:1: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+// const int square(int x) => x * x;
+// ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:9:1: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+// const int get answer => 42;
+// ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:12:10: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+//   static const int twice(int x) => x + x;
+//          ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:13:10: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+//   static const int get one => 1;
+//          ^^^^^
+//
+import self as self;
+import "raya:core" as core;
+
+class C extends core::Object {
+  synthetic constructor •() → self::C
+    ;
+  static method twice(core::int x) → core::int
+    ;
+  static get one() → core::int
+    ;
+}
+static const field core::int stillAVariable = 7;
+static method square(core::int x) → core::int
+  ;
+static get answer() → core::int
+  ;
+static method f() → core::int
+  ;
+static method main() → void
+  ;

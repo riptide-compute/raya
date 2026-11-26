@@ -1,0 +1,240 @@
+library;
+//
+// Problems in library:
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:31: Error: A const function can't use the non-const variable 'counter'.
+// Try making 'counter' const, or passing its value as a parameter.
+// const int readsVariables() => counter + finalTopLevel + Store.count;
+//                               ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:41: Error: A const function can't use the non-const variable 'finalTopLevel'.
+// Try making 'finalTopLevel' const, or passing its value as a parameter.
+// const int readsVariables() => counter + finalTopLevel + Store.count;
+//                                         ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:63: Error: A const function can't use the non-const variable 'Store.count'.
+// Try making 'Store.count' const, or passing its value as a parameter.
+// const int readsVariables() => counter + finalTopLevel + Store.count;
+//                                                               ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:33:3: Error: A const function can't use the non-const variable 'counter'.
+// Try making 'counter' const, or passing its value as a parameter.
+//   counter = 1;
+//   ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:34:9: Error: A const function can't use the non-const variable 'Store.count'.
+// Try making 'Store.count' const, or passing its value as a parameter.
+//   Store.count = 2;
+//         ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:35:9: Error: A const function can only call const functions, but 'Store.total' isn't const.
+// Try making 'Store.total' const.
+//   Store.total = 3;
+//         ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:14:14: Context: Try making 'Store.total' const.
+//   static set total(int v) {}
+//              ^^^^^^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:41:12: Error: A const function can't declare a late variable.
+// Try removing 'late' and initializing the variable where it's declared.
+//   late int x;
+//            ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:48:16: Error: A const function can't contain asynchronous code or generators.
+// Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.
+//   Future<int> f() async => await Future.value(1);
+//                ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:48:41: Error: A const function can't call 'Future.value'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   Future<int> f() async => await Future.value(1);
+//                                         ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:49:18: Error: A const function can't contain asynchronous code or generators.
+// Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.
+//   Iterable<int> g() sync* {
+//                  ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:59:13: Error: A const function can only call const functions, but 'Mutable' isn't const.
+// Try making 'Mutable' const.
+//   final m = Mutable();
+//             ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:24:3: Context: Try making 'Mutable' const.
+//   Mutable();
+//   ^^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:60:3: Error: A const function can't call 'print'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   print(m);
+//   ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:10: Error: A const function can only call const functions, but 'plain' isn't const.
+// Try making 'plain' const.
+//   return plain(1) + p.twice() + math.sin(1.0).toInt();
+//          ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:27:5: Context: Try making 'plain' const.
+// int plain(int x) => x;
+//     ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:23: Error: A const function can't call 'twice'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   return plain(1) + p.twice() + math.sin(1.0).toInt();
+//                       ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:38: Error: A const function can't call 'sin'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   return plain(1) + p.twice() + math.sin(1.0).toInt();
+//                                      ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:66:5: Error: A const function can't make a dynamic call.
+// Try giving the receiver a static type.
+//   d.foo();
+//     ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:67:5: Error: A const function can't make a dynamic call.
+// Try giving the receiver a static type.
+//   d.bar = 1;
+//     ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:68:12: Error: A const function can't make a dynamic call.
+// Try giving the receiver a static type.
+//   return d.length;
+//            ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:73:13: Error: A const function can't use 'identityHashCode': its value isn't known at compile time.
+//   final a = identityHashCode(o);
+//             ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:74:28: Error: A const function can't call 'millisecond'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   final b = DateTime.now().millisecond;
+//                            ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:74:22: Error: A const function can't use 'DateTime.now': its value isn't known at compile time.
+//   final b = DateTime.now().millisecond;
+//                      ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:75:27: Error: A const function can't use 'nextInt': its value isn't known at compile time.
+//   final c = math.Random().nextInt(10);
+//                           ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:75:18: Error: A const function can't use 'Random': its value isn't known at compile time.
+//   final c = math.Random().nextInt(10);
+//                  ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:76:13: Error: A const function can't use 'Stopwatch': its value isn't known at compile time.
+//   final d = Stopwatch()..start();
+//             ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:76:26: Error: A const function can't use 'start': its value isn't known at compile time.
+//   final d = Stopwatch()..start();
+//                          ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:77:22: Error: A const function can't use 'Platform.numberOfProcessors': its value isn't known at compile time.
+//   final e = Platform.numberOfProcessors;
+//                      ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:78:21: Error: A const function can't use 'Isolate.current': its value isn't known at compile time.
+//   final f = Isolate.current;
+//                     ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:79:24: Error: A const function can't use 'elapsedMicroseconds': its value isn't known at compile time.
+//   return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
+//                        ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:79:52: Error: A const function can't call 'hashCode'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+//   return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
+//                                                    ^
+//
+import self as self;
+import "raya:core" as core;
+import "raya:async" as asy;
+import "raya:math" as math;
+import "raya:io" as io;
+import "raya:isolate" as iso;
+
+import "raya:io";
+import "raya:isolate";
+import "raya:math" as math;
+
+class Store extends core::Object {
+  static field core::int count = 0;
+  synthetic constructor •() → self::Store
+    : super core::Object::•()
+    ;
+  static set total(core::int v) → void {}
+}
+class Point extends core::Object /*hasConstConstructor*/  {
+  final field core::int x;
+  const constructor •(initializing-formal core::int x) → self::Point
+    : self::Point::x = x, super core::Object::•()
+    ;
+  method twice() → core::int
+    return this.{self::Point::x}{core::int}.{core::num::*}(2){(core::num) → core::int};
+}
+class Mutable extends core::Object {
+  constructor •() → self::Mutable
+    : super core::Object::•()
+    ;
+}
+static field core::int counter = 0;
+static final field core::int finalTopLevel = 1;
+static method plain(core::int x) → core::int
+  return x;
+@#C3
+static method readsVariables() → core::int
+  return self::counter.{core::num::+}(self::finalTopLevel){(core::num) → core::int}.{core::num::+}(self::Store::count){(core::num) → core::int};
+@#C3
+static method writesVariables() → core::int {
+  self::counter = 1;
+  self::Store::count = 2;
+  self::Store::total = 3;
+  return 0;
+}
+@#C3
+static method lateLocal() → core::int {
+  late core::int x;
+  x = 1;
+  return x;
+}
+@#C3
+static method asyncInside() → core::int {
+  function f() → asy::Future<core::int> async /* emittedValueType= core::int */ 
+    return await asy::Future::value<core::int>(1);
+  function g() → core::Iterable<core::int> sync* /* emittedValueType= core::int */ {
+    yield 1;
+  }
+  return 0;
+}
+@#C3
+static method nonConstCalls(self::Point p) → core::int {
+  final self::Mutable m = new self::Mutable::•();
+  core::print(m);
+  return self::plain(1).{core::num::+}(p.{self::Point::twice}(){() → core::int}){(core::num) → core::int}.{core::num::+}(math::sin(1.0).{core::num::toInt}(){() → core::int}){(core::num) → core::int};
+}
+@#C3
+static method dynamicCalls(dynamic d) → core::int {
+  d{dynamic}.foo();
+  d.{dynamic}bar = 1;
+  return d{dynamic}.length as{TypeError,ForDynamic} core::int;
+}
+@#C3
+static method runtimeValues(core::Object o) → core::int {
+  final core::int a = core::identityHashCode(o);
+  final core::int b = new core::DateTime::now().{core::DateTime::millisecond}{core::int};
+  final core::int c = math::Random::•().{math::Random::nextInt}(10){(core::int) → core::int};
+  final core::Stopwatch d = let final core::Stopwatch #t1 = new core::Stopwatch::•() in block {
+    #t1.{core::Stopwatch::start}(){() → void};
+  } =>#t1;
+  final core::int e = io::Platform::numberOfProcessors;
+  final iso::Isolate f = iso::Isolate::current;
+  return a.{core::num::+}(b){(core::num) → core::int}.{core::num::+}(c){(core::num) → core::int}.{core::num::+}(d.{core::Stopwatch::elapsedMicroseconds}{core::int}){(core::num) → core::int}.{core::num::+}(e){(core::num) → core::int}.{core::num::+}(f.{core::Object::hashCode}{core::int}){(core::num) → core::int};
+}
+static method main() → void {}
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}

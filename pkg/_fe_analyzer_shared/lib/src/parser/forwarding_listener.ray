@@ -618,6 +618,12 @@ class ForwardingListener implements Listener {
     listener?.beginTopLevelMethod(lastConsumed, augmentToken, externalToken);
   }
 
+  // Raya (SP-022)
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    listener?.handleRayaConstFunction(constKeyword);
+  }
+
   @override
   void beginTryStatement(Token token) {
     listener?.beginTryStatement(token);
