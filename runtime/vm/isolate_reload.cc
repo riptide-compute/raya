@@ -2188,13 +2188,16 @@ static bool RayaSameValueFields(Thread* thread,
   return true;
 }
 
+// Every list class that was ever allocated is checked, not only the ones this
+// reload removes from their library: a class an earlier (accepted) reload
+// removed is in no library any more, but its lists may still be alive and read
+// C through the old fields. Reloads are only accepted while C's fields stay the
+// same, so comparing C before and after this reload covers every older
+// generation too.
 void ProgramReloadContext::ValidateRayaStructLists() {
   Thread* thread = Thread::Current();
   ClassTable* old_table = IG->heap_walk_class_table();
   ClassTable* new_table = IG->class_table();
-  UnorderedHashSet<ClassMapTraits> removed_class_set(
-      removed_class_set_storage_);
-  UnorderedHashSet<ClassMapTraits>::Iterator it(&removed_class_set);
   Class& list_cls = Class::Handle(Z);
   Type& super_type = Type::Handle(Z);
   TypeArguments& args = TypeArguments::Handle(Z);
@@ -2202,14 +2205,17 @@ void ProgramReloadContext::ValidateRayaStructLists() {
   Class& old_cls = Class::Handle(Z);
   Class& new_cls = Class::Handle(Z);
   GrowableArray<intptr_t> reported;  // One reason per C.
-  while (it.MoveNext()) {
-    list_cls ^= removed_class_set.GetKey(it.Current());
+  const intptr_t num_cids = old_table->NumCids();
+  for (intptr_t list_cid = kNumPredefinedCids; list_cid < num_cids;
+       list_cid++) {
+    if (!old_table->HasValidClassAt(list_cid)) continue;
+    list_cls = old_table->At(list_cid);
+    // No list of this class was made: nothing reads its layout.
+    if (!list_cls.is_allocate_finalized()) continue;
     if (strncmp(list_cls.ScrubbedNameCString(), kRayaStructListPrefix,
                 strlen(kRayaStructListPrefix)) != 0) {
       continue;
     }
-    // No list of this class was made: nothing reads the old layout.
-    if (!list_cls.is_allocate_finalized()) continue;
     super_type = list_cls.super_type();
     if (super_type.IsNull()) continue;
     args = super_type.arguments();
@@ -2228,7 +2234,6 @@ void ProgramReloadContext::ValidateRayaStructLists() {
           new (Z) RayaStructListLayoutChanged(Z, old_cls, new_cls));
     }
   }
-  removed_class_set.Release();
 }
 
 void IsolateGroupReloadContext::VisitObjectPointers(
