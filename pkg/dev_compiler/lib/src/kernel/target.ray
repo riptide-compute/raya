@@ -18,6 +18,8 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, the same as on the VM (t_1c5cb2b1).
 import 'package:kernel/transformations/raya_data_class.ray' as raya_data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as raya_data_json;
+// Raya (SP-002, #1099 VL2)
+import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/transformations/track_widget_constructor_locations.ray';
 import 'package:kernel/type_environment.ray';
 
@@ -187,6 +189,15 @@ class DevCompilerTarget extends Target {
     _nativeClasses ??= JsInteropChecks.getNativeClasses(component);
     _diagnosticReporter =
         diagnosticReporter as DiagnosticReporter<Message, LocatedMessage>;
+    // Raya (SP-002, #1099 VL2): check @pragma('raya:value') classes, generate
+    // their field-wise ==/hashCode and C._raya$fields, compile identical() on
+    // them as ==, as on the VM.
+    raya_value.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy,
+      diagnosticReporter,
+    );
     // Raya: data classes compare collection fields by content and get their
     // toJson/fromJson bodies, as on the VM.
     raya_data_class.transformLibraries(libraries, coreTypes);

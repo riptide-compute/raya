@@ -30,8 +30,17 @@ sdk="$out/dart-sdk"
 echo "== patch guards"
 tool/raya_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
 tool/raya_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
-while read -r id selector; do
+tool/raya_check_value_web.sh "$sdk" > "$log_dir/guard-SP-002-web.log" 2>&1 || fail "SP-002 web guard"
+while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
+  # A line with its own tools/test.py options (#1099 VL2: web configurations) runs with those only.
+  if [[ -n "$opts" ]]; then
+    c="$(echo "$opts" | tr -c 'A-Za-z0-9_\n' '_')"
+    # shellcheck disable=SC2086 # $opts is a list of options
+    python3 tools/test.py -m release -a arm64 -j "$jobs" $opts --progress line "$selector" \
+      > "$log_dir/test-$id-$c.log" 2>&1 || fail "$id $selector ($opts)"
+    continue
+  fi
   # Language selectors: dartk runs them; fasta and dart2analyzer check the
   # static-error tests' expectations (dartk skips those). AOT is the guard's.
   for cfg in "-c dartk -r vm" "-c dartkp -r dart_precompiled" "-c fasta -r none" "-c dart2analyzer -r none"; do

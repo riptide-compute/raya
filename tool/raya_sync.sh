@@ -57,16 +57,19 @@ sdk="$out/dart-sdk"
 
 echo "== 5a. patch guarding tests"
 tool/raya_check_alias.sh "$sdk" || fail "SP-001 guard"
-while read -r id selector; do
+while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # A suite lives in tests/<suite> or runtime/tests/<suite> (one of them, not both), and the selector's
   # pattern is a regex, as tools/test.py reads it: `ls a b` fails when either is missing and `find -path`
   # takes a glob, which together skipped every guard (t_53121bfa).
   suite="${selector%%/*}"
+  # Optional tools/test.py options after the selector pick the configuration (#1099 VL2: `-c dart2js -r d8`).
+  log="$log_dir/test-$id-$(echo "$selector $opts" | tr -c 'A-Za-z0-9_\n' '_').log"
   if [[ -d tests/$suite || -d runtime/tests/$suite ]] && \
      find tests/"$suite" runtime/tests/"$suite" -name '*_test.ray' 2>/dev/null | grep -Eq -- "${selector#*/}"; then
-    python3 tools/test.py --mode release --arch arm64 --progress line "$selector" > "$log_dir/test-$id.log" 2>&1 \
-      || fail "$id guarding suite $selector (see $log_dir/test-$id.log)"
+    # shellcheck disable=SC2086 # $opts is a list of options
+    python3 tools/test.py --mode release --arch arm64 --progress line $opts "$selector" > "$log" 2>&1 \
+      || fail "$id guarding suite $selector $opts (see $log)"
   else
     echo "   $id: no tests for $selector yet (patch not landed)"
   fi
