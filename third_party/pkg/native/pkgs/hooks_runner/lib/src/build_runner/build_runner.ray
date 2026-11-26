@@ -289,6 +289,7 @@ class NativeAssetsBuildRunner {
 
     final extension = RayaSourcesExtension();
     final declared = <String, List<DeclaredRayaSource>>{};
+    final stamps = <(Uri, Map<String, Object?>, DateTime, List<Uri>)>[];
     final dependencies = <Uri>[...userDefinesResult.success.dependencies];
     for (final package in toRun) {
       final inputBuilder = BuildInputBuilder();
@@ -323,26 +324,52 @@ class NativeAssetsBuildRunner {
         _printErrors('Build input for ${package.name} contains errors', errors);
         return const Failure(HooksRunnerFailure.internal);
       }
-      final result = await _runHookForPackageCached(
-        Hook.build,
-        input,
-        (input, output) => extension.validateBuildOutput(
-          input as BuildInput,
-          output as BuildOutput,
-        ),
-        null,
+      // Raya (SP-026): the stat-only fast path first (see
+      // readRayaSourcesStamp); the content-hash cache otherwise.
+      final stamped = await readRayaSourcesStamp(
+        _fileSystemUntraced,
         buildDirUri,
-        outDirUri,
-        extensions: [extension],
+        input.json,
+        hookEnvironment,
       );
-      if (result.isFailure) {
-        logger.severe(
-          'The sources pass of package:${package.name} failed; '
-          'the generated libraries were left as they were.',
+      final BuildOutput output;
+      final List<Uri> hookSources;
+      if (stamped case (final cachedOutput, final stampedFiles)) {
+        output = BuildOutput(cachedOutput);
+        hookSources = stampedFiles;
+        logger.info('Skipping build for ${package.name} (stamp unchanged).');
+      } else {
+        await _packageConfigForHooks; // Written before the hook starts.
+        final hookStarted = DateTime.now();
+        final result = await _runHookForPackageCached(
+          Hook.build,
+          input,
+          (input, output) => extension.validateBuildOutput(
+            input as BuildInput,
+            output as BuildOutput,
+          ),
+          null,
+          buildDirUri,
+          outDirUri,
+          extensions: [extension],
         );
-        return result.asFailure;
+        if (result.isFailure) {
+          logger.severe(
+            'The sources pass of package:${package.name} failed; '
+            'the generated libraries were left as they were.',
+          );
+          return result.asFailure;
+        }
+        final (hookOutput, sources) = result.success;
+        output = hookOutput as BuildOutput;
+        hookSources = sources;
+        stamps.add((
+          buildDirUri,
+          input.json,
+          hookStarted,
+          [for (final source in output.assets.rayaSources) source.file],
+        ));
       }
-      final (output as BuildOutput, hookSources) = result.success;
       declared[package.name] = [
         for (final source in output.assets.rayaSources)
           (path: source.path, file: source.file),
@@ -371,6 +398,18 @@ class NativeAssetsBuildRunner {
         eligibleNames,
       ),
     );
+    // After the package_config update, so the stamps record its new state.
+    for (final (buildDir, inputJson, hookStarted, outputs) in stamps) {
+      await writeRayaSourcesStamp(
+        _fileSystemUntraced,
+        buildDir,
+        inputJson,
+        hookEnvironment,
+        packageLayout.packageConfigUri,
+        hookStarted,
+        outputs,
+      );
+    }
     return Success(
       RayaSourcesResult(
         index: update.index,
