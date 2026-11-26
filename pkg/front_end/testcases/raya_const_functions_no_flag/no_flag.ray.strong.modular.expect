@@ -1,0 +1,58 @@
+library;
+//
+// Problems in library:
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:7:1: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+// const int square(int x) => x * x;
+// ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:9:1: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+// const int get answer => 42;
+// ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:12:10: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+//   static const int twice(int x) => x + x;
+//          ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:13:10: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+//   static const int get one => 1;
+//          ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions_no_flag/no_flag.ray:17:3: Error: This requires the experimental 'raya-const-functions' language feature to be enabled.
+// Try passing the '--enable-experiment=raya-const-functions' command line option.
+//   const int local() => 1;
+//   ^^^^^
+//
+import self as self;
+import "raya:core" as core;
+
+class C extends core::Object {
+  synthetic constructor •() → self::C
+    : super core::Object::•()
+    ;
+  static method twice(core::int x) → core::int
+    return x.{core::num::+}(x){(core::num) → core::int};
+  static get one() → core::int
+    return 1;
+}
+static const field core::int stillAVariable = #C1;
+static method square(core::int x) → core::int
+  return x.{core::num::*}(x){(core::num) → core::int};
+static get answer() → core::int
+  return 42;
+static method f() → core::int {
+  function local() → core::int
+    return 1;
+  return local(){() → core::int};
+}
+static method main() → void {
+  core::print(self::square(2).{core::num::+}(self::answer){(core::num) → core::int}.{core::num::+}(self::C::twice(1)){(core::num) → core::int}.{core::num::+}(self::C::one){(core::num) → core::int}.{core::num::+}(self::f()){(core::num) → core::int}.{core::num::+}(#C1){(core::num) → core::int});
+}
+
+constants  {
+  #C1 = 7
+}

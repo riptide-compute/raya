@@ -1,0 +1,25 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+// Without --enable-experiment=raya-const-functions every const function is
+// rejected with "This requires the experimental 'raya-const-functions'
+// language feature to be enabled." (D1, D11); a const variable still parses.
+
+const int square(int x) => x * x;
+
+const int get answer => 42;
+
+class C {
+  static const int twice(int x) => x + x;
+  static const int get one => 1;
+}
+
+int f() {
+  const int local() => 1;
+  return local();
+}
+
+const int stillAVariable = 7;
+
+void main() {
+  print(square(2) + answer + C.twice(1) + C.one + f() + stillAVariable);
+}

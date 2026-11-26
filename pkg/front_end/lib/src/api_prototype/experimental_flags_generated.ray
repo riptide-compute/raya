@@ -299,6 +299,14 @@ class ExperimentalFlag {
     experimentReleasedVersion: const Version(3, 12),
   );
 
+  static const ExperimentalFlag rayaConstFunctions = const ExperimentalFlag(
+    name: 'raya-const-functions',
+    isEnabledByDefault: false,
+    isExpired: false,
+    experimentEnabledVersion: defaultLanguageVersion,
+    experimentReleasedVersion: defaultLanguageVersion,
+  );
+
   static const ExperimentalFlag rayaDataClasses = const ExperimentalFlag(
     name: 'raya-data-classes',
     isEnabledByDefault: false,
@@ -617,6 +625,10 @@ class GlobalFeatures {
   GlobalFeature? _privateNamedParameters;
   GlobalFeature get privateNamedParameters => _privateNamedParameters ??=
       _computeGlobalFeature(ExperimentalFlag.privateNamedParameters);
+
+  GlobalFeature? _rayaConstFunctions;
+  GlobalFeature get rayaConstFunctions => _rayaConstFunctions ??=
+      _computeGlobalFeature(ExperimentalFlag.rayaConstFunctions);
 
   GlobalFeature? _rayaDataClasses;
   GlobalFeature get rayaDataClasses => _rayaDataClasses ??=
@@ -942,6 +954,14 @@ class LibraryFeatures {
         libraryVersion,
       );
 
+  LibraryFeature? _rayaConstFunctions;
+  LibraryFeature get rayaConstFunctions =>
+      _rayaConstFunctions ??= globalFeatures._computeLibraryFeature(
+        ExperimentalFlag.rayaConstFunctions,
+        canonicalUri,
+        libraryVersion,
+      );
+
   LibraryFeature? _rayaDataClasses;
   LibraryFeature get rayaDataClasses =>
       _rayaDataClasses ??= globalFeatures._computeLibraryFeature(
@@ -1135,6 +1155,8 @@ class LibraryFeatures {
         return primaryConstructors;
       case shared.ExperimentalFlag.privateNamedParameters:
         return privateNamedParameters;
+      case shared.ExperimentalFlag.rayaConstFunctions:
+        return rayaConstFunctions;
       case shared.ExperimentalFlag.rayaDataClasses:
         return rayaDataClasses;
       case shared.ExperimentalFlag.recordUse:
@@ -1235,6 +1257,8 @@ ExperimentalFlag? parseExperimentalFlag(String flag) {
       return ExperimentalFlag.primaryConstructors;
     case "private-named-parameters":
       return ExperimentalFlag.privateNamedParameters;
+    case "raya-const-functions":
+      return ExperimentalFlag.rayaConstFunctions;
     case "raya-data-classes":
       return ExperimentalFlag.rayaDataClasses;
     case "record-use":
@@ -1329,6 +1353,8 @@ final Map<ExperimentalFlag, bool> defaultExperimentalFlags = {
       ExperimentalFlag.primaryConstructors.isEnabledByDefault,
   ExperimentalFlag.privateNamedParameters:
       ExperimentalFlag.privateNamedParameters.isEnabledByDefault,
+  ExperimentalFlag.rayaConstFunctions:
+      ExperimentalFlag.rayaConstFunctions.isEnabledByDefault,
   ExperimentalFlag.rayaDataClasses:
       ExperimentalFlag.rayaDataClasses.isEnabledByDefault,
   ExperimentalFlag.recordUse: ExperimentalFlag.recordUse.isEnabledByDefault,
@@ -1407,6 +1433,8 @@ ExperimentalFlag fromSharedExperimentalFlag(
     ExperimentalFlag.primaryConstructors,
   shared.ExperimentalFlag.privateNamedParameters =>
     ExperimentalFlag.privateNamedParameters,
+  shared.ExperimentalFlag.rayaConstFunctions =>
+    ExperimentalFlag.rayaConstFunctions,
   shared.ExperimentalFlag.rayaDataClasses => ExperimentalFlag.rayaDataClasses,
   shared.ExperimentalFlag.recordUse => ExperimentalFlag.recordUse,
   shared.ExperimentalFlag.records => ExperimentalFlag.records,

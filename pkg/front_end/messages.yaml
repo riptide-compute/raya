@@ -7818,3 +7818,94 @@ dartExternalEffectMalformedPragma:
     const bar = 'external-effect';
     @pragma(bar)
     external void foo(Object? x);
+
+# Raya (SP-022): const functions (D3). The analyzer reports the same text (C4).
+rayaConstFunctionNonConstVariable:
+  parameters:
+    String name: The name of the variable.
+  problemMessage: "A const function can't use the non-const variable '#name'."
+  correctionMessage: "Try making '#name' const, or passing its value as a parameter."
+  experiments: raya-const-functions
+  script: |
+    int counter = 0;
+    const int next() => counter + 1;
+
+rayaConstFunctionLateVariable:
+  parameters: none
+  problemMessage: "A const function can't declare a late variable."
+  correctionMessage: "Try removing 'late' and initializing the variable where it's declared."
+  experiments: raya-const-functions
+  script: |
+    const int f() {
+      late int x;
+      x = 1;
+      return x;
+    }
+
+rayaConstFunctionAsync:
+  parameters: none
+  problemMessage: "A const function can't contain asynchronous code or generators."
+  correctionMessage: "Try removing 'async', 'async*', 'sync*', 'await' or 'yield'."
+  experiments: raya-const-functions
+  script: |
+    const int f() {
+      Future<int> g() async => 1;
+      return 1;
+    }
+
+rayaConstFunctionNonConstCall:
+  parameters:
+    String name: The name of the function.
+  problemMessage: "A const function can only call const functions, but '#name' isn't const."
+  correctionMessage: "Try making '#name' const."
+  experiments: raya-const-functions
+  script: |
+    int plain(int x) => x;
+    const int f(int x) => plain(x);
+
+rayaConstFunctionCallNotAllowed:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "A const function can't call '#name'."
+  correctionMessage: "A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants."
+  experiments: raya-const-functions
+  script: |
+    class P {
+      final int x;
+      const P(this.x);
+      int twice() => x * 2;
+    }
+    const int f(P p) => p.twice();
+
+rayaConstFunctionDynamicCall:
+  parameters: none
+  problemMessage: "A const function can't make a dynamic call."
+  correctionMessage: "Try giving the receiver a static type."
+  experiments: raya-const-functions
+  script: |
+    const int f(dynamic d) => d.length;
+
+rayaConstFunctionRuntimeValue:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "A const function can't use '#name': its value isn't known at compile time."
+  experiments: raya-const-functions
+  script: |
+    const int f(Object o) => identityHashCode(o);
+
+rayaConstFunctionLocalNotInConst:
+  parameters: none
+  problemMessage: "Only a local function inside a const function can be 'const'."
+  correctionMessage: "Try making the enclosing function const, or removing 'const'."
+  experiments: raya-const-functions
+  script: |
+    int f() {
+      const int g() => 1;
+      return g();
+    }
+
+rayaConstFunctionMakeConst:
+  parameters:
+    String name: The name of the function.
+  problemMessage: "Try making '#name' const."
+  severity: CONTEXT

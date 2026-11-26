@@ -74,6 +74,8 @@ import 'kernel_constants.ray' show KernelConstantErrorReporter;
 import 'kernel_helper.ray';
 import 'raya_data_class_offsets.ray'
     show clampRayaDataClassOffsets; // Raya (SP-004)
+import 'raya_const_functions.ray' // Raya (SP-022)
+    show checkRayaConstFunctionBodies, markRayaConstFunctions;
 import 'utils.ray';
 
 class KernelTarget {
@@ -632,6 +634,12 @@ class KernelTarget {
           delayedDefaultValueCloners,
         );
         delayedDefaultValueCloners.forEach(registerDelayedDefaultValueCloner);
+        // Raya (SP-022): `@pragma('raya:const')` on const functions.
+        markRayaConstFunctions(
+          loader.sourceLibraryBuilders,
+          loader.rayaConstFunctions,
+          loader.coreTypes,
+        );
 
         benchmarker
         // Coverage-ignore(suite): Not run.
@@ -760,6 +768,13 @@ class KernelTarget {
       // Coverage-ignore(suite): Not run.
       ?.enterPhase(BenchmarkPhases.body_validateDynamicModule);
       await validateDynamicModule();
+
+      // Raya (SP-022): the static checks on const function bodies (D3).
+      checkRayaConstFunctionBodies(
+        loader.sourceLibraryBuilders,
+        loader.rayaConstFunctions,
+        loader.coreTypes,
+      );
 
       benchmarker
       // Coverage-ignore(suite): Not run.

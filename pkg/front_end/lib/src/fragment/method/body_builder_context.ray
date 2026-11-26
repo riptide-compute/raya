@@ -45,6 +45,9 @@ class MethodFragmentBodyBuilderContext extends BodyBuilderContext {
   int get memberNameOffset => _fragment.nameOffset;
 
   @override
+  int? get rayaFunctionNameOffset => _fragment.nameOffset; // Raya (SP-022)
+
+  @override
   TypeBuilder get returnTypeBuilder => _fragment.returnType;
 
   @override

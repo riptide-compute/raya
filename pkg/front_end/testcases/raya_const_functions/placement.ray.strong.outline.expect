@@ -1,0 +1,73 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+class C extends core::Object {
+  synthetic constructor •() → self::C
+    ;
+  @#C3
+  static method twice(core::int x) → core::int
+    ;
+  @#C3
+  static get one() → core::int
+    ;
+}
+abstract class M extends core::Object /*isMixinDeclaration*/  {
+  @#C3
+  static method three() → core::int
+    ;
+}
+class E extends core::_Enum /*isEnum*/  {
+  enum-element static const field self::E a = const self::E::•(0, "a");
+  static const field core::List<self::E> values = const <self::E>[self::E::a];
+  const synthetic constructor •(core::int #index, core::String #name) → self::E
+    : super core::_Enum::•(#index, #name)
+    ;
+  method core::_enumToString() → core::String
+    return "E.${this.{core::_Enum::_name}{core::String}}";
+  @#C3
+  static method four() → core::int
+    ;
+}
+extension Ext on core::int {
+  static method five = self::Ext|five;
+}
+extension type ET(core::int value) {
+  abstract extension-type-member representation-field get value() → core::int;
+  static method six = self::ET|six;
+  constructor • = self::ET|constructor#;
+  constructor tearoff • = self::ET|constructor#_#new#tearOff;
+}
+static const field core::int notAFunction = 7;
+@#C3
+static method square(core::int x) → core::int
+  ;
+@#C3
+static get answer() → core::int
+  ;
+@#C3
+static method sumTo(core::int n) → core::int
+  ;
+@#C3
+static extension-member method Ext|five() → core::int
+  ;
+static extension-type-member method ET|constructor#(initializing-formal core::int value) → self::ET% /* erasure=core::int, declared=! */
+  ;
+static extension-type-member synthetic method ET|constructor#_#new#tearOff(core::int value) → self::ET% /* erasure=core::int, declared=! */
+  return self::ET|constructor#(value);
+@#C3
+static extension-type-member method ET|six() → core::int
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}
+
+Extra constant evaluation status:
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///placement.ray:31:3 -> InstanceConstant(const E{_Enum.index: 0, _Enum._name: "a"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///placement.ray:30:6 -> ListConstant(const <E>[const E{_Enum.index: 0, _Enum._name: "a"}])
+Extra constant evaluation: evaluated: 9, effectively constant: 2

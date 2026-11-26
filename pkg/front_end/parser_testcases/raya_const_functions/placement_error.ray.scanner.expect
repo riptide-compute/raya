@@ -1,0 +1,51 @@
+class C {
+const int instanceMethod() => 1;
+const int get instanceGetter => 1;
+static const set staticSetter(int v) {}
+const int operator +(int other) => other;
+external static const int externalStatic();
+}
+
+const set topLevelSetter(int v) {}
+
+external const int topLevelExternal();
+
+const Future<int> asyncFunction() async => 1;
+
+const Stream<int> asyncStarFunction() async* {}
+
+const Iterable<int> syncStarFunction() sync* {}
+
+int notConst() {
+const int local() => 1;
+return local();
+}
+
+void main() {}
+
+
+class[KeywordToken] C[StringToken] {[BeginToken]
+const[KeywordToken] int[StringToken] instanceMethod[StringToken]([BeginToken])[SimpleToken] =>[SimpleToken] 1[StringToken];[SimpleToken]
+const[KeywordToken] int[StringToken] get[KeywordToken] instanceGetter[StringToken] =>[SimpleToken] 1[StringToken];[SimpleToken]
+static[KeywordToken] const[KeywordToken] set[KeywordToken] staticSetter[StringToken]([BeginToken]int[StringToken] v[StringToken])[SimpleToken] {[BeginToken]}[SimpleToken]
+const[KeywordToken] int[StringToken] operator[KeywordToken] +[SimpleToken]([BeginToken]int[StringToken] other[StringToken])[SimpleToken] =>[SimpleToken] other[StringToken];[SimpleToken]
+external[KeywordToken] static[KeywordToken] const[KeywordToken] int[StringToken] externalStatic[StringToken]([BeginToken])[SimpleToken];[SimpleToken]
+}[SimpleToken]
+
+const[KeywordToken] set[KeywordToken] topLevelSetter[StringToken]([BeginToken]int[StringToken] v[StringToken])[SimpleToken] {[BeginToken]}[SimpleToken]
+
+external[KeywordToken] const[KeywordToken] int[StringToken] topLevelExternal[StringToken]([BeginToken])[SimpleToken];[SimpleToken]
+
+const[KeywordToken] Future[StringToken]<[BeginToken]int[StringToken]>[SimpleToken] asyncFunction[StringToken]([BeginToken])[SimpleToken] async[KeywordToken] =>[SimpleToken] 1[StringToken];[SimpleToken]
+
+const[KeywordToken] Stream[StringToken]<[BeginToken]int[StringToken]>[SimpleToken] asyncStarFunction[StringToken]([BeginToken])[SimpleToken] async[KeywordToken]*[SimpleToken] {[BeginToken]}[SimpleToken]
+
+const[KeywordToken] Iterable[StringToken]<[BeginToken]int[StringToken]>[SimpleToken] syncStarFunction[StringToken]([BeginToken])[SimpleToken] sync[KeywordToken]*[SimpleToken] {[BeginToken]}[SimpleToken]
+
+int[StringToken] notConst[StringToken]([BeginToken])[SimpleToken] {[BeginToken]
+const[KeywordToken] int[StringToken] local[StringToken]([BeginToken])[SimpleToken] =>[SimpleToken] 1[StringToken];[SimpleToken]
+return[KeywordToken] local[StringToken]([BeginToken])[SimpleToken];[SimpleToken]
+}[SimpleToken]
+
+void[KeywordToken] main[StringToken]([BeginToken])[SimpleToken] {[BeginToken]}[SimpleToken]
+[SimpleToken]

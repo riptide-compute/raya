@@ -11123,6 +11123,135 @@ const MessageCode privateNamedParameterWithoutPublicName = const MessageCode(
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionAsync = const MessageCode(
+  "RayaConstFunctionAsync",
+  problemMessage:
+      """A const function can't contain asynchronous code or generators.""",
+  correctionMessage:
+      """Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionCallNotAllowed = const Template(
+  "RayaConstFunctionCallNotAllowed",
+  withArguments: _withArgumentsRayaConstFunctionCallNotAllowed,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionCallNotAllowed({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionCallNotAllowed,
+    problemMessage: """A const function can't call '${name_0}'.""",
+    correctionMessage:
+        """A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionDynamicCall = const MessageCode(
+  "RayaConstFunctionDynamicCall",
+  problemMessage: """A const function can't make a dynamic call.""",
+  correctionMessage: """Try giving the receiver a static type.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionLateVariable = const MessageCode(
+  "RayaConstFunctionLateVariable",
+  problemMessage: """A const function can't declare a late variable.""",
+  correctionMessage:
+      """Try removing 'late' and initializing the variable where it's declared.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionLocalNotInConst = const MessageCode(
+  "RayaConstFunctionLocalNotInConst",
+  problemMessage:
+      """Only a local function inside a const function can be 'const'.""",
+  correctionMessage:
+      """Try making the enclosing function const, or removing 'const'.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionMakeConst = const Template(
+  "RayaConstFunctionMakeConst",
+  withArguments: _withArgumentsRayaConstFunctionMakeConst,
+  severity: CfeSeverity.context,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionMakeConst({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionMakeConst,
+    problemMessage: """Try making '${name_0}' const.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionNonConstCall = const Template(
+  "RayaConstFunctionNonConstCall",
+  withArguments: _withArgumentsRayaConstFunctionNonConstCall,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionNonConstCall({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionNonConstCall,
+    problemMessage:
+        """A const function can only call const functions, but '${name_0}' isn't const.""",
+    correctionMessage: """Try making '${name_0}' const.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionNonConstVariable = const Template(
+  "RayaConstFunctionNonConstVariable",
+  withArguments: _withArgumentsRayaConstFunctionNonConstVariable,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionNonConstVariable({
+  required String name,
+}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionNonConstVariable,
+    problemMessage:
+        """A const function can't use the non-const variable '${name_0}'.""",
+    correctionMessage:
+        """Try making '${name_0}' const, or passing its value as a parameter.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionRuntimeValue = const Template(
+  "RayaConstFunctionRuntimeValue",
+  withArguments: _withArgumentsRayaConstFunctionRuntimeValue,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionRuntimeValue({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionRuntimeValue,
+    problemMessage:
+        """A const function can't use '${name_0}': its value isn't known at compile time.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const MessageCode recordFieldsCantBePrivate = const MessageCode(
   "RecordFieldsCantBePrivate",
   problemMessage: """Record field names can't be private.""",
