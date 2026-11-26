@@ -1292,6 +1292,9 @@ shared_library("ffi_test_functions") {
     "ffi_test/ffi_test_functions_generated.cc",
     "ffi_test/ffi_test_functions_generated_2.cc",
     "ffi_test/ffi_test_functions_vmspecific.cc",
+
+    # Raya (SP-005, #1099 VL3): vm/dart/raya_ffi_value_test.
+    "ffi_test/raya_ffi_value_test_functions.c",
   ]
 
   if (is_win) {
