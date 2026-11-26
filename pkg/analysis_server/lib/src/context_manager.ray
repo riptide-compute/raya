@@ -610,6 +610,7 @@ class ContextManagerImpl implements ContextManager {
         );
 
         var analysisOptionsParseSession = AnalysisOptionsParseSession();
+        var rayaWatchedGenerated = <String>{}; // Raya (SP-026)
         for (var analysisContext in collection.contexts) {
           var driver = analysisContext.driver;
 
@@ -620,6 +621,35 @@ class ContextManagerImpl implements ContextManager {
 
           for (var included in analysisContext.contextRoot.included) {
             var watcher = included.watch();
+            watchers.add(watcher);
+            watcherSubscriptions.add(
+              watcher.changes.listen(
+                _scheduleWatchEvent,
+                onError: _handleWatchInterruption,
+              ),
+            );
+          }
+
+          // Raya (SP-026): hook-generated libraries live in
+          // `.raya_tool/raya_generated/<package>/` beside the package config,
+          // which is outside the analysis root when the config is in a parent
+          // folder (a workspace member opened on its own). Watch those
+          // folders too, so a regenerated library is re-analyzed like any
+          // edited file. A change to the set of generated files rewrites the
+          // package config, which rebuilds the contexts and these watches.
+          for (var package
+              in analysisContext.contextRoot.workspace.packages.packages) {
+            var folder = package.generatedFolder;
+            if (folder == null ||
+                package.generatedFiles.isEmpty ||
+                !folder.exists ||
+                analysisContext.contextRoot.included.any(
+                  (included) => included.isOrContains(folder.path),
+                ) ||
+                !rayaWatchedGenerated.add(folder.path)) {
+              continue;
+            }
+            var watcher = folder.watch();
             watchers.add(watcher);
             watcherSubscriptions.add(
               watcher.changes.listen(
