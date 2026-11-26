@@ -1,0 +1,142 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-005, #1099 VL3) guarding test: FFI by value rejects, at compile
+// time and at the site, a value class it can't pass as a C struct: one with
+// a Float32x4 field (directly, or in a nested value class), and one without a
+// C layout. Compiles each case with gen_kernel. Passing values is
+// raya_ffi_value_test.ray.
+
+import 'raya:io';
+
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as path;
+
+import 'use_flag_test_helper.ray';
+
+const _header = '''
+import 'raya:ffi';
+import 'raya:typed_data';
+
+@pragma('raya:value')
+final class Simd {
+  const Simd(this.v, this.w);
+  final Float32x4 v;
+  final double w;
+}
+
+@pragma('raya:value')
+final class Outer {
+  const Outer(this.id, this.inner);
+  final int id;
+  final Simd inner;
+}
+
+@pragma('raya:value')
+final class Named {
+  const Named(this.name);
+  final String name;
+}
+
+@pragma('raya:value')
+final class Ok {
+  const Ok(this.x);
+  final double x;
+}
+''';
+
+const _cases = <String, String>{
+  'native param': '''
+@Native<Double Function(Simd)>(symbol: 'f')
+external double f0(Simd s);
+''',
+  'native return, nested': '''
+@Native<Outer Function()>(symbol: 'f')
+external Outer f1();
+''',
+  'asFunction': '''
+double f2(Pointer<NativeFunction<Double Function(Simd)>> p) =>
+    p.asFunction<double Function(Simd)>()(Simd(Float32x4.zero(), 0));
+''',
+  'callback': '''
+Ok f3cb(Outer o) => Ok(o.inner.w);
+Pointer f3() => Pointer.fromFunction<Ok Function(Outer)>(f3cb);
+''',
+  'no layout': '''
+@Native<Void Function(Named)>(symbol: 'f')
+external void f4(Named n);
+''',
+};
+
+const _messages = <String, String>{
+  'native param':
+      "The value class 'Simd' can't be passed to native code by value: its "
+      "field 'v' is a Float32x4",
+  'native return, nested':
+      "The value class 'Outer' can't be passed to native code by value: its "
+      "field 'inner.v' is a Float32x4",
+  'asFunction': "The value class 'Simd' can't be passed",
+  'callback': "The value class 'Outer' can't be passed",
+  'no layout':
+      "The value class 'Named' can't be passed to native code by value: it "
+      "has no C layout",
+};
+
+// gen_kernel: the SDK's AOT snapshot of it when there is one, else from
+// source (slow under load).
+final _sdkBin = path.join(buildDir, 'dart-sdk', 'bin');
+final _genKernelAot = path.join(
+  _sdkBin,
+  'snapshots',
+  'gen_kernel_aot.dart.snapshot',
+);
+final _aotRuntime = path.join(_sdkBin, 'dartaotruntime');
+
+Future<ProcessResult> _genKernel(List<String> args) {
+  if (File(_genKernelAot).existsSync() && File(_aotRuntime).existsSync()) {
+    return Process.run(_aotRuntime, [_genKernelAot, ...args]);
+  }
+  return Process.run(Platform.executable, [genKernelDart, ...args]);
+}
+
+Future<void> main() async {
+  // The check is the front end's (gen_kernel); the JIT run covers it, and
+  // the AOT runtime can't run gen_kernel.
+  if (isAOTRuntime) return;
+  await withTempDir('raya-ffi-value-error', (dir) async {
+    // One library per case, so each message is checked on its own.
+    for (final name in _cases.keys) {
+      final file = path.join(dir, '${name.replaceAll(RegExp(r'\W'), '_')}.ray');
+      File(file).writeAsStringSync(
+        '$_header\n${_cases[name]}\nvoid main() {}\n',
+      );
+      final result = await _genKernel([
+        '--platform=$platformDill',
+        '-o',
+        '$file.dill',
+        file,
+      ]);
+      final output = '${result.stdout}${result.stderr}';
+      Expect.notEquals(0, result.exitCode, '$name: expected an error\n$output');
+      Expect.contains(_messages[name]!, output, name);
+    }
+
+    // A library that only uses valid value classes in native signatures
+    // compiles.
+    final valid = path.join(dir, 'valid.ray');
+    File(valid).writeAsStringSync('''
+$_header
+@Native<Ok Function(Ok)>(symbol: 'f')
+external Ok f(Ok o);
+void main() {}
+''');
+    final compiled = await _genKernel([
+      '--platform=$platformDill',
+      '-o',
+      '$valid.dill',
+      valid,
+    ]);
+    Expect.equals(0, compiled.exitCode, '${compiled.stdout}${compiled.stderr}');
+  });
+}

@@ -20,6 +20,7 @@ import '../transformations/call_site_annotator.ray' as callSiteAnnotator;
 import '../transformations/deeply_immutable.ray' as deeply_immutable;
 // Raya (SP-007).
 import '../transformations/raya_loops.ray' as raya_loops;
+import '../transformations/raya_value_ffi.ray' as raya_value_ffi;
 // Raya (#2154).
 import '../transformations/raya_async_return.ray' as raya_async_return;
 import '../transformations/raya_string_interpolation.ray'
@@ -230,6 +231,17 @@ class VmTarget extends Target {
     if (transitiveImportingDartFfi == null) {
       logger?.call("Skipped ffi transformation");
     } else {
+      // Raya (SP-005, #1099 VL3): value classes in native signatures go
+      // through generated mirror structs, before the FFI transforms see them.
+      raya_value_ffi.transformLibraries(
+        component,
+        coreTypes,
+        hierarchy,
+        transitiveImportingDartFfi,
+        diagnosticReporter,
+      );
+      logger?.call("Transformed raya:value FFI signatures");
+
       transformFfiDefinitions.transformLibraries(
         component,
         coreTypes,
