@@ -1,0 +1,129 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: `first`, `last`, `isEmpty` and `isNotEmpty` of a scratch set,
+// and of a scratch map's keys, values and entries, are answered from the
+// collection without copying it, and a set or map drained by removals stays
+// fast, so a loop that reads them on a large collection compiles in about
+// the time of the same loop reading `length` (before the fix, the 100,000
+// `s.first` loop below took over three minutes to compile). Each function is
+// evaluated at compile time and called at run time, and the two must agree.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const int setFirstLast() {
+  final s = <int>{};
+  for (var i = 0; i < 100000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 100000; i++) {
+    t += s.first + s.last;
+    if (s.isEmpty || !s.isNotEmpty) t = -1;
+  }
+  return t;
+}
+
+const int viewMembers() {
+  final m = <int, int>{};
+  for (var i = 0; i < 50000; i++) {
+    m[i] = i * 2;
+  }
+  var t = 0;
+  for (var i = 0; i < 20000; i++) {
+    t += m.keys.first + m.values.first + m.entries.first.value;
+    if (m.keys.isEmpty || !m.values.isNotEmpty || m.entries.isEmpty) t = -1;
+  }
+  return t;
+}
+
+// `last` of a view walks it at run time too; it is charged by the map's
+// size, and a few calls are cheap.
+const int viewLast() {
+  final m = <int, int>{};
+  for (var i = 0; i < 1000; i++) {
+    m[i] = i + 1;
+  }
+  var t = 0;
+  for (var i = 0; i < 100; i++) {
+    t += m.keys.last + m.values.last + m.entries.last.key;
+  }
+  return t;
+}
+
+// Draining by removals: the host leaves a deleted slot per removal, which
+// the evaluator compacts away so `first` stays constant time.
+const int drainSet() {
+  final s = <int>{};
+  for (var i = 0; i < 20000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  while (s.isNotEmpty) {
+    final x = s.first;
+    s.remove(x);
+    t += x;
+  }
+  return t + s.length;
+}
+
+const int drainMap() {
+  final m = <int, int>{};
+  for (var i = 0; i < 20000; i++) {
+    m[i] = i;
+  }
+  var t = 0;
+  while (m.isNotEmpty) {
+    final k = m.keys.first;
+    t += m.remove(k)!;
+  }
+  return t + m.length;
+}
+
+// Order is kept across a compaction.
+const List<int> orderAfterRemovals() {
+  final s = <int>{};
+  for (var i = 0; i < 100; i++) {
+    s.add(i);
+  }
+  for (var i = 0; i < 100; i += 3) {
+    s.remove(i);
+  }
+  for (var i = 0; i < 60; i++) {
+    s.remove(s.first);
+  }
+  s.add(-1);
+  return [...s];
+}
+
+const List<String> mapOrderAfterRemovals() {
+  final m = <String, int>{};
+  for (var i = 0; i < 100; i++) {
+    m['k$i'] = i;
+  }
+  for (var i = 0; i < 90; i++) {
+    m.remove('k$i');
+  }
+  m['z'] = 0;
+  return [for (final e in m.entries) '${e.key}=${e.value}'];
+}
+
+const int a = setFirstLast();
+const int b = viewMembers();
+const int c = viewLast();
+const int d = drainSet();
+const int e = drainMap();
+const List<int> f = orderAfterRemovals();
+const List<String> g = mapOrderAfterRemovals();
+
+void main() {
+  Expect.equals(setFirstLast(), a);
+  Expect.equals(viewMembers(), b);
+  Expect.equals(viewLast(), c);
+  Expect.equals(drainSet(), d);
+  Expect.equals(drainMap(), e);
+  Expect.listEquals(orderAfterRemovals(), f);
+  Expect.listEquals(mapOrderAfterRemovals(), g);
+  Expect.equals(9999900000, a);
+  Expect.equals(199990000, d);
+  Expect.equals(199990000, e);
+}
