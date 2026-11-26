@@ -1,0 +1,37 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+import 'package:hooks/hooks.ray';
+
+import 'raya_source.ray';
+import 'validation.ray';
+
+/// The protocol extension for the sources pass (Raya SP-026): build hooks
+/// declaring generated Raya libraries ([RayaSource]).
+///
+/// hooks_runner's `buildRayaSources` runs each build hook that depends on
+/// `package:raya_sources` with this as the only extension, so the config has
+/// no target (OS, architecture, link mode) and one cache entry per package.
+final class RayaSourcesExtension extends ProtocolExtension {
+  RayaSourcesExtension();
+
+  @override
+  void setupBuildInput(BuildInputBuilder input) {
+    input.config.addBuildAssetTypes([RayaSourceType.type]);
+  }
+
+  @override
+  Future<ValidationErrors> validateBuildOutput(
+    BuildInput input,
+    BuildOutput output,
+  ) => validateRayaSourcesBuildOutput(input, output);
+
+  @override
+  Iterable<Uri> outputFiles(List<EncodedAsset> assets) sync* {
+    for (final asset in assets) {
+      if (!asset.isRayaSource) continue;
+      final file = asset.encoding['file'];
+      if (file is String) yield Uri.file(file);
+    }
+  }
+}

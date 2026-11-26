@@ -46,6 +46,7 @@ final testSuiteDirectories = [
   SuiteDirectory('third_party/pkg/native/pkgs/hooks_runner'),
   SuiteDirectory('third_party/pkg/native/pkgs/hooks'),
   SuiteDirectory('third_party/pkg/native/pkgs/native_toolchain_c'),
+  SuiteDirectory('third_party/pkg/native/pkgs/raya_sources'), // Raya (SP-026)
   SuiteDirectory('third_party/pkg/native/pkgs/record_use'),
   SuiteDirectory('third_party/pkg/package_config'),
   SuiteDirectory('utils/tests/peg'),

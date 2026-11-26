@@ -25,6 +25,7 @@ import 'src/commands/debug_adapter.ray';
 import 'src/commands/development_service.ray';
 import 'src/commands/devtools.ray';
 import 'src/commands/fix.ray';
+import 'src/commands/hooks.ray'; // Raya (SP-026)
 import 'src/commands/info.ray';
 import 'src/commands/install.ray';
 import 'src/commands/installed.ray';
@@ -35,6 +36,7 @@ import 'src/commands/tooling_daemon.ray';
 import 'src/commands/uninstall.ray';
 import 'src/core.ray';
 import 'src/experiments.ray';
+import 'src/native_assets.ray'; // Raya (SP-026)
 import 'src/sdk.ray';
 import 'src/unified_analytics.ray';
 import 'src/utils.ray';
@@ -129,6 +131,7 @@ class DartdevRunner extends CommandRunner<int> {
     addCommand(DevelopmentServiceCommand(verbose: verbose));
     addCommand(DevToolsCommand(verbose: verbose));
     addCommand(FixCommand(verbose: verbose));
+    addCommand(HooksCommand(verbose: verbose)); // Raya (SP-026)
     addCommand(
       FormatCommand(
         verbose: verbose,
@@ -322,6 +325,13 @@ class DartdevRunner extends CommandRunner<int> {
     // Any caught non-UsageExceptions when running the sub command.
     try {
       exitCode = await super.runCommand(topLevelResults);
+      // Raya (SP-026): after a successful `pub get` (and the commands that
+      // resolve like it), the sources pass for the workspace members and
+      // path dependencies, so hook-generated libraries exist before anything
+      // reads them. A failing hook fails the command.
+      if (exitCode == 0) {
+        exitCode = await _rayaSourcesAfterPub(topLevelResults);
+      }
       if (unifiedAnalytics.telemetryEnabled) {
         // Send the event to analytics
         final path = commandNames.join('/');
@@ -355,5 +365,42 @@ class DartdevRunner extends CommandRunner<int> {
     }
 
     return exitCode;
+  }
+
+  /// Raya (SP-026): the sources pass after `pub get`, `upgrade`,
+  /// `downgrade`, `add` and `remove` (not `--dry-run`), for the workspace
+  /// members and path dependencies only: hosted packages' hooks don't run at
+  /// get time. Returns the command's exit code (65 if the pass failed).
+  static Future<int> _rayaSourcesAfterPub(ArgResults topLevelResults) async {
+    final pub = topLevelResults.command;
+    final sub = pub?.command;
+    if (pub?.name != 'pub' || sub == null) return 0;
+    if (!const {'get', 'upgrade', 'downgrade', 'add', 'remove'}.contains(
+      sub.name,
+    )) {
+      return 0;
+    }
+    if (sub.options.contains('dry-run') && sub.flag('dry-run')) return 0;
+    final directory = sub.options.contains('directory')
+        ? sub.option('directory')
+        : null;
+    final dir = io.Directory(directory ?? '.').absolute.uri;
+    final packageConfigUri = await DartNativeAssetsBuilder.findPackageConfigUri(
+      dir,
+    );
+    if (packageConfigUri == null) return 0;
+    final packageConfig = await DartNativeAssetsBuilder.loadPackageConfig(
+      packageConfigUri,
+    );
+    if (packageConfig == null) return DartdevCommand.errorExitCode;
+    final result = await DartNativeAssetsBuilder.runRayaSourcesPass(
+      packageConfigUri,
+      packageConfig: packageConfig,
+      packages: await DartNativeAssetsBuilder.localPackages(
+        packageConfigUri,
+        packageConfig,
+      ),
+    );
+    return result == null ? DartdevCommand.errorExitCode : 0;
   }
 }
