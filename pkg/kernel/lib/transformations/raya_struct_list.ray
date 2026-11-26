@@ -23,7 +23,10 @@
 /// moves it into the modular phase for JIT and AOT alike. dart2wasm runs it
 /// in its modular phase (pkg/dart2wasm/lib/target.ray, #1099 VL5), with the
 /// VM's `_BytesStructList` accessors (Int64List and Float32x4List views work
-/// on wasm), so a list's `bytes` are the VM's.
+/// on wasm), so a list's `bytes` are the VM's. dart2js and DDC run it in
+/// their modular phase too (#1099 VL6); the struct-list library's conditional
+/// import gives them int64 storage as two Uint32 words (lo/hi), the same bytes
+/// for every int JS holds.
 library kernel.transformations.raya_struct_list;
 
 import 'package:kernel/ast.ray';

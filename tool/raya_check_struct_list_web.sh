@@ -1,20 +1,26 @@
 #!/usr/bin/env bash
-# SP-005 web guard (#1099 VL5): on dart2wasm, StructList<C> of a
-# `@pragma('raya:value')` class stores C's fields inline with the VM's
-# _BytesStructList accessors, and value-class fields of ordinary classes are
-# stored inline (dart2wasm is whole-program, #1099 D6). So:
-#  - tests/web/raya_struct_list_test.ray passes on dart2wasm (node) and on the
-#    VM in AOT, and the list bytes it dumps are the same on both;
+# SP-005 web guard (#1099 VL5, VL6): on dart2wasm, dart2js and DDC,
+# StructList<C> of a `@pragma('raya:value')` class stores C's fields inline in
+# C layout, the bytes the VM stores; dart2wasm with the VM's _BytesStructList
+# accessors, dart2js and DDC with int64 fields as two Uint32 words, lo/hi
+# (runtime/tests/vm/dart/raya_struct_list_i64_js.ray, picked by the
+# `raya.library.js_util` conditional import). On dart2wasm, value-class fields
+# of ordinary classes are stored inline too (whole-program, #1099 D6). So:
+#  - tests/web/raya_struct_list_test.ray passes on dart2wasm, dart2js, DDC
+#    (node) and on the VM in AOT; the list bytes it dumps with ints up to
+#    +-2^53 (`bytes:`) are the same on all four, and the dump with the int64
+#    extremes (`bytes64:`) is the same on the VM and dart2wasm;
 #  - tests/web/raya_value_inline_fields_test.ray passes on dart2wasm, and
 #    dart2wasm's kernel before TFA has the inline slots.
-# tools/test.py runs the same files on dart2wasm (tool/raya_gates.txt, SP-005
-# web line, d8); this script needs only node, and adds the VM comparison.
+# tools/test.py runs the same files on the web targets (tool/raya_gates.txt,
+# SP-005 web lines, d8); this script needs only node, and adds the VM
+# comparison.
 #
 # Usage: tool/raya_check_struct_list_web.sh <dart-sdk> [--from-source]
 #   <dart-sdk>       a built SDK (its compilers and platform dills), e.g.
 #                    xcodebuild/ReleaseARM64/dart-sdk.
-#   --from-source    run dart2wasm and the VM's gen_kernel from this
-#                    checkout's pkg/ sources on <dart-sdk>'s VM, with
+#   --from-source    run dart2wasm, dart2js, DDC and the VM's gen_kernel from
+#                    this checkout's pkg/ sources on <dart-sdk>'s VM, with
 #                    <dart-sdk>'s platform dills, gen_snapshot and
 #                    dartaotruntime (no build: proves a pkg/ change against a
 #                    released SDK). Needs .dart_tool/package_config.json (run
@@ -51,13 +57,23 @@ if [[ $from_source == 1 ]]; then
     "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf --elf="$1.aot" "$1.dill"
   }
   vm_run() { "$sdk/bin/dartaotruntime" "$1.aot"; }
+  dart2js() { run_src "$here/pkg/compiler/lib/src/dart2js.ray" --platform-binaries="$internal/" \
+    --libraries-spec="$sdk/lib/libraries.json" --packages="$pc" -o "$1" "$2"; }
+  ddc_tool() { run_src "$here/pkg/dev_compiler/bin/dartdevc.ray" "$@"; }
   how="compilers from $here/pkg on $sdk"
 else
   dart2wasm() { local o="$1" f="$2"; shift 2; "$raya" compile wasm --packages="$pc" "$@" -o "$o" "$f"; }
   vm_aot() { "$raya" compile exe --packages="$pc" -o "$1" "$2"; }
   vm_run() { "$1"; }
+  dart2js() { "$raya" compile js --packages="$pc" -o "$1" "$2"; }
+  ddc_tool() { "$sdk/bin/dartaotruntime" "$sdk/bin/snapshots/dartdevc_aot.dart.snapshot" "$@"; }
   how="$sdk"
 fi
+# DDC CommonJS modules, compiled from the checkout's root (the test imports
+# ../../runtime/tests/vm/dart/...), so the module's export is its path.
+ddc() { (cd "$here" && ddc_tool --modules=common --dart-sdk-summary="$internal/ddc_outline.dill" \
+  --packages="$pc" -o "$1" "$2"); }
+mkdir -p "$work/ddc"
 
 cat > "$work/run_wasm.mjs" <<'JS'
 import {readFileSync} from 'node:fs';
@@ -66,6 +82,21 @@ const [mjs, wasm] = process.argv.slice(2);
 const module = await import(pathToFileURL(mjs).href);
 const compiled = await module.compile(readFileSync(wasm));
 (await compiled.instantiate({})).invokeMain();
+JS
+# Runs a DDC module the way pkg/dev_compiler/tool/ddb does with node.
+cat > "$work/run_ddc.cjs" <<'JS'
+delete Object.prototype.__proto__;
+Object.seal(Object.prototype);
+const sdk = require('dart_sdk');
+sdk.dart.global.self = sdk.dart.global;
+const mod = require(require('path').resolve(process.argv[2]));
+const lib = Object.values(mod).find((l) => l && typeof l.main == 'function');
+try {
+  sdk._isolate_helper.startRootIsolate(lib.main, []);
+} catch (e) {
+  sdk.core.print(sdk.dart.stackTrace(e));
+  process.exit(1);
+}
 JS
 
 # <name> [dart2wasm options]: compiles tests/web/<name>.ray with dart2wasm and
@@ -83,22 +114,48 @@ run_wasm() {
 
 echo "   raya_struct_list_test: dart2wasm"
 run_wasm raya_struct_list_test
+echo "   raya_struct_list_test: dart2js"
+dart2js "$work/raya_struct_list_test.js" "$here/tests/web/raya_struct_list_test.ray" > "$work/dart2js.c.log" 2>&1 \
+  || { cat "$work/dart2js.c.log" >&2; echo "FAIL: dart2js raya_struct_list_test" >&2; exit 1; }
+"$node" "$work/raya_struct_list_test.js" > "$work/raya_struct_list_test.dart2js.out" 2>&1 \
+  || { cat "$work/raya_struct_list_test.dart2js.out" >&2; echo "FAIL: raya_struct_list_test on dart2js" >&2; exit 1; }
+echo "   raya_struct_list_test: DDC"
+ddc_tool --modules common -o "$work/ddc/dart_sdk.js" --multi-root-scheme org-dartlang-sdk \
+  --multi-root-output-path "$sdk" "$internal/ddc_platform.dill" > "$work/ddc_sdk.log" 2>&1 \
+  || { cat "$work/ddc_sdk.log" >&2; echo "FAIL: DDC SDK modules" >&2; exit 1; }
+ddc "$work/ddc/raya_struct_list_test.js" tests/web/raya_struct_list_test.ray > "$work/ddc.c.log" 2>&1 \
+  || { cat "$work/ddc.c.log" >&2; echo "FAIL: DDC raya_struct_list_test" >&2; exit 1; }
+NODE_PATH="$work/ddc" "$node" "$work/run_ddc.cjs" "$work/ddc/raya_struct_list_test.js" \
+  > "$work/raya_struct_list_test.ddc.out" 2>&1 \
+  || { cat "$work/raya_struct_list_test.ddc.out" >&2; echo "FAIL: raya_struct_list_test on DDC" >&2; exit 1; }
 echo "   raya_struct_list_test: VM (AOT)"
 vm_aot "$work/vm_struct_list" "$here/tests/web/raya_struct_list_test.ray" > "$work/vm.c.log" 2>&1 \
   || { cat "$work/vm.c.log" >&2; echo "FAIL: VM AOT compile of raya_struct_list_test" >&2; exit 1; }
 vm_run "$work/vm_struct_list" > "$work/raya_struct_list_test.vm.out" 2>&1 \
   || { cat "$work/raya_struct_list_test.vm.out" >&2; echo "FAIL: raya_struct_list_test on the VM (AOT)" >&2; exit 1; }
-grep -q '^raya_struct_list_test: ok$' "$work/raya_struct_list_test.vm.out" \
-  || { cat "$work/raya_struct_list_test.vm.out" >&2; echo "FAIL: raya_struct_list_test on the VM: no ok line" >&2; exit 1; }
-vm_bytes="$(grep '^raya_struct_list_test bytes: ' "$work/raya_struct_list_test.vm.out")"
-wasm_bytes="$(grep '^raya_struct_list_test bytes: ' "$work/raya_struct_list_test.dart2wasm.out")"
-[[ "$vm_bytes" != *objects* ]] || { echo "FAIL: a StructList is not stored inline on the VM: $vm_bytes" >&2; exit 1; }
-if [[ "$vm_bytes" != "$wasm_bytes" ]]; then
-  echo "FAIL: StructList bytes differ" >&2
-  echo "  VM:        $vm_bytes" >&2
-  echo "  dart2wasm: $wasm_bytes" >&2
-  exit 1
-fi
+for t in vm dart2wasm dart2js ddc; do
+  grep -q '^raya_struct_list_test: ok$' "$work/raya_struct_list_test.$t.out" \
+    || { cat "$work/raya_struct_list_test.$t.out" >&2; echo "FAIL: raya_struct_list_test on $t: no ok line" >&2; exit 1; }
+done
+# <line tag> <target>: the hex dump that target printed.
+dump_of() { grep "^raya_struct_list_test $1: " "$work/raya_struct_list_test.$2.out" || true; }
+vm_bytes="$(dump_of bytes vm)"
+[[ -n "$vm_bytes" && "$vm_bytes" != *objects* ]] \
+  || { echo "FAIL: a StructList is not stored inline on the VM: $vm_bytes" >&2; exit 1; }
+for t in dart2wasm dart2js ddc; do
+  if [[ "$(dump_of bytes $t)" != "$vm_bytes" ]]; then
+    echo "FAIL: StructList bytes (ints up to 2^53) differ on $t" >&2
+    echo "  VM:   $vm_bytes" >&2
+    echo "  $t: $(dump_of bytes $t)" >&2
+    exit 1
+  fi
+done
+vm_bytes64="$(dump_of bytes64 vm)"
+[[ -n "$vm_bytes64" && "$(dump_of bytes64 dart2wasm)" == "$vm_bytes64" ]] \
+  || { echo "FAIL: StructList bytes with int64 extremes differ on dart2wasm (VM: $vm_bytes64)" >&2; exit 1; }
+for t in dart2js ddc; do
+  [[ -z "$(dump_of bytes64 $t)" ]] || { echo "FAIL: $t claims 64-bit ints" >&2; exit 1; }
+done
 hexdigits="${vm_bytes#raya_struct_list_test bytes: }"
 hexdigits="${hexdigits// /}"
 nbytes=$(( ${#hexdigits} / 2 ))
@@ -109,4 +166,4 @@ for slot in '_sc$pos$x' '_sc$acc$z' '_sc$frame$origin$y' '_sc$frame$visible'; do
   grep -qF "field core::" "$work/inline_fields.kernel.txt" && grep -qF " $slot;" "$work/inline_fields.kernel.txt" \
     || { echo "FAIL: dart2wasm did not store Body's value fields inline (no $slot)" >&2; exit 1; }
 done
-echo "OK: StructList on dart2wasm = VM AOT ($nbytes bytes, identical); inline fields on dart2wasm ($how)"
+echo "OK: StructList on dart2wasm, dart2js and DDC = VM AOT ($nbytes bytes with ints up to 2^53, identical on all four; int64 extremes identical on dart2wasm); inline fields on dart2wasm ($how)"
