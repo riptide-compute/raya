@@ -1,0 +1,163 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (#1099 VL4, D5) guarding test: hot reload of a program whose
+// StructList<C> are alive when C's layout changes.
+//
+// - Generation 1 gives both fields of C `@pragma('raya:f32')`: the layout
+//   (and with it the generated class `_StructList$C$<hash>`) changes from 16
+//   to 8 bytes per element, C's fields don't. The reload is accepted; the list
+//   made in generation 0 keeps its old class and reads and writes its own
+//   16-byte stride at float64 precision, and a list made after the reload
+//   uses the new 8-byte layout, as do sizeOf and fromBytes.
+// - Generation 2 adds a field to C. The old list's class can't build the new
+//   C from its bytes, so the VM rejects the reload with "C's layout changed:
+//   hot restart" and the program keeps running generation 1. (Without that
+//   check the VM accepted it, and the old list's `[]` then threw
+//   NoSuchMethodError: no constructor `C._raya$fields` with its arguments.)
+//   It is tried twice: right after generation 1, when the only list alive has
+//   a class generation 1 already removed from the library (no list of
+//   generation 1's class exists yet), and again once generation 1 has made
+//   lists of its own class. Both are rejected.
+// - Generation 3 goes back to generation 1's C and changes only code: applied.
+
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as path;
+
+import 'isolates/reload_utils.ray';
+
+// The StructList library, relative to the SDK root (the test's working
+// directory, as for the other reload tests).
+final _structListLib = Uri.file(
+  path.absolute(
+    path.join('runtime', 'tests', 'vm', 'dart', 'raya_struct_list_lib.ray'),
+  ),
+).toString();
+
+// Every wait on the child is bounded: a child that dies leaves nothing else
+// to keep this isolate alive, and the test would end without its checks.
+const _wait = Duration(minutes: 3);
+
+Future<void> main() async {
+  if (!currentVmSupportsReload) return;
+
+  await withTempDir('raya-struct-list-reload', (String tempDir) async {
+    final dills = await generateDills(tempDir, _program(_structListLib));
+    Expect.equals(4, dills.length);
+    final reloader = await launchOn(dills[0]).timeout(_wait);
+
+    var line = await reloader.waitUntilStdoutContains('gen0 ').timeout(_wait);
+    Expect.isTrue(line.contains('gen0 stride=16 size=16 v=0.1,7.0'), line);
+
+    final accepted = await reloader.reload(dills[1]).timeout(_wait);
+    Expect.equals('ReloadReport', accepted['type']);
+    Expect.equals(true, accepted['success'], '$accepted');
+
+    // Generation 2 straight after generation 1, before anything makes a list
+    // of generation 1's class: the only list alive is `old`, whose class
+    // generation 1 already removed from the library. It is still checked.
+    _expectRejected(await reloader.reload(dills[2]).timeout(_wait));
+
+    await reloader.writeToStdin('report');
+    line = await reloader.waitUntilStdoutContains('gen1 ').timeout(_wait);
+    // The old list: its own 16-byte stride, float64 values, also when written
+    // after the reload. The new list: 8 bytes per element, float32 values.
+    Expect.isTrue(
+      line.contains(
+        'gen1 old: stride=16 v=0.1,7.0 w=0.1 | '
+        'new: stride=8 size=8 v=0.10000000149011612,7.0 '
+        'fromBytes=0.10000000149011612',
+      ),
+      line,
+    );
+
+    // Generation 2 again, now that generation 1's class has lists too: still
+    // rejected.
+    _expectRejected(await reloader.reload(dills[2]).timeout(_wait));
+
+    // Still generation 1, lists intact.
+    await reloader.writeToStdin('report');
+    await reloader
+        .waitUntilStdoutContainsN('gen1 old: stride=16', 2)
+        .timeout(_wait);
+
+    // Generation 3 has generation 1's C again and only changes code: the
+    // reload after the rejected one is applied, the old list still reads its
+    // 16-byte stride.
+    final again = await reloader.reload(dills[3]).timeout(_wait);
+    Expect.equals(true, again['success'], '$again');
+    await reloader.writeToStdin('report');
+    line = await reloader.waitUntilStdoutContains('gen3 ').timeout(_wait);
+    Expect.isTrue(line.contains('gen3 stride=16 v=0.1'), line);
+
+    await reloader.writeToStdin('exit');
+    Expect.equals(0, await reloader.close().timeout(_wait));
+    print('raya_struct_list_reload_test: all generations checked');
+  });
+}
+
+void _expectRejected(Map report) {
+  Expect.equals('ReloadReport', report['type']);
+  Expect.equals(false, report['success'], '$report');
+  final notices = report['notices'] as List;
+  Expect.isTrue(
+    notices.any(
+      (n) => '${n['message']}'.contains("C's layout changed: hot restart"),
+    ),
+    '$notices',
+  );
+}
+
+String _program(String structListUri) =>
+    '''
+import 'raya:convert';
+import 'raya:io';
+import 'raya:typed_data';
+
+import '$structListUri';
+
+@pragma('raya:value')
+final class C {
+  const C(this.x, this.y); // @include-in-reload-0
+  const C(this.x, this.y); // @include-in-reload-1
+  const C(this.x, this.y, this.z); // @include-in-reload-2
+  const C(this.x, this.y); // @include-in-reload-3
+  @pragma('raya:f32') // @include-in-reload-1+
+  final double x;
+  @pragma('raya:f32') // @include-in-reload-1+
+  final double y;
+  final double z; // @include-in-reload-2
+}
+
+C mk(double x, double y) => C(x, y); // @include-in-reload-0
+C mk(double x, double y) => C(x, y); // @include-in-reload-1
+C mk(double x, double y) => C(x, y, 0); // @include-in-reload-2
+C mk(double x, double y) => C(x, y); // @include-in-reload-3
+
+// Made in generation 0, alive across the reloads.
+late final StructList<C> old;
+
+int stride(StructList<C> l) => l.bytes!.lengthInBytes ~/ l.length;
+
+void report() {
+  print('gen0 stride=\${stride(old)} size=\${StructList.sizeOf<C>()} v=\${old[1].x},\${old[1].y}'); // @include-in-reload-0
+  old[2] = mk(0.1, 3); // @include-in-reload-1+
+  final fresh = StructList<C>.filled(2, mk(0.1, 7)); // @include-in-reload-1+
+  final view = StructList<C>.fromBytes(Uint8List.fromList(fresh.bytes!)); // @include-in-reload-1+
+  print('gen1 old: stride=\${stride(old)} v=\${old[1].x},\${old[1].y} w=\${old[2].x} | ' // @include-in-reload-1+
+      'new: stride=\${stride(fresh)} size=\${StructList.sizeOf<C>()} v=\${fresh[1].x},\${fresh[1].y} ' // @include-in-reload-1+
+      'fromBytes=\${view[0].x}'); // @include-in-reload-1+
+  print('gen3 stride=\${stride(old)} v=\${old[1].x}'); // @include-in-reload-3
+}
+
+void main() {
+  old = StructList<C>.filled(4, mk(1.5, 2.25));
+  old[1] = mk(0.1, 7);
+  report();
+  stdin.transform(utf8.decoder).transform(const LineSplitter()).listen((line) {
+    if (line == 'exit') exit(0);
+    report();
+  });
+}
+''';

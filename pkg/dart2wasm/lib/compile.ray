@@ -25,6 +25,7 @@ import 'package:vm/kernel_front_end.ray' show writeDepfile;
 import 'package:vm/transformations/mixin_deduplication.ray'
     as mixin_deduplication
     show transformLibraries;
+import 'package:vm/transformations/raya_struct.ray' as raya_struct;
 import 'package:vm/transformations/record_use/record_use.ray' as record_use;
 import 'package:vm/transformations/to_string_transformer.ray'
     as to_string_transformer;
@@ -417,6 +418,18 @@ Future<CompilationResult> _runTfaPhase(
   CompilerPhaseInputOutputManager ioManager,
 ) async {
   var CfeResult(:component, :coreTypes) = cfeResult;
+
+  // Raya (SP-005, #1099 D6/VL5): value-class fields of ordinary classes store
+  // the value's scalar fields inline. It rewrites every reference to a field,
+  // so it needs the whole program: here, before the class hierarchy below is
+  // built and before TFA, so the generated getters, setters and slots are
+  // analysed like user code. (The StructList rewrite ran in the modular phase,
+  // target.ray.)
+  raya_struct.transformComponent(
+    component,
+    coreTypes,
+    inlinePragmas: const ['wasm:prefer-inline'],
+  );
 
   ClosedWorldClassHierarchy classHierarchy =
       ClassHierarchy(component, coreTypes) as ClosedWorldClassHierarchy;

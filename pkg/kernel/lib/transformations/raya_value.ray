@@ -19,12 +19,17 @@
 //   comparisons of values don't depend on where the VM allocated them. With
 //   other static types (`Object`, `dynamic`) `identical` on values stays
 //   unspecified, as for numbers and records.
+// - Fields constructor (#1099 D2): a valid value class with a C layout
+//   (raya_layout.ray) gets `C._raya$fields(f0, f1, ...)`, which sets the
+//   fields and runs nothing else. StructList, inline fields and FFI by value
+//   rebuild a `C` through it, from any library, so it is generated here, in
+//   C's own library. Targets run this pass before their FFI transforms.
 //
-// The VM reads the pragma into Class::is_raya_value_class (kernel_loader.cc).
-// Stock Dart ignores the pragma: the code still runs, with identity.
+// Shared by every target (pkg/kernel, #1099 D1). The VM reads the pragma into
+// Class::is_raya_value_class (kernel_loader.cc). Stock Dart ignores the
+// pragma: the code still runs, with identity.
 
-import 'package:_fe_analyzer_shared/src/messages/codes.ray'
-    show Code, Message;
+import 'package:_fe_analyzer_shared/src/messages/codes.ray' show Code, Message;
 import 'package:kernel/ast.ray';
 import 'package:kernel/class_hierarchy.ray';
 import 'package:kernel/core_types.ray';
@@ -32,24 +37,11 @@ import 'package:kernel/src/printer.ray' show AstTextStrategy;
 import 'package:kernel/target/targets.ray' show DiagnosticReporter;
 import 'package:kernel/type_environment.ray';
 
-const String rayaValuePragmaName = 'raya:value';
+import 'raya_layout.ray';
+
+export 'raya_layout.ray' show isRayaValueClass, rayaValuePragmaName;
 
 const Code _rayaValueClassCode = Code('RayaValueClass');
-
-/// Whether [cls] is annotated `@pragma('raya:value')`.
-bool isRayaValueClass(Class cls, CoreTypes coreTypes) {
-  for (final annotation in cls.annotations) {
-    if (annotation is! ConstantExpression) continue;
-    final constant = annotation.constant;
-    if (constant is! InstanceConstant ||
-        constant.classNode != coreTypes.pragmaClass) {
-      continue;
-    }
-    final name = constant.fieldValues[coreTypes.pragmaName.fieldReference];
-    if (name is StringConstant && name.value == rayaValuePragmaName) return true;
-  }
-  return false;
-}
 
 void transformLibraries(
   List<Library> libraries,
@@ -62,12 +54,21 @@ void transformLibraries(
     hierarchy,
     diagnosticReporter,
   );
+  final layouts = RayaLayouts(coreTypes);
   final changed = <Class>[];
   for (final library in libraries) {
-    for (final cls in library.classes) {
-      if (isRayaValueClass(cls, coreTypes) && transformer.checkAndComplete(cls)) {
-        changed.add(cls);
+    for (final cls in [...library.classes]) {
+      if (!isRayaValueClass(cls, coreTypes)) continue;
+      final (:ok, :added) = transformer.checkAndComplete(cls);
+      var classChanged = added;
+      if (ok) {
+        final layout = layouts.layoutOf(cls);
+        if (layout != null && layout.fieldsConstructor == null) {
+          layouts.addFieldsConstructor(layout);
+          classChanged = true;
+        }
       }
+      if (classChanged) changed.add(cls);
     }
   }
   if (changed.isNotEmpty) hierarchy.applyMemberChanges(changed);
@@ -153,8 +154,8 @@ class _RayaValueTransformer extends Transformer {
   }
 
   /// Reports what [cls] breaks, and adds `==` and `hashCode` when it declares
-  /// neither. Returns whether members were added.
-  bool checkAndComplete(Class cls) {
+  /// neither. Returns whether [cls] is valid and whether members were added.
+  ({bool ok, bool added}) checkAndComplete(Class cls) {
     final name = cls.name;
     var ok = true;
     void error(String message, [TreeNode? node, int? offset]) {
@@ -228,10 +229,10 @@ class _RayaValueTransformer extends Transformer {
         (eq ?? hash)!.fileOffset,
       );
     }
-    if (!ok || eq != null) return false;
+    if (!ok || eq != null) return (ok: ok, added: false);
     cls.addProcedure(_generateEquals(cls, fields));
     cls.addProcedure(_generateHashCode(cls, fields));
-    return true;
+    return (ok: true, added: true);
   }
 
   InstanceGet _get(Expression receiver, Field field) => InstanceGet(
@@ -395,7 +396,9 @@ class _RayaValueTransformer extends Transformer {
     final a = args[0], b = args[1];
     final aClass = _valueClassOf(a);
     if (aClass != null) {
-      final target = _equalsTarget(InterfaceType(aClass, Nullability.nonNullable));
+      final target = _equalsTarget(
+        InterfaceType(aClass, Nullability.nonNullable),
+      );
       return EqualsCall(
         a,
         b,
@@ -406,7 +409,9 @@ class _RayaValueTransformer extends Transformer {
     final bClass = _valueClassOf(b);
     if (bClass != null) {
       // Evaluate `a` first: let t = a in b == t.
-      final target = _equalsTarget(InterfaceType(bClass, Nullability.nonNullable));
+      final target = _equalsTarget(
+        InterfaceType(bClass, Nullability.nonNullable),
+      );
       final tmp = SyntheticVariable(
         initializer: a,
         type: a.getStaticType(_context!),
@@ -423,5 +428,4 @@ class _RayaValueTransformer extends Transformer {
     }
     return node;
   }
-
 }
