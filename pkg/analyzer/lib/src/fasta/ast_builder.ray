@@ -600,6 +600,23 @@ class AstBuilder extends StackListener {
     );
   }
 
+  /// Raya (SP-022): the `const` modifier of the function or getter whose end
+  /// event comes next ([handleRayaConstFunction] is called just before it).
+  Token? _rayaConstKeyword;
+
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    debugEvent("RayaConstFunction");
+    _rayaConstKeyword = constKeyword;
+  }
+
+  /// Raya (SP-022): returns and clears the pending `const` modifier.
+  Token? _takeRayaConstKeyword() {
+    var token = _rayaConstKeyword;
+    _rayaConstKeyword = null;
+    return token;
+  }
+
   @override
   void beginTypeVariable(Token token) {
     debugEvent("beginTypeVariable");
@@ -2390,6 +2407,7 @@ class AstBuilder extends StackListener {
       metadata: metadata,
       augmentKeyword: null,
       externalKeyword: null,
+      constKeyword: _takeRayaConstKeyword(), // Raya (SP-022)
       returnType: returnType,
       propertyKeyword: null,
       name: name.token,
@@ -3278,6 +3296,7 @@ class AstBuilder extends StackListener {
         metadata: metadata,
         augmentKeyword: augmentKeyword,
         externalKeyword: externalKeyword,
+        constKeyword: _takeRayaConstKeyword(), // Raya (SP-022)
         returnType: returnType,
         propertyKeyword: getOrSet,
         name: name.token,
@@ -6119,6 +6138,7 @@ class AstBuilder extends StackListener {
     );
 
     var bodyObject = pop();
+    var constKeyword = _takeRayaConstKeyword(); // Raya (SP-022)
     pop(); // initializers
     pop(); // separator
     var formalParameters = pop() as FormalParameterListImpl?;
@@ -6178,6 +6198,7 @@ class AstBuilder extends StackListener {
         augmentKeyword: modifiers?.augmentKeyword,
         externalKeyword: modifiers?.externalKeyword,
         modifierKeyword: modifiers?.abstractKeyword ?? modifiers?.staticKeyword,
+        constKeyword: constKeyword, // Raya (SP-022)
         returnType: returnType,
         propertyKeyword: getOrSet,
         operatorKeyword: operatorKeyword,

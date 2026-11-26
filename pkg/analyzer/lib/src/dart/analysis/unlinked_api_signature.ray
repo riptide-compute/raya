@@ -53,6 +53,11 @@ class _UnitApiSignatureComputer {
         );
         signature.addBool(declaration.isComplete);
         _addFunctionBodyModifiers(functionExpression.body);
+        // Raya (SP-022): a const function's body is part of its API (D7), as
+        // a const constructor's initializers are.
+        if (declaration.constKeyword != null) {
+          _addNode(functionExpression.body);
+        }
       } else if (declaration is MixinDeclarationImpl) {
         _addMixin(declaration);
       } else if (declaration is TopLevelVariableDeclaration) {
@@ -147,6 +152,10 @@ class _UnitApiSignatureComputer {
     signature.addBool(node.isComplete);
     _addFunctionBodyModifiers(node.body);
     signature.addBool(node.invokesSuperSelf);
+    // Raya (SP-022): a const method's body is part of its API (D7).
+    if (node.constKeyword != null) {
+      _addNode(node.body);
+    }
   }
 
   void _addMixin(MixinDeclarationImpl node) {

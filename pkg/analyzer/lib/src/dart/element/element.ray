@@ -2540,6 +2540,7 @@ abstract class ExecutableElementImpl extends FunctionTypedElementImpl
       'invokesSuperSelf': invokesSuperSelf,
       'isExtensionTypeMember': isExtensionTypeMember,
       'isExternal': isExternal,
+      'isRayaConst': isRayaConst,
       'isStatic': isStatic,
     };
   }
@@ -2645,6 +2646,11 @@ abstract class ExecutableElementImpl extends FunctionTypedElementImpl
   @trackedIncludedInId
   bool get isExternal {
     return _firstFragment.isExternal;
+  }
+
+  @generated
+  bool get isRayaConst {
+    return _firstFragment.isRayaConst;
   }
 
   @override
@@ -2810,6 +2816,7 @@ abstract class ExecutableFragmentImpl extends FunctionTypedFragmentImpl
       'isAsynchronous': isAsynchronous,
       'isExternal': isExternal,
       'isGenerator': isGenerator,
+      'isRayaConst': isRayaConst,
       'isStatic': isStatic,
     };
   }
@@ -2917,6 +2924,16 @@ abstract class ExecutableFragmentImpl extends FunctionTypedFragmentImpl
   /// The test may be based on the name of the executable element, in which
   /// case the result will be correct when the name is legal.
   bool get isOperator => false;
+
+  @generated
+  bool get isRayaConst {
+    return hasFlag(_FragmentStorageFlag.executableFragment_isRayaConst);
+  }
+
+  @generated
+  set isRayaConst(bool value) {
+    setFlag(_FragmentStorageFlag.executableFragment_isRayaConst, value);
+  }
 
   @generated
   bool get isStatic {
@@ -12041,6 +12058,9 @@ enum _ExecutableElementFlags {
   isExtensionTypeMember(element: _ElementFlagSource.stored),
   isExternal(fragment: true, element: _ElementFlagSource.firstFragment),
   isGenerator(fragment: true),
+  // Raya (SP-022): a const function, method or getter (D2). Named apart from
+  // a constructor's `isConst`, which shares this class hierarchy.
+  isRayaConst(fragment: true, element: _ElementFlagSource.firstFragment),
   isStatic(fragment: true, element: _ElementFlagSource.firstFragment);
 
   final bool fragment;
@@ -12140,6 +12160,7 @@ enum _FragmentStorageFlag {
   executableFragment_isAsynchronous,
   executableFragment_isExternal,
   executableFragment_isGenerator,
+  executableFragment_isRayaConst,
   executableFragment_isStatic,
   fieldFormalParameterFragment_isDeclaring,
   fieldFragment_isEnumConstant,
