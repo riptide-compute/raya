@@ -12,12 +12,12 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, shared with the web targets.
 import 'package:kernel/transformations/raya_data_class.ray' as data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as data_json;
+// Raya (SP-002; shared with the web targets, #1099 D1).
+import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/transformations/track_widget_constructor_locations.ray';
 
 import '../transformations/call_site_annotator.ray' as callSiteAnnotator;
 import '../transformations/deeply_immutable.ray' as deeply_immutable;
-// Raya (SP-002).
-import '../transformations/raya_value.ray' as raya_value;
 // Raya (SP-007).
 import '../transformations/raya_loops.ray' as raya_loops;
 // Raya (#2154).
@@ -213,6 +213,18 @@ class VmTarget extends Target {
     );
     logger?.call("Transformed mixin applications");
 
+    // Raya (SP-002): check @pragma('raya:value') classes, generate their
+    // field-wise ==/hashCode and their fields constructor C._raya$fields,
+    // compile identical() on them as ==. After mixins and before the FFI
+    // transforms, which build value classes through C._raya$fields (#1099 D2).
+    raya_value.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy,
+      diagnosticReporter,
+    );
+    logger?.call("Transformed raya:value classes");
+
     List<Library>? transitiveImportingDartFfi = ffiHelper
         .calculateTransitiveImportsOfDartFfiIfUsed(component, libraries);
     if (transitiveImportingDartFfi == null) {
@@ -267,16 +279,6 @@ class VmTarget extends Target {
       diagnosticReporter,
     );
     logger?.call("Validated deeply immutable");
-
-    // Raya (SP-002): check @pragma('raya:value') classes, generate their
-    // field-wise ==/hashCode, compile identical() on them as ==.
-    raya_value.transformLibraries(
-      libraries,
-      coreTypes,
-      hierarchy,
-      diagnosticReporter,
-    );
-    logger?.call("Transformed raya:value classes");
 
     // Raya: data class ==/hashCode compare collections by content.
     data_class.transformLibraries(libraries, coreTypes);

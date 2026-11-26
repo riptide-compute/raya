@@ -1,7 +1,7 @@
 // `StructList`, a fixed-length list of `@pragma('raya:value')` instances
 // (Raya SP-005, docs/engine/raya.md). Raya's SDK tests carry a copy of
 // this file (`runtime/tests/vm/dart/raya_struct_list_lib.ray`); keep the two
-// identical: Raya's transformation (pkg/vm/lib/transformations/raya_struct.ray)
+// identical: Raya's transformation (pkg/kernel/lib/transformations/raya_struct_list.ray)
 // relies on the shape below, found by its pragmas, not on the library's location.
 //
 // On stock Dart, in JIT, and for element types that aren't value classes, a

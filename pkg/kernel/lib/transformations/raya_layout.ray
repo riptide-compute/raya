@@ -1,0 +1,261 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-005, #1099 VL1): the C layout of `@pragma('raya:value')` classes,
+/// shared by every target (VM, dart2wasm, dart2js, DDC).
+///
+/// A value class *has a layout* when it is annotated `@pragma('raya:value')`,
+/// is not abstract or generic, extends `Object` (no mixins), and has at least
+/// one instance field, all final, not late, without initializers, of a
+/// non-nullable type below. The layout is C's:
+///
+///  * fields in declaration order, each at its natural alignment; a nested
+///    value class is laid out inline the same way (a C struct member);
+///  * `double` is 8 bytes (`float64`), or 4 (`float32`) with
+///    `@pragma('raya:f32')` on the field; `int` is 8 (`int64`); `bool` is 1
+///    (`uint8`, 0 or 1); `Float32x4` is 16, aligned to 16;
+///  * the size is rounded up to the largest alignment.
+///
+/// Every class with a layout gets a fields constructor
+/// `C._raya$fields(f0, f1, ...)` in its own library, in the modular phase
+/// (raya_value.ray, before the FFI transforms): it sets the fields and runs
+/// nothing else. Code that rebuilds a `C` from stored fields (StructList,
+/// inline fields, FFI by value) calls it. A class whose kernel lacks it (an
+/// outline compiled without the transform) is not [RayaLayout.isComplete]:
+/// StructList keeps objects for it and inline fields leave it alone.
+library kernel.transformations.raya_layout;
+
+import 'package:kernel/ast.ray';
+import 'package:kernel/core_types.ray' show CoreTypes;
+
+const String rayaValuePragmaName = 'raya:value';
+const String rayaF32PragmaName = 'raya:f32';
+
+/// The name of the generated fields constructor (private to C's library).
+const String rayaFieldsConstructorName = r'_raya$fields';
+
+/// Whether [annotations] hold `@pragma('<name>')`.
+bool hasRayaPragma(
+  CoreTypes coreTypes,
+  List<Expression> annotations,
+  String name,
+) {
+  for (final annotation in annotations) {
+    if (annotation is! ConstantExpression) continue;
+    final constant = annotation.constant;
+    if (constant is! InstanceConstant ||
+        constant.classNode != coreTypes.pragmaClass) {
+      continue;
+    }
+    final value = constant.fieldValues[coreTypes.pragmaName.fieldReference];
+    if (value is StringConstant && value.value == name) return true;
+  }
+  return false;
+}
+
+/// Whether [cls] is annotated `@pragma('raya:value')`.
+bool isRayaValueClass(Class cls, CoreTypes coreTypes) =>
+    hasRayaPragma(coreTypes, cls.annotations, rayaValuePragmaName);
+
+/// The scalar kinds a layout stores. [suffix] names the StructList accessors
+/// (`_getF64`, `_setF64`, ...).
+enum RayaLeafKind {
+  f32('F32', 4),
+  f64('F64', 8),
+  i64('I64', 8),
+  boolean('Bool', 1),
+  f32x4('F32x4', 16);
+
+  final String suffix;
+  final int size;
+  RayaLeafKind(this.suffix, this.size);
+}
+
+/// One scalar slot of a flattened layout: the field path from the outer class
+/// to the slot, its kind and byte offset.
+class RayaLeaf {
+  final List<Field> path;
+  final RayaLeafKind kind;
+  final int offset;
+  RayaLeaf(this.path, this.kind, this.offset);
+}
+
+/// The layout of a value class: its fields (in order) and, per field, either a
+/// scalar kind or a nested layout.
+class RayaLayout {
+  final Class cls;
+  final List<Field> fields;
+
+  /// [RayaLeafKind] or [RayaLayout], parallel to [fields].
+  final List<Object> members;
+
+  /// Byte offset of each field within the class.
+  final List<int> offsets;
+  final int size, align;
+
+  RayaLayout(
+    this.cls,
+    this.fields,
+    this.members,
+    this.offsets,
+    this.size,
+    this.align,
+  );
+
+  /// `C._raya$fields`, when C's kernel has it.
+  Constructor? get fieldsConstructor => findFieldsConstructor(cls);
+
+  /// Whether this class and every nested one have their fields constructor.
+  bool get isComplete {
+    if (fieldsConstructor == null) return false;
+    for (final m in members) {
+      if (m is RayaLayout && !m.isComplete) return false;
+    }
+    return true;
+  }
+
+  /// Appends this layout's scalar slots, at [base], to [out].
+  void leaves(List<Field> prefix, int base, List<RayaLeaf> out) {
+    for (var i = 0; i < fields.length; i++) {
+      final path = [...prefix, fields[i]];
+      final m = members[i];
+      if (m is RayaLeafKind) {
+        out.add(RayaLeaf(path, m, base + offsets[i]));
+      } else {
+        (m as RayaLayout).leaves(path, base + offsets[i], out);
+      }
+    }
+  }
+
+  List<RayaLeaf> get allLeaves {
+    final out = <RayaLeaf>[];
+    leaves(const [], 0, out);
+    return out;
+  }
+}
+
+/// `C._raya$fields` in [cls], if its kernel has one.
+Constructor? findFieldsConstructor(Class cls) {
+  for (final c in cls.constructors) {
+    if (c.name.text == rayaFieldsConstructorName) return c;
+  }
+  return null;
+}
+
+/// Computes and caches layouts.
+class RayaLayouts {
+  final CoreTypes coreTypes;
+  final Map<Class, RayaLayout?> _layouts = {};
+
+  RayaLayouts(this.coreTypes);
+
+  /// The layout of [cls], or null when it has none (see the library comment).
+  /// Doesn't look at fields constructors; see [completeLayoutOf].
+  RayaLayout? layoutOf(Class cls) {
+    if (_layouts.containsKey(cls)) return _layouts[cls];
+    _layouts[cls] = null; // guards recursion
+    final layout = _compute(cls);
+    _layouts[cls] = layout;
+    return layout;
+  }
+
+  /// The layout of [cls] when code may rebuild a `C` from its fields: it
+  /// has a layout and [RayaLayout.isComplete].
+  RayaLayout? completeLayoutOf(Class cls) {
+    final layout = layoutOf(cls);
+    return layout != null && layout.isComplete ? layout : null;
+  }
+
+  RayaLayout? _compute(Class cls) {
+    if (!isRayaValueClass(cls, coreTypes)) return null;
+    if (cls.isAbstract ||
+        cls.typeParameters.isNotEmpty ||
+        cls.superclass != coreTypes.objectClass) {
+      return null;
+    }
+    if (cls.mixedInType != null) return null;
+    final fields = <Field>[], members = <Object>[], offsets = <int>[];
+    var size = 0, align = 1;
+    for (final field in cls.fields) {
+      if (field.isStatic) continue;
+      if (!field.isFinal || field.isLate || field.initializer != null) {
+        return null;
+      }
+      final type = field.type;
+      if (type is! InterfaceType ||
+          type.nullability != Nullability.nonNullable) {
+        return null;
+      }
+      Object member;
+      int fieldSize, fieldAlign;
+      final c = type.classNode;
+      if (c == coreTypes.doubleClass) {
+        member = hasRayaPragma(coreTypes, field.annotations, rayaF32PragmaName)
+            ? RayaLeafKind.f32
+            : RayaLeafKind.f64;
+      } else if (c == coreTypes.intClass) {
+        member = RayaLeafKind.i64;
+      } else if (c == coreTypes.boolClass) {
+        member = RayaLeafKind.boolean;
+      } else if (c.name == 'Float32x4' &&
+          c.enclosingLibrary.importUri.toString() == 'raya:typed_data') {
+        member = RayaLeafKind.f32x4;
+      } else {
+        final nested = layoutOf(c);
+        if (nested == null) return null;
+        member = nested;
+      }
+      if (member is RayaLeafKind) {
+        fieldSize = member.size;
+        fieldAlign = member.size;
+      } else {
+        fieldSize = (member as RayaLayout).size;
+        fieldAlign = member.align;
+      }
+      size = (size + fieldAlign - 1) & -fieldAlign;
+      fields.add(field);
+      members.add(member);
+      offsets.add(size);
+      size += fieldSize;
+      if (fieldAlign > align) align = fieldAlign;
+    }
+    if (fields.isEmpty) return null;
+    size = (size + align - 1) & -align;
+    return RayaLayout(cls, fields, members, offsets, size, align);
+  }
+
+  /// Builds `C._raya$fields(f0, f1, ...)` for [layout] (sets the fields, runs
+  /// nothing else) and adds it to C, unless C already has it.
+  Constructor addFieldsConstructor(RayaLayout layout) {
+    final existing = layout.fieldsConstructor;
+    if (existing != null) return existing;
+    final cls = layout.cls;
+    final params = [
+      for (final f in layout.fields)
+        PositionalParameter(
+          cosmeticName: f.name.text,
+          type: f.type,
+          isSynthesized: true,
+        ),
+    ];
+    final objectConstructor = coreTypes.objectClass.constructors.single;
+    final ctor = Constructor(
+      FunctionNode(
+        EmptyStatement(),
+        positionalParameters: params,
+        returnType: const VoidType(),
+      ),
+      name: Name(rayaFieldsConstructorName, cls.enclosingLibrary),
+      isSynthetic: true,
+      fileUri: cls.fileUri,
+      initializers: [
+        for (var i = 0; i < params.length; i++)
+          FieldInitializer(layout.fields[i], VariableGet(params[i])),
+        SuperInitializer(objectConstructor, Arguments.empty()),
+      ],
+    )..fileOffset = cls.fileOffset;
+    cls.addConstructor(ctor);
+    return ctor;
+  }
+}
