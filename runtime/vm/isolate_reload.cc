@@ -2081,6 +2081,159 @@ void ProgramReloadContext::ValidateReload() {
     }
     map.Release();
   }
+
+  ValidateRayaStructLists();
+}
+
+// Raya (#1099 D5). StructList<C> of a value class C is a generated class
+// `_StructList$C$<hash>` (pkg/kernel raya_struct_list.ray) whose name hashes
+// C's layout, including every field path. When a reload changes the layout,
+// the class of lists made before it is removed from its library and those
+// lists keep it, reading their old stride. Its operator [] builds a C through
+// C._raya$fields(...) from the old fields, which is right only while C keeps
+// the same instance fields (names, order, types, nested value classes alike),
+// as when a field gains or loses @pragma('raya:f32'). Any other change can't
+// be applied to the live lists: reject the reload.
+class RayaStructListLayoutChanged : public ClassReasonForCancelling {
+ public:
+  RayaStructListLayoutChanged(Zone* zone, const Class& from, const Class& to)
+      : ClassReasonForCancelling(zone, from, to) {}
+
+ private:
+  StringPtr ToString() {
+    return String::NewFormatted("%s's layout changed: hot restart",
+                                to_.ScrubbedNameCString());
+  }
+};
+
+static constexpr const char kRayaStructListPrefix[] = "_StructList$";
+static constexpr const char kRayaFieldsConstructor[] = "._raya$fields";
+
+// Whether [new_cls] (the reloaded [old_cls]) is a value class with the same
+// instance fields as [old_cls] and a fields constructor; nested value classes
+// are compared the same way. [old_table] is the class table before the reload,
+// [new_table] the one being loaded: a reloaded class keeps its cid.
+static bool RayaSameValueFields(Thread* thread,
+                                ClassTable* old_table,
+                                ClassTable* new_table,
+                                const Class& old_cls,
+                                const Class& new_cls,
+                                intptr_t depth) {
+  if (old_cls.ptr() == new_cls.ptr()) return true;  // Not reloaded.
+  if (depth > 32 || old_cls.IsNull() || new_cls.IsNull()) return false;
+  if (!old_cls.is_finalized()) return false;
+  Zone* zone = thread->zone();
+  if (!Error::Handle(zone, new_cls.EnsureIsFinalized(thread)).IsNull()) {
+    return false;
+  }
+  if (!new_cls.is_raya_value_class()) return false;
+  bool has_fields_constructor = false;
+  const Array& functions = Array::Handle(zone, new_cls.current_functions());
+  Function& function = Function::Handle(zone);
+  String& name = String::Handle(zone);
+  for (intptr_t i = 0; i < functions.Length(); i++) {
+    function ^= functions.At(i);
+    if (!function.IsGenerativeConstructor()) continue;
+    name = function.name();
+    if (strstr(name.ToCString(), kRayaFieldsConstructor) != nullptr) {
+      has_fields_constructor = true;
+      break;
+    }
+  }
+  if (!has_fields_constructor) return false;
+
+  const Array& old_fields = Array::Handle(zone, old_cls.fields());
+  const Array& new_fields = Array::Handle(zone, new_cls.fields());
+  Field& old_field = Field::Handle(zone);
+  Field& new_field = Field::Handle(zone);
+  String& old_name = String::Handle(zone);
+  AbstractType& old_type = AbstractType::Handle(zone);
+  AbstractType& new_type = AbstractType::Handle(zone);
+  Class& old_nested = Class::Handle(zone);
+  Class& new_nested = Class::Handle(zone);
+  intptr_t j = 0;
+  for (intptr_t i = 0; i < old_fields.Length(); i++) {
+    old_field ^= old_fields.At(i);
+    if (old_field.is_static()) continue;
+    for (; j < new_fields.Length(); j++) {
+      new_field ^= new_fields.At(j);
+      if (!new_field.is_static()) break;
+    }
+    if (j == new_fields.Length()) return false;  // A field was removed.
+    j++;
+    old_name = old_field.name();
+    name = new_field.name();
+    if (!old_name.Equals(name)) return false;
+    old_type = old_field.type();
+    new_type = new_field.type();
+    if (!old_type.HasTypeClass() || !new_type.HasTypeClass() ||
+        old_type.type_class_id() != new_type.type_class_id() ||
+        old_type.IsNullable() != new_type.IsNullable()) {
+      return false;
+    }
+    const intptr_t cid = old_type.type_class_id();
+    old_nested = old_table->At(cid);
+    if (old_nested.is_raya_value_class()) {
+      new_nested = new_table->At(cid);
+      if (!RayaSameValueFields(thread, old_table, new_table, old_nested,
+                               new_nested, depth + 1)) {
+        return false;
+      }
+    }
+  }
+  for (; j < new_fields.Length(); j++) {
+    new_field ^= new_fields.At(j);
+    if (!new_field.is_static()) return false;  // A field was added.
+  }
+  return true;
+}
+
+// Every list class that was ever allocated is checked, not only the ones this
+// reload removes from their library: a class an earlier (accepted) reload
+// removed is in no library any more, but its lists may still be alive and read
+// C through the old fields. Reloads are only accepted while C's fields stay the
+// same, so comparing C before and after this reload covers every older
+// generation too.
+void ProgramReloadContext::ValidateRayaStructLists() {
+  Thread* thread = Thread::Current();
+  ClassTable* old_table = IG->heap_walk_class_table();
+  ClassTable* new_table = IG->class_table();
+  Class& list_cls = Class::Handle(Z);
+  Type& super_type = Type::Handle(Z);
+  TypeArguments& args = TypeArguments::Handle(Z);
+  AbstractType& element = AbstractType::Handle(Z);
+  Class& old_cls = Class::Handle(Z);
+  Class& new_cls = Class::Handle(Z);
+  GrowableArray<intptr_t> reported;  // One reason per C.
+  const intptr_t num_cids = old_table->NumCids();
+  for (intptr_t list_cid = kNumPredefinedCids; list_cid < num_cids;
+       list_cid++) {
+    if (!old_table->HasValidClassAt(list_cid)) continue;
+    list_cls = old_table->At(list_cid);
+    // No list of this class was made: nothing reads its layout.
+    if (!list_cls.is_allocate_finalized()) continue;
+    if (strncmp(list_cls.ScrubbedNameCString(), kRayaStructListPrefix,
+                strlen(kRayaStructListPrefix)) != 0) {
+      continue;
+    }
+    super_type = list_cls.super_type();
+    if (super_type.IsNull()) continue;
+    args = super_type.arguments();
+    if (args.IsNull() || args.Length() == 0) continue;
+    element = args.TypeAt(args.Length() - 1);
+    if (!element.HasTypeClass()) continue;
+    const intptr_t cid = element.type_class_id();
+    if (reported.Contains(cid)) continue;
+    old_cls = old_table->At(cid);
+    new_cls = new_table->At(cid);
+    if (!old_cls.is_raya_value_class()) continue;
+    if (!RayaSameValueFields(thread, old_table, new_table, old_cls, new_cls,
+                             0)) {
+      reported.Add(cid);
+      group_reload_context_->AddReasonForCancelling(
+          new (Z) RayaStructListLayoutChanged(Z, old_cls, new_cls));
+    }
+  }
 }
 
 void IsolateGroupReloadContext::VisitObjectPointers(

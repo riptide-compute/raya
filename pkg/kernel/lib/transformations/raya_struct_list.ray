@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Raya (SP-005, #1099 VL1): `StructList<C>` of a value class stores its
+/// Raya (SP-005, #1099 VL1, VL4): `StructList<C>` of a value class stores its
 /// elements inline, in C layout (raya_layout.ray). Shared by every target.
 ///
 /// A `StructList<C>` (any class annotated `@pragma('raya:struct-list')`, see
@@ -19,54 +19,132 @@
 /// element size. Other element types, generic call sites and classes whose
 /// kernel lacks the fields constructor keep the library's object-backed list.
 ///
-/// The VM runs this from its AOT pipeline (kernel_front_end.ray); #1099 VL4
-/// moves it into the modular phase for JIT and AOT alike. dart2wasm runs it
-/// in its modular phase (pkg/dart2wasm/lib/target.ray, #1099 VL5), with the
-/// VM's `_BytesStructList` accessors (Int64List and Float32x4List views work
-/// on wasm), so a list's `bytes` are the VM's. dart2js and DDC run it in
-/// their modular phase too (#1099 VL6); the struct-list library's conditional
-/// import gives them int64 storage as two Uint32 words (lo/hi), the same bytes
-/// for every int JS holds.
+/// Modular (#1099 D4): the rewrite needs only the call site and C's layout, so
+/// the VM runs it in its modular phase (VmTarget, right after raya_value), for
+/// JIT, `raya run`, `raya test`, Evelyn debug and AOT alike: the same `bytes`,
+/// `sizeOf` and `fromBytes` everywhere.
+///
+/// The generated class is `_StructList$C$<layout hash>` (#1099 D5): the hash
+/// is the FNV-1a 32 of C's identity and flattened layout (size, alignment,
+/// every scalar's field path, kind and offset; see [structListLayoutKey]). It
+/// lives in C's library when that library is compiled in the same batch (a
+/// full compile, AOT), else in the using library, once per library. When a hot
+/// reload changes C's layout, new lists get a class with the new name and
+/// stride, and lists made before the reload keep their old class, which reads
+/// their old stride. That is only right while C's fields (names, order, types)
+/// stay the same, as when a field gains or loses `@pragma('raya:f32')`; the VM
+/// rejects any other layout change while such a list may be alive, since the
+/// old class can't build the new C ("C's layout changed: hot restart",
+/// isolate_reload.cc).
+///
+/// The web targets run it in their modular phase too. dart2wasm
+/// (pkg/dart2wasm/lib/target.ray, #1099 VL5) uses the VM's `_BytesStructList`
+/// accessors as they are (Int64List and Float32x4List views work on wasm), so
+/// a list's `bytes` are the VM's. dart2js and DDC (#1099 VL6) get int64
+/// storage as two Uint32 words (lo/hi) from the struct-list library's
+/// conditional import, the same bytes for every int JS holds.
 library kernel.transformations.raya_struct_list;
 
 import 'package:kernel/ast.ray';
+import 'package:kernel/class_hierarchy.ray';
 import 'package:kernel/core_types.ray' show CoreTypes;
+import 'package:kernel/reference_from_index.ray';
 
 import 'raya_layout.ray';
 
 const String rayaStructListPragmaName = 'raya:struct-list';
 const String rayaStructListBytesPragmaName = 'raya:struct-list-bytes';
 
-/// Rewrites the StructList call sites in [libraries], with the StructList
-/// library found among [component]'s libraries. [layouts] may be shared with
-/// other Raya passes. The generated accessors get one
-/// `@pragma(<name>)` per [inlinePragmas] entry (the VM's by default;
-/// dart2wasm passes its own, #1099 VL5). Returns the generated list classes,
-/// so a caller holding a class hierarchy can register them.
+/// The prefix of every generated list class name; the VM's reload check
+/// (isolate_reload.cc) looks for it.
+const String rayaStructListClassPrefix = r'_StructList$';
+
+/// Rewrites the StructList call sites in [libraries]. Generated classes go in
+/// C's library when it is one of [libraries], else in the using library.
+/// [layouts] may be shared with other Raya passes. When [hierarchy] is given,
+/// it is told about the generated classes. The generated accessors get one
+/// `@pragma(<name>)` per [inlinePragmas] entry (the VM's by default; the web
+/// targets pass their own, #1099 VL5, VL6). Returns the generated classes.
 List<Class> transformLibraries(
-  Component component,
   List<Library> libraries,
   CoreTypes coreTypes, {
+  ClassHierarchy? hierarchy,
   RayaLayouts? layouts,
+  ReferenceFromIndex? referenceFromIndex,
   List<String> inlinePragmas = const ['vm:prefer-inline'],
 }) {
-  final api = StructListApi.find(component, coreTypes);
-  if (api == null) return const [];
   final transformer = _StructListTransformer(
     coreTypes,
-    api,
     layouts ?? RayaLayouts(coreTypes),
+    libraries.toSet(),
+    referenceFromIndex,
     inlinePragmas,
   );
   for (final library in libraries) {
+    transformer.currentLibrary = library;
     library.transformChildren(transformer);
   }
   // Classes are added after the traversal, which iterates the libraries'
   // class lists.
-  for (final apply in transformer._pending) {
-    apply();
+  final added = <Class>[];
+  for (final list in transformer._listClasses.values) {
+    list.library.addClass(list.cls);
+    added.add(list.cls);
   }
-  return [for (final l in transformer._listClasses.values) l.cls];
+  if (added.isNotEmpty && hierarchy != null) {
+    // New classes in libraries the hierarchy already knows: have it visit
+    // those libraries again, which adds just the classes it has no info for
+    // (they have no subclasses to invalidate).
+    final libs = {for (final c in added) c.enclosingLibrary};
+    if (hierarchy is ClosedWorldClassHierarchy) {
+      hierarchy.knownLibraries.removeAll(libs);
+    }
+    hierarchy.applyTreeChanges(const [], libs, const []);
+  }
+  return added;
+}
+
+/// The text [structListClassName] hashes: C's library and name, then its
+/// size, alignment and every scalar slot's field path, kind and offset, in
+/// order. Equal keys mean a list's bytes read back as the same C, so a hot
+/// reload may hand old lists to the new class of the same name.
+String structListLayoutKey(RayaLayout layout) {
+  final cls = layout.cls;
+  final sb = StringBuffer()
+    ..write(cls.enclosingLibrary.importUri)
+    ..write('::')
+    ..write(cls.name)
+    ..write('|')
+    ..write(layout.size)
+    ..write('/')
+    ..write(layout.align);
+  for (final leaf in layout.allLeaves) {
+    sb
+      ..write('|')
+      ..write(leaf.path.map((f) => f.name.text).join('.'))
+      ..write(':')
+      ..write(leaf.kind.suffix)
+      ..write('@')
+      ..write(leaf.offset);
+  }
+  return sb.toString();
+}
+
+/// FNV-1a, 32 bits, over the UTF-16 code units of [s].
+int fnv1a32(String s) {
+  var h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++) {
+    h ^= s.codeUnitAt(i);
+    h = (h * 0x01000193) & 0xffffffff;
+  }
+  return h;
+}
+
+/// `_StructList$C$<FNV-1a 32 of the layout, 8 hex digits>`.
+String structListClassName(RayaLayout layout) {
+  final hash = fnv1a32(structListLayoutKey(layout));
+  return '$rayaStructListClassPrefix${layout.cls.name}\$'
+      '${hash.toRadixString(16).padLeft(8, '0')}';
 }
 
 /// The members of the struct-list library the generated code uses.
@@ -89,31 +167,20 @@ class StructListApi {
     this.accessors,
   );
 
-  /// The struct-list library's API in [component], or null when it isn't
-  /// there (or is missing a member).
-  static StructListApi? find(Component component, CoreTypes coreTypes) {
-    Class? listClass, bytesClass;
-    for (final library in component.libraries) {
-      for (final cls in library.classes) {
-        if (hasRayaPragma(
-          coreTypes,
-          cls.annotations,
-          rayaStructListPragmaName,
-        )) {
-          listClass = cls;
-          for (final other in library.classes) {
-            if (hasRayaPragma(
-              coreTypes,
-              other.annotations,
-              rayaStructListBytesPragmaName,
-            )) {
-              bytesClass = other;
-            }
-          }
-        }
+  /// The API of [listClass] (annotated `@pragma('raya:struct-list')`) and of
+  /// the bytes class in its library, or null when either misses a member.
+  static StructListApi? forListClass(Class listClass, CoreTypes coreTypes) {
+    Class? bytesClass;
+    for (final other in listClass.enclosingLibrary.classes) {
+      if (hasRayaPragma(
+        coreTypes,
+        other.annotations,
+        rayaStructListBytesPragmaName,
+      )) {
+        bytesClass = other;
       }
     }
-    if (listClass == null || bytesClass == null) return null;
+    if (bytesClass == null) return null;
 
     Procedure? proc(Class c, String name) {
       for (final p in c.procedures) {
@@ -162,25 +229,47 @@ class StructListApi {
   }
 }
 
-/// The generated list class of one layout.
+/// The generated list class of one layout, and the library it goes in.
 class _ListClass {
   final Class cls;
   final Constructor constructor;
-  _ListClass(this.cls, this.constructor);
+  final Library library;
+  _ListClass(this.cls, this.constructor, this.library);
 }
 
 class _StructListTransformer extends Transformer {
   final CoreTypes coreTypes;
-  final StructListApi api;
   final RayaLayouts layouts;
+  final Set<Library> batch;
+  final ReferenceFromIndex? referenceFromIndex;
   final List<String> inlinePragmas;
-  final Map<Class, _ListClass> _listClasses = {};
-  final List<void Function()> _pending = [];
+  late Library currentLibrary;
+
+  /// Per StructList class, its API; null when it is incomplete.
+  final Map<Class, StructListApi?> _apis = {};
+
+  /// Generated classes by (library they go in, class name).
+  final Map<(Library, String), _ListClass> _listClasses = {};
+
+  /// Classes an earlier run of this pass already added to a library.
+  final Map<(Library, String), _ListClass?> _found = {};
+
+  _ListClass? _existing(Library library, String name) =>
+      _found.putIfAbsent((library, name), () {
+        for (final c in library.classes) {
+          if (c.name != name) continue;
+          for (final ctor in c.constructors) {
+            if (ctor.name.text.isEmpty) return _ListClass(c, ctor, library);
+          }
+        }
+        return null;
+      });
 
   _StructListTransformer(
     this.coreTypes,
-    this.api,
     this.layouts,
+    this.batch,
+    this.referenceFromIndex,
     this.inlinePragmas,
   );
 
@@ -188,6 +277,23 @@ class _StructListTransformer extends Transformer {
     for (final name in inlinePragmas) {
       procedure.addAnnotation(ConstantExpression(_pragma(name)));
     }
+  }
+
+  /// The API when [target] is a member of a StructList class.
+  StructListApi? _apiFor(Procedure target) {
+    final listClass = target.enclosingClass;
+    if (listClass == null) return null;
+    return _apis.putIfAbsent(
+      listClass,
+      () =>
+          hasRayaPragma(
+            coreTypes,
+            listClass.annotations,
+            rayaStructListPragmaName,
+          )
+          ? StructListApi.forListClass(listClass, coreTypes)
+          : null,
+    );
   }
 
   InstanceConstant _pragma(String name) =>
@@ -210,35 +316,45 @@ class _StructListTransformer extends Transformer {
     functionType: functionType ?? target.getterType as FunctionType,
   );
 
-  /// The generated list class for [layout]'s class, in that class's library.
-  _ListClass _listClassFor(RayaLayout layout) {
-    final existing = _listClasses[layout.cls];
-    if (existing != null) return existing;
+  /// The generated list class for [layout]: in C's library when it is in
+  /// this batch, else in the library being transformed.
+  _ListClass _listClassFor(StructListApi api, RayaLayout layout) {
     final cls = layout.cls;
-    final library = cls.enclosingLibrary;
+    final library = batch.contains(cls.enclosingLibrary)
+        ? cls.enclosingLibrary
+        : currentLibrary;
+    final name = structListClassName(layout);
+    final existing = _listClasses[(library, name)] ?? _existing(library, name);
+    if (existing != null) return existing;
+
+    // Reuse the previous compile's references (incremental compiles).
+    final indexed = referenceFromIndex
+        ?.lookupLibrary(library)
+        ?.lookupIndexedClass(name);
     final elementType = InterfaceType(cls, Nullability.nonNullable);
     final listCls =
         Class(
-            name: '_RayaStructList\$${cls.name}',
+            name: name,
             supertype: Supertype(api.bytesClass, [elementType]),
             fileUri: cls.fileUri,
+            reference: indexed?.reference,
           )
           ..fileOffset = cls.fileOffset
           ..isFinal = true;
-    _pending.add(() => library.addClass(listCls));
 
     final bytesParam = PositionalParameter(
       cosmeticName: 'bytes',
       type: api.bytesConstructor.function.positionalParameters[0].type,
       isSynthesized: true,
     );
+    final ctorName = Name('');
     final ctor = Constructor(
       FunctionNode(
         EmptyStatement(),
         positionalParameters: [bytesParam],
         returnType: const VoidType(),
       ),
-      name: Name(''),
+      name: ctorName,
       isSynthetic: true,
       fileUri: cls.fileUri,
       initializers: [
@@ -251,6 +367,7 @@ class _StructListTransformer extends Transformer {
           ]),
         ),
       ],
+      reference: indexed?.lookupConstructorReference(ctorName),
     )..fileOffset = cls.fileOffset;
     listCls.addConstructor(ctor);
 
@@ -285,8 +402,9 @@ class _StructListTransformer extends Transformer {
       const VoidType(),
       Nullability.nonNullable,
     );
+    final getterName = Name('[]');
     final getter = Procedure(
-      Name('[]'),
+      getterName,
       ProcedureKind.Operator,
       FunctionNode(
         Block([
@@ -301,6 +419,7 @@ class _StructListTransformer extends Transformer {
         returnType: elementType,
       ),
       fileUri: cls.fileUri,
+      reference: indexed?.lookupGetterReference(getterName),
     )..fileOffset = cls.fileOffset;
     _preferInline(getter);
     listCls.addProcedure(getter);
@@ -346,8 +465,9 @@ class _StructListTransformer extends Transformer {
         ),
       );
     }
+    final setterName = Name('[]=');
     final setter = Procedure(
-      Name('[]='),
+      setterName,
       ProcedureKind.Operator,
       FunctionNode(
         Block(stores),
@@ -355,17 +475,20 @@ class _StructListTransformer extends Transformer {
         returnType: const VoidType(),
       ),
       fileUri: cls.fileUri,
+      reference: indexed?.lookupGetterReference(setterName),
     )..fileOffset = cls.fileOffset;
     _preferInline(setter);
     listCls.addProcedure(setter);
 
-    return _listClasses[cls] = _ListClass(listCls, ctor);
+    return _listClasses[(library, name)] = _ListClass(listCls, ctor, library);
   }
 
   @override
   TreeNode visitStaticInvocation(StaticInvocation node) {
     node.transformChildren(this);
     final target = node.target;
+    final api = _apiFor(target);
+    if (api == null) return node;
     if (target != api.filled &&
         target != api.fromBytes &&
         target != api.sizeOf) {
@@ -382,14 +505,14 @@ class _StructListTransformer extends Transformer {
     if (target == api.sizeOf) {
       return IntLiteral(layout.size)..fileOffset = node.fileOffset;
     }
-    final list = _listClassFor(layout);
+    final list = _listClassFor(api, layout);
     final listType = InterfaceType(list.cls, Nullability.nonNullable);
     final args = node.arguments.positional;
     if (target == api.fromBytes) {
       return ConstructorInvocation(list.constructor, Arguments([args[0]]))
         ..fileOffset = node.fileOffset;
     }
-    // filled(n, fill): let n = .., fill = .., l = new _RayaStructList$C(
+    // filled(n, fill): let n = .., fill = .., l = new _StructList$C$h(
     //   _alloc(n, size)) in { l._fill(fill); } l
     final lengthVar = SyntheticVariable(
       initializer: args[0],

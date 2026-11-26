@@ -43,10 +43,6 @@ import 'package:kernel/class_hierarchy.ray' show ClassHierarchy;
 import 'package:kernel/core_types.ray' show CoreTypes;
 import 'package:kernel/kernel.ray' show loadComponentFromBinary;
 import 'package:kernel/target/targets.ray' show Target, TargetFlags, getTarget;
-// Raya (SP-005, #1099 VL1).
-import 'package:kernel/transformations/raya_layout.ray' show RayaLayouts;
-import 'package:kernel/transformations/raya_struct_list.ray'
-    as raya_struct_list;
 import 'package:package_config/package_config.ray' show loadPackageConfigUri;
 
 import 'http_filesystem.ray' show HttpAwareFileSystem;
@@ -71,8 +67,7 @@ import 'transformations/no_dynamic_invocations_annotator.ray'
 import 'transformations/obfuscation_prohibitions_annotator.ray'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.ray' as record_use;
-// Raya (SP-005, #1099 VL1): inline fields (here) and StructList (pkg/kernel)
-// of value classes, in C layout.
+// Raya (SP-005, #1099 VL1): inline fields of value classes, in C layout.
 import 'transformations/raya_struct.ray' as raya_struct;
 import 'transformations/to_string_transformer.ray' as to_string_transformer;
 import 'transformations/type_flow/signature_shaking.ray'
@@ -822,19 +817,11 @@ Future runGlobalTransformations(
   // when building a platform dill file for VM/JIT case.
   mixin_deduplication.transformComponent(component, coreTypes, target);
 
-  // Raya (SP-005): value-class fields of ordinary classes and StructList<C>
-  // of a value class C store C's fields inline. Before TFA, so the generated
-  // classes are analysed like user code. Inline fields need the whole program
-  // (AOT only, #1099 D6); the StructList rewrite moves to the modular phase
-  // in #1099 VL4.
-  final rayaLayouts = RayaLayouts(coreTypes);
-  raya_struct.transformComponent(component, coreTypes, layouts: rayaLayouts);
-  raya_struct_list.transformLibraries(
-    component,
-    component.libraries,
-    coreTypes,
-    layouts: rayaLayouts,
-  );
+  // Raya (SP-005): value-class fields of ordinary classes store their fields
+  // inline. Before TFA, so the generated members are analysed like user code.
+  // Inline fields need the whole program, so they are AOT only (#1099 D6);
+  // the StructList rewrite runs in the modular phase (VmTarget, #1099 D4).
+  raya_struct.transformComponent(component, coreTypes);
 
   // Perform unreachable code elimination, which should be performed before
   // type flow analysis so TFA won't take unreachable code into account.
