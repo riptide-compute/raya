@@ -59,8 +59,12 @@ echo "== 5a. patch guarding tests"
 tool/raya_check_alias.sh "$sdk" || fail "SP-001 guard"
 while read -r id selector; do
   [[ -z "$id" || "$id" == \#* ]] && continue
-  if ls tests/"${selector%%/*}" runtime/tests/"${selector%%/*}" >/dev/null 2>&1 && \
-     find runtime/tests tests -path "*${selector#*/}*" -name '*_test.ray' 2>/dev/null | grep -q .; then
+  # A suite lives in tests/<suite> or runtime/tests/<suite> (one of them, not both), and the selector's
+  # pattern is a regex, as tools/test.py reads it: `ls a b` fails when either is missing and `find -path`
+  # takes a glob, which together skipped every guard (t_53121bfa).
+  suite="${selector%%/*}"
+  if [[ -d tests/$suite || -d runtime/tests/$suite ]] && \
+     find tests/"$suite" runtime/tests/"$suite" -name '*_test.ray' 2>/dev/null | grep -Eq -- "${selector#*/}"; then
     python3 tools/test.py --mode release --arch arm64 --progress line "$selector" > "$log_dir/test-$id.log" 2>&1 \
       || fail "$id guarding suite $selector (see $log_dir/test-$id.log)"
   else
