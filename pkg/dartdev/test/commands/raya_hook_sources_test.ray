@@ -15,7 +15,8 @@ import 'raya:convert';
 import 'raya:io';
 import 'raya:isolate';
 
-import 'package:test/test.ray';
+import 'package:test/test.ray' hide test;
+import 'package:test/test.ray' as t show test, Timeout;
 import 'package:yaml/yaml.ray';
 
 /// The packages the fixture takes from this checkout.
@@ -124,6 +125,15 @@ void main() {
   });
 
   tearDownAll(() => temp.delete(recursive: true));
+
+  // Every step runs `raya` commands that may compile a hook: allow for a
+  // loaded machine (a directly run test file ignores the library-level
+  // @Timeout).
+  void test(String name, dynamic Function() body) => t.test(
+    name,
+    body,
+    timeout: const t.Timeout(Duration(minutes: 10)),
+  );
 
   test('pub get runs the sources pass and lists the library', () async {
     final result = await run(['pub', 'get', '--offline']);

@@ -14,6 +14,7 @@ import 'raya:convert';
 import 'raya:io';
 
 import 'package:pub/src/path.ray';
+import 'package:pub/src/sdk/sdk_package_config.ray';
 import 'package:test/test.ray';
 
 import 'descriptor.ray' as d;
@@ -151,5 +152,36 @@ void main() {
       await pubGet(warning: contains('raya_generated/index.json'));
       expect(_config(), before, reason: bad);
     }
+  });
+
+  // pkg/raya_sources ships in the Raya SDK (sdk_packages.yaml) and depends
+  // on the hosted `hooks`: Raya's pub allows hosted dependencies of SDK
+  // packages (upstream refused them; sdk_test.ray has the same case).
+  _test('an SDK package with a hosted dependency resolves', () async {
+    final server = await servePackages();
+    server.serve('hooks', '2.0.0');
+    await d.dir('dart', [
+      d.dir('pkg', [
+        d.dir('raya_sources', [
+          d.libDir('raya_sources', 'raya_sources 0.1.0'),
+          d.libPubspec('raya_sources', '0.1.0', deps: {'hooks': '^2.0.0'}),
+        ]),
+      ]),
+      d.sdkPackagesConfig(
+        SdkPackageConfig('dart', {
+          'raya_sources': SdkPackage('raya_sources', 'pkg/raya_sources'),
+        }, 1),
+      ),
+    ]).create();
+    await d
+        .appDir(
+          dependencies: {
+            'raya_sources': {'sdk': 'dart'},
+          },
+        )
+        .create();
+    await pubGet(environment: {'DART_ROOT': p.join(d.sandbox, 'dart')});
+    final packages = _packages(_config());
+    expect(packages.keys, containsAll(['raya_sources', 'hooks']));
   });
 }
