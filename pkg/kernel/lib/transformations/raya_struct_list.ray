@@ -20,7 +20,10 @@
 /// kernel lacks the fields constructor keep the library's object-backed list.
 ///
 /// The VM runs this from its AOT pipeline (kernel_front_end.ray); #1099 VL4
-/// moves it into the modular phase for JIT and AOT alike.
+/// moves it into the modular phase for JIT and AOT alike. dart2wasm runs it
+/// in its modular phase (pkg/dart2wasm/lib/target.ray, #1099 VL5), with the
+/// VM's `_BytesStructList` accessors (Int64List and Float32x4List views work
+/// on wasm), so a list's `bytes` are the VM's.
 library kernel.transformations.raya_struct_list;
 
 import 'package:kernel/ast.ray';
@@ -33,19 +36,24 @@ const String rayaStructListBytesPragmaName = 'raya:struct-list-bytes';
 
 /// Rewrites the StructList call sites in [libraries], with the StructList
 /// library found among [component]'s libraries. [layouts] may be shared with
-/// other Raya passes.
-void transformLibraries(
+/// other Raya passes. The generated accessors get one
+/// `@pragma(<name>)` per [inlinePragmas] entry (the VM's by default;
+/// dart2wasm passes its own, #1099 VL5). Returns the generated list classes,
+/// so a caller holding a class hierarchy can register them.
+List<Class> transformLibraries(
   Component component,
   List<Library> libraries,
   CoreTypes coreTypes, {
   RayaLayouts? layouts,
+  List<String> inlinePragmas = const ['vm:prefer-inline'],
 }) {
   final api = StructListApi.find(component, coreTypes);
-  if (api == null) return;
+  if (api == null) return const [];
   final transformer = _StructListTransformer(
     coreTypes,
     api,
     layouts ?? RayaLayouts(coreTypes),
+    inlinePragmas,
   );
   for (final library in libraries) {
     library.transformChildren(transformer);
@@ -55,6 +63,7 @@ void transformLibraries(
   for (final apply in transformer._pending) {
     apply();
   }
+  return [for (final l in transformer._listClasses.values) l.cls];
 }
 
 /// The members of the struct-list library the generated code uses.
@@ -161,10 +170,22 @@ class _StructListTransformer extends Transformer {
   final CoreTypes coreTypes;
   final StructListApi api;
   final RayaLayouts layouts;
+  final List<String> inlinePragmas;
   final Map<Class, _ListClass> _listClasses = {};
   final List<void Function()> _pending = [];
 
-  _StructListTransformer(this.coreTypes, this.api, this.layouts);
+  _StructListTransformer(
+    this.coreTypes,
+    this.api,
+    this.layouts,
+    this.inlinePragmas,
+  );
+
+  void _preferInline(Procedure procedure) {
+    for (final name in inlinePragmas) {
+      procedure.addAnnotation(ConstantExpression(_pragma(name)));
+    }
+  }
 
   InstanceConstant _pragma(String name) =>
       InstanceConstant(coreTypes.pragmaClass.reference, const [], {
@@ -278,7 +299,7 @@ class _StructListTransformer extends Transformer {
       ),
       fileUri: cls.fileUri,
     )..fileOffset = cls.fileOffset;
-    getter.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+    _preferInline(getter);
     listCls.addProcedure(getter);
 
     // operator []=(int index, C value) { ...stores... }
@@ -332,7 +353,7 @@ class _StructListTransformer extends Transformer {
       ),
       fileUri: cls.fileUri,
     )..fileOffset = cls.fileOffset;
-    setter.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+    _preferInline(setter);
     listCls.addProcedure(setter);
 
     return _listClasses[cls] = _ListClass(listCls, ctor);

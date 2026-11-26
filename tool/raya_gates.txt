@@ -7,6 +7,7 @@ SP-002 web/raya_value -c dart2wasm -r d8
 SP-003 vm/dart/raya_shared_data
 SP-004 language/raya_data_classes
 SP-005 vm/dart/raya_(struct|value_inline|value_fields)
+SP-005 web/raya_(struct_list|value_inline_fields) -c dart2wasm -r d8
 SP-006 vm/dart/raya_checks
 SP-007 vm/dart/raya_value_(escape|loops)
 SP-008 vm/dart/raya_simd

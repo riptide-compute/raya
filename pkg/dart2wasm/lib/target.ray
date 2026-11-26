@@ -24,6 +24,8 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, the same as on the VM (t_1c5cb2b1).
 import 'package:kernel/transformations/raya_data_class.ray' as raya_data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as raya_data_json;
+import 'package:kernel/transformations/raya_struct_list.ray'
+    as raya_struct_list;
 // Raya (SP-002, #1099 VL2)
 import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/type_environment.ray';
@@ -427,6 +429,27 @@ class WasmTarget extends Target {
     raya_data_class.transformLibraries(libraries, coreTypes);
     raya_data_json.transformLibraries(libraries, coreTypes);
     logger?.call("Transformed data classes");
+
+    // Raya (SP-005, #1099 VL5): StructList<C> of a value class C stores C's
+    // fields inline, in C layout, with the VM's _BytesStructList accessors,
+    // so `bytes` are the VM's. Needs C._raya$fields (raya_value above).
+    final structLists = raya_struct_list.transformLibraries(
+      component,
+      libraries,
+      coreTypes,
+      inlinePragmas: const ['wasm:prefer-inline'],
+    );
+    if (structLists.isNotEmpty) {
+      // New classes in libraries the hierarchy already knows: have it visit
+      // those libraries again, which adds just the classes it has no info
+      // for (they have no subclasses to invalidate).
+      final libs = {for (final c in structLists) c.enclosingLibrary};
+      if (hierarchy is ClosedWorldClassHierarchy) {
+        hierarchy.knownLibraries.removeAll(libs);
+      }
+      hierarchy.applyTreeChanges(const [], libs, const []);
+    }
+    logger?.call("Transformed raya:struct-list call sites");
 
     List<Library>? transitiveImportingDartFfi = ffiHelper
         .calculateTransitiveImportsOfDartFfiIfUsed(component, libraries);

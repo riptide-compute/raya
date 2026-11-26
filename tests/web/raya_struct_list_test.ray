@@ -1,0 +1,235 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-005, #1099 VL5) guarding test: on dart2wasm, StructList<C> of a
+// @pragma('raya:value') class stores C's fields inline in C layout, with the
+// VM's _BytesStructList accessors (Int64List and Float32x4List views), so a
+// list's `bytes` are the bytes the VM (AOT) stores for the same list. The
+// last line printed is a hex dump of one list of every field kind;
+// tool/raya_check_struct_list_web.sh compares it with the VM's.
+//
+// The same StructList library as the VM test (runtime/tests/vm/dart).
+
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+import '../../runtime/tests/vm/dart/raya_struct_list_lib.ray';
+
+@pragma('raya:value')
+final class V3 {
+  const V3(this.x, this.y, this.z);
+  final double x, y, z;
+  V3 operator +(V3 o) => V3(x + o.x, y + o.y, z + o.z);
+  @override
+  String toString() => 'V3($x, $y, $z)';
+}
+
+// struct P { V3 pos; V3 vel; bool alive; int64_t id; }: 64 bytes.
+@pragma('raya:value')
+final class P {
+  const P(this.pos, this.vel, this.alive, this.id);
+  final V3 pos, vel;
+  final bool alive;
+  final int id;
+}
+
+// struct F { float x, y, z; }: 12 bytes, 4-byte aligned.
+@pragma('raya:value')
+final class F {
+  const F(this.x, this.y, this.z);
+  @pragma('raya:f32')
+  final double x;
+  @pragma('raya:f32')
+  final double y;
+  @pragma('raya:f32')
+  final double z;
+}
+
+// struct S { float32x4 v; double w; }: 32 bytes, 16-byte aligned.
+@pragma('raya:value')
+final class S {
+  S(this.v, this.w);
+  final Float32x4 v;
+  final double w;
+}
+
+// struct E { bool a; float b; bool c; int64_t d; }: 24 bytes (padding after
+// a, c).
+@pragma('raya:value')
+final class E {
+  const E(this.a, this.b, this.c, this.d);
+  final bool a;
+  @pragma('raya:f32')
+  final double b;
+  final bool c;
+  final int d;
+}
+
+// Not a value class: stays a List of objects.
+final class Plain {
+  const Plain(this.x);
+  final double x;
+}
+
+StructList<T> makeGeneric<T extends Object>(int n, T fill) =>
+    StructList<T>.filled(n, fill);
+
+double f32(double x) => (Float32List(1)..[0] = x)[0];
+
+/// Whether ints are 64-bit (VM, dart2wasm); false on dart2js and DDC.
+final bool int64 = !identical(1, 1.0);
+
+void testBasics() {
+  final l = StructList<V3>.filled(4, const V3(1, 2, 3));
+  Expect.equals(4, l.length);
+  Expect.equals(const V3(1, 2, 3), l[3]);
+  l[2] = const V3(4, 5, 6);
+  Expect.equals(const V3(4, 5, 6), l[2]);
+  Expect.equals(const V3(1, 2, 3), l[1]);
+  l[0] = l[2] + l[1];
+  Expect.equals(const V3(5, 7, 9), l[0]);
+  Expect.throws<RangeError>(() => l[4]);
+  Expect.throws<RangeError>(() => l[-1]);
+  Expect.throws<RangeError>(() => l[4] = const V3(0, 0, 0));
+  Expect.equals(0, StructList<V3>.filled(0, const V3(0, 0, 0)).length);
+}
+
+void testNested() {
+  final l =
+      StructList<P>.filled(3, const P(V3(1, 2, 3), V3(4, 5, 6), true, 7));
+  Expect.equals(const P(V3(1, 2, 3), V3(4, 5, 6), true, 7), l[1]);
+  l[1] = const P(V3(-1, -2, -3), V3(0, 0, 0), false, 1 << 40);
+  final p = l[1];
+  Expect.equals(const V3(-1, -2, -3), p.pos);
+  Expect.isFalse(p.alive);
+  Expect.equals(1 << 40, p.id);
+  Expect.isTrue(l[2].alive);
+  if (!int64) return;
+  // dart2wasm ints are int64, as on the VM. (Built at run time: dart2js
+  // rejects int literals JS can't hold, and VL6 runs this file there too.)
+  final max = int.parse('7fffffffffffffff', radix: 16);
+  final min = -max - 1;
+  l[0] = P(const V3(0, 0, 0), const V3(0, 0, 0), true, max);
+  Expect.equals(max, l[0].id);
+  l[0] = P(const V3(0, 0, 0), const V3(0, 0, 0), true, min);
+  Expect.equals(min, l[0].id);
+}
+
+void testF32AndSimd() {
+  final f = StructList<F>.filled(2, const F(0.1, 0.2, 0.3));
+  Expect.equals(f32(0.1), f[1].x); // stored as float32
+  Expect.equals(f32(0.3), f[0].z);
+  final s = StructList<S>.filled(2, S(Float32x4(1, 2, 3, 4), 5));
+  s[1] = S(Float32x4(5, 6, 7, 8), 9);
+  Expect.equals(6.0, s[1].v.y);
+  Expect.equals(9.0, s[1].w);
+  Expect.equals(4.0, s[0].v.w);
+}
+
+void testObjectBacked() {
+  final g = makeGeneric(2, const V3(1, 1, 1)); // T unknown at the call site
+  g[1] = const V3(2, 2, 2);
+  Expect.equals(const V3(2, 2, 2), g[1]);
+  Expect.isNull(g.bytes);
+  final o = StructList<Plain>.filled(2, const Plain(1));
+  Expect.isNull(o.bytes);
+  Expect.equals(-1, StructList.sizeOf<Plain>());
+}
+
+void testLayout() {
+  Expect.equals(24, StructList.sizeOf<V3>());
+  Expect.equals(64, StructList.sizeOf<P>());
+  Expect.equals(12, StructList.sizeOf<F>());
+  Expect.equals(32, StructList.sizeOf<S>());
+  Expect.equals(24, StructList.sizeOf<E>());
+
+  final l =
+      StructList<P>.filled(2, const P(V3(1, 2, 3), V3(4, 5, 6), true, 7));
+  l[1] = const P(V3(10, 20, 30), V3(40, 50, 60), false, -9);
+  final bytes = l.bytes;
+  if (bytes == null) {
+    Expect.fail('StructList<P> is not stored inline');
+    return;
+  }
+  Expect.equals(128, bytes.lengthInBytes);
+  final d = ByteData.sublistView(bytes);
+  Expect.equals(1.0, d.getFloat64(0, Endian.little));
+  Expect.equals(6.0, d.getFloat64(40, Endian.little));
+  Expect.equals(1, d.getUint8(48));
+  Expect.equals(7, d.getInt64(56, Endian.little));
+  Expect.equals(10.0, d.getFloat64(64, Endian.little));
+  Expect.equals(0, d.getUint8(64 + 48));
+  Expect.equals(-9, d.getInt64(64 + 56, Endian.little));
+
+  final f = StructList<F>.filled(2, const F(1.5, 2.5, 3.5));
+  final fb = f.bytes;
+  if (fb == null) {
+    Expect.fail('StructList<F> is not stored inline');
+    return;
+  }
+  Expect.equals(2.5, ByteData.sublistView(fb).getFloat32(16, Endian.little));
+
+  Expect.throws<ArgumentError>(() => StructList<V3>.fromBytes(Uint8List(25)));
+  Expect.throws<ArgumentError>(
+    () => StructList<V3>.fromBytes(Uint8List.sublistView(Uint8List(32), 4, 28)),
+  );
+}
+
+void testFromBytes() {
+  // A list over memory written elsewhere (as by WebGPU readback): the same
+  // bytes, read back through the generated accessors.
+  final raw = Uint8List(48);
+  final d = ByteData.sublistView(raw);
+  for (var i = 0; i < 6; i++) {
+    d.setFloat64(i * 8, i + 0.5, Endian.little);
+  }
+  final l = StructList<V3>.fromBytes(raw);
+  Expect.equals(2, l.length);
+  Expect.equals(const V3(3.5, 4.5, 5.5), l[1]);
+  l[0] = const V3(-1, -2, -3);
+  Expect.equals(-2.0, d.getFloat64(8, Endian.little));
+  Expect.identical(raw, l.bytes);
+}
+
+String hex(Uint8List b) {
+  final s = StringBuffer();
+  for (final x in b) {
+    s.write(x.toRadixString(16).padLeft(2, '0'));
+  }
+  return s.toString();
+}
+
+/// One list of every field kind, padding included. Uint8List starts zeroed
+/// on every target, so the padding bytes are zero on all of them.
+String dump() {
+  final p = StructList<P>.filled(
+    2,
+    const P(V3(1.25, -2.5, 3e-300), V3(-0.0, 1e300, 0.1), true, -2),
+  );
+  // Ints up to 2^53 (every target holds them exactly), then int64 extremes
+  // where ints are int64.
+  final big = int64 ? int.parse('123456789abcdef0', radix: 16) : 1 << 52;
+  final low = int64 ? -int.parse('7fffffffffffffff', radix: 16) - 1 : -(1 << 53);
+  p[1] = P(const V3(4, 5, 6), const V3(7, 8, 9), false, big);
+  final f = StructList<F>.filled(2, const F(0.1, -1.5, 3.4e38));
+  f[0] = const F(1, 2, 3);
+  final s = StructList<S>.filled(1, S(Float32x4(1.5, -2, 0.1, 1e30), -7.75));
+  final e = StructList<E>.filled(2, const E(true, 0.2, false, 1 << 50));
+  e[1] = E(false, -3, true, low);
+  return [p.bytes, f.bytes, s.bytes, e.bytes]
+      .map((b) => b == null ? 'objects' : hex(b))
+      .join(' ');
+}
+
+void main() {
+  testBasics();
+  testNested();
+  testF32AndSimd();
+  testObjectBacked();
+  testLayout();
+  testFromBytes();
+  print('raya_struct_list_test bytes: ${dump()}');
+  print('raya_struct_list_test: ok');
+}
