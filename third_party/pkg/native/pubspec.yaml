@@ -120,7 +120,6 @@ workspace:
   # - pkgs/objective_c/example/flutter_app  # Requires Flutter.
   # - pkgs/objective_c/example/path_provider_example  # Requires Flutter.
   - pkgs/pub_formats
-  - pkgs/raya_sources # Raya (SP-026)
   - pkgs/record_use
   - pkgs/record_use/test_data/drop_data_asset
   - pkgs/record_use/test_data/drop_dylib_recording
