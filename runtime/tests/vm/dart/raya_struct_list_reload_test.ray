@@ -16,6 +16,10 @@
 //   hot restart" and the program keeps running generation 1. (Without that
 //   check the VM accepted it, and the old list's `[]` then threw
 //   NoSuchMethodError: no constructor `C._raya$fields` with its arguments.)
+//   It is tried twice: right after generation 1, when the only list alive has
+//   a class generation 1 already removed from the library (no list of
+//   generation 1's class exists yet), and again once generation 1 has made
+//   lists of its own class. Both are rejected.
 // - Generation 3 goes back to generation 1's C and changes only code: applied.
 
 import 'package:expect/expect.ray';
@@ -41,14 +45,20 @@ Future<void> main() async {
   await withTempDir('raya-struct-list-reload', (String tempDir) async {
     final dills = await generateDills(tempDir, _program(_structListLib));
     Expect.equals(4, dills.length);
-    final reloader = await launchOn(dills[0]);
+    final reloader = await launchOn(dills[0]).timeout(_wait);
 
     var line = await reloader.waitUntilStdoutContains('gen0 ').timeout(_wait);
     Expect.isTrue(line.contains('gen0 stride=16 size=16 v=0.1,7.0'), line);
 
-    final accepted = await reloader.reload(dills[1]);
+    final accepted = await reloader.reload(dills[1]).timeout(_wait);
     Expect.equals('ReloadReport', accepted['type']);
     Expect.equals(true, accepted['success'], '$accepted');
+
+    // Generation 2 straight after generation 1, before anything makes a list
+    // of generation 1's class: the only list alive is `old`, whose class
+    // generation 1 already removed from the library. It is still checked.
+    _expectRejected(await reloader.reload(dills[2]).timeout(_wait));
+
     await reloader.writeToStdin('report');
     line = await reloader.waitUntilStdoutContains('gen1 ').timeout(_wait);
     // The old list: its own 16-byte stride, float64 values, also when written
@@ -62,16 +72,9 @@ Future<void> main() async {
       line,
     );
 
-    final rejected = await reloader.reload(dills[2]);
-    Expect.equals('ReloadReport', rejected['type']);
-    Expect.equals(false, rejected['success'], '$rejected');
-    final notices = rejected['notices'] as List;
-    Expect.isTrue(
-      notices.any(
-        (n) => '${n['message']}'.contains("C's layout changed: hot restart"),
-      ),
-      '$notices',
-    );
+    // Generation 2 again, now that generation 1's class has lists too: still
+    // rejected.
+    _expectRejected(await reloader.reload(dills[2]).timeout(_wait));
 
     // Still generation 1, lists intact.
     await reloader.writeToStdin('report');
@@ -82,7 +85,7 @@ Future<void> main() async {
     // Generation 3 has generation 1's C again and only changes code: the
     // reload after the rejected one is applied, the old list still reads its
     // 16-byte stride.
-    final again = await reloader.reload(dills[3]);
+    final again = await reloader.reload(dills[3]).timeout(_wait);
     Expect.equals(true, again['success'], '$again');
     await reloader.writeToStdin('report');
     line = await reloader.waitUntilStdoutContains('gen3 ').timeout(_wait);
@@ -92,6 +95,18 @@ Future<void> main() async {
     Expect.equals(0, await reloader.close().timeout(_wait));
     print('raya_struct_list_reload_test: all generations checked');
   });
+}
+
+void _expectRejected(Map report) {
+  Expect.equals('ReloadReport', report['type']);
+  Expect.equals(false, report['success'], '$report');
+  final notices = report['notices'] as List;
+  Expect.isTrue(
+    notices.any(
+      (n) => '${n['message']}'.contains("C's layout changed: hot restart"),
+    ),
+    '$notices',
+  );
 }
 
 String _program(String structListUri) =>
