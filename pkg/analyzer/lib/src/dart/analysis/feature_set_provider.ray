@@ -78,15 +78,20 @@ class FeatureSetProvider {
   // raya-data-classes has its files parsed with it wherever they are analyzed,
   // e.g. as a dependency of an app (the app's options don't reach them). The
   // front end compiles the whole program with the flag, so both agree.
-  final Map<String, bool> _rayaDataClassPackages = {};
+  // Raya (SP-022): the same for raya-const-functions.
+  static final List<ExperimentalFeature> _rayaPackageExperiments = [
+    ExperimentalFeatures.raya_data_classes,
+    ExperimentalFeatures.raya_const_functions,
+  ];
+  final Map<String, Set<String>> _rayaPackageEnabled = {};
 
   FeatureSet _rayaPackageFeatures(Package package, FeatureSet features) {
     if (features is! ExperimentStatus ||
-        features.isEnabled(ExperimentalFeatures.raya_data_classes)) {
+        _rayaPackageExperiments.every(features.isEnabled)) {
       return features;
     }
     var root = package.rootFolder;
-    var enabled = _rayaDataClassPackages[root.path] ??= () {
+    var enabled = _rayaPackageEnabled[root.path] ??= () {
       try {
         var text = root
             .getChildAssumingFile('analysis_options.yaml')
@@ -95,15 +100,25 @@ class FeatureSetProvider {
           r'^\s*enable-experiment:\s*\n((?:\s+-\s*[\w-]+[^\S\n]*\n?)+)',
           multiLine: true,
         ).firstMatch(text);
-        return block != null &&
-            RegExp(r'-\s*raya-data-classes\b').hasMatch(block.group(1)!);
+        if (block == null) return const <String>{};
+        return {
+          for (var feature in _rayaPackageExperiments)
+            if (RegExp(
+              '-\\s*${feature.enableString}\\b(?!-)',
+            ).hasMatch(block.group(1)!))
+              feature.enableString,
+        };
       } catch (_) {
-        return false;
+        return const <String>{};
       }
     }();
-    return enabled
-        ? features.rayaWithEnabled(ExperimentalFeatures.raya_data_classes)
-        : features;
+    var result = features;
+    for (var feature in _rayaPackageExperiments) {
+      if (enabled.contains(feature.enableString)) {
+        result = result.rayaWithEnabled(feature);
+      }
+    }
+    return result;
   }
 
   /// Return the language version for the package that contains the file.

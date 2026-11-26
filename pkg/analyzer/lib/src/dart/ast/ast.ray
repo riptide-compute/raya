@@ -15212,6 +15212,10 @@ abstract final class FunctionDeclaration implements CompilationUnitMember {
   /// The `augment` keyword, or `null` if there is no `augment` keyword.
   Token? get augmentKeyword;
 
+  /// Raya (SP-022): the `const` modifier of a const top-level or local
+  /// function or getter, or `null` if the function isn't const.
+  Token? get constKeyword;
+
   /// The fragment declared by this declaration.
   ///
   /// Returns `null` if the AST structure hasn't been resolved or if this node
@@ -15252,6 +15256,7 @@ abstract final class FunctionDeclaration implements CompilationUnitMember {
   childEntitiesOrder: [
     GenerateNodeProperty('augmentKeyword'),
     GenerateNodeProperty('externalKeyword'),
+    GenerateNodeProperty('constKeyword'), // Raya (SP-022)
     GenerateNodeProperty('returnType'),
     GenerateNodeProperty('propertyKeyword'),
     GenerateNodeProperty('name'),
@@ -15268,6 +15273,10 @@ final class FunctionDeclarationImpl extends CompilationUnitMemberImpl
   @generated
   @override
   final Token? externalKeyword;
+
+  @generated
+  @override
+  final Token? constKeyword;
 
   @generated
   TypeAnnotationImpl? _returnType;
@@ -15292,6 +15301,7 @@ final class FunctionDeclarationImpl extends CompilationUnitMemberImpl
     required super.metadata,
     required this.augmentKeyword,
     required this.externalKeyword,
+    required this.constKeyword,
     required TypeAnnotationImpl? returnType,
     required this.propertyKeyword,
     required this.name,
@@ -15316,6 +15326,9 @@ final class FunctionDeclarationImpl extends CompilationUnitMemberImpl
     }
     if (externalKeyword case var externalKeyword?) {
       return externalKeyword;
+    }
+    if (constKeyword case var constKeyword?) {
+      return constKeyword;
     }
     if (returnType case var returnType?) {
       return returnType.beginToken;
@@ -15361,6 +15374,7 @@ final class FunctionDeclarationImpl extends CompilationUnitMemberImpl
   ChildEntities get _childEntities => super._childEntities
     ..addToken('augmentKeyword', augmentKeyword)
     ..addToken('externalKeyword', externalKeyword)
+    ..addToken('constKeyword', constKeyword)
     ..addNode('returnType', returnType)
     ..addToken('propertyKeyword', propertyKeyword)
     ..addToken('name', name)
@@ -21918,6 +21932,10 @@ abstract final class MethodDeclaration implements ClassMember {
   /// The body of the method.
   FunctionBody get body;
 
+  /// Raya (SP-022): the `const` modifier of a const static method or getter,
+  /// or `null` if the method isn't const.
+  Token? get constKeyword;
+
   @override
   ExecutableFragment? get declaredFragment;
 
@@ -21979,6 +21997,7 @@ abstract final class MethodDeclaration implements ClassMember {
     GenerateNodeProperty('augmentKeyword'),
     GenerateNodeProperty('externalKeyword', tokenGroupId: 0),
     GenerateNodeProperty('modifierKeyword', tokenGroupId: 0),
+    GenerateNodeProperty('constKeyword'), // Raya (SP-022)
     GenerateNodeProperty('returnType'),
     GenerateNodeProperty('propertyKeyword', tokenGroupId: 1),
     GenerateNodeProperty('operatorKeyword', tokenGroupId: 1),
@@ -22002,6 +22021,10 @@ final class MethodDeclarationImpl extends ClassMemberImpl
   @generated
   @override
   final Token? modifierKeyword;
+
+  @generated
+  @override
+  final Token? constKeyword;
 
   @generated
   TypeAnnotationImpl? _returnType;
@@ -22039,6 +22062,7 @@ final class MethodDeclarationImpl extends ClassMemberImpl
     required this.augmentKeyword,
     required this.externalKeyword,
     required this.modifierKeyword,
+    required this.constKeyword,
     required TypeAnnotationImpl? returnType,
     required this.propertyKeyword,
     required this.operatorKeyword,
@@ -22080,6 +22104,9 @@ final class MethodDeclarationImpl extends ClassMemberImpl
     if (Token.lexicallyFirst(externalKeyword, modifierKeyword)
         case var result?) {
       return result;
+    }
+    if (constKeyword case var constKeyword?) {
+      return constKeyword;
     }
     if (returnType case var returnType?) {
       return returnType.beginToken;
@@ -22149,6 +22176,7 @@ final class MethodDeclarationImpl extends ClassMemberImpl
     ..addToken('augmentKeyword', augmentKeyword)
     ..addToken('externalKeyword', externalKeyword)
     ..addToken('modifierKeyword', modifierKeyword)
+    ..addToken('constKeyword', constKeyword)
     ..addNode('returnType', returnType)
     ..addToken('propertyKeyword', propertyKeyword)
     ..addToken('operatorKeyword', operatorKeyword)

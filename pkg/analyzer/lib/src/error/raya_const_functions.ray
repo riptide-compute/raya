@@ -1,0 +1,785 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// Design: riptide docs/engine/const-functions.md. The analyzer's part of card
+// C4:
+//  - [RayaConstFunctionVerifier]: the static checks on the bodies of const
+//    functions (D3), with the same messages as the front end's
+//    `pkg/front_end/lib/src/kernel/raya_const_functions.ray`, and the error for
+//    a const local function outside a const function (D2).
+//  - [rayaConstFunctionsEnabled], [isRayaConstFunction]: whether a call to a
+//    function can appear in a constant expression (D9 step 1: its value is
+//    unknown until C5 evaluates it).
+//  - [rayaMakeConstContext]: the hint "Try making 'f' const." on a call to a
+//    non-const function, as a context message at the function.
+// The front end checks kernel after inference; these checks walk the resolved
+// AST and report the same diagnostics at the same tokens.
+
+import 'package:_fe_analyzer_shared/src/raya/const_allowlist.ray';
+import 'package:analyzer/dart/analysis/features.ray';
+import 'package:analyzer/dart/ast/syntactic_entity.ray';
+import 'package:analyzer/dart/ast/token.ray';
+import 'package:analyzer/dart/ast/visitor.ray';
+import 'package:analyzer/dart/element/element.ray';
+import 'package:analyzer/dart/element/type.ray';
+import 'package:analyzer/diagnostic/diagnostic.ray';
+import 'package:analyzer/src/dart/analysis/experiments.ray';
+import 'package:analyzer/src/dart/ast/ast.ray';
+import 'package:analyzer/src/dart/element/element.ray';
+import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
+import 'package:analyzer/src/diagnostic/diagnostic.ray'
+    show DiagnosticMessageImpl, LocatableDiagnostic;
+import 'package:analyzer/src/error/listener.ray';
+
+/// Whether const functions are enabled in a library with [featureSet].
+bool rayaConstFunctionsEnabled(FeatureSet featureSet) =>
+    featureSet.isEnabled(ExperimentalFeatures.raya_const_functions);
+
+/// Whether [element] is a const top-level function or getter, or a const
+/// static method or getter: one a constant expression may call (D2).
+bool isRayaConstFunction(Element? element) {
+  element = element?.baseElement;
+  return element is ExecutableElementImpl &&
+      element is! LocalFunctionElement &&
+      element.isRayaConst;
+}
+
+/// The name of [element] as the front end shows it: `f`, `C.f`, `Ext.f`,
+/// `C`, `C.named`; an instance member by its name alone.
+String rayaDisplayName(Element element) {
+  element = element.baseElement;
+  if (element is PropertyAccessorElement && element.isOriginVariable) {
+    element = element.variable;
+  }
+  var name = element.name ?? '';
+  var enclosing = element.enclosingElement;
+  if (element is ConstructorElement) {
+    var className = enclosing?.name ?? '';
+    return name == 'new' || name.isEmpty ? className : '$className.$name';
+  }
+  if (enclosing is ExtensionElement || enclosing is ExtensionTypeElement) {
+    // Extension and extension type members are top-level procedures in
+    // kernel (`Ext|f`), shown as `Ext.f`.
+    var owner = enclosing!.name;
+    return owner == null ? name : '$owner.$name';
+  }
+  if (enclosing is InterfaceElement && _isStatic(element)) {
+    return '${enclosing.name}.$name';
+  }
+  return name;
+}
+
+bool _isStatic(Element element) => switch (element) {
+  ExecutableElement() => element.isStatic,
+  FieldElement() => element.isStatic,
+  _ => false,
+};
+
+bool _isPlatform(Element element) {
+  var uri = element.library?.uri;
+  return uri != null && (uri.isScheme('raya') || uri.isScheme('dart'));
+}
+
+/// The hint "Try making 'f' const." for a call of [element] that a constant
+/// expression or a const function can't make, located at the declaration of
+/// [element]; `null` when [element] isn't a top-level function or static
+/// method declared in source, or is already const.
+DiagnosticMessage? rayaMakeConstContext(Element? element) {
+  element = element?.baseElement;
+  if (element is! ExecutableElement ||
+      element is LocalFunctionElement ||
+      element is ConstructorElement ||
+      !element.isStatic ||
+      _isPlatform(element) ||
+      isRayaConstFunction(element)) {
+    return null;
+  }
+  return _makeConstMessage(element);
+}
+
+DiagnosticMessage? _makeConstMessage(Element element) {
+  var fragment = element.firstFragment;
+  var libraryFragment = fragment.libraryFragment;
+  if (libraryFragment == null) return null;
+  var name = rayaDisplayName(element);
+  return DiagnosticMessageImpl(
+    filePath: libraryFragment.source.fullName,
+    length: name.length,
+    message: "Try making '$name' const.",
+    offset: fragment.nameOffset ?? fragment.offset,
+    url: null,
+  );
+}
+
+/// Reports what a const function body can't do (D3) and a const local
+/// function outside a const function (D2).
+class RayaConstFunctionVerifier extends RecursiveAstVisitor<void> {
+  final DiagnosticReporter _reporter;
+
+  /// Whether the member being visited (a top-level function or getter, or a
+  /// method or getter) is const.
+  bool _inConstMember = false;
+
+  /// Whether the visitor is in the body of a const function, where every
+  /// use is checked.
+  bool _checking = false;
+
+  /// Expressions that are assigned to (or incremented); their own uses are
+  /// checked by the assignment.
+  final Set<AstNode> _assignmentTargets = Set.identity();
+
+  RayaConstFunctionVerifier(this._reporter);
+
+  @override
+  void visitAssignmentExpression(AssignmentExpression node) {
+    if (_checking) {
+      _checkAssignment(
+        node.leftHandSide,
+        node,
+        operatorToken: node.operator,
+        isCompound:
+            node.operator.type != TokenType.EQ &&
+            node.operator.type != TokenType.QUESTION_QUESTION_EQ,
+      );
+    }
+    super.visitAssignmentExpression(node);
+  }
+
+  @override
+  void visitBinaryExpression(BinaryExpression node) {
+    if (_checking) {
+      var type = node.operator.type;
+      if (type != TokenType.EQ_EQ &&
+          type != TokenType.BANG_EQ &&
+          type != TokenType.AMPERSAND_AMPERSAND &&
+          type != TokenType.BAR_BAR &&
+          type != TokenType.QUESTION_QUESTION) {
+        _checkMemberUse(
+          node.element,
+          node.leftOperand,
+          node.operator.offset,
+          node.operator.length,
+        );
+      }
+    }
+    super.visitBinaryExpression(node);
+  }
+
+  @override
+  void visitConstructorDeclaration(ConstructorDeclaration node) {
+    _visitMember(node, isConst: false);
+  }
+
+  @override
+  void visitConstructorReference(ConstructorReference node) {
+    if (_checking) {
+      var constructor = node.constructorName.element;
+      if (constructor != null) {
+        _checkTarget(
+          constructor,
+          node.offset,
+          node.length,
+          isInstance: false,
+        );
+      }
+    }
+    super.visitConstructorReference(node);
+  }
+
+  @override
+  void visitFieldDeclaration(FieldDeclaration node) {
+    _visitMember(node, isConst: false);
+  }
+
+  @override
+  void visitFunctionDeclaration(FunctionDeclaration node) {
+    if (node.parent is CompilationUnit) {
+      _visitMember(node, isConst: node.constKeyword != null);
+      return;
+    }
+    // A local function.
+    var constKeyword = node.constKeyword;
+    if (constKeyword != null && !_inConstMember) {
+      _reporter.report(
+        diag.rayaConstFunctionLocalNotInConst.at(constKeyword),
+      );
+    }
+    super.visitFunctionDeclaration(node);
+  }
+
+  @override
+  void visitFunctionExpression(FunctionExpression node) {
+    if (_checking) {
+      var body = node.body;
+      if (body.isAsynchronous || body.isGenerator) {
+        var at = node.parameters?.leftParenthesis ?? body.beginToken;
+        _reporter.report(diag.rayaConstFunctionAsync.at(at));
+      }
+    }
+    super.visitFunctionExpression(node);
+  }
+
+  @override
+  void visitFunctionExpressionInvocation(FunctionExpressionInvocation node) {
+    if (_checking) {
+      var element = node.element;
+      var function = node.function;
+      if (element != null) {
+        // A `call` method.
+        _checkMemberUse(
+          element,
+          function,
+          node.argumentList.offset,
+          node.argumentList.length,
+        );
+      } else if (function.staticType is DynamicType) {
+        _reporter.report(
+          diag.rayaConstFunctionDynamicCall.at(node.argumentList),
+        );
+      }
+    }
+    super.visitFunctionExpressionInvocation(node);
+  }
+
+  @override
+  void visitImplicitCallReference(ImplicitCallReference node) {
+    if (_checking) {
+      _checkMemberUse(node.element, node.expression, node.offset, node.length);
+    }
+    super.visitImplicitCallReference(node);
+  }
+
+  @override
+  void visitIndexExpression(IndexExpression node) {
+    if (_checking && !_assignmentTargets.contains(node)) {
+      _checkMemberUse(
+        node.element,
+        node.realTarget,
+        node.leftBracket.offset,
+        node.leftBracket.length,
+      );
+    }
+    super.visitIndexExpression(node);
+  }
+
+  @override
+  void visitInstanceCreationExpression(InstanceCreationExpression node) {
+    if (_checking) {
+      var constructor = node.constructorName.element;
+      if (constructor != null) {
+        var at =
+            node.constructorName.name?.token ?? node.constructorName.type.name;
+        _checkTarget(constructor, at.offset, at.length, isInstance: false);
+      }
+    }
+    super.visitInstanceCreationExpression(node);
+  }
+
+  @override
+  void visitMethodDeclaration(MethodDeclaration node) {
+    _visitMember(node, isConst: node.constKeyword != null);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    if (_checking) {
+      var element = node.methodName.element;
+      var name = node.methodName;
+      var target = node.realTarget;
+      if (target == null || _isStaticReceiver(target)) {
+        if (element is ExecutableElement &&
+            element is! LocalFunctionElement) {
+          _checkTarget(
+            element,
+            name.offset,
+            name.length,
+            isInstance: _isInstanceMember(element),
+          );
+        }
+      } else {
+        _checkMemberUse(element, target, name.offset, name.length);
+      }
+    }
+    super.visitMethodInvocation(node);
+  }
+
+  @override
+  void visitPatternField(PatternField node) {
+    if (_checking) {
+      var element = node.element;
+      if (element != null) {
+        var at = node.name?.name ?? node.pattern.beginToken;
+        _checkTarget(
+          element,
+          at.offset,
+          at.length,
+          isInstance: _isInstanceMember(element),
+        );
+      }
+    }
+    super.visitPatternField(node);
+  }
+
+  @override
+  void visitPostfixExpression(PostfixExpression node) {
+    if (_checking && _isIncrement(node.operator)) {
+      _checkAssignment(
+        node.operand,
+        node,
+        operatorToken: node.operator,
+        isCompound: true,
+      );
+    }
+    super.visitPostfixExpression(node);
+  }
+
+  @override
+  void visitPrefixedIdentifier(PrefixedIdentifier node) {
+    if (_checking && !_assignmentTargets.contains(node)) {
+      var identifier = node.identifier;
+      var element = identifier.element;
+      if (_isStaticReceiver(node.prefix)) {
+        if (element is ExecutableElement) {
+          _checkTarget(
+            element,
+            identifier.offset,
+            identifier.length,
+            isInstance: _isInstanceMember(element),
+          );
+        }
+      } else {
+        _checkMemberUse(
+          element,
+          node.prefix,
+          identifier.offset,
+          identifier.length,
+        );
+      }
+    }
+    super.visitPrefixedIdentifier(node);
+  }
+
+  @override
+  void visitPrefixExpression(PrefixExpression node) {
+    if (_checking) {
+      if (_isIncrement(node.operator)) {
+        _checkAssignment(
+          node.operand,
+          node,
+          operatorToken: node.operator,
+          isCompound: true,
+        );
+      } else if (node.operator.type != TokenType.BANG) {
+        _checkMemberUse(
+          node.element,
+          node.operand,
+          node.operator.offset,
+          node.operator.length,
+        );
+      }
+    }
+    super.visitPrefixExpression(node);
+  }
+
+  @override
+  void visitPropertyAccess(PropertyAccess node) {
+    if (_checking && !_assignmentTargets.contains(node)) {
+      var name = node.propertyName;
+      var element = name.element;
+      var target = node.realTarget;
+      if (_isStaticReceiver(target)) {
+        if (element is ExecutableElement) {
+          _checkTarget(
+            element,
+            name.offset,
+            name.length,
+            isInstance: _isInstanceMember(element),
+          );
+        }
+      } else {
+        _checkMemberUse(element, target, name.offset, name.length);
+      }
+    }
+    super.visitPropertyAccess(node);
+  }
+
+  @override
+  void visitRelationalPattern(RelationalPattern node) {
+    if (_checking) {
+      var type = node.operator.type;
+      if (type != TokenType.EQ_EQ && type != TokenType.BANG_EQ) {
+        var element = node.element;
+        if (element != null) {
+          _checkTarget(
+            element,
+            node.operator.offset,
+            node.operator.length,
+            isInstance: _isInstanceMember(element),
+          );
+        }
+      }
+    }
+    super.visitRelationalPattern(node);
+  }
+
+  @override
+  void visitSimpleIdentifier(SimpleIdentifier node) {
+    if (_checking && !_assignmentTargets.contains(node)) {
+      var parent = node.parent;
+      var isMemberName = switch (parent) {
+        MethodInvocation() => identical(parent.methodName, node),
+        PrefixedIdentifier() => identical(parent.identifier, node),
+        PropertyAccess() => identical(parent.propertyName, node),
+        ConstructorName() => true,
+        _ => false,
+      };
+      var element = node.element;
+      if (!isMemberName &&
+          !node.inDeclarationContext() &&
+          element is ExecutableElement &&
+          element is! LocalFunctionElement &&
+          element is! ConstructorElement) {
+        _checkTarget(
+          element,
+          node.offset,
+          node.length,
+          isInstance: _isInstanceMember(element),
+        );
+      }
+    }
+    super.visitSimpleIdentifier(node);
+  }
+
+  @override
+  void visitTopLevelVariableDeclaration(TopLevelVariableDeclaration node) {
+    _visitMember(node, isConst: false);
+  }
+
+  @override
+  void visitVariableDeclarationList(VariableDeclarationList node) {
+    if (_checking && node.lateKeyword != null) {
+      for (var variable in node.variables) {
+        _reporter.report(diag.rayaConstFunctionLateVariable.at(variable.name));
+      }
+    }
+    super.visitVariableDeclarationList(node);
+  }
+
+  /// Checks an assignment (or `++`/`--`) to [target]: the setter, the getter
+  /// of a compound assignment, and the operator.
+  void _checkAssignment(
+    Expression target,
+    CompoundAssignmentExpression node, {
+    required Token operatorToken,
+    required bool isCompound,
+  }) {
+    _assignmentTargets.add(target);
+    var write = node.writeElement;
+    var read = isCompound ? node.readElement : null;
+    if (isCompound) {
+      // The operator of `x += 1`, `x++`.
+      var operator = switch (node) {
+        AssignmentExpression() => node.element,
+        PrefixExpression() => node.element,
+        PostfixExpression() => node.element,
+        _ => null,
+      };
+      if (operator != null) {
+        _checkTarget(
+          operator,
+          operatorToken.offset,
+          operatorToken.length,
+          isInstance: _isInstanceMember(operator),
+        );
+      }
+    }
+    switch (target) {
+      case SimpleIdentifier():
+        _checkWrite(write, read, target, isInstance: false);
+      case PrefixedIdentifier():
+        if (_isStaticReceiver(target.prefix)) {
+          _checkWrite(write, read, target.identifier, isInstance: false);
+        } else if (_isDynamic(target.prefix, write)) {
+          _reporter.report(
+            diag.rayaConstFunctionDynamicCall.at(target.identifier),
+          );
+        } else {
+          _checkWrite(write, read, target.identifier, isInstance: true);
+        }
+      case PropertyAccess():
+        var receiver = target.realTarget;
+        if (_isStaticReceiver(receiver)) {
+          _checkWrite(write, read, target.propertyName, isInstance: false);
+        } else if (_isDynamic(receiver, write)) {
+          _reporter.report(
+            diag.rayaConstFunctionDynamicCall.at(target.propertyName),
+          );
+        } else {
+          _checkWrite(write, read, target.propertyName, isInstance: true);
+        }
+      case IndexExpression():
+        if (_isDynamic(target.realTarget, write)) {
+          _reporter.report(
+            diag.rayaConstFunctionDynamicCall.at(target.leftBracket),
+          );
+        } else {
+          _checkWrite(write, read, target.leftBracket, isInstance: true);
+        }
+    }
+  }
+
+  /// Checks a use of [element] through the receiver [receiver] (a member
+  /// invocation, get or tear-off on an instance), at [offset].
+  void _checkMemberUse(
+    Element? element,
+    Expression? receiver,
+    int offset,
+    int length,
+  ) {
+    if (element == null) {
+      if (receiver != null && receiver.staticType is DynamicType) {
+        _reporter.report(
+          diag.rayaConstFunctionDynamicCall.atOffset(
+            offset: offset,
+            length: length,
+          ),
+        );
+      }
+      // A record field, or a call of a function value.
+      return;
+    }
+    if (element is! ExecutableElement || element is LocalFunctionElement) {
+      // A local variable or parameter holding a function, a type.
+      return;
+    }
+    if (_isEnumIndex(element, receiver)) return;
+    _checkTarget(
+      element,
+      offset,
+      length,
+      isInstance: _isInstanceMember(element),
+    );
+  }
+
+  /// Whether [element] is `Enum.index` read on an enum value: kernel reads
+  /// the field `_Enum.index` there, which a const function may read.
+  static bool _isEnumIndex(Element element, Expression? receiver) {
+    if (element is! GetterElement || element.name != 'index') return false;
+    var enclosing = element.enclosingElement;
+    if (enclosing is! ClassElement ||
+        enclosing.name != 'Enum' ||
+        !_isPlatform(enclosing)) {
+      return false;
+    }
+    var type = receiver?.staticType;
+    return type is InterfaceType && type.element is EnumElement;
+  }
+
+  /// Checks a use (call, tear-off, read or write) of [target] at [offset]. As
+  /// the front end's `_RayaConstBodyChecker._checkTarget`: [isInstance] is
+  /// true for a use through an instance of a class (kernel's instance
+  /// invocations, gets and sets).
+  void _checkTarget(
+    Element target,
+    int offset,
+    int length, {
+    required bool isInstance,
+    bool isWrite = false,
+  }) {
+    target = target.baseElement;
+    var (library, className, memberName) = _allowlistKey(target);
+    if (isRayaConstRuntimeOnly(library, className, memberName)) {
+      _report(
+        diag.rayaConstFunctionRuntimeValue.withArguments(
+          name: rayaDisplayName(target),
+        ),
+        offset,
+        length,
+      );
+      return;
+    }
+    if (isRayaConstAllowed(library, className, memberName)) return;
+    PropertyInducingElement? variable;
+    if (target is PropertyAccessorElement && target.isOriginVariable) {
+      variable = target.variable;
+      var enclosing = variable.enclosingElement;
+      if (enclosing is ExtensionTypeElement &&
+          identical(enclosing.representation.baseElement, variable.baseElement)) {
+        // An extension type's representation.
+        return;
+      }
+    }
+    if (!isInstance) {
+      if (target is ConstructorElement && target.isConst) return;
+      if (isRayaConstFunction(target)) return;
+      if (variable != null) {
+        if (!isWrite && variable.isConst) return;
+        _report(
+          diag.rayaConstFunctionNonConstVariable.withArguments(
+            name: rayaDisplayName(variable),
+          ),
+          offset,
+          length,
+        );
+        return;
+      }
+    } else if (variable != null && !isWrite) {
+      // Reading a field of a constant object.
+      return;
+    }
+    var name = rayaDisplayName(target);
+    if (isInstance || _isPlatform(target)) {
+      _report(
+        diag.rayaConstFunctionCallNotAllowed.withArguments(name: name),
+        offset,
+        length,
+      );
+    } else {
+      var hint = _makeConstMessage(target);
+      _reporter.report(
+        diag.rayaConstFunctionNonConstCall
+            .withArguments(name: name)
+            .withContextMessages([if (hint != null) hint])
+            .atOffset(offset: offset, length: length),
+      );
+    }
+  }
+
+  /// Checks the setter [write] (and for a compound assignment the getter
+  /// [read]) of an assignment whose name is [name].
+  void _checkWrite(
+    Element? write,
+    Element? read,
+    SyntacticEntity name, {
+    required bool isInstance,
+  }) {
+    if (write is ExecutableElement && write is! LocalFunctionElement) {
+      _checkTarget(
+        write,
+        name.offset,
+        name.length,
+        isInstance: isInstance,
+        isWrite: true,
+      );
+    }
+    if (read is ExecutableElement && read is! LocalFunctionElement) {
+      // `x += 1` on a variable reports the variable once.
+      if (write is PropertyAccessorElement &&
+          read is PropertyAccessorElement &&
+          write.isOriginVariable &&
+          read.isOriginVariable &&
+          identical(write.variable.baseElement, read.variable.baseElement)) {
+        return;
+      }
+      _checkTarget(read, name.offset, name.length, isInstance: isInstance);
+    }
+  }
+
+  void _report(LocatableDiagnostic diagnostic, int offset, int length) {
+    _reporter.report(diagnostic.atOffset(offset: offset, length: length));
+  }
+
+  void _visitMember(AstNode node, {required bool isConst}) {
+    var savedInConst = _inConstMember;
+    var savedChecking = _checking;
+    _inConstMember = isConst;
+    _checking = false;
+    try {
+      if (isConst) {
+        var body = switch (node) {
+          FunctionDeclaration() => node.functionExpression.body,
+          MethodDeclaration() => node.body,
+          _ => null,
+        };
+        // Everything but the body (metadata, parameters) as usual.
+        node.visitChildren(_ExceptBody(this, body));
+        if (body != null) {
+          _checking = true;
+          body.accept(this);
+        }
+      } else {
+        node.visitChildren(this);
+      }
+    } finally {
+      _inConstMember = savedInConst;
+      _checking = savedChecking;
+    }
+  }
+
+  /// The allowlist key of [target], as the front end looks it up: the
+  /// library URI, the enclosing class (null for top-level members, which in
+  /// kernel includes extension members, named `Ext|f`), and the member name
+  /// (`''` for an unnamed constructor).
+  static (String, String?, String) _allowlistKey(Element target) {
+    var library = target.library?.uri.toString() ?? '';
+    var name = target.name ?? '';
+    if (target is ConstructorElement) {
+      return (library, target.enclosingElement.name, name == 'new' ? '' : name);
+    }
+    var enclosing = target.enclosingElement;
+    if (enclosing is ExtensionElement || enclosing is ExtensionTypeElement) {
+      return (library, null, '${enclosing!.name ?? ''}|$name');
+    }
+    if (enclosing is InterfaceElement) {
+      return (library, enclosing.name, name);
+    }
+    return (library, null, name);
+  }
+
+  /// Whether a use of [receiver]'s member [write] is a dynamic call.
+  static bool _isDynamic(Expression receiver, Element? write) =>
+      write == null && receiver.staticType is DynamicType;
+
+  static bool _isIncrement(Token operator) =>
+      operator.type == TokenType.PLUS_PLUS ||
+      operator.type == TokenType.MINUS_MINUS;
+
+  /// Whether [element] is used through an instance of a class: kernel's
+  /// instance invocations, gets and sets. Extension and extension type
+  /// members are static procedures in kernel.
+  static bool _isInstanceMember(Element element) {
+    if (element is! ExecutableElement || element is ConstructorElement) {
+      return false;
+    }
+    var enclosing = element.enclosingElement;
+    return !element.isStatic &&
+        enclosing is InterfaceElement &&
+        enclosing is! ExtensionTypeElement;
+  }
+
+  /// Whether [receiver] names a type or an import prefix, so a member
+  /// accessed through it is static.
+  static bool _isStaticReceiver(Expression receiver) {
+    if (receiver is! Identifier) return false;
+    var element = receiver.element;
+    return element is PrefixElement ||
+        element is InstanceElement ||
+        element is TypeAliasElement;
+  }
+}
+
+/// Visits everything but [_body] with [_visitor].
+class _ExceptBody extends UnifyingAstVisitor<void> {
+  final AstVisitor<void> _visitor;
+  final FunctionBody? _body;
+
+  _ExceptBody(this._visitor, this._body);
+
+  @override
+  void visitNode(AstNode node) {
+    var body = _body;
+    if (identical(node, body)) return;
+    if (body != null && _contains(node, body)) {
+      // The function expression holding the body: visit its other parts.
+      node.visitChildren(this);
+      return;
+    }
+    node.accept(_visitor);
+  }
+
+  static bool _contains(AstNode node, AstNode descendant) {
+    for (AstNode? n = descendant.parent; n != null; n = n.parent) {
+      if (identical(n, node)) return true;
+    }
+    return false;
+  }
+}

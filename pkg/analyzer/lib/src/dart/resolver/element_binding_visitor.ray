@@ -393,6 +393,7 @@ class ElementBindingVisitor extends RecursiveAstVisitor<void> {
       firstTokenOffset: node.offset,
     );
     fragment.nameOffset = nameToken.offsetIfNotEmpty;
+    fragment.isRayaConst = functionNode.constKeyword != null; // Raya (SP-022)
     functionNode.declaredFragment = fragment;
     functionNode.functionExpression.declaredFragment = fragment;
 

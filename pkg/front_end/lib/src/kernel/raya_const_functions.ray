@@ -98,8 +98,14 @@ String rayaDisplayName(Member member) {
   String name = member.name.text;
   int bar = name.indexOf('|');
   if (bar >= 0) {
-    // An extension or extension type member: `Ext|f`.
-    return '${name.substring(0, bar)}.${name.substring(bar + 1)}';
+    // An extension or extension type member: `Ext|f`, `Ext|get#g`.
+    String memberName = name.substring(bar + 1);
+    // Raya (SP-022, C4): show an extension getter or setter by its name, as
+    // the analyzer does.
+    if (memberName.startsWith('get#') || memberName.startsWith('set#')) {
+      memberName = memberName.substring(4);
+    }
+    return '${name.substring(0, bar)}.$memberName';
   }
   Class? cls = member.enclosingClass;
   if (cls == null) return name;

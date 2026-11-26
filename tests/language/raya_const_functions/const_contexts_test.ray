@@ -1,0 +1,96 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D2, D9: a call to a const function (or a const getter) is a constant
+// wherever a constant is required, with constant arguments, including from
+// another constant, a switch case, a default value, an annotation, a const
+// constructor's arguments and initializers, and a collection literal.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+import 'const_contexts_lib.ray' as lib;
+
+const int square(int x) => x * x;
+
+const int clamp(int x, {int lo = 0, int hi = 100}) =>
+    x < lo ? lo : (x > hi ? hi : x);
+
+const List<int> get squares => [for (var i = 0; i < 4; i++) square(i)];
+
+class Table {
+  static const int width() => 8;
+  static const int get height => 4;
+}
+
+enum Size {
+  small(1),
+  large(9);
+
+  final int area;
+  const Size(int side) : area = side * side;
+
+  static const Size pick(int n) => n > 3 ? large : small;
+}
+
+extension type const Meters(int value) {
+  static const Meters of(int n) => Meters(n * 100);
+}
+
+class Holder {
+  final int value;
+  final List<int> table;
+  const Holder(int n) : value = square(n), table = const [1, 2];
+  const Holder.computed() : this(Table.width());
+}
+
+class Tag {
+  final int id;
+  const Tag(this.id);
+}
+
+const int nine = square(3);
+const int sum = nine + square(4) + clamp(-5) + clamp(500, hi: 50);
+const List<int> listed = [square(1), square(2), ...squares];
+const Map<String, int> named = {'w': Table.width(), 'h': Table.height};
+const Set<int> unique = {square(5)};
+const String text = 'n=${square(2)}';
+const Holder holder = Holder.computed();
+const Size picked = Size.pick(5);
+const Meters length = Meters.of(2);
+const bool same = identical(nine, 9);
+const Object record = (square(6), size: Table.height);
+const int fromLibrary = lib.cube(2) + lib.offset;
+
+int describe(int n, [int extra = square(2)]) => n + extra;
+
+@Tag(square(7))
+int tagged() => 0;
+
+String classify(int n) => switch (n) {
+  nine => 'nine',
+  _ => 'other',
+};
+
+void main() {
+  Expect.equals(9, nine);
+  Expect.equals(9 + 16 + 0 + 50, sum);
+  Expect.listEquals([1, 4, 0, 1, 4, 9], listed);
+  Expect.equals(8, named['w']);
+  Expect.equals(4, named['h']);
+  Expect.setEquals({25}, unique);
+  Expect.equals('n=4', text);
+  Expect.equals(64, holder.value);
+  Expect.equals(Size.large, picked);
+  Expect.equals(81, picked.area);
+  Expect.equals(200, length.value);
+  Expect.isTrue(same);
+  Expect.equals((36, size: 4), record);
+  Expect.equals(8 + 1, fromLibrary);
+  Expect.equals(5, describe(1));
+  Expect.equals(0, tagged());
+  Expect.equals('nine', classify(9));
+  Expect.equals('other', classify(3));
+  // The same functions still run at run time.
+  var n = 4;
+  Expect.equals(16, square(n));
+  Expect.listEquals([0, 1, 4, 9], squares);
+}
