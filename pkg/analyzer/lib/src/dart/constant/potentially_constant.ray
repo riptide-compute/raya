@@ -84,6 +84,17 @@ class _Collector {
       return;
     }
 
+    // Raya (SP-022): `.f()` calling a const static method is potentially
+    // constant when its arguments are.
+    if (node is DotShorthandInvocation &&
+        rayaConstFunctionsEnabled(featureSet) &&
+        isRayaConstFunction(node.memberName.element)) {
+      for (var argument in node.argumentList.arguments) {
+        collect(argument.argumentExpression);
+      }
+      return;
+    }
+
     if (node is StringInterpolation) {
       for (var component in node.elements) {
         if (component is InterpolationExpression) {

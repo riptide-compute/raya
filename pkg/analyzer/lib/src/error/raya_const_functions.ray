@@ -24,6 +24,7 @@ import 'package:analyzer/dart/element/type.ray';
 import 'package:analyzer/diagnostic/diagnostic.ray';
 import 'package:analyzer/src/dart/analysis/experiments.ray';
 import 'package:analyzer/src/dart/ast/ast.ray';
+import 'package:analyzer/src/dart/constant/value.ray';
 import 'package:analyzer/src/dart/element/element.ray';
 import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
 import 'package:analyzer/src/diagnostic/diagnostic.ray'
@@ -108,6 +109,35 @@ DiagnosticMessage? _makeConstMessage(Element element) {
     offset: fragment.nameOffset ?? fragment.offset,
     url: null,
   );
+}
+
+/// Whether [value] is unknown or holds an unknown value anywhere inside it: a
+/// list, set or map element or key, a record field, or a field of a const
+/// instance.
+///
+/// Until C5 evaluates const function calls (D9 step 1) their values are
+/// unknown, and unknown values of one type compare equal. The duplicate checks
+/// on const sets, maps and map patterns and the switch reachability checks
+/// treat such a value as distinct from every other value, so two different
+/// calls never give a false duplicate or unreachable case. Two calls that
+/// really are equal (`{sq(1), sq(1)}`) stay silent until C5.
+bool rayaContainsUnknown(DartObjectImpl value) {
+  if (value.isUnknown) return true;
+  var state = value.state;
+  if (state is ListState) return state.elements.any(rayaContainsUnknown);
+  if (state is SetState) return state.elements.any(rayaContainsUnknown);
+  if (state is MapState) {
+    return state.entries.entries.any(
+      (e) => rayaContainsUnknown(e.key) || rayaContainsUnknown(e.value),
+    );
+  }
+  if (state is RecordState) {
+    return state.positionalFields.any(rayaContainsUnknown) ||
+        state.namedFields.values.any(rayaContainsUnknown);
+  }
+  var fields = value.fields;
+  if (fields != null) return fields.values.any(rayaContainsUnknown);
+  return false;
 }
 
 /// Reports what a const function body can't do (D3) and a const local
