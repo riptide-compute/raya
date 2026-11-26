@@ -42,6 +42,7 @@ const List<Option> optionSpecification = [
   Options.dumpIr,
   Options.showOffsets,
   Options.enableExperiment,
+  Options.rayaConstSteps, // Raya (SP-022)
   Options.excludeSource,
   Options.omitPlatform,
   Options.fatal,
@@ -232,6 +233,8 @@ ProcessedOptions analyzeCommandLine(
     ..verify = verify
     ..skipPlatformVerification = skipPlatformVerification
     ..explicitExperimentalFlags = explicitExperimentalFlags
+    ..rayaConstSteps = // Raya (SP-022)
+        Options.rayaConstSteps.read(parsedOptions) ?? 10000000
     ..environmentDefines = environmentDefines
     ..additionalDillModules = linkDependencies
     ..emitDeps = !noDeps

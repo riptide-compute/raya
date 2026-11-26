@@ -1,0 +1,59 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+import "raya:math" as math;
+import "raya:typed_data";
+
+typedef Spot = self::Point;
+class Color extends core::_Enum /*isEnum*/  {
+  enum-element static const field self::Color red = const self::Color::•(0, "red");
+  enum-element static const field self::Color green = const self::Color::•(1, "green");
+  static const field core::List<self::Color> values = const <self::Color>[self::Color::red, self::Color::green];
+  const synthetic constructor •(core::int #index, core::String #name) → self::Color
+    : super core::_Enum::•(#index, #name)
+    ;
+  method core::_enumToString() → core::String
+    return "Color.${this.{core::_Enum::_name}{core::String}}";
+}
+class Point extends core::Object /*hasConstConstructor*/  {
+  final field core::int x;
+  final field core::int y;
+  const constructor •(initializing-formal core::int x, initializing-formal core::int y) → self::Point
+    : self::Point::x = x, self::Point::y = y, super core::Object::•()
+    ;
+  const constructor zero() → self::Point
+    : self::Point::x = 0, self::Point::y = 0, super core::Object::•()
+    ;
+  static const factory origin() → self::Point /* redirection-target: self::Point::zero */
+    return new self::Point::zero();
+}
+class Holder extends core::Object {
+  static const field core::int base = 3;
+  synthetic constructor •() → self::Holder
+    ;
+}
+static const field core::int limit = 10;
+@#C3
+static method helper(core::int x) → core::int
+  ;
+@#C3
+static method everything(core::int n, core::List<core::int> input) → core::int
+  ;
+@#C3
+static method tearOffs() → core::int
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}
+
+Extra constant evaluation status:
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///body.ray:10:14 -> InstanceConstant(const Color{_Enum.index: 0, _Enum._name: "red"})
+Evaluated: ConstructorInvocation @ org-dartlang-testcase:///body.ray:10:19 -> InstanceConstant(const Color{_Enum.index: 1, _Enum._name: "green"})
+Evaluated: ListLiteral @ org-dartlang-testcase:///body.ray:10:6 -> ListConstant(const <Color>[const Color{_Enum.index: 0, _Enum._name: "red"}, const Color{_Enum.index: 1, _Enum._name: "green"}])
+Extra constant evaluation: evaluated: 11, effectively constant: 3

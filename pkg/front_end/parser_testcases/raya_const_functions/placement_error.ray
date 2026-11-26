@@ -1,0 +1,30 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+// Where `const` isn't allowed on a function (D2): instance methods and
+// getters, setters, operators, external, async, async* and sync* functions,
+// and local functions outside const functions.
+
+class C {
+  const int instanceMethod() => 1;
+  const int get instanceGetter => 1;
+  static const set staticSetter(int v) {}
+  const int operator +(int other) => other;
+  external static const int externalStatic();
+}
+
+const set topLevelSetter(int v) {}
+
+external const int topLevelExternal();
+
+const Future<int> asyncFunction() async => 1;
+
+const Stream<int> asyncStarFunction() async* {}
+
+const Iterable<int> syncStarFunction() sync* {}
+
+int notConst() {
+  const int local() => 1;
+  return local();
+}
+
+void main() {}

@@ -541,7 +541,7 @@ CompilationUnit
     var parseResult = parseTestCodeWithDiagnostics(r'''
 main() {}
 const int get foo => 499;
-// [diag.extraneousModifier][column 1][length 5] Can't have modifier 'const' here.
+// [diag.experimentNotEnabledOffByDefault][column 1][length 5] This requires the experimental 'raya-const-functions' language feature to be enabled.
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''
@@ -575,7 +575,7 @@ CompilationUnit
     var parseResult = parseTestCodeWithDiagnostics(r'''
 main() {}
 const int foo() => 499;
-// [diag.extraneousModifier][column 1][length 5] Can't have modifier 'const' here.
+// [diag.experimentNotEnabledOffByDefault][column 1][length 5] This requires the experimental 'raya-const-functions' language feature to be enabled.
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''

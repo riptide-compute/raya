@@ -1,0 +1,56 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4 (card C3): a scratch StringBuffer builds a string in a const function
+// (it can't leave itself). Each constant is compared with the same call made
+// at run time.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const List<Object> buffers() {
+  final sb = StringBuffer('start');
+  final lengths = <int>[sb.length];
+  sb.write(':');
+  sb.write(42);
+  sb.write(1.5);
+  sb.write(null);
+  sb.write([1, 'a']);
+  sb.writeCharCode(0x41);
+  sb.writeCharCode(0x1F600);
+  sb.writeln();
+  sb.writeln('line');
+  sb.writeAll([1, 2, 3], ', ');
+  sb.writeAll(<String>{'x', 'y'});
+  lengths.add(sb.length);
+  final text = sb.toString();
+  final empty = StringBuffer();
+  final wasEmpty = empty.isEmpty;
+  empty.write('z');
+  final cleared = StringBuffer('abc')..clear();
+  return [text, lengths, wasEmpty, empty.isNotEmpty, cleared.length, '$empty'];
+}
+
+/// A table printed with a StringBuffer (each write is a step per character,
+/// so this stays far under the budget, where `s += ...` would not).
+const String table(int rows) {
+  final sb = StringBuffer();
+  for (var r = 0; r < rows; r++) {
+    for (var c = 0; c < 8; c++) {
+      if (c > 0) sb.write(' ');
+      sb.write(((r * 8 + c) & 0xFF).toRadixString(16).padLeft(2, '0'));
+    }
+    sb.writeln();
+  }
+  return sb.toString();
+}
+
+const List<Object> a = buffers();
+const String b = table(512);
+
+void main() {
+  Expect.deepEquals(buffers(), a);
+  Expect.equals(table(512), b);
+  Expect.equals('start:421.5null[1, a]A\u{1F600}\nline\n1, 2, 3xy', a[0]);
+  Expect.listEquals([5, 39], a[1] as List);
+  Expect.equals(512 * 24, b.length);
+  Expect.isTrue(b.startsWith('00 01 02 03 04 05 06 07\n'));
+}

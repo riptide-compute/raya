@@ -1,0 +1,80 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D2: const getters (top-level and static) are read in constant expressions
+// and from const functions; a const extension type constructor runs inside a
+// const function.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const int get seven => 7;
+
+const List<int> get squares => [1, 4, 9];
+
+const Map<String, int> get ranks {
+  final m = <String, int>{};
+  var i = 0;
+  for (final s in ['a', 'b', 'c']) {
+    m[s] = i++;
+  }
+  return m;
+}
+
+class K {
+  static const int get eight => 8;
+  static const List<int> get evens => [for (var i = 0; i < 4; i++) i * 2];
+  static const int nine = eight + 1;
+}
+
+// In initializers, in spreads and in collection literals.
+const int a = seven;
+const List<int> sq = squares;
+const int b = seven * 2 + K.eight;
+const List<int> listed = [...squares, ...K.evens, seven];
+const Set<int> asSet = {...squares};
+const Map<String, int> both = {...ranks, 'z': seven};
+
+// From const functions.
+const int viaFn() => seven + squares.length + K.eight + ranks['c']!;
+const int c = viaFn();
+
+extension type const Meters(int value) {
+  const Meters.km(int k) : this(k * 1000);
+  static const Meters of(int n) => Meters(n * 100);
+}
+
+const List<Meters> laps() {
+  final out = <Meters>[];
+  for (var i = 1; i <= 3; i++) {
+    out.add(Meters(i));
+    out.add(Meters.km(i));
+  }
+  return out;
+}
+
+const int totalMeters() {
+  var t = 0;
+  for (final m in laps()) {
+    t += m.value;
+  }
+  return t + Meters.of(2).value;
+}
+
+const Meters m3 = Meters.of(3);
+const List<Meters> lapList = laps();
+const int total = totalMeters();
+
+void main() {
+  Expect.equals(7, a);
+  Expect.equals(22, b);
+  Expect.listEquals([1, 4, 9, 0, 2, 4, 6, 7], listed);
+  Expect.setEquals({1, 4, 9}, asSet);
+  Expect.mapEquals({'a': 0, 'b': 1, 'c': 2, 'z': 7}, both);
+  Expect.equals(9, K.nine);
+  Expect.equals(20, c);
+  Expect.identical(const [1, 4, 9], sq);
+  // The getter is still an ordinary getter at run time.
+  Expect.equals(7, seven);
+  Expect.equals(300, m3.value);
+  Expect.listEquals([1, 1000, 2, 2000, 3, 3000], lapList);
+  Expect.equals(6206, total);
+}

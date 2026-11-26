@@ -1,0 +1,25 @@
+main = main::main;
+library from "org-dartlang-test:///a.ray" as a {
+
+  @#C3
+  static method answer() → ray.core::int {
+    return 42;
+  }
+  static method plain() → ray.core::int {
+    return 1;
+  }
+}
+library from "org-dartlang-test:///main.ray" as main {
+
+  import "org-dartlang-test:///a.ray";
+
+  static method main() → dynamic {
+    ray.core::print(a::answer());
+    ray.core::print(a::plain());
+  }
+}
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = ray.core::pragma {name:#C1, options:#C2}
+}

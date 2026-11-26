@@ -1,0 +1,171 @@
+library;
+//
+// Problems in library:
+//
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:29:16: Error: Constant evaluation error:
+// const int e1 = spin();
+//                ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:29:11: Context: Evaluating 'e1' took more than 10,000,000 steps.
+// Try a smaller computation, or raise the limit with '--raya-const-steps'.
+// const int e1 = spin();
+//           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:11:3: Context: This loop was running when the limit was reached.
+//   while (true) {
+//   ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:29:16: Context: While evaluating the call to 'spin'.
+// const int e1 = spin();
+//                ^
+//
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:30:16: Error: Constant evaluation error:
+// const int e2 = outer(5);
+//                ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:17:14: Context: Unhandled core exception: Invalid argument (n): too big: 5
+//   if (n > 2) throw ArgumentError.value(n, 'n', 'too big');
+//              ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:21:27: Context: While evaluating the call to 'boom'.
+// const int outer(int n) => boom(n) + 1;
+//                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:30:16: Context: While evaluating the call to 'outer'.
+// const int e2 = outer(5);
+//                ^
+//
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:31:16: Error: Constant evaluation error:
+// const int e3 = deep(1500);
+//                ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: Const function calls are nested more than 1000 deep.
+// Try a loop instead of deep recursion.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:23:43: Context: While evaluating the call to 'deep'.
+// const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+//                                           ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:31:11: Context: While analyzing:
+// const int e3 = deep(1500);
+//           ^
+//
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:32:19: Error: Constant evaluation error:
+// const Object e4 = leak();
+//                   ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:32:19: Context: A value of type 'StringBuffer' can't be part of a constant.
+//  - 'StringBuffer' is from 'raya:core'.
+// Try converting it to a list, map, set, string or number before it leaves the const function.
+// const Object e4 = leak();
+//                   ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:32:14: Context: While analyzing:
+// const Object e4 = leak();
+//              ^
+//
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:19: Error: Constant evaluation error:
+// const Object e5 = typed();
+//                   ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:19: Context: A value of type 'Uint8List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+//  - 'Uint8List' is from 'raya:typed_data'.
+// Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.
+// const Object e5 = typed();
+//                   ^
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:14: Context: While analyzing:
+// const Object e5 = typed();
+//              ^
+//
+import self as self;
+import "raya:core" as core;
+import "raya:typed_data" as typ;
+
+import "raya:typed_data";
+
+static const field core::int e1 = invalid-expression "Evaluating 'e1' took more than 10,000,000 steps.";
+static const field core::int e2 = invalid-expression "Unhandled core exception: Invalid argument (n): too big: 5";
+static const field core::int e3 = invalid-expression "Const function calls are nested more than 1000 deep.";
+static const field core::Object e4 = invalid-expression "A value of type 'StringBuffer' can't be part of a constant.
+ - 'StringBuffer' is from 'raya:core'.";
+static const field core::Object e5 = invalid-expression "A value of type 'Uint8List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+ - 'Uint8List' is from 'raya:typed_data'.";
+@#C3
+static method spin() → core::int {
+  core::int i = 0;
+  while (true) {
+    i = i.{core::num::+}(1){(core::num) → core::int};
+  }
+}
+@#C3
+static method boom(core::int n) → core::int {
+  if(n.{core::num::>}(2){(core::num) → core::bool})
+    throw new core::ArgumentError::value(n, "n", "too big");
+  return n;
+}
+@#C3
+static method outer(core::int n) → core::int
+  return self::boom(n).{core::num::+}(1){(core::num) → core::int};
+@#C3
+static method deep(core::int n) → core::int
+  return n =={core::num::==}{(core::Object) → core::bool} 0 ?{core::int} 0 : 1.{core::num::+}(self::deep(n.{core::num::-}(1){(core::num) → core::int})){(core::num) → core::int};
+@#C3
+static method leak() → core::StringBuffer
+  return new core::StringBuffer::•("x");
+@#C3
+static method typed() → core::Object
+  return typ::Uint8List::•(4);
+static method main() → void {}
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}

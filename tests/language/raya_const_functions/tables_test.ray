@@ -1,0 +1,64 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// The tables the design was written for: a CRC-32 table (256 entries, 8
+// steps each), a lookup table built from a list of rows, and a fixed-point
+// table, computed by const functions and equal to the run-time result.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const List<int> crcTable() {
+  final table = List<int>.filled(256, 0);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) {
+      c = (c & 1) != 0 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c;
+  }
+  return table;
+}
+
+const List<int> crc = crcTable();
+const List<int> crcAgain = crcTable();
+
+int crc32(List<int> bytes) {
+  var c = 0xFFFFFFFF;
+  for (final b in bytes) {
+    c = crc[(c ^ b) & 0xFF] ^ (c >>> 8);
+  }
+  return c ^ 0xFFFFFFFF;
+}
+
+const List<(String, int)> _ops = [
+  ('load', 2),
+  ('store', 3),
+  ('add', 1),
+  ('jump', 4),
+];
+
+const Map<String, int> opShape() {
+  final shape = <String, int>{};
+  for (final (name, operands) in _ops) {
+    shape[name] = operands * 8 + name.length;
+  }
+  return shape;
+}
+
+const Map<String, int> shapes = opShape();
+
+const List<int> fixedPoint(int bits, int count) => [
+  for (var i = 0; i < count; i++) ((i / count) * (1 << bits)).round(),
+];
+
+const List<int> fixed = fixedPoint(12, 16);
+
+void main() {
+  Expect.listEquals(crcTable(), crc);
+  Expect.equals(0x77073096, crc[1]);
+  Expect.equals(0x2D02EF8D, crc[255]);
+  Expect.equals(0xCBF43926, crc32('123456789'.codeUnits));
+  Expect.mapEquals(opShape(), shapes);
+  Expect.equals(20, shapes['load']);
+  Expect.listEquals(fixedPoint(12, 16), fixed);
+  Expect.identical(crc, crcAgain);
+}

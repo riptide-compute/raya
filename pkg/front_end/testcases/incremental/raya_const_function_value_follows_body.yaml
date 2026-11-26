@@ -1,0 +1,66 @@
+# Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+# C2: a constant evaluates a const function from a library compiled earlier,
+# whose body the backend has since lowered (List.filled is _List.filled on the
+# VM): the evaluator runs the body as the front end built it. Editing the
+# const function's body (D7, an outline change) recompiles the library whose
+# constant calls it, and the constant's value follows.
+
+type: newworld
+worlds:
+  - entry: main.ray
+    experiments: raya-const-functions
+    sources:
+      main.ray: |
+        import "a.ray";
+        const int x = answer();
+        main() {
+          print(x);
+        }
+      a.ray: |
+        const int answer() {
+          final parts = List<int>.filled(2, 20);
+          var sum = 1;
+          for (final p in parts) {
+            sum += p;
+          }
+          return sum;
+        }
+    expectedLibraryCount: 2
+
+  - entry: main.ray
+    experiments: raya-const-functions
+    worldType: updated
+    expectInitializeFromDill: false
+    invalidate:
+      - main.ray
+    sources:
+      main.ray: |
+        import "a.ray";
+        const int x = answer();
+        const List<int> y = [answer(), answer() + 1];
+        main() {
+          print(x);
+          print(y);
+        }
+    expectedLibraryCount: 2
+    advancedInvalidation: outlineChange
+
+  - entry: main.ray
+    experiments: raya-const-functions
+    worldType: updated
+    expectInitializeFromDill: false
+    invalidate:
+      - a.ray
+    sources:
+      a.ray: |
+        const int answer() {
+          final parts = List<int>.filled(2, 20);
+          var sum = 2;
+          for (final p in parts) {
+            sum += p;
+          }
+          return sum;
+        }
+    expectedLibraryCount: 2
+    advancedInvalidation: outlineChange

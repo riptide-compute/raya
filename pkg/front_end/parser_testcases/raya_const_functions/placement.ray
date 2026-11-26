@@ -1,0 +1,60 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+// Where `const` is allowed on a function (D2): top-level functions and
+// getters, static methods and getters of classes, mixins, enums, extensions
+// and extension types, and local functions inside const functions. Each
+// const function's procedure gets `@pragma('raya:const')` (D6).
+
+const int square(int x) => x * x;
+
+const int get answer => 42;
+
+const int sumTo(int n) {
+  const int step(int a, int b) => a + b;
+  var s = 0;
+  for (var i = 1; i <= n; i++) {
+    s = step(s, i);
+  }
+  return s;
+}
+
+class C {
+  static const int twice(int x) => x + x;
+  static const int get one => 1;
+}
+
+mixin M {
+  static const int three() => 3;
+}
+
+enum E {
+  a;
+
+  static const int four() => 4;
+}
+
+extension Ext on int {
+  static const int five() => 5;
+}
+
+extension type ET(int value) {
+  static const int six() => 6;
+}
+
+// Still a constant variable: the parser looks for `(` or `get` after the name.
+const int notAFunction = 7;
+
+void main() {
+  print(
+    square(2) +
+        answer +
+        sumTo(3) +
+        C.twice(1) +
+        C.one +
+        M.three() +
+        E.four() +
+        Ext.five() +
+        ET.six() +
+        notAFunction,
+  );
+}

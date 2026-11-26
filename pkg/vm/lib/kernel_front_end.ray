@@ -248,6 +248,12 @@ void declareCompilerOptions(ArgParser args) {
     'enable-experiment',
     help: 'Comma separated list of experimental features to enable.',
   );
+  // Raya (SP-022): the step budget of a constant that calls const functions.
+  args.addOption(
+    'raya-const-steps',
+    help: 'The most steps one constant may take in const functions.',
+    hide: true,
+  );
   args.addFlag(
     'help',
     abbr: 'h',
@@ -437,6 +443,8 @@ Future<int> runCompiler(ArgResults options, String usage) async {
       parseExperimentalArguments(experimentalFlags),
       onError: print,
     )
+    ..rayaConstSteps = // Raya (SP-022)
+        int.tryParse(options['raya-const-steps'] ?? '') ?? 10000000
     ..onDiagnostic = (CfeDiagnosticMessage m) {
       errorDetector(m);
     }
