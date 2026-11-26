@@ -1,0 +1,107 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: a constant can't nest lists, sets, maps, records and instances more
+// than 256 deep. Components are written and read recursively, so a value
+// built by a few thousand loop steps used to crash the compiler's dill
+// writer (Stack Overflow), or compile and then crash the VM reading it. It is
+// one error at the place where the value becomes a constant: the call in the
+// constant expression, or the const constructor call that freezes its
+// argument.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+class P {
+  final Object? a;
+  const P(this.a);
+}
+
+const Object? lists(int n) {
+  Object? a = 1;
+  for (var i = 0; i < n; i++) {
+    a = <Object?>[a];
+  }
+  return a;
+}
+
+const Object? records(int n) {
+  Object? a = 1;
+  for (var i = 0; i < n; i++) {
+    a = (a,);
+  }
+  return a;
+}
+
+const Object? instances(int n) {
+  Object? a = 1;
+  for (var i = 0; i < n; i++) {
+    a = P(a);
+//      ^
+// [context 3] A constant is nested more than 256 deep.
+  }
+  return a;
+}
+
+const Object? maps(int n) {
+  Object? a = 1;
+  for (var i = 0; i < n; i++) {
+    a = <int, Object?>{1: a};
+  }
+  return a;
+}
+
+const Object? a = lists(3000);
+//                ^
+// [cfe 1] Constant evaluation error:
+// [context 1] A constant is nested more than 256 deep.
+//            ^
+// [context 1] While analyzing:
+
+const Object? b = records(3000);
+//                ^
+// [cfe 2] Constant evaluation error:
+// [context 2] A constant is nested more than 256 deep.
+//            ^
+// [context 2] While analyzing:
+
+const Object? c = instances(3000);
+//                ^
+// [cfe 3] Constant evaluation error:
+// [context 3] While evaluating the call to 'instances'.
+//            ^
+// [context 3] While analyzing:
+
+const Object? d = maps(3000);
+//                ^
+// [cfe 4] Constant evaluation error:
+// [context 4] A constant is nested more than 256 deep.
+//            ^
+// [context 4] While analyzing:
+
+// One level over the limit.
+const Object? e = lists(257);
+//                ^
+// [cfe 5] Constant evaluation error:
+// [context 5] A constant is nested more than 256 deep.
+//            ^
+// [context 5] While analyzing:
+
+// Far over the limit: the same error, not a stack overflow.
+const Object? f = records(200000);
+//                ^
+// [cfe 6] Constant evaluation error:
+// [context 6] A constant is nested more than 256 deep.
+//            ^
+// [context 6] While analyzing:
+
+// A scratch value far deeper than the limit can't be printed either (the
+// host stack overflows): the nesting error, not the call nesting one.
+const int printed(int n) => '${lists(n)}'.length;
+
+const int g = printed(200000);
+//            ^
+// [cfe 7] Constant evaluation error:
+// [context 7] A constant is nested more than 256 deep.
+//        ^
+// [context 7] While analyzing:
+
+void main() {
+  print([a, b, c, d, e, f, g]);
+}

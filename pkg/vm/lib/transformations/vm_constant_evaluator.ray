@@ -58,6 +58,8 @@ class VMConstantEvaluator extends ConstantEvaluator {
          enableConstFunctions: true,
          enableAsserts: enableAsserts,
          errorOnUnevaluatedConstant: errorOnUnevaluatedConstant,
+         // Raya (SP-022): re-evaluated constants can call const functions.
+         enableRayaConstFunctions: true,
        ) {
     // Only add Platform fields if the Platform class is part of the component
     // being evaluated.

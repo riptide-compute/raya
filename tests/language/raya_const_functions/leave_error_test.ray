@@ -1,0 +1,34 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4: only constant values leave a const function. Scratch lists, maps and
+// sets are frozen; a StringBuffer, closure or other scratch value can't
+// leave, and a call to anything outside the allowlist is an error.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+const StringBuffer buffer() => StringBuffer('x');
+
+const List<Object> buffers() => [StringBuffer('y')];
+
+const Object closure(int n) => () => n;
+
+const Object b = buffer();
+//           ^
+// [context 1] While analyzing:
+//               ^
+// [cfe 1] Constant evaluation error:
+// [context 1] A value of type 'StringBuffer' can't be part of a constant.
+
+const Object c = buffers();
+//           ^
+// [context 2] While analyzing:
+//               ^
+// [cfe 2] Constant evaluation error:
+// [context 2] A value of type 'StringBuffer' can't be part of a constant.
+
+const Object d = closure(1);
+//           ^
+// [context 3] While analyzing:
+//               ^
+// [cfe 3] Constant evaluation error:
+// [context 3] A value of type 'int Function()' can't be part of a constant.
+
+void main() {}

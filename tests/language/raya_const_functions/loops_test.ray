@@ -1,0 +1,185 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Statements in const functions evaluate at compile time to the same values
+// as at run time: loops, for-in, labels, switch, try, recursion, closures.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const int sumTo(int n) {
+  var s = 0;
+  for (var i = 1; i <= n; i++) {
+    s += i;
+  }
+  return s;
+}
+
+const int whileDo(int n) {
+  var i = 0;
+  var s = 0;
+  while (i < n) {
+    i++;
+    if (i.isOdd) continue;
+    s += i;
+  }
+  do {
+    s--;
+  } while (s > 100);
+  return s;
+}
+
+const int forIn(List<int> xs, Map<String, int> m, Set<int> set) {
+  var s = 0;
+  for (final x in xs) {
+    s += x;
+  }
+  for (final k in m.keys) {
+    s += k.length * 100;
+  }
+  for (final e in m.entries) {
+    s += e.value * 1000;
+  }
+  for (final v in set) {
+    s += v * 10000;
+  }
+  for (final c in 'abc'.codeUnits) {
+    s += c;
+  }
+  return s;
+}
+
+const String labels(int n) {
+  final out = StringBuffer();
+  outer:
+  for (var i = 0; i < n; i++) {
+    for (var j = 0; j < n; j++) {
+      if (j > i) continue outer;
+      if (i * j > 6) break outer;
+      out.write('$i$j ');
+    }
+  }
+  return out.toString();
+}
+
+const String classify(Object o) => switch (o) {
+  int i when i < 0 => 'negative',
+  0 => 'zero',
+  int() => 'int',
+  String s => 'string ${s.length}',
+  [int a, int b] => 'pair ${a + b}',
+  {'k': int v} => 'map $v',
+  (int x, int y) => 'record ${x * y}',
+  _ => 'other',
+};
+
+const String switchStatement(int n) {
+  var result = '';
+  switch (n) {
+    case 1:
+    case 2:
+      result = 'small';
+    case 3 || 4:
+      result = 'medium';
+    default:
+      result = 'large';
+  }
+  return result;
+}
+
+const int tryCatch(int n) {
+  var s = 0;
+  try {
+    if (n > 2) throw FormatException('bad $n');
+    s = 1;
+  } on ArgumentError {
+    s = 2;
+  } on FormatException catch (e) {
+    s = e.message.length;
+  } finally {
+    s += 100;
+  }
+  try {
+    [1, 2, 3][n];
+  } on RangeError {
+    s += 1000;
+  }
+  return s;
+}
+
+const int fib(int n) => n < 2 ? n : fib(n - 1) + fib(n - 2);
+
+const int closures(int n) {
+  int twice(int Function(int) f, int x) => f(f(x));
+  final add = (int x) => x + n;
+  var counter = 0;
+  void bump() {
+    counter++;
+  }
+
+  for (var i = 0; i < 3; i++) {
+    bump();
+  }
+  // Each iteration has its own `i` (a closure captures it).
+  final fs = <int Function()>[];
+  for (var i = 0; i < 3; i++) {
+    fs.add(() => i);
+  }
+  var captured = 0;
+  for (final f in fs) {
+    captured += f();
+  }
+  return twice(add, 1) + counter * 10 + captured * 100;
+}
+
+const int localConst(int n) {
+  const int sq(int x) => x * x;
+  return sq(n) + sq(n + 1);
+}
+
+const int a = sumTo(100);
+const int b = whileDo(10);
+const int c = forIn([1, 2], {'ab': 3}, {4});
+const String d = labels(4);
+const List<String> e = [
+  classify(-1),
+  classify(0),
+  classify(5),
+  classify('hey'),
+  classify([1, 2]),
+  classify({'k': 7}),
+  classify((3, 4)),
+  classify(1.5),
+];
+const List<String> f = [
+  switchStatement(1),
+  switchStatement(4),
+  switchStatement(9),
+];
+const List<int> g = [tryCatch(1), tryCatch(3), tryCatch(5)];
+const int h = fib(20);
+const int i = closures(5);
+const int j = localConst(3);
+
+void main() {
+  Expect.equals(5050, a);
+  Expect.equals(sumTo(100), a);
+  Expect.equals(whileDo(10), b);
+  Expect.equals(forIn([1, 2], {'ab': 3}, {4}), c);
+  Expect.equals(labels(4), d);
+  Expect.equals('00 10 11 20 21 22 30 31 32 ', d);
+  Expect.listEquals([
+    'negative',
+    'zero',
+    'int',
+    'string 3',
+    'pair 3',
+    'map 7',
+    'record 12',
+    'other',
+  ], e);
+  Expect.listEquals(['small', 'medium', 'large'], f);
+  Expect.listEquals([101, 1105, 1105], g);
+  Expect.listEquals([tryCatch(1), tryCatch(3), tryCatch(5)], g);
+  Expect.equals(6765, h);
+  Expect.equals(closures(5), i);
+  Expect.equals(25, j);
+}

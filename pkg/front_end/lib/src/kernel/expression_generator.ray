@@ -54,6 +54,8 @@ import 'expression_generator_helper.ray';
 import 'internal_ast.ray';
 import 'internal_ast_helper.ray' as intern;
 import 'load_library_builder.ray';
+import 'raya_const_functions.ray' // Raya (SP-022)
+    show isRayaConstFunction, rayaDisplayName;
 import 'utils.ray';
 
 /// A generator represents a subexpression for which we can't yet build an
@@ -2459,6 +2461,44 @@ class StaticAccessGenerator extends Generator {
     );
   }
 
+  /// Raya (SP-022): the hint "Try making 'f' const." for a call of the
+  /// non-const function [target] in a constant expression, when const
+  /// functions are enabled.
+  List<LocatedMessage>? _rayaMakeConstHint(Member? target) {
+    if (target is! Procedure ||
+        !_helper.libraryFeatures.rayaConstFunctions.isEnabled ||
+        target.isFactory ||
+        target.enclosingLibrary.importUri.isScheme('raya') ||
+        target.enclosingLibrary.importUri.isScheme('dart') ||
+        isRayaConstFunction(target, _helper.libraryBuilder.loader.coreTypes) ||
+        // Constant initializers can be built before the pragma is added.
+        _helper.libraryBuilder.loader.rayaConstFunctions.contains(
+          target.fileUri,
+          target.fileOffset,
+        )) {
+      return null;
+    }
+    String name = rayaDisplayName(target);
+    return [
+      diag.rayaConstFunctionMakeConst
+          .withArguments(name: name)
+          .withLocation(target.fileUri, target.fileOffset, name.length),
+    ];
+  }
+
+  /// Raya (SP-022): whether [target] is a const function, which a constant
+  /// expression may call (C2).
+  bool _isRayaConstCall(Member? target) =>
+      target is Procedure &&
+      !target.isFactory &&
+      _helper.libraryFeatures.rayaConstFunctions.isEnabled &&
+      (isRayaConstFunction(target, _helper.libraryBuilder.loader.coreTypes) ||
+          // Constant initializers can be built before the pragma is added.
+          _helper.libraryBuilder.loader.rayaConstFunctions.contains(
+            target.fileUri,
+            target.fileOffset,
+          ));
+
   @override
   Expression doInvocation({
     required int offset,
@@ -2469,7 +2509,8 @@ class StaticAccessGenerator extends Generator {
   }) {
     if (_helper.constantContext != ConstantContext.none &&
         !_helper.isIdentical(invokeTarget) &&
-        !_helper.libraryFeatures.constFunctions.isEnabled) {
+        !_helper.libraryFeatures.constFunctions.isEnabled &&
+        !_isRayaConstCall(invokeTarget)) {
       return _helper.buildProblem(
         message: diag.notConstantExpression.withArguments(
           description: 'Method invocation',
@@ -2477,6 +2518,7 @@ class StaticAccessGenerator extends Generator {
         fileUri: _helper.uri,
         fileOffset: offset,
         length: invokeTarget?.name.text.length ?? 0,
+        context: _rayaMakeConstHint(invokeTarget), // Raya (SP-022)
       );
     }
     if (invokeTarget == null ||

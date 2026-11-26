@@ -1,0 +1,146 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// The one allowlist (decision D4 in riptide docs/engine/const-functions.md)
+// that both the front end and the analyzer read, so they agree on which
+// platform members a const function may use. Besides the members listed here
+// a const function may call const functions, const constructors, local
+// functions and closures, and read constants, its parameters and its locals.
+//
+// Keys are library URIs, then class names ('' for top-level members), then
+// member names ('*' for every member of the class, static or instance,
+// constructors included; an unnamed constructor is '').
+//
+// `raya:math` lists only correctly rounded operations: the front end would
+// compute `sin`, `cos`, `exp`, `log` or `pow` with the host's libm, and the
+// device's libm can round differently, so a table built at compile time would
+// not match the same expression at run time.
+
+/// Platform members a const function may use.
+const Map<String, Map<String, Set<String>>> rayaConstAllowlist = {
+  'raya:core': {
+    '': {'identical'},
+    'bool': {'*'},
+    'int': {'*'},
+    'double': {'*'},
+    'num': {'*'},
+    'String': {'*'},
+    'BigInt': {'*'},
+    'StringBuffer': {'*'},
+    'MapEntry': {'*'},
+    'Object': {'==', 'toString'},
+    'Comparable': {'compareTo', 'compare'},
+    // What a const function can throw (an uncaught one is a compile-time
+    // error showing its toString(), D5).
+    'Exception': {'*'},
+    'FormatException': {'*'},
+    'Error': {'*'},
+    'ArgumentError': {'*'},
+    'AssertionError': {'*'},
+    'RangeError': {'*'},
+    'StateError': {'*'},
+    'UnimplementedError': {'*'},
+    'UnsupportedError': {'*'},
+    'Iterable': {
+      'any', 'contains', 'every', 'expand', 'first', 'fold', 'isEmpty', //
+      'isNotEmpty', 'join', 'last', 'length', 'map', 'reduce', 'toList',
+      'toSet', 'where',
+    },
+    'List': {
+      '[]', '[]=', '+', 'add', 'addAll', 'clear', 'contains', 'fillRange', //
+      'filled', 'first', 'from', 'generate', 'getRange', 'indexOf', 'insert',
+      'insertAll', 'isEmpty', 'isNotEmpty', 'last', 'lastIndexOf', 'length',
+      'of', 'remove', 'removeAt', 'removeLast', 'removeRange', 'removeWhere',
+      'retainWhere', 'reversed', 'setAll', 'setRange', 'sort', 'sublist',
+    },
+    'Map': {
+      '[]', '[]=', 'addAll', 'addEntries', 'clear', 'containsKey', //
+      'containsValue', 'entries', 'fromEntries', 'isEmpty', 'isNotEmpty',
+      'keys', 'length', 'of', 'putIfAbsent', 'remove', 'removeWhere',
+      'update', 'updateAll', 'values',
+    },
+    'Set': {
+      'add', 'addAll', 'clear', 'contains', 'containsAll', 'difference', //
+      'intersection', 'isEmpty', 'isNotEmpty', 'length', 'lookup', 'of',
+      'remove', 'toSet', 'union',
+    },
+  },
+  'raya:collection': {
+    // Set and map literals with spreads, `Map.of` and `Set.of` are built
+    // with these.
+    'LinkedHashMap': {'*'},
+    'LinkedHashSet': {'*'},
+  },
+  'raya:math': {
+    '': {
+      'sqrt', 'min', 'max', //
+      'e', 'ln10', 'ln2', 'log10e', 'log2e', 'pi', 'sqrt1_2', 'sqrt2',
+    },
+  },
+  'raya:typed_data': {
+    'Int8List': {'*'},
+    'Uint8List': {'*'},
+    'Int16List': {'*'},
+    'Uint16List': {'*'},
+    'Int32List': {'*'},
+    'Uint32List': {'*'},
+    'Int64List': {'*'},
+    'Float32List': {'*'},
+    'Float64List': {'*'},
+    // Raya (SP-022), C3: `+` of the lists that don't declare their own, and
+    // the sizes (not `buffer`: a `ByteBuffer` can't be made at compile
+    // time).
+    '_TypedIntList': {'+'},
+    '_TypedFloatList': {'+'},
+    'TypedData': {'elementSizeInBytes', 'lengthInBytes', 'offsetInBytes'},
+  },
+};
+
+/// Platform members whose value isn't known at compile time. Using one in a
+/// const function gets its own error ("its value isn't known at compile
+/// time") rather than the general "can't call" error.
+const Map<String, Map<String, Set<String>>> rayaConstRuntimeOnly = {
+  'raya:core': {
+    '': {'identityHashCode'},
+    'DateTime': {'', 'now', 'timestamp'},
+    'Stopwatch': {'*'},
+  },
+  'raya:math': {
+    'Random': {'*'},
+  },
+};
+
+/// Whole libraries a const function can't use.
+const Set<String> rayaConstRuntimeOnlyLibraries = {
+  'raya:ffi',
+  'raya:io',
+  'raya:isolate',
+};
+
+bool _lookup(
+  Map<String, Map<String, Set<String>>> table,
+  String libraryUri,
+  String? className,
+  String memberName,
+) {
+  Set<String>? members = table[libraryUri]?[className ?? ''];
+  return members != null &&
+      (members.contains('*') || members.contains(memberName));
+}
+
+/// Whether a const function may use [memberName] of [className] (`null` for a
+/// top-level member) in the library [libraryUri].
+bool isRayaConstAllowed(
+  String libraryUri,
+  String? className,
+  String memberName,
+) => _lookup(rayaConstAllowlist, libraryUri, className, memberName);
+
+/// Whether [memberName] of [className] (`null` for a top-level member) in the
+/// library [libraryUri] has a value that isn't known at compile time.
+bool isRayaConstRuntimeOnly(
+  String libraryUri,
+  String? className,
+  String memberName,
+) =>
+    rayaConstRuntimeOnlyLibraries.contains(libraryUri) ||
+    _lookup(rayaConstRuntimeOnly, libraryUri, className, memberName);

@@ -77,6 +77,8 @@ class ConstantEvaluator extends kernel.ConstantEvaluator
         enableTripleShift: true,
         enableAsserts: options.translatorOptions.enableAsserts,
         errorOnUnevaluatedConstant: true,
+        // Raya (SP-022): re-evaluated constants can call const functions.
+        enableRayaConstFunctions: true,
       );
 
   @override

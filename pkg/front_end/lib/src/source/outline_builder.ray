@@ -2025,6 +2025,28 @@ class OutlineBuilder extends StackListenerImpl {
     );
   }
 
+  // Raya (SP-022): set by [handleRayaConstFunction], which the parser calls
+  // just before the end event of a const top-level or static function or
+  // getter; [_rayaRecordConstFunction] records the function's name offset.
+  bool _rayaConstPending = false;
+
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    debugEvent("RayaConstFunction");
+    _rayaConstPending = true;
+  }
+
+  void _rayaRecordConstFunction(Object? identifier, {required bool isQualified}) {
+    if (!_rayaConstPending) return;
+    _rayaConstPending = false;
+    if (identifier is Identifier) {
+      _compilationUnit.loader.rayaConstFunctions.add(
+        _compilationUnit.fileUri,
+        isQualified ? identifier.qualifierOffset : identifier.nameOffset,
+      );
+    }
+  }
+
   @override
   void beginTopLevelMethod(
     Token lastConsumed,
@@ -2068,6 +2090,7 @@ class OutlineBuilder extends StackListenerImpl {
         pop(NullValues.NominalParameters) as NominalParameters?;
     Object? identifier = pop();
     TypeBuilder? returnType = pop() as TypeBuilder?;
+    _rayaRecordConstFunction(identifier, isQualified: false); // Raya (SP-022)
     bool isAbstract = kind == MethodBody.Abstract;
     if (getOrSet != null && getOrSet.isA(Keyword.SET)) {
       if (formals == null || formals.length != 1) {
@@ -2402,6 +2425,7 @@ class OutlineBuilder extends StackListenerImpl {
     Modifiers modifiers = pop() as Modifiers;
     popCharOffset(); // varFinalOrConstOffset
     List<MetadataBuilder>? metadata = pop() as List<MetadataBuilder>?;
+    _rayaRecordConstFunction(identifier, isQualified: true); // Raya (SP-022)
 
     if (identifier is! Identifier) {
       assert(

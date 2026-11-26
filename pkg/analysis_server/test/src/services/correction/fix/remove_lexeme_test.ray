@@ -320,11 +320,13 @@ mixin class A {}
   }
 
   Future<void> test_constMethod() async {
+    // Raya (SP-022): `const` on a top-level function is the
+    // raya-const-functions experiment's error now; a setter can't be const.
     await resolveTestCode('''
-const void m() {}
+const set s(int v) {}
 ''');
     await assertHasFix('''
-void m() {}
+set s(int v) {}
 ''');
   }
 

@@ -1,0 +1,92 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+import "raya:io";
+import "raya:isolate";
+import "raya:math" as math;
+
+typedef IntBox = self::Box<core::int>;
+class Store extends core::Object {
+  static field core::int count;
+  synthetic constructor •() → self::Store
+    ;
+  static set total(core::int v) → void
+    ;
+}
+class Point extends core::Object /*hasConstConstructor*/  {
+  final field core::int x;
+  const constructor •(initializing-formal core::int x) → self::Point
+    : self::Point::x = x, super core::Object::•()
+    ;
+  method twice() → core::int
+    ;
+}
+class Mutable extends core::Object {
+  constructor •() → self::Mutable
+    ;
+  static factory make() → self::Mutable /* redirection-target: self::Mutable::• */
+    return new self::Mutable::•();
+  static method s(core::int x) → core::int
+    ;
+  method m(core::int x) → core::int
+    ;
+}
+class Box<T extends core::Object? = dynamic> extends core::Object {
+  constructor •() → self::Box<self::Box::T%>
+    ;
+}
+static field core::int counter;
+static final field core::int finalTopLevel;
+static method plain(core::int x) → core::int
+  ;
+@#C3
+static method readsVariables() → core::int
+  ;
+@#C3
+static method writesVariables() → core::int
+  ;
+@#C3
+static method lateLocal() → core::int
+  ;
+@#C3
+static method asyncInside() → core::int
+  ;
+@#C3
+static method nonConstCalls(self::Point p) → core::int
+  ;
+@#C3
+static method tearOffPassed() → core::List<core::int>
+  ;
+@#C3
+static method tearOffCalledLater() → core::int
+  ;
+@#C3
+static method staticTearOff() → core::Object
+  ;
+@#C3
+static method constructorTearOff() → core::Object
+  ;
+@#C3
+static method redirectingFactoryTearOff() → core::Object
+  ;
+@#C3
+static method typedefTearOff() → core::Object
+  ;
+@#C3
+static method instanceTearOff(self::Mutable m) → core::Object
+  ;
+@#C3
+static method dynamicCalls(dynamic d) → core::int
+  ;
+@#C3
+static method runtimeValues(core::Object o) → core::int
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}

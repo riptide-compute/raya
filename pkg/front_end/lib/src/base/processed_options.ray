@@ -195,6 +195,8 @@ class ProcessedOptions {
 
   bool get errorOnUnevaluatedConstant => _raw.errorOnUnevaluatedConstant;
 
+  int get rayaConstSteps => _raw.rayaConstSteps; // Raya (SP-022)
+
   /// The number of fatal diagnostics encountered so far.
   int fatalDiagnosticCount = 0;
 

@@ -65,6 +65,7 @@ import '../kernel/hierarchy/members_builder.ray';
 import '../kernel/kernel_helper.ray'
     show DelayedDefaultValueCloner, TypeDependency;
 import '../kernel/kernel_target.ray' show KernelTarget;
+import '../kernel/raya_const_functions.ray' show RayaConstFunctionMarks; // Raya (SP-022)
 import '../kernel/resolver.ray';
 import '../kernel/type_builder_computer.ray' show TypeBuilderComputer;
 import '../type_inference/type_inference_engine.ray';
@@ -112,6 +113,11 @@ class SourceLoader extends Loader implements ProblemReportingHelper {
   TypeEnvironment? _typeEnvironment;
 
   final ReferenceMap referenceMap = new ReferenceMap();
+
+  /// Raya (SP-022): the functions marked `const` in source, by file and name
+  /// offset (filled by [OutlineBuilder]).
+  final RayaConstFunctionMarks rayaConstFunctions =
+      new RayaConstFunctionMarks();
 
   /// Used when checking whether a return type of an async function is valid.
   ///

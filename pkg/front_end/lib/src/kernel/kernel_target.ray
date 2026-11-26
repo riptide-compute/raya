@@ -74,6 +74,11 @@ import 'kernel_constants.ray' show KernelConstantErrorReporter;
 import 'kernel_helper.ray';
 import 'raya_data_class_offsets.ray'
     show clampRayaDataClassOffsets; // Raya (SP-004)
+import 'raya_const_functions.ray' // Raya (SP-022)
+    show
+        checkRayaConstFunctionBodies,
+        keepRayaConstFunctionBodies,
+        markRayaConstFunctions;
 import 'utils.ray';
 
 class KernelTarget {
@@ -152,6 +157,13 @@ class KernelTarget {
 
   bool get errorOnUnevaluatedConstant =>
       context.options.errorOnUnevaluatedConstant;
+
+  /// Raya (SP-022): whether the constant evaluator runs const functions: the
+  /// experiment is on, or a library compiled now declares const functions
+  /// (a package can turn the experiment on for itself only).
+  bool get _rayaConstFunctionsEnabled =>
+      globalFeatures.rayaConstFunctions.isEnabled ||
+      !loader.rayaConstFunctions.isEmpty;
 
   final Map<Member, DelayedDefaultValueCloner> _delayedDefaultValueCloners = {};
 
@@ -632,6 +644,12 @@ class KernelTarget {
           delayedDefaultValueCloners,
         );
         delayedDefaultValueCloners.forEach(registerDelayedDefaultValueCloner);
+        // Raya (SP-022): `@pragma('raya:const')` on const functions.
+        markRayaConstFunctions(
+          loader.sourceLibraryBuilders,
+          loader.rayaConstFunctions,
+          loader.coreTypes,
+        );
 
         benchmarker
         // Coverage-ignore(suite): Not run.
@@ -760,6 +778,13 @@ class KernelTarget {
       // Coverage-ignore(suite): Not run.
       ?.enterPhase(BenchmarkPhases.body_validateDynamicModule);
       await validateDynamicModule();
+
+      // Raya (SP-022): the static checks on const function bodies (D3).
+      checkRayaConstFunctionBodies(
+        loader.sourceLibraryBuilders,
+        loader.rayaConstFunctions,
+        loader.coreTypes,
+      );
 
       benchmarker
       // Coverage-ignore(suite): Not run.
@@ -1899,6 +1924,9 @@ class KernelTarget {
               .dataForTesting
               // Coverage-ignore(suite): Not run.
               ?.exhaustivenessData,
+          // Raya (SP-022): const functions run at compile time (C2).
+          enableRayaConstFunctions: _rayaConstFunctionsEnabled,
+          rayaConstSteps: context.options.rayaConstSteps,
         );
     ticker.logMs("Evaluated constants");
 
@@ -1913,6 +1941,12 @@ class KernelTarget {
       }
     });
     ticker.logMs("Added constant coverage");
+
+    // Raya (SP-022): const function bodies as the front end built them, for
+    // constants compiled later in this process (C2).
+    if (_rayaConstFunctionsEnabled) {
+      keepRayaConstFunctionBodies(loader.libraries, loader.coreTypes);
+    }
 
     backendTarget.performModularTransformationsOnLibraries(
       component!,
@@ -1947,6 +1981,9 @@ class KernelTarget {
       enableConstFunctions: globalFeatures.constFunctions.isEnabled,
       enableConstructorTearOff: globalFeatures.constructorTearoffs.isEnabled,
       errorOnUnevaluatedConstant: errorOnUnevaluatedConstant,
+      // Raya (SP-022): expression compilation can call const functions.
+      enableRayaConstFunctions: _rayaConstFunctionsEnabled,
+      rayaConstSteps: context.options.rayaConstSteps,
     );
     ticker.logMs("Evaluated constants");
 
