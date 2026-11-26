@@ -2,8 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Raya (SP-005): inline fields of `@pragma('raya:value')` type, AOT only
-/// (#1099 D6).
+/// Raya (SP-005): inline fields of `@pragma('raya:value')` type, VM AOT and
+/// dart2wasm only (#1099 D6, VL5).
 ///
 /// An instance field of value-class type `C` in an ordinary class is replaced
 /// by one field per scalar slot of `C` (nested value classes flattened), and a
@@ -25,22 +25,35 @@ import 'package:kernel/clone.ray' show CloneVisitorNotMembers;
 import 'package:kernel/core_types.ray' show CoreTypes;
 import 'package:kernel/transformations/raya_layout.ray';
 
+/// Flattens the value-class fields of [component]'s classes. The generated
+/// getters and setters get one `@pragma(<name>)` per [inlinePragmas] entry
+/// (the VM's by default). dart2wasm, which is whole-program too, runs this
+/// before its TFA with its own pragma (#1099 D6, VL5).
 void transformComponent(
   Component component,
   CoreTypes coreTypes, {
   RayaLayouts? layouts,
+  List<String> inlinePragmas = const ['vm:prefer-inline'],
 }) {
   _InlineFields(
     coreTypes,
     layouts ?? RayaLayouts(coreTypes),
+    inlinePragmas,
   ).flattenFields(component);
 }
 
 class _InlineFields {
   final CoreTypes coreTypes;
   final RayaLayouts layouts;
+  final List<String> inlinePragmas;
 
-  _InlineFields(this.coreTypes, this.layouts);
+  _InlineFields(this.coreTypes, this.layouts, this.inlinePragmas);
+
+  void _preferInline(Procedure procedure) {
+    for (final name in inlinePragmas) {
+      procedure.addAnnotation(ConstantExpression(_pragma(name)));
+    }
+  }
 
   /// Inline fields: an instance field `C f` (C a value class) of an ordinary
   /// class K becomes one field per scalar slot of C (`_sc$f$x`, ...), and `f`
@@ -189,7 +202,7 @@ class _InlineFields {
       fileUri: field.fileUri,
       reference: field.getterReference,
     )..fileOffset = field.fileOffset;
-    getter.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+    _preferInline(getter);
 
     Procedure? setter;
     if (!field.isFinal) {
@@ -220,7 +233,7 @@ class _InlineFields {
         fileUri: field.fileUri,
         reference: field.setterReference,
       )..fileOffset = field.fileOffset;
-      setter.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+      _preferInline(setter);
     }
 
     cls.fields.remove(field);

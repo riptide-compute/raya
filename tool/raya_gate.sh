@@ -31,6 +31,7 @@ echo "== patch guards"
 tool/raya_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
 tool/raya_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
 tool/raya_check_value_web.sh "$sdk" > "$log_dir/guard-SP-002-web.log" 2>&1 || fail "SP-002 web guard"
+tool/raya_check_struct_list_web.sh "$sdk" > "$log_dir/guard-SP-005-web.log" 2>&1 || fail "SP-005 web guard"
 while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # A line with its own tools/test.py options (#1099 VL2: web configurations) runs with those only.

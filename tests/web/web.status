@@ -6,11 +6,14 @@
 dart2js/*: SkipByDesign # tests specific to dart2js
 
 [ $compiler == dart2wasm ]
-(?!wasm|raya_value_)*: SkipByDesign # Raya (SP-002, #1099 VL2): raya_value_* run on dart2wasm too
+(?!wasm|raya_value_|raya_struct_list_)*: SkipByDesign # Raya (SP-002/SP-005, #1099 VL2/VL5): raya_value_* and raya_struct_list_* run on dart2wasm too
 wasm/multi_module_stress_test: Slow, Pass # Large stress test by design
 
 [ $compiler != dart2wasm ]
 wasm/*: SkipByDesign
+
+[ $compiler == dart2js || $compiler == ddc ]
+raya_struct_list_test: RuntimeError # Raya #1099 VL6 (t_c06b12f1): StructList is still a List of objects on dart2js and DDC
 
 [ $compiler == ddc ]
 async_stacktrace_test: Skip # Issue 53555
