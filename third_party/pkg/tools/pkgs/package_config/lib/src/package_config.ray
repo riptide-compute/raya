@@ -252,6 +252,11 @@ abstract class Package {
   ///
   /// If [extraData] is supplied, it will be available as the
   /// [Package.extraData] of the created package.
+  ///
+  /// Raya (SP-026): [rayaGeneratedRoot] and [rayaGeneratedFiles] declare the
+  /// package's hook-generated libraries (see [Package.rayaGeneratedFiles]).
+  /// The root must be an absolute directory URI; each file must be a
+  /// relative POSIX path with no empty, `.` or `..` segment, ending in `.ray`.
   factory Package(
     String name,
     Uri root, {
@@ -259,6 +264,8 @@ abstract class Package {
     LanguageVersion? languageVersion,
     Object? extraData,
     bool relativeRoot = true,
+    Uri? rayaGeneratedRoot,
+    Iterable<String>? rayaGeneratedFiles,
   }) => SimplePackage.validate(
     name,
     root,
@@ -267,6 +274,8 @@ abstract class Package {
     extraData,
     relativeRoot,
     throwError,
+    rayaGeneratedRoot: rayaGeneratedRoot,
+    rayaGeneratedFiles: rayaGeneratedFiles,
   )!;
 
   /// The package-name of the package.
@@ -318,6 +327,25 @@ abstract class Package {
   /// file, the [root] URI can be either relative to the file
   /// location or absolute, controller by this value.
   bool get relativeRoot;
+
+  // Raya (SP-026): hook-generated sources.
+
+  /// The folder holding this package's hook-generated Raya libraries
+  /// (`.raya_tool/raya_generated/<name>/`), from the package's
+  /// `rayaGenerated.rootUri` entry, or `null` if it has none.
+  ///
+  /// When not `null`, an absolute URI with no query or fragment part, with a
+  /// path ending in `/`.
+  Uri? get rayaGeneratedRoot;
+
+  /// The hook-generated libraries of this package, as paths relative to
+  /// [packageUriRoot] (`src/x.g.ray`), sorted. Empty if it has none.
+  ///
+  /// `package:<name>/<path>` resolves to [rayaGeneratedRoot] when `<path>`
+  /// is listed here, and to [packageUriRoot] otherwise; no file system is
+  /// consulted. A listed file under [rayaGeneratedRoot] belongs to this
+  /// package ([PackageConfig.packageOf], [PackageConfig.toPackageUri]).
+  List<String> get rayaGeneratedFiles;
 }
 
 /// A language version.
@@ -532,6 +560,9 @@ class SimplePackageConfig implements PackageConfig {
   @override
   final Object? extraData;
 
+  /// Raya (SP-026): the packages with hook-generated libraries.
+  final List<SimplePackage> _rayaGeneratedPackages;
+
   factory SimplePackageConfig(
     int version,
     Iterable<Package> packages, [
@@ -542,9 +573,16 @@ class SimplePackageConfig implements PackageConfig {
     var validVersion = _validateVersion(version, onError);
     var sortedPackages = [...packages]..sort(_compareRoot);
     var packageTree = _validatePackages(packages, sortedPackages, onError);
-    return SimplePackageConfig._(validVersion, packageTree, {
-      for (var p in packageTree.allPackages) p.name: p,
-    }, extraData);
+    return SimplePackageConfig._(
+      validVersion,
+      packageTree,
+      {for (var p in packageTree.allPackages) p.name: p},
+      extraData,
+      [
+        for (var p in packageTree.allPackages)
+          if (p is SimplePackage && p._rayaGenerated.isNotEmpty) p,
+      ],
+    );
   }
 
   SimplePackageConfig._(
@@ -552,6 +590,7 @@ class SimplePackageConfig implements PackageConfig {
     this._packageTree,
     this._packages,
     this.extraData,
+    this._rayaGeneratedPackages,
   );
 
   /// Creates empty configuration.
@@ -565,7 +604,8 @@ class SimplePackageConfig implements PackageConfig {
     : version = PackageConfig.maxVersion,
       _packageTree = const EmptyPackageTree(),
       _packages = const <String, Package>{},
-      extraData = null;
+      extraData = null,
+      _rayaGeneratedPackages = const <SimplePackage>[];
 
   static int _validateVersion(
     int version,
@@ -615,6 +655,9 @@ class SimplePackageConfig implements PackageConfig {
               onError(error);
             }
           },
+          // Raya (SP-026)
+          rayaGeneratedRoot: originalPackage.rayaGeneratedRoot,
+          rayaGeneratedFiles: originalPackage.rayaGeneratedFiles,
         );
         if (newPackage == null) continue;
       } else {
@@ -694,14 +737,37 @@ class SimplePackageConfig implements PackageConfig {
   Package? operator [](String packageName) => _packages[packageName];
 
   @override
-  Package? packageOf(Uri file) => _packageTree.packageOf(file);
+  Package? packageOf(Uri file) =>
+      _rayaGeneratedPackageOf(file.toString())?.$1 ?? // Raya (SP-026)
+      _packageTree.packageOf(file);
+
+  // Raya (SP-026): the package that declares [path] (a URI string) as one of
+  // its hook-generated libraries, with the path relative to the package's
+  // generated root (URI-encoded), or `null`. Generated roots usually sit
+  // inside the workspace root package's root, so they are checked first.
+  (SimplePackage, String)? _rayaGeneratedPackageOf(String path) {
+    for (var package in _rayaGeneratedPackages) {
+      var root = package._rayaGeneratedRootString;
+      if (path.length > root.length && path.startsWith(root)) {
+        var rest = path.substring(root.length);
+        if (package._rayaGenerated.contains(rest)) return (package, rest);
+      }
+    }
+    return null;
+  }
 
   @override
   Uri? resolve(Uri packageUri) {
     var packageName = checkValidPackageUri(packageUri, 'packageUri');
-    return _packages[packageName]?.packageUriRoot.resolveUri(
-      Uri(path: packageUri.path.substring(packageName.length + 1)),
-    );
+    var package = _packages[packageName];
+    if (package == null) return null;
+    var rest = packageUri.path.substring(packageName.length + 1);
+    // Raya (SP-026): a listed hook-generated library resolves to the
+    // generated root; everything else to the package URI root.
+    if (package is SimplePackage && package._rayaGenerated.contains(rest)) {
+      return Uri.parse('${package._rayaGeneratedRootString}$rest');
+    }
+    return package.packageUriRoot.resolveUri(Uri(path: rest));
   }
 
   @override
@@ -719,6 +785,13 @@ class SimplePackageConfig implements PackageConfig {
         'nonPackageUri',
         'Must not have query or fragment part',
       );
+    }
+    // Raya (SP-026): a listed hook-generated library.
+    if (_rayaGeneratedPackageOf(nonPackageUri.toString()) case (
+      var package,
+      var rest,
+    )) {
+      return Uri.parse('package:${package.name}/$rest');
     }
     // Find package that file belongs to.
     var package = _packageTree.packageOf(nonPackageUri);
@@ -749,6 +822,15 @@ class SimplePackage implements Package {
   final Object? extraData;
   @override
   final bool relativeRoot;
+  @override
+  final Uri? rayaGeneratedRoot; // Raya (SP-026)
+  @override
+  final List<String> rayaGeneratedFiles; // Raya (SP-026)
+
+  /// Raya (SP-026): [rayaGeneratedFiles] URI-encoded, the form they take in
+  /// `package:` URI paths and in file URIs under [rayaGeneratedRoot].
+  final Set<String> _rayaGenerated;
+  final String _rayaGeneratedRootString;
 
   SimplePackage._(
     this.name,
@@ -756,8 +838,13 @@ class SimplePackage implements Package {
     this.packageUriRoot,
     this.languageVersion,
     this.extraData,
-    this.relativeRoot,
-  );
+    this.relativeRoot, [
+    this.rayaGeneratedRoot,
+    this.rayaGeneratedFiles = const <String>[],
+  ]) : _rayaGenerated = {
+         for (var path in rayaGeneratedFiles) Uri(path: path).path,
+       },
+       _rayaGeneratedRootString = rayaGeneratedRoot?.toString() ?? '';
 
   /// Creates a [SimplePackage] with the provided content.
   ///
@@ -781,8 +868,10 @@ class SimplePackage implements Package {
     LanguageVersion? languageVersion,
     Object? extraData,
     bool relativeRoot,
-    void Function(Object error) onError,
-  ) {
+    void Function(Object error) onError, {
+    Uri? rayaGeneratedRoot,
+    Iterable<String>? rayaGeneratedFiles,
+  }) {
     var fatalError = false;
     var invalidIndex = checkPackageName(name);
     if (invalidIndex >= 0) {
@@ -847,6 +936,59 @@ class SimplePackage implements Package {
       }
     }
     if (fatalError) return null;
+    // Raya (SP-026): hook-generated libraries. Invalid entries are reported
+    // and dropped; the package itself stays.
+    var generatedFiles = const <String>[];
+    if (rayaGeneratedFiles != null && rayaGeneratedFiles.isNotEmpty) {
+      if (rayaGeneratedRoot == null) {
+        onError(
+          PackageConfigArgumentError(
+            rayaGeneratedFiles,
+            'rayaGeneratedFiles',
+            'In package $name: generated files without a generated root',
+          ),
+        );
+      } else {
+        if (!rayaGeneratedRoot.path.endsWith('/') &&
+            rayaGeneratedRoot.hasScheme &&
+            !rayaGeneratedRoot.hasQuery &&
+            !rayaGeneratedRoot.hasFragment) {
+          rayaGeneratedRoot = rayaGeneratedRoot.replace(
+            path: '${rayaGeneratedRoot.path}/',
+          );
+        }
+        if (rayaGeneratedRoot.isScheme('package') ||
+            !isAbsoluteDirectoryUri(rayaGeneratedRoot)) {
+          onError(
+            PackageConfigArgumentError(
+              '$rayaGeneratedRoot',
+              'rayaGeneratedRoot',
+              'In package $name: Not an absolute URI with no query or '
+                  'fragment with a path ending in /',
+            ),
+          );
+        } else {
+          var files = <String>{};
+          for (var path in rayaGeneratedFiles) {
+            var problem = checkRayaGeneratedPath(path);
+            if (problem == null && !files.add(path)) {
+              problem = '$path is listed twice';
+            }
+            if (problem != null) {
+              onError(
+                PackageConfigArgumentError(
+                  path,
+                  'rayaGeneratedFiles',
+                  'In package $name: generated file $problem',
+                ),
+              );
+            }
+          }
+          generatedFiles = List<String>.unmodifiable(files.toList()..sort());
+        }
+      }
+    }
+    if (generatedFiles.isEmpty) rayaGeneratedRoot = null;
     return SimplePackage._(
       name,
       root,
@@ -854,8 +996,31 @@ class SimplePackage implements Package {
       languageVersion,
       extraData,
       relativeRoot,
+      rayaGeneratedRoot,
+      generatedFiles,
     );
   }
+}
+
+/// Raya (SP-026): why [path] can't name a hook-generated library, or `null`
+/// if it can. A generated library's path is relative to the package URI root
+/// (`src/x.g.ray`): POSIX, not absolute, no empty, `.` or `..` segment, and
+/// ending in `.ray`.
+String? checkRayaGeneratedPath(String path) {
+  if (path.isEmpty) return 'path is empty';
+  if (path.contains('\\')) return "$path is not a POSIX path (has '\\')";
+  if (path.startsWith('/')) return '$path is absolute';
+  if (path.contains(':')) return "$path has a ':'";
+  if (path.contains('?') || path.contains('#')) {
+    return "$path has a '?' or '#'";
+  }
+  for (var segment in path.split('/')) {
+    if (segment.isEmpty || segment == '.' || segment == '..') {
+      return "$path has an empty, '.' or '..' segment";
+    }
+  }
+  if (!path.endsWith('.ray')) return '$path does not end in .ray';
+  return null;
 }
 
 /// Checks whether [source] is a valid Dart language version string.

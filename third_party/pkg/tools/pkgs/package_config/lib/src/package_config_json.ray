@@ -18,11 +18,18 @@ const String _nameKey = 'name';
 const String _rootUriKey = 'rootUri';
 const String _packageUriKey = 'packageUri';
 const String _languageVersionKey = 'languageVersion';
+// Raya (SP-026): a package's hook-generated libraries,
+// `"rayaGenerated": {"rootUri": "raya_generated/<name>/", "files": [...]}`,
+// `rootUri` relative to the configuration file's directory.
+const String _rayaGeneratedKey = 'rayaGenerated';
+const String _rayaGeneratedRootUriKey = 'rootUri';
+const String _rayaGeneratedFilesKey = 'files';
 const List<String> _packageNames = [
   _nameKey,
   _rootUriKey,
   _packageUriKey,
   _languageVersionKey,
+  _rayaGeneratedKey,
 ];
 
 final _jsonUtf8Decoder = json.fuse(utf8).decoder;
@@ -119,6 +126,8 @@ PackageConfig parsePackageConfigJson(
     String? packageUri;
     String? languageVersion;
     Map<String, Object?>? extraData;
+    Uri? rayaGeneratedRoot; // Raya (SP-026)
+    List<String>? rayaGeneratedFiles;
     var hasName = false;
     var hasRoot = false;
     var hasVersion = false;
@@ -138,6 +147,36 @@ PackageConfig parsePackageConfigJson(
         case _languageVersionKey:
           hasVersion = true;
           languageVersion = checkType<String>(value, _languageVersionKey, name);
+          break;
+        case _rayaGeneratedKey: // Raya (SP-026)
+          var generated = checkType<Map<String, Object?>>(
+            value,
+            _rayaGeneratedKey,
+            name,
+          );
+          if (generated == null) break;
+          var generatedRoot = checkType<String>(
+            generated[_rayaGeneratedRootUriKey],
+            '$_rayaGeneratedKey.$_rayaGeneratedRootUriKey',
+            name,
+          );
+          var files = checkType<List<Object?>>(
+            generated[_rayaGeneratedFilesKey],
+            '$_rayaGeneratedKey.$_rayaGeneratedFilesKey',
+            name,
+          );
+          if (generatedRoot == null || files == null) break;
+          rayaGeneratedRoot = baseLocation.resolve(generatedRoot);
+          rayaGeneratedFiles = [
+            for (var file in files)
+              if (checkType<String>(
+                    file,
+                    '$_rayaGeneratedKey.$_rayaGeneratedFilesKey entry',
+                    name,
+                  )
+                  case var path?)
+                path,
+          ];
           break;
         default:
           (extraData ??= {})[key] = value;
@@ -187,6 +226,8 @@ PackageConfig parsePackageConfigJson(
           onError(error);
         }
       },
+      rayaGeneratedRoot: rayaGeneratedRoot, // Raya (SP-026)
+      rayaGeneratedFiles: rayaGeneratedFiles,
     );
   }
 
@@ -297,6 +338,15 @@ Map<String, Object?> packageConfigToJson(PackageConfig config, Uri? baseUri) =>
             if (package.languageVersion != null &&
                 package.languageVersion is! InvalidLanguageVersion)
               _languageVersionKey: package.languageVersion.toString(),
+            // Raya (SP-026)
+            if (package.rayaGeneratedRoot case var generatedRoot?
+                when package.rayaGeneratedFiles.isNotEmpty)
+              _rayaGeneratedKey: <String, Object?>{
+                _rayaGeneratedRootUriKey: trailingSlash(
+                  relativizeUri(generatedRoot, baseUri).toString(),
+                ),
+                _rayaGeneratedFilesKey: [...package.rayaGeneratedFiles],
+              },
             ...?_extractExtraData(package.extraData, _packageNames),
           },
       ],
