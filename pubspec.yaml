@@ -210,6 +210,8 @@ dependency_overrides:
     path: third_party/pkg/native/pkgs/pub_formats
   pub_semver:
     path: third_party/pkg/tools/pkgs/pub_semver
+  raya_sources: # Raya (SP-026)
+    path: third_party/pkg/native/pkgs/raya_sources
   record_use:
     path: third_party/pkg/native/pkgs/record_use
   shelf:
