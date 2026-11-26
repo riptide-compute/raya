@@ -49,6 +49,62 @@ const int replaced() => ('a' * 3).replaceAll('', 'x' * 3000000).length;
 //                                ^
 // [context 7] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
 
+// `intersection` and `difference` walk the receiver and copy the argument
+// however small the result is, so both are charged before the work.
+const int intersections() {
+  final s = <int>{};
+  for (var i = 0; i < 50000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 300; i++) {
+//^
+// [context 8] This loop was running when the limit was reached.
+    t += s.intersection({1}).length;
+//         ^
+// [context 8] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return t;
+}
+
+const int differences() {
+  final s = <int>{};
+  for (var i = 0; i < 50000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 300; i++) {
+//^
+// [context 9] This loop was running when the limit was reached.
+    t += s.difference(s).length;
+//         ^
+// [context 9] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return t;
+}
+
+// Printing a value prints a shared part once per place it appears, so
+// forty levels of `[a, a]` print 2^40 values: charged before printing.
+const int printedDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 40; i++) {
+    a = <Object>[a, a];
+  }
+  return '$a'.length;
+//         ^
+// [context 10] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+}
+
+// A record's type is written out with the constant, and here it has 2^41
+// parts: charged when the record leaves the function.
+const Object recordDag() {
+  Object a = 1;
+  for (var i = 0; i < 40; i++) {
+    a = (a, a);
+  }
+  return a;
+}
+
 const int a = filled();
 //        ^
 // [context 1] Evaluating 'a' took more than 10,000,000 steps.
@@ -97,5 +153,33 @@ const int g = replaced();
 //            ^
 // [cfe 7] Constant evaluation error:
 // [context 7] While evaluating the call to 'replaced'.
+
+const int h = intersections();
+//        ^
+// [context 8] Evaluating 'h' took more than 10,000,000 steps.
+//            ^
+// [cfe 8] Constant evaluation error:
+// [context 8] While evaluating the call to 'intersections'.
+
+const int i = differences();
+//        ^
+// [context 9] Evaluating 'i' took more than 10,000,000 steps.
+//            ^
+// [cfe 9] Constant evaluation error:
+// [context 9] While evaluating the call to 'differences'.
+
+const int j = printedDag();
+//        ^
+// [context 10] Evaluating 'j' took more than 10,000,000 steps.
+//            ^
+// [cfe 10] Constant evaluation error:
+// [context 10] While evaluating the call to 'printedDag'.
+
+const Object k = recordDag();
+//           ^
+// [context 11] Evaluating 'k' took more than 10,000,000 steps.
+//               ^
+// [cfe 11] Constant evaluation error:
+// [context 11] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
 
 void main() {}

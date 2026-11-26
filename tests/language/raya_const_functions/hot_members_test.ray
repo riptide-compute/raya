@@ -4,7 +4,9 @@
 // collection without copying it, and a set or map drained by removals stays
 // fast, so a loop that reads them on a large collection compiles in about
 // the time of the same loop reading `length` (before the fix, the 100,000
-// `s.first` loop below took over three minutes to compile). Each function is
+// `s.first` loop below took over three minutes to compile). Set operations
+// with a small result are charged by their inputs, and freezing a shared
+// structure freezes each shared part once. Each function is
 // evaluated at compile time and called at run time, and the two must agree.
 // SharedOptions=--enable-experiment=raya-const-functions
 
@@ -107,6 +109,61 @@ const List<String> mapOrderAfterRemovals() {
   return [for (final e in m.entries) '${e.key}=${e.value}'];
 }
 
+// Set operations with a small result on a large set: each call is charged
+// by the receiver and the argument (Lena's round-3 repro: 20,000
+// `s.intersection({1})` calls on 50,000 elements took over a minute
+// uncharged); a few hundred calls on 2,000 elements are cheap.
+const int setOps() {
+  final s = <int>{};
+  for (var i = 0; i < 2000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 500; i++) {
+    t += s.intersection({i, -1}).length +
+        s.difference(s).length +
+        s.union({-i}).length;
+  }
+  return t;
+}
+
+// Freezing: a list shared by several places is frozen once, so forty
+// levels of `[a, a]` are 41 lists, not 2^40 (before the fix this hung the
+// compiler), and the two places hold the same constant.
+const List<Object> sharedDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 40; i++) {
+    a = <Object>[a, a];
+  }
+  return a as List<Object>;
+}
+
+// Small shared structures print and compare as at run time.
+const String printedSmallDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 4; i++) {
+    a = <Object>[a, a];
+  }
+  return '$a';
+}
+
+const Object recordSmallDag() {
+  Object a = 1;
+  for (var i = 0; i < 8; i++) {
+    a = (a, a);
+  }
+  return a;
+}
+
+int depthOf(Object value) {
+  var depth = 0;
+  while (value is List<Object>) {
+    value = value[0];
+    depth++;
+  }
+  return depth;
+}
+
 const int a = setFirstLast();
 const int b = viewMembers();
 const int c = viewLast();
@@ -114,6 +171,10 @@ const int d = drainSet();
 const int e = drainMap();
 const List<int> f = orderAfterRemovals();
 const List<String> g = mapOrderAfterRemovals();
+const int h = setOps();
+const List<Object> i = sharedDag();
+const String j = printedSmallDag();
+const Object k = recordSmallDag();
 
 void main() {
   Expect.equals(setFirstLast(), a);
@@ -123,6 +184,15 @@ void main() {
   Expect.equals(drainMap(), e);
   Expect.listEquals(orderAfterRemovals(), f);
   Expect.listEquals(mapOrderAfterRemovals(), g);
+  Expect.equals(setOps(), h);
+  Expect.equals(1000999, h);
+  Expect.equals(41, depthOf(i));
+  Expect.isTrue(identical(i[0], i[1]));
+  final left = i[0] as List<Object>, right = i[1] as List<Object>;
+  Expect.isTrue(identical(left[0], right[1]));
+  Expect.equals(depthOf(sharedDag()), depthOf(i));
+  Expect.equals(printedSmallDag(), j);
+  Expect.equals(recordSmallDag(), k);
   Expect.equals(9999900000, a);
   Expect.equals(199990000, d);
   Expect.equals(199990000, e);

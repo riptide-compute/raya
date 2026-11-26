@@ -45,6 +45,7 @@ class TypeLabeler
   /// `toString()` method.
   LabeledString labelType(DartType type) {
     result = [];
+    _rayaElided = false; // Raya (SP-022)
     type.accept(this);
     return new LabeledString(result);
   }
@@ -56,8 +57,24 @@ class TypeLabeler
   /// method.
   LabeledString labelConstant(Constant constant) {
     result = [];
+    _rayaElided = false;
     constant.accept(this);
     return new LabeledString(result);
+  }
+
+  // Raya (SP-022): a constant whose parts are shared (a const function's
+  // `a = [a, a]` forty times) prints each shared part once per place, 2^40
+  // parts here, so a label stops at [_rayaMaxParts] parts and ends in `...`.
+  static const int _rayaMaxParts = 100000;
+  bool _rayaElided = false;
+
+  bool _rayaTooLong() {
+    if (result.length < _rayaMaxParts) return false;
+    if (!_rayaElided) {
+      _rayaElided = true;
+      result.add('...');
+    }
+    return true;
   }
 
   /// Get a textual description of the origins of the raw types appearing in
@@ -343,6 +360,7 @@ class TypeLabeler
 
   @override
   void visitRecordType(RecordType node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     result.add("(");
     bool first = true;
     for (int i = 0; i < node.positional.length; i++) {
@@ -402,6 +420,7 @@ class TypeLabeler
 
   @override
   void visitInstanceConstant(InstanceConstant node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     new InterfaceType(
       node.classNode,
       Nullability.nonNullable,
@@ -421,6 +440,7 @@ class TypeLabeler
 
   @override
   void visitListConstant(ListConstant node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     result.add("<");
     node.typeArgument.accept(this);
     result.add(">[");
@@ -438,6 +458,7 @@ class TypeLabeler
   @override
   // Coverage-ignore(suite): Not run.
   void visitSetConstant(SetConstant node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     result.add("<");
     node.typeArgument.accept(this);
     result.add(">{");
@@ -452,6 +473,7 @@ class TypeLabeler
 
   @override
   void visitMapConstant(MapConstant node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     result.add("<");
     node.keyType.accept(this);
     result.add(", ");
@@ -473,6 +495,7 @@ class TypeLabeler
 
   @override
   void visitRecordConstant(RecordConstant node) {
+    if (_rayaTooLong()) return; // Raya (SP-022)
     result.add("(");
     bool first = true;
     for (Constant field in node.positional) {
