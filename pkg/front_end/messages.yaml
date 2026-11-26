@@ -7965,6 +7965,24 @@ rayaConstEvalTooDeep:
   includeErrorContext: true
   exampleAllowOtherCodes: true
 
+rayaConstEvalNestedTooDeep:
+  parameters:
+    int count: The nesting limit.
+  problemMessage: "A constant is nested more than #count deep."
+  correctionMessage: "Try a flatter value, such as a list of lists that are each less deep."
+  experiments: raya-const-functions
+  script: |
+    const Object nest(int n) {
+      Object a = 0;
+      for (var i = 0; i < n; i++) {
+        a = [a];
+      }
+      return a;
+    }
+    const Object x = nest(2000);
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
 rayaConstEvalCallFrame:
   parameters:
     String name: The name of the called function.
