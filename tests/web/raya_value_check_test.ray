@@ -1,0 +1,56 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-002, #1099 VL2) guarding test: dart2js, DDC and dart2wasm reject
+// an `@pragma('raya:value')` class that could have identity or mutable state,
+// as the VM does (runtime/tests/vm/dart/raya_value_check_test.ray), and
+// accept a valid one. tool/raya_check_value_web.sh checks the messages.
+
+// Formatting can break multitests, so don't format them.
+// raya format off
+
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+@pragma('raya:value') class NotFinal { const NotFinal(this.x); final int x; } //# not_final: compile-time error
+@pragma('raya:value') final class Generic<T> { const Generic(this.x); final int x; } //# generic: compile-time error
+class B { const B(); } @pragma('raya:value') final class Extends extends B { const Extends(this.x); final int x; } //# extends: compile-time error
+@pragma('raya:value') final class Extended { const Extended(this.x); final int x; } final class D extends Extended { const D(super.x); } //# extended: compile-time error
+@pragma('raya:value') final class Mutable { Mutable(this.x); int x; } //# mutable_field: compile-time error
+@pragma('raya:value') final class Late { Late(int v) { x = v; } late final int x; } //# late_field: compile-time error
+@pragma('raya:value') final class ListField { const ListField(this.x); final List<int> x; } //# list_field: compile-time error
+@pragma('raya:value') final class ObjectField { const ObjectField(this.x); final Object x; } //# object_field: compile-time error
+@pragma('raya:value') final class NullableSimd { const NullableSimd(this.x); final Float32x4? x; } //# nullable_simd: compile-time error
+@pragma('raya:value') final class OnlyEquals { const OnlyEquals(this.x); final int x; @override bool operator ==(Object o) => o is OnlyEquals && o.x == x; } //# only_equals: compile-time error
+
+@pragma('raya:value')
+final class Valid {
+  const Valid(this.i, this.d, this.s, this.f, this.w, this.n);
+  final int i;
+  final double d;
+  final String s;
+  final Float32x4 f;
+  final W w;
+  final num? n;
+  static int count = 0; // statics are fine
+}
+
+@pragma('raya:value')
+final class W {
+  const W(this.b);
+  final bool b;
+  @override
+  bool operator ==(Object o) => o is W && o.b == b;
+  @override
+  int get hashCode => b.hashCode;
+}
+
+void main() {
+  final a = Valid(1, 2, 's', Float32x4(1, 2, 3, 4), const W(true), null);
+  final b = Valid(1, 2, 's', Float32x4(1, 2, 3, 4), const W(true), null);
+  Expect.isTrue(a == b);
+  Expect.equals(a.hashCode, b.hashCode);
+  Expect.isTrue(identical(a, b));
+}

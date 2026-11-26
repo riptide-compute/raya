@@ -67,7 +67,7 @@ import 'transformations/no_dynamic_invocations_annotator.ray'
 import 'transformations/obfuscation_prohibitions_annotator.ray'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.ray' as record_use;
-// Raya (SP-005): inline struct layout for StructList<value class>.
+// Raya (SP-005, #1099 VL1): inline fields of value classes, in C layout.
 import 'transformations/raya_struct.ray' as raya_struct;
 import 'transformations/to_string_transformer.ray' as to_string_transformer;
 import 'transformations/type_flow/signature_shaking.ray'
@@ -817,8 +817,10 @@ Future runGlobalTransformations(
   // when building a platform dill file for VM/JIT case.
   mixin_deduplication.transformComponent(component, coreTypes, target);
 
-  // Raya (SP-005): StructList<C> of a value class C stores C's fields inline.
-  // Before TFA, so the generated classes are analysed like user code.
+  // Raya (SP-005): value-class fields of ordinary classes store their fields
+  // inline. Before TFA, so the generated members are analysed like user code.
+  // Inline fields need the whole program, so they are AOT only (#1099 D6);
+  // the StructList rewrite runs in the modular phase (VmTarget, #1099 D4).
   raya_struct.transformComponent(component, coreTypes);
 
   // Perform unreachable code elimination, which should be performed before

@@ -23,6 +23,11 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, the same as on the VM (t_1c5cb2b1).
 import 'package:kernel/transformations/raya_data_class.ray' as raya_data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as raya_data_json;
+// Raya (SP-005, #1099 VL6)
+import 'package:kernel/transformations/raya_struct_list.ray'
+    as raya_struct_list;
+// Raya (SP-002, #1099 VL2)
+import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/type_environment.ray';
 
 import '../options.ray';
@@ -193,11 +198,34 @@ class Dart2jsTarget extends Target {
         jsUtilOptimizer.visitLibrary(library);
       }
     }
+    // Raya (SP-002, #1099 VL2): check @pragma('raya:value') classes, generate
+    // their field-wise ==/hashCode and C._raya$fields, compile identical() on
+    // them as ==, as on the VM. dart2js resolves mixins later, but a value
+    // class can't have one (the check reports it).
+    raya_value.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy,
+      diagnosticReporter,
+    );
+    logger?.call("Transformed raya:value classes");
     // Raya: data classes compare collection fields by content and get their
     // toJson/fromJson bodies, as on the VM.
     raya_data_class.transformLibraries(libraries, coreTypes);
     raya_data_json.transformLibraries(libraries, coreTypes);
     logger?.call("Transformed data classes");
+    // Raya (SP-005, #1099 VL6): StructList<C> of a value class C stores C's
+    // fields inline, in C layout, as on the VM and dart2wasm; the struct-list
+    // library's conditional import gives dart2js int64 fields as two Uint32
+    // words, so `bytes` are the VM's. Needs C._raya$fields (raya_value above).
+    raya_struct_list.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy: hierarchy,
+      referenceFromIndex: referenceFromIndex,
+      inlinePragmas: const ['dart2js:prefer-inline'],
+    );
+    logger?.call("Transformed raya:struct-list call sites");
     modular_transforms.transformLibraries(
       libraries,
       coreTypes,
