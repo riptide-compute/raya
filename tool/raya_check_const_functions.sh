@@ -13,8 +13,23 @@
 #  - the D7 incremental test (a const function's body is an outline change);
 #  - a compile without --enable-experiment=raya-const-functions must fail
 #    with the experiment message.
-# Later cards add the language corpus (tests/language/raya_const_functions,
-# fasta, dartk, dartkp, dart2analyzer), JIT and AOT runs and `raya analyze`.
+# Card C2 (evaluator) adds the language corpus tests/language/raya_const_functions,
+# with the front end from source (no engine build needed):
+#  - fasta: every *_error_test.ray's [cfe] expectations, context messages
+#    included (tool/raya_check_static_errors.ray: the test runner's own parser
+#    and matcher);
+#  - dartk: every runtime test compiled by the source front end, run on the VM;
+#  - dartkp: compiled by the source gen_kernel --aot, then gen_snapshot and
+#    dartaotruntime;
+#  - dart2js: compiled by the source dart2js, run with node (web numbers);
+#  - upstream's testcases/const_functions with the Raya flag (alone, with
+#    const-functions, and with every top-level function marked const) compile
+#    without a crash;
+#  - --raya-const-steps sets the step budget (D5);
+#  - the incremental test raya_const_function_value_follows_body: a constant
+#    evaluates a const function whose library the backend already lowered, and
+#    follows an edit of its body (D7).
+# Later cards add dart2analyzer (C5) and `raya analyze`.
 #
 # Usage: tool/raya_check_const_functions.sh <dart-sdk>
 # <dart-sdk> is a Raya SDK's dart-sdk directory whose parent holds
@@ -34,7 +49,8 @@ for suite in strong outline modular textual_outline; do
     "$suite/raya_const_functions/..." "$suite/raya_const_functions_no_flag/..."
 done
 "$raya" pkg/front_end/test/incremental_suite.ray \
-  "incremental/raya_const_function_body_is_api..."
+  "incremental/raya_const_function_body_is_api..." \
+  "incremental/raya_const_function_value_follows_body..."
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -57,3 +73,70 @@ grep -q "requires the experimental 'raya-const-functions'" "$work/off.log" || {
   exit 1
 }
 echo "SP-022 (C1): all checks passed"
+
+# C2: the language corpus.
+flag=--enable-experiment=raya-const-functions
+lib="$sdk/lib/_internal"
+corpus=tests/language/raya_const_functions
+node="$(command -v node || true)"
+fail() { echo "FAIL: $*" >&2; exit 1; }
+n=0
+for t in "$corpus"/*_test.ray; do
+  name="$(basename "$t" .ray)"
+  if [[ "$name" == *_error_test ]]; then
+    "$raya" pkg/front_end/tool/compile.ray --platform="$platform" $flag \
+      -o "$work/$name.dill" "$t" >"$work/$name.log" 2>&1 || true
+    "$raya" tool/raya_check_static_errors.ray "$t" "$work/$name.log"
+    continue
+  fi
+  # dartk
+  "$raya" pkg/front_end/tool/compile.ray --platform="$platform" $flag \
+    -o "$work/$name.dill" "$t" >"$work/$name.log" 2>&1
+  ! grep -q "Error:" "$work/$name.log" || { cat "$work/$name.log" >&2; fail "$name (dartk compile)"; }
+  "$raya" run "$work/$name.dill" || fail "$name (dartk)"
+  # dartkp
+  "$raya" pkg/vm/bin/gen_kernel.ray --platform="$lib/vm_platform_product.dill" \
+    --aot --tfa -Ddart.vm.product=true $flag -o "$work/$name.aot.dill" "$t" \
+    || fail "$name (dartkp kernel)"
+  "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf \
+    --elf="$work/$name.so" "$work/$name.aot.dill" || fail "$name (dartkp snapshot)"
+  "$sdk/bin/dartaotruntime" "$work/$name.so" || fail "$name (dartkp)"
+  # dart2js
+  "$raya" pkg/compiler/lib/src/dart2js.ray --libraries-spec="$sdk/lib/libraries.json" \
+    --platform-binaries="$lib/" $flag -o "$work/$name.js" "$t" >"$work/$name.js.log" 2>&1 \
+    || { cat "$work/$name.js.log" >&2; fail "$name (dart2js compile)"; }
+  if [[ -n "$node" ]]; then "$node" "$work/$name.js" || fail "$name (dart2js)"; fi
+  n=$((n + 1))
+done
+[[ $n -ge 5 ]] || fail "expected at least 5 runtime tests in $corpus, found $n"
+
+# D5: --raya-const-steps sets the budget.
+"$raya" pkg/front_end/tool/compile.ray --platform="$platform" $flag --raya-const-steps=100 \
+  -o "$work/steps.dill" "$corpus/loops_test.ray" >"$work/steps.log" 2>&1 || true
+grep -q "took more than 100 steps" "$work/steps.log" || fail "--raya-const-steps=100 had no effect"
+
+# Upstream's const_functions testcases: no crash with the Raya flag.
+crashes=0
+for src in pkg/front_end/testcases/const_functions/*.ray; do
+  name="$(basename "$src" .ray)"
+  # Every top-level function marked const, so the Raya evaluator runs them.
+  sed -E '/^(const|class|void main|import|final|var|extension|enum|typedef|abstract|mixin|part|library|@|\/\/| |}|$)/!s/^/const /' \
+    "$src" >"$work/${name}_marked.ray"
+  for mode in raya both marked; do
+    case $mode in
+      raya) f="$src"; x=raya-const-functions ;;
+      both) f="$src"; x=raya-const-functions,const-functions ;;
+      marked) f="$work/${name}_marked.ray"; x=raya-const-functions ;;
+    esac
+    if ! "$raya" pkg/front_end/tool/compile.ray --platform="$platform" --enable-experiment=$x \
+        --packages="$here/.dart_tool/package_config.json" \
+        -o "$work/u.dill" "$f" >"$work/u.log" 2>&1 \
+        || grep -q "^Unhandled exception:$\|^#0 \|Crash when compiling\|^Stack Overflow" "$work/u.log"; then
+      echo "CRASH: $name ($mode)" >&2; sed -n 1,40p "$work/u.log" >&2
+      crashes=$((crashes + 1))
+    fi
+  done
+done
+[[ $crashes -eq 0 ]] || fail "$crashes upstream const_functions compiles crashed"
+web="dart2js with node"; [[ -n "$node" ]] || web="dart2js (compiled only: no node on PATH)"
+echo "SP-022 (C2): all checks passed ($n runtime tests: dartk, dartkp, $web; fasta errors; upstream const_functions without a crash)"

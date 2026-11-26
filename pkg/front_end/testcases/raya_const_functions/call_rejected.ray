@@ -1,8 +1,8 @@
 // Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
 
-// In card C1 a call in a constant expression is still rejected, also for a
-// const function (C2 evaluates it). For a non-const function the error has
-// the hint "Try making 'f' const." at the function.
+// A constant expression may call a const function (C2 evaluates it: `a` is
+// 9). A call to a non-const function is still rejected, with the hint "Try
+// making 'f' const." at the function.
 
 const int square(int x) => x * x;
 

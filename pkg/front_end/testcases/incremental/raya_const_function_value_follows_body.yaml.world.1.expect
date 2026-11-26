@@ -1,0 +1,34 @@
+main = main::main;
+library from "org-dartlang-test:///a.ray" as a {
+
+  @#C3
+  static method answer() → ray.core::int {
+    final ray.core::List<ray.core::int> parts = ray.core::_List::filled<ray.core::int>(2, 20);
+    ray.core::int sum = 1;
+    {
+      synthesized ray.core::Iterator<ray.core::int> :sync-for-iterator = parts.{ray.core::Iterable::iterator}{ray.core::Iterator<ray.core::int>};
+      for (; :sync-for-iterator.{ray.core::Iterator::moveNext}(){() → ray.core::bool}; ) {
+        final ray.core::int p = :sync-for-iterator.{ray.core::Iterator::current}{ray.core::int};
+        {
+          sum = sum.{ray.core::num::+}(p){(ray.core::num) → ray.core::int};
+        }
+      }
+    }
+    return sum;
+  }
+}
+library from "org-dartlang-test:///main.ray" as main {
+
+  import "org-dartlang-test:///a.ray";
+
+  static const field ray.core::int x = #C4;
+  static method main() → dynamic {
+    ray.core::print(#C4);
+  }
+}
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = ray.core::pragma {name:#C1, options:#C2}
+  #C4 = 41
+}

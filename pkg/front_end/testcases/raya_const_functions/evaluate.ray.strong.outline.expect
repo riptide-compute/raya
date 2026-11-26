@@ -1,0 +1,35 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+static const field core::int a = self::square(12);
+static const field core::List<core::int> b = self::squares(4);
+static const field core::List<core::int> c = self::squares(4);
+static const field core::List<core::int> d = const <core::int>[0, 1, 4, 9];
+static const field core::Map<core::String, core::Set<core::int>> e = self::groups(const <core::int>[1, 2, 3, 4]);
+static const field core::String f = self::label(3);
+@#C3
+static method square(core::int x) → core::int
+  ;
+@#C3
+static method squares(core::int n) → core::List<core::int>
+  ;
+@#C3
+static method groups(core::List<core::int> xs) → core::Map<core::String, core::Set<core::int>>
+  ;
+@#C3
+static method label(core::int n) → core::String
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}
+
+Extra constant evaluation status:
+Evaluated: ListLiteral @ org-dartlang-testcase:///evaluate.ray:36:21 -> ListConstant(const <int>[0, 1, 4, 9])
+Evaluated: ListLiteral @ org-dartlang-testcase:///evaluate.ray:37:40 -> ListConstant(const <int>[1, 2, 3, 4])
+Extra constant evaluation: evaluated: 7, effectively constant: 2

@@ -135,6 +135,10 @@ class CompilerOptions {
   /// it refers to a constructor or variable initializer that is not available).
   bool errorOnUnevaluatedConstant = false;
 
+  /// Raya (SP-022): the step budget of one constant that calls const
+  /// functions (`--raya-const-steps=N`, D5).
+  int rayaConstSteps = 10000000;
+
   /// The target platform that will consume the compiled code.
   ///
   /// Used to provide platform-specific details to the compiler like:
@@ -293,6 +297,7 @@ class CompilerOptions {
     if (errorOnUnevaluatedConstant != other.errorOnUnevaluatedConstant) {
       return false;
     }
+    if (rayaConstSteps != other.rayaConstSteps) return false; // Raya (SP-022)
     if (target != other.target) {
       if (target.runtimeType != other.target.runtimeType) return false;
       if (target?.name != other.target?.name) return false;
