@@ -4,8 +4,8 @@ SP-002 vm/dart/raya_value
 SP-003 vm/dart/raya_shared_data
 SP-004 language/raya_data_classes
 # SP-005's selector covers raya_struct_list_test (JIT = AOT storage) and raya_struct_list_reload_test (hot reload with
-# live StructLists), #1099 VL4.
-SP-005 vm/dart/raya_(struct|value_inline|value_fields)
+# live StructLists), #1099 VL4, and raya_addressing_il_test (element addressing), #1099 VL8.
+SP-005 vm/dart/raya_(struct|value_inline|value_fields|addressing)
 SP-006 vm/dart/raya_checks
 SP-007 vm/dart/raya_value_(escape|loops)
 SP-008 vm/dart/raya_simd
