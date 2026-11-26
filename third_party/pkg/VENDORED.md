@@ -30,3 +30,8 @@ shelf_test_handler, stream_transform, swift2objc, test_case_selector.
 What is left: 64 packages compiled into the Raya SDK (pub, dart_style, args, path, yaml, http, async,
 collection, ...) and the test framework Raya's own tests run on (test, test_api, test_core, matcher, checks,
 test_reflective_loader and their dependencies). All of them are Raya code now and are converted with it.
+
+dart_style is Raya's private formatter fork (the one fork shared by Raya language features, design D10 of
+monorepo `docs/engine/const-functions.md`). Its Raya patches are marked `// Raya (SP-NNN)` and listed in
+`RAYA_PATCHES.md`: SP-022 prints the `const` modifier of const functions and getters (tall and short style).
+Code meant for stock Dart doesn't use these features, so stock dart_style never sees them (D11).
