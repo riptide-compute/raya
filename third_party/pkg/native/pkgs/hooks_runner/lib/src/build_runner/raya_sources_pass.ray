@@ -25,6 +25,15 @@ const _jsonEncoder = JsonEncoder.withIndent('  ');
 /// The folder, inside the tool directory, holding generated libraries.
 const rayaGeneratedDirName = 'raya_generated';
 
+/// The environment variable the runner sets on the `dart compile kernel`
+/// process that compiles a hook.
+///
+/// In a Raya SDK that compile is a dartdev command, and dartdev runs the
+/// sources pass before compiling; the nested pass would wait on the lock the
+/// outer pass holds while it compiles the hook (a deadlock). A pass started
+/// with this variable set does nothing. Stock Dart ignores it.
+const rayaHooksCompileEnvironmentVariable = 'RAYA_HOOKS_COMPILE';
+
 /// What a sources pass did.
 final class RayaSourcesResult {
   /// The generated libraries after the pass, by package (paths sorted), as

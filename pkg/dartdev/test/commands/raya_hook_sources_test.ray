@@ -21,19 +21,35 @@ import 'package:yaml/yaml.ray';
 
 /// The packages the fixture takes from this checkout.
 const _fromCheckout = {
-  'args', 'async', 'collection', 'crypto', 'hooks', 'logging', 'meta', 'path',
-  'pub_semver', 'record_use', 'source_span', 'string_scanner', 'term_glyph',
-  'typed_data', 'yaml',
+  'args', 'async', 'code_assets', 'collection', 'crypto', 'hooks', 'logging',
+  'meta', 'path', 'pub_semver', 'record_use', 'source_span', 'string_scanner',
+  'term_glyph', 'typed_data', 'yaml',
 };
 
 const _hook = r'''
 import 'raya:io';
 
+import 'package:code_assets/code_assets.ray';
 import 'package:hooks/hooks.ray';
 import 'package:raya_sources/raya_sources.ray';
 
 void main(List<String> args) async {
   await build(args, (input, output) async {
+    // The native build: an asset only when gen/code_asset.txt says so
+    // (`raya compile exe` must refuse a hook that bundles assets).
+    if (input.config.buildCodeAssets) {
+      final flag = input.packageRoot.resolve('gen/code_asset.txt');
+      output.dependencies.add(flag);
+      if (File.fromUri(flag).readAsStringSync().trim() == 'yes') {
+        output.assets.code.add(
+          CodeAsset(
+            package: input.packageName,
+            name: 'native.ray',
+            linkMode: LookupInProcess(),
+          ),
+        );
+      }
+    }
     if (!input.config.buildRayaSources) return;
     final spec = input.packageRoot.resolve('gen/answer.txt');
     final value = int.parse(File.fromUri(spec).readAsStringSync().trim());
@@ -101,10 +117,12 @@ void main() {
         '$genPkg/pubspec.yaml',
         'name: gen_pkg\npublish_to: none\nresolution: workspace\n'
             'environment:\n  sdk: ^3.13.0\n'
-            'dependencies:\n  hooks: any\n  raya_sources:\n    sdk: dart\n',
+            'dependencies:\n  code_assets: any\n  hooks: any\n'
+            '  raya_sources:\n    sdk: dart\n',
       ),
       ('$genPkg/hook/build.ray', _hook),
       ('$genPkg/gen/answer.txt', '42\n'),
+      ('$genPkg/gen/code_asset.txt', 'no\n'),
       ('$genPkg/lib/gen_pkg.ray', "export 'src/answer.g.ray';\n"),
       (
         '$app/pubspec.yaml',
@@ -151,13 +169,14 @@ void main() {
       'rootUri': 'raya_generated/gen_pkg/',
       'files': ['src/answer.g.ray'],
     });
-    // raya_sources came from the SDK (sdk_packages.yaml).
+    // raya_sources came from the SDK (sdk_packages.yaml); pub writes an SDK
+    // package's root without a trailing slash.
     final sources = (config['packages'] as List<Object?>)
         .cast<Map<String, Object?>>()
         .firstWhere((p) => p['name'] == 'raya_sources');
     expect(
       Uri.parse(sources['rootUri'] as String).path,
-      endsWith('pkg/raya_sources/'),
+      matches(RegExp(r'/pkg/raya_sources/?$')),
     );
   });
 
@@ -200,6 +219,31 @@ void main() {
     final out = await Process.run(exe, const []);
     expect(out.exitCode, 0);
     expect(out.stdout, contains('answer=43'));
+  });
+
+  test('raya compile exe still refuses a hook that bundles assets', () async {
+    final flag = File('$genPkg/gen/code_asset.txt')..writeAsStringSync('yes\n');
+    try {
+      final result = await run([
+        'compile',
+        'exe',
+        'bin/main.ray',
+        '-o',
+        '${temp.path}/refused.exe',
+      ]);
+      expect(result.exitCode, 255);
+      expect(
+        result.stderr,
+        contains(
+          "'raya compile' does not support build hooks, use 'raya build' "
+          'instead.',
+        ),
+      );
+      expect(result.stderr, contains('gen_pkg'));
+      expect(File('${temp.path}/refused.exe').existsSync(), isFalse);
+    } finally {
+      flag.writeAsStringSync('no\n');
+    }
   });
 
   test('raya hooks sources: up to date, then a collision fails the '

@@ -445,4 +445,48 @@ void main() {
     });
     expect(result.success.encodedAssets, isEmpty);
   });
+
+  t.test('the hook compile runs with RAYA_HOOKS_COMPILE set (a Raya dartdev '
+      'compile must not start a nested pass), the hook itself without it',
+      () async {
+    // A dart executable that logs the variable, then runs the real one.
+    final log = file('dart_calls.log');
+    final wrapper = file('dart_wrapper.sh')
+      ..writeAsStringSync(
+        '#!/bin/sh\n'
+        'echo "\${$rayaHooksCompileEnvironmentVariable:-unset} \$1 \$2" '
+        '>> \'${log.path}\'\n'
+        'exec \'${Platform.resolvedExecutable}\' "\$@"\n',
+      );
+    expect((await Process.run('chmod', ['+x', wrapper.path])).exitCode, 0);
+    // A changed hook source forces a recompile and a run.
+    final hook = file('gen_pkg/hook/build.ray');
+    hook.writeAsStringSync('${hook.readAsStringSync()}// changed\n');
+    logs.clear();
+    final layout = await PackageLayout.fromWorkingDirectory(
+      const LocalFileSystem(),
+      ws.resolve('gen_app/'),
+      'gen_app',
+      includeDevDependencies: false,
+    );
+    final result = await NativeAssetsBuildRunner(
+      logger: logger,
+      dartExecutable: wrapper.uri,
+      fileSystem: const LocalFileSystem(),
+      packageLayout: layout,
+    ).buildRayaSources();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    final calls = log.readAsLinesSync();
+    expect(calls, contains('1 compile kernel'));
+    expect(
+      calls.where((c) => !c.endsWith(' compile kernel')),
+      isNotEmpty,
+      reason: 'the hook ran',
+    );
+    for (final call in calls.where((c) => !c.endsWith(' compile kernel'))) {
+      expect(call, startsWith('unset '), reason: call);
+    }
+  },
+      timeout: const t.Timeout(Duration(minutes: 5)),
+      skip: Platform.isWindows ? 'needs a shell script' : false);
 }
