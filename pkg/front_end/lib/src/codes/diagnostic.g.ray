@@ -11141,6 +11141,24 @@ Message _withArgumentsRayaConstEvalCallFrame({required String name}) {
 }
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required int count})>
+rayaConstEvalNestedTooDeep = const Template(
+  "RayaConstEvalNestedTooDeep",
+  withArguments: _withArgumentsRayaConstEvalNestedTooDeep,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalNestedTooDeep({required int count}) {
+  return new Message(
+    rayaConstEvalNestedTooDeep,
+    problemMessage: """A constant is nested more than ${count} deep.""",
+    correctionMessage:
+        """Try a flatter value, such as a list of lists that are each less deep.""",
+    arguments: {'count': count},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const Template<Message Function({required String name})>
 rayaConstEvalNotSupported = const Template(
   "RayaConstEvalNotSupported",

@@ -27,6 +27,14 @@ const int rayaDefaultConstSteps = 10000000;
 /// How deeply const function calls may nest (D5).
 const int rayaMaxConstCallDepth = 1000;
 
+/// How deeply a constant made by a const function may nest lists, sets,
+/// maps, records and instances (D5). Components are written and read
+/// recursively: at about 2,000 levels the VM can't read one back, at about
+/// 950 levels of lists dart2js's type inference overflows its stack, and
+/// dart2js takes over a minute on a map constant 500 levels deep that the
+/// program indexes (as it does for the same literal). 256 leaves margin.
+const int rayaMaxConstNesting = 256;
+
 /// How many calls of the const call stack an error shows.
 const int _rayaMaxFrames = 20;
 
@@ -119,6 +127,9 @@ LinkedHashSet<Constant> _rayaNewSet() =>
 /// Raya (SP-022), D5: elements or keys removed from a scratch set or map
 /// since it was last compacted (see `compactAfterRemovals`).
 final Expando<int> _rayaRemoved = new Expando<int>('raya const removed');
+
+/// Raya (SP-022), D5: the nesting of a frozen constant (`_rayaNestingOf`).
+final Expando<int> _rayaNesting = new Expando<int>('raya const nesting');
 
 /// A map made in a const function.
 class _RayaMap extends _RayaScratch {
@@ -455,10 +466,20 @@ class _RayaConstEvaluator {
     try {
       return evaluate();
     } on StackOverflowError {
+      // Raya (SP-022), D5: calls nest at most rayaMaxConstCallDepth deep, so
+      // an overflow with few calls on the stack comes from a value nested
+      // far deeper than a constant may be (printing or comparing it).
+      bool calls = depth - oldDepth > rayaMaxConstCallDepth ~/ 2;
       _reset(oldEnv, oldDepth);
       return ev.createEvaluationErrorConstant(
         node,
-        diag.rayaConstEvalTooDeep.withArguments(count: rayaMaxConstCallDepth),
+        calls
+            ? diag.rayaConstEvalTooDeep.withArguments(
+                count: rayaMaxConstCallDepth,
+              )
+            : diag.rayaConstEvalNestedTooDeep.withArguments(
+                count: rayaMaxConstNesting,
+              ),
       );
     } catch (e) {
       if (depth == oldDepth) rethrow;
@@ -1118,47 +1139,148 @@ class _RayaConstEvaluator {
   /// places share it (`a = [a, a]` forty times is 41 lists, not 2^40 paths),
   /// and every value frozen costs a step, plus one per element of a
   /// collection, so freezing can't take more than the budget allows.
+  ///
+  /// Raya (SP-022), D5: a constant can't nest lists, sets, maps, records and
+  /// instances more than [rayaMaxConstNesting] deep. Components are written
+  /// and read recursively, so a deeper constant (`a = [a]` a few thousand
+  /// times) would overflow the stack of the dill writer or the VM.
   Constant freeze(Constant value, TreeNode node) => _freeze(
     value,
     node,
     new Set<Constant>.identity(),
     new Map<Constant, Constant>.identity(),
+    0,
   );
 
+  /// [depth] is the number of values around [value] in the value frozen.
   Constant _freeze(
     Constant value,
     TreeNode node,
     Set<Constant> active,
     Map<Constant, Constant> frozenValues,
+    int depth,
   ) {
     if (value is PrimitiveConstant) return ev.canonicalize(value);
-    Constant? known = frozenValues[value];
-    if (known != null) return known;
-    if (value is MutableListConstant ||
-        value is _RayaIterable ||
-        value is _RayaSet ||
-        value is _RayaMap ||
-        value is RecordConstant ||
-        value is InstanceConstant) {
-      // A record's type is written out in full with the constant, so a
-      // record of records sharing one record is charged by its type's size.
-      int units = value is RecordConstant
-          ? typeWeight(value.recordType, budget - steps)
-          : 1 + sizeOf(value);
-      AbortConstant? over = charge(units, node);
-      if (over != null) return over;
+    // A list, set, map, record or instance here is at level depth + 1; this
+    // also bounds the recursion of a scratch value nested any deeper.
+    if (depth >= rayaMaxConstNesting && _isNesting(value)) {
+      return _nestedTooDeep(node);
     }
-    Constant result = _freezeOnce(value, node, active, frozenValues);
-    if (result is! AbortConstant) frozenValues[value] = result;
+    Constant? known = frozenValues[value];
+    Constant result;
+    if (known != null) {
+      result = known;
+    } else {
+      if (value is MutableListConstant ||
+          value is _RayaIterable ||
+          value is _RayaSet ||
+          value is _RayaMap ||
+          value is InstanceConstant) {
+        AbortConstant? over = charge(1 + sizeOf(value), node);
+        if (over != null) return over;
+      }
+      result = _freezeOnce(value, node, active, frozenValues, depth);
+      if (result is AbortConstant) return result;
+      if (value is RecordConstant) {
+        // A record's type is written out in full with the constant, so a
+        // record of records sharing one record is charged by its type's
+        // size. Charged after the fields, whose nesting is then bounded, so
+        // weighing the type can't recurse deeper than the limit.
+        AbortConstant? over = charge(
+          typeWeight(value.recordType, budget - steps),
+          node,
+        );
+        if (over != null) return over;
+      }
+      frozenValues[value] = result;
+    }
+    // A frozen value from outside this freeze (a const instance's field, a
+    // constant read from a const variable) may be deep already.
+    if (_rayaNestingOf(result, rayaMaxConstNesting - depth) >
+        rayaMaxConstNesting - depth) {
+      return _nestedTooDeep(node);
+    }
     return result;
   }
+
+  static bool _isNesting(Constant value) =>
+      value is ListConstant ||
+      value is SetConstant ||
+      value is MapConstant ||
+      value is RecordConstant ||
+      value is InstanceConstant ||
+      value is _RayaIterable ||
+      value is _RayaSet ||
+      value is _RayaMap;
+
+  /// Raya (SP-022), D5: how deeply the frozen constant [value] nests lists,
+  /// sets, maps, records and instances (0 for other values), or a number
+  /// over [limit] when it is deeper than [limit]. Exact results are
+  /// memoised per canonical constant, so checking each level of a freeze
+  /// costs the number of its elements.
+  int _rayaNestingOf(Constant value, int limit) {
+    value = ev.unlower(value);
+    if (value is PrimitiveConstant || !_isNesting(value)) return 0;
+    int? known = _rayaNesting[value];
+    if (known != null) return known;
+    if (limit <= 0) return 1 << 30;
+    int deepest = 0;
+    bool add(Constant part) {
+      int n = _rayaNestingOf(part, limit - 1);
+      if (n > deepest) deepest = n;
+      return deepest <= limit - 1;
+    }
+
+    bool exact = true;
+    if (value is ListConstant) {
+      for (Constant e in value.entries) {
+        if (!(exact = add(e))) break;
+      }
+    } else if (value is SetConstant) {
+      for (Constant e in value.entries) {
+        if (!(exact = add(e))) break;
+      }
+    } else if (value is MapConstant) {
+      for (ConstantMapEntry e in value.entries) {
+        if (!(exact = add(e.key) && add(e.value))) break;
+      }
+    } else if (value is RecordConstant) {
+      for (Constant e in value.positional) {
+        if (!(exact = add(e))) break;
+      }
+      if (exact) {
+        for (Constant e in value.named.values) {
+          if (!(exact = add(e))) break;
+        }
+      }
+    } else if (value is InstanceConstant) {
+      for (Constant e in value.fieldValues.values) {
+        if (!(exact = add(e))) break;
+      }
+    } else {
+      return 1 << 30; // A scratch value: not frozen yet.
+    }
+    if (!exact) return 1 << 30;
+    _rayaNesting[value] = deepest + 1;
+    return deepest + 1;
+  }
+
+  AbortConstant _nestedTooDeep(TreeNode node) =>
+      ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalNestedTooDeep.withArguments(
+          count: rayaMaxConstNesting,
+        ),
+      );
 
   Constant _freezeOnce(
     Constant value,
     TreeNode node,
     Set<Constant> active,
     Map<Constant, Constant> frozenValues,
+    int depth,
   ) {
+    int inner = depth + 1;
     if (value is MutableListConstant || value is _RayaIterable) {
       if (!active.add(value)) return _cyclic(node, value);
       DartType elementType;
@@ -1172,7 +1294,7 @@ class _RayaConstEvaluator {
       }
       List<Constant> frozen = <Constant>[];
       for (Constant element in elements) {
-        Constant f = _freeze(element, node, active, frozenValues);
+        Constant f = _freeze(element, node, active, frozenValues, inner);
         if (f is AbortConstant) return f;
         frozen.add(f);
       }
@@ -1187,7 +1309,7 @@ class _RayaConstEvaluator {
       // dropping one would change the set's length, so it's an error.
       Set<Constant> seen = new Set<Constant>.identity();
       for (Constant element in value.set) {
-        Constant f = _freeze(element, node, active, frozenValues);
+        Constant f = _freeze(element, node, active, frozenValues, inner);
         if (f is AbortConstant) return f;
         if (!ev.hasPrimitiveEqual(f, staticTypeContext: ev.staticTypeContext)) {
           return ev.createEvaluationErrorConstant(
@@ -1211,7 +1333,7 @@ class _RayaConstEvaluator {
       List<ConstantMapEntry> frozen = <ConstantMapEntry>[];
       Set<Constant> seen = new Set<Constant>.identity(); // As for sets.
       for (MapEntry<Constant, Constant> entry in value.map.entries) {
-        Constant key = _freeze(entry.key, node, active, frozenValues);
+        Constant key = _freeze(entry.key, node, active, frozenValues, inner);
         if (key is AbortConstant) return key;
         if (!ev.hasPrimitiveEqual(
           key,
@@ -1228,7 +1350,7 @@ class _RayaConstEvaluator {
             diag.constEvalDuplicateKey.withArguments(key: key),
           );
         }
-        Constant v = _freeze(entry.value, node, active, frozenValues);
+        Constant v = _freeze(entry.value, node, active, frozenValues, inner);
         if (v is AbortConstant) return v;
         frozen.add(new ConstantMapEntry(key, v));
       }
@@ -1240,13 +1362,13 @@ class _RayaConstEvaluator {
     if (value is RecordConstant) {
       List<Constant> positional = <Constant>[];
       for (Constant field in value.positional) {
-        Constant f = _freeze(field, node, active, frozenValues);
+        Constant f = _freeze(field, node, active, frozenValues, inner);
         if (f is AbortConstant) return f;
         positional.add(f);
       }
       Map<String, Constant> named = <String, Constant>{};
       for (MapEntry<String, Constant> entry in value.named.entries) {
-        Constant f = _freeze(entry.value, node, active, frozenValues);
+        Constant f = _freeze(entry.value, node, active, frozenValues, inner);
         if (f is AbortConstant) return f;
         named[entry.key] = f;
       }
@@ -1258,7 +1380,7 @@ class _RayaConstEvaluator {
       bool changed = false;
       Map<Reference, Constant> fields = <Reference, Constant>{};
       for (MapEntry<Reference, Constant> entry in value.fieldValues.entries) {
-        Constant f = _freeze(entry.value, node, active, frozenValues);
+        Constant f = _freeze(entry.value, node, active, frozenValues, inner);
         if (f is AbortConstant) return f;
         if (!identical(f, entry.value)) changed = true;
         fields[entry.key] = f;
