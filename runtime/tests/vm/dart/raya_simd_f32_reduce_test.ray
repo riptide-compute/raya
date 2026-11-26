@@ -1,0 +1,662 @@
+// Raya (SP-022) guarding test: float lanes and reductions in the AOT loop
+// vectoriser.
+//  - Exact float lanes (--raya-simd-f32-exact): out[i] = a[i] op b[i] over
+//    Float32List (+ - * /), sqrt, negate, square, times an exactly
+//    representable constant and times an inexact one (which stays on the
+//    double path) give the scalar loop's bits for every length 0-41 and start
+//    0-5, with NaN, infinities, -0.0, subnormals and the largest float among
+//    the inputs. Where an input is a signalling NaN (a quiet NaN first and a
+//    signalling one second picks a different NaN in float lanes) the result
+//    only has to be NaN.
+//  - @pragma('raya:simd-f32'): every element is either the float-at-every-
+//    step result or the double result; on arm64 AOT the vector part (elements
+//    0-3 when n >= 8) is the float one. The pragma doesn't leak into the loop
+//    of an inlined callee, and applies to an inlined callee that carries it.
+//  - Reductions: max/min bit-identical to the scalar loop (NaN, -0.0/+0.0
+//    ties, infinities, empty and short loops); sum and dot under
+//    @pragma('raya:reassociate') within (n + 2) * eps * sum |terms|, exact for
+//    integer-valued data, -0.0 kept, s0 returned exactly when the loop is
+//    empty, NaN and infinities propagated.
+// References run one element at a time through never-inlined functions, so
+// they are never vectorised.
+//
+// VMOptions=
+// VMOptions=--no-raya-simd-f32-exact --no-raya-simd-reductions
+
+import 'raya:ffi';
+import 'raya:math' as math;
+import 'raya:typed_data';
+
+import 'package:expect/config.ray';
+import 'package:expect/expect.ray';
+
+bool get _arm64 => Abi.current() == Abi.macosArm64 || Abi.current() == Abi.iosArm64 ||
+    Abi.current() == Abi.androidArm64 || Abi.current() == Abi.linuxArm64 || Abi.current() == Abi.fuchsiaArm64;
+
+// The vectoriser runs (and raya:simd-f32 changes results) only here.
+bool get _vectorised => _arm64 && isVmAotConfiguration;
+
+// ---------------------------------------------------------------------------
+// Feature A kernels: exact float lanes.
+
+@pragma('vm:never-inline')
+void add32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] + b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void sub32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] - b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void mul32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void div32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] / b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void sqrt32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = math.sqrt(a[i]);
+  }
+}
+
+@pragma('vm:never-inline')
+void neg32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = -a[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void square32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] * a[i];
+  }
+}
+
+// 0.5 is a float: float lanes.
+@pragma('vm:never-inline')
+void half32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] * 0.5;
+  }
+}
+
+// 0.1 is not a float: the double path.
+@pragma('vm:never-inline')
+void tenth32(Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] * 0.1;
+  }
+}
+
+@pragma('vm:never-inline')
+double add1(double x, double y) => x + y;
+@pragma('vm:never-inline')
+double sub1(double x, double y) => x - y;
+@pragma('vm:never-inline')
+double mul1(double x, double y) => x * y;
+@pragma('vm:never-inline')
+double div1(double x, double y) => x / y;
+@pragma('vm:never-inline')
+double sqrt1(double x, double y) => math.sqrt(x);
+@pragma('vm:never-inline')
+double neg1(double x, double y) => -x;
+@pragma('vm:never-inline')
+double square1(double x, double y) => x * x;
+@pragma('vm:never-inline')
+double half1(double x, double y) => x * 0.5;
+@pragma('vm:never-inline')
+double tenth1(double x, double y) => x * 0.1;
+
+void ref2(double Function(double, double) f, Float32List a, Float32List b, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = f(a[i], b[i]);
+  }
+}
+
+// Each kernel's name (run by runExact) and its one-element reference.
+final _exactCases = <String, double Function(double, double)>{
+  'add': add1,
+  'sub': sub1,
+  'mul': mul1,
+  'div': div1,
+  'sqrt': sqrt1,
+  'neg': neg1,
+  'square': square1,
+  'half': half1,
+  'tenth': tenth1,
+};
+
+// ---------------------------------------------------------------------------
+// Feature B kernels: @pragma('raya:simd-f32').
+
+@pragma('vm:never-inline')
+@pragma('raya:simd-f32')
+void fmaF32(Float32List a, Float32List b, Float32List c, Float32List out, int start, int n) {
+  for (var i = start; i < n; i++) {
+    out[i] = a[i] * b[i] + c[i];
+  }
+}
+
+// No pragma; inlined into a caller that has it: must stay exact.
+@pragma('vm:prefer-inline')
+void fmaPlain(Float32List a, Float32List b, Float32List c, Float32List out, int n) {
+  for (var i = 0; i < n; i++) {
+    out[i] = a[i] * b[i] + c[i];
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:simd-f32')
+void callsPlain(Float32List a, Float32List b, Float32List c, Float32List out, int n) {
+  fmaPlain(a, b, c, out, n);
+}
+
+// The pragma on an inlined callee applies to its loop.
+@pragma('vm:prefer-inline')
+@pragma('raya:simd-f32')
+void fmaInlinedF32(Float32List a, Float32List b, Float32List c, Float32List out, int n) {
+  for (var i = 0; i < n; i++) {
+    out[i] = a[i] * b[i] + c[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void callsF32(Float32List a, Float32List b, Float32List c, Float32List out, int n) {
+  fmaInlinedF32(a, b, c, out, n);
+}
+
+// A diamond: float compare and select.
+@pragma('vm:never-inline')
+@pragma('raya:simd-f32')
+void bendF32(Float32List a, Float32List out, int n) {
+  for (var i = 0; i < n; i++) {
+    var x = a[i] * 0.1;
+    if (x < 0.25) {
+      x = -x + 0.3;
+    }
+    out[i] = x;
+  }
+}
+
+// Float at every step: each intermediate stored to a Float32List and read
+// back (a product or sum of two floats computed in double and rounded to float
+// is the float operation).
+final _t = Float32List(1);
+
+@pragma('vm:never-inline')
+double fma1F32(double x, double y, double z) {
+  _t[0] = x * y;
+  _t[0] = _t[0] + z;
+  return _t[0];
+}
+
+@pragma('vm:never-inline')
+double fma1F64(double x, double y, double z) => x * y + z;
+
+@pragma('vm:never-inline')
+double bend1F32(double a) {
+  _t[0] = 0.1;
+  final k = _t[0];
+  _t[0] = a * k;
+  var x = _t[0];
+  _t[0] = 0.25;
+  if (x < _t[0]) {
+    _t[0] = 0.3;
+    final c = _t[0];
+    _t[0] = -x + c;
+    x = _t[0];
+  }
+  return x;
+}
+
+@pragma('vm:never-inline')
+double bend1F64(double a) {
+  var x = a * 0.1;
+  if (x < 0.25) {
+    x = -x + 0.3;
+  }
+  return x;
+}
+
+// ---------------------------------------------------------------------------
+// Feature C kernels: reductions.
+
+@pragma('vm:never-inline')
+double maxF64(Float64List a, int start, int n, double m0) {
+  var m = m0;
+  for (var i = start; i < n; i++) {
+    m = math.max(m, a[i]);
+  }
+  return m;
+}
+
+@pragma('vm:never-inline')
+double minF64(Float64List a, int start, int n, double m0) {
+  var m = m0;
+  for (var i = start; i < n; i++) {
+    m = math.min(m, a[i]);
+  }
+  return m;
+}
+
+// Operand order swapped, over floats.
+@pragma('vm:never-inline')
+double maxF32(Float32List a, int n) {
+  var m = -double.infinity;
+  for (var i = 0; i < n; i++) {
+    m = math.max(a[i], m);
+  }
+  return m;
+}
+
+@pragma('vm:never-inline')
+double minDiff(Float32List a, Float32List b, int n) {
+  var m = double.infinity;
+  for (var i = 0; i < n; i++) {
+    m = math.min(m, a[i] - b[i]);
+  }
+  return m;
+}
+
+// A reduction next to a store.
+@pragma('vm:never-inline')
+double scaleMax(Float32List a, Float32List out, int n) {
+  var m = -double.infinity;
+  for (var i = 0; i < n; i++) {
+    final x = a[i] * 2.0;
+    out[i] = x;
+    m = math.max(m, x);
+  }
+  return m;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:reassociate')
+double sumF64(Float64List a, int start, int n, double s0) {
+  var s = s0;
+  for (var i = start; i < n; i++) {
+    s += a[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:reassociate')
+double sumRev(Float64List a, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s = a[i] + s;
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:reassociate')
+double dotF32(Float32List a, Float32List b, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+// Without the pragma: never reassociated, so bit-identical.
+@pragma('vm:never-inline')
+double sumPlain(Float64List a, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += a[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+double max1(double x, double y) => math.max(x, y);
+@pragma('vm:never-inline')
+double min1(double x, double y) => math.min(x, y);
+
+double fold(double Function(double, double) f, List<double> xs, int start, int n, double s0) {
+  var s = s0;
+  for (var i = start; i < n; i++) {
+    s = f(s, xs[i]);
+  }
+  return s;
+}
+
+// ---------------------------------------------------------------------------
+// Data and comparisons.
+
+int _seed = 1;
+int _next() => _seed = (_seed * 1103515245 + 12345) & 0x7fffffff;
+
+// Mostly moderate magnitudes, sometimes tiny (subnormal results) or huge
+// (overflowing results).
+double rnd() {
+  final m = (_next() / 0x7fffffff) * 2.0 - 1.0;
+  final s = _next();
+  final e = s % 11 == 0 ? s % 268 - 140 : s % 40 - 20;
+  return m * math.pow(2.0, e).toDouble();
+}
+
+const _special32 = [
+  0x00000000, 0x80000000, // +0.0, -0.0
+  0x7f800000, 0xff800000, // +inf, -inf
+  0x7fc00000, 0xffc12345, // quiet NaNs
+  0x7f800001, 0x7fa00042, // signalling NaNs
+  0x00000001, 0x807fffff, 0x00400000, // subnormals
+  0x7f7fffff, 0xff7fffff, // largest floats
+  0x00800000, 0x3f800000, // smallest normal, 1.0
+];
+
+Float32List f32s(int n, int salt, {bool specials = true}) {
+  final l = Float32List(n);
+  final u = Uint32List.view(l.buffer);
+  for (var i = 0; i < n; i++) {
+    if (specials && (i + salt) % 3 == 1) {
+      u[i] = _special32[(i * 7 + salt) % _special32.length];
+    } else {
+      l[i] = rnd();
+    }
+  }
+  return l;
+}
+
+const _special64 = [0.0, -0.0, double.nan, double.infinity, -double.infinity, 5e-324, 1e300, -1e300];
+
+Float64List f64s(int n, {bool specials = false}) {
+  final l = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    l[i] = specials && i % 5 == 2 ? _special64[(i ~/ 5) % _special64.length] : rnd();
+  }
+  return l;
+}
+
+bool isNaN32(int bits) => (bits & 0x7fffffff) > 0x7f800000;
+bool isSNaN32(int bits) => isNaN32(bits) && (bits & 0x00400000) == 0;
+
+final _bits64 = Uint64List(1);
+final _d = Float64List.view(_bits64.buffer);
+int b64(double v) {
+  _d[0] = v;
+  return _bits64[0];
+}
+
+String hex(int v) => '0x${v.toRadixString(16)}';
+
+// Bit for bit; where an input element is a signalling NaN, both NaN is enough.
+void expectExact(Float32List want, Float32List got, Float32List a, Float32List b, String what) {
+  final w = Uint32List.view(want.buffer), g = Uint32List.view(got.buffer);
+  final ua = Uint32List.view(a.buffer), ub = Uint32List.view(b.buffer);
+  Expect.equals(w.length, g.length);
+  for (var i = 0; i < w.length; i++) {
+    if (w[i] == g[i]) continue;
+    final signalling = isSNaN32(ua[i]) || isSNaN32(ub[i]);
+    if (signalling && isNaN32(w[i]) && isNaN32(g[i])) continue;
+    Expect.fail('$what[$i]: want ${hex(w[i])}, got ${hex(g[i])} (a ${hex(ua[i])}, b ${hex(ub[i])})');
+  }
+}
+
+bool same32(int x, int y) => x == y || (isNaN32(x) && isNaN32(y));
+
+// Each element one of the two references; elements 0-3 the float one when the
+// vector loop surely ran (start 0, n >= 8, arm64 AOT).
+void expectEither(Float32List f32, Float32List f64, Float32List got, int start, int n, String what) {
+  final u32 = Uint32List.view(f32.buffer), u64 = Uint32List.view(f64.buffer), g = Uint32List.view(got.buffer);
+  for (var i = 0; i < g.length; i++) {
+    if (!same32(g[i], u32[i]) && !same32(g[i], u64[i])) {
+      Expect.fail('$what[$i]: got ${hex(g[i])}, float ${hex(u32[i])}, double ${hex(u64[i])}');
+    }
+  }
+  if (_vectorised && start == 0 && n >= 8) {
+    for (var i = 0; i < 4; i++) {
+      if (!same32(g[i], u32[i])) Expect.fail('$what[$i]: vector lane not float: got ${hex(g[i])}, float ${hex(u32[i])}');
+    }
+  }
+}
+
+void expectSame32(Float32List want, Float32List got, String what) {
+  final w = Uint32List.view(want.buffer), g = Uint32List.view(got.buffer);
+  for (var i = 0; i < w.length; i++) {
+    if (!same32(w[i], g[i])) Expect.fail('$what[$i]: want ${hex(w[i])}, got ${hex(g[i])}');
+  }
+}
+
+// Bit for bit, any NaN equal to any NaN.
+void expectSame64(double want, double got, String what) {
+  if (want.isNaN && got.isNaN) return;
+  if (b64(want) != b64(got)) Expect.fail('$what: want $want (${hex(b64(want))}), got $got (${hex(b64(got))})');
+}
+
+const _eps = 2.220446049250313e-16; // 2^-52
+
+void expectSum(double want, double got, double bound, String what) {
+  if (want.isNaN) {
+    Expect.isTrue(got.isNaN, '$what: want NaN, got $got');
+    return;
+  }
+  if (want.isInfinite) {
+    Expect.equals(want, got, what);
+    return;
+  }
+  Expect.isTrue((want - got).abs() <= bound, '$what: want $want, got $got, bound $bound');
+}
+
+// ---------------------------------------------------------------------------
+
+// The kernels are called directly, never through a tear-off: a closure call
+// gives type flow analysis no argument types, so the kernels' parameters
+// would stay `Float32List` (any implementation, views included) and the
+// vectoriser, which needs internal typed data, would leave them alone.
+void runExact(String name, Float32List a, Float32List b, Float32List out, int start, int n) {
+  switch (name) {
+    case 'add':
+      add32(a, b, out, start, n);
+    case 'sub':
+      sub32(a, b, out, start, n);
+    case 'mul':
+      mul32(a, b, out, start, n);
+    case 'div':
+      div32(a, b, out, start, n);
+    case 'sqrt':
+      sqrt32(a, b, out, start, n);
+    case 'neg':
+      neg32(a, b, out, start, n);
+    case 'square':
+      square32(a, b, out, start, n);
+    case 'half':
+      half32(a, b, out, start, n);
+    case 'tenth':
+      tenth32(a, b, out, start, n);
+    default:
+      throw StateError(name);
+  }
+}
+
+void testExact() {
+  for (final entry in _exactCases.entries) {
+    final one = entry.value;
+    for (var len = 0; len < 42; len++) {
+      for (var start = 0; start < 6; start++) {
+        final a = f32s(len, len + start), b = f32s(len, 3 * len + start + 1);
+        if (len > 5) {
+          // A quiet NaN first and a signalling NaN second.
+          Uint32List.view(a.buffer)[5] = 0x7fc00000;
+          Uint32List.view(b.buffer)[5] = 0x7f800001;
+        }
+        final got = Float32List(len), want = Float32List(len);
+        runExact(entry.key, a, b, got, start, len);
+        ref2(one, a, b, want, start, len);
+        expectExact(want, got, a, b, '${entry.key} len=$len start=$start');
+      }
+    }
+  }
+}
+
+void testF32Body() {
+  for (var len = 0; len < 42; len++) {
+    for (var start = 0; start < 6; start++) {
+      final a = f32s(len, len, specials: start == 5), b = f32s(len, len + 7, specials: false);
+      final c = f32s(len, len + 13, specials: false);
+      final got = Float32List(len), r32 = Float32List(len), r64 = Float32List(len);
+      fmaF32(a, b, c, got, start, len);
+      for (var i = start; i < len; i++) {
+        r32[i] = fma1F32(a[i], b[i], c[i]);
+        r64[i] = fma1F64(a[i], b[i], c[i]);
+      }
+      expectEither(r32, r64, got, start, len, 'fmaF32 len=$len start=$start');
+    }
+  }
+  for (var len in [0, 3, 8, 9, 33, 100]) {
+    final a = f32s(len, 1, specials: false), b = f32s(len, 2, specials: false), c = f32s(len, 3, specials: false);
+    final r32 = Float32List(len), r64 = Float32List(len);
+    for (var i = 0; i < len; i++) {
+      r32[i] = fma1F32(a[i], b[i], c[i]);
+      r64[i] = fma1F64(a[i], b[i], c[i]);
+    }
+    // The caller's pragma doesn't reach the inlined callee's loop.
+    final plain = Float32List(len);
+    callsPlain(a, b, c, plain, len);
+    expectSame32(r64, plain, 'callsPlain len=$len');
+    // The callee's own pragma does.
+    final inlined = Float32List(len);
+    callsF32(a, b, c, inlined, len);
+    expectEither(r32, r64, inlined, 0, len, 'callsF32 len=$len');
+    // Compare and select in float lanes.
+    final bent = Float32List(len), bentF = Float32List(len), bentD = Float32List(len);
+    for (var i = 0; i < len; i++) {
+      bentF[i] = bend1F32(a[i]);
+      bentD[i] = bend1F64(a[i]);
+    }
+    bendF32(a, bent, len);
+    expectEither(bentF, bentD, bent, 0, len, 'bendF32 len=$len');
+  }
+}
+
+void testMinMax() {
+  final m0s = [-double.infinity, double.infinity, 0.0, -0.0, 5.0, double.nan];
+  final datasets = <Float64List>[];
+  for (var len = 0; len < 42; len++) {
+    datasets.add(f64s(len));
+    datasets.add(f64s(len, specials: true));
+    datasets.add(Float64List(len)..fillRange(0, len, -0.0));
+    // Mixed +0.0/-0.0 ties.
+    final z = Float64List(len);
+    for (var i = 0; i < len; i++) {
+      z[i] = _next() % 2 == 0 ? 0.0 : -0.0;
+    }
+    datasets.add(z);
+    // One NaN, one infinity of each sign.
+    if (len > 0) {
+      final n = f64s(len)..[_next() % len] = double.nan;
+      datasets.add(n);
+      final inf = f64s(len)
+        ..[_next() % len] = double.infinity
+        ..[_next() % len] = -double.infinity;
+      datasets.add(inf);
+    }
+  }
+  for (final a in datasets) {
+    final len = a.length;
+    for (var start = 0; start < 6; start++) {
+      for (final m0 in m0s) {
+        expectSame64(fold(max1, a, start, len, m0), maxF64(a, start, len, m0), 'max len=$len start=$start m0=$m0');
+        expectSame64(fold(min1, a, start, len, m0), minF64(a, start, len, m0), 'min len=$len start=$start m0=$m0');
+      }
+    }
+  }
+  for (var len = 0; len < 42; len++) {
+    final a = f32s(len, len), b = f32s(len, len + 5);
+    expectSame64(fold(max1, a, 0, len, -double.infinity), maxF32(a, len), 'maxF32 len=$len');
+    final diff = <double>[for (var i = 0; i < len; i++) a[i] - b[i]];
+    expectSame64(fold(min1, diff, 0, len, double.infinity), minDiff(a, b, len), 'minDiff len=$len');
+    final out = Float32List(len), want = Float32List(len);
+    var m = -double.infinity;
+    for (var i = 0; i < len; i++) {
+      final x = mul1(a[i], 2.0);
+      want[i] = x;
+      m = max1(m, x);
+    }
+    expectSame64(m, scaleMax(a, out, len), 'scaleMax len=$len');
+    expectSame32(want, out, 'scaleMax out len=$len');
+  }
+}
+
+void testSums() {
+  final s0s = [0.0, -0.0, 1.5, -1e10];
+  for (var len = 0; len < 42; len++) {
+    for (var start = 0; start < 6; start++) {
+      final a = f64s(len);
+      for (final s0 in s0s) {
+        var abs = s0.abs();
+        for (var i = start; i < len; i++) {
+          abs += a[i].abs();
+        }
+        final want = fold(add1, a, start, len, s0);
+        expectSum(want, sumF64(a, start, len, s0), (len + 2) * _eps * abs, 'sum len=$len start=$start s0=$s0');
+      }
+      // Integer-valued: exact.
+      final ints = Float64List(len);
+      for (var i = 0; i < len; i++) {
+        ints[i] = (_next() % 2001 - 1000).toDouble();
+      }
+      expectSame64(fold(add1, ints, start, len, 0.0), sumF64(ints, start, len, 0.0), 'int sum len=$len start=$start');
+      expectSame64(fold(add1, ints, 0, len, 0.0), sumRev(ints, len), 'int sumRev len=$len');
+      // All -0.0: -0.0 from s0 = -0.0, +0.0 from s0 = 0.0.
+      final zeros = Float64List(len)..fillRange(0, len, -0.0);
+      expectSame64(-0.0, sumF64(zeros, start, len, -0.0), 'sum of -0.0 len=$len start=$start');
+      expectSame64(0.0, sumF64(zeros, start, len, 0.0), 'sum of -0.0 from 0.0 len=$len start=$start');
+      // Without the pragma: bit-identical.
+      expectSame64(fold(add1, a, 0, len, 0.0), sumPlain(a, len), 'sumPlain len=$len');
+    }
+    // Empty: s0 exactly.
+    for (final s0 in [1e300, -0.0, 0.1, double.nan, double.infinity]) {
+      expectSame64(s0, sumF64(f64s(len), len, len, s0), 'empty sum len=$len s0=$s0');
+      expectSame64(s0, sumF64(f64s(len), len + 3, len, s0), 'empty sum (start > n) len=$len s0=$s0');
+    }
+    // NaN and infinities propagate.
+    if (len > 0) {
+      final withNaN = f64s(len)..[_next() % len] = double.nan;
+      Expect.isTrue(sumF64(withNaN, 0, len, 0.0).isNaN, 'sum with NaN len=$len');
+      final withInf = f64s(len)..[_next() % len] = double.infinity;
+      Expect.equals(double.infinity, sumF64(withInf, 0, len, 0.0), 'sum with +inf len=$len');
+      if (len > 1) {
+        final both = f64s(len)
+          ..[0] = double.infinity
+          ..[len - 1] = -double.infinity;
+        Expect.isTrue(sumF64(both, 0, len, 0.0).isNaN, 'sum with +inf and -inf len=$len');
+      }
+    }
+    // Dot over floats: products are exact in double.
+    final fa = f32s(len, len, specials: false), fb = f32s(len, len + 9, specials: false);
+    var dot = 0.0, dotAbs = 0.0;
+    for (var i = 0; i < len; i++) {
+      final p = mul1(fa[i], fb[i]);
+      dot = add1(dot, p);
+      dotAbs += p.abs();
+    }
+    expectSum(dot, dotF32(fa, fb, len), (len + 2) * _eps * dotAbs, 'dot len=$len');
+  }
+}
+
+void main() {
+  testExact();
+  testF32Body();
+  testMinMax();
+  testSums();
+}
