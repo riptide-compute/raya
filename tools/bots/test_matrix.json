@@ -3240,6 +3240,7 @@
             "hooks_runner",
             "hooks",
             "native_toolchain_c",
+            "raya_sources",
             "record_use",
             "package_config",
             "pkg/pkg/dartdev/test/native_assets"

@@ -1,0 +1,21 @@
+name: raya_sources
+description: >-
+  The build hook protocol extension for Raya libraries a hook generates
+  (Raya SP-026): a hook declares them, and every Raya tool resolves them as
+  part of the hook's package.
+
+version: 0.1.0
+
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  hooks: ^2.0.0
+
+dev_dependencies:
+  dart_flutter_team_lints: ^3.5.2
+  test: ^1.25.15

@@ -30,3 +30,8 @@ shelf_test_handler, stream_transform, swift2objc, test_case_selector.
 What is left: 64 packages compiled into the Raya SDK (pub, dart_style, args, path, yaml, http, async,
 collection, ...) and the test framework Raya's own tests run on (test, test_api, test_core, matcher, checks,
 test_reflective_loader and their dependencies). All of them are Raya code now and are converted with it.
+
+Added by Raya (not from upstream; they live here next to the packages they extend):
+
+- native/pkgs/raya_sources (SP-026, `RAYA_PATCHES.md`): the build hook protocol extension for hook-generated
+  Raya libraries, used by `hooks_runner`'s sources pass and by hooks that generate Raya code.
