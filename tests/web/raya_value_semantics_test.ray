@@ -1,0 +1,195 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-002, #1099 VL2) guarding test: `@pragma('raya:value')` classes
+// have the VM's semantics on dart2js, DDC and dart2wasm. Every target runs
+// pkg/kernel's raya_value pass, so a value class that declares neither `==`
+// nor `hashCode` gets field-wise ones (lane-wise for SIMD fields), a class
+// that declares both keeps its own, and `identical(a, b)` with a value class
+// as a static type is `a == b`, left operand first. Before VL2 the web gave
+// these classes identity: `make(n) == make(n)` was false on dart2js and
+// dart2wasm.
+
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+@pragma('raya:value')
+final class V {
+  const V(this.x, this.y);
+  final double x, y;
+}
+
+@pragma('raya:value')
+final class Mixed {
+  const Mixed(this.i, this.d, this.s, this.b, this.v, this.n, this.w);
+  final int i;
+  final double d;
+  final String s;
+  final bool b;
+  final V v; // nested value class
+  final num? n;
+  final V? w; // nullable value class
+  static int count = 0; // statics don't take part
+}
+
+@pragma('raya:value')
+final class Simd {
+  const Simd(this.f, this.g, this.h);
+  final Float32x4 f;
+  final Float64x2 g;
+  final Int32x4 h;
+}
+
+/// Declares both: the pass leaves them alone.
+@pragma('raya:value')
+final class Own {
+  const Own(this.x);
+  final int x;
+  static int equalsCalls = 0;
+  @override
+  bool operator ==(Object other) {
+    equalsCalls++;
+    return other is Own && (other.x % 10) == (x % 10);
+  }
+
+  @override
+  int get hashCode => (x % 10).hashCode;
+}
+
+@pragma('raya:value')
+final class Empty {
+  const Empty();
+}
+
+/// More than 20 values: `Object.hashAll`.
+@pragma('raya:value')
+final class Wide {
+  const Wide(this.a, this.b, this.c, this.d, this.e, this.f);
+  final Float32x4 a, b, c, d, e, f;
+}
+
+// Built at run time so no compiler folds them into one constant.
+@pragma('dart2js:noInline')
+@pragma('vm:never-inline')
+@pragma('wasm:never-inline')
+V make(double a) => V(a, a + 1);
+
+@pragma('dart2js:noInline')
+@pragma('vm:never-inline')
+@pragma('wasm:never-inline')
+Mixed mixed(int i, {String s = 'abc', V? w}) =>
+    Mixed(i, i / 2, s, i.isEven, make(i.toDouble()), i > 2 ? i : null, w);
+
+@pragma('dart2js:noInline')
+@pragma('vm:never-inline')
+@pragma('wasm:never-inline')
+Simd simd(double a) => Simd(
+  Float32x4(a, a + 1, a + 2, a + 3),
+  Float64x2(a, -a),
+  Int32x4(a.toInt(), 1, 2, 3),
+);
+
+@pragma('dart2js:noInline')
+@pragma('vm:never-inline')
+@pragma('wasm:never-inline')
+Wide wide(double a) {
+  final v = Float32x4.splat(a);
+  return Wide(v, v, v, v, v, Float32x4(a, a, a, a + 1));
+}
+
+void testEquality(double n) {
+  final a = make(n), b = make(n);
+  Expect.isTrue(a == b, 'eq');
+  Expect.equals(a.hashCode, b.hashCode, 'hash');
+  Expect.isFalse(a == make(n + 1));
+  Expect.isFalse(a == V(n, n));
+  Expect.isFalse((a as Object) == 'V');
+  Expect.isTrue(make(0.0) == V(-0.0, 1.0)); // double ==: 0.0 == -0.0
+  Expect.isFalse(V(double.nan, 1) == V(double.nan, 1)); // NaN != NaN
+  Expect.isTrue(const V(1, 2) == make(1));
+
+  final m = mixed(4), m2 = mixed(4);
+  Expect.isTrue(m == m2);
+  Expect.equals(m.hashCode, m2.hashCode);
+  Expect.isFalse(m == mixed(4, s: 'abd'));
+  Expect.isFalse(m == mixed(5));
+  Expect.isTrue(mixed(1) == mixed(1)); // null num field
+  Expect.isTrue(mixed(3, w: make(2)) == mixed(3, w: make(2)));
+  Expect.isFalse(mixed(3, w: make(2)) == mixed(3));
+  Expect.isFalse(mixed(3, w: make(2)) == mixed(3, w: make(3)));
+
+  Expect.isTrue(simd(n) == simd(n), 'SIMD lanes');
+  Expect.equals(simd(n).hashCode, simd(n).hashCode);
+  Expect.isFalse(simd(n) == simd(n + 1));
+
+  Expect.isTrue(wide(n) == wide(n), 'hashAll');
+  Expect.equals(wide(n).hashCode, wide(n).hashCode);
+  Expect.isFalse(wide(n) == wide(n + 1));
+
+  Expect.isTrue(const Empty() == Empty());
+  Expect.equals(0, Empty().hashCode);
+}
+
+void testOwn() {
+  Own.equalsCalls = 0;
+  Expect.isTrue(Own(3) == Own(13));
+  Expect.equals(Own(3).hashCode, Own(13).hashCode);
+  Expect.isFalse(Own(3) == Own(4));
+  Expect.equals(2, Own.equalsCalls);
+  Expect.isTrue(identical(Own(3), Own(23))); // `==`, its own
+  Expect.equals(3, Own.equalsCalls);
+}
+
+void testCollections(double n) {
+  final set = {make(n), make(n), make(n + 1)};
+  Expect.equals(2, set.length);
+  Expect.isTrue(set.contains(make(n + 1)));
+  final map = <V, int>{make(n): 1};
+  map[make(n)] = 2;
+  Expect.equals(1, map.length);
+  Expect.equals(2, map[make(n)]);
+  Expect.equals(1, [make(0), make(n)].indexOf(make(n)));
+  Expect.equals(1, {mixed(4), mixed(4), mixed(4)}.length);
+  Expect.equals(1, {simd(n), simd(n)}.length);
+}
+
+final log = <String>[];
+
+@pragma('dart2js:noInline')
+@pragma('vm:never-inline')
+@pragma('wasm:never-inline')
+T logged<T>(String name, T value) {
+  log.add(name);
+  return value;
+}
+
+void testIdentical(double n) {
+  final a = make(n), b = make(n);
+  Expect.isTrue(identical(a, b), 'identical on values is ==');
+  Expect.isFalse(identical(a, make(n + 1)));
+  Object o = b;
+  Expect.isTrue(identical(a, o)); // left operand a value
+  Expect.isTrue(identical(o, a)); // right operand a value
+  Expect.isFalse(identical('x', a));
+  Expect.isTrue(identical(mixed(4), mixed(4)));
+  Expect.isTrue(identical(simd(n), simd(n)));
+
+  // Evaluation order is kept when only the right operand is a value.
+  log.clear();
+  Expect.isTrue(identical(logged<Object>('left', b), logged<V>('right', a)));
+  Expect.listEquals(['left', 'right'], log);
+  log.clear();
+  Expect.isTrue(identical(logged<V>('left', a), logged<Object>('right', b)));
+  Expect.listEquals(['left', 'right'], log);
+}
+
+void main(List<String> args) {
+  final n = args.length + 1.5;
+  testEquality(n);
+  testOwn();
+  testCollections(n);
+  testIdentical(n);
+  print('raya_value_semantics_test: ok');
+}
