@@ -75,6 +75,12 @@ abstract class _BytesStructList<T extends Object> extends StructList<T> {
   // a bounds check the VM can CSE and remove in counted loops (with `length`
   // read from it, `i < list.length` proves the check).
   final Uint8List _guard;
+  // Every view below is a view of `bytes.buffer`, even when the layout never
+  // reads it (length 0 then), so the AOT compiler knows each field's exact
+  // class: writes then need no unmodifiable-list check, and the field loads
+  // of one element share one payload and one element address (Raya #1099
+  // VL8, raya_addressing.cc). A list over unmodifiable bytes gets
+  // unmodifiable views, so its writes still throw.
   final Uint8List _u8;
   final Float32List _f32;
   final Float64List _f64;
@@ -84,19 +90,19 @@ abstract class _BytesStructList<T extends Object> extends StructList<T> {
   _BytesStructList._(Uint8List bytes, int stride, int align)
       : bytes = _checked(bytes, stride, align),
         _guard = Uint8List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes ~/ stride),
-        _u8 = bytes,
+        _u8 = Uint8List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes),
         _f32 = align >= 4
             ? Float32List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes >> 2)
-            : Float32List(0),
+            : Float32List.view(bytes.buffer, 0, 0),
         _f64 = align >= 8
             ? Float64List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes >> 3)
-            : Float64List(0),
+            : Float64List.view(bytes.buffer, 0, 0),
         _i64 = align >= 8
             ? Int64List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes >> 3)
-            : Int64List(0),
+            : Int64List.view(bytes.buffer, 0, 0),
         _f32x4 = align >= 16
             ? Float32x4List.view(bytes.buffer, bytes.offsetInBytes, bytes.lengthInBytes >> 4)
-            : Float32x4List(0),
+            : Float32x4List.view(bytes.buffer, 0, 0),
         super._();
 
   static Uint8List _checked(Uint8List bytes, int stride, int align) {
