@@ -15,3 +15,4 @@ SP-016 language/string/raya_interpolation_order
 SP-016 standalone/io/(raya_socket_bool_options|raw_datagram_socket|empty_path)
 SP-016 standalone/io/web_socket_test
 SP-016 standalone/package/scenarios/invalid
+SP-022 vm/dart/raya_simd_(f32_reduce|il)
