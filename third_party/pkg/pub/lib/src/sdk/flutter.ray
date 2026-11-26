@@ -99,7 +99,7 @@ class FlutterSdk extends Sdk {
 
   @override
   String get installMessage =>
-      'Flutter users should use `flutter pub` instead of `raya pub`.';
+      'Evelyn apps use `evelyn pub` instead of `raya pub`.';
 
   @override
   String? packagePath(String name) {
