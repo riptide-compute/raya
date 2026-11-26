@@ -13,6 +13,8 @@ import 'package:kernel/target/targets.ray';
 import 'package:kernel/transformations/raya_data_class.ray' as data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as data_json;
 // Raya (SP-002; shared with the web targets, #1099 D1).
+import 'package:kernel/transformations/raya_struct_list.ray'
+    as raya_struct_list;
 import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/transformations/track_widget_constructor_locations.ray';
 
@@ -225,6 +227,17 @@ class VmTarget extends Target {
       diagnosticReporter,
     );
     logger?.call("Transformed raya:value classes");
+
+    // Raya (SP-005, #1099 D4): StructList<C> of a value class stores C's fields
+    // inline. Modular, so JIT, `raya test`, Evelyn debug (hot reload) and AOT
+    // get the same bytes, sizeOf and fromBytes. Needs C._raya$fields above.
+    raya_struct_list.transformLibraries(
+      libraries,
+      coreTypes,
+      hierarchy: hierarchy,
+      referenceFromIndex: referenceFromIndex,
+    );
+    logger?.call("Transformed raya StructLists");
 
     List<Library>? transitiveImportingDartFfi = ffiHelper
         .calculateTransitiveImportsOfDartFfiIfUsed(component, libraries);

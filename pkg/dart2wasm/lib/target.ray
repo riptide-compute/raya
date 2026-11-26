@@ -433,22 +433,13 @@ class WasmTarget extends Target {
     // Raya (SP-005, #1099 VL5): StructList<C> of a value class C stores C's
     // fields inline, in C layout, with the VM's _BytesStructList accessors,
     // so `bytes` are the VM's. Needs C._raya$fields (raya_value above).
-    final structLists = raya_struct_list.transformLibraries(
-      component,
+    raya_struct_list.transformLibraries(
       libraries,
       coreTypes,
+      hierarchy: hierarchy,
+      referenceFromIndex: referenceFromIndex,
       inlinePragmas: const ['wasm:prefer-inline'],
     );
-    if (structLists.isNotEmpty) {
-      // New classes in libraries the hierarchy already knows: have it visit
-      // those libraries again, which adds just the classes it has no info
-      // for (they have no subclasses to invalidate).
-      final libs = {for (final c in structLists) c.enclosingLibrary};
-      if (hierarchy is ClosedWorldClassHierarchy) {
-        hierarchy.knownLibraries.removeAll(libs);
-      }
-      hierarchy.applyTreeChanges(const [], libs, const []);
-    }
     logger?.call("Transformed raya:struct-list call sites");
 
     List<Library>? transitiveImportingDartFfi = ffiHelper
