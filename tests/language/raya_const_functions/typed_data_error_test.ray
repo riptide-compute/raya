@@ -1,0 +1,146 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4 and D5 (card C3): typed data and BigInt are scratch values. A const
+// function whose return type is or contains them is a static error; one
+// that leaves anyway (as an Object, in a list, through a const constructor)
+// is an error at the constant. A bad index, a fixed-length change or a
+// division by zero is an uncaught exception with the const call stack, and
+// typed-data and BigInt work counts against the step budget, checked before
+// a huge allocation or power is made.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'raya:typed_data';
+
+const Float32List table() => Float32List(4);
+//                ^^^^^
+// [cfe] A const function can't return 'Float32List': typed data and 'BigInt' can't be constants yet.
+
+const List<Uint8List> tables() => [];
+//                    ^^^^^^
+// [cfe] A const function can't return 'List<Uint8List>': typed data and 'BigInt' can't be constants yet.
+
+const (int, BigInt) pair() => (1, BigInt.one);
+//                  ^^^^
+// [cfe] A const function can't return '(int, BigInt)': typed data and 'BigInt' can't be constants yet.
+
+const BigInt get big => BigInt.two;
+//               ^^^
+// [cfe] A const function can't return 'BigInt': typed data and 'BigInt' can't be constants yet.
+
+class Box {
+  final Object value;
+  const Box(this.value);
+}
+
+const int read(int i) {
+  final samples = Int16List(2);
+  return samples[i];
+//              ^
+// [context 1] Unhandled core exception: RangeError (length): Invalid value: Not in inclusive range 0..1: 2
+}
+
+const int sample(int i) => read(i) * 2;
+//                         ^
+// [context 1] While evaluating the call to 'read'.
+
+const Object asObject() => Uint8List(1);
+
+const List<Object> inList() => [1, BigInt.one];
+
+const Object boxed() => Box(Float64List(1));
+//                      ^
+// [context 4] A value of type 'Float64List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+
+const int grow() {
+  final bytes = Uint8List(1);
+  bytes.add(1);
+//      ^
+// [context 6] Unhandled core exception: Unsupported operation: Cannot add to a fixed-length list
+  return bytes.length;
+}
+
+const int divide() => (BigInt.one ~/ BigInt.zero).toInt();
+//                                ^
+// [context 7] Unhandled core exception: IntegerDivisionByZeroException
+
+const int huge() => BigInt.two.pow(1 << 40).bitLength;
+//                             ^
+// [context 8] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int allocate() => Uint8List(1 << 40).length;
+//                      ^
+// [context 9] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int spin() {
+  final counter = Uint32List(1);
+  while (true) {
+//^
+// [context 10] This loop was running when the limit was reached.
+    counter[0]++;
+  }
+}
+
+const int a = sample(2);
+//            ^
+// [cfe 1] Constant evaluation error:
+// [context 1] While evaluating the call to 'sample'.
+
+const Object b = asObject();
+//           ^
+// [context 2] While analyzing:
+//               ^
+// [cfe 2] Constant evaluation error:
+// [context 2] A value of type 'Uint8List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+
+const List<Object> c = inList();
+//                 ^
+// [context 3] While analyzing:
+//                     ^
+// [cfe 3] Constant evaluation error:
+// [context 3] A value of type 'BigInt' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+
+const Object d = boxed();
+//               ^
+// [cfe 4] Constant evaluation error:
+// [context 4] While evaluating the call to 'boxed'.
+//           ^
+// [context 4] While analyzing:
+
+const Object e = big;
+//           ^
+// [context 5] While analyzing:
+//               ^
+// [cfe 5] Constant evaluation error:
+// [context 5] A value of type 'BigInt' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+
+const int f = grow();
+//            ^
+// [cfe 6] Constant evaluation error:
+// [context 6] While evaluating the call to 'grow'.
+
+const int g = divide();
+//            ^
+// [cfe 7] Constant evaluation error:
+// [context 7] While evaluating the call to 'divide'.
+
+const int h = huge();
+//        ^
+// [context 8] Evaluating 'h' took more than 10,000,000 steps.
+//            ^
+// [cfe 8] Constant evaluation error:
+// [context 8] While evaluating the call to 'huge'.
+
+const int i = allocate();
+//        ^
+// [context 9] Evaluating 'i' took more than 10,000,000 steps.
+//            ^
+// [cfe 9] Constant evaluation error:
+// [context 9] While evaluating the call to 'allocate'.
+
+const int j = spin();
+//        ^
+// [context 10] Evaluating 'j' took more than 10,000,000 steps.
+//            ^
+// [cfe 10] Constant evaluation error:
+// [context 10] While evaluating the call to 'spin'.
+
+void main() {}

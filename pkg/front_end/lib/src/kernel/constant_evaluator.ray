@@ -19,9 +19,21 @@
 library;
 
 import 'raya:io' as io;
-// Raya (SP-022): const functions (C2).
-import 'raya:collection' show LinkedHashMap, LinkedHashSet;
+// Raya (SP-022): const functions (C2; ListBase and typed data: C3).
+import 'raya:collection' show LinkedHashMap, LinkedHashSet, ListBase;
 import 'raya:math' as math;
+import 'raya:typed_data'
+    show
+        Float32List,
+        Float64List,
+        Int16List,
+        Int32List,
+        Int64List,
+        Int8List,
+        TypedData,
+        Uint16List,
+        Uint32List,
+        Uint8List;
 
 import 'package:_fe_analyzer_shared/src/exhaustiveness/exhaustive.ray';
 import 'package:_fe_analyzer_shared/src/exhaustiveness/space.ray';
@@ -50,7 +62,11 @@ import 'constant_int_folder.ray';
 import 'exhaustiveness.ray';
 import 'external_ast_helper.ray' as extern;
 import 'raya_const_functions.ray' // Raya (SP-022)
-    show isRayaConstFunction, rayaConstFunctionBody, rayaDisplayName;
+    show
+        isRayaConstFunction,
+        rayaConstFunctionBody,
+        rayaDisplayName,
+        rayaWebFactoryClass; // C3
 import 'record_use.ray' as RecordUse;
 import 'static_weak_references.ray' show StaticWeakReferences;
 

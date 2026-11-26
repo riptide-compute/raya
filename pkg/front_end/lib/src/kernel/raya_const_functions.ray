@@ -160,12 +160,67 @@ void checkRayaConstFunctionBodies(
   for (SourceLibraryBuilder libraryBuilder in libraries) {
     for (Procedure procedure in _procedures(libraryBuilder.library)) {
       if (isRayaConstFunction(procedure, coreTypes)) {
+        // Raya (SP-022), C3: typed data and BigInt can't leave (D4).
+        DartType returnType = procedure.function.returnType;
+        if (rayaContainsTypedData(returnType)) {
+          libraryBuilder.addProblem(
+            diag.rayaConstFunctionReturnsTypedData.withArguments(
+              type: returnType,
+            ),
+            procedure.fileOffset,
+            procedure.name.text.length,
+            procedure.fileUri,
+          );
+        }
         procedure.function.body?.accept(
           new _RayaConstBodyChecker(libraryBuilder, procedure.fileUri),
         );
       }
     }
   }
+}
+
+/// Raya (SP-022), C3: the public class of a web factory that a redirecting
+/// platform factory becomes in a body: `NativeUint8List(n)` and
+/// `NativeUint8List.fromList(l)` (and the other typed-data kinds a const
+/// function can make) are `Uint8List`'s, `_BigIntImpl.from` is `BigInt`'s.
+/// Null for other members. Not in the shared allowlist: the analyzer never
+/// sees them.
+String? rayaWebFactoryClass(Member member) {
+  if (member is! Procedure || !member.isFactory) return null;
+  String? cls = member.enclosingClass?.name;
+  if (cls == null) return null;
+  String library = member.enclosingLibrary.importUri.toString();
+  String name = member.name.text;
+  if (cls == '_BigIntImpl' && library == 'raya:core' && name == 'from') {
+    return 'BigInt';
+  }
+  if (!cls.startsWith('Native') || library != 'raya:_native_typed_data') {
+    return null;
+  }
+  if (name != '' && name != 'fromList') return null;
+  String typed = cls.substring('Native'.length);
+  return isRayaConstAllowed('raya:typed_data', typed, name) ? typed : null;
+}
+
+/// Raya (SP-022), C3: whether [type] is, or contains, a typed-data type
+/// (a class of `raya:typed_data`) or `BigInt`: values a const function can
+/// make and use but can't return (D4; typed-data constants are card C9).
+bool rayaContainsTypedData(DartType type) {
+  type = type.extensionTypeErasure;
+  if (type is InterfaceType) {
+    Class cls = type.classNode;
+    String library = cls.enclosingLibrary.importUri.toString();
+    if (library == 'raya:typed_data' && cls.name != 'Endian') return true;
+    if (library == 'raya:core' && cls.name == 'BigInt') return true;
+    return type.typeArguments.any(rayaContainsTypedData);
+  }
+  if (type is RecordType) {
+    return type.positional.any(rayaContainsTypedData) ||
+        type.named.any((NamedType named) => rayaContainsTypedData(named.type));
+  }
+  if (type is FutureOrType) return rayaContainsTypedData(type.typeArgument);
+  return false;
 }
 
 class _RayaConstBodyChecker extends RecursiveVisitor {
@@ -213,6 +268,7 @@ class _RayaConstBodyChecker extends RecursiveVisitor {
       return;
     }
     if (isRayaConstAllowed(library, className, memberName)) return;
+    if (rayaWebFactoryClass(target) != null) return; // Raya (SP-022), C3
     if (!isInstance) {
       if (target is Constructor && target.isConst) return;
       if (target is Procedure) {

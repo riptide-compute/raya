@@ -91,12 +91,20 @@ abstract class _RayaScratch extends _EvaluatorConstant {
 }
 
 bool _rayaIsScratch(Constant c) =>
-    c is MutableListConstant || c is _RayaScratch || c is FunctionValue;
+    c is MutableListConstant ||
+    c is _RayaScratch ||
+    c is FunctionValue ||
+    c is _RayaTyped; // Raya (SP-022), C3: an unmodifiable typed view.
 
 /// Key equality of scratch maps and sets: as `==` at run time. Numbers
 /// compare by value (`1 == 1.0`), scratch values by identity.
 bool _rayaKeyEquals(Constant a, Constant b) {
   if (identical(a, b)) return true;
+  // Raya (SP-022), C3: a BigInt key equals an equal BigInt, as at run time.
+  if (a is _RayaHost && b is _RayaHost) {
+    Object x = a.value;
+    return x is BigInt && x == b.value;
+  }
   if (_rayaIsScratch(a) || _rayaIsScratch(b)) return false;
   if (a is IntConstant || a is DoubleConstant) {
     if (b is IntConstant || b is DoubleConstant) {
@@ -109,6 +117,7 @@ bool _rayaKeyEquals(Constant a, Constant b) {
 }
 
 int _rayaKeyHash(Constant c) {
+  if (c is _RayaHost && c.value is BigInt) return c.value.hashCode; // C3
   if (_rayaIsScratch(c)) return identityHashCode(c);
   if (c is IntConstant) return c.value.hashCode;
   if (c is DoubleConstant) return c.value.hashCode;
@@ -231,6 +240,241 @@ class _RayaHost extends _RayaScratch {
 
   @override
   Constant get display => new StringConstant(value.toString());
+}
+
+// Raya (SP-022), C3: scratch typed data (D4).
+
+/// The typed-data lists a const function can make, by class name, with
+/// their element kind.
+const Map<String, int> _rayaTypedKinds = {
+  'Int8List': _RayaTypedList.kInt8,
+  'Uint8List': _RayaTypedList.kUint8,
+  'Int16List': _RayaTypedList.kInt16,
+  'Uint16List': _RayaTypedList.kUint16,
+  'Int32List': _RayaTypedList.kInt32,
+  'Uint32List': _RayaTypedList.kUint32,
+  'Int64List': _RayaTypedList.kInt64,
+  'Float32List': _RayaTypedList.kFloat32,
+  'Float64List': _RayaTypedList.kFloat64,
+};
+
+/// A typed-data list made in a const function. Its elements live in a real
+/// host typed-data list of the same kind, so a store wraps integers and
+/// rounds to float32 exactly as on the device; [ListConstant.entries] reads
+/// and writes them as constants, so every list member (and the compiled
+/// `[]` and `[]=`, D8) works on it as on a fixed-length list. It can't leave
+/// the evaluation (typed-data constants are card C9).
+abstract interface class _RayaTyped {
+  /// The element kind (`_RayaTypedList.kUint8`, ...).
+  int get kind;
+
+  /// The host typed-data list.
+  List<num> get host;
+
+  DartType getType(StaticTypeContext context);
+}
+
+/// A modifiable scratch typed-data list.
+class _RayaTypedList extends MutableListConstant implements _RayaTyped {
+  static const int kInt8 = 0;
+  static const int kUint8 = 1;
+  static const int kInt16 = 2;
+  static const int kUint16 = 3;
+  static const int kInt32 = 4;
+  static const int kUint32 = 5;
+  static const int kInt64 = 6;
+  static const int kFloat32 = 7;
+  static const int kFloat64 = 8;
+
+  @override
+  final int kind;
+  final InterfaceType type;
+
+  _RayaTypedList(
+    this.kind,
+    this.type,
+    DartType elementType,
+    _RayaTypedEntries entries,
+  ) : super(elementType, entries);
+
+  @override
+  List<num> get host => (entries as _RayaTypedEntries).host;
+
+  /// A new host list of [kind] with [length] elements.
+  static List<num> newHost(int kind, int length) => switch (kind) {
+    kInt8 => new Int8List(length),
+    kUint8 => new Uint8List(length),
+    kInt16 => new Int16List(length),
+    kUint16 => new Uint16List(length),
+    kInt32 => new Int32List(length),
+    kUint32 => new Uint32List(length),
+    kInt64 => new Int64List(length),
+    kFloat32 => new Float32List(length),
+    _ => new Float64List(length),
+  };
+
+  /// A host view of kind [kind] on the bytes of [source] (`sublistView`).
+  static List<num> newView(int kind, TypedData source, int start, int? end) =>
+      switch (kind) {
+        kInt8 => new Int8List.sublistView(source, start, end),
+        kUint8 => new Uint8List.sublistView(source, start, end),
+        kInt16 => new Int16List.sublistView(source, start, end),
+        kUint16 => new Uint16List.sublistView(source, start, end),
+        kInt32 => new Int32List.sublistView(source, start, end),
+        kUint32 => new Uint32List.sublistView(source, start, end),
+        kInt64 => new Int64List.sublistView(source, start, end),
+        kFloat32 => new Float32List.sublistView(source, start, end),
+        _ => new Float64List.sublistView(source, start, end),
+      };
+
+  @override
+  DartType getType(StaticTypeContext context) => type;
+
+  @override
+  String toString() => '_RayaTypedList(${toStringInternal()})';
+}
+
+/// An unmodifiable view of a scratch typed-data list
+/// (`asUnmodifiableView`): a list the compiled `[]=` and the list members
+/// treat as unmodifiable, so a store throws the host's error, as at run
+/// time.
+class _RayaTypedView extends ListConstant implements _RayaTyped {
+  @override
+  final int kind;
+  final InterfaceType type;
+
+  _RayaTypedView(
+    this.kind,
+    this.type,
+    DartType elementType,
+    _RayaTypedEntries entries,
+  ) : super(elementType, entries);
+
+  @override
+  List<num> get host => (entries as _RayaTypedEntries).host;
+
+  @override
+  DartType getType(StaticTypeContext context) => type;
+
+  @override
+  String toString() => '_RayaTypedView(${toStringInternal()})';
+}
+
+/// The elements of a [_RayaTypedList] as constants. Changing the length
+/// throws the host's own error, as at run time.
+class _RayaTypedEntries extends ListBase<Constant> {
+  final List<num> host;
+  final bool isFloat;
+
+  /// [host] as an int or double list, for the fast paths (D8).
+  final List<int>? _ints;
+  final List<double>? _doubles;
+
+  /// Whether ints are [IntConstant]s (not on the web, where they're
+  /// doubles).
+  final bool _intConstants;
+
+  /// The target's int constant for a host value (web numbers are doubles).
+  final Constant Function(int value) makeInt;
+
+  /// The host number of a constant stored into the list (its type was
+  /// checked before the store).
+  final num? Function(Constant value) toNum;
+
+  _RayaTypedEntries(
+    this.host,
+    this.isFloat,
+    this.makeInt,
+    this.toNum, {
+    required bool intConstants,
+  }) : _ints = host is List<int> ? host : null,
+       _doubles = host is List<double> ? host : null,
+       _intConstants = intConstants;
+
+  @override
+  int get length => host.length;
+
+  @override
+  set length(int newLength) => host.length = newLength;
+
+  @override
+  Constant operator [](int index) {
+    List<int>? ints = _ints;
+    if (ints != null) {
+      int value = ints[index];
+      return _intConstants ? new IntConstant(value) : makeInt(value);
+    }
+    return new DoubleConstant(_doubles![index]);
+  }
+
+  @override
+  void operator []=(int index, Constant value) {
+    List<int>? ints = _ints;
+    if (ints != null && value is IntConstant) {
+      ints[index] = value.value;
+      return;
+    }
+    List<double>? doubles = _doubles;
+    if (doubles != null && value is DoubleConstant) {
+      doubles[index] = value.value;
+      return;
+    }
+    num? n = toNum(value);
+    if (n == null) {
+      throw new ArgumentError.value(value, 'value', 'Not a number');
+    }
+    if (doubles != null) {
+      doubles[index] = n.toDouble();
+    } else {
+      ints![index] = n as int;
+    }
+  }
+
+  // The host's errors for a fixed-length list, word for word (an element
+  // of the right type, so the host checks the length first).
+  num get _zero => isFloat ? 0.0 : 0;
+
+  @override
+  void add(Constant element) => host.add(_zero);
+
+  @override
+  void addAll(Iterable<Constant> iterable) => host.addAll(const []);
+
+  @override
+  void clear() => host.clear();
+
+  @override
+  void insert(int index, Constant element) => host.insert(index, _zero);
+
+  @override
+  void insertAll(int index, Iterable<Constant> iterable) =>
+      host.insertAll(index, const []);
+
+  @override
+  bool remove(Object? element) => host.remove(element);
+
+  @override
+  Constant removeAt(int index) {
+    host.removeAt(index);
+    return this[index];
+  }
+
+  @override
+  Constant removeLast() {
+    host.removeLast();
+    return this[0];
+  }
+
+  @override
+  void removeRange(int start, int end) => host.removeRange(start, end);
+
+  @override
+  void removeWhere(bool Function(Constant element) test) =>
+      host.removeWhere((num _) => false);
+
+  @override
+  void retainWhere(bool Function(Constant element) test) =>
+      host.retainWhere((num _) => true);
 }
 
 /// A constant passed to a host exception, printed as Dart prints it.
@@ -435,6 +679,10 @@ class _RayaConstEvaluator {
   late final Field _mapEntryValue = _mapEntryClass.fields.firstWhere(
     (Field f) => f.name.text == 'value',
   );
+  // Raya (SP-022), C3: the types of scratch typed-data lists (by kind) and
+  // of a scratch BigInt.
+  final Map<int, InterfaceType> _typedTypes = <int, InterfaceType>{};
+  InterfaceType? _bigIntType;
   static final Arguments _noArguments = new Arguments([]);
 
   // -------------------------------------------------------------------------
@@ -607,6 +855,8 @@ class _RayaConstEvaluator {
     if (value is _RayaHost) {
       Object host = value.value;
       if (host is StringBuffer) return host.length;
+      // Raya (SP-022), C3: a BigInt by its 32-bit digits.
+      if (host is BigInt) return _RayaScratchNatives.bigWords(host);
     }
     return 0;
   }
@@ -696,12 +946,17 @@ class _RayaConstEvaluator {
       (member.name.text == 'allocateGrowable' ||
           member.name.text == 'allocateFixed');
 
+  /// Raya (SP-022), C3: see [rayaWebFactoryClass].
+  static String? _webFactoryClass(Member member) =>
+      rayaWebFactoryClass(member);
+
   int _computeKind(Member member) {
     if (isRayaConstFunction(member, coreTypes)) return _kConst;
     if (member is Procedure && isTearOffLowering(member)) {
       return _kTearOffLowering;
     }
     if (_isJsArrayAllocation(member)) return _kAllowed;
+    if (_webFactoryClass(member) != null) return _kAllowed; // Raya, C3
     String library = member.enclosingLibrary.importUri.toString();
     if (isRayaConstRuntimeOnly(
       library,
@@ -1281,6 +1536,17 @@ class _RayaConstEvaluator {
     int depth,
   ) {
     int inner = depth + 1;
+    // Raya (SP-022), C3: typed data and BigInt can't be constants yet (D4;
+    // typed-data constants are card C9).
+    if (value is _RayaTyped ||
+        (value is _RayaHost && value.value is BigInt)) {
+      return ev.createEvaluationErrorConstant(
+        node,
+        diag.rayaConstEvalTypedDataCantLeave.withArguments(
+          type: value.getType(ev.staticTypeContext),
+        ),
+      );
+    }
     if (value is MutableListConstant || value is _RayaIterable) {
       if (!active.add(value)) return _cyclic(node, value);
       DartType elementType;
@@ -1614,6 +1880,12 @@ class _RayaConstEvaluator {
   /// before the text is built (an over-budget error is thrown to [hostOp]
   /// or [interpolate]); with no [node], null when the text doesn't fit.
   String? toStringOf(Constant value, [TreeNode? node]) {
+    // Raya (SP-022), C3, D5: printing a BigInt is quadratic in its digits.
+    BigInt? big = asBig(value);
+    if (big != null && node != null) {
+      AbortConstant? over = charge(bigTextCost(big), node);
+      if (over != null) throw new _RayaAbortSignal(over);
+    }
     if (_printing || value is PrimitiveConstant || value is _RayaHost) {
       return _toStringOf(value);
     }
@@ -1814,6 +2086,8 @@ class _RayaConstEvaluator {
       name = 'StringBuffer';
     } else if (value is StackTrace) {
       name = 'StackTrace';
+    } else if (value is BigInt) {
+      name = 'BigInt'; // Raya (SP-022), C3.
     } else if (value is RangeError) {
       name = 'RangeError';
     } else if (value is ArgumentError) {
@@ -1954,6 +2228,15 @@ extension _RayaHooks on _RayaConstEvaluator {
   /// A static get of a const getter. Null: the general evaluator handles it.
   Constant? staticGet(StaticGet node) {
     Member target = node.target;
+    // Raya (SP-022), C3: `BigInt.zero`, `one` and `two` in a const function.
+    if (depth > 0 &&
+        target is Procedure &&
+        target.kind == ProcedureKind.Getter &&
+        target.enclosingClass?.name == 'BigInt' &&
+        kindOf(target) == _RayaConstEvaluator._kAllowed) {
+      Constant? value = bigStaticGet(target.name.text);
+      if (value != null) return value;
+    }
     if (target is! Procedure ||
         target.kind != ProcedureKind.Getter ||
         kindOf(target) != _RayaConstEvaluator._kConst) {
@@ -2052,6 +2335,11 @@ extension _RayaHooks on _RayaConstEvaluator {
     if (left is IntConstant && right is IntConstant) {
       return ev.makeBoolConstant(left.value == right.value);
     }
+    // Raya (SP-022), C3: BigInts compare by value.
+    BigInt? leftBig = asBig(left);
+    if (leftBig != null) {
+      return ev.makeBoolConstant(leftBig == asBig(right));
+    }
     if (_rayaIsScratch(left) || _rayaIsScratch(right)) {
       return ev.makeBoolConstant(identical(left, right));
     }
@@ -2081,6 +2369,11 @@ extension _RayaHooks on _RayaConstEvaluator {
         if (special != null) return special;
       }
       return ev.makeBoolConstant(left == right);
+    }
+    // Raya (SP-022), C3: two scratch BigInts are identical when the host's
+    // are (`BigInt.one`), as at run time on the VM.
+    if (left is _RayaHost && right is _RayaHost) {
+      return ev.makeBoolConstant(identical(left.value, right.value));
     }
     return ev.makeBoolConstant(identical(left, right));
   }
@@ -2661,6 +2954,10 @@ extension _RayaNatives on _RayaConstEvaluator {
     if (a is StringConstant && b is StringConstant) {
       return a.value.compareTo(b.value);
     }
+    // Raya (SP-022), C3: BigInts are Comparable.
+    BigInt? x2 = asBig(a);
+    BigInt? y2 = asBig(b);
+    if (x2 != null && y2 != null) return x2.compareTo(y2);
     throw new _RayaAbortSignal(
       ev.createEvaluationErrorConstant(
         node,
@@ -2748,6 +3045,11 @@ extension _RayaNatives on _RayaConstEvaluator {
     String library = target.enclosingLibrary.importUri.toString();
     String? cls = target.enclosingClass?.name;
     String name = target.name.text;
+    // Raya (SP-022), C3: a web factory that a redirecting typed-data or
+    // BigInt factory became.
+    String? web = _RayaConstEvaluator._webFactoryClass(target);
+    if (web == 'BigInt') return bigStatic(name, positional, named, node);
+    if (web != null) return typedFactory(web, name, positional, node);
     if (library == 'raya:core') {
       switch (cls) {
         case null:
@@ -2783,9 +3085,14 @@ extension _RayaNatives on _RayaConstEvaluator {
           );
         case 'StringBuffer':
           return newStringBuffer(positional, node);
+        case 'BigInt':
+          return bigStatic(name, positional, named, node); // Raya (SP-022), C3
         default:
           return errorValue(cls!, name, positional, node);
       }
+    }
+    if (library == 'raya:typed_data' && cls != null) {
+      return typedFactory(cls, name, positional, node); // Raya (SP-022), C3
     }
     if (_RayaConstEvaluator._isJsArrayAllocation(target)) {
       // dart2js expands `List.generate(n, (i) => e)` into an allocation and
@@ -3224,7 +3531,11 @@ extension _RayaNatives on _RayaConstEvaluator {
         );
       }
     } else if (receiver is ListConstant) {
-      result = listInvoke(node, op, receiver, positional, named, types);
+      // Raya (SP-022), C3: a typed-data list's own members first.
+      if (receiver is _RayaTyped) {
+        result = typedInvoke(node, op, receiver as _RayaTyped, positional);
+      }
+      result ??= listInvoke(node, op, receiver, positional, named, types);
     } else if (receiver is _RayaMap || receiver is MapConstant) {
       result = mapInvoke(node, op, receiver, positional, named);
     } else if (receiver is _RayaSet || receiver is SetConstant) {
@@ -3240,7 +3551,10 @@ extension _RayaNatives on _RayaConstEvaluator {
         types,
       );
     } else if (receiver is _RayaHost) {
-      result = hostInvoke(node, op, receiver, positional);
+      // Raya (SP-022), C3: a scratch BigInt.
+      Object host = receiver.value;
+      if (host is BigInt) result = bigInvoke(node, op, host, positional);
+      result ??= hostInvoke(node, op, receiver, positional);
     } else if (receiver is NullConstant) {
       if (op == 'toString') return _string('null');
       return ev.createEvaluationErrorConstant(node, diag.constEvalNullValue);
@@ -3305,7 +3619,16 @@ extension _RayaNatives on _RayaConstEvaluator {
     } else if (receiver is StringConstant) {
       result = stringGet(name, receiver.value);
     } else if (receiver is ListConstant) {
-      result = iterableGet(node, name, receiver.typeArgument, receiver.entries);
+      // Raya (SP-022), C3: `lengthInBytes` and the like of typed data.
+      if (receiver is _RayaTyped) {
+        result = typedGet(name, receiver as _RayaTyped);
+      }
+      result ??= iterableGet(
+        node,
+        name,
+        receiver.typeArgument,
+        receiver.entries,
+      );
       if (result == null && name == 'reversed') {
         result = newIterable(
           receiver.typeArgument,
@@ -3360,7 +3683,9 @@ extension _RayaNatives on _RayaConstEvaluator {
         );
       }
     } else if (receiver is _RayaHost) {
-      result = hostGet(name, receiver);
+      Object host = receiver.value;
+      // Raya (SP-022), C3: a scratch BigInt.
+      result = host is BigInt ? bigGet(name, host) : hostGet(name, receiver);
     } else if (receiver is InstanceConstant) {
       if (interfaceTarget is Field) {
         Constant? value = receiver.fieldValues[interfaceTarget.fieldReference];
@@ -3401,6 +3726,15 @@ extension _RayaNatives on _RayaConstEvaluator {
     Constant value,
   ) {
     receiver = normalize(receiver);
+    // Raya (SP-022), C3: a typed-data list's length can't change; the host
+    // throws its own error, as at run time.
+    if (receiver is _RayaTyped && name == 'length') {
+      List<num> host = (receiver as _RayaTyped).host;
+      return hostOp(node, () {
+        host.length = _intArg([value], 0, node);
+        return value;
+      });
+    }
     if (receiver is ListConstant) {
       bool mutable = receiver is MutableListConstant;
       List<Constant> write = mutable ? receiver.entries : const <Constant>[];
@@ -4422,6 +4756,489 @@ extension _RayaNatives on _RayaConstEvaluator {
     } on NoSuchMethodError {
       return null;
     }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Raya (SP-022), C3: scratch typed data and BigInt (D4), run on the host's
+// own typed-data lists and BigInt, so element stores wrap and round, and
+// BigInt results are exact, as at run time.
+
+/// The class names of the [_RayaTypedList] kinds, by kind.
+const List<String> _rayaTypedNames = [
+  'Int8List', 'Uint8List', 'Int16List', 'Uint16List', 'Int32List', //
+  'Uint32List', 'Int64List', 'Float32List', 'Float64List',
+];
+
+extension _RayaScratchNatives on _RayaConstEvaluator {
+  // -------------------------------------------------------------------------
+  // Typed data.
+
+  /// A scratch typed-data list of [kind] over the host list [host].
+  _RayaTypedList newTyped(int kind, List<num> host) {
+    bool isFloat = kind >= _RayaTypedList.kFloat32;
+    return new _RayaTypedList(
+      kind,
+      _typedType(kind),
+      isFloat
+          ? coreTypes.doubleNonNullableRawType
+          : coreTypes.intNonNullableRawType,
+      new _RayaTypedEntries(
+        host,
+        isFloat,
+        _int,
+        isFloat ? asNum : asInt,
+        intConstants: !ev.targetingJavaScript,
+      ),
+    );
+  }
+
+  /// An unmodifiable view (`asUnmodifiableView`) of kind [kind] over the
+  /// host's unmodifiable view [host].
+  _RayaTypedView newTypedView(int kind, List<num> host) {
+    bool isFloat = kind >= _RayaTypedList.kFloat32;
+    return new _RayaTypedView(
+      kind,
+      _typedType(kind),
+      isFloat
+          ? coreTypes.doubleNonNullableRawType
+          : coreTypes.intNonNullableRawType,
+      new _RayaTypedEntries(
+        host,
+        isFloat,
+        _int,
+        isFloat ? asNum : asInt,
+        intConstants: !ev.targetingJavaScript,
+      ),
+    );
+  }
+
+  InterfaceType _typedType(int kind) => _typedTypes[kind] ??=
+      new InterfaceType(
+        coreTypes.index.getClass('raya:typed_data', _rayaTypedNames[kind]),
+        Nullability.nonNullable,
+      );
+
+  /// A typed-data constructor: `Uint8List(n)`, `Uint8List.fromList(l)` and
+  /// `Uint8List.sublistView(data, [start, end])` for each kind. Null: not
+  /// run natively (`view` needs a `ByteBuffer`, which a const function
+  /// can't have).
+  Constant? typedFactory(
+    String cls,
+    String name,
+    List<Constant> positional,
+    TreeNode node,
+  ) {
+    int? kind = _rayaTypedKinds[cls];
+    if (kind == null) return null;
+    if (kind == _RayaTypedList.kInt64 && ev.targetingJavaScript) {
+      // As the web's own Int64List factories throw.
+      return throwHost(
+        node,
+        new UnsupportedError('Int64List not supported on the web.'),
+      );
+    }
+    switch (name) {
+      case '':
+        return hostOp(node, () {
+          int length = _intArg(positional, 0, node);
+          checkFits(length, node); // D5, before allocating.
+          return newTyped(kind, _RayaTypedList.newHost(kind, length));
+        });
+      case 'fromList':
+        return hostOp(node, () {
+          List<Constant> elements = _elements(positional[0], node);
+          _RayaTypedList list = newTyped(
+            kind,
+            _RayaTypedList.newHost(kind, elements.length),
+          );
+          List<Constant> entries = list.entries;
+          for (int i = 0; i < elements.length; i++) {
+            _checkStore(elements[i], list.typeArgument, node);
+            entries[i] = elements[i];
+          }
+          return list;
+        });
+      case 'sublistView':
+        return hostOp(node, () {
+          Constant data = positional.isEmpty
+              ? ev.nullConstant
+              : positional[0];
+          if (data is! _RayaTyped) {
+            throw new _RayaAbortSignal(
+              notSupported(node, '$cls.sublistView of a ${display(data)}'),
+            );
+          }
+          TypedData source = (data as _RayaTyped).host as TypedData;
+          int start = _optionalInt(positional, 1) ?? 0;
+          int? end = _optionalInt(positional, 2);
+          return newTyped(
+            kind,
+            _RayaTypedList.newView(kind, source, start, end),
+          );
+        });
+    }
+    return null;
+  }
+
+  /// The members of a typed-data list that differ from a fixed-length
+  /// list's. Null: [listInvoke] runs it on the list's [entries].
+  Constant? typedInvoke(
+    Expression node,
+    String op,
+    _RayaTyped list,
+    List<Constant> positional,
+  ) {
+    List<num> host = list.host;
+    switch (op) {
+      case 'sublist':
+        // The same kind of typed-data list, as at run time.
+        return hostOp(
+          node,
+          () => newTyped(
+            list.kind,
+            host.sublist(
+              _intArg(positional, 0, node),
+              _optionalInt(positional, 1),
+            ),
+          ),
+        );
+      case 'asUnmodifiableView':
+        return newTypedView(list.kind, switch (host) {
+          Int8List h => h.asUnmodifiableView(),
+          Uint8List h => h.asUnmodifiableView(),
+          Int16List h => h.asUnmodifiableView(),
+          Uint16List h => h.asUnmodifiableView(),
+          Int32List h => h.asUnmodifiableView(),
+          Uint32List h => h.asUnmodifiableView(),
+          Int64List h => h.asUnmodifiableView(),
+          Float32List h => h.asUnmodifiableView(),
+          _ => (host as Float64List).asUnmodifiableView(),
+        });
+      case 'remove':
+        // Throws whether or not the element is there, as at run time.
+        return hostOp(node, () => _bool(host.remove(positional[0])));
+    }
+    return null;
+  }
+
+  /// `elementSizeInBytes`, `lengthInBytes` and `offsetInBytes` of a
+  /// typed-data list; null for the other properties.
+  Constant? typedGet(String name, _RayaTyped list) {
+    TypedData host = list.host as TypedData;
+    return switch (name) {
+      'elementSizeInBytes' => _int(host.elementSizeInBytes),
+      'lengthInBytes' => _int(host.lengthInBytes),
+      'offsetInBytes' => _int(host.offsetInBytes),
+      _ => null,
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // BigInt.
+
+  /// A scratch BigInt.
+  _RayaHost newBig(BigInt value) => new _RayaHost(
+    value,
+    _bigIntType ??= new InterfaceType(
+      coreTypes.index.getClass('raya:core', 'BigInt'),
+      Nullability.nonNullable,
+    ),
+  );
+
+  /// The host BigInt of [value], or null.
+  BigInt? asBig(Constant value) {
+    if (value is _RayaHost) {
+      Object host = value.value;
+      if (host is BigInt) return host;
+    }
+    return null;
+  }
+
+  BigInt _bigArg(List<Constant> positional, int index, TreeNode node) {
+    BigInt? value = index < positional.length
+        ? asBig(positional[index])
+        : null;
+    if (value == null) {
+      throw new _RayaAbortSignal(
+        typeError(
+          node,
+          index < positional.length ? positional[index] : ev.nullConstant,
+          _bigIntType ??= new InterfaceType(
+            coreTypes.index.getClass('raya:core', 'BigInt'),
+            Nullability.nonNullable,
+          ),
+        ),
+      );
+    }
+    return value;
+  }
+
+  /// The size of [value] in 32-bit digits, the unit BigInt work is charged
+  /// in (D5).
+  static int bigWords(BigInt value) => (value.bitLength >> 5) + 1;
+
+  /// Steps for an operation that is quadratic in its operands' digits
+  /// (multiplication, division, gcd, printing, parsing): about a step per
+  /// 32 digit operations, roughly what a step of evaluation costs (D5).
+  /// Saturates at the budget + 1.
+  int bigProductCost(int a, int b) {
+    int limit = budget + 1;
+    if (a >= limit || b >= limit) return limit;
+    if (b > 0 && a > (limit << 5) ~/ b) return limit;
+    int cost = a + b + (a * b >> 5);
+    return cost > limit ? limit : cost;
+  }
+
+  /// `BigInt.from`, `BigInt.parse`, `BigInt.tryParse`.
+  Constant? bigStatic(
+    String name,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    switch (name) {
+      case 'from':
+        return hostOp(node, () {
+          num value = _numArg(positional, 0, node);
+          // A double's integer part has at most 1024 bits.
+          return newBig(new BigInt.from(value));
+        });
+      case 'parse':
+      case 'tryParse':
+        return hostOp(node, () {
+          String source = _stringArg(positional, 0, node);
+          Constant? radixConstant = named['radix'];
+          int? radix = radixConstant == null || radixConstant is NullConstant
+              ? null
+              : _intArg([radixConstant], 0, node);
+          // D5: parsing is quadratic in the digits; checked before it runs.
+          int words = source.length ~/ 9 + 1;
+          int cost = bigProductCost(words, words) + source.length;
+          checkFits(cost, node);
+          BigInt? value = name == 'parse'
+              ? BigInt.parse(source, radix: radix)
+              : BigInt.tryParse(source, radix: radix);
+          AbortConstant? over = charge(cost, node);
+          if (over != null) throw new _RayaAbortSignal(over);
+          return value == null ? ev.nullConstant : newBig(value);
+        });
+    }
+    return null;
+  }
+
+  /// `BigInt.zero`, `BigInt.one`, `BigInt.two`.
+  Constant? bigStaticGet(String name) => switch (name) {
+    'zero' => newBig(BigInt.zero),
+    'one' => newBig(BigInt.one),
+    'two' => newBig(BigInt.two),
+    _ => null,
+  };
+
+  /// An instance member of a scratch BigInt. Every result is charged by its
+  /// size ([invoke], [sizeOf]); the quadratic operations are charged here,
+  /// and checked before they run when their result could be huge.
+  Constant? bigInvoke(
+    Expression node,
+    String op,
+    BigInt v,
+    List<Constant> positional,
+  ) {
+    switch (op) {
+      case '+':
+      case '-':
+      case '&':
+      case '|':
+      case '^':
+        return hostOp(node, () {
+          BigInt w = _bigArg(positional, 0, node);
+          return newBig(switch (op) {
+            '+' => v + w,
+            '-' => v - w,
+            '&' => v & w,
+            '|' => v | w,
+            _ => v ^ w,
+          });
+        });
+      case '*':
+      case '~/':
+      case '%':
+      case 'remainder':
+      case 'gcd':
+        return hostOp(node, () {
+          BigInt w = _bigArg(positional, 0, node);
+          AbortConstant? over = charge(
+            bigProductCost(bigWords(v), bigWords(w)),
+            node,
+          );
+          if (over != null) throw new _RayaAbortSignal(over);
+          return newBig(switch (op) {
+            '*' => v * w,
+            '~/' => v ~/ w,
+            '%' => v % w,
+            'remainder' => v.remainder(w),
+            _ => v.gcd(w),
+          });
+        });
+      case '/':
+        return hostOp(node, () {
+          BigInt w = _bigArg(positional, 0, node);
+          AbortConstant? over = charge(
+            bigProductCost(bigWords(v), bigWords(w)),
+            node,
+          );
+          if (over != null) throw new _RayaAbortSignal(over);
+          return new DoubleConstant(v / w);
+        });
+      case '<':
+      case '<=':
+      case '>':
+      case '>=':
+        return hostOp(node, () {
+          BigInt w = _bigArg(positional, 0, node);
+          return _bool(switch (op) {
+            '<' => v < w,
+            '<=' => v <= w,
+            '>' => v > w,
+            _ => v >= w,
+          });
+        });
+      case 'compareTo':
+        return hostOp(
+          node,
+          () => _int(v.compareTo(_bigArg(positional, 0, node))),
+        );
+      case 'unary-':
+        return newBig(-v);
+      case '~':
+        return newBig(~v);
+      case 'abs':
+        return newBig(v.abs());
+      case '<<':
+        return hostOp(node, () {
+          int shift = _intArg(positional, 0, node);
+          // D5: the result's size is checked before it is made.
+          if (shift > 0) checkFits(bigWords(v) + (shift >> 5), node);
+          return newBig(v << shift);
+        });
+      case '>>':
+        return hostOp(node, () => newBig(v >> _intArg(positional, 0, node)));
+      case 'pow':
+        return hostOp(node, () {
+          int exponent = _intArg(positional, 0, node);
+          int bits = v.abs().bitLength;
+          if (exponent > 1 && bits > 1) {
+            // D5: the result has about bitLength × exponent bits; the last
+            // squaring dominates the work. Checked before it runs.
+            int limit = budget + 1;
+            int words = exponent > (limit << 5) ~/ bits
+                ? limit
+                : (bits * exponent) >> 5;
+            int cost = bigProductCost(words, words);
+            checkFits(cost, node);
+            AbortConstant? over = charge(cost, node);
+            if (over != null) throw new _RayaAbortSignal(over);
+          }
+          return newBig(v.pow(exponent));
+        });
+      case 'modPow':
+        return hostOp(node, () {
+          BigInt exponent = _bigArg(positional, 0, node);
+          BigInt modulus = _bigArg(positional, 1, node);
+          int words = bigWords(modulus);
+          // One modular multiplication per bit of the exponent.
+          checkFits(
+            sizeProduct(exponent.bitLength + 1, bigProductCost(words, words)),
+            node,
+          );
+          AbortConstant? over = charge(
+            sizeProduct(exponent.bitLength + 1, bigProductCost(words, words)),
+            node,
+          );
+          if (over != null) throw new _RayaAbortSignal(over);
+          return newBig(v.modPow(exponent, modulus));
+        });
+      case 'modInverse':
+        return hostOp(node, () {
+          BigInt modulus = _bigArg(positional, 0, node);
+          AbortConstant? over = charge(
+            bigProductCost(bigWords(v), bigWords(modulus)),
+            node,
+          );
+          if (over != null) throw new _RayaAbortSignal(over);
+          return newBig(v.modInverse(modulus));
+        });
+      case 'toUnsigned':
+        return hostOp(node, () {
+          int width = _intArg(positional, 0, node);
+          checkFits(width >> 5, node);
+          return newBig(v.toUnsigned(width));
+        });
+      case 'toSigned':
+        return hostOp(node, () {
+          int width = _intArg(positional, 0, node);
+          checkFits(width >> 5, node);
+          return newBig(v.toSigned(width));
+        });
+      case 'toInt':
+        return bigToInt(v);
+      case 'toDouble':
+        return new DoubleConstant(v.toDouble());
+      case 'toString':
+      case 'toRadixString':
+        return hostOp(node, () {
+          int radix = op == 'toString' ? 10 : _intArg(positional, 0, node);
+          AbortConstant? over = charge(bigTextCost(v), node);
+          if (over != null) throw new _RayaAbortSignal(over);
+          return _string(v.toRadixString(radix));
+        });
+    }
+    return null;
+  }
+
+  /// A property of a scratch BigInt.
+  Constant? bigGet(String name, BigInt v) => switch (name) {
+    'bitLength' => _int(v.bitLength),
+    'sign' => _int(v.sign),
+    'isEven' => _bool(v.isEven),
+    'isOdd' => _bool(v.isOdd),
+    'isNegative' => _bool(v.isNegative),
+    'isValidInt' => _bool(bigIsValidInt(v)),
+    _ => null,
+  };
+
+  /// Steps to print [v] (D5): quadratic in its digits, like parsing.
+  int bigTextCost(BigInt v) {
+    int words = bigWords(v);
+    return bigProductCost(words, words) + words * 10;
+  }
+
+  /// `toInt()` on the target. The VM keeps the low 64 bits; the web's
+  /// BigInt adds its 16-bit digits up in doubles from the top, so a value
+  /// over 2^53 rounds at each step there, as computed here.
+  Constant bigToInt(BigInt v) {
+    if (!ev.targetingJavaScript) return _int(v.toInt());
+    List<int> digits = <int>[];
+    BigInt rest = v.abs();
+    BigInt mask = new BigInt.from(0xFFFF);
+    while (rest.sign != 0) {
+      digits.add((rest & mask).toInt());
+      rest = rest >> 16;
+    }
+    double result = 0.0;
+    for (int i = digits.length - 1; i >= 0; i--) {
+      result = result * 65536 + digits[i];
+    }
+    return new DoubleConstant(v.isNegative ? -result : result);
+  }
+
+  /// `isValidInt` on the target: a 64-bit int on the VM; on the web, a
+  /// value `toInt()` gives back exactly.
+  bool bigIsValidInt(BigInt v) {
+    if (!ev.targetingJavaScript) return v.isValidInt;
+    if (v.bitLength <= 48) return true; // Three 16-bit digits.
+    double asInt = (bigToInt(v) as DoubleConstant).value;
+    return asInt.isFinite && new BigInt.from(asInt) == v;
   }
 }
 

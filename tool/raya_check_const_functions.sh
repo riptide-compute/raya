@@ -29,6 +29,11 @@
 #  - the incremental test raya_const_function_value_follows_body: a constant
 #    evaluates a const function whose library the backend already lowered, and
 #    follows an edit of its body (D7).
+# Card C3 adds scratch typed data, BigInt and StringBuffer to the corpus
+# (typed_data_test, bigint_test, string_buffer_test under dartk, dartkp and
+# dart2js; typed_data_error_test under fasta: the "can't return typed data"
+# static error, values that leave, bad indexes with the const call stack,
+# budget errors before a huge allocation or power).
 # Later cards add dart2analyzer (C5) and `raya analyze`.
 #
 # Usage: tool/raya_check_const_functions.sh <dart-sdk>
@@ -114,7 +119,10 @@ for t in "$corpus"/*_test.ray; do
   if [[ -n "$node" ]]; then "$node" "$work/$name.js" || fail "$name (dart2js)"; fi
   n=$((n + 1))
 done
-[[ $n -ge 5 ]] || fail "expected at least 5 runtime tests in $corpus, found $n"
+[[ $n -ge 11 ]] || fail "expected at least 11 runtime tests in $corpus, found $n"
+for c3 in typed_data_test bigint_test string_buffer_test typed_data_error_test; do
+  [[ -f "$corpus/$c3.ray" ]] || fail "C3 test $c3 is missing"
+done
 
 # D5: --raya-const-steps sets the budget.
 "$raya" pkg/front_end/tool/compile.ray --platform="$platform" $flag --raya-const-steps=100 \
@@ -146,3 +154,4 @@ done
 [[ $crashes -eq 0 ]] || fail "$crashes upstream const_functions compiles crashed"
 web="dart2js with node"; [[ -n "$node" ]] || web="dart2js (compiled only: no node on PATH)"
 echo "SP-022 (C2): all checks passed ($n runtime tests: dartk, dartkp, $web; fasta errors; upstream const_functions without a crash)"
+echo "SP-022 (C3): scratch typed data, BigInt and StringBuffer passed (typed_data, bigint, string_buffer under dartk, dartkp, $web; typed_data_error under fasta)"

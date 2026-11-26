@@ -7995,9 +7995,34 @@ rayaConstEvalNotSupported:
   problemMessage: "'#name' can't be evaluated at compile time yet."
   experiments: raya-const-functions
   script: |
-    import 'raya:typed_data';
-    const int f() => Uint8List(4).length;
+    import 'raya:collection';
+    const int f() => LinkedHashMap<int, int>.identity().length;
     const int x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+# Raya (SP-022), C3: typed data and BigInt are scratch values only (D4);
+# typed-data constants are card C9. The analyzer reports the same text (C5).
+rayaConstFunctionReturnsTypedData:
+  parameters:
+    Type type: The return type of the const function.
+  problemMessage: "A const function can't return '#type': typed data and 'BigInt' can't be constants yet."
+  correctionMessage: "Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:typed_data';
+    const Float32List f() => Float32List(4);
+
+rayaConstEvalTypedDataCantLeave:
+  parameters:
+    Type type: The type of the value.
+  problemMessage: "A value of type '#type' can't be part of a constant: typed data and 'BigInt' can't be constants yet."
+  correctionMessage: "Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:typed_data';
+    const Object f() => Float32List(4);
+    const Object x = f();
   includeErrorContext: true
   exampleAllowOtherCodes: true
 
