@@ -20,7 +20,8 @@ import 'package:package_config/package_config.ray';
 import 'package:package_config/src/package_config.ray'
     show checkRayaGeneratedPath;
 import 'package:raya_sources/raya_sources.ray';
-import 'package:test/test.ray';
+import 'package:test/test.ray' hide test;
+import 'package:test/test.ray' as t show test, Timeout;
 
 const _genHook = r'''
 import 'raya:io';
@@ -187,6 +188,14 @@ void main() {
   });
 
   tearDownAll(() => temp.delete(recursive: true));
+
+  // Each pass may compile and run a hook: allow for a loaded machine (a
+  // directly run test file ignores a library-level @Timeout).
+  void test(String name, dynamic Function() body) => t.test(
+    name,
+    body,
+    timeout: const t.Timeout(Duration(minutes: 5)),
+  );
 
   test('the validator and package_config agree on generated paths', () {
     for (final path in [
