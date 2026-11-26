@@ -12,9 +12,6 @@ wasm/multi_module_stress_test: Slow, Pass # Large stress test by design
 [ $compiler != dart2wasm ]
 wasm/*: SkipByDesign
 
-[ $compiler == dart2js || $compiler == ddc ]
-raya_struct_list_test: RuntimeError # Raya #1099 VL6 (t_c06b12f1): StructList is still a List of objects on dart2js and DDC
-
 [ $compiler == ddc ]
 async_stacktrace_test: Skip # Issue 53555
 js_error_stack_trace_test: SkipByDesign # Stack trace discrepancy between dart2js/wasm and ddc

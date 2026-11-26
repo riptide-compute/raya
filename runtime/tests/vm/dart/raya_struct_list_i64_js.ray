@@ -1,0 +1,48 @@
+// The int64 storage of `StructList` (raya_struct_list_lib.ray) on dart2js and
+// DDC, which have no Int64List and whose ints are JS numbers (Raya #1099 VL6).
+// raya_struct_list_lib.ray imports it in place of raya_struct_list_i64.ray
+// when `raya.library.js_util` is defined: dart2js and DDC define it, the VM
+// and dart2wasm don't. Raya's SDK tests and riptide_struct carry identical
+// copies of this file.
+
+import 'raya:typed_data';
+
+/// The int64 storage on dart2js and DDC.
+typedef RayaI64List = RayaI64Words;
+
+/// int64 elements as two Uint32 words each, little-endian lo/hi: for every
+/// int JS holds exactly (|x| <= 2^53) these are the bytes of a C `int64_t`
+/// (two's complement), the bytes the VM and dart2wasm store for the same list.
+/// A value outside that range written by native code reads back as the
+/// nearest double, as any such int does on the web. Arithmetic only: bitwise
+/// operators truncate to 32 bits on dart2js.
+final class RayaI64Words {
+  static const int _twoP32 = 4294967296;
+  static const int _twoP31 = 2147483648;
+
+  /// Two words per element.
+  final Uint32List _words;
+
+  /// [length] zero elements.
+  RayaI64Words(int length) : _words = Uint32List(length * 2);
+
+  /// [length] elements over [buffer] from [offsetInBytes], as
+  /// `Int64List.view`.
+  RayaI64Words.view(ByteBuffer buffer, [int offsetInBytes = 0, int? length])
+      : _words = Uint32List.view(buffer, offsetInBytes, length == null ? null : length * 2);
+
+  int get length => _words.length >> 1;
+
+  int operator [](int index) {
+    final lo = _words[2 * index];
+    final hi = _words[2 * index + 1];
+    return (hi >= _twoP31 ? hi - _twoP32 : hi) * _twoP32 + lo;
+  }
+
+  void operator []=(int index, int value) {
+    final lo = value % _twoP32; // in [0, 2^32): Dart's % is never negative
+    final hi = (value - lo) ~/ _twoP32; // exact: value - lo is a multiple of 2^32
+    _words[2 * index] = lo;
+    _words[2 * index + 1] = hi < 0 ? hi + _twoP32 : hi;
+  }
+}

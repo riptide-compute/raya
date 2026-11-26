@@ -2,12 +2,19 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL5) guarding test: on dart2wasm, StructList<C> of a
-// @pragma('raya:value') class stores C's fields inline in C layout, with the
-// VM's _BytesStructList accessors (Int64List and Float32x4List views), so a
-// list's `bytes` are the bytes the VM (AOT) stores for the same list. The
-// last line printed is a hex dump of one list of every field kind;
-// tool/raya_check_struct_list_web.sh compares it with the VM's.
+// Raya (SP-005, #1099 VL5, VL6) guarding test: on dart2wasm, dart2js and DDC,
+// StructList<C> of a @pragma('raya:value') class stores C's fields inline in
+// C layout, so a list's `bytes` are the bytes the VM (AOT) stores for the
+// same list. dart2wasm uses the VM's _BytesStructList accessors (Int64List and
+// Float32x4List views); dart2js and DDC have no Int64List and store an int64
+// field as two Uint32 words, lo/hi, the same bytes for every int JS holds
+// (|x| <= 2^53). The `bytes:` line is a hex dump of one list of every field
+// kind with ints up to 2^53 (negative ones included), the same on every
+// target; the `bytes64:` line (VM and dart2wasm only) adds the int64
+// extremes. tool/raya_check_struct_list_web.sh compares them with the VM's.
+//
+// Int literals here are ones JS holds exactly, and never `1 << n` with n >= 32
+// (32-bit on dart2js, even in constants).
 //
 // The same StructList library as the VM test (runtime/tests/vm/dart).
 
@@ -67,6 +74,13 @@ final class E {
   final int d;
 }
 
+// struct N { int64_t v; }: 8 bytes.
+@pragma('raya:value')
+final class N {
+  const N(this.v);
+  final int v;
+}
+
 // Not a value class: stays a List of objects.
 final class Plain {
   const Plain(this.x);
@@ -80,6 +94,74 @@ double f32(double x) => (Float32List(1)..[0] = x)[0];
 
 /// Whether ints are 64-bit (VM, dart2wasm); false on dart2js and DDC.
 final bool int64 = !identical(1, 1.0);
+
+/// The little-endian int64 at [offset] of [d], for |x| <= 2^53 (dart2js has
+/// no ByteData.getInt64).
+int i64At(ByteData d, int offset) =>
+    d.getInt32(offset + 4, Endian.little) * 0x100000000 +
+    d.getUint32(offset, Endian.little);
+
+/// Ints JS holds exactly, and the bytes of the C int64_t for each
+/// (little-endian, two's complement). The VM checks the table itself.
+const int64Cases = <(int, String)>[
+  (0, '0000000000000000'),
+  (1, '0100000000000000'),
+  (-1, 'ffffffffffffffff'),
+  (-2, 'feffffffffffffff'),
+  (0x7fffffff, 'ffffff7f00000000'),
+  (0x80000000, '0000008000000000'),
+  (-0x80000000, '00000080ffffffff'),
+  (-0x80000001, 'ffffff7fffffffff'),
+  (0xffffffff, 'ffffffff00000000'),
+  (0x100000000, '0000000001000000'),
+  (-0x100000000, '00000000ffffffff'),
+  (-0x100000001, 'fffffffffeffffff'),
+  (0x123456789abcd, 'cdab896745230100'),
+  (-0x123456789abcd, '33547698badcfeff'),
+  (0x1fffffffffffff, 'ffffffffffff1f00'), // 2^53 - 1
+  (-0x1fffffffffffff, '010000000000e0ff'),
+  (0x20000000000000, '0000000000002000'), // 2^53
+  (-0x20000000000000, '000000000000e0ff'), // -2^53
+];
+
+void testInt64Words() {
+  final l = StructList<N>.filled(int64Cases.length, const N(0));
+  Expect.equals(8, StructList.sizeOf<N>());
+  for (var i = 0; i < int64Cases.length; i++) {
+    l[i] = N(int64Cases[i].$1);
+  }
+  final bytes = l.bytes;
+  if (bytes == null) {
+    Expect.fail('StructList<N> is not stored inline');
+    return;
+  }
+  for (var i = 0; i < int64Cases.length; i++) {
+    final (v, expected) = int64Cases[i];
+    Expect.equals(v, l[i].v, 'read back $v');
+    Expect.equals(
+      expected,
+      hex(Uint8List.sublistView(bytes, i * 8, i * 8 + 8)),
+      'bytes of $v',
+    );
+  }
+  // Bytes written elsewhere read back as the same ints.
+  final raw = Uint8List(int64Cases.length * 8);
+  for (var i = 0; i < int64Cases.length; i++) {
+    final h = int64Cases[i].$2;
+    for (var j = 0; j < 8; j++) {
+      raw[i * 8 + j] = int.parse(h.substring(2 * j, 2 * j + 2), radix: 16);
+    }
+  }
+  final r = StructList<N>.fromBytes(raw);
+  for (var i = 0; i < int64Cases.length; i++) {
+    Expect.equals(int64Cases[i].$1, r[i].v, 'fromBytes ${int64Cases[i].$1}');
+  }
+  // -0 (an int on dart2js and DDC) is stored as 0.
+  final zero = int.parse('0');
+  l[0] = N(-zero);
+  Expect.equals('0000000000000000', hex(Uint8List.sublistView(bytes, 0, 8)));
+  Expect.equals(0, l[0].v);
+}
 
 void testBasics() {
   final l = StructList<V3>.filled(4, const V3(1, 2, 3));
@@ -100,11 +182,11 @@ void testNested() {
   final l =
       StructList<P>.filled(3, const P(V3(1, 2, 3), V3(4, 5, 6), true, 7));
   Expect.equals(const P(V3(1, 2, 3), V3(4, 5, 6), true, 7), l[1]);
-  l[1] = const P(V3(-1, -2, -3), V3(0, 0, 0), false, 1 << 40);
+  l[1] = const P(V3(-1, -2, -3), V3(0, 0, 0), false, 0x10000000000);
   final p = l[1];
   Expect.equals(const V3(-1, -2, -3), p.pos);
   Expect.isFalse(p.alive);
-  Expect.equals(1 << 40, p.id);
+  Expect.equals(0x10000000000, p.id);
   Expect.isTrue(l[2].alive);
   if (!int64) return;
   // dart2wasm ints are int64, as on the VM. (Built at run time: dart2js
@@ -158,10 +240,10 @@ void testLayout() {
   Expect.equals(1.0, d.getFloat64(0, Endian.little));
   Expect.equals(6.0, d.getFloat64(40, Endian.little));
   Expect.equals(1, d.getUint8(48));
-  Expect.equals(7, d.getInt64(56, Endian.little));
+  Expect.equals(7, i64At(d, 56));
   Expect.equals(10.0, d.getFloat64(64, Endian.little));
   Expect.equals(0, d.getUint8(64 + 48));
-  Expect.equals(-9, d.getInt64(64 + 56, Endian.little));
+  Expect.equals(-9, i64At(d, 64 + 56));
 
   final f = StructList<F>.filled(2, const F(1.5, 2.5, 3.5));
   final fb = f.bytes;
@@ -201,24 +283,30 @@ String hex(Uint8List b) {
   return s.toString();
 }
 
-/// One list of every field kind, padding included. Uint8List starts zeroed
-/// on every target, so the padding bytes are zero on all of them.
-String dump() {
+/// One list of every field kind, padding included, and the int64 cases.
+/// Uint8List starts zeroed on every target, so the padding bytes are zero on
+/// all of them. With [extremes] (int64 targets only), the int64 extremes.
+String dump({bool extremes = false}) {
+  // -0.0 built at run time: DDC emits a -0.0 constant as 0 (its own bug, not
+  // StructList's), and the bytes must keep the sign bit on every target.
+  final negZero = -double.parse('0');
   final p = StructList<P>.filled(
     2,
-    const P(V3(1.25, -2.5, 3e-300), V3(-0.0, 1e300, 0.1), true, -2),
+    P(const V3(1.25, -2.5, 3e-300), V3(negZero, 1e300, 0.1), true, -2),
   );
-  // Ints up to 2^53 (every target holds them exactly), then int64 extremes
-  // where ints are int64.
-  final big = int64 ? int.parse('123456789abcdef0', radix: 16) : 1 << 52;
-  final low = int64 ? -int.parse('7fffffffffffffff', radix: 16) - 1 : -(1 << 53);
+  final big = extremes ? int.parse('123456789abcdef0', radix: 16) : 0x10000000000000; // 2^52
+  final low = extremes ? -int.parse('7fffffffffffffff', radix: 16) - 1 : -0x20000000000000; // -2^53
   p[1] = P(const V3(4, 5, 6), const V3(7, 8, 9), false, big);
   final f = StructList<F>.filled(2, const F(0.1, -1.5, 3.4e38));
   f[0] = const F(1, 2, 3);
   final s = StructList<S>.filled(1, S(Float32x4(1.5, -2, 0.1, 1e30), -7.75));
-  final e = StructList<E>.filled(2, const E(true, 0.2, false, 1 << 50));
+  final e = StructList<E>.filled(2, const E(true, 0.2, false, 0x4000000000000)); // 2^50
   e[1] = E(false, -3, true, low);
-  return [p.bytes, f.bytes, s.bytes, e.bytes]
+  final n = StructList<N>.filled(int64Cases.length, const N(0));
+  for (var i = 0; i < int64Cases.length; i++) {
+    n[i] = N(int64Cases[i].$1);
+  }
+  return [p.bytes, f.bytes, s.bytes, e.bytes, n.bytes]
       .map((b) => b == null ? 'objects' : hex(b))
       .join(' ');
 }
@@ -230,6 +318,8 @@ void main() {
   testObjectBacked();
   testLayout();
   testFromBytes();
+  testInt64Words();
   print('raya_struct_list_test bytes: ${dump()}');
+  if (int64) print('raya_struct_list_test bytes64: ${dump(extremes: true)}');
   print('raya_struct_list_test: ok');
 }
