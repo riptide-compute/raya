@@ -7,6 +7,8 @@ class Holder {
 
 class Point {
   const Point(this.x, this.y);
+  const Point.zero() : x = 0, y = 0;
+  const factory Point.origin() = Point.zero;
   final int x;
   final int y;
 }
@@ -17,6 +19,10 @@ const int helper(int x) => x + 1;
 
 const int limit = 10;
 
+const int tearOffs() { final generated = List<int>.generate(3, helper); final h = helper; final make = Point.new; final origin = Point.origin; final spot = Spot.zero; final root = math.sqrt; return generated.last + h(1) + make(1, 2).x + origin().y + spot().x + root(4).toInt(); }
+
 enum Color { red, green }
+
+typedef Spot = Point;
 
 void main() {}
