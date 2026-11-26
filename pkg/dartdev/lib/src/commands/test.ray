@@ -64,6 +64,15 @@ Run "${runner!.executableName} help" to see global options.''');
       if (packageConfig == null) {
         return DartdevCommand.errorExitCode;
       }
+      // Raya (SP-026): hook-generated sources, before anything compiles.
+      if (await DartNativeAssetsBuilder.runRayaSourcesPass(
+            packageConfigUri,
+            packageConfig: packageConfig,
+            verbose: verbose,
+          ) ==
+          null) {
+        return DartdevCommand.errorExitCode;
+      }
       final runPackageName = packageConfig
           .packageOf(
             // TODO(https://dartbug.com/63713): Don't use cwd.

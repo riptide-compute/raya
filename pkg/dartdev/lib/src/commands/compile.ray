@@ -130,6 +130,13 @@ class CompileJSCommand extends CompileSubcommandCommand {
       return genericErrorExitCode;
     }
     final args = argResults!;
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
+      Directory.current.uri,
+      verbose: verbose,
+    )) {
+      return compileErrorExitCode;
+    }
     final recordUseRequested = args.rest.any(
       (e) =>
           e == '--${recordedUsesOption.flag}' ||
@@ -202,6 +209,13 @@ class CompileDDCCommand extends CompileSubcommandCommand {
       return genericErrorExitCode;
     }
     final args = argResults!;
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
+      Directory.current.uri,
+      verbose: verbose,
+    )) {
+      return compileErrorExitCode;
+    }
     var snapshot = sdk.ddcAotSnapshot;
     if (!checkArtifactExists(snapshot, logError: false)) {
       log.stderr('Error: JS compilation failed');
@@ -311,6 +325,13 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
     final String sourcePath = args.rest[0];
     if (!checkFile(sourcePath)) {
       return genericErrorExitCode;
+    }
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
+      File(sourcePath).absolute.parent.uri,
+      verbose: verbose,
+    )) {
+      return compileErrorExitCode;
     }
 
     // Determine output file name.
@@ -439,6 +460,13 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     final String sourcePath = args.rest[0];
     if (!checkFile(sourcePath)) {
       return genericErrorExitCode;
+    }
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
+      File(sourcePath).absolute.parent.uri,
+      verbose: verbose,
+    )) {
+      return compileErrorExitCode;
     }
 
     // Determine output file name.
@@ -700,6 +728,15 @@ Remove debugging information from the output and save it separately to the speci
         packageConfigUri,
       );
       if (packageConfig == null) {
+        return compileErrorExitCode;
+      }
+      // Raya (SP-026): hook-generated sources, before anything compiles.
+      if (await DartNativeAssetsBuilder.runRayaSourcesPass(
+            packageConfigUri,
+            packageConfig: packageConfig,
+            verbose: verbose,
+          ) ==
+          null) {
         return compileErrorExitCode;
       }
       final package = packageConfig.packageOf(sourceUri);
@@ -966,6 +1003,13 @@ class CompileWasmCommand extends CompileSubcommandCommand {
         !isMultiRoot || Uri.tryParse(sourcePath)?.hasScheme == false;
     if (sourceIsPath && !checkFile(sourcePath)) {
       return genericErrorExitCode;
+    }
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
+      sourceIsPath ? File(sourcePath).absolute.parent.uri : Directory.current.uri,
+      verbose: verbose,
+    )) {
+      return compileErrorExitCode;
     }
 
     // Determine output file name.

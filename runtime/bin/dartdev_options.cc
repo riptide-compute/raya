@@ -43,6 +43,7 @@ static bool PotentialDartdevCommand(const char* script_uri) {
       (strcmp(script_uri, "devtools") == 0) ||
       (strcmp(script_uri, "doc") == 0) || (strcmp(script_uri, "fix") == 0) ||
       (strcmp(script_uri, "format") == 0) ||
+      (strcmp(script_uri, "hooks") == 0) ||  // Raya (SP-026)
       (strcmp(script_uri, "info") == 0) ||
       (strcmp(script_uri, "mcp-server") == 0) ||
       (strcmp(script_uri, "pub") == 0) || (strcmp(script_uri, "run") == 0) ||
