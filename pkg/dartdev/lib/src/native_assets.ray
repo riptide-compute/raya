@@ -275,12 +275,27 @@ class DartNativeAssetsBuilder {
   ///
   /// Returns `null` if the pass failed; the hook's message is on stderr and
   /// the last good generated libraries are kept.
+  ///
+  /// Does nothing inside a hook compile (the runner sets
+  /// [rayaHooksCompileEnvironmentVariable] on it): the outer pass holds the
+  /// package's lock while it compiles the hook.
   static Future<RayaSourcesResult?> runRayaSourcesPass(
     Uri packageConfigUri, {
     package_config.PackageConfig? packageConfig,
     Iterable<String>? packages,
     bool verbose = false,
   }) async {
+    if (Platform.environment.containsKey(
+      rayaHooksCompileEnvironmentVariable,
+    )) {
+      return RayaSourcesResult(
+        index: const {},
+        packages: const [],
+        changedFiles: const [],
+        packageConfigChanged: false,
+        dependencies: const [],
+      );
+    }
     packageConfig ??= await loadPackageConfig(packageConfigUri);
     if (packageConfig == null) return null;
     final logger = Logger.detached('raya_sources')

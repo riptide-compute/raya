@@ -108,6 +108,21 @@ bool checkFileWriteable(String destPath) {
   }
 }
 
+/// Raya (SP-026): the directory the sources pass starts from for a compiler
+/// that parses its own arguments (`compile js`, `compile ddc`): the entry
+/// point's directory (the last argument naming an existing `.ray` / `.dart`
+/// file), so a source in another workspace gets that workspace's pass; else
+/// the current directory.
+Uri _rayaSourcesPassDirFor(List<String> args) {
+  for (final arg in args.reversed) {
+    if (arg.startsWith('-')) continue;
+    if (!arg.endsWith('.ray') && !arg.endsWith('.dart')) continue;
+    final file = File(arg);
+    if (file.existsSync()) return file.absolute.parent.uri;
+  }
+  return Directory.current.uri;
+}
+
 class CompileJSCommand extends CompileSubcommandCommand {
   static const String cmdName = 'js';
 
@@ -132,7 +147,7 @@ class CompileJSCommand extends CompileSubcommandCommand {
     final args = argResults!;
     // Raya (SP-026): hook-generated sources, before anything compiles.
     if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
-      Directory.current.uri,
+      _rayaSourcesPassDirFor(args.rest),
       verbose: verbose,
     )) {
       return compileErrorExitCode;
@@ -211,7 +226,7 @@ class CompileDDCCommand extends CompileSubcommandCommand {
     final args = argResults!;
     // Raya (SP-026): hook-generated sources, before anything compiles.
     if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
-      Directory.current.uri,
+      _rayaSourcesPassDirFor(args.rest),
       verbose: verbose,
     )) {
       return compileErrorExitCode;
@@ -767,14 +782,21 @@ Remove debugging information from the output and save it separately to the speci
               return 255;
             }
           } else if (await builder.hasHooks()) {
-            final packages = (await builder.packagesWithBuildHooks()).join(
-              ', ',
-            );
-            stderr.writeln(
-              "'raya compile' does not support build hooks, use 'raya build' instead.\n"
-              'Packages with build hooks: $packages.',
-            );
-            return 255;
+            // Raya (SP-026): a hook that only generates Raya sources
+            // (`package:raya_sources`, already run by the sources pass)
+            // bundles nothing, so `compile exe` can take it. Refuse only
+            // when the native build (no linking) produces assets, or fails.
+            final assets = await builder.compileNativeAssetsJit();
+            if (assets == null || assets.isNotEmpty) {
+              final packages = (await builder.packagesWithBuildHooks()).join(
+                ', ',
+              );
+              stderr.writeln(
+                "'raya compile' does not support build hooks, use 'raya build' instead.\n"
+                'Packages with build hooks: $packages.',
+              );
+              return 255;
+            }
           }
         }
       }

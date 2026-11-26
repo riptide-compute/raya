@@ -1112,6 +1112,9 @@ class NativeAssetsBuildRunner {
         arguments: compileArguments,
         logger: logger,
         includeParentEnvironment: true,
+        // Raya (SP-026): the hook compile must not run a sources pass of
+        // its own (see [rayaHooksCompileEnvironmentVariable]).
+        environment: const {rayaHooksCompileEnvironmentVariable: '1'},
         task: _task,
       );
       if (compileResult.exitCode != 0) {
