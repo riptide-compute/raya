@@ -11256,6 +11256,30 @@ Message _withArgumentsRayaConstEvalTooManyStepsUnnamed({
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const Template<Message Function({required DartType type})>
+rayaConstEvalTypedDataCantLeave = const Template(
+  "RayaConstEvalTypedDataCantLeave",
+  withArguments: _withArgumentsRayaConstEvalTypedDataCantLeave,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalTypedDataCantLeave({
+  required DartType type,
+}) {
+  TypeLabeler labeler = new TypeLabeler();
+  var type_0 = labeler.labelType(type);
+  return new Message(
+    rayaConstEvalTypedDataCantLeave,
+    problemMessage:
+        """A value of type '${type_0}' can't be part of a constant: typed data and 'BigInt' can't be constants yet.""" +
+        labeler.originMessages,
+    correctionMessage:
+        """Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.""",
+    arguments: {'type': type},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required DartType type})>
 rayaConstEvalValueCantLeave = const Template(
   "RayaConstEvalValueCantLeave",
   withArguments: _withArgumentsRayaConstEvalValueCantLeave,
@@ -11384,6 +11408,30 @@ Message _withArgumentsRayaConstFunctionNonConstVariable({
     correctionMessage:
         """Try making '${name_0}' const, or passing its value as a parameter.""",
     arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required DartType type})>
+rayaConstFunctionReturnsTypedData = const Template(
+  "RayaConstFunctionReturnsTypedData",
+  withArguments: _withArgumentsRayaConstFunctionReturnsTypedData,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionReturnsTypedData({
+  required DartType type,
+}) {
+  TypeLabeler labeler = new TypeLabeler();
+  var type_0 = labeler.labelType(type);
+  return new Message(
+    rayaConstFunctionReturnsTypedData,
+    problemMessage:
+        """A const function can't return '${type_0}': typed data and 'BigInt' can't be constants yet.""" +
+        labeler.originMessages,
+    correctionMessage:
+        """Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.""",
+    arguments: {'type': type},
   );
 }
 

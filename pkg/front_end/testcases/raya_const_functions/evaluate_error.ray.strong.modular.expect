@@ -115,10 +115,9 @@ library;
 // pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:19: Error: Constant evaluation error:
 // const Object e5 = typed();
 //                   ^
-// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:27:25: Context: 'Uint8List' can't be evaluated at compile time yet.
-// const Object typed() => Uint8List(4);
-//                         ^
-// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:19: Context: While evaluating the call to 'typed'.
+// pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:19: Context: A value of type 'Uint8List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+//  - 'Uint8List' is from 'raya:typed_data'.
+// Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.
 // const Object e5 = typed();
 //                   ^
 // pkg/front_end/testcases/raya_const_functions/evaluate_error.ray:33:14: Context: While analyzing:
@@ -136,7 +135,8 @@ static const field core::int e2 = invalid-expression "Unhandled core exception: 
 static const field core::int e3 = invalid-expression "Const function calls are nested more than 1000 deep.";
 static const field core::Object e4 = invalid-expression "A value of type 'StringBuffer' can't be part of a constant.
  - 'StringBuffer' is from 'raya:core'.";
-static const field core::Object e5 = invalid-expression "'Uint8List' can't be evaluated at compile time yet.";
+static const field core::Object e5 = invalid-expression "A value of type 'Uint8List' can't be part of a constant: typed data and 'BigInt' can't be constants yet.
+ - 'Uint8List' is from 'raya:typed_data'.";
 @#C3
 static method spin() → core::int {
   core::int i = 0;

@@ -86,6 +86,12 @@ const Map<String, Map<String, Set<String>>> rayaConstAllowlist = {
     'Int64List': {'*'},
     'Float32List': {'*'},
     'Float64List': {'*'},
+    // Raya (SP-022), C3: `+` of the lists that don't declare their own, and
+    // the sizes (not `buffer`: a `ByteBuffer` can't be made at compile
+    // time).
+    '_TypedIntList': {'+'},
+    '_TypedFloatList': {'+'},
+    'TypedData': {'elementSizeInBytes', 'lengthInBytes', 'offsetInBytes'},
   },
 };
 

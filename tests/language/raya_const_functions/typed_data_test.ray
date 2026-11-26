@@ -1,0 +1,270 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4 (card C3): scratch typed data. A const function can make and use every
+// typed-data list kind; its elements live in a real typed-data list, so a
+// store wraps integers and rounds to float32 exactly as at run time. Each
+// constant is compared with the same call made at run time (also on the web,
+// where Int64List isn't supported: both throw an UnsupportedError there).
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+import 'raya:typed_data';
+
+const bool isWeb = identical(1, 1.0);
+
+/// Each integer kind: stores that wrap, compound assignment, fromList.
+const List<List<int>> ints() {
+  const List<int> values = [0, 1, -1, 127, 128, 255, 256, 300, -129, 65535, //
+    65536, -32769, 2147483647, 2147483648, -2147483649, 4294967295, 4294967296];
+  final i8 = Int8List(values.length);
+  final u8 = Uint8List(values.length);
+  final i16 = Int16List(values.length);
+  final u16 = Uint16List(values.length);
+  final i32 = Int32List(values.length);
+  final u32 = Uint32List(values.length);
+  for (var i = 0; i < values.length; i++) {
+    i8[i] = values[i];
+    u8[i] = values[i];
+    i16[i] = values[i];
+    u16[i] = values[i];
+    i32[i] = values[i];
+    u32[i] = values[i];
+  }
+  u8[0] += 257;
+  u8[1]++;
+  i8[2]--;
+  return [
+    i8.toList(),
+    u8.toList(),
+    i16.toList(),
+    u16.toList(),
+    i32.toList(),
+    u32.toList(),
+    Uint8List.fromList(values).toList(),
+    Int16List.fromList(values).toList(),
+    Uint32List.fromList(values).toList(),
+  ];
+}
+
+/// A Uint8List store of 300 reads 44.
+const int store300() {
+  final b = Uint8List(1);
+  b[0] = 300;
+  return b[0];
+}
+
+/// Int64List: wraps at 64 bits on the VM; on the web the constructor throws
+/// at compile time as at run time.
+const List<int> int64() {
+  try {
+    final l = Int64List(3);
+    l[0] = int.parse('9007199254740993'); // 2^53 + 1: exact in an Int64List.
+    l[1] = -1;
+    l[2] = l[0] * 1024;
+    return l.toList();
+  } on UnsupportedError {
+    return const [-1];
+  }
+}
+
+/// Float32List rounds each store to the nearest float32; Float64List keeps
+/// the double. The float32 bit patterns are read through a Uint32List view.
+const List<Object> floats() {
+  const List<double> values = [0.1, 1 / 3, -2.5, 1e-45, 1e-46, 3.4028235e38, //
+    3.5e38, 1e40, -0.0, 16777217.0, 0.30000000000000004];
+  final f32 = Float32List(values.length);
+  final f64 = Float64List(values.length);
+  for (var i = 0; i < values.length; i++) {
+    f32[i] = values[i];
+    f64[i] = values[i];
+  }
+  var sum = Float32List(1);
+  for (var i = 0; i < 10; i++) {
+    sum[0] += 0.1; // Rounded to float32 on every store.
+  }
+  return [
+    f32.toList(),
+    Uint32List.sublistView(f32).toList(),
+    f64.toList(),
+    Float32List.fromList(values).toList(),
+    sum[0],
+    Uint32List.sublistView(sum)[0],
+  ];
+}
+
+/// The list members on typed data: iteration, search, ranges, sorting,
+/// copies, views and sizes.
+const List<Object> members() {
+  final u = Uint16List.fromList([5, 3, 9, 1, 7]);
+  final sorted = Uint16List.fromList(u)..sort();
+  final down = Int32List.fromList([5, -3, 9, 1, 7])..sort((a, b) => b - a);
+  final range = Int8List(6)..fillRange(1, 4, 200);
+  final set = Uint8List(5)..setRange(1, 4, [10, 20, 300]);
+  final all = Float32List(4)..setAll(1, [0.5, 0.1]);
+  final sub = u.sublist(1, 4);
+  final view = Uint8List.sublistView(Uint32List.fromList([0x01020304]));
+  var total = 0;
+  for (final x in u) {
+    total += x;
+  }
+  return [
+    total,
+    u.length,
+    u.first,
+    u.last,
+    u.indexOf(9),
+    u.contains(7),
+    u.contains(8),
+    u.lastIndexOf(5),
+    u.reduce((a, b) => a + b),
+    u.fold<int>(0, (a, b) => a * 2 + b),
+    u.map((x) => x * 2).toList(),
+    u.where((x) => x > 4).toList(),
+    u.any((x) => x == 3),
+    u.every((x) => x > 0),
+    u.join(','),
+    u.reversed.toList(),
+    u.getRange(1, 3).toList(),
+    [...u, 4],
+    (u + [70000]).toList(),
+    sorted.toList(),
+    down.toList(),
+    range.toList(),
+    set.toList(),
+    all.toList(),
+    sub.toList(),
+    sub is Uint16List,
+    u is List<int>,
+    u is Uint16List,
+    u is Int16List,
+    view.toList(),
+    u.elementSizeInBytes,
+    u.lengthInBytes,
+    Float64List(3).lengthInBytes,
+    '$u',
+    u.toString(),
+    Float32List.fromList([0.1, 2.0]).toString(),
+  ];
+}
+
+/// What a fixed-length or unmodifiable typed list throws, caught in the
+/// const function as at run time.
+const List<String> throws() {
+  final u = Uint8List(2);
+  final results = <String>[];
+  void attempt(String name, void Function() f) {
+    try {
+      f();
+      results.add('$name: ok');
+    } on UnsupportedError {
+      results.add('$name: UnsupportedError');
+    } on RangeError {
+      results.add('$name: RangeError');
+    }
+  }
+
+  attempt('add', () => u.add(1));
+  attempt('length', () => u.length = 4);
+  attempt('removeLast', () => u.removeLast());
+  attempt('clear', () => u.clear());
+  attempt('index', () => u[2] = 1);
+  attempt('negative', () => u[-1]);
+  attempt('view', () => u.asUnmodifiableView()[0] = 1);
+  attempt('sublist', () => u.sublist(3));
+  attempt('remove', () => u.remove(9));
+  return results;
+}
+
+/// A typed-data table built in a loop (CRC-32), returned as a List<int>.
+const List<int> crcTable() {
+  final table = Uint32List(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) {
+      c = (c & 1) != 0 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[n] = c;
+  }
+  return table.toList();
+}
+
+const List<List<int>> a = ints();
+const int b = store300();
+const List<int> c = int64();
+const List<Object> d = floats();
+const List<Object> e = members();
+const List<String> f = throws();
+const List<int> g = crcTable();
+
+void main() {
+  Expect.deepEquals(ints(), a);
+  Expect.equals(store300(), b);
+  Expect.equals(44, b);
+  Expect.listEquals(int64(), c);
+  Expect.deepEquals(floats(), d);
+  Expect.deepEquals(members(), e);
+  Expect.listEquals(throws(), f);
+  Expect.listEquals(crcTable(), g);
+
+  // Integer wrap, spelled out.
+  Expect.listEquals(
+    [0, 1, -2, 127, -128, -1, 0, 44, 127, -1, 0, -1, -1, 0, -1, -1, 0],
+    a[0],
+  );
+  Expect.listEquals(
+    [1, 2, 255, 127, 128, 255, 0, 44, 127, 255, 0, 255, 255, 0, 255, 255, 0],
+    a[1],
+  );
+  Expect.listEquals(
+    [2147483647, 2147483648, 2147483647, 4294967295, 0],
+    (a[5]).sublist(12),
+  );
+  if (isWeb) {
+    Expect.listEquals([-1], c);
+  } else {
+    Expect.listEquals([
+      int.parse('9007199254740993'),
+      -1,
+      int.parse('-9223372036854774784'),
+    ], c);
+  }
+
+  // Exact float32 bit patterns.
+  Expect.listEquals(
+    [
+      0x3DCCCCCD, // 0.1
+      0x3EAAAAAB, // 1/3
+      0xC0200000, // -2.5
+      0x00000001, // 1e-45: the smallest subnormal
+      0x00000000, // 1e-46 rounds to zero
+      0x7F7FFFFF, // the largest float32
+      0x7F800000, // 3.5e38 overflows to infinity
+      0x7F800000, // 1e40
+      0x80000000, // -0.0
+      0x4B800000, // 16777217 rounds to even: 16777216
+      0x3E99999A, // 0.30000000000000004
+    ],
+    d[1] as List<int>,
+  );
+  Expect.equals(0x3F800001, d[5]); // Ten float32 sums of 0.1.
+  Expect.equals(1.0000001192092896, d[4]);
+  Expect.identical(0.10000000149011612, (d[0] as List<double>)[0]);
+  Expect.identical(0.1, (d[2] as List<double>)[0]);
+  Expect.isTrue(((d[0] as List<double>)[8]).isNegative);
+
+  Expect.equals(25, e[0]);
+  Expect.listEquals([4, 3, 2, 1], e[29] as List<int>);
+  Expect.equals('[5, 3, 9, 1, 7]', e[33]);
+  Expect.listEquals([
+    'add: UnsupportedError',
+    'length: UnsupportedError',
+    'removeLast: UnsupportedError',
+    'clear: UnsupportedError',
+    'index: RangeError',
+    'negative: RangeError',
+    'view: UnsupportedError',
+    'sublist: RangeError',
+    'remove: UnsupportedError',
+  ], f);
+  Expect.equals(0x77073096, g[1]);
+  Expect.equals(0x2D02EF8D, g[255]);
+}
