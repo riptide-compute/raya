@@ -30,6 +30,7 @@ import 'path.ray';
 import 'platform_info.ray';
 import 'pubspec.ray';
 import 'pubspec_utils.ray';
+import 'raya_generated.ray'; // Raya (SP-026)
 import 'raya_tool.ray';
 import 'sdk.ray';
 import 'sdk/flutter.ray';
@@ -537,6 +538,11 @@ See $workspacesDocUrl for more information.''',
           ),
         );
       }
+    }
+
+    // Raya (SP-026): keep the hook-generated libraries resolvable.
+    if (!isCachedGlobal) {
+      addRayaGenerated(entries, readRayaGeneratedIndex(workspaceRoot.dir));
     }
 
     final packageConfig = PackageConfig(
