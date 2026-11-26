@@ -70,6 +70,34 @@ String classify(int n) => switch (n) {
   _ => 'other',
 };
 
+// Several different const calls in one set, map or switch: no duplicate or
+// unreachable-case diagnostic (the analyzer sees unknown values until C5).
+const Set<int> several = {square(1), square(2), Table.width()};
+const Map<int, String> keyed = {square(2): 'four', square(3): 'nine'};
+const Set<List<int>> nested = {
+  [square(1)],
+  [square(2)],
+};
+const Set<(int, int)> pairs = {(square(1), 0), (square(2), 0)};
+
+String pick(int n) {
+  switch (n) {
+    case const (square(2)):
+      return 'four';
+    case const (Table.width()):
+      return 'width';
+    case const (square(3)):
+      return 'nine';
+  }
+  return 'other';
+}
+
+String pickExpression(int n) => switch (n) {
+  const (square(2)) => 'four',
+  const (square(3)) => 'nine',
+  _ => 'other',
+};
+
 void main() {
   Expect.equals(9, nine);
   Expect.equals(9 + 16 + 0 + 50, sum);
@@ -89,6 +117,17 @@ void main() {
   Expect.equals(0, tagged());
   Expect.equals('nine', classify(9));
   Expect.equals('other', classify(3));
+  Expect.setEquals({1, 4, 8}, several);
+  Expect.mapEquals({4: 'four', 9: 'nine'}, keyed);
+  Expect.equals(2, nested.length);
+  Expect.setEquals({(1, 0), (4, 0)}, pairs);
+  Expect.equals('four', pick(4));
+  Expect.equals('nine', pick(9));
+  Expect.equals('width', pick(8));
+  Expect.equals('other', pick(5));
+  Expect.equals('four', pickExpression(4));
+  Expect.equals('nine', pickExpression(9));
+  Expect.equals('other', pickExpression(1));
   // The same functions still run at run time.
   var n = 4;
   Expect.equals(16, square(n));

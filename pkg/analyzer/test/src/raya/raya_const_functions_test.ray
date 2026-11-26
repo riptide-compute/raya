@@ -15,6 +15,7 @@ import 'package:analyzer/src/dart/analysis/experiments.ray';
 import 'package:analyzer/src/dart/analysis/unlinked_api_signature.ray';
 import 'package:analyzer/src/dart/ast/ast.ray';
 import 'package:analyzer/src/dart/element/element.ray';
+import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
 import 'package:analyzer_testing/package_config_file_builder.ray';
 import 'package:analyzer_testing/utilities/utilities.ray';
 import 'package:test/test.ray';
@@ -305,7 +306,16 @@ class Holder {
 class Tag {
   final int id;
   const Tag(this.id);
+  static const Tag make(int n) => Tag(n);
 }
+
+class Tagged {
+  final Tag tag;
+  const Tagged(int n) : tag = .make(n);
+}
+
+const Tag shorthand = .make(4);
+const Tagged taggedShorthand = Tagged(5);
 
 const int nine = square(3);
 const List<int> listed = [square(1), Table.width()];
@@ -323,6 +333,120 @@ String classify(int n) => switch (n) {
   _ => 'other',
 };
 ''');
+  }
+
+  // Until C5 evaluates const calls their values are unknown, and unknown
+  // values compare equal to each other. The duplicate and reachability checks
+  // must treat them as distinct (deep: inside lists, records, maps and const
+  // instances too). Two calls that really are equal (`{sq(1), sq(1)}`) stay
+  // silent until C5.
+  //
+  // The mock SDK's core library is named `dart.core`, not `ray.core`, so here
+  // an unknown `int` or `bool` isn't recognised as one and a scalar set element
+  // or map key gets const_set_element_not_primitive_equality instead (so does
+  // `{1, 2}`). This test therefore wraps the unknown values in lists, maps and
+  // records, which reach the duplicate checks; the scalar cases are in
+  // test_call_unknownValuesDistinct_scalars and in the language test
+  // const_contexts_test.ray, which runs against the real SDK.
+  test_call_unknownValuesDistinct() async {
+    await resolveTestCodeWithDiagnostics(r'''
+const int sq(int x) => x * x;
+const bool on() => true;
+
+const l1 = {[sq(1)], [sq(2)]};
+const l2 = {[sq(1)], [1]};
+const m1 = {{[sq(1)]: 1}, {[sq(2)]: 1}};
+const r1 = {([sq(1)], 1), ([sq(2)], 1)};
+const k1 = {[sq(1)]: 1, [sq(2)]: 2};
+const sp = {...[[sq(1)]], [sq(2)]};
+const ms = {...{[sq(1)]: 1}, [sq(2)]: 2};
+const known = {[1], [1]};
+//             ^^^
+// [context 1] The first element with this value.
+//                  ^^^
+// [diag.equalElementsInConstSet][context 1] Two elements in a constant set literal can't be equal.
+
+String f(Object o) {
+  switch (o) {
+    case const ([sq(3)]):
+      return 'a';
+    case const ([sq(4)]):
+      return 'b';
+  }
+  return '';
+}
+
+String g(Object o) => switch (o) {
+  const ([sq(3)]) => 'a',
+  const ([sq(4)]) => 'b',
+  _ => 'c',
+};
+
+String i(Map<int, int> m) => switch (m) {
+  {sq(1): 1} => 'a',
+  {sq(2): 1} => 'b',
+  _ => 'c',
+};
+
+String j(bool b) => switch (b) {
+  const (on()) => 'a',
+  false => 'b',
+};
+''');
+  }
+
+  test_call_unknownValuesDistinct_scalars() async {
+    // Lena's repros (C4 review, round 1), checked for the duplicate and
+    // reachability codes only (see test_call_unknownValuesDistinct).
+    var result = await resolveTestCode(r'''
+const int sq(int x) => x * x;
+const int get five => 5;
+
+class Tag {
+  final int id;
+  const Tag(this.id);
+}
+
+const s1 = {sq(1), sq(2)};
+const s2 = {sq(1), 4};
+const m1 = {sq(1): 1, sq(2): 2};
+const r1 = {(sq(1), 1), (sq(2), 1)};
+const r2 = {(a: sq(1)), (a: sq(2))};
+const t1 = {Tag(sq(1)), Tag(sq(2))};
+
+String f(int n) {
+  switch (n) {
+    case const (sq(3)):
+      return 'a';
+    case const (five):
+      return 'b';
+  }
+  return '';
+}
+
+String g(int n) => switch (n) {
+  const (sq(3)) => 'a',
+  const (five) => 'b',
+  _ => 'c',
+};
+
+String h((int, int) p) => switch (p) {
+  (const (sq(1)), 1) => 'a',
+  (const (sq(2)), 1) => 'b',
+  _ => 'c',
+};
+''');
+    var codes = {
+      diag.equalElementsInConstSet,
+      diag.equalKeysInConstMap,
+      diag.equalKeysInMapPattern,
+      diag.unreachableSwitchCase,
+      diag.nonExhaustiveSwitchExpression,
+    }.map((c) => c.name);
+    expect(
+      result.diagnostics.where((d) => codes.contains(d.diagnosticCode.name)),
+      isEmpty,
+    );
   }
 
   test_call_nonConst_hint() async {
