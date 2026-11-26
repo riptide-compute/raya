@@ -176,6 +176,32 @@ var variable =
     expect(() => formatter.format('wat?!'), throwsA(isA<FormatterException>()));
   });
 
+  // Raya (SP-022): const functions need the experiment; with it, the
+  // formatter keeps the `const` modifier (the output check would throw
+  // UnexpectedOutputException if it were dropped).
+  group('Raya const functions', () {
+    var source = 'const int f(int x) => x;\n\n'
+        'class C {\n  static const int g() => 1;\n}\n';
+
+    test('are a parse error without the experiment', () {
+      var formatter = makeFormatter();
+      expect(
+        () => formatter.format(source),
+        throwsA(isA<FormatterException>()),
+      );
+    });
+
+    test('keep `const` with the experiment', () {
+      var formatter = DartFormatter(
+        languageVersion: isTall
+            ? DartFormatter.latestLanguageVersion
+            : DartFormatter.latestShortStyleLanguageVersion,
+        experimentFlags: ['raya-const-functions'],
+      );
+      expect(formatter.format(source), source);
+    });
+  });
+
   test('FormatterException.message() does not throw', () {
     // This is a regression test for #358 where an error whose position is
     // past the end of the source caused FormatterException to throw.

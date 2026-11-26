@@ -1,0 +1,18 @@
+40 columns                              |
+(experiment raya-const-functions)
+### Raya (SP-022): const local functions as statements.
+>>> Const local function, expression body.
+const   int   inner  (  int  y  )  =>  y  ;
+<<< 3.13
+const int inner(int y) => y;
+>>> Const local function, block body.
+const  int  inner  (  )  {  return  1  ;  }
+<<< 3.13
+const int inner() {
+  return 1;
+}
+>>> Const local function split between the return type and the name.
+const VeryLongTypeAnnotationName veryLongName() => 1;
+<<< 3.13
+const VeryLongTypeAnnotationName
+veryLongName() => 1;
