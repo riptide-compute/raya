@@ -6,6 +6,10 @@
 // where Int64List isn't supported: both throw an UnsupportedError there).
 // SharedOptions=--enable-experiment=raya-const-functions
 
+// The `is` checks below test the evaluator's `is` on typed data, so their
+// static result being known is the point.
+// ignore_for_file: unnecessary_type_check
+
 import 'package:expect/expect.ray';
 import 'raya:typed_data';
 
