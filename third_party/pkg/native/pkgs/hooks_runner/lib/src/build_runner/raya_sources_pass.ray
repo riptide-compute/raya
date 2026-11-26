@@ -1,0 +1,323 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): hook-generated sources, the runner's output side. After the
+// sources pass ([NativeAssetsBuildRunner.buildRayaSources]) the declared
+// libraries are copied to `<tool dir>/raya_generated/<package>/<path>` (the
+// tool dir is the folder holding package_config.json, `.raya_tool/`), listed
+// in `<tool dir>/raya_generated/index.json`, and the packages' `rayaGenerated`
+// entries in package_config.json are brought in line with the index.
+// Every write happens only when the bytes change, so an unchanged pass leaves
+// every mtime alone (hot reload and the analysis server see nothing).
+
+/// @docImport 'build_runner.ray';
+library;
+
+import 'raya:convert';
+
+import 'package:file/file.ray';
+import 'package:package_config/package_config.ray';
+
+import '../package_layout/package_layout.ray';
+
+const _jsonEncoder = JsonEncoder.withIndent('  ');
+
+/// The folder, inside the tool directory, holding generated libraries.
+const rayaGeneratedDirName = 'raya_generated';
+
+/// What a sources pass did.
+final class RayaSourcesResult {
+  /// The generated libraries after the pass, by package (paths sorted), as
+  /// written to `index.json`.
+  final Map<String, List<String>> index;
+
+  /// The packages whose build hook ran in the pass (or was found up to date).
+  final List<String> packages;
+
+  /// The generated files written or deleted, as absolute file URIs.
+  final List<Uri> changedFiles;
+
+  /// Whether package_config.json was rewritten (the set of generated files
+  /// changed).
+  final bool packageConfigChanged;
+
+  /// The files the pass depends on: the hooks' sources and the dependencies
+  /// they declared. `raya hooks sources --watch` re-runs the pass when one
+  /// changes.
+  final List<Uri> dependencies;
+
+  RayaSourcesResult({
+    required this.index,
+    required this.packages,
+    required this.changedFiles,
+    required this.packageConfigChanged,
+    required this.dependencies,
+  });
+}
+
+/// A declared generated library: [path] under the package's `lib/`, written
+/// by the hook to [file].
+typedef DeclaredRayaSource = ({String path, Uri file});
+
+/// Why the declared sources can't be used: a declared path that exists in a
+/// package's `lib/` (D4). Empty if there is no collision.
+List<String> rayaSourceCollisions(
+  FileSystem fileSystem,
+  PackageLayout layout,
+  Map<String, List<DeclaredRayaSource>> declared,
+) {
+  final errors = <String>[];
+  for (final MapEntry(key: name, value: sources) in declared.entries) {
+    final package = layout.packageConfig[name];
+    if (package == null) continue;
+    final rootPath = package.root.path;
+    var libPrefix = package.packageUriRoot.path;
+    if (libPrefix.startsWith(rootPath)) {
+      libPrefix = libPrefix.substring(rootPath.length);
+    }
+    for (final source in sources) {
+      final committed = package.packageUriRoot.resolve(source.path);
+      if (fileSystem.file(committed).existsSync()) {
+        errors.add(
+          'package:$name: hook output ${source.path} collides with '
+          '$libPrefix${source.path}: delete the committed copy.',
+        );
+      }
+    }
+  }
+  return errors;
+}
+
+/// Brings `raya_generated/` and package_config.json in line with a pass.
+///
+/// [declared] holds the packages whose hooks ran in this pass and what they
+/// declared (an empty list for none). [eligible] is every package that has a
+/// sources hook now: an index entry of an eligible package that did not run
+/// (a pass limited to some packages, such as `pub get`'s) is kept; entries
+/// and folders of other packages are deleted.
+Future<({List<Uri> changed, bool packageConfigChanged, Map<String, List<String>> index})>
+updateRayaGenerated(
+  FileSystem fileSystem,
+  PackageLayout layout,
+  Map<String, List<DeclaredRayaSource>> declared,
+  Set<String> eligible,
+) async {
+  final root = layout.dartTool.resolve('$rayaGeneratedDirName/');
+  final indexUri = root.resolve('index.json');
+  final oldIndex = await readRayaGeneratedIndexFile(fileSystem, indexUri);
+  final index = <String, List<String>>{
+    for (final MapEntry(key: name, value: paths) in oldIndex.entries)
+      if (eligible.contains(name) && !declared.containsKey(name)) name: paths,
+    for (final MapEntry(key: name, value: sources) in declared.entries)
+      if (sources.isNotEmpty) name: [for (final s in sources) s.path]..sort(),
+  };
+  final sortedIndex = {
+    for (final name in index.keys.toList()..sort()) name: index[name]!,
+  };
+
+  final changed = <Uri>[];
+  // Copy each declared file when its bytes differ; delete what is no longer
+  // declared.
+  for (final MapEntry(key: name, value: sources) in declared.entries) {
+    final packageDir = fileSystem.directory(root.resolve('$name/'));
+    final wanted = <String>{};
+    for (final source in sources) {
+      final target = fileSystem.file(packageDir.uri.resolve(source.path));
+      wanted.add(fileSystem.path.normalize(target.path));
+      final bytes = await fileSystem.file(source.file).readAsBytes();
+      if (await target.exists() && _sameBytes(await target.readAsBytes(), bytes)) {
+        continue;
+      }
+      await target.parent.create(recursive: true);
+      await _writeAtomically(fileSystem, target, bytes);
+      changed.add(target.uri);
+    }
+    if (await packageDir.exists()) {
+      changed.addAll(await _deleteUnwanted(fileSystem, packageDir, wanted));
+    }
+  }
+  // Folders of packages that no longer have generated libraries.
+  final rootDir = fileSystem.directory(root);
+  if (await rootDir.exists()) {
+    await for (final entity in rootDir.list(followLinks: false)) {
+      if (entity is! Directory) continue;
+      final name = entity.basename;
+      if (sortedIndex.containsKey(name)) continue;
+      if (eligible.contains(name) && !declared.containsKey(name)) continue;
+      await for (final file in entity.list(recursive: true)) {
+        if (file is File) changed.add(file.uri);
+      }
+      await entity.delete(recursive: true);
+    }
+  }
+
+  final indexText =
+      '${_jsonEncoder.convert({'version': 1, 'packages': sortedIndex})}\n';
+  final indexFile = fileSystem.file(indexUri);
+  if (sortedIndex.isEmpty && oldIndex.isEmpty && !await indexFile.exists()) {
+    // Nothing generated, nothing ever was: leave no trace.
+  } else if (!await indexFile.exists() ||
+      await indexFile.readAsString() != indexText) {
+    await indexFile.parent.create(recursive: true);
+    await _writeAtomically(fileSystem, indexFile, utf8.encode(indexText));
+  }
+
+  final packageConfigChanged = await _updatePackageConfig(
+    fileSystem,
+    layout.packageConfigUri,
+    sortedIndex,
+  );
+  return (
+    changed: changed,
+    packageConfigChanged: packageConfigChanged,
+    index: sortedIndex,
+  );
+}
+
+/// Writes `hooks_runner/package_config_for_hooks.json`: the package config
+/// without its `rayaGenerated` entries, rewritten only when that changes.
+/// Hook compilation depends on this file instead of package_config.json, so
+/// a sources pass that changes the set of generated libraries (and so
+/// rewrites package_config.json) doesn't recompile and re-run every hook,
+/// while any other change to the package config (a `pub get`) still does.
+Future<Uri> writePackageConfigForHooks(
+  FileSystem fileSystem,
+  PackageLayout layout,
+) async {
+  final target = fileSystem.file(
+    layout.dartToolHooksRunner.resolve('package_config_for_hooks.json'),
+  );
+  final text = await fileSystem.file(layout.packageConfigUri).readAsString();
+  Object? json;
+  try {
+    json = jsonDecode(text);
+  } on FormatException {
+    json = null;
+  }
+  var stripped = text;
+  if (json is Map<String, Object?> && json['packages'] is List<Object?>) {
+    for (final entry
+        in (json['packages'] as List<Object?>).whereType<Map<String, Object?>>()) {
+      entry.remove('rayaGenerated');
+    }
+    stripped = '${_jsonEncoder.convert(json)}\n';
+  }
+  if (!await target.exists() || await target.readAsString() != stripped) {
+    await target.parent.create(recursive: true);
+    await _writeAtomically(fileSystem, target, utf8.encode(stripped));
+  }
+  return target.uri;
+}
+
+/// The index at [indexUri], by package; empty if there is none or it is
+/// malformed (the pass rewrites it).
+Future<Map<String, List<String>>> readRayaGeneratedIndexFile(
+  FileSystem fileSystem,
+  Uri indexUri,
+) async {
+  final file = fileSystem.file(indexUri);
+  if (!await file.exists()) return {};
+  try {
+    final json = jsonDecode(await file.readAsString());
+    if (json is! Map<String, Object?> || json['version'] != 1) return {};
+    final packages = json['packages'];
+    if (packages is! Map<String, Object?>) return {};
+    return {
+      for (final MapEntry(key: name, value: paths) in packages.entries)
+        if (paths is List<Object?>) name: [...paths.whereType<String>()],
+    };
+  } on FormatException {
+    return {};
+  }
+}
+
+/// Sets each package's `rayaGenerated` entry in the package config at
+/// [packageConfigUri] from [index], the way pub writes it. Rewrites the file
+/// (same formatting as pub) only if an entry changed; returns whether it did.
+Future<bool> _updatePackageConfig(
+  FileSystem fileSystem,
+  Uri packageConfigUri,
+  Map<String, List<String>> index,
+) async {
+  final file = fileSystem.file(packageConfigUri);
+  final json = jsonDecode(await file.readAsString());
+  if (json is! Map<String, Object?>) return false;
+  final packages = json['packages'];
+  if (packages is! List<Object?>) return false;
+  var changed = false;
+  for (final entry in packages.whereType<Map<String, Object?>>()) {
+    final name = entry['name'];
+    if (name is! String) continue;
+    final files = index[name];
+    final current = entry['rayaGenerated'];
+    if (files == null) {
+      if (entry.containsKey('rayaGenerated')) {
+        entry.remove('rayaGenerated');
+        changed = true;
+      }
+      continue;
+    }
+    final wanted = {
+      'rootUri': '$rayaGeneratedDirName/$name/',
+      'files': files,
+    };
+    if (jsonEncode(current) != jsonEncode(wanted)) {
+      entry['rayaGenerated'] = wanted;
+      changed = true;
+    }
+  }
+  if (changed) {
+    await _writeAtomically(
+      fileSystem,
+      file,
+      utf8.encode('${_jsonEncoder.convert(json)}\n'),
+    );
+  }
+  return changed;
+}
+
+/// Deletes the files under [dir] whose paths are not in [wanted], and the
+/// folders left empty. Returns the deleted files.
+Future<List<Uri>> _deleteUnwanted(
+  FileSystem fileSystem,
+  Directory dir,
+  Set<String> wanted,
+) async {
+  final deleted = <Uri>[];
+  final dirs = <Directory>[];
+  await for (final entity in dir.list(recursive: true, followLinks: false)) {
+    if (entity is Directory) {
+      dirs.add(entity);
+    } else if (!wanted.contains(fileSystem.path.normalize(entity.path))) {
+      deleted.add(entity.uri);
+      await entity.delete();
+    }
+  }
+  // Deepest first.
+  dirs.sort((a, b) => b.path.length.compareTo(a.path.length));
+  for (final d in dirs) {
+    if (await d.list().isEmpty) await d.delete();
+  }
+  return deleted;
+}
+
+/// Writes [bytes] to a temporary file next to [target] and renames it over
+/// [target], so readers (the analysis server, a compiler) never see half a
+/// file.
+Future<void> _writeAtomically(
+  FileSystem fileSystem,
+  File target,
+  List<int> bytes,
+) async {
+  final temp = fileSystem.file('${target.path}.raya_tmp');
+  await temp.writeAsBytes(bytes, flush: true);
+  await temp.rename(target.path);
+}
+
+bool _sameBytes(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}

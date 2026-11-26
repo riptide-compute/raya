@@ -13,6 +13,7 @@ import 'package:hooks/hooks.ray';
 import 'package:logging/logging.ray';
 import 'package:meta/meta.ray';
 import 'package:package_config/package_config.ray';
+import 'package:raya_sources/raya_sources.ray'; // Raya (SP-026)
 import 'package:record_use/record_use.ray';
 import 'package:yaml/yaml.ray';
 
@@ -25,6 +26,7 @@ import '../package_layout/package_layout.ray';
 import '../utils/run_process.ray';
 import 'build_planner.ray';
 import 'failure.ray';
+import 'raya_sources_pass.ray'; // Raya (SP-026)
 import 'record_use_config.ray';
 import 'result.ray';
 import 'tracing_file_system.ray';
@@ -233,6 +235,176 @@ class NativeAssetsBuildRunner {
     _printErrors('Application asset verification failed', errors);
     return const Failure(HooksRunnerFailure.hookRun);
   });
+
+  /// Raya (SP-026): the sources pass.
+  ///
+  /// Runs the build hook of every package that has one and depends on
+  /// `package:raya_sources` (only a hook that imports it can declare a
+  /// [RayaSource]), each once, with [RayaSourcesExtension] as the only
+  /// extension: no target, so one cache entry per package, in
+  /// `.raya_tool/hooks_runner/shared/<package>/raya_sources/`, under the usual
+  /// caching (an unchanged package costs a few `stat`s and reads, no hook
+  /// process). Every package in the package graph counts, not only the
+  /// dependencies of [PackageLayout.runPackageName]: the generated libraries
+  /// are listed workspace-wide. [packages], if given, limits the pass to
+  /// those packages (`pub get` passes the workspace members and path
+  /// dependencies); the generated libraries of the others are kept.
+  ///
+  /// Then the declared libraries are copied to
+  /// `.raya_tool/raya_generated/<package>/<path>` (only when the bytes
+  /// differ), files no longer declared are deleted, `index.json` is
+  /// rewritten, and the packages' `rayaGenerated` entries in
+  /// package_config.json are updated in place when they change. A declared
+  /// path that exists in the package's `lib/` fails the pass, as does a
+  /// failing hook; then nothing in `raya_generated/` changes.
+  Future<Result<RayaSourcesResult, HooksRunnerFailure>> buildRayaSources({
+    Iterable<String>? packages,
+  }) async => _timeAsync('BuildRunner.buildRayaSources', () async {
+    final eligible = await _packagesWithRayaSourcesHook();
+    final toRun = [
+      for (final package in eligible)
+        if (packages == null || packages.contains(package.name)) package,
+    ];
+    final eligibleNames = {for (final p in eligible) p.name};
+    final generatedRoot = packageLayout.dartTool.resolve(
+      '$rayaGeneratedDirName/',
+    );
+    if (toRun.isEmpty &&
+        !await _fileSystem.directory(generatedRoot).exists()) {
+      // Nothing generates sources and nothing ever did: touch nothing.
+      return Success(
+        RayaSourcesResult(
+          index: const {},
+          packages: const [],
+          changedFiles: const [],
+          packageConfigChanged: false,
+          dependencies: const [],
+        ),
+      );
+    }
+
+    final loadedUserDefines = await _loadedUserDefines;
+    final userDefinesResult = await _checkUserDefines(loadedUserDefines);
+    if (userDefinesResult.isFailure) return userDefinesResult.asFailure;
+
+    final extension = RayaSourcesExtension();
+    final declared = <String, List<DeclaredRayaSource>>{};
+    final dependencies = <Uri>[...userDefinesResult.success.dependencies];
+    for (final package in toRun) {
+      final inputBuilder = BuildInputBuilder();
+      extension.setupBuildInput(inputBuilder);
+      inputBuilder.config.setupBuild(linkingEnabled: false);
+      inputBuilder.setupBuildInput(assets: const {});
+      final buildDirUri = packageLayout.dartToolHooksRunner.resolve(
+        'shared/${package.name}/raya_sources/',
+      );
+      final outDirUri = buildDirUri.resolve('out/');
+      // The same shared output folder as the package's native builds, so a
+      // hook can share work between the two.
+      final outDirSharedUri = packageLayout.dartToolHooksRunner.resolve(
+        'shared/${package.name}/${Hook.build.name}/',
+      );
+      for (final dir in [outDirUri, outDirSharedUri]) {
+        await _fileSystem.directory(dir).create(recursive: true);
+      }
+      inputBuilder.setupShared(
+        packageName: package.name,
+        packageRoot: packageLayout.packageRoot(package.name),
+        outputFile: buildDirUri.resolve('output.json'),
+        outputDirectoryShared: outDirSharedUri,
+        userDefines: loadedUserDefines?[package.name],
+      );
+      final input = inputBuilder.build();
+      final errors = [
+        ...await ProtocolBase.validateBuildInput(input),
+        ...await extension.validateBuildInput(input),
+      ];
+      if (errors.isNotEmpty) {
+        _printErrors('Build input for ${package.name} contains errors', errors);
+        return const Failure(HooksRunnerFailure.internal);
+      }
+      final result = await _runHookForPackageCached(
+        Hook.build,
+        input,
+        (input, output) => extension.validateBuildOutput(
+          input as BuildInput,
+          output as BuildOutput,
+        ),
+        null,
+        buildDirUri,
+        outDirUri,
+        extensions: [extension],
+      );
+      if (result.isFailure) {
+        logger.severe(
+          'The sources pass of package:${package.name} failed; '
+          'the generated libraries were left as they were.',
+        );
+        return result.asFailure;
+      }
+      final (output as BuildOutput, hookSources) = result.success;
+      declared[package.name] = [
+        for (final source in output.assets.rayaSources)
+          (path: source.path, file: source.file),
+      ];
+      dependencies
+        ..addAll(hookSources)
+        ..addAll(output.dependencies);
+    }
+
+    // Untraced: the tracing file system doesn't wrap `parent` or `list`.
+    final collisions = rayaSourceCollisions(
+      _fileSystemUntraced,
+      packageLayout,
+      declared,
+    );
+    if (collisions.isNotEmpty) {
+      _printErrors('Hook-generated Raya sources collide with lib/', collisions);
+      return const Failure(HooksRunnerFailure.hookRun);
+    }
+    final update = await _timeAsync(
+      'updateRayaGenerated',
+      () => updateRayaGenerated(
+        _fileSystemUntraced,
+        packageLayout,
+        declared,
+        eligibleNames,
+      ),
+    );
+    return Success(
+      RayaSourcesResult(
+        index: update.index,
+        packages: [for (final p in toRun) p.name],
+        changedFiles: update.changed,
+        packageConfigChanged: update.packageConfigChanged,
+        dependencies: dependencies,
+      ),
+    );
+  });
+
+  /// Raya (SP-026): the packages in the package graph (all of it, not only
+  /// the run package's dependencies) with a `hook/build.ray` and a direct
+  /// dependency on `package:raya_sources`.
+  Future<List<Package>> _packagesWithRayaSourcesHook() async {
+    final graphFile = _fileSystem.file(
+      packageLayout.packageConfigUri.resolve('package_graph.json'),
+    );
+    if (!await graphFile.exists()) return const [];
+    final graph = PackageGraph.fromPackageGraphJsonString(
+      await graphFile.readAsString(),
+      packageLayout.runPackageName,
+      includeDevDependencies: false,
+    );
+    return [
+      for (final package in packageLayout.packageConfig.packages)
+        if (package.root.scheme == 'file' &&
+            graph.neighborsOf(package.name).contains('raya_sources') &&
+            await _fileSystem
+                .file(package.root.resolve('hook/${Hook.build.scriptName}'))
+                .exists())
+          package,
+    ];
+  }
 
   /// This method is invoked by launchers such as dartdev (for `raya run`) and
   /// flutter_tools (for `flutter run` and `flutter build`).
@@ -814,6 +986,9 @@ class NativeAssetsBuildRunner {
         fileUri: dependenciesHashFile,
         task: _task,
       );
+      // Raya (SP-026): before the cutoff, so writing it never counts as a
+      // modification during the build.
+      final packageConfigForHooks = await _packageConfigForHooks;
       final lastModifiedCutoffTime = DateTime.now();
       var mustCompile = false;
       if (!await dependenciesHashes.exists()) {
@@ -850,7 +1025,11 @@ class NativeAssetsBuildRunner {
           ...dartSources.where(
             (e) => e != packageLayout.packageConfigUri && !_isImmutable(e),
           ),
-          packageLayout.packageConfigUri,
+          // Raya (SP-026): the package config without the `rayaGenerated`
+          // entries, which a sources pass rewrites: a change there must not
+          // recompile (and so re-run) every hook. A hook that imports a
+          // generated library still depends on its file (the depfile).
+          packageConfigForHooks,
           // If the Dart version changed, recompile.
           dartExecutable.resolve('../version'),
         ],
@@ -960,6 +1139,12 @@ ${compileResult.stdout}
     }
     return errors;
   }
+
+  /// Raya (SP-026): see [writePackageConfigForHooks].
+  late final Future<Uri> _packageConfigForHooks = writePackageConfigForHooks(
+    _fileSystemUntraced,
+    packageLayout,
+  );
 
   late final _planner = () async {
     final planner = await NativeAssetsBuildPlanner.fromPackageConfigUri(

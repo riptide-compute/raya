@@ -1,0 +1,417 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): the sources pass, end to end. A fixture workspace whose
+// package `gen_pkg` has a build hook that generates two Raya libraries from
+// two declared inputs; `plain_pkg` has a hook that doesn't depend on
+// package:raya_sources (and fails if it is ever run in the sources pass).
+// The workspace's package config points at this checkout's packages, so no
+// `pub get` (and no network) is needed.
+
+import 'raya:convert';
+import 'raya:io';
+import 'raya:isolate';
+
+import 'package:data_assets/data_assets.ray';
+import 'package:file/local.ray';
+import 'package:hooks_runner/hooks_runner.ray';
+import 'package:logging/logging.ray';
+import 'package:package_config/package_config.ray';
+import 'package:package_config/src/package_config.ray'
+    show checkRayaGeneratedPath;
+import 'package:raya_sources/raya_sources.ray';
+import 'package:test/test.ray';
+
+const _genHook = r'''
+import 'raya:io';
+
+import 'package:hooks/hooks.ray';
+import 'package:raya_sources/raya_sources.ray';
+
+void main(List<String> args) async {
+  await build(args, (input, output) async {
+    final root = input.packageRoot;
+    File.fromUri(root.resolve('../runs.log')).writeAsStringSync(
+      'gen_pkg sources=${input.config.buildRayaSources}\n',
+      mode: FileMode.append,
+    );
+    if (!input.config.buildRayaSources) return;
+    if (File.fromUri(root.resolve('gen/fail.txt')).existsSync()) {
+      throw StateError('gen_pkg: asked to fail');
+    }
+    output.dependencies.add(root.resolve('gen/'));
+    for (final name in ['a', 'b', 'c']) {
+      final spec = root.resolve('gen/$name.txt');
+      if (!File.fromUri(spec).existsSync()) continue;
+      final value = File.fromUri(spec).readAsStringSync().trim();
+      final out = input.outputDirectoryShared.resolve('$name.g.ray');
+      File.fromUri(out).writeAsStringSync("const $name = '$value';\n");
+      output.assets.rayaSources.add(
+        RayaSource(path: 'src/$name.g.ray', file: out),
+      );
+      output.dependencies.add(spec);
+    }
+  });
+}
+''';
+
+const _plainHook = r'''
+import 'raya:io';
+
+import 'package:hooks/hooks.ray';
+
+void main(List<String> args) async {
+  await build(args, (input, output) async {
+    File.fromUri(input.packageRoot.resolve('../runs.log')).writeAsStringSync(
+      'plain_pkg\n',
+      mode: FileMode.append,
+    );
+    if (input.config.buildAssetTypes.contains('raya_sources/source')) {
+      throw StateError('plain_pkg must not run in the sources pass');
+    }
+  });
+}
+''';
+
+void main() {
+  late Directory temp;
+  late Uri ws;
+  late Uri tool;
+  final logs = <String>[];
+  final logger = Logger.detached('raya_sources_test')
+    ..level = Level.ALL
+    ..onRecord.listen((r) => logs.add(r.message));
+
+  Future<Result<RayaSourcesResult, HooksRunnerFailure>> pass({
+    Iterable<String>? packages,
+  }) async {
+    logs.clear();
+    final layout = await PackageLayout.fromWorkingDirectory(
+      const LocalFileSystem(),
+      ws.resolve('gen_app/'),
+      'gen_app',
+      includeDevDependencies: false,
+    );
+    return NativeAssetsBuildRunner(
+      logger: logger,
+      dartExecutable: Uri.file(Platform.resolvedExecutable),
+      fileSystem: const LocalFileSystem(),
+      packageLayout: layout,
+    ).buildRayaSources(packages: packages);
+  }
+
+  File file(String path) => File.fromUri(ws.resolve(path));
+  File generated(String path) =>
+      File.fromUri(tool.resolve('raya_generated/gen_pkg/$path'));
+  DateTime mtime(File f) => f.statSync().modified;
+  List<String> runs() => file('runs.log').existsSync()
+      ? file('runs.log').readAsLinesSync()
+      : const [];
+  Map<String, Object?>? rayaGeneratedEntry(String name) {
+    final json =
+        jsonDecode(File.fromUri(tool.resolve('package_config.json'))
+                .readAsStringSync())
+            as Map<String, Object?>;
+    final entry = (json['packages'] as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .firstWhere((p) => p['name'] == name);
+    return entry['rayaGenerated'] as Map<String, Object?>?;
+  }
+
+  setUpAll(() async {
+    temp = await Directory.systemTemp.createTemp('raya_sources_pass');
+    ws = Directory(await temp.resolveSymbolicLinks()).uri;
+    tool = ws.resolve('.raya_tool/');
+    for (final (path, contents) in [
+      ('gen_pkg/hook/build.ray', _genHook),
+      ('gen_pkg/gen/a.txt', 'alpha'),
+      ('gen_pkg/gen/b.txt', 'beta'),
+      ('gen_pkg/lib/gen_pkg.ray', "export 'src/a.g.ray';\n"),
+      ('plain_pkg/hook/build.ray', _plainHook),
+      ('gen_app/lib/gen_app.ray', ''),
+    ]) {
+      file(path)
+        ..createSync(recursive: true)
+        ..writeAsStringSync(contents);
+    }
+    // This checkout's packages (absolute roots) plus the fixture's.
+    final checkoutConfigUri = (await Isolate.packageConfig)!;
+    final checkout =
+        jsonDecode(File.fromUri(checkoutConfigUri).readAsStringSync())
+            as Map<String, Object?>;
+    final packages = [
+      for (final p in (checkout['packages'] as List<Object?>)
+          .cast<Map<String, Object?>>())
+        if (!{'gen_pkg', 'plain_pkg', 'gen_app'}.contains(p['name']))
+          {
+            ...p,
+            'rootUri': checkoutConfigUri
+                .resolve(p['rootUri'] as String)
+                .toString(),
+          },
+      for (final name in ['gen_pkg', 'plain_pkg', 'gen_app'])
+        {
+          'name': name,
+          'rootUri': '../$name/',
+          'packageUri': 'lib/',
+          'languageVersion': '3.10',
+        },
+    ];
+    File.fromUri(tool.resolve('package_config.json'))
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+        '${const JsonEncoder.withIndent('  ').convert({'configVersion': 2, 'packages': packages})}\n',
+      );
+    File.fromUri(tool.resolve('package_graph.json')).writeAsStringSync(
+      jsonEncode({
+        'roots': ['gen_app'],
+        'packages': [
+          {
+            'name': 'gen_app',
+            'dependencies': ['gen_pkg', 'plain_pkg'],
+          },
+          {
+            'name': 'gen_pkg',
+            'dependencies': ['hooks', 'raya_sources'],
+          },
+          {
+            'name': 'plain_pkg',
+            'dependencies': ['hooks'],
+          },
+          {'name': 'hooks', 'dependencies': <String>[]},
+          {'name': 'raya_sources', 'dependencies': <String>[]},
+        ],
+        'configVersion': 1,
+      }),
+    );
+  });
+
+  tearDownAll(() => temp.delete(recursive: true));
+
+  test('the validator and package_config agree on generated paths', () {
+    for (final path in [
+      'x.ray',
+      'src/gpu/shader_bindings.g.ray',
+      '',
+      '/x.ray',
+      r'a\b.ray',
+      'a/../b.ray',
+      './a.ray',
+      'a//b.ray',
+      'a.dart',
+      'a:b.ray',
+      'a.ray#x',
+      'a.ray?x',
+    ]) {
+      expect(
+        checkRayaSourcePath(path) == null,
+        checkRayaGeneratedPath(path) == null,
+        reason: path,
+      );
+    }
+  });
+
+  test('the first pass generates, indexes and maps the libraries', () async {
+    final result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    final success = result.success;
+    // Only gen_pkg's hook ran, once, in the sources pass.
+    expect(runs(), ['gen_pkg sources=true']);
+    expect(success.packages, ['gen_pkg']);
+    expect(generated('src/a.g.ray').readAsStringSync(), "const a = 'alpha';\n");
+    expect(generated('src/b.g.ray').readAsStringSync(), "const b = 'beta';\n");
+    expect(success.changedFiles.toSet(), {
+      generated('src/a.g.ray').uri,
+      generated('src/b.g.ray').uri,
+    });
+    expect(
+      File.fromUri(tool.resolve('raya_generated/index.json')).readAsStringSync(),
+      '{\n'
+      '  "version": 1,\n'
+      '  "packages": {\n'
+      '    "gen_pkg": [\n'
+      '      "src/a.g.ray",\n'
+      '      "src/b.g.ray"\n'
+      '    ]\n'
+      '  }\n'
+      '}\n',
+    );
+    expect(success.index, {
+      'gen_pkg': ['src/a.g.ray', 'src/b.g.ray'],
+    });
+    expect(success.packageConfigChanged, isTrue);
+    expect(rayaGeneratedEntry('gen_pkg'), {
+      'rootUri': 'raya_generated/gen_pkg/',
+      'files': ['src/a.g.ray', 'src/b.g.ray'],
+    });
+    expect(rayaGeneratedEntry('plain_pkg'), isNull);
+    // package:package_config (C1) resolves the generated library there.
+    final config = await loadPackageConfigUri(
+      tool.resolve('package_config.json'),
+    );
+    expect(
+      config.resolve(Uri.parse('package:gen_pkg/src/a.g.ray')),
+      generated('src/a.g.ray').uri,
+    );
+    expect(
+      config.resolve(Uri.parse('package:gen_pkg/gen_pkg.ray')),
+      ws.resolve('gen_pkg/lib/gen_pkg.ray'),
+    );
+    expect(success.dependencies, contains(ws.resolve('gen_pkg/gen/a.txt')));
+  });
+
+  test('an unchanged pass runs no hook and writes nothing', () async {
+    final before = {
+      for (final f in [
+        generated('src/a.g.ray'),
+        generated('src/b.g.ray'),
+        File.fromUri(tool.resolve('raya_generated/index.json')),
+        File.fromUri(tool.resolve('package_config.json')),
+      ])
+        f.path: mtime(f),
+    };
+    // Make sure a rewrite would show in the mtime.
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    final result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs(), ['gen_pkg sources=true'], reason: 'no hook process');
+    expect(logs, contains(startsWith('Skipping build for gen_pkg')));
+    expect(result.success.changedFiles, isEmpty);
+    expect(result.success.packageConfigChanged, isFalse);
+    for (final MapEntry(key: path, value: modified) in before.entries) {
+      expect(mtime(File(path)), modified, reason: path);
+    }
+  });
+
+  test('a changed dependency re-runs the hook and rewrites only its '
+      'library', () async {
+    final bBefore = mtime(generated('src/b.g.ray'));
+    final configBefore = mtime(File.fromUri(tool.resolve('package_config.json')));
+    final indexBefore = mtime(
+      File.fromUri(tool.resolve('raya_generated/index.json')),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    file('gen_pkg/gen/a.txt').writeAsStringSync('ALPHA');
+    final result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs(), ['gen_pkg sources=true', 'gen_pkg sources=true']);
+    expect(generated('src/a.g.ray').readAsStringSync(), "const a = 'ALPHA';\n");
+    expect(result.success.changedFiles, [generated('src/a.g.ray').uri]);
+    expect(mtime(generated('src/b.g.ray')), bBefore);
+    expect(result.success.packageConfigChanged, isFalse);
+    expect(
+      mtime(File.fromUri(tool.resolve('package_config.json'))),
+      configBefore,
+    );
+    expect(
+      mtime(File.fromUri(tool.resolve('raya_generated/index.json'))),
+      indexBefore,
+    );
+  });
+
+  test('a new and a dropped library update the index and the config; the '
+      'pass after that runs no hook', () async {
+    file('gen_pkg/gen/c.txt').writeAsStringSync('gamma');
+    var result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(generated('src/c.g.ray').readAsStringSync(), "const c = 'gamma';\n");
+    expect(result.success.packageConfigChanged, isTrue);
+    expect(rayaGeneratedEntry('gen_pkg')!['files'], [
+      'src/a.g.ray',
+      'src/b.g.ray',
+      'src/c.g.ray',
+    ]);
+
+    file('gen_pkg/gen/c.txt').deleteSync();
+    result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(generated('src/c.g.ray').existsSync(), isFalse);
+    expect(result.success.changedFiles, [generated('src/c.g.ray').uri]);
+    expect(rayaGeneratedEntry('gen_pkg')!['files'], [
+      'src/a.g.ray',
+      'src/b.g.ray',
+    ]);
+    final runsSoFar = runs().length;
+
+    // The package config changed twice, but hooks are compiled against it
+    // without its rayaGenerated entries: no recompile, no re-run.
+    result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs().length, runsSoFar);
+    expect(result.success.changedFiles, isEmpty);
+  });
+
+  test('a declared path that exists in lib/ fails the pass', () async {
+    final collision = file('gen_pkg/lib/src/b.g.ray')
+      ..createSync(recursive: true)
+      ..writeAsStringSync("const b = 'committed';\n");
+    final bBefore = mtime(generated('src/b.g.ray'));
+    try {
+      final result = await pass();
+      expect(result.isFailure, isTrue);
+      expect(
+        logs,
+        contains(
+          '- package:gen_pkg: hook output src/b.g.ray collides with '
+          'lib/src/b.g.ray: delete the committed copy.',
+        ),
+      );
+      expect(generated('src/b.g.ray').readAsStringSync(), "const b = 'beta';\n");
+      expect(mtime(generated('src/b.g.ray')), bBefore);
+    } finally {
+      collision.deleteSync();
+    }
+  });
+
+  test('a failing hook fails the pass and keeps the last good libraries',
+      () async {
+    final marker = file('gen_pkg/gen/fail.txt')..writeAsStringSync('');
+    try {
+      final result = await pass();
+      expect(result.isFailure, isTrue);
+      expect(logs.join('\n'), contains('gen_pkg: asked to fail'));
+      expect(generated('src/a.g.ray').readAsStringSync(), "const a = 'ALPHA';\n");
+      expect(rayaGeneratedEntry('gen_pkg'), isNotNull);
+    } finally {
+      marker.deleteSync();
+    }
+    final result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+  });
+
+  test('a pass limited to other packages keeps gen_pkg\'s libraries',
+      () async {
+    final runsBefore = runs().length;
+    final result = await pass(packages: ['gen_app']);
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs().length, runsBefore);
+    expect(result.success.packages, isEmpty);
+    expect(result.success.index, {
+      'gen_pkg': ['src/a.g.ray', 'src/b.g.ray'],
+    });
+    expect(generated('src/a.g.ray').existsSync(), isTrue);
+    expect(rayaGeneratedEntry('gen_pkg'), isNotNull);
+  });
+
+  test('native builds see buildRayaSources == false', () async {
+    final runsBefore = runs().length;
+    final layout = await PackageLayout.fromWorkingDirectory(
+      const LocalFileSystem(),
+      ws.resolve('gen_app/'),
+      'gen_app',
+      includeDevDependencies: false,
+    );
+    final result = await NativeAssetsBuildRunner(
+      logger: logger,
+      dartExecutable: Uri.file(Platform.resolvedExecutable),
+      fileSystem: const LocalFileSystem(),
+      packageLayout: layout,
+    ).build(extensions: [DataAssetsExtension()], linkingEnabled: false);
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs().sublist(runsBefore).toSet(), {
+      'gen_pkg sources=false',
+      'plain_pkg',
+    });
+    expect(result.success.encodedAssets, isEmpty);
+  });
+}
