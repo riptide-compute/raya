@@ -22,6 +22,7 @@ dependencies:
   meta: ^1.16.0
   package_config: ^2.1.0
   pub_semver: ^2.2.0
+  raya_sources: any # Raya (SP-026): the sources pass.
   record_use: ^0.6.0
   yaml: ^3.1.3
 

@@ -9,6 +9,8 @@ export 'src/build_runner/build_runner.ray'
         NativeAssetsBuildRunner,
         UserDefines;
 export 'src/build_runner/failure.ray' show HooksRunnerFailure;
+export 'src/build_runner/raya_sources_pass.ray' // Raya (SP-026)
+    show RayaSourcesResult, rayaGeneratedDirName;
 export 'src/build_runner/record_use_config.ray' show RecordUseConfig;
 export 'src/build_runner/result.ray' show Failure, Result, Success;
 export 'src/model/build_result.ray' show BuildResult;
