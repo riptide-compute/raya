@@ -1,0 +1,139 @@
+40 columns                              |
+(experiment raya-const-functions)
+### Raya (SP-022): the `const` modifier on const functions and getters.
+>>> Top-level function, expression body.
+const   int   sq  (  int   x  )  =>  x  *  x  ;
+<<< 3.13
+const int sq(int x) => x * x;
+>>> Top-level function, block body.
+const  int  f  (  int  x  )  {  return  x  ;  }
+<<< 3.13
+const int f(int x) {
+  return x;
+}
+>>> Top-level function without a return type.
+const   f  (  )  =>  1  ;
+<<< 3.13
+const f() => 1;
+>>> Top-level getter.
+const   List  <  int  >   get   k  =>  [  1  ,  2  ]  ;
+<<< 3.13
+const List<int> get k => [1, 2];
+>>> Top-level getter without a return type.
+const   get   k  =>  1  ;
+<<< 3.13
+const get k => 1;
+>>> Generic top-level function.
+const  T  first  <  T  >  (  List  <  T  >  xs  )  =>  xs  [  0  ]  ;
+<<< 3.13
+const T first<T>(List<T> xs) => xs[0];
+>>> Static method and getter.
+class C  {  static   const   int   g  (  )  =>  1  ;
+static  const  int  get  h  =>  2  ;  }
+<<< 3.13
+class C {
+  static const int g() => 1;
+  static const int get h => 2;
+}
+>>> Static members of a mixin, an enum, an extension and an extension type.
+mixin M { static const int f() => 1; }
+enum E { a; static const int f() => 1; }
+extension X on int { static const int f() => 1; }
+extension type T(int i) { static const int f() => 1; }
+<<< 3.13
+mixin M {
+  static const int f() => 1;
+}
+
+enum E {
+  a;
+
+  static const int f() => 1;
+}
+
+extension X on int {
+  static const int f() => 1;
+}
+
+extension type T(int i) {
+  static const int f() => 1;
+}
+>>> Local const functions in a const function.
+const  int  outer  (  )  {  const  int  inner  (  int  y  )  =>  y  ;
+const  int  twice  (  int  y  )  {  return  inner  (  y  )  *  2  ;  }
+return  twice  (  2  )  ;  }
+<<< 3.13
+const int outer() {
+  const int inner(int y) => y;
+  const int twice(int y) {
+    return inner(y) * 2;
+  }
+
+  return twice(2);
+}
+>>> Const local function in a nested non-const local function.
+const int outer() { int mid() { const int deep() => 1; return deep(); } return mid(); }
+<<< 3.13
+const int outer() {
+  int mid() {
+    const int deep() => 1;
+    return deep();
+  }
+
+  return mid();
+}
+>>> Split between the return type and the name.
+const VeryLongTypeAnnotationName veryLongName() => 1;
+<<< 3.13
+const VeryLongTypeAnnotationName
+veryLongName() => 1;
+>>> Split a static method between the return type and the name.
+class C { static const VeryLongTypeName veryLongMethodName() => 1; }
+<<< 3.13
+class C {
+  static const VeryLongTypeName
+  veryLongMethodName() => 1;
+}
+>>> Split the parameters.
+const int f(int firstParameter, int secondParameter) => 1;
+<<< 3.13
+const int f(
+  int firstParameter,
+  int secondParameter,
+) => 1;
+>>> Split the expression body.
+const int f(int x) => someLongFunction(x) + another(x);
+<<< 3.13
+const int f(int x) =>
+    someLongFunction(x) + another(x);
+>>> Metadata and a doc comment.
+/// Docs.
+@pragma('x')   const   int   f  (  )  =>  1  ;
+<<< 3.13
+/// Docs.
+@pragma('x')
+const int f() => 1;
+>>> Comment after `const` splits after the return type, like `external`.
+const // c
+int f() => 1;
+<<< 3.13
+const // c
+int
+f() => 1;
+>>> Blank lines between const functions are kept like other declarations.
+const int a() => 1;
+const int b() => 2;
+
+
+const int c() => 3;
+<<< 3.13
+const int a() => 1;
+const int b() => 2;
+
+const int c() => 3;
+>>> A const variable next to a const function.
+const int x = 1;
+const int f() => x;
+<<< 3.13
+const int x = 1;
+const int f() => x;

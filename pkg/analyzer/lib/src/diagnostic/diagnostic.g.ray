@@ -14283,6 +14283,105 @@ privateSetter = DiagnosticWithArguments(
   expectedTypes: [ExpectedType.string],
 );
 
+/// No parameters.
+const DiagnosticWithoutArguments rayaConstFunctionAsync =
+    DiagnosticWithoutArgumentsImpl(
+      name: 'raya_const_function_async',
+      problemMessage:
+          "A const function can't contain asynchronous code or generators.",
+      correctionMessage:
+          "Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.",
+      type: DiagnosticType.COMPILE_TIME_ERROR,
+      uniqueName: 'raya_const_function_async',
+      expectedTypes: [],
+    );
+
+/// Parameters:
+/// String name: the name of the member
+const DiagnosticWithArguments<
+  LocatableDiagnostic Function({required String name})
+>
+rayaConstFunctionCallNotAllowed = DiagnosticWithArguments(
+  name: 'raya_const_function_call_not_allowed',
+  problemMessage: "A const function can't call '{0}'.",
+  correctionMessage:
+      "A const function can call const functions, const constructors, local "
+      "functions, closures, and the core members allowed in constants.",
+  type: DiagnosticType.COMPILE_TIME_ERROR,
+  uniqueName: 'raya_const_function_call_not_allowed',
+  withArguments: _withArgumentsRayaConstFunctionCallNotAllowed,
+  expectedTypes: [ExpectedType.string],
+);
+
+/// No parameters.
+const DiagnosticWithoutArguments rayaConstFunctionDynamicCall =
+    DiagnosticWithoutArgumentsImpl(
+      name: 'raya_const_function_dynamic_call',
+      problemMessage: "A const function can't make a dynamic call.",
+      correctionMessage: "Try giving the receiver a static type.",
+      type: DiagnosticType.COMPILE_TIME_ERROR,
+      uniqueName: 'raya_const_function_dynamic_call',
+      expectedTypes: [],
+    );
+
+/// No parameters.
+const DiagnosticWithoutArguments rayaConstFunctionLateVariable =
+    DiagnosticWithoutArgumentsImpl(
+      name: 'raya_const_function_late_variable',
+      problemMessage: "A const function can't declare a late variable.",
+      correctionMessage:
+          "Try removing 'late' and initializing the variable where it's "
+          "declared.",
+      type: DiagnosticType.COMPILE_TIME_ERROR,
+      uniqueName: 'raya_const_function_late_variable',
+      expectedTypes: [],
+    );
+
+/// No parameters.
+const DiagnosticWithoutArguments rayaConstFunctionLocalNotInConst =
+    DiagnosticWithoutArgumentsImpl(
+      name: 'raya_const_function_local_not_in_const',
+      problemMessage:
+          "Only a local function inside a const function can be 'const'.",
+      correctionMessage:
+          "Try making the enclosing function const, or removing 'const'.",
+      type: DiagnosticType.COMPILE_TIME_ERROR,
+      uniqueName: 'raya_const_function_local_not_in_const',
+      expectedTypes: [],
+    );
+
+/// Parameters:
+/// String name: the name of the function
+const DiagnosticWithArguments<
+  LocatableDiagnostic Function({required String name})
+>
+rayaConstFunctionNonConstCall = DiagnosticWithArguments(
+  name: 'raya_const_function_non_const_call',
+  problemMessage:
+      "A const function can only call const functions, but '{0}' isn't const.",
+  correctionMessage: "Try making '{0}' const.",
+  type: DiagnosticType.COMPILE_TIME_ERROR,
+  uniqueName: 'raya_const_function_non_const_call',
+  withArguments: _withArgumentsRayaConstFunctionNonConstCall,
+  expectedTypes: [ExpectedType.string],
+);
+
+/// Parameters:
+/// String name: the name of the variable
+const DiagnosticWithArguments<
+  LocatableDiagnostic Function({required String name})
+>
+rayaConstFunctionNonConstVariable = DiagnosticWithArguments(
+  name: 'raya_const_function_non_const_variable',
+  problemMessage: "A const function can't use the non-const variable '{0}'.",
+  correctionMessage:
+      "Try making '{0}' const, or passing its value as a parameter.",
+  type: DiagnosticType.COMPILE_TIME_ERROR,
+  uniqueName: 'raya_const_function_non_const_variable',
+  withArguments: _withArgumentsRayaConstFunctionNonConstVariable,
+  expectedTypes: [ExpectedType.string],
+);
+
 /// Parameters:
 /// String kind: What kind of function was declared const.
 const DiagnosticWithArguments<
@@ -14298,6 +14397,21 @@ rayaConstFunctionNotAllowed = DiagnosticWithArguments(
   type: DiagnosticType.SYNTACTIC_ERROR,
   uniqueName: 'raya_const_function_not_allowed',
   withArguments: _withArgumentsRayaConstFunctionNotAllowed,
+  expectedTypes: [ExpectedType.string],
+);
+
+/// Parameters:
+/// String name: the name of the member
+const DiagnosticWithArguments<
+  LocatableDiagnostic Function({required String name})
+>
+rayaConstFunctionRuntimeValue = DiagnosticWithArguments(
+  name: 'raya_const_function_runtime_value',
+  problemMessage:
+      "A const function can't use '{0}': its value isn't known at compile time.",
+  type: DiagnosticType.COMPILE_TIME_ERROR,
+  uniqueName: 'raya_const_function_runtime_value',
+  withArguments: _withArgumentsRayaConstFunctionRuntimeValue,
   expectedTypes: [ExpectedType.string],
 );
 
@@ -21631,10 +21745,36 @@ LocatableDiagnostic _withArgumentsPrivateSetter({required String name}) {
   return LocatableDiagnosticImpl(diag.privateSetter, [name]);
 }
 
+LocatableDiagnostic _withArgumentsRayaConstFunctionCallNotAllowed({
+  required String name,
+}) {
+  return LocatableDiagnosticImpl(diag.rayaConstFunctionCallNotAllowed, [name]);
+}
+
+LocatableDiagnostic _withArgumentsRayaConstFunctionNonConstCall({
+  required String name,
+}) {
+  return LocatableDiagnosticImpl(diag.rayaConstFunctionNonConstCall, [name]);
+}
+
+LocatableDiagnostic _withArgumentsRayaConstFunctionNonConstVariable({
+  required String name,
+}) {
+  return LocatableDiagnosticImpl(diag.rayaConstFunctionNonConstVariable, [
+    name,
+  ]);
+}
+
 LocatableDiagnostic _withArgumentsRayaConstFunctionNotAllowed({
   required String kind,
 }) {
   return LocatableDiagnosticImpl(diag.rayaConstFunctionNotAllowed, [kind]);
+}
+
+LocatableDiagnostic _withArgumentsRayaConstFunctionRuntimeValue({
+  required String name,
+}) {
+  return LocatableDiagnosticImpl(diag.rayaConstFunctionRuntimeValue, [name]);
 }
 
 LocatableDiagnostic _withArgumentsReadPotentiallyUnassignedFinal({

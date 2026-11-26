@@ -915,7 +915,8 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
   void visitFunctionDeclaration(FunctionDeclaration node) {
     writeFunction(
       metadata: node.metadata,
-      modifiers: [node.externalKeyword],
+      // Raya (SP-022): `const` on a const top-level or local function.
+      modifiers: [node.externalKeyword, node.constKeyword],
       returnType: node.returnType,
       propertyKeyword: node.propertyKeyword,
       name: node.name,
@@ -1429,7 +1430,12 @@ final class AstNodeVisitor extends ThrowingAstVisitor<void> with PieceFactory {
   void visitMethodDeclaration(MethodDeclaration node) {
     writeFunction(
       metadata: node.metadata,
-      modifiers: [node.externalKeyword, node.modifierKeyword],
+      // Raya (SP-022): `const` on a const static method or getter.
+      modifiers: [
+        node.externalKeyword,
+        node.modifierKeyword,
+        node.constKeyword,
+      ],
       returnType: node.returnType,
       propertyKeyword: node.operatorKeyword ?? node.propertyKeyword,
       name: node.name,

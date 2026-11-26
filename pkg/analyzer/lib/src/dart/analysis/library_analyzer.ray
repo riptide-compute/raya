@@ -41,6 +41,7 @@ import 'package:analyzer/src/error/language_version_override_verifier.ray';
 import 'package:analyzer/src/error/listener.ray';
 import 'package:analyzer/src/error/member_duplicate_definition_verifier.ray';
 import 'package:analyzer/src/error/override_verifier.ray';
+import 'package:analyzer/src/error/raya_const_functions.ray'; // Raya (SP-022)
 import 'package:analyzer/src/error/redeclare_verifier.ray';
 import 'package:analyzer/src/error/todo_finder.ray';
 import 'package:analyzer/src/error/unicode_text_verifier.ray';
@@ -509,6 +510,12 @@ class LibraryAnalyzer {
         strictCasts: _analysisOptions.strictCasts,
       ),
     );
+
+    // Raya (SP-022): const function bodies (D3) and const local functions.
+    // The CFE reports these as compile-time errors, and so does the analyzer.
+    if (rayaConstFunctionsEnabled(_libraryElement.featureSet)) {
+      unit.accept(RayaConstFunctionVerifier(diagnosticReporter));
+    }
   }
 
   void _computeWarnings(

@@ -1531,6 +1531,7 @@ final class SourceVisitor extends ThrowingAstVisitor {
       externalKeyword: node.externalKeyword,
       propertyKeyword: node.propertyKeyword,
       modifierKeyword: null,
+      constKeyword: node.constKeyword, // Raya (SP-022)
       operatorKeyword: null,
       name: node.name,
       returnType: node.returnType,
@@ -2049,6 +2050,7 @@ final class SourceVisitor extends ThrowingAstVisitor {
       externalKeyword: node.externalKeyword,
       propertyKeyword: node.propertyKeyword,
       modifierKeyword: node.modifierKeyword,
+      constKeyword: node.constKeyword, // Raya (SP-022)
       operatorKeyword: node.operatorKeyword,
       name: node.name,
       returnType: node.returnType,
@@ -3357,6 +3359,7 @@ final class SourceVisitor extends ThrowingAstVisitor {
     required Token? externalKeyword,
     required Token? propertyKeyword,
     required Token? modifierKeyword,
+    required Token? constKeyword, // Raya (SP-022)
     required Token? operatorKeyword,
     required Token name,
     required TypeAnnotation? returnType,
@@ -3372,6 +3375,7 @@ final class SourceVisitor extends ThrowingAstVisitor {
     builder.startSpan();
     modifier(externalKeyword);
     modifier(modifierKeyword);
+    modifier(constKeyword); // Raya (SP-022): `const` on a const function.
     visit(returnType, after: soloSplit);
     modifier(propertyKeyword);
     modifier(operatorKeyword);

@@ -15575,6 +15575,59 @@ CompileTimeErrorCode:
 
       If you aren't able to make the setter public, then find a different way to
       implement the code.
+  # Raya (SP-022): const functions (D2, D3). The same text as the front end's
+  # rayaConstFunction* messages in pkg/front_end/messages.yaml.
+  rayaConstFunctionAsync:
+    type: compileTimeError
+    parameters: none
+    problemMessage: "A const function can't contain asynchronous code or generators."
+    correctionMessage: "Try removing 'async', 'async*', 'sync*', 'await' or 'yield'."
+    hasPublishedDocs: false
+  rayaConstFunctionCallNotAllowed:
+    type: compileTimeError
+    parameters:
+      String name: the name of the member
+    problemMessage: "A const function can't call '#name'."
+    correctionMessage: "A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants."
+    hasPublishedDocs: false
+  rayaConstFunctionDynamicCall:
+    type: compileTimeError
+    parameters: none
+    problemMessage: "A const function can't make a dynamic call."
+    correctionMessage: "Try giving the receiver a static type."
+    hasPublishedDocs: false
+  rayaConstFunctionLateVariable:
+    type: compileTimeError
+    parameters: none
+    problemMessage: "A const function can't declare a late variable."
+    correctionMessage: "Try removing 'late' and initializing the variable where it's declared."
+    hasPublishedDocs: false
+  rayaConstFunctionLocalNotInConst:
+    type: compileTimeError
+    parameters: none
+    problemMessage: "Only a local function inside a const function can be 'const'."
+    correctionMessage: "Try making the enclosing function const, or removing 'const'."
+    hasPublishedDocs: false
+  rayaConstFunctionNonConstCall:
+    type: compileTimeError
+    parameters:
+      String name: the name of the function
+    problemMessage: "A const function can only call const functions, but '#name' isn't const."
+    correctionMessage: "Try making '#name' const."
+    hasPublishedDocs: false
+  rayaConstFunctionNonConstVariable:
+    type: compileTimeError
+    parameters:
+      String name: the name of the variable
+    problemMessage: "A const function can't use the non-const variable '#name'."
+    correctionMessage: "Try making '#name' const, or passing its value as a parameter."
+    hasPublishedDocs: false
+  rayaConstFunctionRuntimeValue:
+    type: compileTimeError
+    parameters:
+      String name: the name of the member
+    problemMessage: "A const function can't use '#name': its value isn't known at compile time."
+    hasPublishedDocs: false
   readPotentiallyUnassignedFinal:
     type: compileTimeError
     parameters:

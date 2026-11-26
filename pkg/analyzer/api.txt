@@ -1230,6 +1230,7 @@ package:analyzer/dart/ast/ast.ray:
     isPotentiallyMutatedInScope (method: bool Function(VariableElement))
   FunctionDeclaration (class extends Object implements CompilationUnitMember, abstract, final):
     augmentKeyword (getter: Token?)
+    constKeyword (getter: Token?)
     declaredFragment (getter: ExecutableFragment?)
     externalKeyword (getter: Token?)
     functionExpression (getter: FunctionExpression)
@@ -1413,6 +1414,7 @@ package:analyzer/dart/ast/ast.ray:
   MethodDeclaration (class extends Object implements ClassMember, abstract, final):
     augmentKeyword (getter: Token?)
     body (getter: FunctionBody)
+    constKeyword (getter: Token?)
     declaredFragment (getter: ExecutableFragment?)
     externalKeyword (getter: Token?)
     isAbstract (getter: bool, deprecated)

@@ -314,6 +314,7 @@ sealed class ExecutableItem<E extends ExecutableElementImpl>
         flags.isExternal == element.isExternal &&
         flags.isSimplyBounded == element.isSimplyBounded &&
         flags.isStatic == element.isStatic &&
+        flags.isRayaConst == element.isRayaConst && // Raya (SP-022)
         functionType.match(context, element.type) &&
         formalParameterDefaultValues.match(
           context,
@@ -1698,6 +1699,7 @@ enum _ExecutableItemFlag {
   isExternal,
   isSimplyBounded,
   isStatic,
+  isRayaConst, // Raya (SP-022)
 }
 
 enum _ExtensionTypeItemFlag {
@@ -1949,6 +1951,10 @@ extension type _ExecutableItemFlags._(int _bits) implements _ManifestItemFlags {
     if (element.isStatic) {
       bits |= _maskFor(_ExecutableItemFlag.isStatic);
     }
+    if (element.isRayaConst) {
+      // Raya (SP-022): whether a function is const is part of its API.
+      bits |= _maskFor(_ExecutableItemFlag.isRayaConst);
+    }
     return _ExecutableItemFlags._(bits);
   }
 
@@ -1982,6 +1988,10 @@ extension type _ExecutableItemFlags._(int _bits) implements _ManifestItemFlags {
 
   bool get isStatic {
     return _has(_ExecutableItemFlag.isStatic);
+  }
+
+  bool get isRayaConst {
+    return _has(_ExecutableItemFlag.isRayaConst); // Raya (SP-022)
   }
 
   void write(BinaryWriter writer) {
