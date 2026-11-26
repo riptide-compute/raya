@@ -2915,9 +2915,16 @@ class ConstantEvaluator
               exceptionText: value.value.toString(),
             );
           } else if (value is Constant) {
-            message = diag.constEvalUnhandledException.withArguments(
-              exception: value,
-            );
+            // Raya (SP-022), D5: a value too large to print is shown by the
+            // start of its text.
+            String? shown = _raya?.tooLargeText(value);
+            message = shown != null
+                ? diag.constEvalUnhandledCoreException.withArguments(
+                    exceptionText: shown,
+                  )
+                : diag.constEvalUnhandledException.withArguments(
+                    exception: value,
+                  );
           } else if (value is Error) {
             message = diag.constEvalUnhandledCoreException.withArguments(
               exceptionText: value.toString(),
