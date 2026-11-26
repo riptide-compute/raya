@@ -1479,6 +1479,30 @@ private_named_parameter_without_public_name:
   status: noFix
 private_setter:
   status: noFix
+# Raya (SP-022): const functions. C5 adds "Make 'f' const" (on
+# const_eval_method_invocation and raya_const_function_non_const_call) and
+# "Remove 'const'".
+raya_const_function_async:
+  status: noFix
+  notes: The fix is to rewrite the code without async or generators.
+raya_const_function_call_not_allowed:
+  status: noFix
+  notes: The member is outside the allowlist; the fix is to rewrite the code.
+raya_const_function_dynamic_call:
+  status: needsEvaluation
+raya_const_function_late_variable:
+  status: needsEvaluation
+raya_const_function_local_not_in_const:
+  status: needsEvaluation
+raya_const_function_non_const_call:
+  status: needsFix
+raya_const_function_non_const_variable:
+  status: needsEvaluation
+raya_const_function_not_allowed:
+  status: needsFix
+raya_const_function_runtime_value:
+  status: noFix
+  notes: The value isn't known at compile time; the fix is to rewrite the code.
 read_potentially_unassigned_final:
   status: noFix
 record_literal_one_positional_no_trailing_comma_by_type:

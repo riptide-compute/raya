@@ -35,3 +35,8 @@ Added by Raya (not from upstream; they live here next to the packages they exten
 
 - native/pkgs/raya_sources (SP-026, `RAYA_PATCHES.md`): the build hook protocol extension for hook-generated
   Raya libraries, used by `hooks_runner`'s sources pass and by hooks that generate Raya code.
+
+dart_style is Raya's private formatter fork (the one fork shared by Raya language features, design D10 of
+monorepo `docs/engine/const-functions.md`). Its Raya patches are marked `// Raya (SP-NNN)` and listed in
+`RAYA_PATCHES.md`: SP-022 prints the `const` modifier of const functions and getters (tall and short style).
+Code meant for stock Dart doesn't use these features, so stock dart_style never sees them (D11).

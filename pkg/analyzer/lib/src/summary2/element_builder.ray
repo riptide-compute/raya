@@ -1803,6 +1803,7 @@ class FragmentBuilder extends ThrowingAstVisitor<void> {
     executableFragment.isAsynchronous = body.isAsynchronous;
     executableFragment.isExternal = node.externalKeyword != null;
     executableFragment.isGenerator = body.isGenerator;
+    executableFragment.isRayaConst = node.constKeyword != null; // Raya (SP-022)
     executableFragment.isComplete = node.isComplete;
     executableFragment.metadata = _buildMetadata(node.metadata);
 
@@ -1945,6 +1946,7 @@ class FragmentBuilder extends ThrowingAstVisitor<void> {
     executableFragment.isExternal =
         node.externalKeyword != null || node.body is NativeFunctionBody;
     executableFragment.isGenerator = node.body.isGenerator;
+    executableFragment.isRayaConst = node.constKeyword != null; // Raya (SP-022)
     executableFragment.isComplete = node.isComplete;
     executableFragment.metadata = _buildMetadata(node.metadata);
 

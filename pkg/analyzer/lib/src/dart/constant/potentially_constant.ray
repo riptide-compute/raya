@@ -9,6 +9,7 @@ import 'package:analyzer/dart/element/element.ray';
 import 'package:analyzer/dart/element/type.ray';
 import 'package:analyzer/src/dart/ast/extensions.ray';
 import 'package:analyzer/src/dart/element/type.ray';
+import 'package:analyzer/src/error/raya_const_functions.ray'; // Raya (SP-022)
 
 /// Some [ConstructorElement]s can be temporary marked as "const" to check
 /// if doing this is valid.
@@ -79,6 +80,17 @@ class _Collector {
     if (node is DotShorthandConstructorInvocation) {
       if (!node.isConst) {
         nodes.add(node);
+      }
+      return;
+    }
+
+    // Raya (SP-022): `.f()` calling a const static method is potentially
+    // constant when its arguments are.
+    if (node is DotShorthandInvocation &&
+        rayaConstFunctionsEnabled(featureSet) &&
+        isRayaConstFunction(node.memberName.element)) {
+      for (var argument in node.argumentList.arguments) {
+        collect(argument.argumentExpression);
       }
       return;
     }
@@ -278,6 +290,11 @@ class _Collector {
       return;
     }
     if (element is GetterElement) {
+      // Raya (SP-022): a const getter is potentially constant.
+      if (rayaConstFunctionsEnabled(featureSet) &&
+          isRayaConstFunction(element)) {
+        return;
+      }
       var variable = element.variable;
       if (!variable.isConst) {
         nodes.add(node);
@@ -309,6 +326,15 @@ class _Collector {
         collect(arguments[1]);
         return;
       }
+    }
+    // Raya (SP-022): a call to a const function is potentially constant when
+    // its arguments are.
+    if (rayaConstFunctionsEnabled(featureSet) &&
+        isRayaConstFunction(node.methodName.element)) {
+      for (var argument in arguments) {
+        collect(argument.argumentExpression);
+      }
+      return;
     }
     // TODO(srawlins): collect type arguments.
     nodes.add(node);

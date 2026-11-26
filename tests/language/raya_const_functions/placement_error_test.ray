@@ -1,0 +1,76 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D2: where `const` can't be on a function: instance methods and getters,
+// setters, operators, external, async, async* and sync* functions, and local
+// functions outside const functions.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+class C {
+  const int instanceMethod() => 1;
+//^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An instance method can't be 'const'.
+  const int get instanceGetter => 1;
+//^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An instance getter can't be 'const'.
+  static const set staticSetter(int v) {}
+//       ^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] A setter can't be 'const'.
+  const int operator +(int other) => other;
+//^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An operator can't be 'const'.
+  external static const int externalStatic();
+//                ^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An external function can't be 'const'.
+}
+
+const set topLevelSetter(int v) {}
+// [error column 1, length 5]
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] A setter can't be 'const'.
+
+external const int topLevelExternal();
+//       ^^^^^
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An external function can't be 'const'.
+
+const Future<int> asyncFunction() async => 1;
+// [error column 1, length 5]
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An async function can't be 'const'.
+
+const Stream<int> asyncStarFunction() async* {}
+// [error column 1, length 5]
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] An async* function can't be 'const'.
+
+const Iterable<int> syncStarFunction() sync* {}
+// [error column 1, length 5]
+// [analyzer] SYNTACTIC_ERROR.RAYA_CONST_FUNCTION_NOT_ALLOWED
+// [cfe] A sync* function can't be 'const'.
+
+int notConst() {
+  const int local() => 1;
+//^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_LOCAL_NOT_IN_CONST
+// [cfe] Only a local function inside a const function can be 'const'.
+  return local();
+}
+
+// A const local function inside a non-const local function of a const
+// function is fine: the member is const.
+const int nested() {
+  int inner() {
+    const int deepest() => 2;
+    return deepest();
+  }
+
+  return inner();
+}
+
+void main() {
+  print(notConst() + nested());
+}
