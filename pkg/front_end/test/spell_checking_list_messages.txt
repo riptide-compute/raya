@@ -128,10 +128,13 @@ pragmas
 preexisting
 pubspec.yaml
 r
+raya
 re
+recursion
 refutable
 resource
 risks
+scans
 sdksummary
 separators
 size
@@ -169,3 +172,4 @@ wasm:import
 wasmv
 webassembly
 x
+yet

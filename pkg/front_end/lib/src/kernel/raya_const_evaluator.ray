@@ -158,16 +158,43 @@ class _RayaIterable extends _RayaScratch {
   final List<Constant> elements;
   final InterfaceType _type;
 
-  _RayaIterable(this.elementType, this.elements, Class iterableClass)
-    : _type = new InterfaceType(iterableClass, Nullability.nonNullable, [
-        elementType,
-      ]);
+  /// Raya (SP-022): for `keys`, `values` and `entries` of a scratch map, the
+  /// live view of the map, so a for-in over it throws a
+  /// `ConcurrentModificationError` when the loop changes the map, as at run
+  /// time; [elements] is a snapshot for the other members. [viewOf]: the
+  /// viewed map.
+  final Iterable<Constant>? view;
+  final Map<Constant, Constant>? viewOf;
+
+  _RayaIterable(
+    this.elementType,
+    this.elements,
+    Class iterableClass, {
+    this.view,
+    this.viewOf,
+  }) : _type = new InterfaceType(iterableClass, Nullability.nonNullable, [
+         elementType,
+       ]);
 
   @override
   DartType getType(StaticTypeContext context) => _type;
 
+  /// This view with a snapshot of the map as it is now.
+  _RayaIterable refreshed(Class iterableClass) {
+    Iterable<Constant>? view = this.view;
+    if (view == null) return this;
+    return new _RayaIterable(
+      elementType,
+      view.toList(),
+      iterableClass,
+      view: view,
+      viewOf: viewOf,
+    );
+  }
+
   @override
-  Constant get display => new ListConstant(elementType, elements);
+  Constant get display =>
+      new ListConstant(elementType, view?.toList() ?? elements);
 }
 
 /// A host object standing for a scratch `StringBuffer`, a core exception
@@ -480,7 +507,10 @@ class _RayaConstEvaluator {
   // -------------------------------------------------------------------------
   // Limits and errors (D5).
 
-  AbortConstant overBudget(TreeNode node) {
+  /// The over-budget error. [bySize]: the limit was reached by the size of
+  /// the host operation at [node] (see [charge]), which the error points at,
+  /// as well as at the running loop.
+  AbortConstant overBudget(TreeNode node, {bool bySize = false}) {
     TreeNode loop = runningLoop ?? node;
     String count = _withSeparators(budget);
     String? name = _constantName;
@@ -490,9 +520,64 @@ class _RayaConstEvaluator {
     return new _AbortDueToErrorConstant(
       _constantNode ?? loop,
       message,
-      context: [ev.createLocatedMessage(loop, diag.rayaConstEvalRunningLoop)],
+      context: [
+        if (bySize)
+          ev.createLocatedMessage(node, diag.rayaConstEvalSizeOverLimit),
+        if (!bySize || runningLoop != null)
+          ev.createLocatedMessage(loop, diag.rayaConstEvalRunningLoop),
+      ],
       isEvaluationError: true,
     );
+  }
+
+  /// Charges [units] steps for host work that grows with a size: every
+  /// element or character a host operation creates, copies or scans is a
+  /// step (D5), so one call can't take more memory or time than the budget
+  /// allows. Null, or the over-budget error.
+  AbortConstant? charge(int units, TreeNode node) {
+    if (units <= 0) return null;
+    if (units > budget - steps) {
+      steps = budget + 1;
+      return overBudget(node, bySize: true);
+    }
+    steps += units;
+    return null;
+  }
+
+  /// Checks, before a host operation allocates [units] elements or
+  /// characters, that they fit in the steps left; [charge] counts them once
+  /// the result exists. Throws the over-budget error to [hostOp].
+  void checkFits(int units, TreeNode node) {
+    if (units > budget - steps) {
+      steps = budget + 1;
+      throw new _RayaAbortSignal(overBudget(node, bySize: true));
+    }
+  }
+
+  /// `a * b` for sizes, saturating at the budget (no overflow).
+  int sizeProduct(int a, int b) {
+    if (a <= 0 || b <= 0) return 0;
+    if (a > (budget + 1) ~/ b) return budget + 1;
+    return a * b;
+  }
+
+  /// The number of elements or characters in [value]: a string, a string
+  /// buffer, or a list, set, map or iterable. 0 for other values.
+  int sizeOf(Constant value) {
+    if (value is StringConstant) return value.value.length;
+    if (value is ListConstant) return value.entries.length;
+    if (value is _RayaIterable) {
+      return value.viewOf?.length ?? value.elements.length;
+    }
+    if (value is _RayaSet) return value.set.length;
+    if (value is _RayaMap) return value.map.length;
+    if (value is SetConstant) return value.entries.length;
+    if (value is MapConstant) return value.entries.length;
+    if (value is _RayaHost) {
+      Object host = value.value;
+      if (host is StringBuffer) return host.length;
+    }
+    return 0;
   }
 
   static String _withSeparators(int value) {
@@ -956,6 +1041,22 @@ class _RayaConstEvaluator {
     TreeNode site,
   ) {
     List<Constant> frozenPositional = <Constant>[];
+    // Raya (SP-022): freezing copies a scratch collection (D5).
+    int units = 0;
+    for (Constant argument in positional) {
+      if (argument is _RayaScratch || argument is MutableListConstant) {
+        units += sizeOf(argument);
+      }
+    }
+    for (Constant argument in named.values) {
+      if (argument is _RayaScratch || argument is MutableListConstant) {
+        units += sizeOf(argument);
+      }
+    }
+    if (units > 1) {
+      AbortConstant? error = charge(units, site);
+      if (error != null) return error;
+    }
     for (Constant argument in positional) {
       Constant frozen = freeze(argument, site);
       if (frozen is AbortConstant) return frozen;
@@ -1022,7 +1123,7 @@ class _RayaConstEvaluator {
       List<Constant> elements;
       if (value is _RayaIterable) {
         elementType = value.elementType;
-        elements = value.elements;
+        elements = value.view?.toList() ?? value.elements; // A live view.
       } else {
         elementType = (value as MutableListConstant).typeArgument;
         elements = value.entries;
@@ -1039,6 +1140,10 @@ class _RayaConstEvaluator {
     if (value is _RayaSet) {
       if (!active.add(value)) return _cyclic(node, value);
       List<Constant> frozen = <Constant>[];
+      // Raya (SP-022): distinct scratch elements (two lists `[1]`) can freeze
+      // into the same constant; a constant set can't hold it twice, and
+      // dropping one would change the set's length, so it's an error.
+      Set<Constant> seen = new Set<Constant>.identity();
       for (Constant element in value.set) {
         Constant f = _freeze(element, node, active);
         if (f is AbortConstant) return f;
@@ -1046,6 +1151,12 @@ class _RayaConstEvaluator {
           return ev.createEvaluationErrorConstant(
             node,
             diag.constEvalElementNotPrimitiveEquality.withArguments(element: f),
+          );
+        }
+        if (!seen.add(f)) {
+          return ev.createEvaluationErrorConstant(
+            node,
+            diag.constEvalDuplicateElement.withArguments(element: f),
           );
         }
         frozen.add(f);
@@ -1056,6 +1167,7 @@ class _RayaConstEvaluator {
     if (value is _RayaMap) {
       if (!active.add(value)) return _cyclic(node, value);
       List<ConstantMapEntry> frozen = <ConstantMapEntry>[];
+      Set<Constant> seen = new Set<Constant>.identity(); // As for sets.
       for (MapEntry<Constant, Constant> entry in value.map.entries) {
         Constant key = _freeze(entry.key, node, active);
         if (key is AbortConstant) return key;
@@ -1066,6 +1178,12 @@ class _RayaConstEvaluator {
           return ev.createEvaluationErrorConstant(
             node,
             diag.constEvalKeyNotPrimitiveEquality.withArguments(key: key),
+          );
+        }
+        if (!seen.add(key)) {
+          return ev.createEvaluationErrorConstant(
+            node,
+            diag.constEvalDuplicateKey.withArguments(key: key),
           );
         }
         Constant v = _freeze(entry.value, node, active);
@@ -1604,6 +1722,11 @@ extension _RayaHooks on _RayaConstEvaluator {
       if (text is AbortConstant) return text;
       sb.write(text);
     }
+    // Raya (SP-022): the characters made count as steps (D5).
+    if (sb.length > 1) {
+      AbortConstant? error = charge(sb.length, node);
+      if (error != null) return error;
+    }
     return new StringConstant(sb.toString());
   }
 
@@ -1730,7 +1853,7 @@ extension _RayaHooks on _RayaConstEvaluator {
   List<Constant>? iterationList(Constant value) {
     value = ev.unlower(value);
     if (value is ListConstant) return value.entries;
-    if (value is _RayaIterable) return value.elements;
+    if (value is _RayaIterable) return value.view?.toList() ?? value.elements;
     if (value is _RayaSet) return value.set.toList();
     if (value is SetConstant) return value.entries;
     if (ev.backend.isLoweredListConstant(value)) {
@@ -1789,6 +1912,15 @@ extension _RayaHooks on _RayaConstEvaluator {
     }
     Constant iterable = ev._evaluateSubexpression(node.iterable);
     if (iterable is AbortConstant) return new AbortStatus(iterable);
+    Iterator<Constant>? live = liveIterator(iterable);
+    if (live != null) {
+      return forInLive(node, live, (Constant element) {
+        return ev.withNewEnvironment(() {
+          ev.env.addVariableValue(node.variable, element);
+          return node.body.accept(statements);
+        });
+      });
+    }
     List<Constant>? elements = iterationList(iterable);
     if (elements == null) {
       return new AbortStatus(notIterable(node.iterable, iterable));
@@ -1813,6 +1945,49 @@ extension _RayaHooks on _RayaConstEvaluator {
         ev.env.addVariableValue(node.variable, element);
         return node.body.accept(statements);
       });
+      if (status is! ProceedStatus) {
+        runningLoop = oldLoop;
+        return status;
+      }
+    }
+    runningLoop = oldLoop;
+    return _proceed;
+  }
+
+  /// The live iterator of a scratch set, or of a scratch map's `keys`,
+  /// `values` or `entries`; null for other values (iterated by index).
+  Iterator<Constant>? liveIterator(Constant value) {
+    if (value is _RayaSet) return value.set.iterator;
+    if (value is _RayaIterable) return value.view?.iterator;
+    return null;
+  }
+
+  /// A for-in over the host iterator [live]: changing the set or map in
+  /// the loop throws a `ConcurrentModificationError` into the const
+  /// function at the next element, as at run time (D4). [run] runs the body
+  /// for one element.
+  ExecutionStatus forInLive(
+    ForInStatement node,
+    Iterator<Constant> live,
+    ExecutionStatus Function(Constant element) run,
+  ) {
+    TreeNode? oldLoop = runningLoop;
+    runningLoop = node;
+    while (true) {
+      bool more;
+      try {
+        more = live.moveNext();
+      } on ConcurrentModificationError catch (error) {
+        runningLoop = oldLoop;
+        return new AbortStatus(throwHost(node, error));
+      }
+      if (!more) break;
+      if (++steps > budget) {
+        AbortConstant error = overBudget(node);
+        runningLoop = oldLoop;
+        return new AbortStatus(error);
+      }
+      ExecutionStatus status = run(live.current);
       if (status is! ProceedStatus) {
         runningLoop = oldLoop;
         return status;
@@ -1870,6 +2045,31 @@ extension _RayaHooks on _RayaConstEvaluator {
 const Set<String> _rayaOperators = {
   '+', '-', '*', '/', '~/', '%', '<', '<=', '>', '>=', '&', '|', '^', //
   '<<', '>>', '>>>', 'unary-', '~',
+};
+
+// Raya (SP-022): host work charged by size (D5, `charge`). A call's result is
+// charged by its size (a new string or collection), except for these, which
+// return an element or a value that already exists.
+const Set<String> _rayaElementOps = {
+  '[]', '[]=', 'first', 'last', 'single', 'elementAt', 'remove', 'removeAt', //
+  'removeLast', 'putIfAbsent', 'update', 'lookup', 'reduce', 'fold',
+  'firstWhere', 'lastWhere', 'singleWhere', 'call',
+};
+
+// Operations that scan or shift the elements or characters of a list, string
+// or iterable receiver (and `containsValue`, of a map): charged by its size.
+const Set<String> _rayaScanOps = {
+  'contains', 'indexOf', 'lastIndexOf', 'sort', 'remove', 'insert', //
+  'insertAll', 'removeAt', 'removeRange', 'setRange', 'setAll', 'fillRange',
+  'replaceRange', 'containsValue', 'compareTo', 'startsWith', 'endsWith',
+  'split', 'replaceAll', 'replaceFirst', 'join',
+};
+
+// Operations that copy or scan their arguments into the receiver: charged by
+// the arguments' sizes.
+const Set<String> _rayaArgumentOps = {
+  'addAll', 'insertAll', 'setAll', 'setRange', 'replaceRange', 'addEntries', //
+  'write', 'writeln', 'writeAll', 'containsAll', 'removeAll', 'retainAll',
 };
 
 extension _RayaNatives on _RayaConstEvaluator {
@@ -1970,6 +2170,8 @@ extension _RayaNatives on _RayaConstEvaluator {
   }
 
   bool _fits(Constant value, DartType type) {
+    // An extension type is its representation type at run time.
+    type = type.extensionTypeErasure; // Raya (SP-022)
     if (type is DynamicType || type is VoidType) return true;
     if (type is InterfaceType) {
       Class cls = type.classNode;
@@ -2079,7 +2281,23 @@ extension _RayaNatives on _RayaConstEvaluator {
   // -------------------------------------------------------------------------
   // Static members and constructors.
 
+  /// Runs the allowlisted static [target], charging the size of a new
+  /// string or collection it returns (`List.of`, `String.fromCharCodes`...)
+  /// as steps (D5). Null: not run natively.
   Constant? staticNative(
+    Member target,
+    List<DartType> types,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    TreeNode node,
+  ) {
+    Constant? result = _staticNative(target, types, positional, named, node);
+    if (result == null || result is AbortConstant) return result;
+    int units = sizeOf(result);
+    return units > 1 ? charge(units, node) ?? result : result;
+  }
+
+  Constant? _staticNative(
     Member target,
     List<DartType> types,
     List<Constant> positional,
@@ -2134,6 +2352,7 @@ extension _RayaNatives on _RayaConstEvaluator {
       DartType elementType = types.isEmpty ? const DynamicType() : types[0];
       return hostOp(node, () {
         int length = _intArg(positional, 0, node);
+        checkFits(length, node); // D5, before allocating.
         return new MutableListConstant(
           elementType,
           new List<Constant>.filled(
@@ -2265,6 +2484,7 @@ extension _RayaNatives on _RayaConstEvaluator {
       case 'filled':
         return hostOp(node, () {
           int length = _intArg(positional, 0, node);
+          checkFits(length, node); // Raya (SP-022): D5, before allocating.
           _checkStore(positional[1], elementType, node);
           return new MutableListConstant(
             elementType,
@@ -2461,8 +2681,55 @@ extension _RayaNatives on _RayaConstEvaluator {
   // -------------------------------------------------------------------------
   // Instance members.
 
-  /// Invokes [op] on [receiver] (an instance method or operator).
+  /// Invokes [op] on [receiver] (an instance method or operator), charging
+  /// the host work that grows with a size (D5, [charge]).
   Constant invoke(
+    Expression node,
+    String op,
+    Constant receiver,
+    List<Constant> positional,
+    Map<String, Constant> named,
+    List<DartType> types,
+  ) {
+    // Raya (SP-022): a `keys`, `values` or `entries` view of a scratch map is
+    // live: its members see the map as it is now, and a callback that
+    // changes the map throws, as at run time.
+    Map<Constant, Constant>? viewed;
+    int viewedLength = 0;
+    if (receiver is _RayaIterable && receiver.viewOf != null) {
+      viewed = receiver.viewOf!;
+      viewedLength = viewed.length;
+      receiver = receiver.refreshed(coreTypes.iterableClass);
+    }
+    Constant result = _invoke(node, op, receiver, positional, named, types);
+    if (result is AbortConstant) return result;
+    if (viewed != null && viewed.length != viewedLength) {
+      return throwHost(node, new ConcurrentModificationError(viewed));
+    }
+    int units = 0;
+    if (!_rayaElementOps.contains(op) && !identical(result, receiver)) {
+      units += sizeOf(result);
+    }
+    if (_rayaScanOps.contains(op)) {
+      // A set's or map's lookups are constant time.
+      Constant scanned = normalize(receiver);
+      if (op == 'containsValue' ||
+          !(scanned is _RayaSet ||
+              scanned is SetConstant ||
+              scanned is _RayaMap ||
+              scanned is MapConstant)) {
+        units += sizeOf(scanned);
+      }
+    }
+    if (_rayaArgumentOps.contains(op)) {
+      for (Constant argument in positional) {
+        units += sizeOf(argument);
+      }
+    }
+    return units > 1 ? charge(units, node) ?? result : result;
+  }
+
+  Constant _invoke(
     Expression node,
     String op,
     Constant receiver,
@@ -2538,8 +2805,29 @@ extension _RayaNatives on _RayaConstEvaluator {
     );
   }
 
-  /// Reads the property [name] of [receiver] (a getter or a field).
+  /// Reads the property [name] of [receiver] (a getter or a field), charging
+  /// a copy it makes (`keys`, `reversed`, `codeUnits`...) by its size (D5).
   Constant getProperty(
+    Expression node,
+    String name,
+    Constant receiver,
+    Member? interfaceTarget,
+  ) {
+    Constant result = _getProperty(node, name, receiver, interfaceTarget);
+    if (result is AbortConstant ||
+        _rayaElementOps.contains(name) ||
+        identical(result, receiver) ||
+        // A view of a scratch map is made without copying it.
+        (result is _RayaIterable && result.view != null)) {
+      return result;
+    }
+    int units = sizeOf(result);
+    // A field of a constant object is read, not copied.
+    if (units <= 1 || normalize(receiver) is InstanceConstant) return result;
+    return charge(units, node) ?? result;
+  }
+
+  Constant _getProperty(
     Expression node,
     String name,
     Constant receiver,
@@ -2562,21 +2850,36 @@ extension _RayaNatives on _RayaConstEvaluator {
     } else if (receiver is _RayaMap || receiver is MapConstant) {
       result = mapGet(name, receiver);
     } else if (receiver is _RayaSet) {
-      result = iterableGet(
-        node,
-        name,
-        receiver.elementType,
-        receiver.set.toList(),
-      );
+      LinkedHashSet<Constant> set = receiver.set;
+      switch (name) {
+        // Without copying the set (D5: constant time, as at run time).
+        case 'length':
+          result = _int(set.length);
+        case 'isEmpty':
+          result = _bool(set.isEmpty);
+        case 'isNotEmpty':
+          result = _bool(set.isNotEmpty);
+        default:
+          result = iterableGet(
+            node,
+            name,
+            receiver.elementType,
+            set.toList(),
+          );
+      }
     } else if (receiver is SetConstant) {
       result = iterableGet(node, name, receiver.typeArgument, receiver.entries);
     } else if (receiver is _RayaIterable) {
-      result = iterableGet(
-        node,
-        name,
-        receiver.elementType,
-        receiver.elements,
-      );
+      Map<Constant, Constant>? viewOf = receiver.viewOf;
+      result = viewOf != null && name == 'length'
+          // A live view of a scratch map, without copying it.
+          ? _int(viewOf.length)
+          : iterableGet(
+              node,
+              name,
+              receiver.elementType,
+              receiver.view?.toList() ?? receiver.elements,
+            );
     } else if (receiver is _RayaHost) {
       result = hostGet(name, receiver);
     } else if (receiver is InstanceConstant) {
@@ -2629,13 +2932,18 @@ extension _RayaNatives on _RayaConstEvaluator {
             int length = _intArg([value], 0, node);
             if (mutable && length > write.length) {
               _checkStore(ev.nullConstant, elementType, node);
+              // Raya (SP-022): the new elements count as steps (D5).
+              int growth = length - write.length;
+              checkFits(growth, node);
               // Grows only a growable list; a fixed one throws.
               write.addAll(
                 new List<Constant>.filled(
-                  length - write.length,
+                  growth,
                   ev.nullConstant,
                 ),
               );
+              AbortConstant? error = charge(growth, node);
+              if (error != null) throw new _RayaAbortSignal(error);
             } else {
               write.length = length;
             }
@@ -2779,7 +3087,11 @@ extension _RayaNatives on _RayaConstEvaluator {
       case '[]':
         return hostOp(node, () => _string(s[_intArg(positional, 0, node)]));
       case '*':
-        return hostOp(node, () => _string(s * _intArg(positional, 0, node)));
+        return hostOp(node, () {
+          int times = _intArg(positional, 0, node);
+          checkFits(sizeProduct(s.length, times), node); // D5
+          return _string(s * times);
+        });
       case 'codeUnitAt':
         return hostOp(
           node,
@@ -2857,6 +3169,7 @@ extension _RayaNatives on _RayaConstEvaluator {
           String padding = positional.length > 1
               ? _stringArg(positional, 1, node)
               : ' ';
+          checkFits(sizeProduct(width - s.length, padding.length), node); // D5
           return _string(
             op == 'padLeft'
                 ? s.padLeft(width, padding)
@@ -3394,22 +3707,43 @@ extension _RayaNatives on _RayaConstEvaluator {
       case 'isNotEmpty':
         return _bool(read.isNotEmpty);
       case 'keys':
-        return newIterable(keyType, read.keys.toList());
+        return _mapView(keyType, read.keys, scratch != null ? read : null);
       case 'values':
-        return newIterable(valueType, read.values.toList());
+        return _mapView(valueType, read.values, scratch != null ? read : null);
       case 'entries':
-        return newIterable(
-          new InterfaceType(_mapEntryClass, Nullability.nonNullable, [
-            keyType,
-            valueType,
-          ]),
-          [
-            for (MapEntry<Constant, Constant> entry in read.entries)
-              mapEntry(keyType, valueType, entry.key, entry.value),
-          ],
+        DartType entryType = new InterfaceType(
+          _mapEntryClass,
+          Nullability.nonNullable,
+          [keyType, valueType],
+        );
+        return _mapView(
+          entryType,
+          read.entries.map(
+            (MapEntry<Constant, Constant> entry) =>
+                mapEntry(keyType, valueType, entry.key, entry.value),
+          ),
+          scratch != null ? read : null,
         );
     }
     return null;
+  }
+
+  /// `keys`, `values` or `entries` ([view]) of a map: a live view of a
+  /// scratch map ([scratch]), made without copying it; a snapshot of a
+  /// constant one.
+  _RayaIterable _mapView(
+    DartType elementType,
+    Iterable<Constant> view,
+    Map<Constant, Constant>? scratch,
+  ) {
+    if (scratch == null) return newIterable(elementType, view.toList());
+    return new _RayaIterable(
+      elementType,
+      const <Constant>[],
+      coreTypes.iterableClass,
+      view: view,
+      viewOf: scratch,
+    );
   }
 
   Constant? setInvoke(
@@ -4015,6 +4349,14 @@ class _RayaCompiler {
       if (++r.steps > r.budget) return new AbortStatus(r.overBudget(node));
       Constant value = iterable(f);
       if (value is AbortConstant) return new AbortStatus(value);
+      Iterator<Constant>? live = r.liveIterator(value);
+      if (live != null) {
+        // Raya (SP-022): a scratch set or map view, iterated live.
+        return r.forInLive(node, live, (Constant element) {
+          f.slots[slot] = boxed ? new _RayaCell(element) : element;
+          return body(f);
+        });
+      }
       List<Constant>? elements = r.iterationList(value);
       if (elements == null) {
         return new AbortStatus(r.notIterable(node.iterable, value));
@@ -4789,6 +5131,11 @@ class _RayaCompiler {
         Object text = r.interpolate(expressions[i], value);
         if (text is AbortConstant) return text;
         sb.write(text);
+      }
+      // Raya (SP-022): the characters made count as steps (D5).
+      if (sb.length > 1) {
+        AbortConstant? error = r.charge(sb.length, node);
+        if (error != null) return error;
       }
       return new StringConstant(sb.toString());
     };

@@ -11165,6 +11165,14 @@ const MessageCode rayaConstEvalRunningLoop = const MessageCode(
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstEvalSizeOverLimit = const MessageCode(
+  "RayaConstEvalSizeOverLimit",
+  severity: CfeSeverity.context,
+  problemMessage:
+      """This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const Template<Message Function({required int count})> rayaConstEvalTooDeep =
     const Template(
       "RayaConstEvalTooDeep",
