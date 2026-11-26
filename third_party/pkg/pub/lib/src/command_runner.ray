@@ -39,8 +39,8 @@ import 'sdk.ray';
 import 'utils.ray';
 
 /// The name of the program that is invoking pub
-/// 'flutter' if we are running inside `flutter pub` 'dart' otherwise.
-String topLevelProgram = _isRunningInsideFlutter ? 'flutter' : 'dart';
+/// 'evelyn' if we are running inside `evelyn pub`, 'raya' otherwise.
+String topLevelProgram = _isRunningInsideFlutter ? 'evelyn' : 'raya';
 
 bool _isRunningInsideFlutter = (platform.environment['PUB_ENVIRONMENT'] ?? '')
     .contains('flutter_cli');
