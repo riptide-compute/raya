@@ -1,0 +1,922 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-005, #1099 VL3, decision D3): FFI by value for
+/// `@pragma('raya:value')` classes.
+///
+/// A value class with a complete C layout (raya_layout.ray) can be a
+/// parameter or return type of a native signature: `@Native` functions,
+/// `Pointer.asFunction`, `DynamicLibrary.lookupFunction`,
+/// `NativeCallable.isolateLocal` / `.listener` and `Pointer.fromFunction`.
+/// It is passed to C as the struct it lays out to.
+///
+/// This pass runs just before the FFI definitions transform, in the library
+/// that *uses* the value class, and rewrites those sites onto a generated
+/// mirror struct, so every ABI rule stays in the stock FFI marshaller:
+///
+///  * `final class _C$ffi extends Struct` with one native field per field of
+///    `C`, in order: `double` -> `@Double()` (`@Float()` with
+///    `@pragma('raya:f32')`), `int` -> `@Int64()`, `bool` -> `@Bool()`, a
+///    nested value class -> its own mirror. The FFI definitions transform then
+///    gives the mirror its layout, which is C's, as for `StructList`.
+///  * `@Native<C Function(C)>() external C f(C a);` becomes a private
+///    `@Native<_C$ffi Function(_C$ffi)>(symbol: 'f') external _C$ffi
+///    _f$ffi(_C$ffi a);` and `f` a `vm:prefer-inline` wrapper that copies
+///    `a`'s fields into `Struct.create<_C$ffi>()`, calls `_f$ffi` and builds
+///    the result with `C._raya$fields(...)` (raya_value.ray, D2).
+///  * `asFunction` / `lookupFunction` get the mirror signature and their
+///    result is wrapped in a function that converts the same way.
+///  * Callbacks are the reverse: the Dart function is wrapped in one that
+///    takes and returns mirrors (`fromFunction` gets a generated static
+///    function, since it needs one).
+///
+/// Errors (at the site): a `Float32x4` field anywhere in the layout (there
+/// is no portable C ABI for vector members), a value class without a C
+/// layout, and one whose kernel lacks `C._raya$fields` (compiled without the
+/// value pass, D2).
+library vm.modular.transformations.raya_value_ffi;
+
+import 'package:_fe_analyzer_shared/src/messages/codes.ray' show Code, Message;
+import 'package:kernel/ast.ray';
+import 'package:kernel/class_hierarchy.ray';
+import 'package:kernel/core_types.ray';
+import 'package:kernel/library_index.ray' show LibraryIndex;
+import 'package:kernel/target/targets.ray' show DiagnosticReporter;
+import 'package:kernel/transformations/raya_layout.ray';
+import 'package:kernel/type_algebra.ray' show FunctionTypeInstantiator;
+import 'package:kernel/type_environment.ray';
+
+const Code _rayaValueFfiCode = Code('RayaValueFfi');
+
+/// Rewrites value classes in native signatures in [libraries] (the libraries
+/// that transitively import `raya:ffi`). Returns the classes it added.
+List<Class> transformLibraries(
+  Component component,
+  CoreTypes coreTypes,
+  ClassHierarchy hierarchy,
+  List<Library> libraries,
+  DiagnosticReporter diagnosticReporter,
+) {
+  final api = _FfiApi(
+    LibraryIndex(component, const ['raya:ffi', 'raya:_internal']),
+  );
+  final layouts = RayaLayouts(coreTypes);
+  final added = <Class>[];
+  for (final library in libraries) {
+    if (library.importUri.isScheme('raya')) continue;
+    final transformer = _ValueFfiTransformer(
+      coreTypes,
+      hierarchy,
+      api,
+      layouts,
+      diagnosticReporter,
+      library,
+    );
+    transformer.visitLibrary(library);
+    transformer.finish();
+    added.addAll(transformer.addedClasses);
+  }
+  if (added.isNotEmpty) {
+    // The mirrors are new classes in libraries the hierarchy already knows:
+    // have it visit those libraries again, which adds just the classes it
+    // has no info for (they have no subclasses to invalidate).
+    final libs = {for (final c in added) c.enclosingLibrary};
+    if (hierarchy is ClosedWorldClassHierarchy) {
+      hierarchy.knownLibraries.removeAll(libs);
+    }
+    hierarchy.applyTreeChanges(const [], libs, const []);
+  }
+  return added;
+}
+
+/// The `raya:ffi` members the rewrite uses.
+class _FfiApi {
+  final Class structClass, nativeClass, pointerClass, nativeFunctionClass;
+  final Procedure cast;
+  final Class doubleClass, floatClass, int64Class, boolClass;
+  final Field nativeSymbol, nativeAssetId, nativeIsLeaf;
+  final Procedure structCreate,
+      asFunction,
+      lookupFunction,
+      fromFunction,
+      isolateLocal,
+      listener,
+      unsafeCast;
+  final Constructor structConstructor;
+
+  _FfiApi(LibraryIndex index)
+    : structClass = index.getClass('raya:ffi', 'Struct'),
+      pointerClass = index.getClass('raya:ffi', 'Pointer'),
+      nativeFunctionClass = index.getClass(
+        'raya:ffi',
+        'NativeFunction',
+      ),
+      cast = index.getProcedure('raya:ffi', 'Pointer', 'cast'),
+      nativeClass = index.getClass('raya:ffi', 'Native'),
+      doubleClass = index.getClass('raya:ffi', 'Double'),
+      floatClass = index.getClass('raya:ffi', 'Float'),
+      int64Class = index.getClass('raya:ffi', 'Int64'),
+      boolClass = index.getClass('raya:ffi', 'Bool'),
+      nativeSymbol = index.getField('raya:ffi', 'Native', 'symbol'),
+      nativeAssetId = index.getField('raya:ffi', 'Native', 'assetId'),
+      nativeIsLeaf = index.getField('raya:ffi', 'Native', 'isLeaf'),
+      structCreate = index.getProcedure('raya:ffi', 'Struct', 'create'),
+      asFunction = index.getProcedure(
+        'raya:ffi',
+        'NativeFunctionPointer',
+        'asFunction',
+      ),
+      lookupFunction = index.getProcedure(
+        'raya:ffi',
+        'DynamicLibraryExtension',
+        'lookupFunction',
+      ),
+      fromFunction = index.getProcedure(
+        'raya:ffi',
+        'Pointer',
+        'fromFunction',
+      ),
+      isolateLocal = index.getProcedure(
+        'raya:ffi',
+        'NativeCallable',
+        'isolateLocal',
+      ),
+      listener = index.getProcedure(
+        'raya:ffi',
+        'NativeCallable',
+        'listener',
+      ),
+      unsafeCast = index.getTopLevelProcedure(
+        'raya:_internal',
+        'unsafeCast',
+      ),
+      structConstructor = index.getConstructor(
+        'raya:ffi',
+        'Struct',
+        '',
+      );
+}
+
+/// The mirror struct of one value class, in the using library.
+class _Mirror {
+  final RayaLayout layout;
+  final Class cls;
+
+  /// Parallel to [RayaLayout.fields].
+  final List<Field> fields;
+
+  _Mirror(this.layout, this.cls, this.fields);
+
+  InterfaceType get type => InterfaceType(cls, Nullability.nonNullable);
+}
+
+class _ValueFfiTransformer extends Transformer {
+  final CoreTypes coreTypes;
+  final _FfiApi api;
+  final RayaLayouts layouts;
+  final DiagnosticReporter diagnosticReporter;
+  final Library library;
+
+  final Map<Class, _Mirror> _mirrors = {};
+  final List<Class> addedClasses = [];
+  final List<Procedure> _addedProcedures = [];
+  final List<(Class, Procedure)> _addedClassProcedures = [];
+  final Set<String> _names = {};
+  final TypeEnvironment _env;
+  Member? _member;
+
+  _ValueFfiTransformer(
+    this.coreTypes,
+    ClassHierarchy hierarchy,
+    this.api,
+    this.layouts,
+    this.diagnosticReporter,
+    this.library,
+  ) : _env = TypeEnvironment(coreTypes, hierarchy) {
+    for (final c in library.classes) {
+      _names.add(c.name);
+    }
+    for (final p in library.procedures) {
+      _names.add(p.name.text);
+    }
+    for (final f in library.fields) {
+      _names.add(f.name.text);
+    }
+  }
+
+  /// Adds the generated classes and procedures (after the traversal, which
+  /// iterates the library's lists).
+  void finish() {
+    for (final cls in addedClasses) {
+      library.addClass(cls);
+    }
+    for (final p in _addedProcedures) {
+      library.addProcedure(p);
+    }
+    for (final (cls, p) in _addedClassProcedures) {
+      cls.addProcedure(p);
+    }
+  }
+
+  String _freshName(String base) {
+    var name = base;
+    var k = 1;
+    while (!_names.add(name)) {
+      name = '$base${k++}';
+    }
+    return name;
+  }
+
+  InstanceConstant _pragma(String name) =>
+      InstanceConstant(coreTypes.pragmaClass.reference, const [], {
+        coreTypes.pragmaName.fieldReference: StringConstant(name),
+        coreTypes.pragmaOptions.fieldReference: NullConstant(),
+      });
+
+  void _error(String message, int offset, Uri? fileUri) {
+    diagnosticReporter.report(
+      Message(
+        _rayaValueFfiCode,
+        problemMessage: message,
+        correctionMessage:
+            "See RAYA_PATCHES.md (SP-005) for what FFI by value supports.",
+      ),
+      offset,
+      1,
+      fileUri,
+    );
+  }
+
+  // ------------------------------------------------------------------ types
+
+  /// The value class of [type] when it is a non-nullable value class type.
+  Class? _valueClassOf(DartType type) {
+    if (type is! InterfaceType || type.nullability != Nullability.nonNullable) {
+      return null;
+    }
+    final cls = type.classNode;
+    return isRayaValueClass(cls, coreTypes) ? cls : null;
+  }
+
+  /// Whether [type] is a signature with a value class as a parameter or the
+  /// return type, directly or inside a `Pointer<NativeFunction<...>>`.
+  bool _mentionsValue(DartType type) {
+    if (_valueClassOf(type) != null) return true;
+    if (type is FunctionType) {
+      if (_mentionsValue(type.returnType)) return true;
+      for (final p in type.positionalParameters) {
+        if (_mentionsValue(p)) return true;
+      }
+      return false;
+    }
+    if (_isPointerOrNativeFunction(type)) {
+      return (type as InterfaceType).typeArguments.any(_mentionsValue);
+    }
+    return false;
+  }
+
+  bool _isPointerOrNativeFunction(DartType type) =>
+      type is InterfaceType &&
+      (type.classNode == api.pointerClass ||
+          type.classNode == api.nativeFunctionClass);
+
+  /// Checks every value class in [type]; reports and returns false when one
+  /// can't be passed by value.
+  bool _check(DartType type, int offset, Uri? fileUri) {
+    final cls = _valueClassOf(type);
+    if (cls != null) return _checkClass(cls, offset, fileUri);
+    var ok = true;
+    if (type is FunctionType) {
+      for (final t in [type.returnType, ...type.positionalParameters]) {
+        if (!_check(t, offset, fileUri)) ok = false;
+      }
+    } else if (_isPointerOrNativeFunction(type)) {
+      for (final t in (type as InterfaceType).typeArguments) {
+        if (!_check(t, offset, fileUri)) ok = false;
+      }
+    }
+    return ok;
+  }
+
+  bool _checkClass(Class cls, int offset, Uri? fileUri) {
+    final layout = layouts.layoutOf(cls);
+    if (layout == null) {
+      _error(
+        "The value class '${cls.name}' can't be passed to native code by "
+        "value: it has no C layout (its fields must be int, double, bool or "
+        "value classes).",
+        offset,
+        fileUri,
+      );
+      return false;
+    }
+    for (final leaf in layout.allLeaves) {
+      if (leaf.kind == RayaLeafKind.f32x4) {
+        final path = leaf.path.map((f) => f.name.text).join('.');
+        _error(
+          "The value class '${cls.name}' can't be passed to native code by "
+          "value: its field '$path' is a Float32x4, and vector members have "
+          "no portable C ABI.",
+          offset,
+          fileUri,
+        );
+        return false;
+      }
+    }
+    if (!layout.isComplete) {
+      _error(
+        "The value class '${cls.name}' can't be passed to native code by "
+        "value: its kernel has no fields constructor "
+        "'${cls.name}.$rayaFieldsConstructorName' (it was compiled without "
+        "the Raya value pass).",
+        offset,
+        fileUri,
+      );
+      return false;
+    }
+    return true;
+  }
+
+  /// The mirror struct of [layout]'s class in this library.
+  _Mirror _mirrorFor(RayaLayout layout) {
+    final existing = _mirrors[layout.cls];
+    if (existing != null) return existing;
+    final cls = layout.cls;
+    final fileUri = library.fileUri;
+    final mirror =
+        Class(
+            name: _freshName('_${cls.name}\$ffi'),
+            supertype: Supertype(api.structClass, const []),
+            fileUri: fileUri,
+          )
+          ..fileOffset = library.fileOffset
+          ..isFinal = true;
+    final fields = <Field>[];
+    for (var i = 0; i < layout.fields.length; i++) {
+      final m = layout.members[i];
+      DartType type;
+      Class? annotation;
+      if (m is RayaLeafKind) {
+        switch (m) {
+          case RayaLeafKind.f32:
+            type = coreTypes.doubleNonNullableRawType;
+            annotation = api.floatClass;
+          case RayaLeafKind.f64:
+            type = coreTypes.doubleNonNullableRawType;
+            annotation = api.doubleClass;
+          case RayaLeafKind.i64:
+            type = coreTypes.intNonNullableRawType;
+            annotation = api.int64Class;
+          case RayaLeafKind.boolean:
+            type = coreTypes.boolNonNullableRawType;
+            annotation = api.boolClass;
+          case RayaLeafKind.f32x4:
+            throw StateError('Float32x4 is rejected by _checkClass');
+        }
+      } else {
+        type = _mirrorFor(m as RayaLayout).type;
+      }
+      final field =
+          Field.mutable(
+              Name(layout.fields[i].name.text, library),
+              type: type,
+              initializer: NullLiteral(),
+              fileUri: fileUri,
+            )
+            // The FFI definitions transform orders fields by offset.
+            ..fileOffset = mirror.fileOffset + i;
+      if (annotation != null) {
+        field.addAnnotation(
+          ConstantExpression(
+            InstanceConstant(annotation.reference, const [], const {}),
+          ),
+        );
+      }
+      mirror.addField(field);
+      fields.add(field);
+    }
+    mirror.addConstructor(
+      Constructor(
+        FunctionNode(EmptyStatement(), returnType: const VoidType()),
+        name: Name(''),
+        isSynthetic: true,
+        fileUri: fileUri,
+        initializers: [
+          SuperInitializer(api.structConstructor, Arguments.empty()),
+        ],
+      )..fileOffset = mirror.fileOffset,
+    );
+    addedClasses.add(mirror);
+    return _mirrors[cls] = _Mirror(layout, mirror, fields);
+  }
+
+  /// [type] with each value class replaced by its mirror: at the top level
+  /// (parameters, return) and inside `Pointer<NativeFunction<...>>`.
+  DartType _mapType(DartType type) {
+    final cls = _valueClassOf(type);
+    if (cls != null) return _mirrorFor(layouts.layoutOf(cls)!).type;
+    if (type is FunctionType) return _mapSignature(type);
+    if (_isPointerOrNativeFunction(type) && _mentionsValue(type)) {
+      type as InterfaceType;
+      return InterfaceType(type.classNode, type.declaredNullability, [
+        for (final t in type.typeArguments) _mapType(t),
+      ]);
+    }
+    return type;
+  }
+
+  FunctionType _mapSignature(FunctionType type) => FunctionType(
+    [for (final p in type.positionalParameters) _mapType(p)],
+    _mapType(type.returnType),
+    type.declaredNullability,
+    requiredParameterCount: type.requiredParameterCount,
+  );
+
+  // ------------------------------------------------------------ conversion
+
+  Expression _get(Expression receiver, Field field) => InstanceGet(
+    InstanceAccessKind.Instance,
+    receiver,
+    field.name,
+    interfaceTarget: field,
+    resultType: field.type,
+  );
+
+  /// `let v = value, s = Struct.create<_C$ffi>() in { s.f = v.f; ... } s`.
+  Expression _toMirror(Expression value, Class cls) {
+    final layout = layouts.layoutOf(cls)!;
+    final mirror = _mirrorFor(layout);
+    final v = SyntheticVariable(
+      initializer: value,
+      type: InterfaceType(cls, Nullability.nonNullable),
+      isFinal: true,
+    );
+    final s = SyntheticVariable(
+      initializer: StaticInvocation(
+        api.structCreate,
+        Arguments(const [], types: [mirror.type]),
+      ),
+      type: mirror.type,
+      isFinal: true,
+    );
+    final stores = <Statement>[];
+    // One store per scalar leaf: `s.n.x = v.n.x`. A nested struct field reads
+    // as a view into the outer struct's bytes, so storing through it writes
+    // in place.
+    void store(
+      _Mirror m,
+      Expression Function() target,
+      Expression Function() source,
+    ) {
+      for (var i = 0; i < m.layout.fields.length; i++) {
+        final member = m.layout.members[i];
+        final valueField = m.layout.fields[i];
+        final mirrorField = m.fields[i];
+        if (member is RayaLeafKind) {
+          stores.add(
+            ExpressionStatement(
+              InstanceSet(
+                InstanceAccessKind.Instance,
+                target(),
+                mirrorField.name,
+                _get(source(), valueField),
+                interfaceTarget: mirrorField,
+              ),
+            ),
+          );
+        } else {
+          store(
+            _mirrorFor(member as RayaLayout),
+            () => _get(target(), mirrorField),
+            () => _get(source(), valueField),
+          );
+        }
+      }
+    }
+
+    store(mirror, () => VariableGet(s), () => VariableGet(v));
+    return Let(
+      v,
+      Let(s, BlockExpression(Block(stores), VariableGet(s))),
+    );
+  }
+
+  /// `let r = struct in C._raya$fields(r.f, C2._raya$fields(...), ...)`.
+  Expression _fromMirror(Expression struct, Class cls) {
+    final layout = layouts.layoutOf(cls)!;
+    final mirror = _mirrorFor(layout);
+    final r = SyntheticVariable(
+      initializer: struct,
+      type: mirror.type,
+      isFinal: true,
+    );
+    Expression build(_Mirror m, Expression Function() source) {
+      final args = <Expression>[];
+      for (var i = 0; i < m.layout.fields.length; i++) {
+        final member = m.layout.members[i];
+        if (member is RayaLeafKind) {
+          args.add(_get(source(), m.fields[i]));
+        } else {
+          final nested = _mirrorFor(member as RayaLayout);
+          final field = m.fields[i];
+          args.add(build(nested, () => _get(source(), field)));
+        }
+      }
+      return ConstructorInvocation(
+        m.layout.fieldsConstructor!,
+        Arguments(args),
+      );
+    }
+
+    return Let(r, build(mirror, () => VariableGet(r)));
+  }
+
+  /// Converts [e] of Dart type [type] for passing to native code.
+  Expression _toNative(Expression e, DartType type) {
+    final cls = _valueClassOf(type);
+    if (cls != null) return _toMirror(e, cls);
+    return _castPointer(e, type, _mapType(type));
+  }
+
+  /// Converts [e], which native code produced for Dart type [type].
+  Expression _fromNative(Expression e, DartType type) {
+    final cls = _valueClassOf(type);
+    if (cls != null) return _fromMirror(e, cls);
+    return _castPointer(e, _mapType(type), type);
+  }
+
+  /// `e.cast<T>()` when [from] and [to] are different pointer types (a
+  /// `Pointer<NativeFunction<...>>` whose signature names a value class), so
+  /// the pointer's type argument is the one the receiving side declares.
+  Expression _castPointer(Expression e, DartType from, DartType to) {
+    if (identical(from, to) ||
+        from == to ||
+        to is! InterfaceType ||
+        to.classNode != api.pointerClass) {
+      return e;
+    }
+    final element = to.typeArguments.single;
+    return InstanceInvocation(
+      InstanceAccessKind.Instance,
+      e,
+      api.cast.name,
+      Arguments(const [], types: [element]),
+      interfaceTarget: api.cast,
+      functionType: FunctionType(
+        const [],
+        InterfaceType(api.pointerClass, Nullability.nonNullable, [element]),
+        Nullability.nonNullable,
+      ),
+    );
+  }
+
+  /// A private static helper procedure in this library.
+  Procedure _addHelper(
+    String base,
+    FunctionNode function,
+    Uri fileUri,
+    int offset, {
+    bool preferInline = false,
+  }) {
+    final p = Procedure(
+      Name(_freshName(base), library),
+      ProcedureKind.Method,
+      function,
+      isStatic: true,
+      fileUri: fileUri,
+    )..fileOffset = offset;
+    if (preferInline) {
+      p.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+    }
+    _addedProcedures.add(p);
+    return p;
+  }
+
+  // -------------------------------------------------------------- @Native
+
+  ConstantExpression? _nativeAnnotation(Member node) {
+    for (final a in node.annotations) {
+      if (a is ConstantExpression) {
+        final c = a.constant;
+        if (c is InstanceConstant && c.classNode == api.nativeClass) return a;
+      }
+    }
+    return null;
+  }
+
+  @override
+  TreeNode visitField(Field node) {
+    _member = node;
+    node.transformChildren(this);
+    _member = null;
+    return node;
+  }
+
+  @override
+  TreeNode visitConstructor(Constructor node) {
+    _member = node;
+    node.transformChildren(this);
+    _member = null;
+    return node;
+  }
+
+  @override
+  TreeNode visitProcedure(Procedure node) {
+    _member = node;
+    node.transformChildren(this);
+    _member = null;
+    if (!node.isExternal || !node.isStatic) return node;
+    final annotation = _nativeAnnotation(node);
+    if (annotation == null) return node;
+    final native = annotation.constant as InstanceConstant;
+    final dartType = node.function.computeThisFunctionType(
+      Nullability.nonNullable,
+    );
+    final declared = native.typeArguments.isEmpty
+        ? null
+        : native.typeArguments.single;
+    final nativeType = declared is FunctionType ? declared : dartType;
+    if (!_mentionsValue(dartType) && !_mentionsValue(nativeType)) return node;
+    if (node.function.namedParameters.isNotEmpty ||
+        node.function.typeParameters.isNotEmpty) {
+      return node; // The FFI transform reports these.
+    }
+    if (!_check(dartType, node.fileOffset, node.fileUri) ||
+        !_check(nativeType, node.fileOffset, node.fileUri)) {
+      return node;
+    }
+
+    // external _C$ffi _f$ffi(_C$ffi a) on the same symbol.
+    final symbol = native.fieldValues[api.nativeSymbol.fieldReference];
+    final params = <PositionalParameter>[
+      for (final p in node.function.positionalParameters)
+        PositionalParameter(
+          cosmeticName: p.cosmeticName,
+          type: _mapType(p.type),
+          isSynthesized: true,
+        ),
+    ];
+    final nativeProc = Procedure(
+      Name(_freshName('_${node.name.text}\$ffi'), library),
+      ProcedureKind.Method,
+      FunctionNode(
+        null,
+        positionalParameters: params,
+        returnType: _mapType(node.function.returnType),
+      ),
+      isStatic: true,
+      isExternal: true,
+      fileUri: node.fileUri,
+    )..fileOffset = node.fileOffset;
+    nativeProc.addAnnotation(
+      ConstantExpression(
+        InstanceConstant(api.nativeClass.reference, [
+          _mapSignature(nativeType),
+        ], {
+          api.nativeSymbol.fieldReference: symbol is StringConstant
+              ? symbol
+              : StringConstant(node.name.text),
+          api.nativeAssetId.fieldReference:
+              native.fieldValues[api.nativeAssetId.fieldReference] ??
+              NullConstant(),
+          api.nativeIsLeaf.fieldReference:
+              native.fieldValues[api.nativeIsLeaf.fieldReference] ??
+              BoolConstant(false),
+        }),
+      ),
+    );
+    final enclosingClass = node.enclosingClass;
+    if (enclosingClass != null) {
+      _addedClassProcedures.add((enclosingClass, nativeProc));
+    } else {
+      _addedProcedures.add(nativeProc);
+    }
+
+    // f(a) => fromMirror(_f$ffi(toMirror(a)))
+    final call = StaticInvocation(
+      nativeProc,
+      Arguments([
+        for (final p in node.function.positionalParameters)
+          _toNative(VariableGet(p), p.type),
+      ]),
+    )..fileOffset = node.fileOffset;
+    final result = _fromNative(call, node.function.returnType);
+    node.annotations.remove(annotation);
+    node.isExternal = false;
+    node.function.body = node.function.returnType is VoidType
+        ? (Block([ExpressionStatement(result)])..parent = node.function)
+        : (ReturnStatement(result)..parent = node.function);
+    node.function.body!.parent = node.function;
+    node.addAnnotation(ConstantExpression(_pragma('vm:prefer-inline')));
+    return node;
+  }
+
+  // --------------------------------------------------- use sites, callbacks
+
+  Uri get _fileUri => _member?.fileUri ?? library.fileUri;
+
+  @override
+  TreeNode visitStaticInvocation(StaticInvocation node) {
+    node.transformChildren(this);
+    final target = node.target;
+    if (target == api.asFunction || target == api.lookupFunction) {
+      return _nativeToDart(node);
+    }
+    if (target == api.isolateLocal ||
+        target == api.listener ||
+        target == api.fromFunction) {
+      return _dartToNative(node);
+    }
+    return node;
+  }
+
+  /// `p.asFunction<NS, DS>()` / `lib.lookupFunction<NS, DS>(name)`: the
+  /// mirror signatures, and the result wrapped by a generated
+  /// `DS _raya$ffiCall(DS' f) => (C a) => fromMirror(f(toMirror(a)))`.
+  Expression _nativeToDart(StaticInvocation node) {
+    final types = node.arguments.types;
+    if (types.length != 2) return node;
+    final nativeSig = types[0], dartSig = types[1];
+    if (nativeSig is! FunctionType || dartSig is! FunctionType) return node;
+    if (!_mentionsValue(nativeSig) && !_mentionsValue(dartSig)) return node;
+    if (dartSig.namedParameters.isNotEmpty ||
+        dartSig.typeParameters.isNotEmpty) {
+      return node;
+    }
+    if (!_check(nativeSig, node.fileOffset, _fileUri) ||
+        !_check(dartSig, node.fileOffset, _fileUri)) {
+      return node;
+    }
+    final mappedDart = _mapSignature(dartSig);
+    types[0] = _mapSignature(nativeSig);
+    types[1] = mappedDart;
+
+    final f = PositionalParameter(
+      cosmeticName: 'f',
+      type: mappedDart,
+      isSynthesized: true,
+    );
+    final params = [
+      for (var i = 0; i < dartSig.positionalParameters.length; i++)
+        PositionalParameter(
+          cosmeticName: 'a$i',
+          type: dartSig.positionalParameters[i],
+          isSynthesized: true,
+        ),
+    ];
+    final call = FunctionInvocation(
+      FunctionAccessKind.FunctionType,
+      VariableGet(f),
+      Arguments([
+        for (final p in params) _toNative(VariableGet(p), p.type),
+      ]),
+      functionType: mappedDart,
+    );
+    final closure = FunctionExpression(
+      FunctionNode(
+        ReturnStatement(_fromNative(call, dartSig.returnType)),
+        positionalParameters: params,
+        returnType: dartSig.returnType,
+      )..fileOffset = node.fileOffset,
+    )..fileOffset = node.fileOffset;
+    final helper = _addHelper(
+      r'_raya$ffiCall',
+      FunctionNode(
+        ReturnStatement(closure),
+        positionalParameters: [f],
+        returnType: dartSig,
+      ),
+      _fileUri,
+      node.fileOffset,
+      preferInline: true,
+    );
+    return StaticInvocation(helper, Arguments([node]))
+      ..fileOffset = node.fileOffset;
+  }
+
+  /// `NativeCallable<NS>.isolateLocal(g)`, `.listener(g)` and
+  /// `Pointer.fromFunction<NS>(g)`: the mirror signature, and `g` wrapped in
+  /// `(_C$ffi a) => toMirror(g(fromMirror(a)))` (a generated static function
+  /// for `fromFunction`). The result keeps its declared static type.
+  Expression _dartToNative(StaticInvocation node) {
+    final types = node.arguments.types;
+    if (types.length != 1 || node.arguments.positional.isEmpty) return node;
+    final nativeSig = types[0];
+    if (nativeSig is! FunctionType || !_mentionsValue(nativeSig)) return node;
+    if (!_check(nativeSig, node.fileOffset, _fileUri)) return node;
+    final callback = node.arguments.positional[0];
+
+    // The Dart signature: the callback's, from the native one (a value class
+    // maps to itself, everything else is the callback's own business).
+    final FunctionType dartSig;
+    Procedure? staticTarget;
+    if (callback is ConstantExpression &&
+        callback.constant is StaticTearOffConstant) {
+      staticTarget = (callback.constant as StaticTearOffConstant).target;
+      dartSig = staticTarget.function.computeThisFunctionType(
+        Nullability.nonNullable,
+      );
+    } else if (callback is StaticTearOff) {
+      staticTarget = callback.target;
+      dartSig = staticTarget.function.computeThisFunctionType(
+        Nullability.nonNullable,
+      );
+    } else if (node.target == api.fromFunction) {
+      return node; // Not static: the FFI transform reports it.
+    } else {
+      final member = _member;
+      if (member == null) return node;
+      final t = callback.getStaticType(StaticTypeContext(member, _env));
+      if (t is! FunctionType) return node;
+      dartSig = t;
+    }
+    if (dartSig.positionalParameters.length !=
+            nativeSig.positionalParameters.length ||
+        !_check(dartSig, node.fileOffset, _fileUri)) {
+      return node;
+    }
+    final mappedNative = _mapSignature(nativeSig);
+    final mappedDart = _mapSignature(dartSig);
+
+    // (a0, a1) => toMirror(g(fromMirror(a0), a1))
+    FunctionNode wrapper(Expression Function() g, FunctionType gType) {
+      final params = [
+        for (var i = 0; i < mappedDart.positionalParameters.length; i++)
+          PositionalParameter(
+            cosmeticName: 'a$i',
+            type: mappedDart.positionalParameters[i],
+            isSynthesized: true,
+          ),
+      ];
+      final args = [
+        for (var i = 0; i < params.length; i++)
+          _fromNative(VariableGet(params[i]), dartSig.positionalParameters[i]),
+      ];
+      final call = staticTarget != null
+          ? StaticInvocation(staticTarget, Arguments(args))
+          : FunctionInvocation(
+              FunctionAccessKind.FunctionType,
+              g(),
+              Arguments(args),
+              functionType: gType,
+            );
+      final result = _toNative(call, dartSig.returnType);
+      return FunctionNode(
+        dartSig.returnType is VoidType
+            ? Block([ExpressionStatement(result)])
+            : ReturnStatement(result),
+        positionalParameters: params,
+        returnType: mappedDart.returnType,
+      )..fileOffset = node.fileOffset;
+    }
+
+    final Expression newCallback;
+    if (staticTarget != null) {
+      // A static function: fromFunction needs one, and it's cheapest.
+      final helper = _addHelper(
+        r'_raya$ffiCallback',
+        wrapper(() => throw StateError('static'), dartSig),
+        _fileUri,
+        node.fileOffset,
+      );
+      newCallback = ConstantExpression(
+        StaticTearOffConstant(helper),
+        helper.function.computeThisFunctionType(Nullability.nonNullable),
+      )..fileOffset = callback.fileOffset;
+    } else {
+      // (DS g) => (a) => toMirror(g(fromMirror(a))), applied to the callback.
+      final g = PositionalParameter(
+        cosmeticName: 'g',
+        type: dartSig,
+        isSynthesized: true,
+      );
+      final closure = FunctionExpression(wrapper(() => VariableGet(g), dartSig))
+        ..fileOffset = node.fileOffset;
+      final helper = _addHelper(
+        r'_raya$ffiCallback',
+        FunctionNode(
+          ReturnStatement(closure),
+          positionalParameters: [g],
+          returnType: mappedDart,
+        ),
+        _fileUri,
+        node.fileOffset,
+      );
+      newCallback = StaticInvocation(helper, Arguments([callback]))
+        ..fileOffset = callback.fileOffset;
+    }
+    node.arguments.positional[0] = newCallback..parent = node.arguments;
+    final originalType = FunctionTypeInstantiator.instantiate(
+      node.target.function.computeThisFunctionType(Nullability.nonNullable),
+      [nativeSig],
+    ).returnType;
+    types[0] = mappedNative;
+    // The rewritten call creates a NativeCallable / Pointer of the mirror
+    // signature; code around it still sees the declared one.
+    return StaticInvocation(
+      api.unsafeCast,
+      Arguments([node], types: [originalType]),
+    )..fileOffset = node.fileOffset;
+  }
+}
