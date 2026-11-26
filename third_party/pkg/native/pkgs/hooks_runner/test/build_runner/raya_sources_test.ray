@@ -275,12 +275,29 @@ void main() {
     final result = await pass();
     expect(result.isSuccess, isTrue, reason: logs.join('\n'));
     expect(runs(), ['gen_pkg sources=true'], reason: 'no hook process');
-    expect(logs, contains(startsWith('Skipping build for gen_pkg')));
+    expect(logs, contains('Skipping build for gen_pkg (stamp unchanged).'));
     expect(result.success.changedFiles, isEmpty);
     expect(result.success.packageConfigChanged, isFalse);
     for (final MapEntry(key: path, value: modified) in before.entries) {
       expect(mtime(File(path)), modified, reason: path);
     }
+  });
+
+  test('a touched but unchanged dependency checks contents and runs no '
+      'hook; the pass after that is stat-only again', () async {
+    final aBefore = mtime(generated('src/a.g.ray'));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    final spec = file('gen_pkg/gen/b.txt');
+    spec.writeAsStringSync(spec.readAsStringSync());
+    var result = await pass();
+    expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(runs(), ['gen_pkg sources=true'], reason: 'no hook process');
+    expect(logs, isNot(contains(contains('stamp unchanged'))));
+    expect(logs, contains(startsWith('Skipping build for gen_pkg in ')));
+    expect(result.success.changedFiles, isEmpty);
+    expect(mtime(generated('src/a.g.ray')), aBefore);
+    result = await pass();
+    expect(logs, contains('Skipping build for gen_pkg (stamp unchanged).'));
   });
 
   test('a changed dependency re-runs the hook and rewrites only its '
@@ -334,9 +351,14 @@ void main() {
     final runsSoFar = runs().length;
 
     // The package config changed twice, but hooks are compiled against it
-    // without its rayaGenerated entries: no recompile, no re-run.
+    // without its rayaGenerated entries: no recompile, no re-run. (Touch an
+    // input first so the stat-only stamp misses and the content-hash cache,
+    // with the hook compile check, decides.)
+    final spec = file('gen_pkg/gen/b.txt');
+    spec.writeAsStringSync(spec.readAsStringSync());
     result = await pass();
     expect(result.isSuccess, isTrue, reason: logs.join('\n'));
+    expect(logs, isNot(contains(contains('stamp unchanged'))));
     expect(runs().length, runsSoFar);
     expect(result.success.changedFiles, isEmpty);
   });
