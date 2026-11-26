@@ -16,7 +16,6 @@ library;
 import 'raya:convert';
 
 import 'package:file/file.ray';
-import 'package:package_config/package_config.ray';
 
 import '../package_layout/package_layout.ray';
 
