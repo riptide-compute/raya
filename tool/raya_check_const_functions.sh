@@ -90,9 +90,15 @@ for t in "$corpus"/*_test.ray; do
     continue
   fi
   # dartk
+  started=$SECONDS
   "$raya" pkg/front_end/tool/compile.ray --platform="$platform" $flag \
     -o "$work/$name.dill" "$t" >"$work/$name.log" 2>&1
   ! grep -q "Error:" "$work/$name.log" || { cat "$work/$name.log" >&2; fail "$name (dartk compile)"; }
+  # D5: hot_members_test's loops must not copy the collection on every
+  # access (they took minutes to compile when they did).
+  if [[ "$name" == hot_members_test && $((SECONDS - started)) -gt 60 ]]; then
+    fail "$name took $((SECONDS - started)) s to compile (D5: a hot member copies the collection)"
+  fi
   "$raya" run "$work/$name.dill" || fail "$name (dartk)"
   # dartkp
   "$raya" pkg/vm/bin/gen_kernel.ray --platform="$lib/vm_platform_product.dill" \

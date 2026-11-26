@@ -40,6 +40,15 @@ const Map<List<int>, int> twoKeys() {
   return m;
 }
 
+// The size of a `join` or `replaceAll` result is checked before it is built.
+const int joined() => List<String>.filled(3, 'a').join('x' * 6000000).length;
+//                                                ^
+// [context 6] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int replaced() => ('a' * 3).replaceAll('', 'x' * 3000000).length;
+//                                ^
+// [context 7] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
 const int a = filled();
 //        ^
 // [context 1] Evaluating 'a' took more than 10,000,000 steps.
@@ -74,5 +83,19 @@ const Map<List<int>, int> e = twoKeys();
 //                            ^
 // [cfe 5] Constant evaluation error:
 // [context 5] The key '<int>[1]' conflicts with another existing key in the map.
+
+const int f = joined();
+//        ^
+// [context 6] Evaluating 'f' took more than 10,000,000 steps.
+//            ^
+// [cfe 6] Constant evaluation error:
+// [context 6] While evaluating the call to 'joined'.
+
+const int g = replaced();
+//        ^
+// [context 7] Evaluating 'g' took more than 10,000,000 steps.
+//            ^
+// [cfe 7] Constant evaluation error:
+// [context 7] While evaluating the call to 'replaced'.
 
 void main() {}

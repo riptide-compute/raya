@@ -110,6 +110,10 @@ LinkedHashMap<Constant, Constant> _rayaNewMap() =>
 LinkedHashSet<Constant> _rayaNewSet() =>
     new LinkedHashSet<Constant>(equals: _rayaKeyEquals, hashCode: _rayaKeyHash);
 
+/// Raya (SP-022), D5: elements or keys removed from a scratch set or map
+/// since it was last compacted (see `compactAfterRemovals`).
+final Expando<int> _rayaRemoved = new Expando<int>('raya const removed');
+
 /// A map made in a const function.
 class _RayaMap extends _RayaScratch {
   final DartType keyType;
@@ -1914,6 +1918,8 @@ extension _RayaHooks on _RayaConstEvaluator {
     if (iterable is AbortConstant) return new AbortStatus(iterable);
     Iterator<Constant>? live = liveIterator(iterable);
     if (live != null) {
+      AbortConstant? over = chargeDeletedSlots(iterable, node);
+      if (over != null) return new AbortStatus(over);
       return forInLive(node, live, (Constant element) {
         return ev.withNewEnvironment(() {
           ev.env.addVariableValue(node.variable, element);
@@ -2073,6 +2079,59 @@ const Set<String> _rayaArgumentOps = {
 };
 
 extension _RayaNatives on _RayaConstEvaluator {
+  /// Raya (SP-022), D5: the host's hash sets and maps leave a deleted slot
+  /// for every removed element, and only an insertion that fills the table
+  /// cleans them up, so after many removals `first`, `last` or the start of
+  /// a for-in walks over them. Removals are counted per scratch set or map
+  /// ([_rayaRemoved]); once more has been removed from [collection] (a
+  /// scratch set or map, [lengthBefore] long before the operation) than it
+  /// holds, it is rebuilt in the same order, which costs no more than the
+  /// removals did. Until then [chargeDeletedSlots] charges the walk.
+  void compactAfterRemovals(Constant collection, int lengthBefore) {
+    if (collection is _RayaSet) {
+      LinkedHashSet<Constant> set = collection.set;
+      if (set.length >= lengthBefore) return;
+      int removed = (_rayaRemoved[set] ?? 0) + lengthBefore - set.length;
+      if (removed <= set.length + 16) {
+        _rayaRemoved[set] = removed;
+        return;
+      }
+      List<Constant> elements = set.toList();
+      set
+        ..clear()
+        ..addAll(elements);
+      _rayaRemoved[set] = null;
+    } else if (collection is _RayaMap) {
+      LinkedHashMap<Constant, Constant> map = collection.map;
+      if (map.length >= lengthBefore) return;
+      int removed = (_rayaRemoved[map] ?? 0) + lengthBefore - map.length;
+      if (removed <= map.length + 16) {
+        _rayaRemoved[map] = removed;
+        return;
+      }
+      List<MapEntry<Constant, Constant>> entries = map.entries.toList();
+      map
+        ..clear()
+        ..addEntries(entries);
+      _rayaRemoved[map] = null;
+    }
+  }
+
+  /// Charges a walk over the deleted slots of [value] (a scratch set, or a
+  /// view of a scratch map) that `first`, `last` or the start of a for-in
+  /// makes on the host: one step per 64 slots, about what a step of
+  /// evaluation costs (D5). Null, or the over-budget error.
+  AbortConstant? chargeDeletedSlots(Constant value, TreeNode node) {
+    Object? host = value is _RayaSet
+        ? value.set
+        : value is _RayaIterable
+        ? value.viewOf
+        : null;
+    if (host == null) return null;
+    int removed = _rayaRemoved[host] ?? 0;
+    return removed < 64 ? null : charge(removed >> 6, node);
+  }
+
   /// Runs a host operation. A host error is thrown into the const function
   /// (where it can be caught), as at run time.
   Constant hostOp(TreeNode node, Constant Function() operation) {
@@ -2245,12 +2304,21 @@ extension _RayaNatives on _RayaConstEvaluator {
         ? ''
         : asString(positional[0]) ?? '';
     List<String> texts = <String>[];
+    int size = 0;
     for (Constant element in elements) {
       Object text = interpolate(node, element);
       if (text is AbortConstant) return text;
       texts.add(text as String);
+      size += text.length;
     }
-    return _string(texts.join(separator));
+    // Raya (SP-022), D5: the result's size is checked before it is built.
+    return hostOp(node, () {
+      checkFits(
+        size + sizeProduct(texts.length - 1, separator.length),
+        node,
+      );
+      return _string(texts.join(separator));
+    });
   }
 
   InstanceConstant mapEntry(DartType keyType, DartType valueType, Constant key, Constant value) =>
@@ -2699,9 +2767,24 @@ extension _RayaNatives on _RayaConstEvaluator {
     if (receiver is _RayaIterable && receiver.viewOf != null) {
       viewed = receiver.viewOf!;
       viewedLength = viewed.length;
+      // D5: a method of a view works on a snapshot of the map as it is now;
+      // the copy is charged before it is made, so a loop calling one can't
+      // copy more than the budget allows.
+      AbortConstant? over = charge(viewedLength, node);
+      if (over != null) return over;
       receiver = receiver.refreshed(coreTypes.iterableClass);
     }
+    // D5: a scratch set or map that shrinks is compacted once enough has been
+    // removed, so the host's deleted slots can't make `first` or a lookup
+    // cost more than the steps already charged.
+    Constant shrinkable = normalize(receiver);
+    int lengthBefore = shrinkable is _RayaSet
+        ? shrinkable.set.length
+        : shrinkable is _RayaMap
+        ? shrinkable.map.length
+        : -1;
     Constant result = _invoke(node, op, receiver, positional, named, types);
+    if (lengthBefore >= 0) compactAfterRemovals(shrinkable, lengthBefore);
     if (result is AbortConstant) return result;
     if (viewed != null && viewed.length != viewedLength) {
       return throwHost(node, new ConcurrentModificationError(viewed));
@@ -2860,26 +2943,40 @@ extension _RayaNatives on _RayaConstEvaluator {
         case 'isNotEmpty':
           result = _bool(set.isNotEmpty);
         default:
-          result = iterableGet(
-            node,
-            name,
-            receiver.elementType,
-            set.toList(),
-          );
+          // `first`, `last` and `single` from the set itself, without
+          // copying it (D5).
+          AbortConstant? over = chargeDeletedSlots(receiver, node);
+          if (over != null) return over;
+          result = iterableGet(node, name, receiver.elementType, set);
       }
     } else if (receiver is SetConstant) {
       result = iterableGet(node, name, receiver.typeArgument, receiver.entries);
     } else if (receiver is _RayaIterable) {
       Map<Constant, Constant>? viewOf = receiver.viewOf;
-      result = viewOf != null && name == 'length'
-          // A live view of a scratch map, without copying it.
-          ? _int(viewOf.length)
-          : iterableGet(
-              node,
-              name,
-              receiver.elementType,
-              receiver.view?.toList() ?? receiver.elements,
-            );
+      Iterable<Constant>? view = receiver.view;
+      if (viewOf != null && name == 'length') {
+        // A live view of a scratch map, without copying it.
+        result = _int(viewOf.length);
+      } else if (view != null) {
+        // Raya (SP-022), D5: answered from the live view without copying
+        // it. `first`, `single`, `isEmpty` and `isNotEmpty` read at most two
+        // elements; `last` walks the view, as at run time, and is charged
+        // for it.
+        if (name == 'last') {
+          AbortConstant? over = charge(viewOf?.length ?? 0, node);
+          if (over != null) return over;
+        }
+        AbortConstant? over = chargeDeletedSlots(receiver, node);
+        if (over != null) return over;
+        result = iterableGet(node, name, receiver.elementType, view);
+      } else {
+        result = iterableGet(
+          node,
+          name,
+          receiver.elementType,
+          receiver.elements,
+        );
+      }
     } else if (receiver is _RayaHost) {
       result = hostGet(name, receiver);
     } else if (receiver is InstanceConstant) {
@@ -3185,15 +3282,22 @@ extension _RayaNatives on _RayaConstEvaluator {
           ]),
         );
       case 'replaceAll':
-        return hostOp(
-          node,
-          () => _string(
-            s.replaceAll(
-              _stringArg(positional, 0, node),
-              _stringArg(positional, 1, node),
-            ),
-          ),
-        );
+        return hostOp(node, () {
+          String from = _stringArg(positional, 0, node);
+          String to = _stringArg(positional, 1, node);
+          // Raya (SP-022), D5: the result's size is checked before it is
+          // built, as for `*` and `padLeft`.
+          if (to.length > from.length) {
+            int matches = from.isEmpty
+                ? s.length + 1
+                : from.allMatches(s).length;
+            checkFits(
+              s.length + sizeProduct(matches, to.length - from.length),
+              node,
+            );
+          }
+          return _string(s.replaceAll(from, to));
+        });
       case 'replaceFirst':
         return hostOp(
           node,
@@ -3546,11 +3650,14 @@ extension _RayaNatives on _RayaConstEvaluator {
     return null;
   }
 
+  /// `length`, `isEmpty`, `isNotEmpty`, `first`, `last` or `single` of
+  /// [elements]: a list, a scratch set or a live map view, read without
+  /// copying it.
   Constant? iterableGet(
     Expression node,
     String name,
     DartType elementType,
-    List<Constant> elements,
+    Iterable<Constant> elements,
   ) {
     switch (name) {
       case 'length':
@@ -3819,6 +3926,12 @@ extension _RayaNatives on _RayaConstEvaluator {
       case 'toSet':
         return newSet(elementType)..set.addAll(read);
     }
+    // Raya (SP-022), D5: the other members work on a copy of the set, charged
+    // before it is made, so a loop calling one can't copy more than the
+    // budget allows (`first`, `last`, `isEmpty`... are properties, answered
+    // from the set itself).
+    AbortConstant? over = charge(read.length, node);
+    if (over != null) return over;
     return iterableInvoke(
       node,
       op,
@@ -3865,13 +3978,22 @@ extension _RayaNatives on _RayaConstEvaluator {
               ? asString(positional[1]) ?? ''
               : '';
           List<String> texts = <String>[];
+          int size = 0;
           for (Constant element in elements) {
             Object text = interpolate(node, element);
             if (text is AbortConstant) return text;
             texts.add(text as String);
+            size += text.length;
           }
-          value.writeAll(texts, separator);
-          return ev.nullConstant;
+          // Raya (SP-022), D5: the size is checked before it is written.
+          return hostOp(node, () {
+            checkFits(
+              size + sizeProduct(texts.length - 1, separator.length),
+              node,
+            );
+            value.writeAll(texts, separator);
+            return ev.nullConstant;
+          });
         case 'clear':
           value.clear();
           return ev.nullConstant;
@@ -4352,6 +4474,8 @@ class _RayaCompiler {
       Iterator<Constant>? live = r.liveIterator(value);
       if (live != null) {
         // Raya (SP-022): a scratch set or map view, iterated live.
+        AbortConstant? over = r.chargeDeletedSlots(value, node);
+        if (over != null) return new AbortStatus(over);
         return r.forInLive(node, live, (Constant element) {
           f.slots[slot] = boxed ? new _RayaCell(element) : element;
           return body(f);
