@@ -9,6 +9,7 @@ import "raya:math" as math;
 import "raya:math" as math;
 import "raya:typed_data";
 
+typedef Spot = self::Point;
 class Color extends core::_Enum /*isEnum*/  {
   enum-element static const field self::Color red = #C3;
   enum-element static const field self::Color green = #C6;
@@ -25,6 +26,11 @@ class Point extends core::Object /*hasConstConstructor*/  {
   const constructor •(initializing-formal core::int x, initializing-formal core::int y) → self::Point
     : self::Point::x = x, self::Point::y = y, super core::Object::•()
     ;
+  const constructor zero() → self::Point
+    : self::Point::x = 0, self::Point::y = 0, super core::Object::•()
+    ;
+  static const factory origin() → self::Point /* redirection-target: self::Point::zero */
+    return new self::Point::zero();
 }
 class Holder extends core::Object {
   static const field core::int base = #C8;
@@ -198,8 +204,19 @@ static method everything(core::int n, core::List<core::int> input) → core::int
   total = total.{core::num::+}(record.count{core::int}.{core::num::+}(#C8){(core::num) → core::int}.{core::num::+}(#C6.{core::_Enum::index}{core::int}){(core::num) → core::int}){(core::num) → core::int};
   return total;
 }
+@#C12
+static method tearOffs() → core::int {
+  final core::List<core::int> generated = core::_GrowableList::generate<core::int>(3, #C16);
+  final (core::int) → core::int h = #C16;
+  final (core::int, core::int) → self::Point make = #C17;
+  final () → self::Point origin = #C18;
+  final () → self::Point spot = #C19;
+  final (core::num) → core::double root = #C20;
+  return generated.{core::Iterable::last}{core::int}.{core::num::+}(h(1){(core::int) → core::int}){(core::num) → core::int}.{core::num::+}(make(1, 2){(core::int, core::int) → self::Point}.{self::Point::x}{core::int}){(core::num) → core::int}.{core::num::+}(origin(){() → self::Point}.{self::Point::y}{core::int}){(core::num) → core::int}.{core::num::+}(spot(){() → self::Point}.{self::Point::x}{core::int}){(core::num) → core::int}.{core::num::+}(root(4){(core::num) → core::double}.{core::num::toInt}(){() → core::int}){(core::num) → core::int};
+}
 static method main() → void {
   core::print(self::everything(3, core::_GrowableList::_literal3<core::int>(1, 2, 3)));
+  core::print(self::tearOffs());
 }
 
 constants  {
@@ -218,12 +235,17 @@ constants  {
   #C13 = 2
   #C14 = self::Point {x:#C4, y:#C13}
   #C15 = 3.141592653589793
+  #C16 = static-tearoff self::helper
+  #C17 = constructor-tearoff self::Point::•
+  #C18 = redirecting-factory-tearoff self::Point::origin
+  #C19 = constructor-tearoff self::Point::zero
+  #C20 = static-tearoff math::sqrt
 }
 
 Extra constant evaluation status:
-Evaluated: RecordLiteral @ org-dartlang-testcase:///body.ray:53:16 -> RecordConstant(const (1, 2))
-Evaluated: InstanceInvocation @ org-dartlang-testcase:///body.ray:118:21 -> DoubleConstant(314.1592653589793)
-Extra constant evaluation: evaluated: 285, effectively constant: 2
+Evaluated: RecordLiteral @ org-dartlang-testcase:///body.ray:57:16 -> RecordConstant(const (1, 2))
+Evaluated: InstanceInvocation @ org-dartlang-testcase:///body.ray:122:21 -> DoubleConstant(314.1592653589793)
+Extra constant evaluation: evaluated: 310, effectively constant: 2
 
 
 Constructor coverage from constants:

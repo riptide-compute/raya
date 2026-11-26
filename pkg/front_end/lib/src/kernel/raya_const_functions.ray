@@ -14,6 +14,8 @@
 
 import 'package:_fe_analyzer_shared/src/raya/const_allowlist.ray';
 import 'package:kernel/ast.ray';
+import 'package:kernel/constructor_tearoff_lowering.ray'
+    show isTearOffLowering;
 import 'package:kernel/core_types.ray';
 
 import '../codes/cfe_codes.ray' show LocatedMessage, Message;
@@ -274,6 +276,48 @@ class _RayaConstBodyChecker extends RecursiveVisitor {
   void visitInstanceTearOff(InstanceTearOff node) {
     _checkTarget(node.interfaceTarget, node, isInstance: true);
     super.visitInstanceTearOff(node);
+  }
+
+  // A tear-off lets the function value be called later, so it's checked as a
+  // call: allowed for const functions, const constructors and the allowlist.
+
+  @override
+  void visitStaticTearOff(StaticTearOff node) {
+    Member? target = _tearOffTarget(node.target);
+    if (target != null) _checkTarget(target, node);
+    super.visitStaticTearOff(node);
+  }
+
+  @override
+  void visitConstructorTearOff(ConstructorTearOff node) {
+    _checkTarget(node.target, node);
+    super.visitConstructorTearOff(node);
+  }
+
+  @override
+  void visitRedirectingFactoryTearOff(RedirectingFactoryTearOff node) {
+    _checkTarget(node.target, node);
+    super.visitRedirectingFactoryTearOff(node);
+  }
+
+  // A typedef tear-off (`TypedefTearOff`) wraps one of the tear-offs above,
+  // which the recursive visit checks.
+
+  /// The member a static tear-off of [procedure] stands for: the constructor
+  /// or factory when [procedure] is a lowered constructor, factory or typedef
+  /// tear-off (targets that lower tear-offs), otherwise [procedure]. Null when
+  /// a lowering's body doesn't show its target, so no false error is reported.
+  static Member? _tearOffTarget(Procedure procedure) {
+    if (!isTearOffLowering(procedure)) return procedure;
+    Statement? body = procedure.function.body;
+    if (body is ReturnStatement) {
+      Expression? expression = body.expression;
+      if (expression is ConstructorInvocation) return expression.target;
+      if (expression is StaticInvocation) {
+        return _tearOffTarget(expression.target);
+      }
+    }
+    return null;
   }
 
   @override

@@ -6,6 +6,7 @@ import "raya:io";
 import "raya:isolate";
 import "raya:math" as math;
 
+typedef IntBox = self::Box<core::int>;
 class Store extends core::Object {
   static field core::int count;
   synthetic constructor •() → self::Store
@@ -23,6 +24,16 @@ class Point extends core::Object /*hasConstConstructor*/  {
 }
 class Mutable extends core::Object {
   constructor •() → self::Mutable
+    ;
+  static factory make() → self::Mutable /* redirection-target: self::Mutable::• */
+    return new self::Mutable::•();
+  static method s(core::int x) → core::int
+    ;
+  method m(core::int x) → core::int
+    ;
+}
+class Box<T extends core::Object? = dynamic> extends core::Object {
+  constructor •() → self::Box<self::Box::T%>
     ;
 }
 static field core::int counter;
@@ -43,6 +54,27 @@ static method asyncInside() → core::int
   ;
 @#C3
 static method nonConstCalls(self::Point p) → core::int
+  ;
+@#C3
+static method tearOffPassed() → core::List<core::int>
+  ;
+@#C3
+static method tearOffCalledLater() → core::int
+  ;
+@#C3
+static method staticTearOff() → core::Object
+  ;
+@#C3
+static method constructorTearOff() → core::Object
+  ;
+@#C3
+static method redirectingFactoryTearOff() → core::Object
+  ;
+@#C3
+static method typedefTearOff() → core::Object
+  ;
+@#C3
+static method instanceTearOff(self::Mutable m) → core::Object
   ;
 @#C3
 static method dynamicCalls(dynamic d) → core::int

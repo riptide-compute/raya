@@ -13,7 +13,11 @@ class Point {
   final int x;
   final int y;
   const Point(this.x, this.y);
+  const Point.zero() : x = 0, y = 0;
+  const factory Point.origin() = Point.zero;
 }
+
+typedef Spot = Point;
 
 class Holder {
   static const int base = 3;
@@ -121,6 +125,23 @@ const int everything(int n, List<int> input) {
   return total;
 }
 
+// Tear-offs of const functions, const constructors and allowlisted members.
+const int tearOffs() {
+  final generated = List<int>.generate(3, helper);
+  final h = helper;
+  final make = Point.new;
+  final origin = Point.origin;
+  final spot = Spot.zero;
+  final root = math.sqrt;
+  return generated.last +
+      h(1) +
+      make(1, 2).x +
+      origin().y +
+      spot().x +
+      root(4).toInt();
+}
+
 void main() {
   print(everything(3, [1, 2, 3]));
+  print(tearOffs());
 }

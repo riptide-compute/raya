@@ -22,7 +22,16 @@ class Point {
 
 class Mutable {
   Mutable();
+  factory Mutable.make() = Mutable;
+  static int s(int x) => x;
+  int m(int x) => x;
 }
+
+class Box<T> {
+  Box();
+}
+
+typedef IntBox = Box<int>;
 
 int plain(int x) => x;
 
@@ -60,6 +69,25 @@ const int nonConstCalls(Point p) {
   print(m);
   return plain(1) + p.twice() + math.sin(1.0).toInt();
 }
+
+// Tear-offs of non-const functions and constructors: the function value can
+// be called later, so a tear-off is checked as a call.
+const List<int> tearOffPassed() => List.generate(3, plain);
+
+const int tearOffCalledLater() {
+  var f = plain;
+  return f(1);
+}
+
+const Object staticTearOff() => Mutable.s;
+
+const Object constructorTearOff() => Mutable.new;
+
+const Object redirectingFactoryTearOff() => Mutable.make;
+
+const Object typedefTearOff() => IntBox.new;
+
+const Object instanceTearOff(Mutable m) => m.m;
 
 // Dynamic calls.
 const int dynamicCalls(dynamic d) {

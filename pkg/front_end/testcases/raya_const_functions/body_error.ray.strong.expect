@@ -2,32 +2,32 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:31: Error: A const function can't use the non-const variable 'counter'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:39:31: Error: A const function can't use the non-const variable 'counter'.
 // Try making 'counter' const, or passing its value as a parameter.
 // const int readsVariables() => counter + finalTopLevel + Store.count;
 //                               ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:41: Error: A const function can't use the non-const variable 'finalTopLevel'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:39:41: Error: A const function can't use the non-const variable 'finalTopLevel'.
 // Try making 'finalTopLevel' const, or passing its value as a parameter.
 // const int readsVariables() => counter + finalTopLevel + Store.count;
 //                                         ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:30:63: Error: A const function can't use the non-const variable 'Store.count'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:39:63: Error: A const function can't use the non-const variable 'Store.count'.
 // Try making 'Store.count' const, or passing its value as a parameter.
 // const int readsVariables() => counter + finalTopLevel + Store.count;
 //                                                               ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:33:3: Error: A const function can't use the non-const variable 'counter'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:42:3: Error: A const function can't use the non-const variable 'counter'.
 // Try making 'counter' const, or passing its value as a parameter.
 //   counter = 1;
 //   ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:34:9: Error: A const function can't use the non-const variable 'Store.count'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:43:9: Error: A const function can't use the non-const variable 'Store.count'.
 // Try making 'Store.count' const, or passing its value as a parameter.
 //   Store.count = 2;
 //         ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:35:9: Error: A const function can only call const functions, but 'Store.total' isn't const.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:44:9: Error: A const function can only call const functions, but 'Store.total' isn't const.
 // Try making 'Store.total' const.
 //   Store.total = 3;
 //         ^
@@ -35,27 +35,27 @@ library;
 //   static set total(int v) {}
 //              ^^^^^^^^^^^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:41:12: Error: A const function can't declare a late variable.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:50:12: Error: A const function can't declare a late variable.
 // Try removing 'late' and initializing the variable where it's declared.
 //   late int x;
 //            ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:48:16: Error: A const function can't contain asynchronous code or generators.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:57:16: Error: A const function can't contain asynchronous code or generators.
 // Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.
 //   Future<int> f() async => await Future.value(1);
 //                ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:48:41: Error: A const function can't call 'Future.value'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:57:41: Error: A const function can't call 'Future.value'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   Future<int> f() async => await Future.value(1);
 //                                         ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:49:18: Error: A const function can't contain asynchronous code or generators.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:58:18: Error: A const function can't contain asynchronous code or generators.
 // Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.
 //   Iterable<int> g() sync* {
 //                  ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:59:13: Error: A const function can only call const functions, but 'Mutable' isn't const.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:68:13: Error: A const function can only call const functions, but 'Mutable' isn't const.
 // Try making 'Mutable' const.
 //   final m = Mutable();
 //             ^
@@ -63,86 +63,139 @@ library;
 //   Mutable();
 //   ^^^^^^^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:60:3: Error: A const function can't call 'print'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:69:3: Error: A const function can't call 'print'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   print(m);
 //   ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:10: Error: A const function can only call const functions, but 'plain' isn't const.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:70:10: Error: A const function can only call const functions, but 'plain' isn't const.
 // Try making 'plain' const.
 //   return plain(1) + p.twice() + math.sin(1.0).toInt();
 //          ^
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:27:5: Context: Try making 'plain' const.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:36:5: Context: Try making 'plain' const.
 // int plain(int x) => x;
 //     ^^^^^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:23: Error: A const function can't call 'twice'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:70:23: Error: A const function can't call 'twice'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   return plain(1) + p.twice() + math.sin(1.0).toInt();
 //                       ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:61:38: Error: A const function can't call 'sin'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:70:38: Error: A const function can't call 'sin'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   return plain(1) + p.twice() + math.sin(1.0).toInt();
 //                                      ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:66:5: Error: A const function can't make a dynamic call.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:75:53: Error: A const function can only call const functions, but 'plain' isn't const.
+// Try making 'plain' const.
+// const List<int> tearOffPassed() => List.generate(3, plain);
+//                                                     ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:36:5: Context: Try making 'plain' const.
+// int plain(int x) => x;
+//     ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:78:11: Error: A const function can only call const functions, but 'plain' isn't const.
+// Try making 'plain' const.
+//   var f = plain;
+//           ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:36:5: Context: Try making 'plain' const.
+// int plain(int x) => x;
+//     ^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:82:41: Error: A const function can only call const functions, but 'Mutable.s' isn't const.
+// Try making 'Mutable.s' const.
+// const Object staticTearOff() => Mutable.s;
+//                                         ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:26:14: Context: Try making 'Mutable.s' const.
+//   static int s(int x) => x;
+//              ^^^^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:84:38: Error: A const function can only call const functions, but 'Mutable' isn't const.
+// Try making 'Mutable' const.
+// const Object constructorTearOff() => Mutable.new;
+//                                      ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:24:3: Context: Try making 'Mutable' const.
+//   Mutable();
+//   ^^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:86:45: Error: A const function can only call const functions, but 'Mutable.make' isn't const.
+// Try making 'Mutable.make' const.
+// const Object redirectingFactoryTearOff() => Mutable.make;
+//                                             ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:25:11: Context: Try making 'Mutable.make' const.
+//   factory Mutable.make() = Mutable;
+//           ^^^^^^^^^^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:88:34: Error: A const function can only call const functions, but 'Box' isn't const.
+// Try making 'Box' const.
+// const Object typedefTearOff() => IntBox.new;
+//                                  ^
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:31:3: Context: Try making 'Box' const.
+//   Box();
+//   ^^^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:90:46: Error: A const function can't call 'm'.
+// A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
+// const Object instanceTearOff(Mutable m) => m.m;
+//                                              ^
+//
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:94:5: Error: A const function can't make a dynamic call.
 // Try giving the receiver a static type.
 //   d.foo();
 //     ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:67:5: Error: A const function can't make a dynamic call.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:95:5: Error: A const function can't make a dynamic call.
 // Try giving the receiver a static type.
 //   d.bar = 1;
 //     ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:68:12: Error: A const function can't make a dynamic call.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:96:12: Error: A const function can't make a dynamic call.
 // Try giving the receiver a static type.
 //   return d.length;
 //            ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:73:13: Error: A const function can't use 'identityHashCode': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:101:13: Error: A const function can't use 'identityHashCode': its value isn't known at compile time.
 //   final a = identityHashCode(o);
 //             ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:74:28: Error: A const function can't call 'millisecond'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:102:28: Error: A const function can't call 'millisecond'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   final b = DateTime.now().millisecond;
 //                            ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:74:22: Error: A const function can't use 'DateTime.now': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:102:22: Error: A const function can't use 'DateTime.now': its value isn't known at compile time.
 //   final b = DateTime.now().millisecond;
 //                      ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:75:27: Error: A const function can't use 'nextInt': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:103:27: Error: A const function can't use 'nextInt': its value isn't known at compile time.
 //   final c = math.Random().nextInt(10);
 //                           ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:75:18: Error: A const function can't use 'Random': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:103:18: Error: A const function can't use 'Random': its value isn't known at compile time.
 //   final c = math.Random().nextInt(10);
 //                  ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:76:13: Error: A const function can't use 'Stopwatch': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:104:13: Error: A const function can't use 'Stopwatch': its value isn't known at compile time.
 //   final d = Stopwatch()..start();
 //             ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:76:26: Error: A const function can't use 'start': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:104:26: Error: A const function can't use 'start': its value isn't known at compile time.
 //   final d = Stopwatch()..start();
 //                          ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:77:22: Error: A const function can't use 'Platform.numberOfProcessors': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:105:22: Error: A const function can't use 'Platform.numberOfProcessors': its value isn't known at compile time.
 //   final e = Platform.numberOfProcessors;
 //                      ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:78:21: Error: A const function can't use 'Isolate.current': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:106:21: Error: A const function can't use 'Isolate.current': its value isn't known at compile time.
 //   final f = Isolate.current;
 //                     ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:79:24: Error: A const function can't use 'elapsedMicroseconds': its value isn't known at compile time.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:107:24: Error: A const function can't use 'elapsedMicroseconds': its value isn't known at compile time.
 //   return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
 //                        ^
 //
-// pkg/front_end/testcases/raya_const_functions/body_error.ray:79:52: Error: A const function can't call 'hashCode'.
+// pkg/front_end/testcases/raya_const_functions/body_error.ray:107:52: Error: A const function can't call 'hashCode'.
 // A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.
 //   return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
 //                                                    ^
@@ -158,6 +211,7 @@ import "raya:io";
 import "raya:isolate";
 import "raya:math" as math;
 
+typedef IntBox = self::Box<core::int>;
 class Store extends core::Object {
   static field core::int count = 0;
   synthetic constructor •() → self::Store
@@ -175,6 +229,17 @@ class Point extends core::Object /*hasConstConstructor*/  {
 }
 class Mutable extends core::Object {
   constructor •() → self::Mutable
+    : super core::Object::•()
+    ;
+  static factory make() → self::Mutable /* redirection-target: self::Mutable::• */
+    return new self::Mutable::•();
+  static method s(core::int x) → core::int
+    return x;
+  method m(core::int x) → core::int
+    return x;
+}
+class Box<T extends core::Object? = dynamic> extends core::Object {
+  constructor •() → self::Box<self::Box::T%>
     : super core::Object::•()
     ;
 }
@@ -214,6 +279,29 @@ static method nonConstCalls(self::Point p) → core::int {
   return self::plain(1).{core::num::+}(p.{self::Point::twice}(){() → core::int}){(core::num) → core::int}.{core::num::+}(math::sin(1.0).{core::num::toInt}(){() → core::int}){(core::num) → core::int};
 }
 @#C3
+static method tearOffPassed() → core::List<core::int>
+  return core::List::generate<core::int>(3, #C4);
+@#C3
+static method tearOffCalledLater() → core::int {
+  (core::int) → core::int f = #C4;
+  return f(1){(core::int) → core::int};
+}
+@#C3
+static method staticTearOff() → core::Object
+  return #C5;
+@#C3
+static method constructorTearOff() → core::Object
+  return #C6;
+@#C3
+static method redirectingFactoryTearOff() → core::Object
+  return #C7;
+@#C3
+static method typedefTearOff() → core::Object
+  return #C9;
+@#C3
+static method instanceTearOff(self::Mutable m) → core::Object
+  return m.{self::Mutable::m}{(core::int) → core::int};
+@#C3
 static method dynamicCalls(dynamic d) → core::int {
   d{dynamic}.foo();
   d.{dynamic}bar = 1;
@@ -237,4 +325,10 @@ constants  {
   #C1 = "raya:const"
   #C2 = null
   #C3 = core::pragma {name:#C1, options:#C2}
+  #C4 = static-tearoff self::plain
+  #C5 = static-tearoff self::Mutable::s
+  #C6 = constructor-tearoff self::Mutable::•
+  #C7 = redirecting-factory-tearoff self::Mutable::make
+  #C8 = constructor-tearoff self::Box::•
+  #C9 = instantiation #C8 <core::int>
 }
