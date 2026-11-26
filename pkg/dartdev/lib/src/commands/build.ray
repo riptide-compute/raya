@@ -380,6 +380,15 @@ then that is used instead.''',
     if (packageConfig == null) {
       return compileErrorExitCode;
     }
+    // Raya (SP-026): hook-generated sources, before anything compiles.
+    if (await DartNativeAssetsBuilder.runRayaSourcesPass(
+          packageConfigUri,
+          packageConfig: packageConfig,
+          verbose: verbose,
+        ) ==
+        null) {
+      return compileErrorExitCode;
+    }
     String? resolvedRunPackageName = runPackageName;
     if (resolvedRunPackageName == null) {
       final entrypointPackage = packageConfig.packageOf(

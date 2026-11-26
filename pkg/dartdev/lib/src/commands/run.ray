@@ -501,6 +501,15 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
       if (packageConfig == null) {
         return compileErrorExitCode;
       }
+      // Raya (SP-026): hook-generated sources, before anything compiles.
+      if (await DartNativeAssetsBuilder.runRayaSourcesPass(
+            packageConfigUri,
+            packageConfig: packageConfig,
+            verbose: verbose,
+          ) ==
+          null) {
+        return errorExitCode;
+      }
       final runPackageName =
           getPackageForCommand(mainCommand) ??
           // TODO(https://dartbug.com/63713): Don't use cwd for test.

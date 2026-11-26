@@ -57,6 +57,8 @@ sdk="$out/dart-sdk"
 
 echo "== 5a. patch guarding tests"
 tool/raya_check_alias.sh "$sdk" || fail "SP-001 guard"
+tool/raya_check_hook_sources.sh "$sdk" > "$log_dir/guard-SP-026.log" 2>&1 \
+  || fail "SP-026 guard (see $log_dir/guard-SP-026.log)"
 while read -r id selector; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   if ls tests/"${selector%%/*}" runtime/tests/"${selector%%/*}" >/dev/null 2>&1 && \

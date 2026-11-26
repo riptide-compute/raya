@@ -1,0 +1,91 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): hook-generated sources. The build hooks' sources pass writes
+// the libraries a package's hook generated to
+// `.raya_tool/raya_generated/<package>/<path>` and lists them in
+// `.raya_tool/raya_generated/index.json`:
+//
+//     {"version": 1, "packages": {"<package>": ["<path>", ...]}}
+//
+// Every package config pub writes carries that list as the package's
+// `rayaGenerated` entry, so a `pub get` keeps the generated libraries
+// resolvable (package:package_config, the analyzer and the front end read
+// it) instead of dropping them until the next build.
+
+import 'raya:convert';
+
+import 'io.ray';
+import 'log.ray' as log;
+import 'package_config.ray';
+import 'path.ray';
+import 'raya_tool.ray';
+
+/// The directory, inside the tool directory, holding generated libraries.
+const rayaGeneratedDirName = 'raya_generated';
+
+/// The generated libraries listed in `<workspaceRoot>/.raya_tool/
+/// raya_generated/index.json`, by package name, each list sorted and without
+/// duplicates. Empty if there is no index. A malformed index is ignored with
+/// a warning (the next sources pass rewrites it).
+Map<String, List<String>> readRayaGeneratedIndex(String workspaceRoot) {
+  final indexPath = p.join(
+    workspaceRoot,
+    rayaToolDirName,
+    rayaGeneratedDirName,
+    'index.json',
+  );
+  if (!fileExists(indexPath)) return const {};
+  void ignore(String why) => log.warning(
+    'Ignoring ${p.relative(indexPath)}: $why. '
+    'Run `raya hooks sources` to regenerate it.',
+  );
+  final Object? json;
+  try {
+    json = jsonDecode(readTextFile(indexPath));
+  } on FormatException catch (e) {
+    ignore('not JSON (${e.message})');
+    return const {};
+  }
+  if (json is! Map<String, Object?> || json['version'] != 1) {
+    ignore('not a version 1 index');
+    return const {};
+  }
+  final packages = json['packages'];
+  if (packages is! Map<String, Object?>) {
+    ignore('"packages" is not an object');
+    return const {};
+  }
+  final result = <String, List<String>>{};
+  for (final MapEntry(key: name, value: paths) in packages.entries) {
+    if (paths is! List<Object?> || paths.any((path) => path is! String)) {
+      ignore('"packages.$name" is not a list of paths');
+      return const {};
+    }
+    final sorted = paths.cast<String>().toSet().toList()..sort();
+    if (sorted.isNotEmpty) result[name] = sorted;
+  }
+  return result;
+}
+
+/// Adds each entry's `rayaGenerated` field from [index] (see
+/// [readRayaGeneratedIndex]); `rootUri` is relative to the tool directory,
+/// where the package config is written. Entries not in [index] are left as
+/// they are, so without an index the output is unchanged.
+void addRayaGenerated(
+  List<PackageConfigEntry> entries,
+  Map<String, List<String>> index,
+) {
+  if (index.isEmpty) return;
+  for (final entry in entries) {
+    final files = index[entry.name];
+    if (files == null) continue;
+    entry.additionalProperties = {
+      ...?entry.additionalProperties,
+      'rayaGenerated': {
+        'rootUri': '$rayaGeneratedDirName/${entry.name}/',
+        'files': files,
+      },
+    };
+  }
+}

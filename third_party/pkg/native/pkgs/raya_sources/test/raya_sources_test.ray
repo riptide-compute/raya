@@ -1,0 +1,168 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): the raya_sources hooks protocol extension: the sources pass
+// config, declaring generated libraries, and the output validator.
+
+import 'raya:io';
+
+import 'package:hooks/hooks.ray';
+import 'package:raya_sources/raya_sources.ray';
+import 'package:raya_sources/src/validation.ray';
+import 'package:test/test.ray';
+
+void main() {
+  late Directory temp;
+  late Uri outShared;
+
+  setUp(() async {
+    temp = await Directory.systemTemp.createTemp('raya_sources_test');
+    outShared = temp.uri.resolve('out_shared/');
+    await Directory.fromUri(outShared).create();
+  });
+
+  tearDown(() => temp.delete(recursive: true));
+
+  BuildInput makeInput({required bool sources}) {
+    final builder = BuildInputBuilder()
+      ..setupShared(
+        packageName: 'gen_pkg',
+        packageRoot: temp.uri.resolve('gen_pkg/'),
+        outputFile: temp.uri.resolve('output.json'),
+        outputDirectoryShared: outShared,
+      )
+      ..config.setupBuild(linkingEnabled: false);
+    if (sources) builder.addExtension(RayaSourcesExtension());
+    return builder.build();
+  }
+
+  Uri write(String name, [String contents = 'const x = 1;\n']) {
+    final file = File.fromUri(outShared.resolve(name));
+    file.writeAsStringSync(contents);
+    return file.uri;
+  }
+
+  Future<List<String>> validate(void Function(BuildOutputBuilder) build) {
+    final output = BuildOutputBuilder();
+    build(output);
+    return validateRayaSourcesBuildOutput(
+      makeInput(sources: true),
+      output.build(),
+    );
+  }
+
+  test('buildRayaSources is set only in the sources pass', () {
+    expect(makeInput(sources: true).config.buildRayaSources, isTrue);
+    expect(makeInput(sources: true).config.buildAssetTypes, [
+      RayaSourceType.type,
+    ]);
+    expect(makeInput(sources: false).config.buildRayaSources, isFalse);
+  });
+
+  test('declared sources round-trip through the output JSON', () async {
+    final a = write('a.g.ray');
+    final b = write('b.g.ray');
+    final builder = BuildOutputBuilder();
+    builder.assets.rayaSources.addAll([
+      RayaSource(path: 'src/a.g.ray', file: a),
+      RayaSource(path: 'b.g.ray', file: b),
+    ]);
+    final output = BuildOutput(builder.build().json);
+    expect(output.assets.rayaSources, [
+      RayaSource(path: 'src/a.g.ray', file: a),
+      RayaSource(path: 'b.g.ray', file: b),
+    ]);
+    expect(output.assets.encodedAssets.first.type, 'raya_sources/source');
+    expect(output.assets.encodedAssets.first.encoding, {
+      'file': a.toFilePath(),
+      'path': 'src/a.g.ray',
+    });
+    expect(
+      await validateRayaSourcesBuildOutput(makeInput(sources: true), output),
+      isEmpty,
+    );
+    expect(RayaSourcesExtension().outputFiles(output.assets.encodedAssets), [
+      a,
+      b,
+    ]);
+  });
+
+  test('bad paths are rejected', () async {
+    final file = write('x.g.ray');
+    const bad = {
+      '': 'path is empty',
+      '/abs/x.ray': 'is absolute',
+      r'src\x.ray': 'not a POSIX path',
+      'src/../x.ray': "'..' segment",
+      './x.ray': "'.' or '..' segment",
+      'src//x.ray': 'empty',
+      'src/x.dart': 'does not end in .ray',
+      'package:p/x.ray': "has a ':'",
+      'x.ray?y': "has a '?' or '#'",
+    };
+    for (final MapEntry(key: path, value: problem) in bad.entries) {
+      final errors = await validate(
+        (o) => o.assets.rayaSources.add(RayaSource(path: path, file: file)),
+      );
+      expect(errors, [contains(problem)], reason: 'path "$path"');
+    }
+    expect(checkRayaSourcePath('src/gpu/shader_bindings.g.ray'), isNull);
+  });
+
+  test('a path declared twice is rejected', () async {
+    final a = write('a.g.ray');
+    final b = write('b.g.ray');
+    final errors = await validate(
+      (o) => o.assets.rayaSources
+        ..add(RayaSource(path: 'src/x.g.ray', file: a))
+        ..add(RayaSource(path: 'src/x.g.ray', file: b)),
+    );
+    expect(errors, [contains('declared more than once')]);
+  });
+
+  test('the file must exist and be absolute', () async {
+    final missing = await validate(
+      (o) => o.assets.rayaSources.add(
+        RayaSource(path: 'x.g.ray', file: outShared.resolve('nope.g.ray')),
+      ),
+    );
+    expect(missing, [contains('does not exist')]);
+    final relative = await validate(
+      (o) => o.assets.rayaSources.add(
+        RayaSource(path: 'x.g.ray', file: Uri.file('rel/x.g.ray')),
+      ),
+    );
+    expect(relative, [contains('must be an absolute path')]);
+  });
+
+  test('a source routed to another hook is rejected', () async {
+    final file = write('x.g.ray');
+    final errors = await validate(
+      (o) => o.assets.addEncodedAsset(
+        RayaSource(path: 'x.g.ray', file: file).encode(),
+        routing: const ToLinkHook('other'),
+      ),
+    );
+    expect(errors, [contains('not routed to another hook')]);
+  });
+
+  test('a malformed encoding is reported, not thrown', () async {
+    final errors = await validate(
+      (o) => o.assets.addEncodedAsset(
+        EncodedAsset(RayaSourceType.type, {'path': 1}),
+      ),
+    );
+    expect(errors, [contains('needs string "path" and "file"')]);
+  });
+
+  test('a native build (no sources pass) cannot declare sources', () async {
+    final file = write('x.g.ray');
+    final builder = BuildOutputBuilder();
+    builder.assets.rayaSources.add(RayaSource(path: 'x.g.ray', file: file));
+    final errors = await ProtocolBase.validateBuildOutput(
+      makeInput(sources: false),
+      builder.build(),
+    );
+    expect(errors, isNotEmpty);
+  });
+}

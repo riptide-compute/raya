@@ -21,8 +21,11 @@ class DartSdk extends Sdk {
   bool get isAvailable => true;
   @override
   String? get installMessage => null;
+  // Raya (SP-026): Raya's SDK packages may depend on hosted packages, as
+  // Flutter's do: `pkg/raya_sources` (the build hook extension for generated
+  // Raya libraries) depends on `hooks`, which a hook package uses anyway.
   @override
-  bool get allowsNonSdkDepsInSdkPackages => false;
+  bool get allowsNonSdkDepsInSdkPackages => true;
 
   static final String _rootDirectory = () {
     // If DART_ROOT is specified, then this always points to the Dart SDK
