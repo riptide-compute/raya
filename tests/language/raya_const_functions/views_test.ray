@@ -1,0 +1,141 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4: a scratch map's keys, values and entries are live views, and changing
+// a map or set while iterating it throws a ConcurrentModificationError, as
+// at run time. Each function is evaluated at compile time and called at run
+// time, and the two must agree.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const String keysLoop() {
+  final m = <int, int>{1: 1, 2: 2};
+  try {
+    for (final k in m.keys) {
+      m[k + 10] = k;
+    }
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+const String valuesLoop() {
+  final m = <int, int>{1: 1, 2: 2};
+  try {
+    for (final v in m.values) {
+      m.remove(v);
+    }
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+const String entriesLoop() {
+  final m = <int, int>{1: 1, 2: 2};
+  try {
+    for (final e in m.entries) {
+      m[e.key + 10] = e.value;
+    }
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+// Replacing a value isn't a modification.
+const String replaceValues() {
+  final m = <int, int>{1: 1, 2: 2};
+  for (final k in m.keys) {
+    m[k] = k * 10;
+  }
+  return '$m';
+}
+
+const String setLoop() {
+  final s = <int>{1, 2};
+  try {
+    for (final x in s) {
+      s.add(x + 10);
+    }
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+const String listLoop() {
+  final l = <int>[1, 2];
+  try {
+    for (final x in l) {
+      l.add(x);
+    }
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+const String mapCallback() {
+  final m = <int, int>{1: 1, 2: 2};
+  try {
+    m.keys.map((k) {
+      m[k + 10] = k;
+      return k;
+    }).toList();
+  } on ConcurrentModificationError {
+    return 'cme';
+  }
+  return 'no';
+}
+
+// A view taken before the map changes sees the change.
+const String liveView() {
+  final m = <int, int>{1: 1};
+  final keys = m.keys;
+  final values = m.values;
+  m[2] = 20;
+  final copied = <int>[...keys];
+  return '${keys.length} ${keys.toList()} $copied ${values.last} '
+      '${keys.contains(2)}';
+}
+
+const List<int> returnsView() {
+  final m = <int, int>{1: 1};
+  final keys = m.keys;
+  m[2] = 2;
+  return keys.toList();
+}
+
+const List<String> atCompileTime = [
+  keysLoop(),
+  valuesLoop(),
+  entriesLoop(),
+  replaceValues(),
+  setLoop(),
+  listLoop(),
+  mapCallback(),
+  liveView(),
+];
+
+const List<int> view = returnsView();
+
+void main() {
+  Expect.listEquals([
+    keysLoop(),
+    valuesLoop(),
+    entriesLoop(),
+    replaceValues(),
+    setLoop(),
+    listLoop(),
+    mapCallback(),
+    liveView(),
+  ], atCompileTime);
+  Expect.listEquals(
+    ['cme', 'cme', 'cme', '{1: 10, 2: 20}', 'cme', 'cme', 'cme',
+      '2 [1, 2] [1, 2] 20 true'],
+    atCompileTime,
+  );
+  Expect.listEquals(returnsView(), view);
+  Expect.listEquals([1, 2], view);
+}

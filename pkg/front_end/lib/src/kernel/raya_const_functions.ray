@@ -217,6 +217,8 @@ class _RayaConstBodyChecker extends RecursiveVisitor {
       if (target is Constructor && target.isConst) return;
       if (target is Procedure) {
         if (target.isFactory && target.isConst) return;
+        // A const extension type constructor, lowered to `E|constructor#`.
+        if (target.isExtensionTypeMember && target.isConst) return;
         if (isRayaConstFunction(target, _coreTypes)) return;
       }
       if (target is Field) {

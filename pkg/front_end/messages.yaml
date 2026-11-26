@@ -7918,16 +7918,39 @@ rayaConstEvalTooManySteps:
     String count: The step limit, with thousands separators.
   problemMessage: "Evaluating '#name' took more than #count steps."
   correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+  experiments: raya-const-functions
+  script: |
+    const int spin() {
+      while (true) {}
+    }
+    const int x = spin();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
 
 rayaConstEvalTooManyStepsUnnamed:
   parameters:
     String count: The step limit, with thousands separators.
   problemMessage: "Evaluating this constant took more than #count steps."
   correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+  experiments: raya-const-functions
+  script: |
+    const int spin() {
+      while (true) {}
+    }
+    void main() {
+      print(const <int>[spin()]);
+    }
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
 
 rayaConstEvalRunningLoop:
   parameters: none
   problemMessage: "This loop was running when the limit was reached."
+  severity: CONTEXT
+
+rayaConstEvalSizeOverLimit:
+  parameters: none
+  problemMessage: "This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step."
   severity: CONTEXT
 
 rayaConstEvalTooDeep:
@@ -7935,6 +7958,12 @@ rayaConstEvalTooDeep:
     int count: The nesting limit.
   problemMessage: "Const function calls are nested more than #count deep."
   correctionMessage: "Try a loop instead of deep recursion."
+  experiments: raya-const-functions
+  script: |
+    const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+    const int x = deep(2000);
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
 
 rayaConstEvalCallFrame:
   parameters:
@@ -7946,9 +7975,22 @@ rayaConstEvalNotSupported:
   parameters:
     String name: The name of the member.
   problemMessage: "'#name' can't be evaluated at compile time yet."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:typed_data';
+    const int f() => Uint8List(4).length;
+    const int x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
 
 rayaConstEvalValueCantLeave:
   parameters:
     Type type: The type of the value.
   problemMessage: "A value of type '#type' can't be part of a constant."
   correctionMessage: "Try converting it to a list, map, set, string or number before it leaves the const function."
+  experiments: raya-const-functions
+  script: |
+    const Object f() => StringBuffer('x');
+    const Object x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true

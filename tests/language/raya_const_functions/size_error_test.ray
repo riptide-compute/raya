@@ -1,0 +1,78 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: every element or character a host operation creates, copies or scans
+// is a step, so a single call can't take more memory or time than the step
+// budget allows: it's an error before the allocation. D4: a set or map whose
+// distinct scratch elements or keys freeze into the same constant is an
+// error.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+const int filled() => List<int>.filled(1 << 30, 0).length;
+//                    ^
+// [context 1] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int repeated() => ('ab' * (1 << 30)).length;
+//                            ^
+// [context 2] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int doubling() {
+  var s = 'ab';
+  for (var i = 0; i < 40; i++) {
+//^
+// [context 3] This loop was running when the limit was reached.
+    s = '$s$s';
+//      ^
+// [context 3] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return s.length;
+}
+
+const Set<List<int>> twoLists() {
+  final s = <List<int>>{};
+  s.add([1]);
+  s.add([1]);
+  return s;
+}
+
+const Map<List<int>, int> twoKeys() {
+  final m = <List<int>, int>{};
+  m[[1]] = 1;
+  m[[1]] = 2;
+  return m;
+}
+
+const int a = filled();
+//        ^
+// [context 1] Evaluating 'a' took more than 10,000,000 steps.
+//            ^
+// [cfe 1] Constant evaluation error:
+// [context 1] While evaluating the call to 'filled'.
+
+const int b = repeated();
+//        ^
+// [context 2] Evaluating 'b' took more than 10,000,000 steps.
+//            ^
+// [cfe 2] Constant evaluation error:
+// [context 2] While evaluating the call to 'repeated'.
+
+const int c = doubling();
+//        ^
+// [context 3] Evaluating 'c' took more than 10,000,000 steps.
+//            ^
+// [cfe 3] Constant evaluation error:
+// [context 3] While evaluating the call to 'doubling'.
+
+const Set<List<int>> d = twoLists();
+//                   ^
+// [context 4] While analyzing:
+//                       ^
+// [cfe 4] Constant evaluation error:
+// [context 4] The element '<int>[1]' conflicts with another existing element in the set.
+
+const Map<List<int>, int> e = twoKeys();
+//                        ^
+// [context 5] While analyzing:
+//                            ^
+// [cfe 5] Constant evaluation error:
+// [context 5] The key '<int>[1]' conflicts with another existing key in the map.
+
+void main() {}
