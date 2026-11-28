@@ -39,6 +39,19 @@ raya run --enable-experiment=raya-data-classes main.ray
 Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:typed_data`, `raya:io`,
 `raya:concurrent` …). The tool is `raya`.
 
+## What Raya offers
+
+- **Faster than C and C++** where it counts: exact matrix maths **84× faster** than C, binary-trees **1.97×**
+  faster than C++, float64 matrix multiply **2.5×** faster than Apple's Accelerate.
+- **Exact maths in the language**: whole numbers and fractions that never round, so geometry gives every
+  answer right where C and C++ miss some.
+- **The CPU's matrix unit and native SIMD, built in**: no BLAS to install, no intrinsics to write.
+- **Values that live in registers**: value classes and data classes with no heap allocation in hot loops.
+- **Fast to work in**: sound null safety, hot reload while you develop, one native executable to ship.
+- **Thousands of packages, ready on day one**: `raya add <package>` downloads one and converts it to Raya.
+
+<p align="center"><img src="docs/images/raya-vs-c-speedup.png" alt="How many times faster Raya is than C and C++: 84× on exact int8 matrix multiply at 2048³, 68× at 1024³, 2.5× on float64 vs Apple Accelerate, 1.54× (C) and 1.97× (C++) on binary-trees, 1.66× on exact geometry, 1.38× on float32, 1.25× on spectral-norm, 1.32× on a hash map vs C++" width="860"></p>
+
 ## Documentation
 
 **[docs/raya](docs/raya/README.md)**: getting started, the language (value classes, data
@@ -87,6 +100,8 @@ Every result was checked: each language printed the same answer. Ratio = their t
 | float64 multiply, 1024³, one core | **5.42 ms** | 13.6 ms with Apple's Accelerate | 121 ms (loops) | **2.5× faster** than Accelerate |
 | float32 multiply, 1024³ | **1.18 ms** | 1.62 ms with Apple's Accelerate | – | **1.38× faster** than Accelerate |
 
+<p align="center"><img src="docs/images/raya-matrix-multiply.png" alt="Matrix multiply times in milliseconds: Raya 0.63 vs C 42.9 and C++ 42.0 (int8 1024³); 3.99 vs 337 and 336 (int8 2048³); 5.42 vs 13.6 and 121 (float64); 1.18 vs 1.62 (float32)" width="820"></p>
+
 All 1,048,576 int8 results match C exactly. Apple's Accelerate has no int8 matrix multiply, so plain loops
 are what C gets out of the box; Raya calls its runtime's matrix kernels from ordinary Raya code.
 
@@ -97,6 +112,8 @@ are what C gets out of the box; Raya calls its runtime's matrix kernels from ord
 | **Raya, exact whole-number geometry** | **36.0 ms** | **1,179,183: every pair right** |
 | C, `sqrt` + `acos` | 59.9 ms | 1,179,023: misses 160 pairs at exactly 45° |
 | C++, `std::sqrt` + `std::acos` | 60.4 ms | 1,179,023: misses 160 pairs |
+
+<p align="center"><img src="docs/images/raya-exact-geometry.png" alt="Exact geometry: Raya 0 wrong answers in 36.0 ms; C and C++ 160 wrong each, in 59.9 and 60.4 ms" width="820"></p>
 
 Raya's exact form is **1.66× faster than C's usual form, and right**. (C written with the same integer
 test is exact too; [docs/benchmarks.md](docs/benchmarks.md) has every row.)
@@ -109,6 +126,8 @@ test is exact too; [docs/benchmarks.md](docs/benchmarks.md) has every row.)
 | spectral-norm, n = 3000 | **221 ms** | 276 ms | 276 ms | **1.25×** | **1.25×** |
 | fannkuch-redux, n = 10 | **150 ms** | 159 ms | 132 ms | **1.06×** | |
 | hash map, 2M keys / 8M operations | **304 ms** | 117 ms | 402 ms (`std::unordered_map`) | | **1.32×** |
+
+<p align="center"><img src="docs/images/raya-programs.png" alt="binary-trees: Raya 403 ms, C 620, C++ 794; spectral-norm: Raya 221, C 276, C++ 276; exact geometry: Raya 36.0, C 59.9, C++ 60.4" width="820"></p>
 
 The full table, including the benchmarks where C is still ahead today (start-up time, string building,
 n-body, mandelbrot, JSON), is in **[docs/benchmarks.md](docs/benchmarks.md)**, with how each was measured.
