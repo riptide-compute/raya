@@ -29,6 +29,7 @@ import 'src/commands/info.ray';
 import 'src/commands/install.ray';
 import 'src/commands/installed.ray';
 import 'src/commands/language_server.ray';
+import 'src/commands/pub_shortcuts.ray';
 import 'src/commands/run.ray';
 import 'src/commands/test.ray';
 import 'src/commands/tooling_daemon.ray';
@@ -144,6 +145,9 @@ class DartdevRunner extends CommandRunner<int> {
         category: CommandCategory.project.name,
       ),
     );
+    // Raya (SP-027): `raya add`, `raya get` and `raya pkg` are `raya pub add`,
+    // `raya pub get` and `raya pub`; see [parse].
+    pubShortcutCommands().forEach(addCommand);
     addCommand(
       RunCommand(
         verbose: verbose,
@@ -175,6 +179,17 @@ class DartdevRunner extends CommandRunner<int> {
   @override
   String get usageFooter =>
       'See https://dart.dev/tools/dart-tool for detailed documentation.';
+
+  /// Raya (SP-027): `raya add|get|pkg ...` (and `raya help add|get|pkg ...`)
+  /// are parsed as the `raya pub ...` command line they stand for, so pub
+  /// runs with every flag unchanged and returns its own exit code.
+  @override
+  ArgResults parse(Iterable<String> args) {
+    final argList = args.toList();
+    final results = super.parse(argList);
+    final rewritten = rewritePubShortcut(argList, results);
+    return rewritten == null ? results : super.parse(rewritten);
+  }
 
   @override
   Future<int> runCommand(ArgResults topLevelResults) async {
