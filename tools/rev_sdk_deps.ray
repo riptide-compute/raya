@@ -23,7 +23,7 @@ const Set<String> individuallyReviewedPackages = {
 
 void main(List<String> args) async {
   // Validate we're running from the repo root.
-  if (!File('README.dart-sdk').existsSync() || !File('DEPS').existsSync()) {
+  if (!File('README.sdk').existsSync() || !File('DEPS').existsSync()) {
     stderr.writeln('Please run this script from the root of the SDK repo.');
     exit(1);
   }

@@ -1,0 +1,14 @@
+Raya SDK
+
+Raya is a programming language, compiler and runtime from Riptide: sound null safety, a fast VM with hot
+reload, ahead-of-time compilation to native code, exact maths, value classes, native SIMD and the CPU's
+matrix unit.
+
+  bin/raya            the raya tool: run, compile, test, analyze, format, add, get, pkg
+  lib/                the raya: core libraries
+
+Get started:   https://github.com/riptide-compute/raya/tree/main/docs/raya
+Source:        https://github.com/riptide-compute/raya
+Support Raya:  https://riptidecompute.com/support
+
+Licence: BSD 3-clause with a patent grant (LICENSE, PATENT_GRANT in this SDK).

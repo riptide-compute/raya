@@ -742,7 +742,7 @@ action("write_revision_file") {
 # This rule copies the README file.
 copy("copy_readme") {
   visibility = [ ":*" ]
-  sources = [ "../README.dart-sdk" ]
+  sources = [ "../README.sdk" ]
   outputs = [ "$root_out_dir/$dart_sdk_output/README" ]
 }
 

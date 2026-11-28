@@ -16,10 +16,9 @@
 
 ---
 
-**Raya** is a programming language, compiler and runtime from [Riptide](https://riptidecompute.com). It
-starts from Dart and keeps what makes Dart good: sound null safety, a fast VM with hot reload for
-development, and ahead-of-time compilation to native code. Then it goes further for the code we write every
-day: **exact maths, values that live in registers, native SIMD, and the CPU's matrix unit**, in the language.
+**Raya** is a programming language, compiler and runtime from [Riptide](https://riptidecompute.com). It has
+sound null safety, a fast VM with hot reload for development, and ahead-of-time compilation to native code.
+And it goes further for the code we write every day: **exact maths, values that live in registers, native SIMD, and the CPU's matrix unit**, in the language.
 
 ```raya
 // main.ray
@@ -42,7 +41,7 @@ Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:type
 
 ## Documentation
 
-**[docs/raya](docs/raya/README.md)**: getting started, coming from Dart, the language (value classes, data
+**[docs/raya](docs/raya/README.md)**: getting started, the language (value classes, data
 classes, shared data), performance (SIMD, the matrix unit, allocation-free loops), exact maths, the `raya`
 tool, packages, experiments and an FAQ. Every runnable sample in the docs is run by
 `tool/raya_docs_check.sh`, so the docs can't drift from the language.
@@ -114,7 +113,7 @@ test is exact too; [docs/benchmarks.md](docs/benchmarks.md) has every row.)
 The full table, including the benchmarks where C is still ahead today (start-up time, string building,
 n-body, mandelbrot, JSON), is in **[docs/benchmarks.md](docs/benchmarks.md)**, with how each was measured.
 
-## What Raya adds to Dart
+## What's in Raya
 
 Every change is listed in [RAYA_PATCHES.md](RAYA_PATCHES.md) with the test that guards it. A change without
 a guarding test isn't accepted, and `main` only moves when every test passes.
@@ -157,9 +156,8 @@ Raya's own tools are written in Raya, so building Raya needs a Raya SDK first (t
 
 ```sh
 git clone https://github.com/riptide-compute/raya.git && cd raya
-tool/raya_bootstrap.sh --download            # a released Raya SDK into tools/sdks/dart-sdk
-./tools/build.py --mode release --arch arm64 create_sdk runtime
-xcodebuild/ReleaseARM64/dart-sdk/bin/raya --version
+tool/raya_bootstrap.sh --download            # a released Raya SDK to build with
+tool/raya_build.sh                            # builds the SDK and prints its path and version
 tool/raya_gate.sh                             # every guarding test
 ```
 
@@ -202,6 +200,5 @@ address in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Raya is built on the [Dart SDK](https://github.com/dart-lang/sdk) and keeps its BSD 3-clause licence and
-patent grant ([LICENSE](LICENSE), [PATENT_GRANT](PATENT_GRANT)). Raya is not affiliated with or endorsed
-by Google. Dart's own README is kept as [README.dart-sdk](README.dart-sdk).
+Raya is open source under the BSD 3-clause licence, with a patent grant: see [LICENSE](LICENSE) and
+[PATENT_GRANT](PATENT_GRANT), which keep the original authors' notices.
