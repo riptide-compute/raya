@@ -1,0 +1,246 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D3: every static error in a const function body. The front end and the
+// analyzer report the same message at the same token.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math' as math;
+
+int counter = 0;
+final int finalTopLevel = 1;
+int get plainGetter => 1;
+
+class Store {
+  static int count = 0;
+  static set total(int v) {}
+}
+
+class Point {
+  final int x;
+  const Point(this.x);
+  int twice() => x * 2;
+  int get doubled => x * 2;
+  Point operator +(Point other) => Point(x + other.x);
+}
+
+class Mutable {
+  int value = 0;
+  Mutable();
+  factory Mutable.make() = Mutable;
+  static int s(int x) => x;
+  int m(int x) => x;
+}
+
+class Box<T> {
+  Box();
+}
+
+typedef IntBox = Box<int>;
+
+extension Twice on int {
+  int get twiceIt => this * 2;
+}
+
+int plain(int x) => x;
+
+// Non-const top-level and static variables and getters: read and write.
+const int readsVariables() => counter + finalTopLevel + Store.count;
+//                            ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'counter'.
+//                                      ^^^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'finalTopLevel'.
+//                                                            ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'Store.count'.
+
+const int readsGetter() => plainGetter;
+//                         ^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'plainGetter' isn't const.
+
+const int writesVariables() {
+  counter = 1;
+//^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'counter'.
+  Store.count = 2;
+//      ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'Store.count'.
+  Store.total = 3;
+//      ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Store.total' isn't const.
+  counter += 1;
+//^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'counter'.
+  counter++;
+//^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_VARIABLE
+// [cfe] A const function can't use the non-const variable 'counter'.
+  return 0;
+}
+
+// `late` locals.
+const int lateLocal() {
+  late int x;
+//         ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_LATE_VARIABLE
+// [cfe] A const function can't declare a late variable.
+  x = 1;
+  return x;
+}
+
+// Asynchronous code and generators (inside a const function).
+const Object asyncInside() {
+  Future<int> f() async => 1;
+//             ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_ASYNC
+// [cfe] A const function can't contain asynchronous code or generators.
+  Iterable<int> g() sync* {
+//               ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_ASYNC
+// [cfe] A const function can't contain asynchronous code or generators.
+    yield 1;
+  }
+
+  return [f, g];
+}
+
+// Calls of non-const functions and constructors, instance members and
+// platform members outside the allowlist.
+const int nonConstCalls(Point p, Mutable m) {
+  final made = Mutable();
+//             ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Mutable' isn't const.
+  print(made);
+//^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'print'.
+  m.value = 1;
+//  ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'value'.
+  return plain(1) + p.twice() + p.doubled + (p + p).x + 2.twiceIt;
+//       ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'plain' isn't const.
+//                    ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'twice'.
+//                                ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'doubled'.
+//                                             ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call '+'.
+//                                                        ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Twice.twiceIt' isn't const.
+}
+
+// Tear-offs of non-const functions and constructors.
+const List<int> tearOffPassed() => List.generate(3, plain);
+//                                                  ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'plain' isn't const.
+
+const int tearOffCalledLater() {
+  var f = plain;
+//        ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'plain' isn't const.
+  return f(1);
+}
+
+const Object staticTearOff() => Mutable.s;
+//                                      ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Mutable.s' isn't const.
+
+const Object constructorTearOff() => Mutable.new;
+//                                   ^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Mutable' isn't const.
+
+const Object redirectingFactoryTearOff() => Mutable.make;
+//                                          ^^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Mutable.make' isn't const.
+
+const Object typedefTearOff() => IntBox.new;
+//                               ^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_NON_CONST_CALL
+// [cfe] A const function can only call const functions, but 'Box' isn't const.
+
+const Object instanceTearOff(Mutable m) => m.m;
+//                                           ^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'm'.
+
+// Dynamic calls.
+const int dynamicCalls(dynamic d) {
+  d.foo();
+//  ^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_DYNAMIC_CALL
+// [cfe] A const function can't make a dynamic call.
+  d.bar = 1;
+//  ^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_DYNAMIC_CALL
+// [cfe] A const function can't make a dynamic call.
+  return d.length;
+//         ^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_DYNAMIC_CALL
+// [cfe] A const function can't make a dynamic call.
+}
+
+// Values that aren't known at compile time.
+const int runtimeValues(Object o) {
+  final a = identityHashCode(o);
+//          ^^^^^^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'identityHashCode': its value isn't known at compile time.
+  final b = DateTime.now().millisecond;
+//                   ^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'DateTime.now': its value isn't known at compile time.
+//                         ^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'millisecond'.
+  final c = math.Random().nextInt(10);
+//               ^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'Random': its value isn't known at compile time.
+//                        ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'nextInt': its value isn't known at compile time.
+  final d = Stopwatch()..start();
+//          ^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'Stopwatch': its value isn't known at compile time.
+//                       ^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'start': its value isn't known at compile time.
+  final e = Platform.numberOfProcessors;
+//                   ^^^^^^^^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'Platform.numberOfProcessors': its value isn't known at compile time.
+  final f = Isolate.current;
+//                  ^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'Isolate.current': its value isn't known at compile time.
+  return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
+//                     ^^^^^^^^^^^^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_RUNTIME_VALUE
+// [cfe] A const function can't use 'elapsedMicroseconds': its value isn't known at compile time.
+//                                                 ^^^^^^^^
+// [analyzer] COMPILE_TIME_ERROR.RAYA_CONST_FUNCTION_CALL_NOT_ALLOWED
+// [cfe] A const function can't call 'hashCode'.
+}
+
+void main() {}

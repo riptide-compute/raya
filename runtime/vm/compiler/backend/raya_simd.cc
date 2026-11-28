@@ -2,6 +2,9 @@
 
 #include "vm/compiler/backend/raya_simd.h"
 
+#include <cmath>
+#include <limits>
+
 #include "vm/compiler/backend/flow_graph_compiler.h"
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/backend/loops.h"
@@ -31,6 +34,18 @@ DEFINE_FLAG(bool,
             "Raya: int8 matrix multiply-accumulate intrinsics (SMMLA/UMMLA/USMMLA, "
             "FEAT_I8MM: Apple A15 and M2 onwards). Off by default because M1 and "
             "A14 lack it; their Raya bodies run instead.");
+// Raya (SP-022).
+DEFINE_FLAG(bool,
+            raya_simd_f32_exact,
+            true,
+            "Raya: in vectorised loops, compute double ops on Float32List "
+            "elements in Float32x4 lanes when that gives the same bits as "
+            "the scalar loop (AOT, arm64).");
+DEFINE_FLAG(bool,
+            raya_simd_reductions,
+            true,
+            "Raya: vectorise max/min reductions, and + reductions under "
+            "@pragma('raya:reassociate') (AOT, arm64).");
 
 
 #if defined(TARGET_ARCH_ARM64)
@@ -243,11 +258,117 @@ bool FuseShuffles(FlowGraph* flow_graph) {
 // Four elements per vector iteration. Every double of the scalar body becomes
 // two Float64x2 values (elements 0-1 and 2-3); a float becomes one Float32x4;
 // a comparison becomes two 64-bit-lane masks.
+// Raya (SP-022): a double computed in float lanes (see MarkFloatOps) is one
+// Float32x4 instead, and a comparison in a raya:simd-f32 body one 32-bit-lane
+// mask. For a double, f32 is its value rounded to float. A double may hold
+// both forms; the missing one is made at its first use (widened with FCVTL/
+// FCVTL2, or narrowed with FCVTN). The vector body is one block, so that use
+// comes after the definition and before every later use.
 struct VecValue : public ZoneObject {
   Definition* lo = nullptr;
   Definition* hi = nullptr;
   Definition* f32 = nullptr;
 };
+
+// Raya (SP-022): a reduction s = phi(s0, s op x) of the loop header, op one of
+// +, max, min on doubles.
+struct Reduction : public ZoneObject {
+  enum Op { kAdd, kMax, kMin };
+  Op op = kAdd;
+  PhiInstr* phi = nullptr;        // s
+  Definition* init = nullptr;     // s0
+  Definition* step = nullptr;     // s op x
+  Definition* operand = nullptr;  // x
+  bool seen = false;
+  // Transform state: two Float64x2 accumulators (lanes of elements 0-1 and
+  // 2-3), their values after the vector body, and the combined result.
+  Definition* identity = nullptr;
+  PhiInstr* acc_lo = nullptr;
+  PhiInstr* acc_hi = nullptr;
+  Definition* next_lo = nullptr;
+  Definition* next_hi = nullptr;
+  Definition* result = nullptr;
+
+  SimdOpInstr::Kind VectorKind() const {
+    switch (op) {
+      case kAdd:
+        return SimdOpInstr::kFloat64x2Add;
+      case kMax:
+        return SimdOpInstr::kFloat64x2Max;
+      case kMin:
+        return SimdOpInstr::kFloat64x2Min;
+    }
+    UNREACHABLE();
+    return SimdOpInstr::kIllegalSimdOp;
+  }
+};
+
+// Raya (SP-022): the function a loop's code comes from, the callee for a loop
+// the inliner brought into this graph, else the graph's own function. Blocks
+// carry no inlining id, so it is read from the header's instructions (its
+// interrupt check and its loop test).
+const Function& LoopFunction(FlowGraph* flow_graph, BlockEntryInstr* header) {
+  const GrowableArray<const Function*>& functions =
+      flow_graph->inlining_info().inline_id_to_function;
+  for (ForwardInstructionIterator it(header); !it.Done(); it.Advance()) {
+    Instruction* instr = it.Current();
+    if (!instr->has_inlining_id()) continue;
+    const intptr_t id = instr->inlining_id();
+    if (id < functions.length()) return *functions[id];
+  }
+  return flow_graph->function();
+}
+
+// Raya (SP-022): @pragma('<name>') on the function, read like the
+// raya:simd intrinsics' pragma.
+bool HasPragma(const Function& function, const char* name) {
+  if (!function.has_pragma()) return false;
+  Thread* thread = Thread::Current();
+  const String& pragma =
+      String::Handle(thread->zone(), Symbols::New(thread, name));
+  return Library::FindPragma(thread, /*only_core=*/false, function, pragma);
+}
+
+SimdOpInstr::Kind Float64x2Compare(Token::Kind kind) {
+  switch (kind) {
+    case Token::kLT:
+      return SimdOpInstr::kRayaFloat64x2LessThan;
+    case Token::kLTE:
+      return SimdOpInstr::kRayaFloat64x2LessThanOrEqual;
+    case Token::kGT:
+      return SimdOpInstr::kRayaFloat64x2GreaterThan;
+    case Token::kGTE:
+      return SimdOpInstr::kRayaFloat64x2GreaterThanOrEqual;
+    case Token::kEQ:
+      return SimdOpInstr::kRayaFloat64x2Equal;
+    case Token::kNE:
+      return SimdOpInstr::kRayaFloat64x2NotEqual;
+    default:
+      UNREACHABLE();
+      return SimdOpInstr::kIllegalSimdOp;
+  }
+}
+
+// Raya (SP-022): the same comparisons on float lanes (32-bit-lane masks).
+SimdOpInstr::Kind Float32x4Compare(Token::Kind kind) {
+  switch (kind) {
+    case Token::kLT:
+      return SimdOpInstr::kFloat32x4LessThan;
+    case Token::kLTE:
+      return SimdOpInstr::kFloat32x4LessThanOrEqual;
+    case Token::kGT:
+      return SimdOpInstr::kFloat32x4GreaterThan;
+    case Token::kGTE:
+      return SimdOpInstr::kFloat32x4GreaterThanOrEqual;
+    case Token::kEQ:
+      return SimdOpInstr::kFloat32x4Equal;
+    case Token::kNE:
+      return SimdOpInstr::kFloat32x4NotEqual;
+    default:
+      UNREACHABLE();
+      return SimdOpInstr::kIllegalSimdOp;
+  }
+}
 
 class LoopVectorizer : public ZoneObject {
  public:
@@ -258,10 +379,14 @@ class LoopVectorizer : public ZoneObject {
         header_(loop->header()->AsJoinEntry()),
         accepted_(new (zone_)
                       BitVector(zone_, flow_graph->current_ssa_temp_index())),
+        f32_ops_(new (zone_)
+                     BitVector(zone_, flow_graph->current_ssa_temp_index())),
         arrays_(4),
         order_(4),
+        reductions_(1),
         values_(zone_, flow_graph->current_ssa_temp_index()),
-        splats_(4) {
+        splats_(4),
+        splats32_(4) {
     values_.FillWith(nullptr, 0, flow_graph->current_ssa_temp_index());
   }
 
@@ -291,10 +416,12 @@ class LoopVectorizer : public ZoneObject {
   }
   void Accept(Definition* def) { accepted_->Add(def->ssa_temp_index()); }
   // A double operand: computed by the vectorised body or loop invariant.
-  bool IsDoubleOperand(Value* value) const {
-    Definition* def = value->definition();
+  bool IsDoubleDef(Definition* def) const {
     if (def->representation() != kUnboxedDouble) return false;
     return Accepted(def) || IsInvariant(def);
+  }
+  bool IsDoubleOperand(Value* value) const {
+    return IsDoubleDef(value->definition());
   }
   bool IsTypedDataAccess(Definition* array,
                          Value* index,
@@ -303,6 +430,22 @@ class LoopVectorizer : public ZoneObject {
                          intptr_t cid);
   bool CheckInstruction(Instruction* instr, bool in_arm);
   bool CheckBlock(BlockEntryInstr* block, bool in_arm);
+  // Raya (SP-022).
+  bool AnalyzeReduction(PhiInstr* phi);
+  Reduction* FindReduction(Instruction* instr) const {
+    for (Reduction* r : reductions_) {
+      if (r->step == instr) return r;
+    }
+    return nullptr;
+  }
+  bool IsFloatExact(Value* value) const;
+  bool IsFloatExactOp(Definition* def) const;
+  void MarkFloatOps();
+  // A double op computed in Float32x4 lanes.
+  bool IsF32(Definition* def) const {
+    return def->HasSSATemp() && def->ssa_temp_index() < f32_ops_->length() &&
+           f32_ops_->Contains(def->ssa_temp_index());
+  }
 
   // Transform helpers.
   Definition* Emit(Definition* def) {
@@ -328,6 +471,7 @@ class LoopVectorizer : public ZoneObject {
     return Emit(SimdOpInstr::CreateRaya(zone_, kind, in));
   }
   VecValue* Pair(Definition* def);
+  Definition* F32(Definition* def);  // Raya (SP-022)
   VecValue* Value4(Definition* def) {
     return values_[def->ssa_temp_index()];
   }
@@ -337,6 +481,10 @@ class LoopVectorizer : public ZoneObject {
   Definition* SecondIndex();
   void EmitInstruction(Instruction* instr);
   void EmitSelects(JoinEntryInstr* join);
+  // Raya (SP-022).
+  PhiInstr* Accumulator(JoinEntryInstr* vheader, Definition* init);
+  void EmitReductionStep(Reduction* r);
+  void EmitReductionResult(Reduction* r);
 
   FlowGraph* flow_graph_;
   Zone* zone_;
@@ -349,13 +497,26 @@ class LoopVectorizer : public ZoneObject {
   Definition* start_ = nullptr;
   Definition* bound_ = nullptr;
   bool inclusive_ = false;
+  // Raya (SP-022): start isn't proven >= 0; the vector loop's limit is
+  // clamped to start for a negative start.
+  bool guard_start_ = false;
   Definition* increment_ = nullptr;
   CheckStackOverflowInstr* check_ = nullptr;
   intptr_t stores_ = 0;
   BitVector* accepted_;
+  // Raya (SP-022): double ops computed in Float32x4 lanes.
+  BitVector* f32_ops_;
+  intptr_t f32_count_ = 0;
+  // Raya (SP-022): @pragma('raya:reassociate') on the loop's function.
+  bool reassociate_ = false;
+  // Raya (SP-022): the whole body in float lanes (@pragma('raya:simd-f32'),
+  // Float32List accesses only).
+  bool f32_body_ = false;
+  bool has_f64_access_ = false;
   GrowableArray<Definition*> arrays_;
   // Body blocks in emission order; a diamond is (branch block), T, F, join.
   GrowableArray<BlockEntryInstr*> order_;
+  GrowableArray<Reduction*> reductions_;  // Raya (SP-022)
 
   // Transform state.
   Instruction* cursor_ = nullptr;
@@ -363,6 +524,8 @@ class LoopVectorizer : public ZoneObject {
   Definition* vi2_ = nullptr;
   ZoneGrowableArray<VecValue*> values_;
   GrowableArray<std::pair<Definition*, Definition*>> splats_;
+  // Raya (SP-022): Float32x4 splats of invariant doubles.
+  GrowableArray<std::pair<Definition*, Definition*>> splats32_;
   BlockEntryInstr* vexit_ = nullptr;
   BlockEntryInstr* vbody_end_ = nullptr;
   BlockEntryInstr* backedge_ = nullptr;
@@ -370,6 +533,8 @@ class LoopVectorizer : public ZoneObject {
   // Masks of the branch that ends the current block (lo, hi).
   Definition* mask_lo_ = nullptr;
   Definition* mask_hi_ = nullptr;
+  // Raya (SP-022): its mask in a raya:simd-f32 body.
+  Definition* mask_f32_ = nullptr;
 };
 
 bool LoopVectorizer::IsTypedDataAccess(Definition* array,
@@ -388,6 +553,7 @@ bool LoopVectorizer::IsTypedDataAccess(Definition* array,
   if (!index_unboxed || index_scale != size || !IsIndex(index)) {
     return Reject("access not at the induction variable");
   }
+  if (cid == kTypedDataFloat64ArrayCid) has_f64_access_ = true;
   bool found = false;
   for (Definition* a : arrays_) {
     found = found || (a == array);
@@ -399,6 +565,16 @@ bool LoopVectorizer::IsTypedDataAccess(Definition* array,
 bool LoopVectorizer::CheckInstruction(Instruction* instr, bool in_arm) {
   if (instr->IsCheckStackOverflow()) return !in_arm;
   if (instr == increment_) return !in_arm;
+  if (Reduction* r = FindReduction(instr)) {
+    // Raya (SP-022): s op x, once per iteration, x computed by the body or
+    // invariant.
+    if (in_arm) return Reject("reduction step inside an if");
+    if (!IsDoubleDef(r->operand)) {
+      return Reject("reduction operand not computed by the loop body");
+    }
+    r->seen = true;
+    return true;
+  }
   if (auto* check = instr->AsCheckBoundBase()) {
     // Covered by the vector loop's limit (every array's length).
     if (in_arm || !IsIndex(check->index()) ||
@@ -509,14 +685,20 @@ bool LoopVectorizer::Analyze() {
     return Reject("no single preheader");
   }
 
-  // Exactly one phi: the induction variable, i + 1 per iteration.
+  // One int64 phi: the induction variable, i + 1 per iteration. Raya
+  // (SP-022): every other phi must be a reduction (checked below).
   if (header_->phis() == nullptr) return Reject("no induction variable");
+  GrowableArray<PhiInstr*> carried;
   for (PhiInstr* phi : *header_->phis()) {
     if (!phi->is_alive()) continue;
-    if (iv_ != nullptr) return Reject("loop-carried value other than i");
-    iv_ = phi;
+    if (phi->representation() == kUnboxedInt64) {
+      if (iv_ != nullptr) return Reject("loop-carried value other than i");
+      iv_ = phi;
+    } else {
+      carried.Add(phi);
+    }
   }
-  if (iv_ == nullptr || iv_->representation() != kUnboxedInt64) {
+  if (iv_ == nullptr) {
     return Reject("induction variable is not an int64 phi");
   }
   start_ = iv_->InputAt(pre_)->definition();
@@ -540,12 +722,15 @@ bool LoopVectorizer::Analyze() {
        use = use->next_use()) {
     if (use->instruction() != iv_) return Reject("i + 1 used in the body");
   }
-  // start >= 0: the vector loop has no bounds checks below index 0.
+  // start >= 0: the vector loop has no bounds checks below index 0. Raya
+  // (SP-022): when that isn't proven (a start passed in), Transform makes the
+  // vector loop run no iteration for a negative start, so the scalar loop
+  // meets index start (and throws) exactly as before.
   bool non_negative = RangeUtils::IsPositive(start_->range());
   if (start_->IsConstant() && start_->AsConstant()->value().IsInteger()) {
     non_negative = Integer::Cast(start_->AsConstant()->value()).Value() >= 0;
   }
-  if (!non_negative) return Reject("start may be negative");
+  guard_start_ = !non_negative;
 
   // Header: [CheckStackOverflow] Branch(i < n).
   for (ForwardInstructionIterator it(header_); !it.Done(); it.Advance()) {
@@ -578,6 +763,15 @@ bool LoopVectorizer::Analyze() {
   body_ = branch->true_successor();
   if (!InLoop(body_) || InLoop(branch->false_successor())) {
     return Reject("loop test doesn't exit on false");
+  }
+
+  // Raya (SP-022): the pragmas of the function the loop comes from, then the
+  // reductions.
+  const Function& function = LoopFunction(flow_graph_, header_);
+  reassociate_ = HasPragma(function, "raya:reassociate");
+  const bool f32_pragma = HasPragma(function, "raya:simd-f32");
+  for (PhiInstr* phi : carried) {
+    if (!AnalyzeReduction(phi)) return false;
   }
 
   // Body: blocks and diamonds, ending with the back edge.
@@ -627,6 +821,9 @@ bool LoopVectorizer::Analyze() {
     }
     block = join;
   }
+  for (Reduction* r : reductions_) {
+    if (!r->seen) return Reject("reduction step outside the loop body");
+  }
 
   // Every loop block visited (nothing hidden behind other edges), and no
   // value computed in the loop is used after it except i.
@@ -660,11 +857,145 @@ bool LoopVectorizer::Analyze() {
       }
     }
   }
-  if (stores_ == 0) return Reject("no stores");
+  if (stores_ == 0 && reductions_.is_empty()) {
+    return Reject("no stores and no reductions");
+  }
+  // Raya (SP-022). Loops mixing Float64List and Float32List ignore the
+  // raya:simd-f32 pragma.
+  f32_body_ = f32_pragma && !has_f64_access_ && !arrays_.is_empty();
+  MarkFloatOps();
   TRACE("RayaSimd: vectorising loop B%" Pd " (%" Pd " blocks, %" Pd
-        " arrays, %" Pd " stores)\n",
-        header_->block_id(), order_.length(), arrays_.length(), stores_);
+        " arrays, %" Pd " stores, %" Pd " reductions, %" Pd
+        " float-lane ops%s)\n",
+        header_->block_id(), order_.length(), arrays_.length(), stores_,
+        reductions_.length(), f32_count_,
+        f32_body_ ? ", raya:simd-f32 body" : "");
   return true;
+}
+
+// Raya (SP-022): s = phi(s0, s op x) with op + (only under
+// @pragma('raya:reassociate')), max or min on doubles; s is used in the loop
+// only by its step (it may be used after the loop), and the step only by the
+// phi.
+bool LoopVectorizer::AnalyzeReduction(PhiInstr* phi) {
+  if (!FLAG_raya_simd_reductions) {
+    return Reject("loop-carried value other than i");
+  }
+  if (phi->representation() != kUnboxedDouble) {
+    return Reject("loop-carried value is not an unboxed double");
+  }
+  auto* r = new (zone_) Reduction();
+  r->phi = phi;
+  r->init = phi->InputAt(pre_)->definition();
+  r->step = phi->InputAt(1 - pre_)->definition();
+  if (r->init->representation() != kUnboxedDouble ||
+      !InLoop(r->step->GetBlock()) || r->step->GetBlock() == header_) {
+    return Reject("reduction shape");
+  }
+  Value* left = nullptr;
+  Value* right = nullptr;
+  if (auto* op = r->step->AsBinaryDoubleOp()) {
+    // s - x is not a reduction: it isn't associative.
+    if (op->op_kind() != Token::kADD ||
+        op->representation() != kUnboxedDouble) {
+      return Reject("loop-carried double that isn't s + x, max or min");
+    }
+    if (!reassociate_) {
+      return Reject("s + x without @pragma('raya:reassociate')");
+    }
+    r->op = Reduction::kAdd;
+    left = op->left();
+    right = op->right();
+  } else if (auto* mm = r->step->AsMathMinMax()) {
+    if (mm->representation() != kUnboxedDouble) {
+      return Reject("min/max reduction is not on doubles");
+    }
+    r->op = mm->op_kind() == MethodRecognizer::kMathMax ? Reduction::kMax
+                                                        : Reduction::kMin;
+    left = mm->left();
+    right = mm->right();
+  } else {
+    return Reject("loop-carried double that isn't s + x, max or min");
+  }
+  if (left->definition() == phi && right->definition() != phi) {
+    r->operand = right->definition();
+  } else if (right->definition() == phi && left->definition() != phi) {
+    r->operand = left->definition();
+  } else {
+    return Reject("reduction step doesn't use s exactly once");
+  }
+  for (Value* use = phi->input_use_list(); use != nullptr;
+       use = use->next_use()) {
+    if (InLoop(use->instruction()->GetBlock()) &&
+        use->instruction() != r->step) {
+      return Reject("reduction value used in the loop body");
+    }
+  }
+  for (Value* use = phi->env_use_list(); use != nullptr;
+       use = use->next_use()) {
+    if (InLoop(use->instruction()->GetBlock())) {
+      return Reject("reduction value in an environment");
+    }
+  }
+  Value* use = r->step->input_use_list();
+  if (use == nullptr || use->next_use() != nullptr ||
+      use->instruction() != phi || r->step->env_use_list() != nullptr) {
+    return Reject("reduction step used other than by its phi");
+  }
+  reductions_.Add(r);
+  return true;
+}
+
+// Raya (SP-022): an operand whose double value is a float: the widening of a
+// float the body computes, or an invariant constant exactly representable as
+// a float (NaN excluded).
+bool LoopVectorizer::IsFloatExact(Value* value) const {
+  Definition* def = value->definition();
+  if (auto* conv = def->AsFloatToDouble()) return Accepted(conv);
+  if (!IsInvariant(def) || !value->BindsToConstant() ||
+      !value->BoundConstant().IsDouble()) {
+    return false;
+  }
+  const double d = Double::Cast(value->BoundConstant()).value();
+  if (std::isnan(d)) return false;
+  if (!std::isinf(d) && std::fabs(d) > std::numeric_limits<float>::max()) {
+    return false;  // (float)d would be undefined behaviour.
+  }
+  return static_cast<double>(static_cast<float>(d)) == d;
+}
+
+// Raya (SP-022): every operand float-exact and every use a DoubleToFloat.
+bool LoopVectorizer::IsFloatExactOp(Definition* def) const {
+  for (intptr_t i = 0; i < def->InputCount(); i++) {
+    if (!IsFloatExact(def->InputAt(i))) return false;
+  }
+  for (Value* use = def->input_use_list(); use != nullptr;
+       use = use->next_use()) {
+    if (!use->instruction()->IsDoubleToFloat() ||
+        !InLoop(use->instruction()->GetBlock())) {
+      return false;
+    }
+  }
+  return def->env_use_list() == nullptr;
+}
+
+// Raya (SP-022): the double ops computed in Float32x4 lanes: all of them in a
+// raya:simd-f32 body, else (--raya-simd-f32-exact) those where float lanes
+// give the scalar loop's bits (see raya_simd.h). Reduction steps are not
+// accepted values, so they always accumulate in Float64x2.
+void LoopVectorizer::MarkFloatOps() {
+  if (!f32_body_ && !FLAG_raya_simd_f32_exact) return;
+  for (BlockEntryInstr* block : order_) {
+    for (ForwardInstructionIterator it(block); !it.Done(); it.Advance()) {
+      Definition* def = it.Current()->AsDefinition();
+      if (def == nullptr || !Accepted(def)) continue;
+      if (!def->IsBinaryDoubleOp() && !def->IsUnaryDoubleOp()) continue;
+      if (f32_body_ || IsFloatExactOp(def)) {
+        f32_ops_->Add(def->ssa_temp_index());
+        f32_count_++;
+      }
+    }
+  }
 }
 
 VecValue* LoopVectorizer::Pair(Definition* def) {
@@ -685,8 +1016,94 @@ VecValue* LoopVectorizer::Pair(Definition* def) {
     return v;
   }
   VecValue* v = Value4(def);
-  ASSERT(v != nullptr && v->lo != nullptr);
+  ASSERT(v != nullptr);
+  if (v->lo == nullptr) {
+    // Raya (SP-022): a double held in float lanes, widened at its first use
+    // as a pair (exact: every float is a double).
+    ASSERT(v->f32 != nullptr);
+    v->lo = Op(SimdOpInstr::kFloat32x4ToFloat64x2, {v->f32});
+    v->hi = Op(SimdOpInstr::kRayaFloat32x4HighToFloat64x2, {v->f32});
+  }
   return v;
+}
+
+// Raya (SP-022): a double's value in float lanes (rounded to float). An
+// invariant is narrowed and splatted once in the preheader (Float32x4Splat is
+// FCVT, which is DoubleToFloat, then DUP).
+Definition* LoopVectorizer::F32(Definition* def) {
+  if (IsInvariant(def)) {
+    ASSERT(def->representation() == kUnboxedDouble);
+    for (auto& s : splats32_) {
+      if (s.first == def) return s.second;
+    }
+    Definition* splat = InPreheader(
+        SimdOpInstr::CreateRaya(zone_, SimdOpInstr::kFloat32x4Splat, {def}));
+    splats32_.Add({def, splat});
+    return splat;
+  }
+  VecValue* v = Value4(def);
+  ASSERT(v != nullptr);
+  if (v->f32 == nullptr) {
+    ASSERT(v->lo != nullptr);
+    v->f32 = Op(SimdOpInstr::kRayaFloat64x2PairToFloat32x4, {v->lo, v->hi});
+  }
+  return v->f32;
+}
+
+// Raya (SP-022): a reduction's accumulator, a Float64x2 phi of the vector
+// header starting at [init].
+PhiInstr* LoopVectorizer::Accumulator(JoinEntryInstr* vheader,
+                                      Definition* init) {
+  auto* phi = new (zone_) PhiInstr(vheader, 2);
+  flow_graph_->AllocateSSAIndex(phi);
+  phi->mark_alive();
+  phi->set_representation(kUnboxedFloat64x2);
+  phi->SetInputAt(0, new (zone_) Value(init));
+  init->AddInputUse(phi->InputAt(0));
+  vheader->InsertPhi(phi);
+  return phi;
+}
+
+// Raya (SP-022): acc = acc op x, lane-wise, in both accumulators. x is a
+// double pair (a float-lane value is widened first: a reduction accumulates
+// in double even in a raya:simd-f32 body).
+void LoopVectorizer::EmitReductionStep(Reduction* r) {
+  VecValue* x = Pair(r->operand);
+  r->next_lo = Op(r->VectorKind(), {r->acc_lo, x->lo});
+  r->next_hi = Op(r->VectorKind(), {r->acc_hi, x->hi});
+}
+
+// Raya (SP-022): in the vector exit, acc_lo op acc_hi lane-wise, then lane 0
+// op lane 1, then op s0 last (for +, an empty vector loop gives
+// -0.0 + s0 == s0); the result enters the scalar loop, which finishes the
+// tail. For max and min the order doesn't change the value.
+void LoopVectorizer::EmitReductionResult(Reduction* r) {
+  Definition* both = Op(r->VectorKind(), {r->acc_lo, r->acc_hi});
+  Definition* result = nullptr;
+  if (r->op == Reduction::kAdd) {
+    Definition* h = Op(SimdOpInstr::kRayaFloat64x2Sum, {both});
+    result = Emit(new (zone_) BinaryDoubleOpInstr(
+        Token::kADD, new (zone_) Value(h), new (zone_) Value(r->init),
+        DeoptId::kNone, header_->source()));
+  } else {
+    const MethodRecognizer::Kind kind = r->op == Reduction::kMax
+                                            ? MethodRecognizer::kMathMax
+                                            : MethodRecognizer::kMathMin;
+    Definition* x = Op(SimdOpInstr::kFloat64x2GetX, {both});
+    Definition* y = Op(SimdOpInstr::kFloat64x2GetY, {both});
+    Definition* h = Emit(new (zone_) MathMinMaxInstr(
+        kind, new (zone_) Value(x), new (zone_) Value(y), DeoptId::kNone,
+        kUnboxedDouble));
+    result = Emit(new (zone_) MathMinMaxInstr(
+        kind, new (zone_) Value(h), new (zone_) Value(r->init), DeoptId::kNone,
+        kUnboxedDouble));
+  }
+  r->result = result;
+  Value* input = r->phi->InputAt(pre_);
+  input->RemoveFromUseList();
+  Value* from_vector = new (zone_) Value(result);
+  r->phi->SetInputAt(pre_, from_vector);
+  result->AddInputUse(from_vector);
 }
 
 Definition* LoopVectorizer::SecondIndex() {
@@ -745,28 +1162,56 @@ void LoopVectorizer::EmitInstruction(Instruction* instr) {
           kTypedDataFloat64x2ArrayCid, kAlignedAccess, DeoptId::kNone,
           store->source()));
     }
+  } else if (Reduction* r = FindReduction(instr)) {
+    EmitReductionStep(r);  // Raya (SP-022)
   } else if (auto* op = instr->AsBinaryDoubleOp()) {
+    // Raya (SP-022): one Float32x4 op for a float-lane op.
+    const bool f32 = IsF32(op);
     SimdOpInstr::Kind kind = SimdOpInstr::kIllegalSimdOp;
     switch (op->op_kind()) {
       case Token::kADD:
-        kind = SimdOpInstr::kFloat64x2Add;
+        kind = f32 ? SimdOpInstr::kFloat32x4Add : SimdOpInstr::kFloat64x2Add;
         break;
       case Token::kSUB:
-        kind = SimdOpInstr::kFloat64x2Sub;
+        kind = f32 ? SimdOpInstr::kFloat32x4Sub : SimdOpInstr::kFloat64x2Sub;
         break;
       case Token::kMUL:
-        kind = SimdOpInstr::kFloat64x2Mul;
+        kind = f32 ? SimdOpInstr::kFloat32x4Mul : SimdOpInstr::kFloat64x2Mul;
         break;
       case Token::kDIV:
-        kind = SimdOpInstr::kFloat64x2Div;
+        kind = f32 ? SimdOpInstr::kFloat32x4Div : SimdOpInstr::kFloat64x2Div;
         break;
       default:
         UNREACHABLE();
     }
-    VecValue* a = Pair(op->left()->definition());
-    VecValue* b = Pair(op->right()->definition());
-    v->lo = Op(kind, {a->lo, b->lo});
-    v->hi = Op(kind, {a->hi, b->hi});
+    if (f32) {
+      Definition* a = F32(op->left()->definition());
+      Definition* b = F32(op->right()->definition());
+      v->f32 = Op(kind, {a, b});
+    } else {
+      VecValue* a = Pair(op->left()->definition());
+      VecValue* b = Pair(op->right()->definition());
+      v->lo = Op(kind, {a->lo, b->lo});
+      v->hi = Op(kind, {a->hi, b->hi});
+    }
+    SetValue(op, v);
+  } else if (instr->IsUnaryDoubleOp() && IsF32(instr->AsUnaryDoubleOp())) {
+    // Raya (SP-022).
+    auto* op = instr->AsUnaryDoubleOp();
+    Definition* a = F32(op->value()->definition());
+    switch (op->op_kind()) {
+      case Token::kNEGATE:
+        v->f32 = Op(SimdOpInstr::kFloat32x4Negate, {a});
+        break;
+      case Token::kSQRT:
+        v->f32 = Op(SimdOpInstr::kFloat32x4Sqrt, {a});
+        break;
+      case Token::kSQUARE:
+        v->f32 = Op(SimdOpInstr::kFloat32x4Mul, {a, a});
+        break;
+      default:
+        UNREACHABLE();
+    }
     SetValue(op, v);
   } else if (auto* op = instr->AsUnaryDoubleOp()) {
     VecValue* a = Pair(op->value()->definition());
@@ -788,13 +1233,19 @@ void LoopVectorizer::EmitInstruction(Instruction* instr) {
     }
     SetValue(op, v);
   } else if (auto* conv = instr->AsFloatToDouble()) {
-    Definition* f = Value4(conv->value()->definition())->f32;
-    v->lo = Op(SimdOpInstr::kFloat32x4ToFloat64x2, {f});
-    v->hi = Op(SimdOpInstr::kRayaFloat32x4HighToFloat64x2, {f});
+    // Raya (SP-022): the float lanes are the double's value; Pair widens them
+    // only if some use needs the double pair.
+    v->f32 = Value4(conv->value()->definition())->f32;
     SetValue(conv, v);
   } else if (auto* conv = instr->AsDoubleToFloat()) {
-    VecValue* a = Pair(conv->value()->definition());
-    v->f32 = Op(SimdOpInstr::kRayaFloat64x2PairToFloat32x4, {a->lo, a->hi});
+    Definition* value = conv->value()->definition();
+    if (f32_body_ || IsF32(value)) {
+      // Raya (SP-022): already in float lanes.
+      v->f32 = F32(value);
+    } else {
+      VecValue* a = Pair(value);
+      v->f32 = Op(SimdOpInstr::kRayaFloat64x2PairToFloat32x4, {a->lo, a->hi});
+    }
     SetValue(conv, v);
   } else {
     UNREACHABLE();
@@ -810,11 +1261,19 @@ void LoopVectorizer::EmitSelects(JoinEntryInstr* join) {
     while (order_[at] != join) at++;
     BlockEntryInstr* true_arm = order_[at - 2];
     const intptr_t t = join->PredecessorAt(0) == true_arm ? 0 : 1;
-    VecValue* a = Pair(phi->InputAt(t)->definition());
-    VecValue* b = Pair(phi->InputAt(1 - t)->definition());
+    Definition* if_true = phi->InputAt(t)->definition();
+    Definition* if_false = phi->InputAt(1 - t)->definition();
     auto* v = new (zone_) VecValue();
-    v->lo = Op(SimdOpInstr::kRayaFloat64x2Select, {mask_lo_, a->lo, b->lo});
-    v->hi = Op(SimdOpInstr::kRayaFloat64x2Select, {mask_hi_, a->hi, b->hi});
+    if (f32_body_) {
+      // Raya (SP-022): one BSL on float lanes.
+      v->f32 = Op(SimdOpInstr::kInt32x4Select,
+                  {mask_f32_, F32(if_true), F32(if_false)});
+    } else {
+      VecValue* a = Pair(if_true);
+      VecValue* b = Pair(if_false);
+      v->lo = Op(SimdOpInstr::kRayaFloat64x2Select, {mask_lo_, a->lo, b->lo});
+      v->hi = Op(SimdOpInstr::kRayaFloat64x2Select, {mask_hi_, a->hi, b->hi});
+    }
     SetValue(phi, v);
   }
 }
@@ -842,6 +1301,23 @@ void LoopVectorizer::Transform() {
   Definition* limit = InPreheader(new (zone_) BinaryInt64OpInstr(
       Token::kSUB, new (zone_) Value(m), new (zone_) Value(Int(3)),
       DeoptId::kNone));
+  if (guard_start_) {
+    // Raya (SP-022): limit = start < 0 ? start : limit, branch-free:
+    // g = start >> 63 (all ones when negative), limit += (start - limit) & g.
+    // Wrapping arithmetic gives exactly start when g is all ones.
+    Definition* g = InPreheader(new (zone_) BinaryInt64OpInstr(
+        Token::kSHR, new (zone_) Value(start_), new (zone_) Value(Int(63)),
+        DeoptId::kNone));
+    Definition* d = InPreheader(new (zone_) BinaryInt64OpInstr(
+        Token::kSUB, new (zone_) Value(start_), new (zone_) Value(limit),
+        DeoptId::kNone));
+    Definition* t = InPreheader(new (zone_) BinaryInt64OpInstr(
+        Token::kBIT_AND, new (zone_) Value(d), new (zone_) Value(g),
+        DeoptId::kNone));
+    limit = InPreheader(new (zone_) BinaryInt64OpInstr(
+        Token::kADD, new (zone_) Value(limit), new (zone_) Value(t),
+        DeoptId::kNone));
+  }
 
   const intptr_t try_index = preheader_->try_index();
   auto* vheader = new (zone_) JoinEntryInstr(flow_graph_->allocate_block_id(),
@@ -860,6 +1336,25 @@ void LoopVectorizer::Transform() {
   vi_->SetInputAt(0, new (zone_) Value(start_));
   start_->AddInputUse(vi_->InputAt(0));
   vheader->InsertPhi(vi_);
+
+  // Raya (SP-022): two accumulators per reduction, every lane starting at the
+  // identity of its op: -0.0 for + (-0.0 + x == x for every x, so a sum of
+  // -0.0 stays -0.0), -infinity for max, +infinity for min.
+  for (Reduction* r : reductions_) {
+    double identity = -0.0;
+    if (r->op == Reduction::kMax) {
+      identity = -std::numeric_limits<double>::infinity();
+    } else if (r->op == Reduction::kMin) {
+      identity = std::numeric_limits<double>::infinity();
+    }
+    Definition* id = flow_graph_->GetConstant(
+        Double::ZoneHandle(zone_, Double::NewCanonical(identity)),
+        kUnboxedDouble);
+    r->identity = InPreheader(
+        SimdOpInstr::CreateRaya(zone_, SimdOpInstr::kFloat64x2Splat, {id}));
+    r->acc_lo = Accumulator(vheader, r->identity);
+    r->acc_hi = Accumulator(vheader, r->identity);
+  }
 
   cursor_ = vheader;
   if (check_ != nullptr) {
@@ -888,33 +1383,19 @@ void LoopVectorizer::Transform() {
     }
     if (auto* fork = block->last_instruction()->AsBranch()) {
       ComparisonInstr* cmp = fork->condition()->AsComparison();
-      SimdOpInstr::Kind kind = SimdOpInstr::kIllegalSimdOp;
-      switch (cmp->kind()) {
-        case Token::kLT:
-          kind = SimdOpInstr::kRayaFloat64x2LessThan;
-          break;
-        case Token::kLTE:
-          kind = SimdOpInstr::kRayaFloat64x2LessThanOrEqual;
-          break;
-        case Token::kGT:
-          kind = SimdOpInstr::kRayaFloat64x2GreaterThan;
-          break;
-        case Token::kGTE:
-          kind = SimdOpInstr::kRayaFloat64x2GreaterThanOrEqual;
-          break;
-        case Token::kEQ:
-          kind = SimdOpInstr::kRayaFloat64x2Equal;
-          break;
-        case Token::kNE:
-          kind = SimdOpInstr::kRayaFloat64x2NotEqual;
-          break;
-        default:
-          UNREACHABLE();
+      Definition* left = cmp->left()->definition();
+      Definition* right = cmp->right()->definition();
+      if (f32_body_) {
+        // Raya (SP-022): compared in float lanes.
+        mask_f32_ =
+            Op(Float32x4Compare(cmp->kind()), {F32(left), F32(right)});
+      } else {
+        const SimdOpInstr::Kind kind = Float64x2Compare(cmp->kind());
+        VecValue* a = Pair(left);
+        VecValue* b = Pair(right);
+        mask_lo_ = Op(kind, {a->lo, b->lo});
+        mask_hi_ = Op(kind, {a->hi, b->hi});
       }
-      VecValue* a = Pair(cmp->left()->definition());
-      VecValue* b = Pair(cmp->right()->definition());
-      mask_lo_ = Op(kind, {a->lo, b->lo});
-      mask_hi_ = Op(kind, {a->hi, b->hi});
     }
   }
   Definition* next = Emit(new (zone_) BinaryInt64OpInstr(
@@ -923,6 +1404,13 @@ void LoopVectorizer::Transform() {
   vi_->SetInputAt(1, new (zone_) Value(next));
   next->AddInputUse(vi_->InputAt(1));
   vi_next_ = next;
+  // Raya (SP-022).
+  for (Reduction* r : reductions_) {
+    r->acc_lo->SetInputAt(1, new (zone_) Value(r->next_lo));
+    r->next_lo->AddInputUse(r->acc_lo->InputAt(1));
+    r->acc_hi->SetInputAt(1, new (zone_) Value(r->next_hi));
+    r->next_hi->AddInputUse(r->acc_hi->InputAt(1));
+  }
   vbody_end_ = vbody;
   vexit_ = vexit;
   backedge_ = header_->PredecessorAt(1 - pre_);
@@ -930,9 +1418,14 @@ void LoopVectorizer::Transform() {
   cursor_->AppendInstruction(back);
   vbody->set_last_instruction(back);
 
-  // The scalar loop starts where the vector loop stopped.
+  // The scalar loop starts where the vector loop stopped. Raya (SP-022):
+  // with each reduction's vector result.
+  cursor_ = vexit;
+  for (Reduction* r : reductions_) {
+    EmitReductionResult(r);
+  }
   auto* to_scalar = new (zone_) GotoInstr(header_, DeoptId::kNone);
-  vexit->AppendInstruction(to_scalar);
+  cursor_->AppendInstruction(to_scalar);
   vexit->set_last_instruction(to_scalar);
   Value* input = iv_->InputAt(pre_);
   input->RemoveFromUseList();
@@ -964,6 +1457,12 @@ void LoopVectorizer::FixPhiInputs() {
   ASSERT(vbody_end_->last_instruction()->AsGoto()->successor() ==
          vi_->block());
   SetPhiInputs(iv_, vexit_, vi_, increment_);
+  // Raya (SP-022).
+  for (Reduction* r : reductions_) {
+    SetPhiInputs(r->acc_lo, preheader_, r->identity, r->next_lo);
+    SetPhiInputs(r->acc_hi, preheader_, r->identity, r->next_hi);
+    SetPhiInputs(r->phi, vexit_, r->result, r->step);
+  }
   ASSERT(backedge_ != nullptr);
 }
 

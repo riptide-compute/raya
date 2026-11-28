@@ -1,0 +1,56 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+/// Hook-generated Raya libraries (Raya SP-026) for hook authors.
+///
+/// A build hook can generate Raya libraries that every Raya tool (the
+/// analyzer, the front end in every mode, `raya run/test/compile`, the Evelyn
+/// tool and hot reload) sees as part of the hook's package: `package:<pkg>/
+/// <path>` and relative imports from the package's `lib/` reach them, though
+/// the files are never committed and never live in `lib/`.
+///
+/// The tools run every build hook that depends on this package in a separate,
+/// target-free "sources pass" whose configuration has
+/// [HookConfigRayaSources.buildRayaSources] set and no other asset type. In
+/// that pass the hook writes each library (usually under
+/// [HookInput.outputDirectoryShared]) and declares it:
+///
+/// ```dart
+/// import 'raya:io';
+///
+/// import 'package:hooks/hooks.ray';
+/// import 'package:raya_sources/raya_sources.ray';
+///
+/// void main(List<String> args) async {
+///   await build(args, (input, output) async {
+///     if (input.config.buildRayaSources) {
+///       final file = input.outputDirectoryShared.resolve('bindings.g.ray');
+///       await File.fromUri(file).writeAsString(generate());
+///       output.assets.rayaSources.add(
+///         RayaSource(path: 'src/bindings.g.ray', file: file),
+///       );
+///       output.dependencies.add(input.packageRoot.resolve('bindings.idl'));
+///     }
+///     if (input.config.buildCodeAssets) {
+///       // Native work, as before.
+///     }
+///   });
+/// }
+/// ```
+///
+/// The runner copies each declared file to
+/// `.raya_tool/raya_generated/<pkg>/<path>` (only when its bytes changed),
+/// and lists it in the package's `rayaGenerated` entry of
+/// `package_config.json`. A declared path that also exists in `lib/` is an
+/// error: delete the committed copy.
+library;
+
+export 'src/config.ray'
+    show
+        BuildOutputAssetsBuilderRayaSources,
+        BuildOutputRayaSources,
+        BuildOutputRayaSourcesBuilder,
+        HookConfigRayaSources;
+export 'src/extension.ray' show RayaSourcesExtension;
+export 'src/raya_source.ray' show EncodedRayaSource, RayaSource, RayaSourceType;
+export 'src/validation.ray' show checkRayaSourcePath;

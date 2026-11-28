@@ -1,0 +1,45 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+import 'package:hooks/hooks.ray';
+
+import 'raya_source.ray';
+
+/// Access to the sources pass configuration.
+extension HookConfigRayaSources on HookConfig {
+  /// Whether this hook run is the sources pass: the hook should write and
+  /// declare its generated Raya libraries
+  /// ([BuildOutputAssetsBuilderRayaSources.rayaSources]). Native builds see
+  /// `false`; the sources pass sees no other asset type.
+  bool get buildRayaSources => buildAssetTypes.contains(RayaSourceType.type);
+}
+
+/// Declaring generated Raya libraries from a build hook.
+extension BuildOutputAssetsBuilderRayaSources on BuildOutputAssetsBuilder {
+  /// Should only be used if [HookConfigRayaSources.buildRayaSources] is true.
+  BuildOutputRayaSourcesBuilder get rayaSources =>
+      BuildOutputRayaSourcesBuilder._(this);
+}
+
+/// Adds [RayaSource]s to a build hook's output.
+final class BuildOutputRayaSourcesBuilder {
+  final BuildOutputAssetsBuilder _output;
+
+  BuildOutputRayaSourcesBuilder._(this._output);
+
+  /// Declares [source] as a library of the hook's package. Generated
+  /// libraries are only for the hook's own package and never bundled.
+  void add(RayaSource source) =>
+      _output.addEncodedAsset(source.encode(), routing: const ToAppBundle());
+
+  /// Declares each of [sources].
+  void addAll(Iterable<RayaSource> sources) => sources.forEach(add);
+}
+
+/// The [RayaSource]s in a build hook's output.
+extension BuildOutputRayaSources on BuildOutputAssets {
+  List<RayaSource> get rayaSources => [
+    for (final asset in encodedAssets)
+      if (asset.isRayaSource) asset.asRayaSource,
+  ];
+}

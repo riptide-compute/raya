@@ -49,15 +49,18 @@ tool, packages, experiments and an FAQ. Every runnable sample in the docs is run
 
 ## Install
 
+Raya is open source as of November 2026, and the first downloadable release is being built now.
+
 | | |
 |---|---|
-| **macOS (Homebrew)** | `brew install riptide-compute/tap/raya` |
-| **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
-| **mise** | `mise use -g github:riptide-compute/raya` |
-| **Windows (winget / Scoop)** | coming with the first Windows build |
-| **Docker** | `docker run --rm -it ghcr.io/riptide-compute/raya` (coming with the first Linux build) |
+| **macOS (Homebrew)** | `brew install riptide-compute/tap/raya` (with the first release) |
+| **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` (with the first release) |
+| **mise** | `mise use -g github:riptide-compute/raya` (with the first release) |
+| **Windows** | after the first Linux and macOS releases |
+| **From source** | see [Build from source](#build-from-source) |
 
-Today's builds: **macOS on Apple silicon**. Linux (x64, arm64) and Windows (x64) builds are next.
+Watch the repository or check [Releases](https://github.com/riptide-compute/raya/releases) to know when the first
+build lands (macOS on Apple silicon first, then Linux x64 and arm64).
 
 Libraries come through Raya's package manager:
 

@@ -15,7 +15,7 @@ class InstalledCommand extends DartdevCommand {
   static const noToolsInstalledMessage = 'No Dart CLI tools installed.';
   static const noActiveToolsInstalledMessage =
       'No active Dart CLI tools installed. '
-      'Run "dart installed --all" to show inactive tools.';
+      'Run "raya installed --all" to show inactive tools.';
 
   @override
   CommandCategory get commandCategory => CommandCategory.global;

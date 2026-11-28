@@ -250,6 +250,14 @@ enum ExperimentalFlag {
     experimentReleasedVersion: const Version(3, 12),
   ),
 
+  rayaConstFunctions(
+    name: 'raya-const-functions',
+    isEnabledByDefault: false,
+    isExpired: false,
+    experimentEnabledVersion: defaultLanguageVersion,
+    experimentReleasedVersion: defaultLanguageVersion,
+  ),
+
   rayaDataClasses(
     name: 'raya-data-classes',
     isEnabledByDefault: false,

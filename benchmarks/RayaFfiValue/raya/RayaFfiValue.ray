@@ -1,0 +1,181 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-005, #1099 VL3): ns per call of FFI by value with
+// `@pragma('raya:value')` classes, next to the same C functions called with a
+// hand-written Struct, in one process. The C side is
+// runtime/bin/ffi_test/raya_ffi_value_test_functions.c (ffi_test_functions).
+//
+//   raya compile exe RayaFfiValue.ray   # or the VM's gen_kernel + gen_snapshot
+//   ./RayaFfiValue [rows...]
+//
+// Rows: add (Vec2 + Vec2 -> Vec2, 16-byte HFA), step (Particle, 40 bytes:
+// nested, f32, int, bool -> Particle), dot (leaf, two Vec2 -> double),
+// create (Struct.create of the 16-byte mirror and two stores, no call).
+
+import 'raya:ffi';
+import 'raya:io';
+
+import '../../../tests/ffi/dylib_utils.ray';
+
+@pragma('raya:value')
+final class Vec2 {
+  const Vec2(this.x, this.y);
+  final double x;
+  final double y;
+}
+
+@pragma('raya:value')
+final class Particle {
+  const Particle(this.pos, this.mass, this.id, this.alive);
+  final Vec2 pos;
+  @pragma('raya:f32')
+  final double mass;
+  final int id;
+  final bool alive;
+}
+
+final class SVec2 extends Struct {
+  @Double()
+  external double x;
+  @Double()
+  external double y;
+}
+
+final class SParticle extends Struct {
+  external SVec2 pos;
+  @Float()
+  external double mass;
+  @Int64()
+  external int id;
+  @Bool()
+  external bool alive;
+}
+
+@Native<Vec2 Function(Vec2, Vec2)>(symbol: 'RayaVec2Add')
+external Vec2 addValue(Vec2 a, Vec2 b);
+
+@Native<SVec2 Function(SVec2, SVec2)>(symbol: 'RayaVec2Add')
+external SVec2 addStruct(SVec2 a, SVec2 b);
+
+@Native<Particle Function(Particle, Double)>(symbol: 'RayaParticleStep')
+external Particle stepValue(Particle p, double dt);
+
+@Native<SParticle Function(SParticle, Double)>(symbol: 'RayaParticleStep')
+external SParticle stepStruct(SParticle p, double dt);
+
+@Native<Double Function(Vec2, Vec2)>(symbol: 'RayaVec2Dot', isLeaf: true)
+external double dotValue(Vec2 a, Vec2 b);
+
+@Native<Double Function(SVec2, SVec2)>(symbol: 'RayaVec2Dot', isLeaf: true)
+external double dotStruct(SVec2 a, SVec2 b);
+
+const int n = 2000000;
+
+@pragma('vm:never-inline')
+double runAddValue() {
+  var acc = const Vec2(0, 0);
+  const d = Vec2(1, 0.5);
+  for (var i = 0; i < n; i++) {
+    acc = addValue(acc, d);
+  }
+  return acc.x + acc.y;
+}
+
+@pragma('vm:never-inline')
+double runAddStruct() {
+  var acc = Struct.create<SVec2>();
+  final d = Struct.create<SVec2>()
+    ..x = 1
+    ..y = 0.5;
+  for (var i = 0; i < n; i++) {
+    acc = addStruct(acc, d);
+  }
+  return acc.x + acc.y;
+}
+
+@pragma('vm:never-inline')
+double runStepValue() {
+  var p = const Particle(Vec2(0, 0), 1, 0, true);
+  for (var i = 0; i < n; i++) {
+    p = stepValue(p, 0.001);
+  }
+  return p.pos.x + p.id;
+}
+
+@pragma('vm:never-inline')
+double runStepStruct() {
+  var p = Struct.create<SParticle>()
+    ..mass = 1
+    ..alive = true;
+  for (var i = 0; i < n; i++) {
+    p = stepStruct(p, 0.001);
+  }
+  return p.pos.x + p.id;
+}
+
+@pragma('vm:never-inline')
+double runDotValue() {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += dotValue(Vec2(i.toDouble(), 1), const Vec2(0.5, 2));
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+double runDotStruct() {
+  var s = 0.0;
+  final a = Struct.create<SVec2>();
+  final b = Struct.create<SVec2>()
+    ..x = 0.5
+    ..y = 2;
+  for (var i = 0; i < n; i++) {
+    a
+      ..x = i.toDouble()
+      ..y = 1;
+    s += dotStruct(a, b);
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+double runCreate() {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    final v = Struct.create<SVec2>()
+      ..x = i.toDouble()
+      ..y = 1;
+    s += v.y;
+  }
+  return s;
+}
+
+final rows = <String, double Function()>{
+  'add.value': runAddValue,
+  'add.struct': runAddStruct,
+  'step.value': runStepValue,
+  'step.struct': runStepStruct,
+  'dot.value': runDotValue,
+  'dot.struct': runDotStruct,
+  'create': runCreate,
+};
+
+void main(List<String> args) {
+  dlopenGlobalPlatformSpecific('ffi_test_functions');
+  final names = args.isEmpty ? rows.keys.toList() : args;
+  for (final name in names) {
+    final run = rows[name]!;
+    run(); // warm-up
+    var best = double.infinity;
+    var check = 0.0;
+    for (var rep = 0; rep < 5; rep++) {
+      final sw = Stopwatch()..start();
+      check = run();
+      final ns = sw.elapsedMicroseconds * 1000 / n;
+      if (ns < best) best = ns;
+    }
+    stdout.writeln('$name\t${best.toStringAsFixed(2)}\t(check $check)');
+  }
+}

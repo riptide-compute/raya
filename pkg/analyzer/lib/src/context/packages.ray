@@ -79,6 +79,14 @@ Packages parsePackageConfigJsonFile(ResourceProvider provider, File file) {
       rootFolder: provider.getFolder(rootPath),
       libFolder: provider.getFolder(libPath),
       languageVersion: languageVersion,
+      // Raya (SP-026): hook-generated libraries.
+      generatedFolder: switch (jsonPackage.rayaGeneratedRoot) {
+        var root? => provider.getFolder(
+          fileUriToNormalizedPath(provider.pathContext, root),
+        ),
+        null => null,
+      },
+      generatedFiles: jsonPackage.rayaGeneratedFiles,
     );
   }
 
@@ -93,12 +101,48 @@ class Package {
   /// The language version for this package, `null` not specified explicitly.
   final Version? languageVersion;
 
+  /// Raya (SP-026): the folder holding this package's hook-generated
+  /// libraries (`.raya_tool/raya_generated/<name>/`), `null` if none.
+  final Folder? generatedFolder;
+
+  /// Raya (SP-026): the hook-generated libraries, as POSIX paths relative to
+  /// [libFolder] (`src/x.g.ray`). `package:<name>/<path>` resolves to
+  /// [generatedFolder] iff `<path>` is listed here.
+  final Set<String> generatedFiles;
+
   Package({
     required this.name,
     required this.rootFolder,
     required this.libFolder,
     required this.languageVersion,
-  });
+    this.generatedFolder,
+    Iterable<String> generatedFiles = const [],
+  }) : generatedFiles = generatedFolder == null
+           ? const {}
+           : Set.unmodifiable(generatedFiles);
+
+  /// Raya (SP-026): the listed generated file at [relPath] (POSIX), or
+  /// `null` if [relPath] is not listed.
+  File? generatedFile(String relPath) {
+    var folder = generatedFolder;
+    if (folder == null || !generatedFiles.contains(relPath)) return null;
+    var pathContext = folder.provider.pathContext;
+    return folder.provider.getFile(
+      pathContext.joinAll([folder.path, ...relPath.split('/')]),
+    );
+  }
+
+  /// Raya (SP-026): the POSIX path relative to [generatedFolder] of the
+  /// listed generated file at [path], or `null` if [path] is not one.
+  String? generatedPathOf(String path) {
+    var folder = generatedFolder;
+    if (folder == null || !folder.contains(path)) return null;
+    var pathContext = folder.provider.pathContext;
+    var relPath = pathContext.split(
+      pathContext.relative(path, from: folder.path),
+    ).join('/');
+    return generatedFiles.contains(relPath) ? relPath : null;
+  }
 }
 
 class Packages {
@@ -114,7 +158,14 @@ class Packages {
   Package? operator [](String name) => _map[name];
 
   /// Return the inner-most [Package] that contains  the [path], `null` if none.
+  ///
+  /// Raya (SP-026): a listed hook-generated file belongs to the package that
+  /// declares it, although it lies inside the workspace root package's
+  /// folder.
   Package? packageForPath(String path) {
+    for (var package in packages) {
+      if (package.generatedPathOf(path) != null) return package;
+    }
     Package? result;
     int resultPathLength = 1 << 20;
     for (var package in packages) {

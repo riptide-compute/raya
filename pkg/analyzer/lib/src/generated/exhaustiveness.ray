@@ -27,6 +27,7 @@ import 'package:analyzer/src/dart/element/type.ray';
 import 'package:analyzer/src/dart/element/type_algebra.ray';
 import 'package:analyzer/src/dart/element/type_system.ray';
 import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
+import 'package:analyzer/src/error/raya_const_functions.ray'; // Raya (SP-022)
 import 'package:pub_semver/pub_semver.ray';
 
 /// The buffer that accumulates types and elements as is, so that they
@@ -496,6 +497,12 @@ class PatternConverter with SpaceCreator<DartPattern, TypeImpl> {
   /// and there is no need to verify exhaustiveness.
   bool hasInvalidType = false;
 
+  /// Raya (SP-022): whether a case pattern holds an unknown constant value (a
+  /// const function call, D9 step 1). Its space is unique, so it never makes
+  /// another case unreachable; the switch isn't reported as non-exhaustive,
+  /// since the value might cover what's missing.
+  bool rayaHasUnknownValue = false;
+
   PatternConverter({
     required this.languageVersion,
     required this.featureSet,
@@ -711,6 +718,12 @@ class PatternConverter with SpaceCreator<DartPattern, TypeImpl> {
           if (constant == null) {
             return createUnknownSpace(path);
           }
+          // Raya (SP-022): an unknown key (a const call, D9 step 1) can't be
+          // told apart from another unknown key.
+          if (rayaContainsUnknown(constant)) {
+            rayaHasUnknownValue = true;
+            return createUnknownSpace(path);
+          }
           MapKey key = MapKey(constant, constant.state.toString());
           entries[key] = entry.value;
         }
@@ -744,6 +757,13 @@ class PatternConverter with SpaceCreator<DartPattern, TypeImpl> {
   Space _convertConstantValue(DartObjectImpl value, Path path) {
     var type = value.type;
     var state = value.state;
+    // Raya (SP-022): an unknown value (a const call, D9 step 1) neither
+    // matches nor is matched by any other case. Record fields are checked one
+    // by one below.
+    if (state is! RecordState && rayaContainsUnknown(value)) {
+      rayaHasUnknownValue = true;
+      return createUnknownSpace(path);
+    }
     if (value.isNull) {
       return Space(path, StaticType.nullType);
     } else if (state is BoolState) {

@@ -1,0 +1,201 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): hook-generated sources. A package's `rayaGenerated` entry in
+// the package config lists libraries a build hook wrote to
+// `.raya_tool/raya_generated/<package>/`. The front end resolves
+// `package:<package>/<path>` there iff `<path>` is listed (the UriTranslator
+// asks PackageConfig.resolve), so a relative import from lib/ and a
+// `package:` import both reach the generated library, and an incremental
+// recompile picks up a rewritten generated file (what hot reload does).
+
+import 'raya:io';
+
+import 'package:front_end/src/api_unstable/vm.ray'
+    show computePlatformBinariesLocation;
+import 'package:kernel/ast.ray' show Library;
+import 'package:kernel/kernel.ray' show loadComponentFromBinary;
+import 'package:test/test.ray';
+
+import 'frontend_server_test.ray' show CompilationResult, FrontendServer, Result;
+
+void main() {
+  final Uri platformKernel = computePlatformBinariesLocation().resolve(
+    'vm_platform.dill',
+  );
+  final Uri sdkRoot = computePlatformBinariesLocation();
+  final Uri generatedUri = Uri.parse('package:render/src/gen.g.ray');
+
+  late Directory tempDir;
+  late File generated;
+  late File mainFile;
+  late File packageConfig;
+
+  setUp(() {
+    tempDir = Directory.systemTemp.createTempSync('rayaGeneratedSources');
+    String root = tempDir.path;
+    packageConfig = File('$root/.raya_tool/package_config.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+{
+  "configVersion": 2,
+  "packages": [
+    {"name": "app", "rootUri": "../", "packageUri": "lib/", "languageVersion": "3.13"},
+    {
+      "name": "render",
+      "rootUri": "../render",
+      "packageUri": "lib/",
+      "languageVersion": "3.11",
+      "rayaGenerated": {
+        "rootUri": "raya_generated/render/",
+        "files": ["src/gen.g.ray"]
+      }
+    }
+  ]
+}
+''');
+    File('$root/render/lib/render.ray')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+import 'src/gen.g.ray';
+export 'src/gen.g.ray' show generated;
+
+int viaRelative() => generated() * 10;
+''');
+    // A stale committed copy in lib/ must not be used: the listed path
+    // resolves to the generated root.
+    File('$root/render/lib/src/gen.g.ray')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('int staleCommittedCopy() => 0;\n');
+    generated = File('$root/.raya_tool/raya_generated/render/src/gen.g.ray')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+import '../render.ray' show viaRelative;
+
+int generated() => 1;
+int callsBack() => viaRelative();
+''');
+    mainFile = File('$root/bin/main.ray')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('''
+import 'package:render/src/gen.g.ray' as gen;
+import 'package:render/render.ray';
+
+void main() => print(gen.generated() + viaRelative());
+''');
+  });
+
+  tearDown(() => tempDir.deleteSync(recursive: true));
+
+  Library libraryOf(String dill, Uri importUri) =>
+      loadComponentFromBinary(dill).libraries.singleWhere(
+        (library) => library.importUri == importUri,
+      );
+
+  test('compiles and incrementally recompiles a generated library', () async {
+    File dillFile = File('${tempDir.path}/app.dill');
+    FrontendServer frontendServer = FrontendServer();
+    Future<int> exitCode = frontendServer.open(<String>[
+      '--sdk-root=${sdkRoot.toFilePath()}',
+      '--incremental',
+      '--platform=${platformKernel.path}',
+      '--output-dill=${dillFile.path}',
+      '--packages=${packageConfig.path}',
+    ]);
+    frontendServer.compile(mainFile.path);
+    int step = 0;
+    frontendServer.listen((Result compiledResult) {
+      CompilationResult result = CompilationResult.parse(compiledResult.status);
+      switch (step++) {
+        case 0:
+          // Full compile: both imports reach the generated file, never the
+          // stale copy in lib/.
+          expect(result.errorsCount, 0);
+          expect(compiledResult.sources, contains('+${generated.uri}'));
+          expect(
+            compiledResult.sources.where((s) => s.contains('/lib/src/')),
+            isEmpty,
+          );
+          Library library = libraryOf(result.filename, generatedUri);
+          expect(library.fileUri, generated.uri);
+          // The declaring package's language version, not the app's.
+          expect(library.languageVersion.major, 3);
+          expect(library.languageVersion.minor, 11);
+          expect(
+            library.procedures.map((p) => p.name.text),
+            containsAll(['generated', 'callsBack']),
+          );
+          frontendServer.accept();
+          // The sources pass rewrites the generated file; main's call to
+          // generated() no longer resolves.
+          generated.writeAsStringSync('int renamed() => 2;\n');
+          frontendServer.recompile(generatedUri);
+        case 1:
+          expect(result.errorsCount, greaterThan(0));
+          frontendServer.reject();
+        case 2:
+          // The reply to "reject".
+          generated.writeAsStringSync('''
+import '../render.ray' show viaRelative;
+
+int generated() => 2;
+int extra() => viaRelative();
+''');
+          // Invalidated by file URI this time (what an mtime scan reports).
+          frontendServer.recompile(generated.uri);
+        case 3:
+          expect(result.errorsCount, 0);
+          Library library = libraryOf(result.filename, generatedUri);
+          expect(library.fileUri, generated.uri);
+          expect(
+            library.procedures.map((p) => p.name.text),
+            containsAll(['generated', 'extra']),
+          );
+          frontendServer.accept();
+          frontendServer.quit();
+      }
+    });
+    expect(await exitCode, 0);
+    expect(step, 4);
+    frontendServer.close();
+  }, timeout: Timeout.factor(10));
+
+  test('an unlisted path still resolves to lib/', () async {
+    // Drop the listing: the same imports now reach the committed copy, which
+    // does not declare generated().
+    packageConfig.writeAsStringSync(
+      packageConfig.readAsStringSync().replaceFirst(
+        '"files": ["src/gen.g.ray"]',
+        '"files": ["src/other.g.ray"]',
+      ),
+    );
+    File dillFile = File('${tempDir.path}/app.dill');
+    FrontendServer frontendServer = FrontendServer();
+    Future<int> exitCode = frontendServer.open(<String>[
+      '--sdk-root=${sdkRoot.toFilePath()}',
+      '--incremental',
+      '--platform=${platformKernel.path}',
+      '--output-dill=${dillFile.path}',
+      '--packages=${packageConfig.path}',
+    ]);
+    frontendServer.compile(mainFile.path);
+    int replies = 0;
+    frontendServer.listen((Result compiledResult) {
+      if (replies++ > 0) {
+        // The reply to "reject".
+        frontendServer.quit();
+        return;
+      }
+      CompilationResult result = CompilationResult.parse(compiledResult.status);
+      expect(result.errorsCount, greaterThan(0));
+      expect(
+        compiledResult.sources,
+        contains('+${File('${tempDir.path}/render/lib/src/gen.g.ray').uri}'),
+      );
+      frontendServer.reject();
+    });
+    expect(await exitCode, 0);
+    expect(replies, 2);
+    frontendServer.close();
+  }, timeout: Timeout.factor(10));
+}

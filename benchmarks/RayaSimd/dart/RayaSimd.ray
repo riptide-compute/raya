@@ -5,7 +5,11 @@
 // Variants: scalar (typed data, one element at a time; the vectoriser's
 // input), simd (raya:typed_data Float32x4), rayasimd (the package:raya_simd
 // intrinsics, declared here with the same pragmas and bodies).
+// Raya (SP-022): f32add, f32fma_opt, sum_f64, dot_f32 and max_f64 run on
+// 4,096-element lists, _reps times per run (float lanes, the raya:simd-f32
+// and raya:reassociate pragmas, reductions).
 // Output: "<kernel>/<variant>\t<ns per element>\t<checksum>", best of 7 runs.
+import 'raya:math' as math;
 import 'raya:typed_data';
 
 const _n = 1 << 20;
@@ -207,10 +211,95 @@ double axpyScalar() {
   return s;
 }
 
+// 6-10. Raya (SP-022): n = 4096, _reps runs of the loop per kernel call.
+const _m = 4096, _reps = 256;
+final _fa = Float32List(_m), _fb = Float32List(_m), _fc = Float32List(_m), _fo = Float32List(_m);
+final _da = Float64List(_m);
+
+double _sampleF32(Float32List l) => l[0] + l[_m ~/ 2] + l[_m - 1];
+
+// 6. f32add: out = a + b (exact float lanes, no conversions).
+@pragma('vm:never-inline')
+double f32addScalar() {
+  final a = _fa, b = _fb, out = _fo;
+  for (var r = 0; r < _reps; r++) {
+    for (var i = 0; i < _m; i++) {
+      out[i] = a[i] + b[i];
+    }
+  }
+  return _sampleF32(out);
+}
+
+// 7. f32fma_opt: out = a * b + c computed in float (raya:simd-f32).
+@pragma('vm:never-inline')
+@pragma('raya:simd-f32')
+double f32fmaOptScalar() {
+  final a = _fa, b = _fb, c = _fc, out = _fo;
+  for (var r = 0; r < _reps; r++) {
+    for (var i = 0; i < _m; i++) {
+      out[i] = a[i] * b[i] + c[i];
+    }
+  }
+  return _sampleF32(out);
+}
+
+// 8. sum_f64: s += a[i] (raya:reassociate).
+@pragma('vm:never-inline')
+@pragma('raya:reassociate')
+double sumF64Scalar() {
+  final a = _da;
+  var total = 0.0;
+  for (var r = 0; r < _reps; r++) {
+    var s = 0.0;
+    for (var i = 0; i < _m; i++) {
+      s += a[i];
+    }
+    total += s;
+  }
+  return total;
+}
+
+// 9. dot_f32: s += a[i] * b[i] over Float32List, in double (raya:reassociate).
+@pragma('vm:never-inline')
+@pragma('raya:reassociate')
+double dotF32Scalar() {
+  final a = _fa, b = _fb;
+  var total = 0.0;
+  for (var r = 0; r < _reps; r++) {
+    var s = 0.0;
+    for (var i = 0; i < _m; i++) {
+      s += a[i] * b[i];
+    }
+    total += s;
+  }
+  return total;
+}
+
+// 10. max_f64: m = max(m, a[i]) (no pragma needed).
+@pragma('vm:never-inline')
+double maxF64Scalar() {
+  final a = _da;
+  var total = 0.0;
+  for (var r = 0; r < _reps; r++) {
+    var m = -double.infinity;
+    for (var i = 0; i < _m; i++) {
+      m = math.max(m, a[i]);
+    }
+    total += m;
+  }
+  return total;
+}
+
 void main(List<String> args) {
   for (var i = 0; i < _n * 4; i++) {
     _a[i] = _rnd();
     _b[i] = _rnd();
+  }
+  for (var i = 0; i < _m; i++) {
+    _fa[i] = _rnd();
+    _fb[i] = _rnd();
+    _fc[i] = _rnd();
+    _da[i] = _rnd();
   }
   for (var i = 0; i < _n; i++) {
     _r[i] = _rnd();
@@ -230,4 +319,9 @@ void main(List<String> args) {
   _bench('pack/simd', _n, packSimd);
   _bench('pack/rayasimd', _n, packRayaSimd);
   _bench('axpy/scalar', _n, axpyScalar);
+  _bench('f32add/scalar', _m * _reps, f32addScalar);
+  _bench('f32fma_opt/scalar', _m * _reps, f32fmaOptScalar);
+  _bench('sum_f64/scalar', _m * _reps, sumF64Scalar);
+  _bench('dot_f32/scalar', _m * _reps, dotF32Scalar);
+  _bench('max_f64/scalar', _m * _reps, maxF64Scalar);
 }

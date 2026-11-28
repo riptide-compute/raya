@@ -1,0 +1,21 @@
+class C {
+  const int instanceMethod() => 1;
+  const int get instanceGetter => 1;
+  static const set staticSetter(int v) {}
+  const int operator +(int other) => other;
+  external static const int externalStatic();
+}
+
+const set topLevelSetter(int v) {}
+
+external const int topLevelExternal();
+
+const Future<int> asyncFunction() async => 1;
+
+const Stream<int> asyncStarFunction() async* {}
+
+const Iterable<int> syncStarFunction() sync* {}
+
+int notConst() {}
+
+void main() {}

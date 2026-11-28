@@ -86,6 +86,8 @@ compiler_sources = [
   "backend/range_analysis.h",
   "backend/redundancy_elimination.cc",
   "backend/redundancy_elimination.h",
+  "backend/raya_addressing.cc",
+  "backend/raya_addressing.h",
   "backend/raya_checks.cc",
   "backend/raya_checks.h",
   "backend/raya_simd.cc",

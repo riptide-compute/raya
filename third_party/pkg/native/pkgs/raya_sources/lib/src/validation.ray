@@ -1,0 +1,80 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+import 'raya:io';
+
+import 'package:hooks/hooks.ray';
+
+import 'raya_source.ray';
+
+/// Why [path] can't name a generated Raya library, or `null` if it can.
+///
+/// The path is relative to the package's `lib/` (`src/x.g.ray`): POSIX, not
+/// absolute, no empty, `.` or `..` segment, ending in `.ray`. This is the
+/// rule `package:package_config` applies to a `rayaGenerated` entry
+/// (`checkRayaGeneratedPath`), so a path the validator accepts is one every
+/// tool resolves; hooks_runner's tests check that the two agree.
+String? checkRayaSourcePath(String path) {
+  if (path.isEmpty) return 'path is empty';
+  if (path.contains('\\')) return "$path is not a POSIX path (has '\\')";
+  if (path.startsWith('/')) return '$path is absolute';
+  if (path.contains(':')) return "$path has a ':'";
+  if (path.contains('?') || path.contains('#')) {
+    return "$path has a '?' or '#'";
+  }
+  for (final segment in path.split('/')) {
+    if (segment.isEmpty || segment == '.' || segment == '..') {
+      return "$path has an empty, '.' or '..' segment";
+    }
+  }
+  if (!path.endsWith('.ray')) return '$path does not end in .ray';
+  return null;
+}
+
+Future<ValidationErrors> validateRayaSourcesBuildOutput(
+  BuildInput input,
+  BuildOutput output,
+) async {
+  final errors = <String>[];
+  final paths = <String>{};
+  for (final asset in output.assets.encodedAssets) {
+    if (!asset.isRayaSource) continue;
+    final RayaSource source;
+    try {
+      source = asset.asRayaSource;
+    } on FormatException catch (e) {
+      errors.add(e.message);
+      continue;
+    }
+    final name = 'Raya source "${source.path}"';
+    if (checkRayaSourcePath(source.path) case final problem?) {
+      errors.add('$name: $problem.');
+    } else if (!paths.add(source.path)) {
+      errors.add('$name is declared more than once.');
+    }
+    final file = source.file;
+    if (!file.isAbsolute) {
+      errors.add(
+        '$name: file (${file.toFilePath()}) must be an absolute path. '
+        'Prefer constructing it via `input.outputDirectoryShared`.',
+      );
+    } else if (!File.fromUri(file).existsSync()) {
+      errors.add('$name: file (${file.toFilePath()}) does not exist.');
+    }
+  }
+  // Generated libraries belong to the hook's own package: they can't be sent
+  // to another package's build or link hook.
+  for (final asset in [
+    ...output.assets.encodedAssetsForBuild,
+    for (final assets in output.assets.encodedAssetsForLinking.values)
+      ...assets,
+  ]) {
+    if (asset.isRayaSource) {
+      errors.add(
+        'Raya source ${asset.encoding} must be added with '
+        '`output.assets.rayaSources.add`, not routed to another hook.',
+      );
+    }
+  }
+  return errors;
+}

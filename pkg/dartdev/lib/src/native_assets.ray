@@ -17,6 +17,7 @@ import 'package:hooks_runner/hooks_runner.ray';
 import 'package:logging/logging.ray';
 import 'package:package_config/package_config.ray' as package_config;
 import 'package:pub/pub.ray';
+import 'package:yaml/yaml.ray'; // Raya (SP-026)
 
 import 'core.ray';
 
@@ -261,6 +262,130 @@ class DartNativeAssetsBuilder {
       );
     }
     return null;
+  }
+
+  /// Raya (SP-026): runs the build hooks' sources pass (hook-generated Raya
+  /// libraries, `package:raya_sources`) for the workspace whose package
+  /// config is [packageConfigUri], before a command compiles or analyzes
+  /// anything: the declared libraries land in
+  /// `.raya_tool/raya_generated/<package>/` and in package_config.json's
+  /// `rayaGenerated` entries. Cached: when nothing changed, no hook runs and
+  /// no file is written. [packages] limits the pass (`pub get`: the
+  /// workspace members and path dependencies).
+  ///
+  /// Returns `null` if the pass failed; the hook's message is on stderr and
+  /// the last good generated libraries are kept.
+  ///
+  /// Does nothing inside a hook compile (the runner sets
+  /// [rayaHooksCompileEnvironmentVariable] on it): the outer pass holds the
+  /// package's lock while it compiles the hook.
+  static Future<RayaSourcesResult?> runRayaSourcesPass(
+    Uri packageConfigUri, {
+    package_config.PackageConfig? packageConfig,
+    Iterable<String>? packages,
+    bool verbose = false,
+  }) async {
+    if (Platform.environment.containsKey(
+      rayaHooksCompileEnvironmentVariable,
+    )) {
+      return RayaSourcesResult(
+        index: const {},
+        packages: const [],
+        changedFiles: const [],
+        packageConfigChanged: false,
+        dependencies: const [],
+      );
+    }
+    packageConfig ??= await loadPackageConfig(packageConfigUri);
+    if (packageConfig == null) return null;
+    final logger = Logger.detached('raya_sources')
+      ..level = Level.ALL
+      ..onRecord.listen((record) {
+        if (record.level >= Level.SEVERE) {
+          log.stderr(record.message);
+        } else if (record.level >= Level.WARNING ||
+            verbose && record.level >= Level.INFO) {
+          log.stderr(record.message);
+        } else {
+          log.trace(record.message);
+        }
+      });
+    final runPackageName =
+        packageConfig.packageOf(packageConfigUri.resolve('../pubspec.yaml'))
+            ?.name ??
+        '';
+    final runner = NativeAssetsBuildRunner(
+      dartExecutable: Uri.file(sdk.ray),
+      logger: logger,
+      fileSystem: _fileSystem,
+      packageLayout: PackageLayout.fromPackageConfig(
+        _fileSystem,
+        packageConfig,
+        packageConfigUri,
+        runPackageName,
+        includeDevDependencies: false,
+      ),
+      userDefines: UserDefines(
+        workspacePubspec: await findWorkspacePubspec(packageConfigUri),
+      ),
+    );
+    final result = await runner.buildRayaSources(packages: packages);
+    if (result.isFailure) {
+      log.stderr('Error: the build hooks\' sources pass failed.');
+      return null;
+    }
+    final success = result.success;
+    if (verbose && success.changedFiles.isNotEmpty) {
+      log.stderr(
+        'Hook-generated Raya sources: ${success.changedFiles.length} '
+        'file(s) changed.',
+      );
+    }
+    return success;
+  }
+
+  /// Raya (SP-026): the packages `pub get` runs the sources pass for: the
+  /// workspace members and path dependencies (our code), that is every
+  /// package in [packageConfig] that the workspace's `pubspec.lock` doesn't
+  /// list with a hosted, git or sdk source.
+  static Future<Set<String>> localPackages(
+    Uri packageConfigUri,
+    package_config.PackageConfig packageConfig,
+  ) async {
+    final lockFile = File.fromUri(packageConfigUri.resolve('../pubspec.lock'));
+    final notLocal = <String>{};
+    if (await lockFile.exists()) {
+      final lock = loadYaml(await lockFile.readAsString());
+      if (lock is YamlMap && lock['packages'] is YamlMap) {
+        for (final MapEntry(:key, :value)
+            in (lock['packages'] as YamlMap).entries) {
+          if (value is YamlMap && value['source'] != 'path') {
+            notLocal.add('$key');
+          }
+        }
+      }
+    }
+    return {
+      for (final package in packageConfig.packages)
+        if (!notLocal.contains(package.name)) package.name,
+    };
+  }
+
+  /// Raya (SP-026): the package config for [uri] (a directory), if any;
+  /// unlike [ensurePackageConfig] it never runs `pub get`.
+  static Future<Uri?> findPackageConfigUri(Uri uri) =>
+      _findPackageConfigUri(uri);
+
+  /// Raya (SP-026): [runRayaSourcesPass] for the workspace around [dir], if
+  /// there is one (no `pub get`). Returns `false` if the pass failed.
+  static Future<bool> runRayaSourcesPassFor(
+    Uri dir, {
+    bool verbose = false,
+  }) async {
+    final packageConfigUri = await _findPackageConfigUri(dir);
+    if (packageConfigUri == null) return true;
+    return await runRayaSourcesPass(packageConfigUri, verbose: verbose) !=
+        null;
   }
 
   /// Runs `pub get` if no package config can be found.

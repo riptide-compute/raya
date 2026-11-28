@@ -160,6 +160,11 @@ abstract class BodyBuilderContext {
   /// constructor declaration.
   bool get isConstructor => false;
 
+  /// Raya (SP-022): the name offset of the function or getter whose body is
+  /// being built, if it can be a const function (a method or a getter);
+  /// `null` otherwise.
+  int? get rayaFunctionNameOffset => null;
+
   /// Returns the [ConstructorContext] used for inferring constructor
   /// initializers and body.
   ConstructorContext? get constructorContext => null;

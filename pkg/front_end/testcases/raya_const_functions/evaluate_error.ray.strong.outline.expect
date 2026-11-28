@@ -1,0 +1,37 @@
+library;
+import self as self;
+import "raya:core" as core;
+
+import "raya:typed_data";
+
+static const field core::int e1 = self::spin();
+static const field core::int e2 = self::outer(5);
+static const field core::int e3 = self::deep(1500);
+static const field core::Object e4 = self::leak();
+static const field core::Object e5 = self::typed();
+@#C3
+static method spin() → core::int
+  ;
+@#C3
+static method boom(core::int n) → core::int
+  ;
+@#C3
+static method outer(core::int n) → core::int
+  ;
+@#C3
+static method deep(core::int n) → core::int
+  ;
+@#C3
+static method leak() → core::StringBuffer
+  ;
+@#C3
+static method typed() → core::Object
+  ;
+static method main() → void
+  ;
+
+constants  {
+  #C1 = "raya:const"
+  #C2 = null
+  #C3 = core::pragma {name:#C1, options:#C2}
+}

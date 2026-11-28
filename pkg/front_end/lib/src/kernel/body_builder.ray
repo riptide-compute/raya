@@ -111,6 +111,7 @@ import 'internal_ast.ray';
 import 'internal_ast_helper.ray' as intern;
 import 'kernel_variable_builder.ray';
 import 'load_library_builder.ray';
+import 'raya_const_functions.ray' show isRayaConstFunction; // Raya (SP-022)
 import 'type_algorithms.ray' show calculateBounds;
 import 'utils.ray';
 
@@ -2831,7 +2832,8 @@ class BodyBuilderImpl extends StackListenerImpl
         if (mustBeConst &&
             !(getable is PropertyBuilder && getable.hasConstField) &&
             !(getable is MethodBuilder && getable.isRegularMethod) &&
-            !libraryFeatures.constFunctions.isEnabled) {
+            !libraryFeatures.constFunctions.isEnabled &&
+            !_isRayaConstGetter(getable)) {
           return new IncompleteErrorGenerator(
             this,
             nameToken,
@@ -8085,6 +8087,39 @@ class BodyBuilderImpl extends StackListenerImpl
   void endLocalFunctionDeclaration(Token token) {
     debugEvent("LocalFunctionDeclaration");
     pushNamedFunction(token, false);
+  }
+
+  /// Raya (SP-022): whether [getable] is a const top-level or static getter,
+  /// which a constant expression may read (D2).
+  bool _isRayaConstGetter(MemberBuilder getable) {
+    if (getable is! PropertyBuilder ||
+        !libraryFeatures.rayaConstFunctions.isEnabled) {
+      return false;
+    }
+    Member? target = getable.readTarget;
+    return target is Procedure &&
+        target.isGetter &&
+        (isRayaConstFunction(target, libraryBuilder.loader.coreTypes) ||
+            // Constant initializers can be built before the pragma is added.
+            libraryBuilder.loader.rayaConstFunctions.contains(
+              target.fileUri,
+              target.fileOffset,
+            ));
+  }
+
+  // Raya (SP-022): a const local function must be inside a const function.
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    debugEvent("RayaConstFunction");
+    int? enclosing = _context.rayaFunctionNameOffset;
+    if (enclosing == null ||
+        !libraryBuilder.loader.rayaConstFunctions.contains(uri, enclosing)) {
+      addProblem(
+        diag.rayaConstFunctionLocalNotInConst,
+        constKeyword.charOffset,
+        constKeyword.length,
+      );
+    }
   }
 
   @override

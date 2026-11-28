@@ -217,6 +217,29 @@ void main() {
     expectF32(want, c, 'axpy out of range');
   }
 
+  // Raya (SP-022): a negative start (no longer a reason not to vectorise): the
+  // vector loop runs no iteration, so the scalar loop throws at the first
+  // index with nothing written; and an empty range with a negative start.
+  for (final start in [-1, -3, -4, -5, -8, -9223372036854775807 - 1]) {
+    final a = f32s(41), b = f32s(41), c = Float32List(41), want = Float32List(41);
+    Object? e1, e2;
+    try {
+      axpy(a, b, c, start, 41);
+    } catch (e) {
+      e1 = e;
+    }
+    try {
+      axpyRef(a, b, want, start, 41);
+    } catch (e) {
+      e2 = e;
+    }
+    Expect.isTrue(e1 is RangeError && e2 is RangeError, 'start=$start: $e1 / $e2');
+    Expect.equals('$e2', '$e1');
+    expectF32(want, c, 'axpy start=$start');
+    axpy(a, b, c, start, start);
+    expectF32(want, c, 'axpy empty start=$start');
+  }
+
   // Inclusive bound.
   for (var n = -1; n < 20; n++) {
     final a = f32s(21), b = f32s(21), c = Float32List(21), want = Float32List(21);

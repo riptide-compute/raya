@@ -846,6 +846,18 @@ constMethod:
   script:
     - "class C { const m() {} }"
 
+rayaConstFunctionNotAllowed:
+  type: syntacticError
+  parameters:
+    String kind: What kind of function was declared const.
+  problemMessage: "#kind can't be 'const'."
+  correctionMessage: "Try removing the 'const' keyword. Only top-level functions and getters, static methods and getters, and local functions can be const."
+  analyzerCode: rayaConstFunctionNotAllowed
+  hasPublishedDocs: false
+  experiments: raya-const-functions
+  script:
+    - "class C { const int m() => 1; }"
+
 covariantAndStatic:
   type: syntacticError
   parameters: none

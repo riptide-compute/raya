@@ -1,0 +1,196 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D4 (card C3): scratch BigInt. A const function computes exactly with BigInt
+// (arithmetic, comparison, gcd, pow, parsing and printing) and rounds once
+// to a double or an int; BigInt itself can't leave. Each constant is compared
+// with the same call made at run time, also on the web.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const bool isWeb = identical(1, 1.0);
+
+const List<Object> arithmetic() {
+  final a = BigInt.parse('123456789012345678901234567890');
+  final b = BigInt.from(-987654321);
+  final c = BigInt.two.pow(100) - BigInt.one;
+  return [
+    (a + b).toString(),
+    (a - b).toString(),
+    (a * b).toString(),
+    (a ~/ b).toString(),
+    (a % b).toString(),
+    a.remainder(b).toString(),
+    (-a ~/ b).toString(),
+    (-a % b).toString(),
+    a / b,
+    (-a).toString(),
+    b.abs().toString(),
+    (a & c).toString(),
+    (a | b).toString(),
+    (a ^ b).toString(),
+    (~b).toString(),
+    (a << 70).toString(),
+    (a >> 33).toString(),
+    (b >> 3).toString(),
+    a.gcd(BigInt.from(9876543210)).toString(),
+    c.toRadixString(16),
+    a.toRadixString(36),
+    BigInt.parse('-ff', radix: 16).toString(),
+    BigInt.tryParse('12x') == null,
+    BigInt.parse('0x1f').toString(),
+    BigInt.from(1e20).toString(),
+    BigInt.from(-2.9).toString(),
+    BigInt.from(7).modPow(BigInt.from(222), BigInt.from(1000003)).toString(),
+    BigInt.from(17).modInverse(BigInt.from(3120)).toString(),
+    a.toUnsigned(40).toString(),
+    b.toSigned(16).toString(),
+    a.bitLength,
+    b.bitLength,
+    a.sign,
+    b.sign,
+    BigInt.zero.sign,
+    a.isEven,
+    b.isOdd,
+    b.isNegative,
+    a.isValidInt,
+    BigInt.from(1 << 30).isValidInt,
+    a.toDouble(),
+    b.toDouble(),
+    c.toDouble(),
+    BigInt.from(123456789).toInt(),
+    a.toInt(),
+  ];
+}
+
+const List<Object> compare() {
+  final a = BigInt.from(10).pow(30);
+  final b = BigInt.parse('1000000000000000000000000000000');
+  final c = a + BigInt.one;
+  final seen = <BigInt>{a, b, c};
+  final names = <BigInt, String>{a: 'a'};
+  names[b] = 'b';
+  final sorted = [c, BigInt.zero, -a, BigInt.one]..sort();
+  return [
+    a == b,
+    a == c,
+    a != c,
+    a < c,
+    a <= b,
+    c > a,
+    a >= c,
+    a.compareTo(c),
+    c.compareTo(a),
+    a.compareTo(b),
+    seen.length,
+    names.length,
+    names[a]!,
+    sorted.map((x) => x.toString()).toList(),
+    [for (final x in [a, c]) x.toString().length],
+    '$a and ${-c}',
+    (StringBuffer()..write(c)).toString(),
+    [BigInt.one, BigInt.two].toString(),
+  ];
+}
+
+/// Factorials past 64 bits, printed exactly.
+const List<String> factorials() {
+  var f = BigInt.one;
+  final result = <String>[];
+  for (var i = 1; i <= 40; i++) {
+    f *= BigInt.from(i);
+    if (i % 10 == 0) result.add(f.toString());
+  }
+  return result;
+}
+
+/// n/d rounded once to the nearest double: the quotient is computed to 66
+/// bits with a sticky bit, and BigInt.toDouble() rounds that correctly.
+const double roundOnce(BigInt n, BigInt d) {
+  if (n == BigInt.zero) return 0.0;
+  final negative = n.isNegative != d.isNegative;
+  n = n.abs();
+  d = d.abs();
+  final shift = 66 - (n.bitLength - d.bitLength);
+  final top = shift >= 0 ? n << shift : n;
+  final bottom = shift >= 0 ? d : d << -shift;
+  var q = top ~/ bottom;
+  if (q * bottom != top) q = q | BigInt.one;
+  var r = q.toDouble();
+  final scale = (BigInt.one << shift.abs()).toDouble();
+  r = shift >= 0 ? r / scale : r * scale;
+  return negative ? -r : r;
+}
+
+/// B₂ⱼ/(2j)! for j = 1..count, from exact Bernoulli numbers (the
+/// Akiyama–Tanigawa algorithm over BigInt rationals), each rounded once.
+const List<double> b2jOverFact(int count) {
+  final n = 2 * count;
+  final num = <BigInt>[];
+  final den = <BigInt>[];
+  final bernoulliNum = <BigInt>[];
+  final bernoulliDen = <BigInt>[];
+  for (var m = 0; m <= n; m++) {
+    num.add(BigInt.one);
+    den.add(BigInt.from(m + 1));
+    for (var j = m; j >= 1; j--) {
+      // a[j-1] = j * (a[j-1] - a[j])
+      var p = num[j - 1] * den[j] - num[j] * den[j - 1];
+      var q = den[j - 1] * den[j];
+      p = p * BigInt.from(j);
+      final g = p.gcd(q);
+      if (g != BigInt.zero) {
+        p = p ~/ g;
+        q = q ~/ g;
+      }
+      num[j - 1] = p;
+      den[j - 1] = q;
+    }
+    bernoulliNum.add(num[0]);
+    bernoulliDen.add(den[0]);
+  }
+  final result = <double>[];
+  var factorial = BigInt.one;
+  for (var j = 1; j <= count; j++) {
+    factorial *= BigInt.from((2 * j - 1) * (2 * j));
+    result.add(roundOnce(bernoulliNum[2 * j], bernoulliDen[2 * j] * factorial));
+  }
+  return result;
+}
+
+const List<Object> a = arithmetic();
+const List<Object> b = compare();
+const List<String> c = factorials();
+const List<double> d = b2jOverFact(15);
+
+void main() {
+  Expect.deepEquals(arithmetic(), a);
+  Expect.deepEquals(compare(), b);
+  Expect.listEquals(factorials(), c);
+  Expect.listEquals(b2jOverFact(15), d);
+  for (var i = 0; i < d.length; i++) {
+    Expect.identical(b2jOverFact(15)[i], d[i]);
+  }
+
+  Expect.equals(
+    '1267650600228229401496703205375',
+    (BigInt.two.pow(100) - BigInt.one).toString(),
+  );
+  Expect.equals('3628800', c[0]);
+  Expect.equals('815915283247897734345611269596115894272000000000', c[3]);
+  Expect.isTrue(b[0] as bool);
+  Expect.isFalse(b[1] as bool);
+  Expect.equals(2, b[10]);
+  Expect.equals(1, b[11]);
+  Expect.equals('b', b[12]);
+  Expect.listEquals(['-1000000000000000000000000000000', '0', '1',
+    '1000000000000000000000000000001'], b[13] as List);
+
+  // Rounded once: the same as one correctly rounded division where the
+  // exact value is 1/n.
+  Expect.identical(1 / 12, d[0]);
+  Expect.identical(-1 / 720, d[1]);
+  Expect.identical(1 / 30240, d[2]);
+  Expect.identical(-1 / 1209600, d[3]);
+  Expect.identical(1 / 47900160, d[4]);
+  Expect.isTrue(d[14] != 0 && d[14].abs() < 1e-22);
+}

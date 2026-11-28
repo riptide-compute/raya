@@ -1,0 +1,145 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Scratch collections (D4): a const function builds lists, maps and sets
+// with mutation, and they leave deep-frozen as canonical constants, usable
+// everywhere a constant is.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const List<int> squares(int n) {
+  final out = List<int>.filled(n, 0);
+  for (var i = 0; i < n; i++) {
+    out[i] = i * i;
+  }
+  return out;
+}
+
+const List<int> generated(int n) => List<int>.generate(n, (i) => i * 3);
+
+const List<int> copies() {
+  final a = List<int>.of([3, 1, 2]);
+  final b = List<int>.from(a.reversed);
+  a.sort();
+  b.addAll([9, 8]);
+  b.removeLast();
+  return [...a, ...b];
+}
+
+const Map<String, int> wordCounts(String text) {
+  final counts = <String, int>{};
+  for (final w in text.split(' ')) {
+    counts[w] = (counts[w] ?? 0) + 1;
+  }
+  counts.remove('the');
+  return counts;
+}
+
+const Map<String, int> maps() {
+  final m = Map<String, int>.of({'a': 1});
+  final e = Map<String, int>.fromEntries([MapEntry('b', 2), MapEntry('c', 3)]);
+  m.addAll(e);
+  m.update('a', (v) => v + 10);
+  m.putIfAbsent('d', () => 4);
+  return m;
+}
+
+const Set<int> sets() {
+  final s = Set<int>.of([1, 2, 3, 2]);
+  s.add(4);
+  s.remove(1);
+  final t = <int>{};
+  for (final v in s) {
+    if (v.isEven) t.add(v * 10);
+  }
+  return s.union(t);
+}
+
+const Map<String, List<Set<int>>> nested() {
+  final m = <String, List<Set<int>>>{};
+  for (var i = 0; i < 4; i++) {
+    final key = i.isEven ? 'even' : 'odd';
+    m.putIfAbsent(key, () => <Set<int>>[]).add({i, i + 10});
+  }
+  return m;
+}
+
+const List<int> iterables() {
+  final xs = [5, 3, 8, 1];
+  final doubled = xs.map((x) => x * 2).toList();
+  final big = xs.where((x) => x > 2).toList();
+  final total = xs.fold(0, (a, b) => a + b);
+  final expanded = xs.expand((x) => [x, x]).toList().sublist(0, 3);
+  return [
+    ...doubled,
+    ...big,
+    total,
+    ...expanded,
+    xs.indexOf(8),
+    if (xs.contains(3)) 1,
+    if (xs.any((x) => x > 7)) 2,
+    if (xs.every((x) => x > 0)) 3,
+    xs.reduce((a, b) => a > b ? a : b),
+  ];
+}
+
+const int defaultValue([List<int> xs = const []]) => xs.length;
+
+const int sizeOf(Object o) => switch (o) {
+  List l => l.length,
+  _ => -1,
+};
+
+class Tag {
+  final List<int> values;
+  const Tag(this.values);
+}
+
+@Tag(squares(3))
+class Tagged {}
+
+const List<int> sq4 = squares(4);
+const List<int> sq4Again = squares(4);
+const List<int> gen4 = generated(4);
+const List<int> cp = copies();
+const Map<String, int> wc = wordCounts('the cat and the hat and the bat');
+const Map<String, int> mp = maps();
+const Set<int> st = sets();
+const Map<String, List<Set<int>>> ns = nested();
+const List<int> it = iterables();
+const List<int> alsoSq4 = [0, 1, 4, 9];
+const int usesOther = sizeOf(sq4) + defaultValue(sq4);
+
+String which(List<int> l) => switch (l) {
+  sq4 => 'squares',
+  _ => 'other',
+};
+
+int withDefault([List<int> xs = sq4]) => xs.length;
+
+void main() {
+  Expect.listEquals([0, 1, 4, 9], sq4);
+  Expect.listEquals([0, 3, 6, 9], gen4);
+  Expect.listEquals([1, 2, 3, 2, 1, 3, 9], cp);
+  Expect.listEquals(copies(), cp);
+  Expect.mapEquals({'cat': 1, 'and': 2, 'hat': 1, 'bat': 1}, wc);
+  Expect.mapEquals({'a': 11, 'b': 2, 'c': 3, 'd': 4}, mp);
+  Expect.setEquals({2, 3, 4, 20, 40}, st);
+  Expect.equals(nested().toString(), ns.toString());
+  Expect.listEquals(iterables(), it);
+
+  // Deep freezing: canonical, identical to an equal literal, unmodifiable.
+  Expect.identical(sq4, sq4Again);
+  Expect.identical(alsoSq4, sq4);
+  Expect.identical(const [0, 1, 4, 9], sq4);
+  Expect.identical(ns['even']![0], ns['even']![0]);
+  Expect.throws(() => sq4.add(1));
+  Expect.throws(() => mp['z'] = 1);
+  Expect.throws(() => st.add(1));
+  Expect.throws(() => ns['odd']!.first.add(1));
+
+  // Use sites: switch cases, annotations, default values, other constants.
+  Expect.equals('squares', which(const [0, 1, 4, 9]));
+  Expect.equals('squares', which(sq4));
+  Expect.equals(4, withDefault());
+  Expect.equals(8, usesOther);
+}

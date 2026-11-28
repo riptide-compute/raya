@@ -15,18 +15,21 @@
 namespace dart {
 namespace bin {
 
-// Raya: the version people see. The language version underneath
-// (Dart_VersionString, tools/VERSION) stays as it is: language features and
-// package constraints are keyed to it.
-#define RAYA_SDK_VERSION "0.0.1"
+// Raya: the version people see, the Riptide SDK's lockstep number (Raya,
+// Evelyn and the Riptide SDK share one version; riptide
+// docs/engine/riptide-sdk.md, "Versioning"). Bump it in the commit a
+// raya-X.Y.Z tag names. The language version underneath (Dart_VersionString,
+// tools/VERSION) stays as it is: language features and package constraints
+// are keyed to it, so it is never printed here.
+#define RAYA_SDK_VERSION "0.3.3"
 
 static void _PrintVersion() {
   // Dart_VersionString() is "<lang> (<channel>) (<date>) on "<os_arch>"";
   // show the Raya version with the build date and platform.
   const char* rest = Dart_VersionString();
   const char* date = strstr(rest, ") (");
-  Syslog::Print("Raya SDK version: %s %s\n", RAYA_SDK_VERSION,
-                date != nullptr ? date + 2 : "");
+  Syslog::Print("Raya %s (Riptide SDK %s) %s\n", RAYA_SDK_VERSION,
+                RAYA_SDK_VERSION, date != nullptr ? date + 2 : "");
 }
 
 // clang-format off

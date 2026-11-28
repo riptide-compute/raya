@@ -1,0 +1,244 @@
+library;
+import self as self;
+import "raya:core" as core;
+import "raya:collection" as col;
+import "raya:typed_data" as typ;
+import "raya:math" as math;
+
+import "raya:math" as math;
+import "raya:typed_data";
+
+typedef Spot = self::Point;
+class Color extends core::_Enum /*isEnum*/  {
+  enum-element static const field self::Color red = #C3;
+  enum-element static const field self::Color green = #C6;
+  static const field core::List<self::Color> values = #C7;
+  const synthetic constructor •(core::int #index, core::String #name) → self::Color
+    : super core::_Enum::•(#index, #name)
+    ;
+  method core::_enumToString() → core::String
+    return "Color.${this.{core::_Enum::_name}{core::String}}";
+}
+class Point extends core::Object /*hasConstConstructor*/  {
+  final field core::int x;
+  final field core::int y;
+  const constructor •(initializing-formal core::int x, initializing-formal core::int y) → self::Point
+    : self::Point::x = x, self::Point::y = y, super core::Object::•()
+    ;
+  const constructor zero() → self::Point
+    : self::Point::x = 0, self::Point::y = 0, super core::Object::•()
+    ;
+  static const factory origin() → self::Point /* redirection-target: self::Point::zero */
+    return new self::Point::zero();
+}
+class Holder extends core::Object {
+  static const field core::int base = #C8;
+  synthetic constructor •() → self::Holder
+    : super core::Object::•()
+    ;
+}
+static const field core::int limit = #C9;
+@#C12
+static method helper(core::int x) → core::int
+  return x.{core::num::+}(1){(core::num) → core::int};
+@#C12
+static method everything(core::int n, core::List<core::int> input) → core::int {
+  core::int total = 0;
+  final core::int start = 1;
+  const core::int scale = #C13;
+  core::int? maybe;
+  maybe == null ?{core::int?} maybe = start : null;
+  total = total.{core::num::+}(maybe{core::int}.{core::num::*}(#C13){(core::num) → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(1){(core::num) → core::int};
+  total = total.{core::num::-}(1){(core::num) → core::int};
+  if(n.{core::num::>}(#C9){(core::num) → core::bool}) {
+    total = total.{core::num::+}(1){(core::num) → core::int};
+  }
+  else {
+    total = total.{core::num::-}(1){(core::num) → core::int};
+  }
+  #L1:
+  {
+    final synthesized core::int #0#0 = n;
+    final const synthesized core::int #0#1 = #C1;
+    {
+      if(#C1 =={core::num::==}{(core::Object) → core::bool} #0#0) {
+        {
+          total = total.{core::num::+}(0){(core::num) → core::int};
+          break #L1;
+        }
+      }
+    }
+    {
+      hoisted core::int k;
+      if(#0#0 is core::int && (let final dynamic #t1 = k = #0#0 in true) && k.{core::num::>}(5){(core::num) → core::bool}) {
+        {
+          total = total.{core::num::+}(k){(core::num) → core::int};
+          break #L1;
+        }
+      }
+    }
+    {
+      {
+        {
+          break #L1;
+        }
+      }
+    }
+  }
+  total = total.{core::num::+}( block {
+    core::int #t2;
+    #L2:
+    switch(#C3) /* isExplicitlyExhaustive, self::Color */ {
+      #L3:
+      case #C3:
+        {
+          #t2 = 1;
+          break #L2;
+        }
+      #L4:
+      case #C6:
+        {
+          #t2 = 2;
+          break #L2;
+        }
+    }
+  } =>#t2){(core::num) → core::int};
+  hoisted has-declared-initializer core::int a;
+  hoisted has-declared-initializer core::int b;
+  {
+    final synthesized(core::int, core::int) #1#0 = (1, 2);
+    a = #1#0.$1{core::int};
+    b = #1#0.$2{core::int};
+  }
+  total = total.{core::num::+}(a.{core::num::+}(b){(core::num) → core::int}){(core::num) → core::int};
+  #L5:
+  for (core::int i = 0; i.{core::num::<}(n){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int})
+    #L6:
+    {
+      for (final core::int v in input) {
+        if(v.{core::num::<}(0){(core::num) → core::bool})
+          break #L6;
+        if(v.{core::num::>}(100){(core::num) → core::bool})
+          break #L5;
+        total = total.{core::num::+}(v){(core::num) → core::int};
+      }
+    }
+  core::int w = 0;
+  while (w.{core::num::<}(3){(core::num) → core::bool}) {
+    w = w.{core::num::+}(1){(core::num) → core::int};
+  }
+  do {
+    w = w.{core::num::-}(1){(core::num) → core::int};
+  }
+  while (w.{core::num::>}(0){(core::num) → core::bool})
+  assert(n.{core::num::>=}(0){(core::num) → core::bool}, "n must not be negative");
+  try
+    try {
+      if(n.{core::num::<}(0){(core::num) → core::bool})
+        throw new core::ArgumentError::•("negative");
+    }
+    on core::ArgumentError catch(final core::ArgumentError e) {
+      total = total.{core::num::+}(e.{core::ArgumentError::toString}(){() → core::String}.{core::String::length}{core::int}){(core::num) → core::int};
+    }
+  finally {
+    total = total.{core::num::+}(0){(core::num) → core::int};
+  }
+  final core::String label = "n=${n} total=${total.{core::num::+}(1){(core::num) → core::int}}";
+  final({count: core::int, label: core::String}) record = ({count: n, label: label});
+  final core::List<core::int> list = block {
+    final core::List<core::int> #t3 = <core::int>[1];
+    if(n.{core::num::>}(2){(core::num) → core::bool})
+      #t3.{core::List::add}{Invariant}(2){(core::int) → void};
+    for (core::int i = 0; i.{core::num::<}(3){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int})
+      #t3.{core::List::add}{Invariant}(i){(core::int) → void};
+    #t3.{core::List::addAll}{Invariant}(input){(core::Iterable<core::int>) → void};
+  } =>#t3;
+  final core::Map<core::String, core::int> map = block {
+    final core::Map<core::String, core::int> #t4 = <core::String, core::int>{};
+    #t4.{core::Map::[]=}{Invariant}("a", 1){(core::String, core::int) → void};
+    if(n.{core::num::>}(0){(core::num) → core::bool})
+      #t4.{core::Map::[]=}{Invariant}("b", 2){(core::String, core::int) → void};
+  } =>#t4;
+  final core::Set<core::int> set = block {
+    final core::Set<core::int> #t5 = col::LinkedHashSet::•<core::int>();
+    #t5.{core::Set::add}{Invariant}(1){(core::int) → core::bool};
+    #t5.{core::Set::add}{Invariant}(2){(core::int) → core::bool};
+    #t5.{core::Set::addAll}{Invariant}(list){(core::Iterable<core::int>) → void};
+  } =>#t5;
+  core::Object o = list;
+  if(o is core::List<core::int>)
+    total = total.{core::num::+}(o{core::List<core::int>}.{core::List::length}{core::int}){(core::num) → core::int};
+  total = total.{core::num::+}((o as core::List<core::int>).{core::Iterable::first}{core::int}){(core::num) → core::int};
+  function local(core::int x) → core::int
+    return x.{core::num::*}(2){(core::num) → core::int};
+  function closure(core::int x) → core::int
+    return x.{core::num::+}(3){(core::num) → core::int};
+  final (core::int) → core::int f = (core::int x) → core::int => x.{core::num::-}(1){(core::num) → core::int};
+  const self::Point p = #C14;
+  final self::Point q = new self::Point::•(3, 4);
+  total = total.{core::num::+}(self::helper(1).{core::num::+}(local(2){(core::int) → core::int}){(core::num) → core::int}.{core::num::+}(closure(3){(core::int) → core::int}){(core::num) → core::int}.{core::num::+}(f(4){(core::int) → core::int}){(core::num) → core::int}.{core::num::+}(#C14.{self::Point::x}{core::int}){(core::num) → core::int}.{core::num::+}(q.{self::Point::y}{core::int}){(core::num) → core::int}){(core::num) → core::int};
+  final core::List<core::int> filled = core::List::filled<core::int>(4, 0);
+  filled.{core::List::[]=}(0, 1){(core::int, core::int) → void};
+  final core::List<core::int> generated = core::List::generate<core::int>(3, (core::int i) → core::int => i.{core::num::*}(i){(core::num) → core::int});
+  final core::Map<core::String, core::int> copied = col::LinkedHashMap::of<core::String, core::int>(map);
+  final core::Set<core::int> unique = col::LinkedHashSet::of<core::int>(set);
+  final core::StringBuffer buffer = let final core::StringBuffer #t6 = new core::StringBuffer::•() in block {
+    #t6.{core::StringBuffer::write}("x"){(core::Object?) → void};
+  } =>#t6;
+  final core::BigInt big = core::BigInt::from(2).{core::BigInt::pow}(70){(core::int) → core::BigInt};
+  final typ::Uint8List bytes = typ::Uint8List::•(4);
+  bytes.{core::List::[]=}(0, 255){(core::int, core::int) → void};
+  total = total.{core::num::+}(filled.{core::List::length}{core::int}.{core::num::+}(generated.{core::Iterable::last}{core::int}){(core::num) → core::int}.{core::num::+}(copied.{core::Map::length}{core::int}){(core::num) → core::int}.{core::num::+}(unique.{core::Iterable::length}{core::int}){(core::num) → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(buffer.{core::StringBuffer::length}{core::int}.{core::num::+}(big.{core::BigInt::bitLength}{core::int}){(core::num) → core::int}.{core::num::+}(bytes.{core::List::[]}(0){(core::int) → core::int}){(core::num) → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(math::sqrt(16).{core::num::toInt}(){() → core::int}.{core::num::+}(math::min<core::int>(1, 2)){(core::num) → core::int}.{core::num::+}(math::max<core::int>(3, 4)){(core::num) → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(#C15.{core::double::*}(100){(core::num) → core::double}.{core::double::floor}(){() → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(list.{core::Iterable::fold}<core::int>(0, (core::int acc, core::int v) → core::int => acc.{core::num::+}(v){(core::num) → core::int}){(core::int, (core::int, core::int) → core::int) → core::int}.{core::num::+}(label.{core::String::length}{core::int}){(core::num) → core::int}){(core::num) → core::int};
+  total = total.{core::num::+}(record.count{core::int}.{core::num::+}(#C8){(core::num) → core::int}.{core::num::+}(#C6.{core::_Enum::index}{core::int}){(core::num) → core::int}){(core::num) → core::int};
+  return total;
+}
+@#C12
+static method tearOffs() → core::int {
+  final core::List<core::int> generated = core::List::generate<core::int>(3, #C16);
+  final (core::int) → core::int h = #C16;
+  final (core::int, core::int) → self::Point make = #C17;
+  final () → self::Point origin = #C18;
+  final () → self::Point spot = #C19;
+  final (core::num) → core::double root = #C20;
+  return generated.{core::Iterable::last}{core::int}.{core::num::+}(h(1){(core::int) → core::int}){(core::num) → core::int}.{core::num::+}(make(1, 2){(core::int, core::int) → self::Point}.{self::Point::x}{core::int}){(core::num) → core::int}.{core::num::+}(origin(){() → self::Point}.{self::Point::y}{core::int}){(core::num) → core::int}.{core::num::+}(spot(){() → self::Point}.{self::Point::x}{core::int}){(core::num) → core::int}.{core::num::+}(root(4){(core::num) → core::double}.{core::num::toInt}(){() → core::int}){(core::num) → core::int};
+}
+static method main() → void {
+  core::print(self::everything(3, <core::int>[1, 2, 3]));
+  core::print(self::tearOffs());
+}
+
+constants  {
+  #C1 = 0
+  #C2 = "red"
+  #C3 = self::Color {index:#C1, _name:#C2}
+  #C4 = 1
+  #C5 = "green"
+  #C6 = self::Color {index:#C4, _name:#C5}
+  #C7 = <self::Color>[#C3, #C6]
+  #C8 = 3
+  #C9 = 10
+  #C10 = "raya:const"
+  #C11 = null
+  #C12 = core::pragma {name:#C10, options:#C11}
+  #C13 = 2
+  #C14 = self::Point {x:#C4, y:#C13}
+  #C15 = 3.141592653589793
+  #C16 = static-tearoff self::helper
+  #C17 = constructor-tearoff self::Point::•
+  #C18 = redirecting-factory-tearoff self::Point::origin
+  #C19 = constructor-tearoff self::Point::zero
+  #C20 = static-tearoff math::sqrt
+}
+
+
+Constructor coverage from constants:
+org-dartlang-testcase:///body.ray:
+- Color. (from org-dartlang-testcase:///body.ray:10:6)
+- _Enum. (from org-dartlang-sdk:///sdk/lib/core/enum.ray)
+- Object. (from org-dartlang-sdk:///sdk/lib/core/object.ray)
+- Point. (from org-dartlang-testcase:///body.ray:15:9)

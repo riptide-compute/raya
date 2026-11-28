@@ -1,0 +1,7 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// A library with const functions, used through an import prefix by
+// const_contexts_test.ray.
+
+const int cube(int x) => x * x * x;
+
+const int offset = 1;

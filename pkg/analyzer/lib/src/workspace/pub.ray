@@ -238,7 +238,11 @@ class PackageConfigWorkspace extends SimpleWorkspace {
   UriResolver get packageUriResolver {
     return PackageConfigPackageUriResolver(
       this,
-      PackageMapUriResolver(provider, packageMap),
+      PackageMapUriResolver(
+        provider,
+        packageMap,
+        generatedPackages: rayaGeneratedPackages, // Raya (SP-026)
+      ),
     );
   }
 
@@ -325,6 +329,16 @@ class PackageConfigWorkspace extends SimpleWorkspace {
     // Must be in this workspace.
     if (!pathContext.isWithin(root, filePath)) {
       return null;
+    }
+
+    // Raya (SP-026): a listed hook-generated library belongs to the package
+    // that declares it, not to the folder it lies in (`.raya_tool/`).
+    for (var package in rayaGeneratedPackages) {
+      if (package.generatedPathOf(filePath) != null) {
+        return findPackageFor(
+          package.rootFolder.getChildAssumingFile(file_paths.pubspecYaml).path,
+        );
+      }
     }
 
     List<String> paths = [];

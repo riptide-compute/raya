@@ -784,6 +784,47 @@ copy("copy_sdk_packages_yaml") {
   outputs = [ "$root_out_dir/$dart_sdk_output/sdk_packages.yaml" ]
 }
 
+# Raya (SP-026): package:raya_sources, the hooks protocol extension for
+# hook-generated Raya libraries, ships in the SDK at pkg/raya_sources (listed
+# in sdk_packages.yaml), so a hook package depends on it with
+# `raya_sources: {sdk: dart}`.
+_raya_sources = "../third_party/pkg/native/pkgs/raya_sources"
+copy("copy_raya_sources_root") {
+  visibility = [ ":*" ]
+  sources = [
+    "$_raya_sources/LICENSE",
+    "$_raya_sources/README.md",
+    "$_raya_sources/pubspec.yaml",
+  ]
+  outputs =
+      [ "$root_out_dir/$dart_sdk_output/pkg/raya_sources/{{source_file_part}}" ]
+}
+copy("copy_raya_sources_lib") {
+  visibility = [ ":*" ]
+  sources = [ "$_raya_sources/lib/raya_sources.ray" ]
+  outputs = [
+    "$root_out_dir/$dart_sdk_output/pkg/raya_sources/lib/{{source_file_part}}",
+  ]
+}
+copy("copy_raya_sources_lib_src") {
+  visibility = [ ":*" ]
+  sources = [
+    "$_raya_sources/lib/src/config.ray",
+    "$_raya_sources/lib/src/extension.ray",
+    "$_raya_sources/lib/src/raya_source.ray",
+    "$_raya_sources/lib/src/validation.ray",
+  ]
+  outputs = [ "$root_out_dir/$dart_sdk_output/pkg/raya_sources/lib/src/{{source_file_part}}" ]
+}
+group("copy_raya_sources") {
+  visibility = [ ":*" ]
+  public_deps = [
+    ":copy_raya_sources_lib",
+    ":copy_raya_sources_lib_src",
+    ":copy_raya_sources_root",
+  ]
+}
+
 # The SDK, excluding cross-compilation and sanitizer support, which are not
 # needed for front-end, dart2js, dart2wasm, ddc and analyzer testing.
 group("create_most_sdk") {
@@ -799,6 +840,7 @@ group("create_most_sdk") {
     ":copy_license",
     ":copy_readme",
     ":copy_sdk_packages_yaml",
+    ":copy_raya_sources",  # Raya (SP-026)
     ":copy_sdk_snapshots",
     ":copy_raya_alias",
     ":copy_vm_platform",

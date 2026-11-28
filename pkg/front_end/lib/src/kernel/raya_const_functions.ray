@@ -1,0 +1,466 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// Design: riptide docs/engine/const-functions.md. This file holds the front
+// end's part of card C1:
+//  - [RayaConstFunctionMarks]: the functions marked `const` in source (D2),
+//    recorded by the outline builder by file and name offset.
+//  - [markRayaConstFunctions]: gives each of their procedures a synthesized
+//    `@pragma('raya:const')` (D6), so the mark survives in dill files.
+//  - [isRayaConstFunction]: whether a member is a const function, from
+//    source or from dill.
+//  - [checkRayaConstFunctionBodies]: the static checks on the bodies of const
+//    functions (D3), run once their bodies are built and inferred.
+//  - [keepRayaConstFunctionBodies] and [rayaConstFunctionBody] (C2): the
+//    evaluator runs a const function's body as the front end built it, not
+//    as a backend lowered it for its runtime.
+
+import 'package:_fe_analyzer_shared/src/raya/const_allowlist.ray';
+import 'package:kernel/ast.ray';
+import 'package:kernel/clone.ray' show CloneVisitorNotMembers;
+import 'package:kernel/constructor_tearoff_lowering.ray'
+    show isTearOffLowering;
+import 'package:kernel/core_types.ray';
+
+import '../codes/cfe_codes.ray' show LocatedMessage, Message;
+import '../codes/diagnostic.ray' as diag;
+import '../source/source_library_builder.ray';
+
+/// The name of the pragma that marks a const function's procedure (D6).
+const String rayaConstPragmaName = 'raya:const';
+
+/// The front end's version of each const function's body, kept before the
+/// backend's modular transformations lower it (`List.filled` becomes
+/// `_List.filled` on the VM, `List.generate` a loop over a `JSArray` in
+/// dart2js, for-in an iterator loop...). A constant compiled later in the
+/// same process (the incremental compiler, hot reload) evaluates these.
+final Expando<FunctionNode> _rayaFrontEndBodies = new Expando<FunctionNode>(
+  'Raya const function bodies',
+);
+
+/// Keeps the front end's body of every const function in [libraries] (C2).
+/// Runs after constant evaluation and before the backend's transformations.
+void keepRayaConstFunctionBodies(
+  Iterable<Library> libraries,
+  CoreTypes coreTypes,
+) {
+  for (Library library in libraries) {
+    for (Procedure procedure in _procedures(library)) {
+      if (procedure.function.body == null ||
+          !isRayaConstFunction(procedure, coreTypes)) {
+        continue;
+      }
+      FunctionNode copy = new CloneVisitorNotMembers().clone(
+        procedure.function,
+      );
+      // Locations in the copy resolve through the procedure's file.
+      copy.parent = procedure;
+      _rayaFrontEndBodies[procedure] = copy;
+    }
+  }
+}
+
+/// The function the evaluator runs for the const function [procedure]: the
+/// body kept by [keepRayaConstFunctionBodies], or (a library not yet
+/// transformed, or read from a dill) the procedure's own.
+FunctionNode rayaConstFunctionBody(Procedure procedure) =>
+    _rayaFrontEndBodies[procedure] ?? procedure.function;
+
+/// The functions marked `const` in source, by file and name offset.
+class RayaConstFunctionMarks {
+  final Map<Uri, Set<int>> _offsets = {};
+
+  void add(Uri fileUri, int nameOffset) {
+    (_offsets[fileUri] ??= <int>{}).add(nameOffset);
+  }
+
+  bool contains(Uri fileUri, int nameOffset) =>
+      _offsets[fileUri]?.contains(nameOffset) ?? false;
+
+  bool get isEmpty => _offsets.isEmpty;
+}
+
+Iterable<Procedure> _procedures(Library library) sync* {
+  yield* library.procedures;
+  for (Class cls in library.classes) {
+    yield* cls.procedures;
+  }
+}
+
+/// Gives every procedure marked in [marks] a `@pragma('raya:const')`.
+void markRayaConstFunctions(
+  Iterable<SourceLibraryBuilder> libraries,
+  RayaConstFunctionMarks marks,
+  CoreTypes coreTypes,
+) {
+  if (marks.isEmpty) return;
+  for (SourceLibraryBuilder libraryBuilder in libraries) {
+    for (Procedure procedure in _procedures(libraryBuilder.library)) {
+      if (marks.contains(procedure.fileUri, procedure.fileOffset) &&
+          !isRayaConstFunction(procedure, coreTypes)) {
+        procedure.addAnnotation(
+          new ConstantExpression(
+            new InstanceConstant(coreTypes.pragmaClass.reference, const [], {
+              coreTypes.pragmaName.fieldReference: new StringConstant(
+                rayaConstPragmaName,
+              ),
+              coreTypes.pragmaOptions.fieldReference: new NullConstant(),
+            }),
+            new InterfaceType(coreTypes.pragmaClass, Nullability.nonNullable),
+          )..fileOffset = procedure.fileOffset,
+        );
+      }
+    }
+  }
+}
+
+/// Whether [member] is a const function (a procedure with the synthesized
+/// `@pragma('raya:const')`).
+bool isRayaConstFunction(Member member, CoreTypes coreTypes) {
+  if (member is! Procedure) return false;
+  for (Expression annotation in member.annotations) {
+    if (annotation is ConstantExpression) {
+      Constant constant = annotation.constant;
+      if (constant is InstanceConstant &&
+          constant.classNode == coreTypes.pragmaClass) {
+        Constant? name =
+            constant.fieldValues[coreTypes.pragmaName.fieldReference];
+        if (name is StringConstant && name.value == rayaConstPragmaName) {
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/// The name of [member] as written in source: `f`, `C.f`, `Ext.f`, `C.named`.
+String rayaDisplayName(Member member) {
+  String name = member.name.text;
+  int bar = name.indexOf('|');
+  if (bar >= 0) {
+    // An extension or extension type member: `Ext|f`, `Ext|get#g`.
+    String memberName = name.substring(bar + 1);
+    // Raya (SP-022, C4): show an extension getter or setter by its name, as
+    // the analyzer does.
+    if (memberName.startsWith('get#') || memberName.startsWith('set#')) {
+      memberName = memberName.substring(4);
+    }
+    return '${name.substring(0, bar)}.$memberName';
+  }
+  Class? cls = member.enclosingClass;
+  if (cls == null) return name;
+  if (member is Constructor || (member is Procedure && member.isFactory)) {
+    return name.isEmpty ? cls.name : '${cls.name}.$name';
+  }
+  return member.isInstanceMember ? name : '${cls.name}.$name';
+}
+
+/// Reports every construct the body of a const function can't use (D3),
+/// for the const functions in [libraries].
+void checkRayaConstFunctionBodies(
+  Iterable<SourceLibraryBuilder> libraries,
+  RayaConstFunctionMarks marks,
+  CoreTypes coreTypes,
+) {
+  if (marks.isEmpty) return;
+  for (SourceLibraryBuilder libraryBuilder in libraries) {
+    for (Procedure procedure in _procedures(libraryBuilder.library)) {
+      if (isRayaConstFunction(procedure, coreTypes)) {
+        // Raya (SP-022), C3: typed data and BigInt can't leave (D4).
+        DartType returnType = procedure.function.returnType;
+        if (rayaContainsTypedData(returnType)) {
+          libraryBuilder.addProblem(
+            diag.rayaConstFunctionReturnsTypedData.withArguments(
+              type: returnType,
+            ),
+            procedure.fileOffset,
+            procedure.name.text.length,
+            procedure.fileUri,
+          );
+        }
+        procedure.function.body?.accept(
+          new _RayaConstBodyChecker(libraryBuilder, procedure.fileUri),
+        );
+      }
+    }
+  }
+}
+
+/// Raya (SP-022), C3: the public class of a web factory that a redirecting
+/// platform factory becomes in a body: `NativeUint8List(n)` and
+/// `NativeUint8List.fromList(l)` (and the other typed-data kinds a const
+/// function can make) are `Uint8List`'s, `_BigIntImpl.from` is `BigInt`'s.
+/// Null for other members. Not in the shared allowlist: the analyzer never
+/// sees them.
+String? rayaWebFactoryClass(Member member) {
+  if (member is! Procedure || !member.isFactory) return null;
+  String? cls = member.enclosingClass?.name;
+  if (cls == null) return null;
+  String library = member.enclosingLibrary.importUri.toString();
+  String name = member.name.text;
+  if (cls == '_BigIntImpl' && library == 'raya:core' && name == 'from') {
+    return 'BigInt';
+  }
+  if (!cls.startsWith('Native') || library != 'raya:_native_typed_data') {
+    return null;
+  }
+  if (name != '' && name != 'fromList') return null;
+  String typed = cls.substring('Native'.length);
+  return isRayaConstAllowed('raya:typed_data', typed, name) ? typed : null;
+}
+
+/// Raya (SP-022), C3: whether [type] is, or contains, a typed-data type
+/// (a class of `raya:typed_data`) or `BigInt`: values a const function can
+/// make and use but can't return (D4; typed-data constants are card C9).
+bool rayaContainsTypedData(DartType type) {
+  type = type.extensionTypeErasure;
+  if (type is InterfaceType) {
+    Class cls = type.classNode;
+    String library = cls.enclosingLibrary.importUri.toString();
+    if (library == 'raya:typed_data' && cls.name != 'Endian') return true;
+    if (library == 'raya:core' && cls.name == 'BigInt') return true;
+    return type.typeArguments.any(rayaContainsTypedData);
+  }
+  if (type is RecordType) {
+    return type.positional.any(rayaContainsTypedData) ||
+        type.named.any((NamedType named) => rayaContainsTypedData(named.type));
+  }
+  if (type is FutureOrType) return rayaContainsTypedData(type.typeArgument);
+  return false;
+}
+
+class _RayaConstBodyChecker extends RecursiveVisitor {
+  final SourceLibraryBuilder _libraryBuilder;
+  final Uri _fileUri;
+
+  _RayaConstBodyChecker(this._libraryBuilder, this._fileUri);
+
+  CoreTypes get _coreTypes => _libraryBuilder.loader.coreTypes;
+
+  void _report(
+    Message message,
+    TreeNode node, {
+    int length = 1,
+    List<LocatedMessage>? context,
+  }) {
+    _libraryBuilder.addProblem(
+      message,
+      node.fileOffset,
+      length,
+      _fileUri,
+      context: context,
+    );
+  }
+
+  static bool _isPlatform(Member member) {
+    String scheme = member.enclosingLibrary.importUri.scheme;
+    return scheme == 'raya' || scheme == 'dart';
+  }
+
+  /// Checks a use (call, tear-off, read or write) of [target] at [node].
+  /// [isInstance] is true for a use through an instance (a member
+  /// invocation, get or set on a receiver).
+  void _checkTarget(Member target, TreeNode node, {bool isInstance = false}) {
+    String library = target.enclosingLibrary.importUri.toString();
+    String? className = target.enclosingClass?.name;
+    String memberName = target.name.text;
+    if (isRayaConstRuntimeOnly(library, className, memberName)) {
+      _report(
+        diag.rayaConstFunctionRuntimeValue.withArguments(
+          name: rayaDisplayName(target),
+        ),
+        node,
+      );
+      return;
+    }
+    if (isRayaConstAllowed(library, className, memberName)) return;
+    if (rayaWebFactoryClass(target) != null) return; // Raya (SP-022), C3
+    if (!isInstance) {
+      if (target is Constructor && target.isConst) return;
+      if (target is Procedure) {
+        if (target.isFactory && target.isConst) return;
+        // A const extension type constructor, lowered to `E|constructor#`.
+        if (target.isExtensionTypeMember && target.isConst) return;
+        if (isRayaConstFunction(target, _coreTypes)) return;
+      }
+      if (target is Field) {
+        if (target.isConst) return;
+        _report(
+          diag.rayaConstFunctionNonConstVariable.withArguments(
+            name: rayaDisplayName(target),
+          ),
+          node,
+        );
+        return;
+      }
+    } else if (target is Field && node is InstanceGet) {
+      // Reading a field of a constant object.
+      return;
+    }
+    if (isInstance || _isPlatform(target)) {
+      _report(
+        diag.rayaConstFunctionCallNotAllowed.withArguments(
+          name: rayaDisplayName(target),
+        ),
+        node,
+      );
+    } else {
+      String name = rayaDisplayName(target);
+      _report(
+        diag.rayaConstFunctionNonConstCall.withArguments(name: name),
+        node,
+        context: [
+          diag.rayaConstFunctionMakeConst
+              .withArguments(name: name)
+              .withLocation(target.fileUri, target.fileOffset, name.length),
+        ],
+      );
+    }
+  }
+
+  @override
+  void visitStaticGet(StaticGet node) {
+    _checkTarget(node.target, node);
+    super.visitStaticGet(node);
+  }
+
+  @override
+  void visitStaticSet(StaticSet node) {
+    Member target = node.target;
+    if (target is Field) {
+      _report(
+        diag.rayaConstFunctionNonConstVariable.withArguments(
+          name: rayaDisplayName(target),
+        ),
+        node,
+      );
+    } else {
+      _checkTarget(target, node);
+    }
+    super.visitStaticSet(node);
+  }
+
+  @override
+  void visitStaticInvocation(StaticInvocation node) {
+    _checkTarget(node.target, node);
+    super.visitStaticInvocation(node);
+  }
+
+  @override
+  void visitConstructorInvocation(ConstructorInvocation node) {
+    _checkTarget(node.target, node);
+    super.visitConstructorInvocation(node);
+  }
+
+  @override
+  void visitInstanceInvocation(InstanceInvocation node) {
+    _checkTarget(node.interfaceTarget, node, isInstance: true);
+    super.visitInstanceInvocation(node);
+  }
+
+  @override
+  void visitInstanceGetterInvocation(InstanceGetterInvocation node) {
+    _checkTarget(node.interfaceTarget, node, isInstance: true);
+    super.visitInstanceGetterInvocation(node);
+  }
+
+  @override
+  void visitInstanceGet(InstanceGet node) {
+    _checkTarget(node.interfaceTarget, node, isInstance: true);
+    super.visitInstanceGet(node);
+  }
+
+  @override
+  void visitInstanceSet(InstanceSet node) {
+    _checkTarget(node.interfaceTarget, node, isInstance: true);
+    super.visitInstanceSet(node);
+  }
+
+  @override
+  void visitInstanceTearOff(InstanceTearOff node) {
+    _checkTarget(node.interfaceTarget, node, isInstance: true);
+    super.visitInstanceTearOff(node);
+  }
+
+  // A tear-off lets the function value be called later, so it's checked as a
+  // call: allowed for const functions, const constructors and the allowlist.
+
+  @override
+  void visitStaticTearOff(StaticTearOff node) {
+    Member? target = _tearOffTarget(node.target);
+    if (target != null) _checkTarget(target, node);
+    super.visitStaticTearOff(node);
+  }
+
+  @override
+  void visitConstructorTearOff(ConstructorTearOff node) {
+    _checkTarget(node.target, node);
+    super.visitConstructorTearOff(node);
+  }
+
+  @override
+  void visitRedirectingFactoryTearOff(RedirectingFactoryTearOff node) {
+    _checkTarget(node.target, node);
+    super.visitRedirectingFactoryTearOff(node);
+  }
+
+  // A typedef tear-off (`TypedefTearOff`) wraps one of the tear-offs above,
+  // which the recursive visit checks.
+
+  /// The member a static tear-off of [procedure] stands for: the constructor
+  /// or factory when [procedure] is a lowered constructor, factory or typedef
+  /// tear-off (targets that lower tear-offs), otherwise [procedure]. Null when
+  /// a lowering's body doesn't show its target, so no false error is reported.
+  static Member? _tearOffTarget(Procedure procedure) {
+    if (!isTearOffLowering(procedure)) return procedure;
+    Statement? body = procedure.function.body;
+    if (body is ReturnStatement) {
+      Expression? expression = body.expression;
+      if (expression is ConstructorInvocation) return expression.target;
+      if (expression is StaticInvocation) {
+        return _tearOffTarget(expression.target);
+      }
+    }
+    return null;
+  }
+
+  @override
+  void visitDynamicInvocation(DynamicInvocation node) {
+    _report(diag.rayaConstFunctionDynamicCall, node);
+    super.visitDynamicInvocation(node);
+  }
+
+  @override
+  void visitDynamicGet(DynamicGet node) {
+    _report(diag.rayaConstFunctionDynamicCall, node);
+    super.visitDynamicGet(node);
+  }
+
+  @override
+  void visitDynamicSet(DynamicSet node) {
+    _report(diag.rayaConstFunctionDynamicCall, node);
+    super.visitDynamicSet(node);
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    DeclaredVariable variable = node.variable;
+    if (variable is LateVariable) {
+      _report(
+        diag.rayaConstFunctionLateVariable,
+        variable,
+        length: variable.name.length,
+      );
+    }
+    super.visitVariableDeclaration(node);
+  }
+
+  @override
+  void visitFunctionNode(FunctionNode node) {
+    // `await` and `yield` can only be in such functions.
+    if (node.asyncMarker != AsyncMarker.Sync) {
+      _report(diag.rayaConstFunctionAsync, node);
+    }
+    super.visitFunctionNode(node);
+  }
+}

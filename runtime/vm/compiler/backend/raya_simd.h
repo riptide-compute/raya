@@ -32,24 +32,88 @@ class StaticCallInstr;
 //
 // 3. Loop vectorisation (AOT, --raya-simd-vectorize, default on). An innermost
 //    counted loop `for (i = start; i < n; i++)` over Float32List/Float64List
-//    elements at index i, with no loop-carried value other than i, gets a
-//    4-elements-per-iteration copy in front of it; the original loop runs the
-//    tail. Legality is proven, never assumed:
+//    elements at index i, with no loop-carried value other than i and
+//    reductions (3c), gets a 4-elements-per-iteration copy in front of it; the
+//    original loop runs the tail. Legality is proven, never assumed:
 //      - every array is an internal typed-data object (exact cid, not a view
 //        or external), so two arrays are either the same object or disjoint;
 //        every access is at index i, so lanes never interact;
 //      - the vector loop runs while i + 4 <= min(n, every array's length), so
 //        it never needs a bounds check and the scalar loop meets any
-//        out-of-range index (and throws) exactly where it did before;
+//        out-of-range index (and throws) exactly where it did before; Raya
+//        (SP-022): when start >= 0 isn't proven, the preheader clamps the
+//        vector loop's limit to start for a negative start (branch-free:
+//        limit += (start - limit) & (start >> 63)), so it runs no iteration
+//        and the scalar loop throws at index start as before;
 //      - the body holds only typed-data loads and stores at i, double
 //        arithmetic (+ - * /, negate, sqrt, square), float<->double
 //        conversions, loop invariants and if/else diamonds whose arms are
 //        pure (turned into compare + select);
 //      - Dart computes in double even for Float32List elements, so the vector
 //        body does too (Float64x2 lanes, float lanes widened with FCVTL and
-//        narrowed with FCVTN): results are bit-identical to the scalar loop.
-//    Reductions (s += a[i]) are left alone: reassociating them would change
-//    the rounding.
+//        narrowed with FCVTN): results are bit-identical to the scalar loop,
+//        except where 3a proves float lanes give the same bits.
+//
+// 3a. Exact float lanes (Raya (SP-022), --raya-simd-f32-exact, default on). A
+//    double op is computed in Float32x4 lanes (4 lanes per instruction, no
+//    conversions) when
+//      - it is + - * / (BinaryDoubleOp), sqrt, square or negate;
+//      - every operand is float-exact: the widening (FloatToDouble) of a float
+//        the body computes, or an invariant double constant c with
+//        (double)(float)c == c (NaN excluded); and
+//      - every use of its result is a DoubleToFloat (so the scalar loop rounds
+//        it to float at once).
+//    Then the result is the same: binary64 has 53 >= 2 * 24 + 2 significand
+//    bits, so for + - * / and sqrt of floats, rounding the exact result to
+//    double and then to float equals rounding it straight to float
+//    (S. A. Figueroa, "When is double rounding innocuous?", SIGNUM 1995); the
+//    wider exponent range of double only defers overflow and underflow to the
+//    final rounding, where float lanes meet them too. Negate is exact. One
+//    caveat: if the first operand is a quiet NaN and the second a signalling
+//    NaN, the float instruction returns the (quieted) second NaN and the
+//    scalar loop the first (the widening quietens the signalling one, then
+//    the first NaN wins); likewise the negation of a signalling NaN stays
+//    signalling in float lanes (FNEG doesn't quieten) where the scalar loop's
+//    widening quietens it. Both are NaN, only the payload differs, and Dart
+//    doesn't define NaN payloads. Every non-NaN result is bit-identical. The
+//    op's DoubleToFloat uses take its float lanes; its widened operands are
+//    not widened for it (only if another use needs the double pair); a
+//    constant operand is a Float32x4 splat made in the preheader. Chains
+//    outside the rule (a[i] * b[i] + c[i]: the product is used by an add,
+//    not a DoubleToFloat) stay in Float64x2 lanes.
+//
+// 3b. Float32 bodies (Raya (SP-022), opt-in): when the function the loop comes
+//    from carries @pragma('raya:simd-f32') and every typed-data access of the
+//    loop is to a Float32List, the whole vector body computes in Float32x4
+//    lanes: every double op, comparison (Float32x4 compares, 32-bit masks)
+//    and select (one BSL); invariant doubles are narrowed once in the
+//    preheader and splatted. Results differ from the scalar loop the way C
+//    float code differs from double code: that is the opt-in. The scalar tail
+//    keeps double math. A pragma on an inlined callee applies to its loops
+//    only (the function is found by the header's inlining id); loops mixing
+//    Float64List and Float32List ignore it.
+//
+// 3c. Reductions (Raya (SP-022), --raya-simd-reductions, default on). Header
+//    phis s = phi(s0, s op x), x a double the body computes or an invariant,
+//    s used in the loop only by that one op (it may be used after the loop)
+//    and the op only by the phi; a loop with a reduction needs no store.
+//      - op max/min (MathMinMax on doubles, what math.max/math.min inline to):
+//        always. Dart's double max/min return NaN if either input is NaN and
+//        order -0.0 below +0.0; with those rules they are associative and
+//        commutative as values, so any order gives the same value (only a NaN
+//        payload could differ). The scalar MathMinMax is FMAX/FMIN on arm64,
+//        the same instruction as the vector Float64x2Max/Min.
+//      - op + (BinaryDoubleOp, either operand order): only under
+//        @pragma('raya:reassociate') on the loop's function, since partial
+//        sums change the rounding. s - x is not a reduction.
+//    Each reduction gets two Float64x2 accumulators (4 partial results)
+//    starting at the identity (-0.0 for +, so a sum of -0.0 stays -0.0;
+//    -infinity for max; +infinity for min), updated once per vector
+//    iteration. The vector exit combines acc_lo op acc_hi, then lane 0 op
+//    lane 1, then op s0 last (an empty vector loop gives s0 exactly), and the
+//    scalar loop finishes the tail from there. Reductions accumulate in
+//    double, in a raya:simd-f32 body too. A diamond `m = a[i] > m ? a[i] : m`
+//    is not a reduction here (its back-edge value is a join phi).
 class RayaSimd : public AllStatic {
  public:
   static bool TryReplaceStaticCall(FlowGraph* flow_graph,

@@ -1,0 +1,198 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): hook-generated sources. A package's `rayaGenerated` entry in
+// the package config lists libraries a build hook wrote to
+// `.raya_tool/raya_generated/<package>/`; the analyzer resolves
+// `package:<package>/<path>` there iff `<path>` is listed, and analyzes those
+// files as part of the declaring package (its language version, its
+// experiments, its workspace package).
+
+import 'package:analyzer/dart/analysis/results.ray';
+import 'package:analyzer/file_system/file_system.ray';
+import 'package:analyzer/src/context/packages.ray';
+import 'package:analyzer/src/dart/analysis/analysis_context_collection.ray';
+import 'package:analyzer/src/dart/analysis/driver_based_analysis_context.ray';
+import 'package:analyzer/src/test_utilities/mock_sdk.ray';
+import 'package:analyzer/src/workspace/pub.ray';
+import 'package:analyzer_testing/resource_provider_mixin.ray';
+import 'package:pub_semver/pub_semver.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+main() {
+  defineReflectiveSuite(() {
+    defineReflectiveTests(RayaGeneratedSourcesTest);
+  });
+}
+
+@reflectiveTest
+class RayaGeneratedSourcesTest with ResourceProviderMixin {
+  late String generatedPath;
+  late String renderLib;
+
+  Folder get sdkRoot => newFolder('/sdk');
+
+  String get wsRoot => convertPath('/ws');
+
+  DriverBasedAnalysisContext contextFor(String path) {
+    var collection = AnalysisContextCollectionImpl(
+      resourceProvider: resourceProvider,
+      includedPaths: [convertPath('/ws/packages/render')],
+      sdkPath: sdkRoot.path,
+    );
+    return collection.contextFor(path);
+  }
+
+  Future<List<String>> errorCodes(String path) async {
+    var result = await contextFor(path).currentSession.getErrors(path);
+    return [
+      for (var d in (result as ErrorsResult).diagnostics)
+        '${d.diagnosticCode.lowerCaseName}: ${d.message}',
+    ];
+  }
+
+  void setUp() {
+    createMockSdk(resourceProvider: resourceProvider, root: sdkRoot);
+    // The workspace root package has an older language version and no
+    // experiments; the generated file must not get those.
+    newFile('/ws/pubspec.yaml', 'name: ws\n');
+    newFile('/ws/packages/render/pubspec.yaml', 'name: render\n');
+    newFile('/ws/packages/render/analysis_options.yaml', '''
+analyzer:
+  enable-experiment:
+    - raya-data-classes
+''');
+    newFile('/ws/.raya_tool/package_config.json', '''
+{
+  "configVersion": 2,
+  "packages": [
+    {"name": "ws", "rootUri": "../", "packageUri": "lib/", "languageVersion": "3.0"},
+    {
+      "name": "render",
+      "rootUri": "../packages/render",
+      "packageUri": "lib/",
+      "languageVersion": "3.13",
+      "rayaGenerated": {
+        "rootUri": "raya_generated/render/",
+        "files": ["src/bindings.g.ray"]
+      }
+    }
+  ]
+}
+''');
+    generatedPath = newFile(
+      '/ws/.raya_tool/raya_generated/render/src/bindings.g.ray',
+      '''
+import '../render.ray' show answer;
+
+data class Bindings(final int a, final int b) {
+  int get sum => a + b;
+}
+
+int again() => answer();
+''',
+    ).path;
+    renderLib = newFile('/ws/packages/render/lib/render.ray', '''
+import 'src/bindings.g.ray';
+export 'src/bindings.g.ray' show Bindings;
+
+int answer() => Bindings(41, 1).copyWith(b: 1).sum;
+''').path;
+  }
+
+  test_generatedFile_belongsToThePackage() async {
+    var context = contextFor(renderLib);
+    var unit =
+        await context.currentSession.getResolvedUnit(generatedPath)
+            as ResolvedUnitResult;
+    // A data class parses: render's raya-data-classes applies.
+    expect(unit.diagnostics, isEmpty);
+    expect(unit.uri, Uri.parse('package:render/src/bindings.g.ray'));
+    expect(
+      unit.libraryElement.languageVersion.package,
+      Version(3, 13, 0),
+    );
+    var workspace = context.contextRoot.workspace as PackageConfigWorkspace;
+    var package = workspace.findPackageFor(generatedPath) as PubPackage;
+    expect(package.root.path, convertPath('/ws/packages/render'));
+  }
+
+  test_libFile_importsGenerated_packageUri() async {
+    var user = newFile('/ws/packages/render/lib/user.ray', '''
+import 'package:render/src/bindings.g.ray';
+
+int user() => Bindings(1, 2).sum + again();
+''').path;
+    expect(await errorCodes(user), isEmpty);
+  }
+
+  test_libFile_importsGenerated_relative() async {
+    expect(await errorCodes(renderLib), isEmpty);
+  }
+
+  test_packageForPath() {
+    var packages = contextFor(renderLib).contextRoot.workspace.packages;
+    expect(packages.packageForPath(generatedPath)!.name, 'render');
+    // An unlisted file under the generated root is just a file of the
+    // folder it is in (the workspace root package).
+    expect(
+      packages
+          .packageForPath(
+            convertPath('/ws/.raya_tool/raya_generated/render/src/old.g.ray'),
+          )!
+          .name,
+      'ws',
+    );
+    expect(packages.packageForPath(renderLib)!.name, 'render');
+  }
+
+  test_parsePackageConfigJsonFile() {
+    var packages = parsePackageConfigJsonFile(
+      resourceProvider,
+      getFile('/ws/.raya_tool/package_config.json'),
+    );
+    var render = packages['render']!;
+    expect(
+      render.generatedFolder!.path,
+      convertPath('/ws/.raya_tool/raya_generated/render'),
+    );
+    expect(render.generatedFiles, {'src/bindings.g.ray'});
+    expect(render.generatedFile('src/bindings.g.ray')!.path, generatedPath);
+    expect(render.generatedFile('src/other.ray'), isNull);
+    expect(packages['ws']!.generatedFolder, isNull);
+    expect(packages['ws']!.generatedFiles, isEmpty);
+  }
+
+  test_unlistedPath_resolvesToLib() async {
+    var bad = newFile('/ws/packages/render/lib/bad.ray', '''
+import 'src/missing.ray';
+''').path;
+    // Pure mapping: an unlisted path is looked up in lib/ as always.
+    var converter = contextFor(bad).currentSession.uriConverter;
+    expect(
+      converter.uriToPath(Uri.parse('package:render/src/missing.ray')),
+      convertPath('/ws/packages/render/lib/src/missing.ray'),
+    );
+    expect(
+      await errorCodes(bad),
+      [contains('uri_does_not_exist')],
+    );
+  }
+
+  test_uriConverter() {
+    var converter = contextFor(renderLib).currentSession.uriConverter;
+    expect(
+      converter.uriToPath(Uri.parse('package:render/src/bindings.g.ray')),
+      generatedPath,
+    );
+    expect(
+      converter.pathToUri(generatedPath),
+      Uri.parse('package:render/src/bindings.g.ray'),
+    );
+    expect(
+      converter.pathToUri(renderLib),
+      Uri.parse('package:render/render.ray'),
+    );
+  }
+}
