@@ -298,7 +298,7 @@ Like numbers, value-class instances have no stable identity:
 
 ## Coming next: inline fields and `StructList`
 
-> **Status:** on branch `raya/layout` (SP-005), not in `main` yet.
+> **Status:** merged into `main` after the 0.0.1 SDK (SP-005); not in a released SDK yet.
 
 Today a value-class field inside an ordinary class is a reference to a separate object. The next step
 stores it inline, one unboxed slot per scalar field, and adds `StructList<C>`, which stores value-class

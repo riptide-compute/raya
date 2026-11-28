@@ -1,24 +1,102 @@
 #!/usr/bin/env bash
-# Runs every runnable sample in docs/raya: each ```raya block preceded by <!-- run: raya run <flags> -->.
-# Usage: tool/raya_docs_check.sh [path-to-raya]   (default: raya on PATH). Exits 1 if any sample fails.
+# Runs every runnable sample in docs/raya and checks it against the page.
+#
+# A runnable sample is a ```raya block preceded by a run comment:
+#
+#   <!-- run: raya run <flags> -->                 flags go to `raya run`
+#   <!-- run: raya <vm-flags> run <flags> -->      VM flags go before `run`
+#   <!-- file: NAME.ray -->                        optional: the file name the sample is saved as
+#   <!-- args: world -->                           optional: arguments passed to the program
+#   <!-- expect-exit: 254 -->                      optional: the exit code it must end with (default 0)
+#
+# When the next fenced block after the sample is a ```text block (one ```sh block, the command that
+# runs it, may come between), the program's output
+# (stdout and stderr) must equal it, ignoring trailing spaces and blank lines at the ends. Put
+# <!-- output: partial --> with the other comments to check only that each line of the text block appears in
+# the output, in order (for output with timings or addresses).
+#
+# Usage: tool/raya_docs_check.sh [path-to-raya] [docs-dir]   (default: raya on PATH, docs/raya).
+# Exits 1 if any sample fails.
 set -uo pipefail
-root="$(cd "$(dirname "$0")/.." && pwd)"; raya="${1:-raya}"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-python3 - "$root/docs/raya" "$tmp" <<'PY'
-import os, re, sys
-docs, out = sys.argv[1], sys.argv[2]; n = 0
-for d, _, fs in os.walk(docs):
-    for f in sorted(fs):
-        if not f.endswith('.md'): continue
-        text = open(os.path.join(d, f)).read()
-        for m in re.finditer(r'<!--\s*run:\s*raya run([^>]*?)-->\s*```raya\n(.*?)```', text, re.S):
-            n += 1; name = f"{os.path.relpath(os.path.join(d, f), docs).replace('/', '_')[:-3]}_{n}"
-            os.makedirs(os.path.join(out, name)); open(os.path.join(out, name, 'main.ray'), 'w').write(m.group(2))
-            open(os.path.join(out, name, 'flags'), 'w').write(m.group(1).strip())
-print(n, 'samples')
+root="$(cd "$(dirname "$0")/.." && pwd)"
+raya="${1:-raya}"
+docs="${2:-$root/docs/raya}"
+exec python3 - "$raya" "$docs" <<'PY'
+import os, re, shlex, subprocess, sys, tempfile
+
+raya, docs = sys.argv[1], sys.argv[2]
+sample = re.compile(
+    r'<!--\s*run:\s*raya\b(?P<pre>[^>]*?)\brun\b(?P<flags>[^>]*?)-->\s*'
+    r'(?P<meta>(?:<!--\s*(?:file|args|expect-exit|output):[^>]*-->\s*)*)'
+    r'```raya\n(?P<code>.*?)```', re.S)
+fence = re.compile(r'^```(\S*)\n(.*?)^```', re.S | re.M)
+
+def expected_output(text, pos):
+    # The first fenced block after the sample, skipping one ```sh block (the command that runs it).
+    for skipped_sh in (False, True):
+        f = fence.search(text, pos)
+        if not f:
+            return None
+        if f.group(1) == 'text':
+            return f.group(2)
+        if f.group(1) != 'sh' or skipped_sh:
+            return None
+        pos = f.end()
+    return None
+
+def norm(s):
+    return '\n'.join(l.rstrip() for l in s.strip('\n').splitlines()).strip('\n')
+
+failed = total = 0
+with tempfile.TemporaryDirectory() as tmp:
+    for d, _, fs in sorted(os.walk(docs)):
+        for f in sorted(fs):
+            if not f.endswith('.md'):
+                continue
+            path = os.path.join(d, f)
+            text = open(path).read()
+            for i, m in enumerate(sample.finditer(text), 1):
+                total += 1
+                line = text.count('\n', 0, m.start()) + 1
+                rel = os.path.relpath(path, docs)
+                meta = dict(re.findall(r'<!--\s*(file|args|expect-exit|output):\s*(.*?)\s*-->', m.group('meta')))
+                name = meta.get('file', 'main.ray')
+                want_exit = int(meta.get('expect-exit', '0'))
+                work = os.path.join(tmp, f'{rel.replace("/", "_")[:-3]}_{i}')
+                os.makedirs(work)
+                open(os.path.join(work, name), 'w').write(m.group('code'))
+                cmd = [raya, *shlex.split(m.group('pre')), 'run', *shlex.split(m.group('flags')), name,
+                       *shlex.split(meta.get('args', ''))]
+                try:
+                    p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=300)
+                    out, code = p.stdout + p.stderr, p.returncode
+                except subprocess.TimeoutExpired:
+                    out, code = 'timed out after 300 s', -1
+                problem, checked = None, False
+                if code != want_exit:
+                    problem = f'exit {code}, expected {want_exit}'
+                elif (expected := expected_output(text, m.end())) is not None:
+                    checked = True
+                    got, want = norm(out), norm(expected)
+                    if meta.get('output') == 'partial':
+                        pos, lines = 0, got.splitlines()
+                        for w in want.splitlines():
+                            while pos < len(lines) and w.strip() not in lines[pos]:
+                                pos += 1
+                            if pos == len(lines):
+                                problem = f'output has no line containing: {w.strip()}'
+                                break
+                            pos += 1
+                    elif got != want:
+                        problem = 'output differs from the page'
+                where = f'{rel}:{line}'
+                if problem:
+                    failed += 1
+                    print(f'FAIL {where}  ({" ".join(cmd)}): {problem}')
+                    for l in out.splitlines()[:12]:
+                        print('     ' + l)
+                else:
+                    print(f'ok   {where}' + ('' if checked else '  (exit code only)'))
+print(f'{total} samples, {failed} failed')
+sys.exit(1 if failed or total == 0 else 0)
 PY
-fail=0
-for d in "$tmp"/*/; do
-  flags=$(cat "$d/flags")
-  if (cd "$d" && $raya run $flags main.ray >"$d/out" 2>&1); then echo "ok   $(basename "$d")"; else echo "FAIL $(basename "$d")"; sed 's/^/     /' "$d/out" | head -8; fail=1; fi
-done
-exit $fail
