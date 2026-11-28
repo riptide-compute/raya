@@ -1,0 +1,36 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D2: a constant expression may call only const functions (and const
+// constructors and the allowlist). A call to any other function is the
+// existing "not a constant expression" error, with the hint "Try making 'f'
+// const." at the function.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+const int square(int x) => x * x;
+
+int plain(int x) => x;
+//  ^^^^^
+// [context 1] Try making 'plain' const.
+// [context 2] Try making 'plain' const.
+
+class C {
+  static int plainStatic() => 1;
+  //         ^^^^^^^^^^^^^
+  // [context 3] Try making 'C.plainStatic' const.
+  // [context 4] Try making 'C.plainStatic' const.
+  static const int constStatic() => 2;
+}
+
+const int a = square(3) + C.constStatic();
+const int b = plain(3);
+//            ^^^^^^^^
+// [analyzer 1] COMPILE_TIME_ERROR.CONST_EVAL_METHOD_INVOCATION
+// [cfe 2] Method invocation is not a constant expression.
+const int c = C.plainStatic();
+//            ^^^^^^^^^^^^^^^
+// [analyzer 3] COMPILE_TIME_ERROR.CONST_EVAL_METHOD_INVOCATION
+//              ^
+// [cfe 4] Method invocation is not a constant expression.
+
+void main() {
+  print([a, b, c]);
+}

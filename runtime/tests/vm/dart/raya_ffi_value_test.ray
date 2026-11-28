@@ -1,0 +1,245 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-005, #1099 VL3) guarding test: `@pragma('raya:value')` classes are
+// passed to and returned from C by value, as the struct they lay out to
+// (raya_layout.ray), through @Native, asFunction, lookupFunction,
+// Pointer.fromFunction and NativeCallable.isolateLocal / listener
+// (pkg/vm/lib/modular/transformations/raya_value_ffi.ray). The C side is
+// runtime/bin/ffi_test/raya_ffi_value_test_functions.c, in ffi_test_functions.
+// Nested value classes, @pragma('raya:f32') doubles, int and bool fields.
+// The compile-time errors are raya_ffi_value_error_test.ray.
+
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+import '../../../../tests/ffi/dylib_utils.ray';
+
+@pragma('raya:value')
+final class Vec2 {
+  const Vec2(this.x, this.y);
+  final double x;
+  final double y;
+}
+
+@pragma('raya:value')
+final class Particle {
+  const Particle(this.pos, this.mass, this.id, this.alive);
+  final Vec2 pos;
+  @pragma('raya:f32')
+  final double mass;
+  final int id;
+  final bool alive;
+}
+
+@pragma('raya:value')
+final class F32Pair {
+  const F32Pair(this.a, this.b);
+  @pragma('raya:f32')
+  final double a;
+  @pragma('raya:f32')
+  final double b;
+}
+
+@pragma('raya:value')
+final class Tagged {
+  const Tagged(this.tag, this.on, this.p);
+  final int tag;
+  final bool on;
+  final F32Pair p;
+}
+
+@Native<Vec2 Function(Vec2, Vec2)>(symbol: 'RayaVec2Add')
+external Vec2 vec2Add(Vec2 a, Vec2 b);
+
+@Native<Double Function(Vec2, Vec2)>(symbol: 'RayaVec2Dot', isLeaf: true)
+external double vec2Dot(Vec2 a, Vec2 b);
+
+@Native<Particle Function(Particle, Double)>(symbol: 'RayaParticleStep')
+external Particle particleStep(Particle p, double dt);
+
+@Native<Double Function(Particle)>(symbol: 'RayaParticleSum', isLeaf: true)
+external double particleSum(Particle p);
+
+// No symbol: the function's name is the symbol.
+@Native<F32Pair Function(F32Pair)>()
+external F32Pair RayaF32PairSwap(F32Pair p);
+
+@Native<Tagged Function(Tagged, Int64)>(symbol: 'RayaTaggedFlip')
+external Tagged taggedFlip(Tagged t, int add);
+
+@Native<Int64 Function()>(symbol: 'RayaSizeOfParticle')
+external int sizeOfParticleInC();
+
+@Native<Int64 Function()>(symbol: 'RayaSizeOfTagged')
+external int sizeOfTaggedInC();
+
+@Native<Vec2 Function(Pointer<NativeFunction<Vec2 Function(Vec2)>>, Vec2)>(
+  symbol: 'RayaCallVec2',
+)
+external Vec2 callVec2(Pointer<NativeFunction<Vec2 Function(Vec2)>> f, Vec2 a);
+
+typedef ParticleStepC = Particle Function(Particle, Double);
+
+@Native<Double Function(Pointer<NativeFunction<ParticleStepC>>, Particle)>(
+  symbol: 'RayaCallParticle',
+)
+external double callParticle(
+  Pointer<NativeFunction<ParticleStepC>> f,
+  Particle p,
+);
+
+typedef Vec2ListenerC = Void Function(Vec2, Int64);
+
+@Native<Void Function(Pointer<NativeFunction<Vec2ListenerC>>, Vec2)>(
+  symbol: 'RayaCallVec2Listener',
+)
+external void callVec2Listener(
+  Pointer<NativeFunction<Vec2ListenerC>> f,
+  Vec2 a,
+);
+
+final class Natives {
+  @Native<Vec2 Function(Vec2, Vec2)>(symbol: 'RayaVec2Add')
+  external static Vec2 add(Vec2 a, Vec2 b);
+}
+
+Vec2 twice(Vec2 v) => Vec2(v.x * 2, v.y + 1);
+
+Particle stepInDart(Particle p, double dt) =>
+    Particle(Vec2(p.pos.x - dt, p.pos.y), p.mass * 4, p.id * 2, !p.alive);
+
+double f32(double x) => (Float32List(1)..[0] = x)[0];
+
+double sumInDart(Particle p) =>
+    p.pos.x +
+    p.pos.y * 10 +
+    p.mass * 100 +
+    p.id * 1000 +
+    (p.alive ? 10000 : 0);
+
+void testNative() {
+  Expect.equals(const Vec2(4, 6.5), vec2Add(const Vec2(1, 2), const Vec2(3, 4.5)));
+  Expect.equals(11.0, vec2Dot(const Vec2(1, 2), const Vec2(3, 4)));
+  Expect.equals(const Vec2(-1, 0), Natives.add(const Vec2(1, 2), const Vec2(-2, -2)));
+
+  // Nested, f32, int and bool fields, each read by C at its own offset.
+  Expect.equals(40, sizeOfParticleInC());
+  const p = Particle(Vec2(1, 2), 3, 4, true);
+  Expect.equals(sumInDart(p), particleSum(p));
+  Expect.equals(1 + 20 + 300 + 4000 + 10000.0, particleSum(p));
+  Expect.equals(
+    const Particle(Vec2(1.5, 3), 1.5, 5, false),
+    particleStep(p, 0.5),
+  );
+  // An int64 beyond 32 bits and a negative one survive both ways.
+  final big = Particle(const Vec2(0, 0), 0, (1 << 40) + 3, false);
+  Expect.equals((1 << 40) + 4, particleStep(big, 0).id);
+  Expect.equals(-7, particleStep(const Particle(Vec2(0, 0), 0, -8, true), 0).id);
+  // @pragma('raya:f32'): the field crosses as a C float.
+  final rounded = particleStep(const Particle(Vec2(0, 0), 0.1, 0, true), 0);
+  Expect.equals(f32(f32(0.1) * 0.5), rounded.mass);
+  Expect.notEquals(0.05, rounded.mass);
+
+  Expect.equals(const F32Pair(-2.25, 1.5), RayaF32PairSwap(const F32Pair(1.5, -2.25)));
+
+  Expect.equals(24, sizeOfTaggedInC());
+  Expect.equals(
+    Tagged((1 << 40) - 5, true, const F32Pair(-2.25, 1.5)),
+    taggedFlip(const Tagged(-5, false, F32Pair(1.5, -2.25)), 1 << 40),
+  );
+}
+
+void testAsFunction(DynamicLibrary lib) {
+  final step = lib
+      .lookup<NativeFunction<ParticleStepC>>('RayaParticleStep')
+      .asFunction<Particle Function(Particle, double)>();
+  Expect.equals(
+    const Particle(Vec2(2, 4), 2, 8, true),
+    step(const Particle(Vec2(1, 2), 4, 7, false), 1),
+  );
+
+  final add = lib.lookupFunction<
+    Vec2 Function(Vec2, Vec2),
+    Vec2 Function(Vec2, Vec2)
+  >('RayaVec2Add');
+  Expect.equals(const Vec2(10, 20), add(const Vec2(4, 5), const Vec2(6, 15)));
+
+  final sum = lib.lookupFunction<
+    Double Function(Particle),
+    double Function(Particle)
+  >('RayaParticleSum', isLeaf: true);
+  const p = Particle(Vec2(0.5, 0.25), 0.125, 9, false);
+  Expect.equals(sumInDart(p), sum(p));
+
+  final flip = lib
+      .lookup<NativeFunction<Tagged Function(Tagged, Int64)>>('RayaTaggedFlip')
+      .asFunction<Tagged Function(Tagged, int)>(isLeaf: true);
+  Expect.equals(
+    const Tagged(3, false, F32Pair(4, 3)),
+    flip(const Tagged(1, true, F32Pair(3, 4)), 2),
+  );
+}
+
+Future<void> testCallbacks() async {
+  // Pointer.fromFunction: a static function.
+  final twicePtr = Pointer.fromFunction<Vec2 Function(Vec2)>(twice);
+  Expect.equals(const Vec2(4, 3), callVec2(twicePtr, const Vec2(1, 1)));
+
+  // NativeCallable.isolateLocal: a tear-off and a closure.
+  final fromTearOff = NativeCallable<ParticleStepC>.isolateLocal(stepInDart);
+  const p = Particle(Vec2(1, 2), 0.5, 3, false);
+  Expect.equals(
+    sumInDart(stepInDart(p, 0.25)),
+    callParticle(fromTearOff.nativeFunction, p),
+  );
+  fromTearOff.close();
+
+  var seen = <Particle>[];
+  final fromClosure = NativeCallable<ParticleStepC>.isolateLocal((
+    Particle q,
+    double dt,
+  ) {
+    seen.add(q);
+    return Particle(q.pos, q.mass, q.id + 100, q.alive);
+  });
+  Expect.equals(
+    sumInDart(const Particle(Vec2(1, 2), 0.5, 103, false)),
+    callParticle(fromClosure.nativeFunction, p),
+  );
+  Expect.listEquals([p], seen);
+  fromClosure.close();
+
+  // The same native function through asFunction on the callback's pointer.
+  final viaPointer = NativeCallable<Vec2 Function(Vec2)>.isolateLocal(twice);
+  final call = viaPointer.nativeFunction.asFunction<Vec2 Function(Vec2)>();
+  Expect.equals(const Vec2(6, 8), call(const Vec2(3, 7)));
+  viaPointer.close();
+
+  // NativeCallable.listener: delivered later, to this isolate.
+  final done = Completer<(Vec2, int)>();
+  final listener = NativeCallable<Vec2ListenerC>.listener((Vec2 v, int n) {
+    done.complete((v, n));
+  });
+  callVec2Listener(listener.nativeFunction, const Vec2(-1, 0.5));
+  final (v, n) = await done.future;
+  Expect.equals(const Vec2(-1, 0.5), v);
+  Expect.equals(7, n);
+  listener.close();
+}
+
+Future<void> main() async {
+  final lib = dlopenPlatformSpecific('ffi_test_functions');
+  dlopenGlobalPlatformSpecific('ffi_test_functions');
+  for (var i = 0; i < 3; i++) {
+    // Several rounds, so optimized code runs too.
+    testNative();
+    testAsFunction(lib);
+    await testCallbacks();
+  }
+  print('ok');
+}

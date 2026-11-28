@@ -139,7 +139,7 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
         help:
             'The observe flag is a convenience flag used to run a program '
             'with a set of common options useful for debugging. '
-            'Run `dart help -v run` for details.',
+            'Run `raya help -v run` for details.',
         valueHelp: '[<port>[/<bind-address>]]',
       )
       ..addFlag('enable-asserts', help: 'Enable assert statements.')
@@ -500,6 +500,15 @@ See https://dart.dev/to/package-descriptors for more details.''', verbose) {
       );
       if (packageConfig == null) {
         return compileErrorExitCode;
+      }
+      // Raya (SP-026): hook-generated sources, before anything compiles.
+      if (await DartNativeAssetsBuilder.runRayaSourcesPass(
+            packageConfigUri,
+            packageConfig: packageConfig,
+            verbose: verbose,
+          ) ==
+          null) {
+        return errorExitCode;
       }
       final runPackageName =
           getPackageForCommand(mainCommand) ??

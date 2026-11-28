@@ -1,0 +1,178 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-026): `raya hooks sources [--watch]`, the build hooks' sources
+// pass on demand (hook-generated Raya libraries, package:raya_sources).
+
+import 'raya:async';
+import 'raya:io';
+
+import 'package:hooks_runner/hooks_runner.ray';
+
+import '../core.ray';
+import '../native_assets.ray';
+
+/// `raya hooks`: build hook tools.
+class HooksCommand extends DartdevCommand {
+  static const String cmdName = 'hooks';
+
+  HooksCommand({bool verbose = false})
+    : super(cmdName, 'Run build hooks on demand.', verbose) {
+    addSubcommand(HooksSourcesCommand(verbose: verbose));
+  }
+
+  @override
+  CommandCategory get commandCategory => CommandCategory.project;
+}
+
+/// `raya hooks sources [--watch]`.
+class HooksSourcesCommand extends DartdevCommand {
+  static const String cmdName = 'sources';
+
+  HooksSourcesCommand({bool verbose = false})
+    : super(
+        cmdName,
+        'Write the Raya libraries that build hooks generate '
+        '(package:raya_sources) to .raya_tool/raya_generated/ and list them '
+        'in package_config.json. `raya pub get`, `analyze`, `run`, `test`, '
+        '`compile` and `build` do this too; run it for an IDE-only session.',
+        verbose,
+      ) {
+    argParser
+      ..addFlag(
+        'watch',
+        abbr: 'w',
+        negatable: false,
+        help:
+            'Keep running: run the pass again whenever a file the hooks '
+            'depend on changes.',
+      )
+      ..addOption(
+        'directory',
+        abbr: 'C',
+        valueHelp: 'dir',
+        help: 'Run in the workspace of this directory.',
+      );
+  }
+
+  @override
+  Future<int> run() async {
+    final args = argResults!;
+    final dir = Directory(args.option('directory') ?? '.').absolute.uri;
+    final packageConfigUri = await DartNativeAssetsBuilder.ensurePackageConfig(
+      dir,
+    );
+    if (packageConfigUri == null) {
+      log.stderr(
+        'No package config for ${dir.toFilePath()}: '
+        'run `raya pub get` in a package first.',
+      );
+      return DartdevCommand.errorExitCode;
+    }
+    var result = await _pass(packageConfigUri);
+    if (!args.flag('watch')) {
+      return result == null ? DartdevCommand.errorExitCode : 0;
+    }
+
+    // --watch: re-run when a dependency of the pass changes. The pass itself
+    // is cached, so a change that touches no hook input costs a few reads.
+    final done = Completer<int>();
+    final signals = ProcessSignal.sigint.watch().listen((_) {
+      if (!done.isCompleted) done.complete(0);
+    });
+    var watched = <StreamSubscription<FileSystemEvent>>[];
+    Timer? debounce;
+    var running = false;
+    var again = false;
+
+    late void Function() watch;
+    Future<void> rerun() async {
+      if (running) {
+        again = true;
+        return;
+      }
+      running = true;
+      do {
+        again = false;
+        result = await _pass(packageConfigUri) ?? result;
+      } while (again);
+      running = false;
+      watch();
+    }
+
+    watch = () {
+      for (final s in watched) {
+        s.cancel();
+      }
+      watched = [
+        for (final dir in _watchDirs(packageConfigUri, result))
+          dir.watch().listen((event) {
+            // Our own output never triggers a pass.
+            if (event.path.contains('${Platform.pathSeparator}.raya_tool')) {
+              return;
+            }
+            debounce?.cancel();
+            debounce = Timer(const Duration(milliseconds: 100), rerun);
+          }),
+      ];
+      log.stdout('Watching ${watched.length} folder(s) for hook inputs.');
+    };
+    watch();
+    final code = await done.future;
+    debounce?.cancel();
+    for (final s in watched) {
+      await s.cancel();
+    }
+    await signals.cancel();
+    return code;
+  }
+
+  Future<RayaSourcesResult?> _pass(Uri packageConfigUri) async {
+    final result = await DartNativeAssetsBuilder.runRayaSourcesPass(
+      packageConfigUri,
+      verbose: verbose,
+    );
+    if (result == null) return null;
+    if (result.index.isEmpty) {
+      log.stdout('No build hook generates Raya sources.');
+    } else {
+      for (final MapEntry(key: name, value: paths) in result.index.entries) {
+        log.stdout(
+          'package:$name: ${paths.length} generated '
+          '${paths.length == 1 ? 'library' : 'libraries'}.',
+        );
+      }
+    }
+    log.stdout(
+      result.changedFiles.isEmpty
+          ? 'Up to date.'
+          : '${result.changedFiles.length} file(s) written or deleted.',
+    );
+    return result;
+  }
+
+  /// The folders holding the pass's dependencies (a declared folder itself,
+  /// a declared file's parent), outside the pub cache, plus the folder of
+  /// the package config (a `pub get` there changes the set of hooks).
+  static List<Directory> _watchDirs(
+    Uri packageConfigUri,
+    RayaSourcesResult? result,
+  ) {
+    final paths = <String>{
+      Directory.fromUri(packageConfigUri.resolve('../')).absolute.path,
+    };
+    for (final uri in result?.dependencies ?? const <Uri>[]) {
+      if (uri.scheme != 'file') continue;
+      final path = uri.toFilePath();
+      if (path.contains('${Platform.pathSeparator}pub-cache') ||
+          path.contains('${Platform.pathSeparator}.pub-cache')) {
+        continue;
+      }
+      final dir = path.endsWith(Platform.pathSeparator)
+          ? Directory(path)
+          : File(path).parent;
+      if (dir.existsSync()) paths.add(dir.absolute.path);
+    }
+    return [for (final path in paths.toList()..sort()) Directory(path)];
+  }
+}

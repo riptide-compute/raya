@@ -658,6 +658,7 @@ class ToSourceVisitor implements AstVisitor<void> {
     _visitNodeList(node.metadata, separator: ' ', suffix: ' ');
     _visitToken(node.augmentKeyword, suffix: ' ');
     _visitToken(node.externalKeyword, suffix: ' ');
+    _visitToken(node.constKeyword, suffix: ' '); // Raya (SP-022)
     _visitNode(node.returnType, suffix: ' ');
     _visitToken(node.propertyKeyword, suffix: ' ');
     _visitToken(node.name);
@@ -940,6 +941,7 @@ class ToSourceVisitor implements AstVisitor<void> {
     _visitToken(node.augmentKeyword, suffix: ' ');
     _visitToken(node.externalKeyword, suffix: ' ');
     _visitToken(node.modifierKeyword, suffix: ' ');
+    _visitToken(node.constKeyword, suffix: ' '); // Raya (SP-022)
     _visitNode(node.returnType, suffix: ' ');
     _visitToken(node.propertyKeyword, suffix: ' ');
     _visitToken(node.operatorKeyword, suffix: ' ');

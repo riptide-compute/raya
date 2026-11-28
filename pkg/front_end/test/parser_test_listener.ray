@@ -2793,6 +2793,15 @@ class ParserTestListener implements Listener {
   }
 
   @override
+  void handleRayaConstFunction(Token constKeyword) {
+    seen(constKeyword);
+    doPrint(
+      'handleRayaConstFunction('
+      '$constKeyword)',
+    );
+  }
+
+  @override
   void endTopLevelMethod(Token beginToken, Token? getOrSet, Token endToken) {
     indent--;
     seen(beginToken);

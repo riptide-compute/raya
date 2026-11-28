@@ -2,4 +2,9 @@
 version: 1
 sdk: dart
 # Note that paths are relative to the root of the built SDK.
-packages: []
+packages:
+  # Raya (SP-026): the hooks protocol extension for hook-generated Raya
+  # libraries; sdk/BUILD.gn copies it there. Depend on it from a hook package
+  # with `raya_sources: {sdk: dart}`.
+  - name: raya_sources
+    path: pkg/raya_sources

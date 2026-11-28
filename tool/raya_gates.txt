@@ -1,9 +1,17 @@
-# SDK test selectors run by tool/raya_sync.sh, one per line: <patch-id> <tools/test.py selector>
-# Each patch adds the suites for the areas it touches.
+# SDK test selectors run by tool/raya_sync.sh, one per line: <patch-id> <tools/test.py selector> [tools/test.py options]
+# Each patch adds the suites for the areas it touches. Options pick another configuration (e.g. `-c dart2js -r d8`).
 SP-002 vm/dart/raya_value
+SP-002 web/raya_value -c dart2js -r d8
+SP-002 web/raya_value -c ddc -r d8
+SP-002 web/raya_value -c dart2wasm -r d8
 SP-003 vm/dart/raya_shared_data
 SP-004 language/raya_data_classes
-SP-005 vm/dart/sc_(struct|value_inline)
+# SP-005's selector covers raya_struct_list_test (JIT = AOT storage) and raya_struct_list_reload_test (hot reload with
+# live StructLists), #1099 VL4, and raya_addressing_il_test (element addressing), #1099 VL8.
+SP-005 vm/dart/raya_(struct|value_inline|value_fields|ffi_value|addressing)
+SP-005 web/raya_(struct_list|value_inline_fields) -c dart2wasm -r d8
+SP-005 web/raya_(struct_list|value_inline_fields) -c dart2js -r d8
+SP-005 web/raya_(struct_list|value_inline_fields) -c ddc -r d8
 SP-006 vm/dart/raya_checks
 SP-007 vm/dart/raya_value_(escape|loops)
 SP-008 vm/dart/raya_simd
@@ -15,3 +23,4 @@ SP-016 language/string/raya_interpolation_order
 SP-016 standalone/io/(raya_socket_bool_options|raw_datagram_socket|empty_path)
 SP-016 standalone/io/web_socket_test
 SP-016 standalone/package/scenarios/invalid
+SP-022 vm/dart/raya_simd_(f32_reduce|il)

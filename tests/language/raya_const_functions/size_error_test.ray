@@ -1,0 +1,185 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: every element or character a host operation creates, copies or scans
+// is a step, so a single call can't take more memory or time than the step
+// budget allows: it's an error before the allocation. D4: a set or map whose
+// distinct scratch elements or keys freeze into the same constant is an
+// error.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+const int filled() => List<int>.filled(1 << 30, 0).length;
+//                    ^
+// [context 1] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int repeated() => ('ab' * (1 << 30)).length;
+//                            ^
+// [context 2] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int doubling() {
+  var s = 'ab';
+  for (var i = 0; i < 40; i++) {
+//^
+// [context 3] This loop was running when the limit was reached.
+    s = '$s$s';
+//      ^
+// [context 3] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return s.length;
+}
+
+const Set<List<int>> twoLists() {
+  final s = <List<int>>{};
+  s.add([1]);
+  s.add([1]);
+  return s;
+}
+
+const Map<List<int>, int> twoKeys() {
+  final m = <List<int>, int>{};
+  m[[1]] = 1;
+  m[[1]] = 2;
+  return m;
+}
+
+// The size of a `join` or `replaceAll` result is checked before it is built.
+const int joined() => List<String>.filled(3, 'a').join('x' * 6000000).length;
+//                                                ^
+// [context 6] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+const int replaced() => ('a' * 3).replaceAll('', 'x' * 3000000).length;
+//                                ^
+// [context 7] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+// `intersection` and `difference` walk the receiver and copy the argument
+// however small the result is, so both are charged before the work.
+const int intersections() {
+  final s = <int>{};
+  for (var i = 0; i < 50000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 300; i++) {
+//^
+// [context 8] This loop was running when the limit was reached.
+    t += s.intersection({1}).length;
+//         ^
+// [context 8] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return t;
+}
+
+const int differences() {
+  final s = <int>{};
+  for (var i = 0; i < 50000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 300; i++) {
+//^
+// [context 9] This loop was running when the limit was reached.
+    t += s.difference(s).length;
+//         ^
+// [context 9] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+  }
+  return t;
+}
+
+// Printing a value prints a shared part once per place it appears, so
+// forty levels of `[a, a]` print 2^40 values: charged before printing.
+const int printedDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 40; i++) {
+    a = <Object>[a, a];
+  }
+  return '$a'.length;
+//         ^
+// [context 10] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+}
+
+// A record's type is written out with the constant, and here it has 2^41
+// parts: charged when the record leaves the function.
+const Object recordDag() {
+  Object a = 1;
+  for (var i = 0; i < 40; i++) {
+    a = (a, a);
+  }
+  return a;
+}
+
+const int a = filled();
+//        ^
+// [context 1] Evaluating 'a' took more than 10,000,000 steps.
+//            ^
+// [cfe 1] Constant evaluation error:
+// [context 1] While evaluating the call to 'filled'.
+
+const int b = repeated();
+//        ^
+// [context 2] Evaluating 'b' took more than 10,000,000 steps.
+//            ^
+// [cfe 2] Constant evaluation error:
+// [context 2] While evaluating the call to 'repeated'.
+
+const int c = doubling();
+//        ^
+// [context 3] Evaluating 'c' took more than 10,000,000 steps.
+//            ^
+// [cfe 3] Constant evaluation error:
+// [context 3] While evaluating the call to 'doubling'.
+
+const Set<List<int>> d = twoLists();
+//                   ^
+// [context 4] While analyzing:
+//                       ^
+// [cfe 4] Constant evaluation error:
+// [context 4] The element '<int>[1]' conflicts with another existing element in the set.
+
+const Map<List<int>, int> e = twoKeys();
+//                        ^
+// [context 5] While analyzing:
+//                            ^
+// [cfe 5] Constant evaluation error:
+// [context 5] The key '<int>[1]' conflicts with another existing key in the map.
+
+const int f = joined();
+//        ^
+// [context 6] Evaluating 'f' took more than 10,000,000 steps.
+//            ^
+// [cfe 6] Constant evaluation error:
+// [context 6] While evaluating the call to 'joined'.
+
+const int g = replaced();
+//        ^
+// [context 7] Evaluating 'g' took more than 10,000,000 steps.
+//            ^
+// [cfe 7] Constant evaluation error:
+// [context 7] While evaluating the call to 'replaced'.
+
+const int h = intersections();
+//        ^
+// [context 8] Evaluating 'h' took more than 10,000,000 steps.
+//            ^
+// [cfe 8] Constant evaluation error:
+// [context 8] While evaluating the call to 'intersections'.
+
+const int i = differences();
+//        ^
+// [context 9] Evaluating 'i' took more than 10,000,000 steps.
+//            ^
+// [cfe 9] Constant evaluation error:
+// [context 9] While evaluating the call to 'differences'.
+
+const int j = printedDag();
+//        ^
+// [context 10] Evaluating 'j' took more than 10,000,000 steps.
+//            ^
+// [cfe 10] Constant evaluation error:
+// [context 10] While evaluating the call to 'printedDag'.
+
+const Object k = recordDag();
+//           ^
+// [context 11] Evaluating 'k' took more than 10,000,000 steps.
+//               ^
+// [cfe 11] Constant evaluation error:
+// [context 11] This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.
+
+void main() {}

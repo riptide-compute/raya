@@ -1,0 +1,316 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (#1099 VL1, D2): every value class with a C layout gets its fields
+// constructor `C._raya$fields(f0, f1, ...)` in its own library, in the modular
+// phase (so in JIT too, and with dart:ffi in the library), and classes without
+// a layout don't. A class whose kernel lacks the constructor (an outline
+// compiled without the transform) keeps objects: StructList doesn't store it
+// inline and inline fields leave it alone. Since #1099 VL4 the StructList
+// rewrite is modular too: the JIT dill holds the generated `_StructList$C$<h>`
+// classes, named after C's layout hash (D5).
+
+import 'raya:io';
+
+import 'package:expect/expect.ray';
+// ignore: import_of_legacy_library_into_null_safe
+import 'package:kernel/core_types.ray';
+// ignore: import_of_legacy_library_into_null_safe
+import 'package:kernel/kernel.ray';
+// ignore: import_of_legacy_library_into_null_safe
+import 'package:kernel/transformations/raya_layout.ray';
+// ignore: import_of_legacy_library_into_null_safe
+import 'package:kernel/transformations/raya_struct_list.ray'
+    as raya_struct_list;
+import 'package:path/path.ray' as path;
+// ignore: import_of_legacy_library_into_null_safe
+import 'package:vm/transformations/raya_struct.ray' as raya_struct;
+
+import 'use_flag_test_helper.ray';
+
+// The StructList library, relative to the SDK root (the test's working
+// directory, as for genKernelDart).
+final _structListLib = path.absolute(
+  path.join('runtime', 'tests', 'vm', 'dart', 'raya_struct_list_lib.ray'),
+);
+
+String _program(String structListUri) =>
+    '''
+import 'raya:ffi';
+import 'raya:typed_data';
+import '$structListUri';
+
+@pragma('raya:value')
+final class P {
+  final double x, y;
+  const P(this.x, this.y);
+}
+
+@pragma('raya:value')
+final class N {
+  final P p;
+  @pragma('raya:f32')
+  final double w;
+  final int i;
+  final bool b;
+  final Float32x4 v;
+  N(this.p, this.w, this.i, this.b, this.v);
+}
+
+// Declares == and hashCode: still gets the fields constructor.
+@pragma('raya:value')
+final class E {
+  final int a;
+  const E(this.a);
+  @override
+  bool operator ==(Object other) => other is E && other.a == a;
+  @override
+  int get hashCode => a;
+}
+
+// No layout: a String field, a nullable field, an initializer, no fields.
+@pragma('raya:value')
+final class S {
+  final String s;
+  const S(this.s);
+}
+
+@pragma('raya:value')
+final class Q {
+  final double? q;
+  const Q(this.q);
+}
+
+@pragma('raya:value')
+final class I {
+  final int i = 1;
+  I();
+}
+
+@pragma('raya:value')
+final class Z {
+  const Z();
+}
+
+// Not a value class.
+final class O {
+  final int o;
+  O(this.o);
+}
+
+// A struct in the same library, so the FFI transforms run on it.
+final class Native extends Struct {
+  @Double()
+  external double d;
+}
+
+class K {
+  P p;
+  N n;
+  K(this.p, this.n);
+}
+
+void main() {
+  final n = N(const P(1, 2), 3, 4, true, Float32x4(5, 6, 7, 8));
+  final k = K(const P(1, 2), n);
+  final lp = StructList<P>.filled(2, const P(1, 2));
+  final ln = StructList<N>.filled(2, n);
+  final sizes = [StructList.sizeOf<P>(), StructList.sizeOf<N>()];
+  if (lp[1] != const P(1, 2) || ln[1] != n || k.p.y != 2 || k.n.i != 4) {
+    throw 'wrong values';
+  }
+  if (sizes[0] != 16 || sizes[1] != 64) throw 'wrong sizes: \$sizes';
+  if (lp.bytes == null || ln.bytes?.lengthInBytes != 128) throw 'not inline';
+  if (const E(1) != const E(1) || Q(null) != Q(null)) throw 'not equal';
+  print('ok');
+}
+''';
+
+Class _class(Library library, String name) =>
+    library.classes.firstWhere((c) => c.name == name);
+
+void _expectFieldsConstructor(Class cls, List<String> fields) {
+  final ctor = findFieldsConstructor(cls);
+  Expect.isNotNull(ctor, '${cls.name} has no $rayaFieldsConstructorName');
+  final c = ctor!;
+  Expect.equals(cls.enclosingLibrary, c.name.library, 'private to its library');
+  Expect.isTrue(c.isSynthetic);
+  Expect.isFalse(c.isConst);
+  Expect.listEquals(fields, [
+    for (final p in c.function.positionalParameters) p.cosmeticName,
+  ], '${cls.name} parameters');
+  Expect.isTrue(c.function.namedParameters.isEmpty);
+  Expect.equals(fields.length + 1, c.initializers.length);
+  for (var i = 0; i < fields.length; i++) {
+    final init = c.initializers[i] as FieldInitializer;
+    Expect.equals(fields[i], init.field.name.text);
+    Expect.equals(
+      c.function.positionalParameters[i],
+      (init.value as VariableGet).variable,
+    );
+    Expect.equals(init.field.type, c.function.positionalParameters[i].type);
+  }
+  Expect.isTrue(c.initializers.last is SuperInitializer);
+  Expect.isTrue(c.function.body is EmptyStatement, 'runs nothing else');
+}
+
+/// The calls of StructList factories and statics in [proc].
+List<StaticInvocation> _structListCalls(Procedure proc) {
+  final calls = <StaticInvocation>[];
+  proc.accept(_CallCollector(calls));
+  return calls;
+}
+
+class _CallCollector extends RecursiveVisitor {
+  final List<StaticInvocation> calls;
+  _CallCollector(this.calls);
+  @override
+  void visitStaticInvocation(StaticInvocation node) {
+    if (node.target.enclosingClass?.name == 'StructList') calls.add(node);
+    super.visitStaticInvocation(node);
+  }
+}
+
+Future<void> main() async {
+  // gen_kernel runs in the JIT configuration; the AOT pipeline's use of the
+  // constructor is covered by raya_struct_list_test and
+  // raya_value_inline_fields_test.
+  if (isAOTRuntime) return;
+  await withTempDir('raya-value-fields', (dir) async {
+    final source = path.join(dir, 'program.ray');
+    File(source)
+        .writeAsStringSync(_program(Uri.file(_structListLib).toString()));
+    final dill = path.join(dir, 'program.dill');
+    final compiled = await Process.run(Platform.executable, [
+      genKernelDart,
+      '--platform=$platformDill',
+      '-o',
+      dill,
+      source,
+    ]);
+    Expect.equals(0, compiled.exitCode, '${compiled.stdout}${compiled.stderr}');
+
+    // Same values as before; JIT StructList stores inline too (#1099 VL4).
+    final run = await Process.run(Platform.executable, [dill]);
+    Expect.equals(0, run.exitCode, '${run.stdout}${run.stderr}');
+    Expect.equals('ok', (run.stdout as String).trim());
+
+    final component = loadComponentFromBinary(dill);
+    final library = component.libraries.firstWhere(
+      (l) => l.importUri.path.endsWith('/program.ray'),
+    );
+    _expectFieldsConstructor(_class(library, 'P'), ['x', 'y']);
+    _expectFieldsConstructor(_class(library, 'N'), ['p', 'w', 'i', 'b', 'v']);
+    _expectFieldsConstructor(_class(library, 'E'), ['a']);
+    for (final name in ['S', 'Q', 'I', 'Z', 'O', 'K']) {
+      Expect.isNull(
+        findFieldsConstructor(_class(library, name)),
+        '$name has no layout',
+      );
+    }
+
+    // The layout the AOT passes use, from the same shared code.
+    final coreTypes = CoreTypes(component);
+    final layouts = RayaLayouts(coreTypes);
+    final n = layouts.completeLayoutOf(_class(library, 'N'))!;
+    // P (16 bytes) at 0, w f32 at 16, i at 24, b at 32, v (16-aligned) at 48.
+    Expect.listEquals([0, 16, 24, 32, 48], n.offsets);
+    Expect.equals(64, n.size);
+    Expect.equals(16, n.align);
+    Expect.equals(16, layouts.completeLayoutOf(_class(library, 'P'))!.size);
+
+    // The generated list classes (#1099 D4, D5): compiled in the modular
+    // phase, so in this JIT dill, named after C and its layout's FNV-1a 32,
+    // in C's library (compiled in the same batch). main has no StructList
+    // calls left.
+    final pName = raya_struct_list.structListClassName(
+      layouts.completeLayoutOf(_class(library, 'P'))!,
+    );
+    final nName = raya_struct_list.structListClassName(n);
+    Expect.isTrue(
+      RegExp(r'^_StructList\$P\$[0-9a-f]{8}$').hasMatch(pName),
+      pName,
+    );
+    Expect.isTrue(
+      RegExp(r'^_StructList\$N\$[0-9a-f]{8}$').hasMatch(nName),
+      nName,
+    );
+    final listClasses = [
+      for (final c in library.classes)
+        if (c.name.startsWith(raya_struct_list.rayaStructListClassPrefix))
+          c.name,
+    ]..sort();
+    Expect.listEquals([nName, pName]..sort(), listClasses);
+    final main = library.procedures.firstWhere((p) => p.name.text == 'main');
+    Expect.equals(0, _structListCalls(main).length);
+    // FNV-1a 32 reference values.
+    Expect.equals(0x811c9dc5, raya_struct_list.fnv1a32(''));
+    Expect.equals(0xe40c292c, raya_struct_list.fnv1a32('a'));
+    Expect.equals(0xbf9cf968, raya_struct_list.fnv1a32('foobar'));
+
+    // N's kernel without its fields constructor, as from an outline compiled
+    // without the transform: no complete layout, so N keeps objects.
+    final nClass = _class(library, 'N');
+    nClass.constructors.remove(findFieldsConstructor(nClass));
+    final fresh = RayaLayouts(coreTypes);
+    Expect.isNotNull(fresh.layoutOf(nClass));
+    Expect.isNull(fresh.completeLayoutOf(nClass));
+
+    // New StructList calls, transformed again: P's become its existing class
+    // (not a second one) and a size; N's are left as they were.
+    final structList = component.libraries
+        .expand((l) => l.classes)
+        .firstWhere((c) => c.name == 'StructList');
+    Procedure member(String name) =>
+        structList.procedures.firstWhere((p) => p.name.text == name);
+    DartType type(String name) =>
+        InterfaceType(_class(library, name), Nullability.nonNullable);
+    final probe = Procedure(
+      Name('probe'),
+      ProcedureKind.Method,
+      FunctionNode(
+        ReturnStatement(
+          ListLiteral([
+            for (final c in ['P', 'N']) ...[
+              StaticInvocation(
+                member('sizeOf'),
+                Arguments([], types: [type(c)]),
+              ),
+              StaticInvocation(
+                member('fromBytes'),
+                Arguments([NullLiteral()], types: [type(c)]),
+              ),
+            ],
+          ]),
+        ),
+      ),
+      isStatic: true,
+      fileUri: library.fileUri,
+    );
+    library.addProcedure(probe);
+    raya_struct.transformComponent(component, coreTypes, layouts: fresh);
+    raya_struct_list.transformLibraries([library], coreTypes, layouts: fresh);
+    final left = _structListCalls(probe);
+    Expect.equals(2, left.length, '$left');
+    for (final call in left) {
+      final type = call.arguments.types.single as InterfaceType;
+      Expect.equals('N', type.classNode.name);
+    }
+    final items =
+        ((probe.function.body as ReturnStatement).expression as ListLiteral)
+            .expressions;
+    Expect.equals(16, (items[0] as IntLiteral).value);
+    Expect.equals(
+      pName,
+      (items[1] as ConstructorInvocation).target.enclosingClass.name,
+    );
+    Expect.equals(1, library.classes.where((c) => c.name == pName).length);
+    // K.p is stored inline, K.n stays an object field.
+    final k = _class(library, 'K');
+    final fieldNames = [for (final f in k.fields) f.name.text];
+    Expect.isTrue(fieldNames.contains(r'_sc$p$x'), '$fieldNames');
+    Expect.isTrue(fieldNames.contains('n'), '$fieldNames');
+    Expect.isFalse(fieldNames.contains('p'), '$fieldNames');
+  });
+}

@@ -1,0 +1,73 @@
+library;
+import self as self;
+import "raya:core" as core;
+import "raya:_compact_hash" as _co;
+
+static const field core::int a = #C1;
+static const field core::List<core::int> b = #C6;
+static const field core::List<core::int> c = #C6;
+static const field core::List<core::int> d = #C6;
+static const field core::Map<core::String, core::Set<core::int>> e = #C13;
+static const field core::String f = #C14;
+@#C17
+static method square(core::int x) → core::int
+  return x.{core::num::*}(x){(core::num) → core::int};
+@#C17
+static method squares(core::int n) → core::List<core::int> {
+  final core::List<core::int> out = core::_List::filled<core::int>(n, 0);
+  for (core::int i = 0; i.{core::num::<}(n){(core::num) → core::bool}; i = i.{core::num::+}(1){(core::num) → core::int}) {
+    out.{core::List::[]=}(i, self::square(i)){(core::int, core::int) → void};
+  }
+  return out;
+}
+@#C17
+static method groups(core::List<core::int> xs) → core::Map<core::String, core::Set<core::int>> {
+  final core::Map<core::String, core::Set<core::int>> m = <core::String, core::Set<core::int>>{};
+  {
+    synthesized core::Iterator<core::int> :sync-for-iterator = xs.{core::Iterable::iterator}{core::Iterator<core::int>};
+    for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
+      final core::int x = :sync-for-iterator.{core::Iterator::current}{core::int};
+      {
+        m.{core::Map::putIfAbsent}(x.{core::int::isEven}{core::bool} ?{core::String} "even" : "odd", () → core::Set<core::int> => block {
+          final core::Set<core::int> #t1 = new _co::_Set::•<core::int>();
+        } =>#t1){(core::String, () → core::Set<core::int>) → core::Set<core::int>}.{core::Set::add}(x){(core::int) → core::bool};
+      }
+    }
+  }
+  return m;
+}
+@#C17
+static method label(core::int n) → core::String {
+  final core::StringBuffer sb = new core::StringBuffer::•();
+  {
+    synthesized core::Iterator<core::int> :sync-for-iterator = self::squares(n).{core::Iterable::iterator}{core::Iterator<core::int>};
+    for (; :sync-for-iterator.{core::Iterator::moveNext}(){() → core::bool}; ) {
+      final core::int s = :sync-for-iterator.{core::Iterator::current}{core::int};
+      {
+        sb.{core::StringBuffer::write}("${s};"){(core::Object?) → void};
+      }
+    }
+  }
+  return sb.{core::StringBuffer::toString}(){() → core::String};
+}
+static method main() → void {}
+
+constants  {
+  #C1 = 144
+  #C2 = 0
+  #C3 = 1
+  #C4 = 4
+  #C5 = 9
+  #C6 = <core::int>[#C2, #C3, #C4, #C5]
+  #C7 = "odd"
+  #C8 = 3
+  #C9 = <core::int>{#C3, #C8}
+  #C10 = "even"
+  #C11 = 2
+  #C12 = <core::int>{#C11, #C4}
+  #C13 = <core::String, core::Set<core::int>>{#C7:#C9, #C10:#C12}
+  #C14 = "0;1;4;"
+  #C15 = "raya:const"
+  #C16 = null
+  #C17 = core::pragma {name:#C15, options:#C16}
+}

@@ -1,0 +1,33 @@
+import 'raya:typed_data';
+
+const int spin() {
+  var i = 0;
+  while (true) {
+    i++;
+  }
+}
+
+const int boom(int n) {
+  if (n > 2) throw ArgumentError.value(n, 'n', 'too big');
+  return n;
+}
+
+const int outer(int n) => boom(n) + 1;
+
+const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+
+const StringBuffer leak() => StringBuffer('x');
+
+const Object typed() => Uint8List(4);
+
+const int e1 = spin();
+
+const int e2 = outer(5);
+
+const int e3 = deep(1500);
+
+const Object e4 = leak();
+
+const Object e5 = typed();
+
+void main() {}

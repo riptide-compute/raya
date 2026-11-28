@@ -1,0 +1,347 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-026): hook-generated sources. A package's `rayaGenerated` entry
+/// lists libraries a build hook generated under
+/// `.raya_tool/raya_generated/<name>/`; `package:<name>/<path>` resolves there
+/// iff `<path>` is listed, and those files belong to the package.
+library;
+
+import 'raya:convert';
+import 'raya:typed_data';
+
+import 'package:package_config/package_config.ray';
+import 'package:test/test.ray';
+
+const _config = '''
+{
+  "configVersion": 2,
+  "packages": [
+    {
+      "name": "app",
+      "rootUri": "../",
+      "packageUri": "lib/",
+      "languageVersion": "3.13"
+    },
+    {
+      "name": "render",
+      "rootUri": "../packages/render",
+      "packageUri": "lib/",
+      "languageVersion": "3.11",
+      "rayaGenerated": {
+        "rootUri": "raya_generated/render/",
+        "files": ["src/gpu/shader_bindings.g.ray", "a b.g.ray"]
+      },
+      "custom": 42
+    },
+    {
+      "name": "plain",
+      "rootUri": "file:///elsewhere/plain/",
+      "packageUri": "lib/"
+    }
+  ]
+}
+''';
+
+final _configFile = Uri.parse('file:///ws/.raya_tool/package_config.json');
+
+PackageConfig _parse(String text, {List<Object>? errors}) =>
+    PackageConfig.parseBytes(
+      utf8.encode(text),
+      _configFile,
+      onError: errors == null ? null : errors.add,
+    );
+
+void main() {
+  late PackageConfig config;
+  setUp(() => config = _parse(_config));
+
+  group('parse', () {
+    test('reads rayaGenerated into the package', () {
+      var render = config['render']!;
+      expect(
+        render.rayaGeneratedRoot,
+        Uri.parse('file:///ws/.raya_tool/raya_generated/render/'),
+      );
+      // Sorted.
+      expect(render.rayaGeneratedFiles, [
+        'a b.g.ray',
+        'src/gpu/shader_bindings.g.ray',
+      ]);
+      // Not in extraData; other unknown keys still are.
+      expect(render.extraData, {'custom': 42});
+    });
+
+    test('a package without it has none', () {
+      expect(config['app']!.rayaGeneratedRoot, isNull);
+      expect(config['app']!.rayaGeneratedFiles, isEmpty);
+    });
+
+    test('bad entries are reported and dropped, the package stays', () {
+      var errors = <Object>[];
+      var parsed = _parse(
+        _config.replaceFirst(
+          '["src/gpu/shader_bindings.g.ray", "a b.g.ray"]',
+          '["src/ok.g.ray", "../up.g.ray", "/abs.g.ray", "src/./x.g.ray", '
+              r'"src\\win.g.ray", "src//x.g.ray", "x.txt", "src/ok.g.ray", 7]',
+        ),
+        errors: errors,
+      );
+      expect(parsed['render']!.rayaGeneratedFiles, ['src/ok.g.ray']);
+      expect(errors, hasLength(8));
+      expect(errors, everyElement(isA<PackageConfigError>()));
+      expect(
+        errors.map((e) => '$e').join('\n'),
+        allOf(
+          contains("../up.g.ray has an empty, '.' or '..' segment"),
+          contains('/abs.g.ray is absolute'),
+          contains('x.txt does not end in .ray'),
+          contains('src/ok.g.ray is listed twice'),
+          contains('is not a POSIX path'),
+        ),
+      );
+    });
+
+    test('a malformed rayaGenerated is reported and ignored', () {
+      for (var bad in [
+        '"rayaGenerated": 1',
+        '"rayaGenerated": {"files": ["a.ray"]}',
+        '"rayaGenerated": {"rootUri": "raya_generated/render/", "files": "a"}',
+      ]) {
+        var errors = <Object>[];
+        var parsed = _parse(
+          _config.replaceFirst(
+            RegExp(r'"rayaGenerated": \{[^}]*\}'),
+            bad,
+          ),
+          errors: errors,
+        );
+        expect(errors, isNotEmpty, reason: bad);
+        expect(parsed['render']!.rayaGeneratedFiles, isEmpty, reason: bad);
+        expect(parsed['render']!.rayaGeneratedRoot, isNull, reason: bad);
+        // Normal resolution is unaffected.
+        expect(
+          parsed.resolve(Uri.parse('package:render/src/gpu/shader_bindings.g.ray')),
+          Uri.parse('file:///ws/packages/render/lib/src/gpu/shader_bindings.g.ray'),
+        );
+      }
+    });
+  });
+
+  group('resolve', () {
+    test('a listed path resolves to the generated root', () {
+      expect(
+        config.resolve(
+          Uri.parse('package:render/src/gpu/shader_bindings.g.ray'),
+        ),
+        Uri.parse(
+          'file:///ws/.raya_tool/raya_generated/render/src/gpu/shader_bindings.g.ray',
+        ),
+      );
+    });
+
+    test('an encoded listed path keeps its encoding', () {
+      expect(
+        config.resolve(Uri.parse('package:render/a%20b.g.ray')),
+        Uri.parse('file:///ws/.raya_tool/raya_generated/render/a%20b.g.ray'),
+      );
+    });
+
+    test('an unlisted path resolves to lib/, even next to a listed one', () {
+      expect(
+        config.resolve(Uri.parse('package:render/src/gpu/other.ray')),
+        Uri.parse('file:///ws/packages/render/lib/src/gpu/other.ray'),
+      );
+      expect(
+        config.resolve(Uri.parse('package:render/render.ray')),
+        Uri.parse('file:///ws/packages/render/lib/render.ray'),
+      );
+      // Prefix of a listed path is not a match.
+      expect(
+        config.resolve(Uri.parse('package:render/src/gpu/shader_bindings.g')),
+        Uri.parse('file:///ws/packages/render/lib/src/gpu/shader_bindings.g'),
+      );
+    });
+
+    test('a relative import from lib/ reaches the generated library', () {
+      // lib/render.ray imports 'src/gpu/shader_bindings.g.ray'.
+      var importUri = Uri.parse(
+        'package:render/render.ray',
+      ).resolve('src/gpu/shader_bindings.g.ray');
+      expect(
+        config.resolve(importUri),
+        Uri.parse(
+          'file:///ws/.raya_tool/raya_generated/render/src/gpu/shader_bindings.g.ray',
+        ),
+      );
+      // ...and the generated library's relative import reaches lib/ again.
+      var back = importUri.resolve('../../render.ray');
+      expect(
+        config.resolve(back),
+        Uri.parse('file:///ws/packages/render/lib/render.ray'),
+      );
+    });
+
+    test('other packages are unaffected', () {
+      expect(
+        config.resolve(Uri.parse('package:app/src/gpu/shader_bindings.g.ray')),
+        Uri.parse('file:///ws/lib/src/gpu/shader_bindings.g.ray'),
+      );
+      expect(config.resolve(Uri.parse('package:missing/a.ray')), isNull);
+    });
+  });
+
+  group('reverse', () {
+    var generated = Uri.parse(
+      'file:///ws/.raya_tool/raya_generated/render/src/gpu/shader_bindings.g.ray',
+    );
+
+    test('toPackageUri maps a listed generated file back', () {
+      expect(
+        config.toPackageUri(generated),
+        Uri.parse('package:render/src/gpu/shader_bindings.g.ray'),
+      );
+      expect(
+        config.toPackageUri(
+          Uri.parse('file:///ws/.raya_tool/raya_generated/render/a%20b.g.ray'),
+        ),
+        Uri.parse('package:render/a%20b.g.ray'),
+      );
+    });
+
+    test('round trip: resolve(toPackageUri(f)) == f', () {
+      for (var path in config['render']!.rayaGeneratedFiles) {
+        var file = config.resolve(Uri.parse('package:render/$path'))!;
+        expect(config.resolve(config.toPackageUri(file)!), file);
+      }
+    });
+
+    test('an unlisted file under the generated root is not mapped to it', () {
+      // It sits inside the root package's root (../), so it is that
+      // package's file, outside its package URI root.
+      var stray = Uri.parse(
+        'file:///ws/.raya_tool/raya_generated/render/src/stale.g.ray',
+      );
+      expect(config.toPackageUri(stray), isNull);
+      expect(config.packageOf(stray)!.name, 'app');
+    });
+
+    test('lib/ files map as before', () {
+      expect(
+        config.toPackageUri(
+          Uri.parse('file:///ws/packages/render/lib/src/gpu/other.ray'),
+        ),
+        Uri.parse('package:render/src/gpu/other.ray'),
+      );
+      // The committed copy of a listed path (a collision the runner
+      // reports) still maps to package:render; resolve picks the generated
+      // one.
+      expect(
+        config.toPackageUri(
+          Uri.parse(
+            'file:///ws/packages/render/lib/src/gpu/shader_bindings.g.ray',
+          ),
+        ),
+        Uri.parse('package:render/src/gpu/shader_bindings.g.ray'),
+      );
+    });
+
+    test('packageOf a listed generated file is the declaring package', () {
+      var package = config.packageOf(generated)!;
+      expect(package.name, 'render');
+      // So the file gets the package's language version.
+      expect(package.languageVersion, LanguageVersion(3, 11));
+      expect(
+        config.packageOf(Uri.parse('file:///ws/lib/main.ray'))!.name,
+        'app',
+      );
+    });
+  });
+
+  group('write', () {
+    String write(PackageConfig c) {
+      var buffer = StringBuffer();
+      PackageConfig.writeString(c, buffer, _configFile);
+      return '$buffer';
+    }
+
+    test('round-trips rayaGenerated relative to the config file', () {
+      var json = jsonDecode(write(config)) as Map<String, Object?>;
+      var render = (json['packages'] as List).cast<Map<String, Object?>>()
+          .singleWhere((p) => p['name'] == 'render');
+      expect(render['rayaGenerated'], {
+        'rootUri': 'raya_generated/render/',
+        'files': ['a b.g.ray', 'src/gpu/shader_bindings.g.ray'],
+      });
+      expect(render['custom'], 42);
+      var app = (json['packages'] as List).cast<Map<String, Object?>>()
+          .singleWhere((p) => p['name'] == 'app');
+      expect(app.containsKey('rayaGenerated'), isFalse);
+      // Parsing the output gives the same resolution.
+      var again = _parse(write(config));
+      expect(
+        again.resolve(Uri.parse('package:render/a%20b.g.ray')),
+        config.resolve(Uri.parse('package:render/a%20b.g.ray')),
+      );
+    });
+
+    test('bytes and string writers agree', () {
+      var sink = _BytesSink();
+      PackageConfig.writeBytes(config, sink, _configFile);
+      expect(utf8.decode(sink.bytes), write(config));
+    });
+
+    test('a config without rayaGenerated writes as before', () {
+      var plain = _config.replaceFirst(
+        RegExp(r',\s*"rayaGenerated": \{[^}]*\}'),
+        '',
+      );
+      expect(write(_parse(plain)), isNot(contains('rayaGenerated')));
+    });
+  });
+
+  group('Package()', () {
+    test('takes generated files and validates them', () {
+      var root = Uri.parse('file:///ws/packages/render/');
+      var generatedRoot = Uri.parse(
+        'file:///ws/.raya_tool/raya_generated/render',
+      );
+      var package = Package(
+        'render',
+        root,
+        packageUriRoot: Uri.parse('lib/'),
+        rayaGeneratedRoot: generatedRoot,
+        rayaGeneratedFiles: ['src/b.g.ray', 'a.g.ray'],
+      );
+      // A trailing slash is added to the root.
+      expect(package.rayaGeneratedRoot, Uri.parse('$generatedRoot/'));
+      expect(package.rayaGeneratedFiles, ['a.g.ray', 'src/b.g.ray']);
+      var c = PackageConfig([package]);
+      expect(
+        c.resolve(Uri.parse('package:render/src/b.g.ray')),
+        Uri.parse('$generatedRoot/src/b.g.ray'),
+      );
+      expect(
+        () => Package(
+          'render',
+          root,
+          rayaGeneratedRoot: generatedRoot,
+          rayaGeneratedFiles: ['../x.g.ray'],
+        ),
+        throwsA(isA<PackageConfigError>()),
+      );
+      expect(
+        () => Package('render', root, rayaGeneratedFiles: ['x.g.ray']),
+        throwsA(isA<PackageConfigError>()),
+      );
+    });
+  });
+}
+
+class _BytesSink implements Sink<Uint8List> {
+  final bytes = <int>[];
+  @override
+  void add(Uint8List data) => bytes.addAll(data);
+  @override
+  void close() {}
+}

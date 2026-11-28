@@ -1,0 +1,657 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// The analyzer's part of card C4: the `const` modifier in the AST, the
+// element flag (built from source and read from a summary), the body checks
+// (D3) with the front end's messages, calls of const functions in constant
+// expressions (D9 step 1: unknown values), the "Try making 'f' const." hint,
+// the API signature (D7) and a dependency's own experiment (as SP-004).
+// The language tests tests/language/raya_const_functions/ hold the full set
+// of body errors, checked under both the front end and the analyzer.
+
+import 'package:analyzer/dart/analysis/features.ray';
+import 'package:analyzer/dart/analysis/utilities.ray';
+import 'package:analyzer/dart/ast/ast.ray';
+import 'package:analyzer/src/dart/analysis/experiments.ray';
+import 'package:analyzer/src/dart/analysis/unlinked_api_signature.ray';
+import 'package:analyzer/src/dart/ast/ast.ray';
+import 'package:analyzer/src/dart/element/element.ray';
+import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
+import 'package:analyzer_testing/package_config_file_builder.ray';
+import 'package:analyzer_testing/utilities/utilities.ray';
+import 'package:test/test.ray';
+import 'package:test_reflective_loader/test_reflective_loader.ray';
+
+import '../dart/resolution/context_collection_resolution.ray';
+import '../summary/elements_base.ray';
+
+FeatureSet _features(List<String> flags) => FeatureSet.fromEnableFlags2(
+  sdkLanguageVersion: ExperimentStatus.currentVersion,
+  flags: flags,
+);
+
+const _flag = 'raya-const-functions';
+
+void main() {
+  group('AST', () {
+    CompilationUnit parse(String code) =>
+        parseString(content: code, featureSet: _features([_flag])).unit;
+
+    test('constKeyword on top-level functions and getters', () {
+      var unit = parse('''
+const int f(int x) => x;
+const List<int> get g => [1];
+int h() => 1;
+''');
+      var [f, g, h] = unit.declarations.cast<FunctionDeclaration>();
+      expect(f.constKeyword?.lexeme, 'const');
+      expect(g.constKeyword?.lexeme, 'const');
+      expect(g.isGetter, isTrue);
+      expect(h.constKeyword, isNull);
+      expect(f.beginToken.lexeme, 'const');
+      expect(f.toSource(), 'const int f(int x) => x;');
+      expect(g.toSource(), 'const List<int> get g => [1];');
+    });
+
+    test('constKeyword on static methods and getters', () {
+      var unit = parse('''
+class C {
+  static const int m() => 1;
+  static const int get g => 2;
+  static int n() => 3;
+}
+extension E on int {
+  static const int m() => 1;
+}
+''');
+      var c = unit.declarations[0] as ClassDeclaration;
+      var [m, g, n] = (c.body as BlockClassBody).members
+          .cast<MethodDeclaration>();
+      expect(m.constKeyword?.lexeme, 'const');
+      expect(g.constKeyword?.lexeme, 'const');
+      expect(n.constKeyword, isNull);
+      expect(m.toSource(), 'static const int m() => 1;');
+      var e = unit.declarations[1] as ExtensionDeclaration;
+      var em = e.body.members.single as MethodDeclaration;
+      expect(em.constKeyword?.lexeme, 'const');
+    });
+
+    test('constKeyword on a local function', () {
+      var unit = parse('''
+const int f() {
+  const int g() => 1;
+  int h() => 2;
+  return g() + h();
+}
+''');
+      var f = unit.declarations.single as FunctionDeclaration;
+      var body = f.functionExpression.body as BlockFunctionBody;
+      var [g, h] = body.block.statements
+          .whereType<FunctionDeclarationStatement>()
+          .map((s) => s.functionDeclaration)
+          .toList();
+      expect(g.constKeyword?.lexeme, 'const');
+      expect(h.constKeyword, isNull);
+    });
+
+    test('const variables are unchanged', () {
+      var unit = parse('const int x = 1;\nconst y = 2;\n');
+      expect(unit.declarations, everyElement(isA<TopLevelVariableDeclaration>()));
+    });
+
+    test('without the experiment, `const` on a function is an error', () {
+      var result = parseString(
+        content: 'const int f() => 1;',
+        featureSet: _features([]),
+        throwIfDiagnostics: false,
+      );
+      expect(result.errors.map((e) => e.message), [
+        "This requires the experimental 'raya-const-functions' language "
+            'feature to be enabled.',
+      ]);
+      var f = result.unit.declarations.single as FunctionDeclaration;
+      expect(f.constKeyword, isNull);
+    });
+
+    test('a const function body is part of the API signature (D7)', () {
+      List<int> signature(String code) =>
+          computeUnlinkedApiSignature(parse(code));
+      // A const function's body.
+      expect(
+        signature('const int f() => 1;'),
+        isNot(signature('const int f() => 2;')),
+      );
+      expect(
+        signature('const int f() { return 1; }'),
+        isNot(signature('const int f() { return 2; }')),
+      );
+      expect(
+        signature('class C { static const int f() { return 1; } }'),
+        isNot(signature('class C { static const int f() { return 2; } }')),
+      );
+      // Not a plain function's body.
+      expect(
+        signature('int f() { return 1; }'),
+        signature('int f() { return 2; }'),
+      );
+      expect(
+        signature('class C { static int f() { return 1; } }'),
+        signature('class C { static int f() { return 2; } }'),
+      );
+      // Adding or removing `const` changes the API.
+      expect(
+        signature('int f() => 1;'),
+        isNot(signature('const int f() => 1;')),
+      );
+    });
+  });
+
+  defineReflectiveSuite(() {
+    defineReflectiveTests(RayaConstFunctionsTest);
+    defineReflectiveTests(RayaConstFunctionsElementsFromSourceTest);
+    defineReflectiveTests(RayaConstFunctionsElementsFromBytesTest);
+  });
+}
+
+mixin _RayaConstFunctionsExperiment on PubPackageResolutionTest {
+  @override
+  List<String> get experiments => [...super.experiments, _flag];
+}
+
+@reflectiveTest
+class RayaConstFunctionsElementsFromBytesTest
+    extends _RayaConstFunctionsElementsTest {
+  @override
+  bool get keepLinkingLibraries => false;
+}
+
+@reflectiveTest
+class RayaConstFunctionsElementsFromSourceTest
+    extends _RayaConstFunctionsElementsTest {
+  @override
+  bool get keepLinkingLibraries => true;
+}
+
+@reflectiveTest
+class RayaConstFunctionsTest extends PubPackageResolutionTest
+    with _RayaConstFunctionsExperiment {
+  @override
+  bool get retainDataForTesting => true;
+
+  test_body_allowed() async {
+    // The mock SDK's int operators return num, so this test keeps away from
+    // arithmetic; the language tests (real SDK) cover it.
+    await resolveTestCodeWithDiagnostics(r'''
+const String limit = 'z';
+
+enum Color { red, green }
+
+class Point {
+  final int x;
+  const Point(this.x);
+  static const int twice(int v) => v;
+}
+
+const int helper(int x) => x;
+
+const Object everything(int n, List<int> input) {
+  var total = <Object>[];
+  var text = '';
+  text += 'a';
+  for (final v in input) {
+    if (v == 0) break;
+    total.add(v);
+  }
+  const int local(int x) => x;
+  int closure(int x) => x;
+  final f = (int x) => x;
+  const p = Point(1);
+  final q = Point(2);
+  final list = <int>[1, if (n > 2) 2, for (final i in input) i, ...input];
+  final map = <String, int>{'a': 1};
+  map['b'] = 2;
+  final record = (count: n, label: 'n=$n');
+  total.add([helper(1), local(2), closure(3), f(4), p.x, q.x]);
+  total.add([Point.twice(1), list.length, map.length, record.count]);
+  total.add([Color.green.index, record.label.length, limit, text]);
+  try {
+    if (n < 0) throw ArgumentError('negative');
+  } on ArgumentError catch (e) {
+    total.add(e.toString().length);
+  }
+  assert(n >= 0);
+  final tearOff = helper;
+  total.add([tearOff(1), identical(n, 1)]);
+  return total;
+}
+''');
+  }
+
+  test_body_errors() async {
+    await resolveTestCodeWithDiagnostics(r'''
+int counter = 0;
+final int finalTopLevel = 1;
+
+class Store {
+  static String text = '';
+}
+
+class Point {
+  final int x;
+  const Point(this.x);
+  int twice() => x;
+}
+
+int plain(int x) => x;
+//  ^^^^^
+// [context 1] Try making 'plain' const.
+
+const Object f(Point p, dynamic d) {
+  counter = 1;
+//^^^^^^^
+// [diag.rayaConstFunctionNonConstVariable] A const function can't use the non-const variable 'counter'.
+  Store.text += 'x';
+//      ^^^^
+// [diag.rayaConstFunctionNonConstVariable] A const function can't use the non-const variable 'Store.text'.
+  late int x;
+//         ^
+// [diag.rayaConstFunctionLateVariable] A const function can't declare a late variable.
+  x = finalTopLevel;
+//    ^^^^^^^^^^^^^
+// [diag.rayaConstFunctionNonConstVariable] A const function can't use the non-const variable 'finalTopLevel'.
+  Future<int> g() async => 1;
+//             ^
+// [diag.rayaConstFunctionAsync] A const function can't contain asynchronous code or generators.
+  g();
+  print(1);
+//^^^^^
+// [diag.rayaConstFunctionCallNotAllowed] A const function can't call 'print'.
+  d.foo();
+//  ^^^
+// [diag.rayaConstFunctionDynamicCall] A const function can't make a dynamic call.
+  return [x, plain(1), p.twice()];
+//           ^^^^^
+// [diag.rayaConstFunctionNonConstCall][context 1] A const function can only call const functions, but 'plain' isn't const.
+//                       ^^^^^
+// [diag.rayaConstFunctionCallNotAllowed] A const function can't call 'twice'.
+}
+''');
+  }
+
+  test_body_notChecked_inPlainFunction() async {
+    await resolveTestCodeWithDiagnostics(r'''
+int counter = 0;
+int plain() {
+  late int x;
+  x = counter;
+  print(x);
+  return x;
+}
+''');
+  }
+
+  test_call_inConstantContexts() async {
+    await resolveTestCodeWithDiagnostics(r'''
+const int square(int x) => x;
+const List<int> get squares => [square(1), square(2)];
+
+class Table {
+  static const int width() => 8;
+}
+
+class Holder {
+  final int value;
+  const Holder(int n) : value = square(n);
+}
+
+class Tag {
+  final int id;
+  const Tag(this.id);
+  static const Tag make(int n) => Tag(n);
+}
+
+class Tagged {
+  final Tag tag;
+  const Tagged(int n) : tag = .make(n);
+}
+
+const Tag shorthand = .make(4);
+const Tagged taggedShorthand = Tagged(5);
+
+const int nine = square(3);
+const List<int> listed = [square(1), Table.width()];
+const List<int> all = squares;
+const Map<String, int> named = {'n': nine};
+const Holder holder = Holder(2);
+
+int describe([int extra = square(2)]) => extra;
+
+@Tag(square(7))
+int tagged() => 0;
+
+String classify(int n) => switch (n) {
+  nine => 'nine',
+  _ => 'other',
+};
+''');
+  }
+
+  // Until C5 evaluates const calls their values are unknown, and unknown
+  // values compare equal to each other. The duplicate and reachability checks
+  // must treat them as distinct (deep: inside lists, records, maps and const
+  // instances too). Two calls that really are equal (`{sq(1), sq(1)}`) stay
+  // silent until C5.
+  //
+  // The mock SDK's core library is named `dart.core`, not `ray.core`, so here
+  // an unknown `int` or `bool` isn't recognised as one and a scalar set element
+  // or map key gets const_set_element_not_primitive_equality instead (so does
+  // `{1, 2}`). This test therefore wraps the unknown values in lists, maps and
+  // records, which reach the duplicate checks; the scalar cases are in
+  // test_call_unknownValuesDistinct_scalars and in the language test
+  // const_contexts_test.ray, which runs against the real SDK.
+  test_call_unknownValuesDistinct() async {
+    await resolveTestCodeWithDiagnostics(r'''
+const int sq(int x) => x * x;
+const bool on() => true;
+
+const l1 = {[sq(1)], [sq(2)]};
+const l2 = {[sq(1)], [1]};
+const m1 = {{[sq(1)]: 1}, {[sq(2)]: 1}};
+const r1 = {([sq(1)], 1), ([sq(2)], 1)};
+const k1 = {[sq(1)]: 1, [sq(2)]: 2};
+const sp = {...[[sq(1)]], [sq(2)]};
+const ms = {...{[sq(1)]: 1}, [sq(2)]: 2};
+const known = {[1], [1]};
+//             ^^^
+// [context 1] The first element with this value.
+//                  ^^^
+// [diag.equalElementsInConstSet][context 1] Two elements in a constant set literal can't be equal.
+
+String f(Object o) {
+  switch (o) {
+    case const ([sq(3)]):
+      return 'a';
+    case const ([sq(4)]):
+      return 'b';
+  }
+  return '';
+}
+
+String g(Object o) => switch (o) {
+  const ([sq(3)]) => 'a',
+  const ([sq(4)]) => 'b',
+  _ => 'c',
+};
+
+String i(Map<int, int> m) => switch (m) {
+  {sq(1): 1} => 'a',
+  {sq(2): 1} => 'b',
+  _ => 'c',
+};
+
+String j(bool b) => switch (b) {
+  const (on()) => 'a',
+  false => 'b',
+};
+''');
+  }
+
+  test_call_unknownValuesDistinct_scalars() async {
+    // Lena's repros (C4 review, round 1), checked for the duplicate and
+    // reachability codes only (see test_call_unknownValuesDistinct).
+    var result = await resolveTestCode(r'''
+const int sq(int x) => x * x;
+const int get five => 5;
+
+class Tag {
+  final int id;
+  const Tag(this.id);
+}
+
+const s1 = {sq(1), sq(2)};
+const s2 = {sq(1), 4};
+const m1 = {sq(1): 1, sq(2): 2};
+const r1 = {(sq(1), 1), (sq(2), 1)};
+const r2 = {(a: sq(1)), (a: sq(2))};
+const t1 = {Tag(sq(1)), Tag(sq(2))};
+
+String f(int n) {
+  switch (n) {
+    case const (sq(3)):
+      return 'a';
+    case const (five):
+      return 'b';
+  }
+  return '';
+}
+
+String g(int n) => switch (n) {
+  const (sq(3)) => 'a',
+  const (five) => 'b',
+  _ => 'c',
+};
+
+String h((int, int) p) => switch (p) {
+  (const (sq(1)), 1) => 'a',
+  (const (sq(2)), 1) => 'b',
+  _ => 'c',
+};
+''');
+    var codes = {
+      diag.equalElementsInConstSet,
+      diag.equalKeysInConstMap,
+      diag.equalKeysInMapPattern,
+      diag.unreachableSwitchCase,
+      diag.nonExhaustiveSwitchExpression,
+    }.map((c) => c.name);
+    expect(
+      result.diagnostics.where((d) => codes.contains(d.diagnosticCode.name)),
+      isEmpty,
+    );
+  }
+
+  test_call_nonConst_hint() async {
+    await resolveTestCodeWithDiagnostics(r'''
+int plain(int x) => x;
+//  ^^^^^
+// [context 1] Try making 'plain' const.
+
+class C {
+  static int plainStatic() => 1;
+//           ^^^^^^^^^^^^^
+// [context 2] Try making 'C.plainStatic' const.
+}
+
+const int b = plain(3);
+//            ^^^^^^^^
+// [diag.constEvalMethodInvocation][context 1] Methods can't be invoked in constant expressions.
+const int c = C.plainStatic();
+//            ^^^^^^^^^^^^^^^
+// [diag.constEvalMethodInvocation][context 2] Methods can't be invoked in constant expressions.
+''');
+  }
+
+  test_call_nonConstArgument() async {
+    await resolveTestCodeWithDiagnostics(r'''
+const int square(int x) => x * x;
+int n = 2;
+const int a = square(n);
+//                   ^
+// [diag.constInitializedWithNonConstantValue] Const variables must be initialized with a constant value.
+''');
+  }
+
+  test_constructorInitializer_nonConstArgument() async {
+    await resolveTestCodeWithDiagnostics(r'''
+const int square(int x) => x * x;
+int n = 2;
+
+class Holder {
+  final int value;
+  const Holder() : value = square(n);
+//                                ^
+// [diag.invalidConstant] Invalid constant value.
+}
+''');
+  }
+
+  test_dependency_ownExperiment() async {
+    // Raya (SP-004 pattern): a package that enables the experiment in its own
+    // analysis_options.yaml is parsed with it when analyzed as a dependency.
+    var depRoot = '$packagesRootPath/dep';
+    writeTestPackageConfig(
+      PackageConfigFileBuilder()..add(name: 'dep', rootFolder: getFolder(depRoot)),
+    );
+    newAnalysisOptionsYamlFile(
+      depRoot,
+      'analyzer:\n  enable-experiment:\n    - $_flag\n',
+    );
+    newFile('$depRoot/lib/dep.ray', 'const int cube(int x) => x * x * x;\n');
+    var result = await resolveTestCodeWithDiagnostics(r'''
+import 'package:dep/dep.ray';
+
+const int eight = cube(2);
+''');
+    var declaration =
+        result.unit.declarations.single as TopLevelVariableDeclaration;
+    var call =
+        declaration.variables.variables.single.initializer as MethodInvocation;
+    expect(_isRayaConst(call.methodName.element), isTrue);
+  }
+
+  test_localConst_notInConstFunction() async {
+    await resolveTestCodeWithDiagnostics(r'''
+int f() {
+  const int g() => 1;
+//^^^^^
+// [diag.rayaConstFunctionLocalNotInConst] Only a local function inside a const function can be 'const'.
+  return g();
+}
+
+const int h() {
+  int inner() {
+    const int deepest() => 2;
+    return deepest();
+  }
+  return inner();
+}
+''');
+  }
+
+  test_placement_parserErrors() async {
+    await resolveTestCodeWithDiagnostics(r'''
+class C {
+  const int m() => 1;
+//^^^^^
+// [diag.rayaConstFunctionNotAllowed] An instance method can't be 'const'.
+}
+
+const Future<int> f() async => 1;
+// [diag.rayaConstFunctionNotAllowed][column 1][length 5] An async function can't be 'const'.
+''');
+  }
+
+  test_apiSignature_dependentReanalyzed() async {
+    // D7: editing a const function's body in library A re-analyzes library B
+    // that uses it; editing a plain function's body doesn't.
+    var a = newFile('$testPackageLibPath/a.ray', r'''
+const int f() => 1;
+int g() => 1;
+''');
+    var b = newFile('$testPackageLibPath/b.ray', r'''
+import 'a.ray';
+const int x = f();
+int y() => g();
+''');
+    var driver = driverFor(b);
+    var testView = driver.testView!;
+
+    Future<int> analyzeB() async {
+      var before = testView.numOfAnalyzedLibraries;
+      var errors = await driver.getErrors(b.path);
+      expect((errors as dynamic).diagnostics, isEmpty);
+      return testView.numOfAnalyzedLibraries - before;
+    }
+
+    Future<void> editA(String content) async {
+      modifyFile2(a, content);
+      driver.changeFile(a.path);
+      await driver.applyPendingFileChanges();
+    }
+
+    expect(await analyzeB(), 1);
+    expect(await analyzeB(), 0);
+
+    // A plain function's body: B's result is reused.
+    await editA('const int f() => 1;\nint g() => 2;\n');
+    expect(await analyzeB(), 0);
+
+    // A const function's body: B is analyzed again.
+    await editA('const int f() => 2;\nint g() => 2;\n');
+    expect(await analyzeB(), 1);
+
+    // f is no longer const: B's constant is an error.
+    await editA('int f() => 2;\nint g() => 2;\n');
+    var errors = await driver.getErrors(b.path);
+    expect(
+      (errors as dynamic).diagnostics.map((e) => e.diagnosticCode.name),
+      ['const_eval_method_invocation'],
+    );
+  }
+
+  test_withoutExperimentInCaller() async {
+    // A library without the experiment can't call a const function in a
+    // constant expression (D11), even one from a library that has it.
+    var depRoot = '$packagesRootPath/dep';
+    writeTestPackageConfig(
+      PackageConfigFileBuilder()..add(name: 'dep', rootFolder: getFolder(depRoot)),
+    );
+    newAnalysisOptionsYamlFile(
+      depRoot,
+      'analyzer:\n  enable-experiment:\n    - $_flag\n',
+    );
+    newFile('$depRoot/lib/dep.ray', 'const int cube(int x) => x * x * x;\n');
+    writeTestPackageAnalysisOptionsFile(analysisOptionsContent());
+    await resolveTestCodeWithDiagnostics(r'''
+import 'package:dep/dep.ray';
+
+const int eight = cube(2);
+//                ^^^^^^^
+// [diag.constEvalMethodInvocation] Methods can't be invoked in constant expressions.
+''');
+  }
+}
+
+abstract class _RayaConstFunctionsElementsTest extends ElementsBaseTest
+    with _RayaConstFunctionsExperiment {
+  test_isRayaConst() async {
+    var library = await buildLibrary(r'''
+const int f() => 1;
+int g() => 1;
+const int get k => 2;
+int get l => 2;
+
+class C {
+  static const int m() => 1;
+  static int n() => 1;
+  static const int get p => 1;
+}
+
+extension E on int {
+  static const int q() => 1;
+}
+''');
+    expect(_isRayaConst(library.getTopLevelFunction('f')), isTrue);
+    expect(_isRayaConst(library.getTopLevelFunction('g')), isFalse);
+    expect(_isRayaConst(library.getGetter('k')), isTrue);
+    expect(_isRayaConst(library.getGetter('l')), isFalse);
+    var c = library.getClass('C')!;
+    expect(_isRayaConst(c.getMethod('m')), isTrue);
+    expect(_isRayaConst(c.getMethod('n')), isFalse);
+    expect(_isRayaConst(c.getGetter('p')), isTrue);
+    var e = library.getExtension('E')!;
+    expect(_isRayaConst(e.getMethod('q')), isTrue);
+  }
+}
+
+bool _isRayaConst(Object? element) =>
+    (element as ExecutableElementImpl).isRayaConst;

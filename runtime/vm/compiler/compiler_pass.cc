@@ -14,6 +14,7 @@
 #include "vm/compiler/backend/linearscan.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/backend/redundancy_elimination.h"
+#include "vm/compiler/backend/raya_addressing.h"  // Raya (SP-005 VL8)
 #include "vm/compiler/backend/raya_checks.h"
 #include "vm/compiler/backend/raya_simd.h"  // Raya (SP-008)
 #include "vm/compiler/backend/raya_value.h"
@@ -358,6 +359,9 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(EliminateWriteBarriers);
   // This must be done after all other possible intra-block code motion.
   INVOKE_PASS(LoweringAfterCodeMotionDisabled);
+  // Raya (SP-005, #1099 VL8): shared payloads and element addresses for
+  // typed-data accesses, after the payloads are extracted.
+  INVOKE_PASS_AOT(RayaAddressing);
   INVOKE_PASS(FinalizeGraph);
   INVOKE_PASS(Canonicalize);
   INVOKE_PASS(ReorderBlocks);
@@ -420,6 +424,9 @@ COMPILER_PASS(RayaValuePhiSplitting, {
     flow_graph->Canonicalize();
   }
 });
+
+// Raya (SP-005, #1099 VL8).
+COMPILER_PASS(RayaAddressing, { RayaAddressing::Optimize(flow_graph); });
 
 // Raya (SP-006).
 COMPILER_PASS(RayaChecks, { RayaChecks::Optimize(flow_graph); });

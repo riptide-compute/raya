@@ -33,6 +33,7 @@ import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
 import 'package:analyzer/src/diagnostic/diagnostic_factory.ray';
 import 'package:analyzer/src/error/codes.ray';
 import 'package:analyzer/src/error/listener.ray';
+import 'package:analyzer/src/error/raya_const_functions.ray'; // Raya (SP-022)
 import 'package:analyzer/src/generated/exhaustiveness.ray';
 import 'package:analyzer/src/utilities/extensions/ast.ray';
 
@@ -335,6 +336,9 @@ class ConstantVerifier extends RecursiveAstVisitor<void> {
         );
         if (keyValue is DartObjectImpl) {
           _mapPatternKeyValues?[key] = keyValue;
+          // Raya (SP-022): an unknown key (a const call, D9 step 1) is
+          // distinct from every other key.
+          if (rayaContainsUnknown(keyValue)) continue;
           var existingKey = uniqueKeys[keyValue];
           if (existingKey != null) {
             duplicateKeys[key] = existingKey;
@@ -1034,6 +1038,8 @@ class ConstantVerifier extends RecursiveAstVisitor<void> {
       }
     }
     var reportNonExhaustive = mustBeExhaustive && defaultNode == null;
+    // Raya (SP-022): an unknown case value might cover what's missing.
+    if (patternConverter.rayaHasUnknownValue) reportNonExhaustive = false;
 
     // Prepare for recording data for testing.
     var exhaustivenessDataForTesting = this.exhaustivenessDataForTesting;
@@ -1435,6 +1441,8 @@ class _ConstLiteralVerifier {
 
     for (var item in iterableValue) {
       Expression expression = element.expression;
+      // Raya (SP-022): an unknown value (a const call, D9 step 1) is distinct.
+      if (rayaContainsUnknown(item)) continue;
       var existingValue = setConfig.uniqueValues[item];
       if (existingValue != null) {
         setConfig.duplicateElements[expression] = existingValue;
@@ -1510,7 +1518,9 @@ class _ConstLiteralVerifier {
       // Don't check the key for uniqueness if the key is null aware and is
       // `null` or the value is null aware and is `null`, since it won't be
       // added to the map in that case.
+      // Raya (SP-022): nor if the key is unknown (a const call, D9 step 1).
       if ((!isKeyNullAware || !keyValue.type.isDartCoreNull) &&
+          !rayaContainsUnknown(keyValue) &&
           (!isValueNullAware ||
               valueValue is DartObjectImpl &&
                   !valueValue.type.isDartCoreNull)) {
@@ -1573,6 +1583,8 @@ class _ConstLiteralVerifier {
       //  value being referenced might not be located there (if it's referenced
       //  through a const variable).
       for (var keyValue in map.keys) {
+        // Raya (SP-022): an unknown key (a const call, D9 step 1) is distinct.
+        if (rayaContainsUnknown(keyValue)) continue;
         var existingKey = config.uniqueKeys[keyValue];
         if (existingKey != null) {
           config.duplicateKeys[element.expression] = existingKey;
@@ -1629,6 +1641,8 @@ class _ConstLiteralVerifier {
       return false;
     }
 
+    // Raya (SP-022): an unknown value (a const call, D9 step 1) is distinct.
+    if (rayaContainsUnknown(value)) return true;
     var existingValue = config.uniqueValues[value];
     if (existingValue != null) {
       config.duplicateElements[expression] = existingValue;

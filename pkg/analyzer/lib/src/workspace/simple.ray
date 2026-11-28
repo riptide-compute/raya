@@ -36,8 +36,15 @@ abstract class SimpleWorkspace extends Workspace {
   }
 
   @override
-  UriResolver get packageUriResolver =>
-      PackageMapUriResolver(provider, packageMap);
+  UriResolver get packageUriResolver => PackageMapUriResolver(
+    provider,
+    packageMap,
+    generatedPackages: rayaGeneratedPackages, // Raya (SP-026)
+  );
+
+  /// Raya (SP-026): the packages with hook-generated libraries.
+  Iterable<Package> get rayaGeneratedPackages =>
+      packages.packages.where((p) => p.generatedFiles.isNotEmpty);
 
   @override
   SourceFactory createSourceFactory(

@@ -1,0 +1,53 @@
+40 columns                              |
+(experiment raya-const-functions)
+### Raya (SP-022): the `const` modifier on const functions and getters.
+>>> Top-level function, expression body.
+const   int   sq  (  int   x  )  =>  x  *  x  ;
+<<< 3.6
+const int sq(int x) => x * x;
+>>> Top-level function, block body.
+const  int  f  (  int  x  )  {  return  x  ;  }
+<<< 3.6
+const int f(int x) {
+  return x;
+}
+>>> Top-level function without a return type.
+const   f  (  )  =>  1  ;
+<<< 3.6
+const f() => 1;
+>>> Top-level getter.
+const   List  <  int  >   get   k  =>  [  1  ,  2  ]  ;
+<<< 3.6
+const List<int> get k => [1, 2];
+>>> Static method and getter.
+class C  {  static   const   int   g  (  )  =>  1  ;
+static  const  int  get  h  =>  2  ;  }
+<<< 3.6
+class C {
+  static const int g() => 1;
+  static const int get h => 2;
+}
+>>> Local const functions in a const function.
+const  int  outer  (  )  {  const  int  inner  (  int  y  )  =>  y  ;
+return  inner  (  2  )  ;  }
+<<< 3.6
+const int outer() {
+  const int inner(int y) => y;
+  return inner(2);
+}
+>>> Split between the return type and the name.
+const VeryLongTypeAnnotationName veryLongName() => 1;
+<<< 3.6
+const VeryLongTypeAnnotationName
+    veryLongName() => 1;
+>>> Split the parameters like a non-const function.
+const int f(int firstParameter, int secondParameter) => 1;
+<<< 3.6
+const int f(int firstParameter,
+        int secondParameter) =>
+    1;
+>>> Metadata.
+@pragma('x')   const   int   f  (  )  =>  1  ;
+<<< 3.6
+@pragma('x')
+const int f() => 1;

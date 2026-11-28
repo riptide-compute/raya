@@ -32,6 +32,7 @@ import 'package:analyzer/src/diagnostic/diagnostic.ray'
     show DiagnosticMessageImpl;
 import 'package:analyzer/src/diagnostic/diagnostic.ray' as diag;
 import 'package:analyzer/src/error/listener.ray';
+import 'package:analyzer/src/error/raya_const_functions.ray'; // Raya (SP-022)
 import 'package:analyzer/src/generated/engine.ray';
 import 'package:analyzer/src/generated/java_core.ray';
 import 'package:analyzer/src/utilities/extensions/collection.ray';
@@ -928,7 +929,12 @@ class ConstantVisitor extends UnifyingAstVisitor<Constant> {
 
   @override
   Constant visitDotShorthandInvocation(DotShorthandInvocation node) {
-    return _invalidConstantForMethodInvocation(node);
+    // Raya (SP-022): `.f()` calling a const static method.
+    var element = node.memberName.element;
+    if (_isRayaConstCall(element)) {
+      return _rayaConstFunctionCall(node, node.argumentList);
+    }
+    return _invalidConstantForMethodInvocation(node, element: element);
   }
 
   @override
@@ -1155,7 +1161,12 @@ class ConstantVisitor extends UnifyingAstVisitor<Constant> {
       }
     }
 
-    return _invalidConstantForMethodInvocation(node);
+    // Raya (SP-022): a const function's value (D9 step 1: unknown until C5).
+    if (_isRayaConstCall(element)) {
+      return _rayaConstFunctionCall(node, node.argumentList);
+    }
+
+    return _invalidConstantForMethodInvocation(node, element: element);
   }
 
   @override
@@ -1939,6 +1950,14 @@ class ConstantVisitor extends UnifyingAstVisitor<Constant> {
     var errorNode2 = _evaluationEngine.configuration.errorNode(errorNode);
     element = element?.baseElement;
 
+    // Raya (SP-022): a const getter's value (D9 step 1: unknown until C5).
+    if (element is GetterElementImpl && _isRayaConstCall(element)) {
+      return DartObjectImpl.validWithUnknownValue(
+        typeSystem,
+        expression?.staticType as TypeImpl? ?? element.returnType,
+      );
+    }
+
     var variableElement = element is PropertyAccessorElement
         ? element.variable
         : element;
@@ -2215,7 +2234,10 @@ class ConstantVisitor extends UnifyingAstVisitor<Constant> {
 
   // Common invalid constants for method invocations and dot shorthand
   // invocations.
-  Constant _invalidConstantForMethodInvocation(Expression node) {
+  Constant _invalidConstantForMethodInvocation(
+    Expression node, {
+    Element? element,
+  }) {
     // Some methods aren't resolved by the time we are evaluating it. We'll mark
     // it and return immediately.
     if (node.staticType is InvalidType) {
@@ -2226,10 +2248,42 @@ class ConstantVisitor extends UnifyingAstVisitor<Constant> {
       );
     }
 
+    // Raya (SP-022): with const functions enabled, the hint "Try making 'f'
+    // const." at a non-const top-level function or static method.
+    var hint = rayaConstFunctionsEnabled(_library.featureSet)
+        ? rayaMakeConstContext(element)
+        : null;
+    if (hint != null) {
+      return InvalidConstant.forEntity(
+        entity: node,
+        locatableDiagnostic: diag.constEvalMethodInvocation
+            .withContextMessages([hint]),
+      );
+    }
+
     return InvalidConstant.forEntity(
       entity: node,
       locatableDiagnostic: diag.constEvalMethodInvocation,
     );
+  }
+
+  /// Raya (SP-022): whether [element] is a const function this library may
+  /// call in a constant expression.
+  bool _isRayaConstCall(Element? element) =>
+      isRayaConstFunction(element) &&
+      rayaConstFunctionsEnabled(_library.featureSet);
+
+  /// Raya (SP-022): the value of a call [node] to a const function: its
+  /// arguments must be constants, and its value is unknown (of the static
+  /// type of [node]) until the analyzer evaluates const functions (C5).
+  Constant _rayaConstFunctionCall(Expression node, ArgumentList arguments) {
+    for (var argument in arguments.arguments) {
+      var value = evaluateConstant(argument.argumentExpression);
+      if (value is! DartObjectImpl) {
+        return value;
+      }
+    }
+    return DartObjectImpl.validWithUnknownValue(typeSystem, node.typeOrThrow);
   }
 
   /// Returns the first not-potentially constant error found with [node] or

@@ -1,6 +1,7 @@
-// Raya (SP-005) guarding test: StructList<C> of a @pragma('raya:value') class
-// stores the fields inline in C layout in AOT (and is a List of objects in
-// JIT); reads, writes, nesting, float32 fields, bounds, FFI memory.
+// Raya (SP-005, #1099 VL4) guarding test: StructList<C> of a
+// @pragma('raya:value') class stores the fields inline in C layout, in JIT
+// and AOT alike (the rewrite is modular, D4): the same bytes, sizeOf and
+// fromBytes; reads, writes, nesting, float32 fields, bounds, FFI memory.
 
 import 'raya:ffi';
 import 'raya:typed_data';
@@ -9,7 +10,6 @@ import 'package:expect/expect.ray';
 import 'package:ffi/ffi.ray';
 
 import 'raya_struct_list_lib.ray';
-import 'use_flag_test_helper.ray' show isAOTRuntime;
 
 @pragma('raya:value')
 final class V3 {
@@ -93,11 +93,7 @@ void testNested() {
 
 void testF32AndSimd() {
   final f = StructList<F>.filled(2, const F(0.1, 0.2, 0.3));
-  if (isAOTRuntime) {
-    Expect.equals((Float32List(1)..[0] = 0.1)[0], f[1].x); // stored as float32
-  } else {
-    Expect.equals(0.1, f[1].x);
-  }
+  Expect.equals((Float32List(1)..[0] = 0.1)[0], f[1].x); // stored as float32
   final s = StructList<S>.filled(2, S(Float32x4(1, 2, 3, 4), 5));
   s[1] = S(Float32x4(5, 6, 7, 8), 9);
   Expect.equals(6.0, s[1].v.y);
@@ -116,18 +112,13 @@ void testObjectBacked() {
 }
 
 void testLayout() {
-  if (!isAOTRuntime) {
-    Expect.isNull(StructList<V3>.filled(1, const V3(0, 0, 0)).bytes);
-    Expect.equals(-1, StructList.sizeOf<V3>());
-    Expect.throws<UnsupportedError>(() => StructList<V3>.fromBytes(Uint8List(24)));
-    return;
-  }
   Expect.equals(24, StructList.sizeOf<V3>());
   Expect.equals(64, StructList.sizeOf<P>());
   Expect.equals(12, StructList.sizeOf<F>());
   Expect.equals(32, StructList.sizeOf<S>());
 
   final l = StructList<P>.filled(2, const P(V3(1, 2, 3), V3(4, 5, 6), true, 7));
+  Expect.isNotNull(l.bytes);
   l[1] = const P(V3(10, 20, 30), V3(40, 50, 60), false, -9);
   final bytes = l.bytes!;
   Expect.equals(128, bytes.lengthInBytes);
@@ -145,13 +136,22 @@ void testLayout() {
 
   Expect.throws<ArgumentError>(() => StructList<V3>.fromBytes(Uint8List(25)));
   Expect.throws<ArgumentError>(() => StructList<V3>.fromBytes(Uint8List.sublistView(Uint8List(32), 4, 28)));
+
+  // Over unmodifiable bytes the list reads and refuses writes (#1099 VL8:
+  // its views are unmodifiable views of the same buffer).
+  final src = StructList<V3>.filled(2, const V3(1, 2, 3));
+  final ro = StructList<V3>.fromBytes(src.bytes!.asUnmodifiableView());
+  Expect.equals(const V3(1, 2, 3), ro[1]);
+  Expect.throws<UnsupportedError>(() => ro[0] = const V3(4, 5, 6));
+  Expect.equals(const V3(1, 2, 3), src[0]);
+  src[1] = const V3(7, 8, 9);
+  Expect.equals(const V3(7, 8, 9), ro[1]);
 }
 
 @Native<Pointer<Void> Function(Pointer<Uint8>, Pointer<Uint8>, Size)>(symbol: 'memcpy', isLeaf: true)
 external Pointer<Void> _memcpy(Pointer<Uint8> dst, Pointer<Uint8> src, int n);
 
 void testNativeMemory() {
-  if (!isAOTRuntime) return;
   const n = 5;
   final size = StructList.sizeOf<V3>();
   final mem = calloc<Uint8>(n * size);

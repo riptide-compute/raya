@@ -30,8 +30,22 @@ sdk="$out/dart-sdk"
 echo "== patch guards"
 tool/raya_check_alias.sh "$sdk" > "$log_dir/guard-SP-001.log" 2>&1 || fail "SP-001 guard"
 tool/raya_check_data_classes.sh "$sdk" > "$log_dir/guard-SP-004.log" 2>&1 || fail "SP-004 guard"
-while read -r id selector; do
+tool/raya_check_hook_sources.sh "$sdk" > "$log_dir/guard-SP-026.log" 2>&1 || fail "SP-026 guard (see $log_dir/guard-SP-026.log)"
+tool/raya_check_value_web.sh "$sdk" > "$log_dir/guard-SP-002-web.log" 2>&1 || fail "SP-002 web guard"
+tool/raya_check_struct_list_web.sh "$sdk" > "$log_dir/guard-SP-005-web.log" 2>&1 || fail "SP-005 web guard"
+# SP-022 const functions (C1 parser and front end, C2 evaluator: the language corpus under dartk, dartkp, dart2js
+# and fasta). tests/language/raya_const_functions joins tool/raya_gates.txt with C5 (dart2analyzer).
+tool/raya_check_const_functions.sh "$sdk" > "$log_dir/guard-SP-022.log" 2>&1 || fail "SP-022 guard (see $log_dir/guard-SP-022.log)"
+while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
+  # A line with its own tools/test.py options (#1099 VL2: web configurations) runs with those only.
+  if [[ -n "$opts" ]]; then
+    c="$(echo "$opts" | tr -c 'A-Za-z0-9_\n' '_')"
+    # shellcheck disable=SC2086 # $opts is a list of options
+    python3 tools/test.py -m release -a arm64 -j "$jobs" $opts --progress line "$selector" \
+      > "$log_dir/test-$id-$c.log" 2>&1 || fail "$id $selector ($opts)"
+    continue
+  fi
   # Language selectors: dartk runs them; fasta and dart2analyzer check the
   # static-error tests' expectations (dartk skips those). AOT is the guard's.
   for cfg in "-c dartk -r vm" "-c dartkp -r dart_precompiled" "-c fasta -r none" "-c dart2analyzer -r none"; do

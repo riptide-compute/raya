@@ -152,7 +152,7 @@ CompilationUnit
   void test_top_level_variable_const_functionNonVoid() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 const int f() {}
-// [diag.extraneousModifier][column 1][length 5] Can't have modifier 'const' here.
+// [diag.experimentNotEnabledOffByDefault][column 1][length 5] This requires the experimental 'raya-const-functions' language feature to be enabled.
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''
@@ -176,7 +176,7 @@ CompilationUnit
   void test_top_level_variable_const_functionVoid() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 const void f() {}
-// [diag.extraneousModifier][column 1][length 5] Can't have modifier 'const' here.
+// [diag.experimentNotEnabledOffByDefault][column 1][length 5] This requires the experimental 'raya-const-functions' language feature to be enabled.
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''
@@ -200,7 +200,7 @@ CompilationUnit
   void test_top_level_variable_const_getter() {
     var parseResult = parseTestCodeWithDiagnostics(r'''
 const int get a => 0;
-// [diag.extraneousModifier][column 1][length 5] Can't have modifier 'const' here.
+// [diag.experimentNotEnabledOffByDefault][column 1][length 5] This requires the experimental 'raya-const-functions' language feature to be enabled.
 ''');
     var node = parseResult.findNode.unit;
     assertParsedNodeText(node, r'''

@@ -1,0 +1,257 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// D5: `first`, `last`, `isEmpty` and `isNotEmpty` of a scratch set,
+// and of a scratch map's keys, values and entries, are answered from the
+// collection without copying it, and a set or map drained by removals stays
+// fast, so a loop that reads them on a large collection compiles in about
+// the time of the same loop reading `length` (before the fix, the 100,000
+// `s.first` loop below took over three minutes to compile). Set operations
+// with a small result are charged by their inputs, and freezing a shared
+// structure freezes each shared part once. Each function is
+// evaluated at compile time and called at run time, and the two must agree.
+// SharedOptions=--enable-experiment=raya-const-functions
+
+import 'package:expect/expect.ray';
+
+const int setFirstLast() {
+  final s = <int>{};
+  for (var i = 0; i < 100000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 100000; i++) {
+    t += s.first + s.last;
+    if (s.isEmpty || !s.isNotEmpty) t = -1;
+  }
+  return t;
+}
+
+const int viewMembers() {
+  final m = <int, int>{};
+  for (var i = 0; i < 50000; i++) {
+    m[i] = i * 2;
+  }
+  var t = 0;
+  for (var i = 0; i < 20000; i++) {
+    t += m.keys.first + m.values.first + m.entries.first.value;
+    if (m.keys.isEmpty || !m.values.isNotEmpty || m.entries.isEmpty) t = -1;
+  }
+  return t;
+}
+
+// `last` of a view walks it at run time too; it is charged by the map's
+// size, and a few calls are cheap.
+const int viewLast() {
+  final m = <int, int>{};
+  for (var i = 0; i < 1000; i++) {
+    m[i] = i + 1;
+  }
+  var t = 0;
+  for (var i = 0; i < 100; i++) {
+    t += m.keys.last + m.values.last + m.entries.last.key;
+  }
+  return t;
+}
+
+// Draining by removals: the host leaves a deleted slot per removal, which
+// the evaluator compacts away so `first` stays constant time.
+const int drainSet() {
+  final s = <int>{};
+  for (var i = 0; i < 20000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  while (s.isNotEmpty) {
+    final x = s.first;
+    s.remove(x);
+    t += x;
+  }
+  return t + s.length;
+}
+
+const int drainMap() {
+  final m = <int, int>{};
+  for (var i = 0; i < 20000; i++) {
+    m[i] = i;
+  }
+  var t = 0;
+  while (m.isNotEmpty) {
+    final k = m.keys.first;
+    t += m.remove(k)!;
+  }
+  return t + m.length;
+}
+
+// Order is kept across a compaction.
+const List<int> orderAfterRemovals() {
+  final s = <int>{};
+  for (var i = 0; i < 100; i++) {
+    s.add(i);
+  }
+  for (var i = 0; i < 100; i += 3) {
+    s.remove(i);
+  }
+  for (var i = 0; i < 60; i++) {
+    s.remove(s.first);
+  }
+  s.add(-1);
+  return [...s];
+}
+
+const List<String> mapOrderAfterRemovals() {
+  final m = <String, int>{};
+  for (var i = 0; i < 100; i++) {
+    m['k$i'] = i;
+  }
+  for (var i = 0; i < 90; i++) {
+    m.remove('k$i');
+  }
+  m['z'] = 0;
+  return [for (final e in m.entries) '${e.key}=${e.value}'];
+}
+
+// Set operations with a small result on a large set: each call is charged
+// by the receiver and the argument (Lena's round-3 repro: 20,000
+// `s.intersection({1})` calls on 50,000 elements took over a minute
+// uncharged); a few hundred calls on 2,000 elements are cheap.
+const int setOps() {
+  final s = <int>{};
+  for (var i = 0; i < 2000; i++) {
+    s.add(i);
+  }
+  var t = 0;
+  for (var i = 0; i < 500; i++) {
+    t += s.intersection({i, -1}).length +
+        s.difference(s).length +
+        s.union({-i}).length;
+  }
+  return t;
+}
+
+// Freezing: a list shared by several places is frozen once, so forty
+// levels of `[a, a]` are 41 lists, not 2^40 (before the fix this hung the
+// compiler), and the two places hold the same constant.
+const List<Object> sharedDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 40; i++) {
+    a = <Object>[a, a];
+  }
+  return a as List<Object>;
+}
+
+// Small shared structures print and compare as at run time.
+const String printedSmallDag() {
+  Object a = <int>[1];
+  for (var i = 0; i < 4; i++) {
+    a = <Object>[a, a];
+  }
+  return '$a';
+}
+
+const Object recordSmallDag() {
+  Object a = 1;
+  for (var i = 0; i < 8; i++) {
+    a = (a, a);
+  }
+  return a;
+}
+
+// Nesting: a constant may nest lists, maps, records and instances up to
+// 256 deep (deeper is an error, see nesting_error_test). At the limit, the
+// constant compiles, and every backend writes and reads it.
+class Box {
+  final Object? inner;
+  const Box(this.inner);
+}
+
+const Object? nested(int kind, int n) {
+  Object? a = 1;
+  for (var i = 0; i < n; i++) {
+    switch (kind) {
+      case 0:
+        a = <Object?>[a];
+      case 1:
+        a = (a,);
+      case 2:
+        a = Box(a);
+      default:
+        a = <int, Object?>{1: a};
+    }
+  }
+  return a;
+}
+
+int nesting(Object? value) {
+  var depth = 0;
+  while (true) {
+    if (value is List<Object?>) {
+      value = value[0];
+    } else if (value is Map<int, Object?>) {
+      value = value[1];
+    } else if (value is (Object?,)) {
+      value = value.$1;
+    } else if (value is Box) {
+      value = value.inner;
+    } else {
+      return depth;
+    }
+    depth++;
+  }
+}
+
+int depthOf(Object value) {
+  var depth = 0;
+  while (value is List<Object>) {
+    value = value[0];
+    depth++;
+  }
+  return depth;
+}
+
+const int a = setFirstLast();
+const int b = viewMembers();
+const int c = viewLast();
+const int d = drainSet();
+const int e = drainMap();
+const List<int> f = orderAfterRemovals();
+const List<String> g = mapOrderAfterRemovals();
+const int h = setOps();
+const List<Object> i = sharedDag();
+const String j = printedSmallDag();
+const Object k = recordSmallDag();
+const Object? nestedList = nested(0, 256);
+const Object? nestedRecord = nested(1, 256);
+const Object? nestedBox = nested(2, 256);
+const Object? nestedMap = nested(3, 256);
+const Object? shallowList = nested(0, 200);
+
+void main() {
+  Expect.equals(setFirstLast(), a);
+  Expect.equals(viewMembers(), b);
+  Expect.equals(viewLast(), c);
+  Expect.equals(drainSet(), d);
+  Expect.equals(drainMap(), e);
+  Expect.listEquals(orderAfterRemovals(), f);
+  Expect.listEquals(mapOrderAfterRemovals(), g);
+  Expect.equals(setOps(), h);
+  Expect.equals(1000999, h);
+  Expect.equals(41, depthOf(i));
+  Expect.isTrue(identical(i[0], i[1]));
+  final left = i[0] as List<Object>, right = i[1] as List<Object>;
+  Expect.isTrue(identical(left[0], right[1]));
+  Expect.equals(depthOf(sharedDag()), depthOf(i));
+  Expect.equals(printedSmallDag(), j);
+  Expect.equals(recordSmallDag(), k);
+  Expect.equals(256, nesting(nestedList));
+  Expect.equals(256, nesting(nestedRecord));
+  Expect.equals(256, nesting(nestedBox));
+  Expect.equals(256, nesting(nestedMap));
+  Expect.equals(200, nesting(shallowList));
+  for (var kind = 0; kind < 4; kind++) {
+    Expect.equals(256, nesting(nested(kind, 256)));
+  }
+  // Records compare by value at run time, all 256 levels.
+  Expect.equals(nested(1, 256), nestedRecord);
+  Expect.equals(9999900000, a);
+  Expect.equals(199990000, d);
+  Expect.equals(199990000, e);
+}

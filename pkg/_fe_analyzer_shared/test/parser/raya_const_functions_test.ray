@@ -1,0 +1,138 @@
+// Raya (SP-022): the `const` modifier on functions in the shared parser
+// (#1070, D1 and D2 in riptide docs/engine/const-functions.md).
+
+import 'package:_fe_analyzer_shared/src/experiments/flags.ray';
+import 'package:_fe_analyzer_shared/src/messages/codes.ray';
+import 'package:_fe_analyzer_shared/src/parser/experimental_features.ray';
+import 'package:_fe_analyzer_shared/src/parser/parser.ray';
+import 'package:_fe_analyzer_shared/src/scanner/scanner.ray';
+import 'package:test/test.ray';
+
+class _Features implements ExperimentalFeatures {
+  final bool constFunctions;
+  const _Features(this.constFunctions);
+
+  @override
+  bool isExperimentEnabled(ExperimentalFlag flag) =>
+      (constFunctions && flag == ExperimentalFlag.rayaConstFunctions) ||
+      flag.isEnabledByDefault;
+}
+
+/// Records the const functions (the lexeme after `const` and its type, up to
+/// the name) and the errors the parser reports.
+class _Recorder extends Listener {
+  final List<int> constOffsets = [];
+  final List<String> errors = [];
+
+  @override
+  void handleRayaConstFunction(Token constKeyword) {
+    constOffsets.add(constKeyword.charOffset);
+  }
+
+  @override
+  void handleRecoverableError(
+    Message message,
+    Token startToken,
+    Token endToken,
+  ) {
+    errors.add('${startToken.charOffset}: ${message.problemMessage}');
+  }
+}
+
+_Recorder parse(String source, {bool enabled = true}) {
+  _Features features = _Features(enabled);
+  _Recorder recorder = _Recorder();
+  Parser(recorder, experimentalFeatures: features).parseUnit(
+    scanString(
+      source,
+      configuration: features.buildScannerConfiguration(),
+    ).tokens,
+  );
+  return recorder;
+}
+
+void main() {
+  test('top-level functions and getters, static members, local functions', () {
+    String source = '''
+const int square(int x) => x * x;
+const int get answer => 42;
+const f() => 1;
+class C {
+  static const int twice(int x) => x + x;
+  static const int get one => 1;
+}
+mixin M { static const int m() => 1; }
+enum E { a; static const int e() => 1; }
+extension X on int { static const int x() => 1; }
+extension type T(int v) { static const int t() => 1; }
+const int outer() {
+  const int inner() => 1;
+  return inner();
+}
+''';
+    _Recorder r = parse(source);
+    expect(r.errors, isEmpty);
+    // Every `const` in the source is a const function's modifier.
+    List<int> expected = [
+      for (Match m in RegExp(r'\bconst\b').allMatches(source)) m.start,
+    ];
+    expect(r.constOffsets..sort(), expected);
+  });
+
+  test('a const variable is still a variable', () {
+    _Recorder r = parse('''
+const int x = 1;
+const y = 2;
+class C { static const int z = 3; const C(); }
+void f() { const int w = 4; const v = 5; }
+''');
+    expect(r.errors, isEmpty);
+    expect(r.constOffsets, isEmpty);
+  });
+
+  test('where const is not allowed', () {
+    Map<String, String> cases = {
+      'class C { const int m() => 1; }': 'An instance method',
+      'class C { const int get g => 1; }': 'An instance getter',
+      'class C { static const set s(int v) {} }': 'A setter',
+      'const set s(int v) {}': 'A setter',
+      'class C { const int operator +(int o) => o; }': 'An operator',
+      'external const int e();': 'An external function',
+      'class C { external static const int e(); }': 'An external function',
+      'const Future<int> a() async => 1;': 'An async function',
+      'const Stream<int> a() async* {}': 'An async* function',
+      'const Iterable<int> a() sync* {}': 'A sync* function',
+      'void f() { const Future<int> a() async => 1; }': 'An async function',
+    };
+    cases.forEach((String source, String kind) {
+      _Recorder r = parse(source);
+      expect(r.errors, hasLength(1), reason: source);
+      expect(r.errors.single, contains("$kind can't be 'const'."),
+          reason: source);
+      expect(r.constOffsets, isEmpty, reason: source);
+    });
+  });
+
+  test('without the flag', () {
+    for (String source in [
+      'const int square(int x) => x * x;',
+      'const int get answer => 42;',
+      'class C { static const int twice(int x) => x + x; }',
+      'void f() { const int g() => 1; }',
+    ]) {
+      _Recorder r = parse(source, enabled: false);
+      expect(r.constOffsets, isEmpty, reason: source);
+      expect(r.errors, hasLength(1), reason: source);
+      expect(
+        r.errors.single,
+        contains("requires the experimental 'raya-const-functions'"),
+        reason: source,
+      );
+    }
+    // Upstream's error for an instance method stays.
+    expect(
+      parse('class C { const int m() => 1; }', enabled: false).errors.single,
+      contains("can't be declared to be 'const'"),
+    );
+  });
+}

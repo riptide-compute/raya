@@ -48,6 +48,7 @@ namespace dart {
   V(SelectRepresentations)                                                     \
   V(SelectRepresentations_Final)                                               \
   V(RayaValuePhiSplitting)                                                       \
+  V(RayaAddressing)                                                              \
   V(RayaChecks)                                                                  \
   V(RayaSimd)                                                                    \
   V(SetOuterInliningId)                                                        \

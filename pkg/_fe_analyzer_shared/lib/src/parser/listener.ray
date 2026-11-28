@@ -1491,6 +1491,14 @@ abstract class Listener implements UnescapeErrorListener {
     Token? externalToken,
   ) {}
 
+  /// Raya (SP-022): the function or getter being parsed is `const`.
+  /// [constKeyword] is its `const` modifier. Called just before the end
+  /// event of a top-level function or getter ([endTopLevelMethod]), a static
+  /// method or getter ([endMethod]) or a local function
+  /// ([endLocalFunctionDeclaration]), and only where `const` is allowed
+  /// there; the parser has already reported any other `const`.
+  void handleRayaConstFunction(Token constKeyword) {}
+
   /// Handle the end of a top level method.  Substructures:
   /// - metadata
   /// - modifiers

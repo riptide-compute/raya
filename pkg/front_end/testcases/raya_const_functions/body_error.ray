@@ -1,0 +1,110 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+// Every static error in a const function body (D3).
+
+import 'raya:io';
+import 'raya:isolate';
+import 'raya:math' as math;
+
+int counter = 0;
+final int finalTopLevel = 1;
+
+class Store {
+  static int count = 0;
+  static set total(int v) {}
+}
+
+class Point {
+  final int x;
+  const Point(this.x);
+  int twice() => x * 2;
+}
+
+class Mutable {
+  Mutable();
+  factory Mutable.make() = Mutable;
+  static int s(int x) => x;
+  int m(int x) => x;
+}
+
+class Box<T> {
+  Box();
+}
+
+typedef IntBox = Box<int>;
+
+int plain(int x) => x;
+
+// Non-const top-level and static variables: read and write.
+const int readsVariables() => counter + finalTopLevel + Store.count;
+
+const int writesVariables() {
+  counter = 1;
+  Store.count = 2;
+  Store.total = 3;
+  return 0;
+}
+
+// `late` locals.
+const int lateLocal() {
+  late int x;
+  x = 1;
+  return x;
+}
+
+// Asynchronous code and generators (inside a const function).
+const int asyncInside() {
+  Future<int> f() async => await Future.value(1);
+  Iterable<int> g() sync* {
+    yield 1;
+  }
+
+  return 0;
+}
+
+// Calls of non-const functions and constructors, instance members and
+// platform members outside the allowlist.
+const int nonConstCalls(Point p) {
+  final m = Mutable();
+  print(m);
+  return plain(1) + p.twice() + math.sin(1.0).toInt();
+}
+
+// Tear-offs of non-const functions and constructors: the function value can
+// be called later, so a tear-off is checked as a call.
+const List<int> tearOffPassed() => List.generate(3, plain);
+
+const int tearOffCalledLater() {
+  var f = plain;
+  return f(1);
+}
+
+const Object staticTearOff() => Mutable.s;
+
+const Object constructorTearOff() => Mutable.new;
+
+const Object redirectingFactoryTearOff() => Mutable.make;
+
+const Object typedefTearOff() => IntBox.new;
+
+const Object instanceTearOff(Mutable m) => m.m;
+
+// Dynamic calls.
+const int dynamicCalls(dynamic d) {
+  d.foo();
+  d.bar = 1;
+  return d.length;
+}
+
+// Values that aren't known at compile time.
+const int runtimeValues(Object o) {
+  final a = identityHashCode(o);
+  final b = DateTime.now().millisecond;
+  final c = math.Random().nextInt(10);
+  final d = Stopwatch()..start();
+  final e = Platform.numberOfProcessors;
+  final f = Isolate.current;
+  return a + b + c + d.elapsedMicroseconds + e + f.hashCode;
+}
+
+void main() {}

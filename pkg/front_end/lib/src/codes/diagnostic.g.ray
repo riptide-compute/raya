@@ -11123,6 +11123,337 @@ const MessageCode privateNamedParameterWithoutPublicName = const MessageCode(
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstEvalCallFrame = const Template(
+  "RayaConstEvalCallFrame",
+  withArguments: _withArgumentsRayaConstEvalCallFrame,
+  severity: CfeSeverity.context,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalCallFrame({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstEvalCallFrame,
+    problemMessage: """While evaluating the call to '${name_0}'.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required int count})>
+rayaConstEvalNestedTooDeep = const Template(
+  "RayaConstEvalNestedTooDeep",
+  withArguments: _withArgumentsRayaConstEvalNestedTooDeep,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalNestedTooDeep({required int count}) {
+  return new Message(
+    rayaConstEvalNestedTooDeep,
+    problemMessage: """A constant is nested more than ${count} deep.""",
+    correctionMessage:
+        """Try a flatter value, such as a list of lists that are each less deep.""",
+    arguments: {'count': count},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstEvalNotSupported = const Template(
+  "RayaConstEvalNotSupported",
+  withArguments: _withArgumentsRayaConstEvalNotSupported,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalNotSupported({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstEvalNotSupported,
+    problemMessage: """'${name_0}' can't be evaluated at compile time yet.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstEvalRunningLoop = const MessageCode(
+  "RayaConstEvalRunningLoop",
+  severity: CfeSeverity.context,
+  problemMessage: """This loop was running when the limit was reached.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstEvalSizeOverLimit = const MessageCode(
+  "RayaConstEvalSizeOverLimit",
+  severity: CfeSeverity.context,
+  problemMessage:
+      """This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required int count})> rayaConstEvalTooDeep =
+    const Template(
+      "RayaConstEvalTooDeep",
+      withArguments: _withArgumentsRayaConstEvalTooDeep,
+    );
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalTooDeep({required int count}) {
+  return new Message(
+    rayaConstEvalTooDeep,
+    problemMessage:
+        """Const function calls are nested more than ${count} deep.""",
+    correctionMessage: """Try a loop instead of deep recursion.""",
+    arguments: {'count': count},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name, required String count})>
+rayaConstEvalTooManySteps = const Template(
+  "RayaConstEvalTooManySteps",
+  withArguments: _withArgumentsRayaConstEvalTooManySteps,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalTooManySteps({
+  required String name,
+  required String count,
+}) {
+  var name_0 = conversions.validateString(name);
+  var count_0 = conversions.validateString(count);
+  return new Message(
+    rayaConstEvalTooManySteps,
+    problemMessage:
+        """Evaluating '${name_0}' took more than ${count_0} steps.""",
+    correctionMessage:
+        """Try a smaller computation, or raise the limit with '--raya-const-steps'.""",
+    arguments: {'name': name, 'count': count},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String count})>
+rayaConstEvalTooManyStepsUnnamed = const Template(
+  "RayaConstEvalTooManyStepsUnnamed",
+  withArguments: _withArgumentsRayaConstEvalTooManyStepsUnnamed,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalTooManyStepsUnnamed({
+  required String count,
+}) {
+  var count_0 = conversions.validateString(count);
+  return new Message(
+    rayaConstEvalTooManyStepsUnnamed,
+    problemMessage:
+        """Evaluating this constant took more than ${count_0} steps.""",
+    correctionMessage:
+        """Try a smaller computation, or raise the limit with '--raya-const-steps'.""",
+    arguments: {'count': count},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required DartType type})>
+rayaConstEvalTypedDataCantLeave = const Template(
+  "RayaConstEvalTypedDataCantLeave",
+  withArguments: _withArgumentsRayaConstEvalTypedDataCantLeave,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalTypedDataCantLeave({
+  required DartType type,
+}) {
+  TypeLabeler labeler = new TypeLabeler();
+  var type_0 = labeler.labelType(type);
+  return new Message(
+    rayaConstEvalTypedDataCantLeave,
+    problemMessage:
+        """A value of type '${type_0}' can't be part of a constant: typed data and 'BigInt' can't be constants yet.""" +
+        labeler.originMessages,
+    correctionMessage:
+        """Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.""",
+    arguments: {'type': type},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required DartType type})>
+rayaConstEvalValueCantLeave = const Template(
+  "RayaConstEvalValueCantLeave",
+  withArguments: _withArgumentsRayaConstEvalValueCantLeave,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstEvalValueCantLeave({required DartType type}) {
+  TypeLabeler labeler = new TypeLabeler();
+  var type_0 = labeler.labelType(type);
+  return new Message(
+    rayaConstEvalValueCantLeave,
+    problemMessage:
+        """A value of type '${type_0}' can't be part of a constant.""" +
+        labeler.originMessages,
+    correctionMessage:
+        """Try converting it to a list, map, set, string or number before it leaves the const function.""",
+    arguments: {'type': type},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionAsync = const MessageCode(
+  "RayaConstFunctionAsync",
+  problemMessage:
+      """A const function can't contain asynchronous code or generators.""",
+  correctionMessage:
+      """Try removing 'async', 'async*', 'sync*', 'await' or 'yield'.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionCallNotAllowed = const Template(
+  "RayaConstFunctionCallNotAllowed",
+  withArguments: _withArgumentsRayaConstFunctionCallNotAllowed,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionCallNotAllowed({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionCallNotAllowed,
+    problemMessage: """A const function can't call '${name_0}'.""",
+    correctionMessage:
+        """A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionDynamicCall = const MessageCode(
+  "RayaConstFunctionDynamicCall",
+  problemMessage: """A const function can't make a dynamic call.""",
+  correctionMessage: """Try giving the receiver a static type.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionLateVariable = const MessageCode(
+  "RayaConstFunctionLateVariable",
+  problemMessage: """A const function can't declare a late variable.""",
+  correctionMessage:
+      """Try removing 'late' and initializing the variable where it's declared.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const MessageCode rayaConstFunctionLocalNotInConst = const MessageCode(
+  "RayaConstFunctionLocalNotInConst",
+  problemMessage:
+      """Only a local function inside a const function can be 'const'.""",
+  correctionMessage:
+      """Try making the enclosing function const, or removing 'const'.""",
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionMakeConst = const Template(
+  "RayaConstFunctionMakeConst",
+  withArguments: _withArgumentsRayaConstFunctionMakeConst,
+  severity: CfeSeverity.context,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionMakeConst({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionMakeConst,
+    problemMessage: """Try making '${name_0}' const.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionNonConstCall = const Template(
+  "RayaConstFunctionNonConstCall",
+  withArguments: _withArgumentsRayaConstFunctionNonConstCall,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionNonConstCall({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionNonConstCall,
+    problemMessage:
+        """A const function can only call const functions, but '${name_0}' isn't const.""",
+    correctionMessage: """Try making '${name_0}' const.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionNonConstVariable = const Template(
+  "RayaConstFunctionNonConstVariable",
+  withArguments: _withArgumentsRayaConstFunctionNonConstVariable,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionNonConstVariable({
+  required String name,
+}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionNonConstVariable,
+    problemMessage:
+        """A const function can't use the non-const variable '${name_0}'.""",
+    correctionMessage:
+        """Try making '${name_0}' const, or passing its value as a parameter.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required DartType type})>
+rayaConstFunctionReturnsTypedData = const Template(
+  "RayaConstFunctionReturnsTypedData",
+  withArguments: _withArgumentsRayaConstFunctionReturnsTypedData,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionReturnsTypedData({
+  required DartType type,
+}) {
+  TypeLabeler labeler = new TypeLabeler();
+  var type_0 = labeler.labelType(type);
+  return new Message(
+    rayaConstFunctionReturnsTypedData,
+    problemMessage:
+        """A const function can't return '${type_0}': typed data and 'BigInt' can't be constants yet.""" +
+        labeler.originMessages,
+    correctionMessage:
+        """Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time.""",
+    arguments: {'type': type},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+const Template<Message Function({required String name})>
+rayaConstFunctionRuntimeValue = const Template(
+  "RayaConstFunctionRuntimeValue",
+  withArguments: _withArgumentsRayaConstFunctionRuntimeValue,
+);
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
+Message _withArgumentsRayaConstFunctionRuntimeValue({required String name}) {
+  var name_0 = conversions.validateString(name);
+  return new Message(
+    rayaConstFunctionRuntimeValue,
+    problemMessage:
+        """A const function can't use '${name_0}': its value isn't known at compile time.""",
+    arguments: {'name': name},
+  );
+}
+
+// DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const MessageCode recordFieldsCantBePrivate = const MessageCode(
   "RecordFieldsCantBePrivate",
   problemMessage: """Record field names can't be private.""",

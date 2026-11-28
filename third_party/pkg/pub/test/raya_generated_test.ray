@@ -1,0 +1,187 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-026): `pub get` merges `.raya_tool/raya_generated/index.json`
+/// (written by the build hooks' sources pass) into the package config it
+/// writes, as each package's `rayaGenerated` entry. Without an index the
+/// package config is byte-for-byte what it was before.
+@TestOn('vm')
+// Each test runs `pub get` several times.
+@Timeout.factor(4)
+library;
+
+import 'raya:convert';
+import 'raya:io';
+
+import 'package:pub/src/path.ray';
+import 'package:pub/src/sdk/sdk_package_config.ray';
+import 'package:test/test.ray';
+
+import 'descriptor.ray' as d;
+import 'test_pub.ray';
+
+String _app(String path) => p.join(d.sandbox, appPath, path);
+
+String _config() => File(_app('.raya_tool/package_config.json')).readAsStringSync();
+
+Map<String, Map<String, Object?>> _packages(String config) => {
+  for (final package
+      in ((jsonDecode(config) as Map<String, Object?>)['packages'] as List)
+          .cast<Map<String, Object?>>())
+    package['name'] as String: package,
+};
+
+void _writeIndex(String text) {
+  final dir = Directory(_app('.raya_tool/raya_generated'));
+  dir.createSync(recursive: true);
+  File(p.join(dir.path, 'index.json')).writeAsStringSync(text);
+}
+
+Future<void> _createApp() async {
+  final server = await servePackages();
+  server.serve(
+    'bar',
+    '1.0.0',
+    contents: [
+      d.dir('lib', [d.file('bar.ray', "String bar() => 'bar';")]),
+    ],
+  );
+  await d.dir('foo', [d.libDir('foo'), d.libPubspec('foo', '0.0.1')]).create();
+  await d
+      .appDir(
+        dependencies: {
+          'foo': {'path': '../foo'},
+          'bar': '1.0.0',
+        },
+      )
+      .create();
+}
+
+const _index = '''
+{
+  "version": 1,
+  "packages": {
+    "myapp": ["src/app.g.ray"],
+    "foo": ["src/z.g.ray", "a.g.ray", "src/z.g.ray"],
+    "bar": ["bar.g.ray"],
+    "ghost": ["ghost.g.ray"],
+    "empty": []
+  }
+}
+''';
+
+// Each test runs `pub get` several times; the library's @Timeout is not read
+// when the file is run directly (tool/raya_check_hook_sources.sh does).
+void _test(String name, Future<void> Function() body) =>
+    test(name, body, timeout: const Timeout.factor(6));
+
+void main() {
+  _test('pub get writes rayaGenerated from the index', () async {
+    await _createApp();
+    _writeIndex(_index);
+    await pubGet();
+
+    final packages = _packages(_config());
+    expect(packages['myapp']!['rayaGenerated'], {
+      'rootUri': 'raya_generated/myapp/',
+      'files': ['src/app.g.ray'],
+    });
+    // Sorted, no duplicates.
+    expect(packages['foo']!['rayaGenerated'], {
+      'rootUri': 'raya_generated/foo/',
+      'files': ['a.g.ray', 'src/z.g.ray'],
+    });
+    expect(packages['bar']!['rayaGenerated'], {
+      'rootUri': 'raya_generated/bar/',
+      'files': ['bar.g.ray'],
+    });
+    // Packages the config doesn't have are not added.
+    expect(packages.keys, isNot(contains('ghost')));
+    expect(packages.keys, isNot(contains('empty')));
+    // The other fields are as pub always writes them.
+    expect(packages['foo']!['rootUri'], '../../foo');
+    expect(packages['foo']!['packageUri'], 'lib/');
+  });
+
+  _test('pub get keeps the field across gets and follows the index', () async {
+    await _createApp();
+    _writeIndex(_index);
+    await pubGet();
+    await pubGet();
+    expect(_packages(_config())['foo']!['rayaGenerated'], isNotNull);
+
+    // A later sources pass drops foo's generated files.
+    _writeIndex('{"version": 1, "packages": {"bar": ["bar.g.ray"]}}');
+    await pubGet();
+    final packages = _packages(_config());
+    expect(packages['foo']!.containsKey('rayaGenerated'), isFalse);
+    expect(packages['bar']!['rayaGenerated'], isNotNull);
+  });
+
+  _test('without an index the package config is unchanged', () async {
+    await _createApp();
+    await pubGet();
+    final before = _config();
+    expect(before, isNot(contains('rayaGenerated')));
+
+    _writeIndex(_index);
+    await pubGet();
+    expect(_config(), contains('rayaGenerated'));
+
+    File(_app('.raya_tool/raya_generated/index.json')).deleteSync();
+    await pubGet();
+    expect(_config(), before);
+
+    // An index that names only unknown packages changes nothing either.
+    _writeIndex('{"version": 1, "packages": {"ghost": ["g.g.ray"]}}');
+    await pubGet();
+    expect(_config(), before);
+  });
+
+  _test('a malformed index is ignored with a warning', () async {
+    await _createApp();
+    await pubGet();
+    final before = _config();
+    for (final bad in [
+      'not json',
+      '{"version": 2, "packages": {}}',
+      '{"version": 1, "packages": []}',
+      '{"version": 1, "packages": {"foo": [1]}}',
+    ]) {
+      _writeIndex(bad);
+      await pubGet(warning: contains('raya_generated/index.json'));
+      expect(_config(), before, reason: bad);
+    }
+  });
+
+  // pkg/raya_sources ships in the Raya SDK (sdk_packages.yaml) and depends
+  // on the hosted `hooks`: Raya's pub allows hosted dependencies of SDK
+  // packages (upstream refused them; sdk_test.ray has the same case).
+  _test('an SDK package with a hosted dependency resolves', () async {
+    final server = await servePackages();
+    server.serve('hooks', '2.0.0');
+    await d.dir('dart', [
+      d.dir('pkg', [
+        d.dir('raya_sources', [
+          d.libDir('raya_sources', 'raya_sources 0.1.0'),
+          d.libPubspec('raya_sources', '0.1.0', deps: {'hooks': '^2.0.0'}),
+        ]),
+      ]),
+      d.sdkPackagesConfig(
+        SdkPackageConfig('dart', {
+          'raya_sources': SdkPackage('raya_sources', 'pkg/raya_sources'),
+        }, 1),
+      ),
+    ]).create();
+    await d
+        .appDir(
+          dependencies: {
+            'raya_sources': {'sdk': 'dart'},
+          },
+        )
+        .create();
+    await pubGet(environment: {'DART_ROOT': p.join(d.sandbox, 'dart')});
+    final packages = _packages(_config());
+    expect(packages.keys, containsAll(['raya_sources', 'hooks']));
+  });
+}

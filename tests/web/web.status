@@ -6,7 +6,7 @@
 dart2js/*: SkipByDesign # tests specific to dart2js
 
 [ $compiler == dart2wasm ]
-(?!wasm)*: SkipByDesign
+(?!wasm|raya_value_|raya_struct_list_)*: SkipByDesign # Raya (SP-002/SP-005, #1099 VL2/VL5): raya_value_* and raya_struct_list_* run on dart2wasm too
 wasm/multi_module_stress_test: Slow, Pass # Large stress test by design
 
 [ $compiler != dart2wasm ]

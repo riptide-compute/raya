@@ -4,10 +4,16 @@
 //  - no vector loop when an array is a view (aliasing can't be proven);
 //  - one multiply-by-element per `v * c.shuffle(<broadcast>)`;
 //  - one SimdOp per @pragma('raya:simd') intrinsic call;
-//  - no allocation for a loop-carried Float32x8 (@pragma('raya:value') pair).
+//  - no allocation for a loop-carried Float32x8 (@pragma('raya:value') pair);
+//  - Raya (SP-022): Float32x4 arithmetic and no widening for an exact float
+//    add, the Float64x2 path for a multiply by an inexact constant, a sum
+//    vectorised only under @pragma('raya:reassociate'), a max reduction
+//    vectorised without a pragma, a float compare under
+//    @pragma('raya:simd-f32').
 // On other targets the graphs are upstream's, so only arm64 is checked.
 
 import 'raya:ffi';
+import 'raya:math' as math;
 import 'raya:typed_data';
 
 import 'package:expect/expect.ray';
@@ -83,6 +89,65 @@ double accumulate(Float32x4List l) {
   return acc.lo.x + acc.hi.w;
 }
 
+// Raya (SP-022).
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void addF32(Float32List a, Float32List b, Float32List c, int n) {
+  for (var i = 0; i < n; i++) {
+    c[i] = a[i] + b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void tenthF32(Float32List a, Float32List c, int n) {
+  for (var i = 0; i < n; i++) {
+    c[i] = a[i] * 0.1;
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+double sumPlain(Float32List a, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += a[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+@pragma('raya:reassociate')
+double sumReassociated(Float32List a, int n) {
+  var s = 0.0;
+  for (var i = 0; i < n; i++) {
+    s += a[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+double maxReduce(Float64List a, int n) {
+  var m = -double.infinity;
+  for (var i = 0; i < n; i++) {
+    m = math.max(m, a[i]);
+  }
+  return m;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+@pragma('raya:simd-f32')
+void bounceF32(Float32List py, Float32List vy, int n) {
+  for (var i = 0; i < n; i++) {
+    var y = py[i] * vy[i] + 1.0;
+    if (y < 0) y = -y;
+    py[i] = y;
+  }
+}
+
 bool get _arm64 => Abi.current() == Abi.macosArm64 || Abi.current() == Abi.iosArm64 ||
     Abi.current() == Abi.androidArm64 || Abi.current() == Abi.linuxArm64 || Abi.current() == Abi.fuchsiaArm64;
 
@@ -133,6 +198,48 @@ void matchIL$intrinsics(FlowGraph graph) =>
 
 void matchIL$accumulate(FlowGraph graph) => _expectOps(graph, {}, none: ['AllocateObject']);
 
+// Raya (SP-022).
+void matchIL$addF32(FlowGraph graph) => _expectOps(graph, {
+      'SimdOp:Float32x4Add': 1,
+    }, none: [
+      'SimdOp:Float32x4ToFloat64x2',
+      'SimdOp:RayaFloat32x4HighToFloat64x2',
+      'SimdOp:RayaFloat64x2PairToFloat32x4',
+      'SimdOp:Float64x2Add',
+    ]);
+
+void matchIL$tenthF32(FlowGraph graph) => _expectOps(graph, {
+      'SimdOp:Float32x4ToFloat64x2': 1,
+      'SimdOp:Float64x2Mul': 2,
+      'SimdOp:RayaFloat64x2PairToFloat32x4': 1,
+    }, none: [
+      'SimdOp:Float32x4Mul',
+    ]);
+
+void matchIL$sumPlain(FlowGraph graph) => _expectOps(graph, {}, none: ['SimdOp:Float64x2Add']);
+
+// Two accumulator updates and the lane combine.
+void matchIL$sumReassociated(FlowGraph graph) => _expectOps(graph, {
+      'SimdOp:Float64x2Add': 3,
+      'SimdOp:RayaFloat64x2Sum': 1,
+    });
+
+void matchIL$maxReduce(FlowGraph graph) => _expectOps(graph, {
+      'SimdOp:Float64x2Max': 3,
+      'MathMinMax': 2,
+    });
+
+void matchIL$bounceF32(FlowGraph graph) => _expectOps(graph, {
+      'SimdOp:Float32x4Mul': 1,
+      'SimdOp:Float32x4Add': 1,
+      'SimdOp:Float32x4LessThan': 1,
+      'SimdOp:Int32x4Select': 1,
+      'SimdOp:Float32x4Negate': 1,
+    }, none: [
+      'SimdOp:Float32x4ToFloat64x2',
+      'SimdOp:RayaFloat64x2Select',
+    ]);
+
 void main() {
   final a = Float32List.fromList([1, 2, 3, 4, 5, 6, 7]), b = Float32List.fromList([1, 1, 1, 1, 1, 1, 1]);
   final c = Float32List(7);
@@ -154,4 +261,16 @@ void main() {
     l[i] = Float32x4.splat(i.toDouble());
   }
   Expect.equals(0.0 + 2.0 + 1.0 + 3.0, accumulate(l));
+  // Raya (SP-022).
+  final f = Float32List.fromList([1, 2, 3, 4, 5, 6, 7]), g = Float32List(7);
+  addF32(f, b, g, 7);
+  Expect.listEquals([2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0], g);
+  tenthF32(f, g, 7);
+  Expect.equals(Float32List.fromList([7.0 * 0.1])[0], g[6]);
+  Expect.equals(28.0, sumPlain(f, 7));
+  Expect.equals(28.0, sumReassociated(f, 7));
+  Expect.equals(9.0, maxReduce(Float64List.fromList([1, 9, -3, 4, 8, 2, 0, 5, 7]), 9));
+  final py2 = Float32List.fromList([1, -2, 3, -4, 0.5]), vy2 = Float32List.fromList([1, 1, -1, 1, 2]);
+  bounceF32(py2, vy2, 5);
+  Expect.listEquals([2.0, 1.0, 2.0, 3.0, 2.0], py2);
 }

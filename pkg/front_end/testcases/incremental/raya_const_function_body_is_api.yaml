@@ -1,0 +1,49 @@
+# Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+# A const function's body is part of its library's API (D7): editing it is an
+# outline change, so libraries whose constants call it are recompiled, while
+# editing the block body of an ordinary function stays a bodies-only change
+# (an expression body is always in the outline). Card C2 adds the check that
+# the dependent constant's value changes.
+
+type: newworld
+worlds:
+  - entry: main.ray
+    experiments: raya-const-functions
+    sources:
+      main.ray: |
+        import "a.ray";
+        main() {
+          print(answer());
+          print(plain());
+        }
+      a.ray: |
+        const int answer() { return 41; }
+        int plain() { return 1; }
+    expectedLibraryCount: 2
+
+  - entry: main.ray
+    experiments: raya-const-functions
+    worldType: updated
+    expectInitializeFromDill: false
+    invalidate:
+      - a.ray
+    sources:
+      a.ray: |
+        const int answer() { return 42; }
+        int plain() { return 1; }
+    expectedLibraryCount: 2
+    advancedInvalidation: outlineChange
+
+  - entry: main.ray
+    experiments: raya-const-functions
+    worldType: updated
+    expectInitializeFromDill: false
+    invalidate:
+      - a.ray
+    sources:
+      a.ray: |
+        const int answer() { return 42; }
+        int plain() { return 2; }
+    expectedLibraryCount: 2
+    advancedInvalidation: bodiesOnly

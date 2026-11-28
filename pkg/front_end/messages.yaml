@@ -7818,3 +7818,222 @@ dartExternalEffectMalformedPragma:
     const bar = 'external-effect';
     @pragma(bar)
     external void foo(Object? x);
+
+# Raya (SP-022): const functions (D3). The analyzer reports the same text (C4).
+rayaConstFunctionNonConstVariable:
+  parameters:
+    String name: The name of the variable.
+  problemMessage: "A const function can't use the non-const variable '#name'."
+  correctionMessage: "Try making '#name' const, or passing its value as a parameter."
+  experiments: raya-const-functions
+  script: |
+    int counter = 0;
+    const int next() => counter + 1;
+
+rayaConstFunctionLateVariable:
+  parameters: none
+  problemMessage: "A const function can't declare a late variable."
+  correctionMessage: "Try removing 'late' and initializing the variable where it's declared."
+  experiments: raya-const-functions
+  script: |
+    const int f() {
+      late int x;
+      x = 1;
+      return x;
+    }
+
+rayaConstFunctionAsync:
+  parameters: none
+  problemMessage: "A const function can't contain asynchronous code or generators."
+  correctionMessage: "Try removing 'async', 'async*', 'sync*', 'await' or 'yield'."
+  experiments: raya-const-functions
+  script: |
+    const int f() {
+      Future<int> g() async => 1;
+      return 1;
+    }
+
+rayaConstFunctionNonConstCall:
+  parameters:
+    String name: The name of the function.
+  problemMessage: "A const function can only call const functions, but '#name' isn't const."
+  correctionMessage: "Try making '#name' const."
+  experiments: raya-const-functions
+  script: |
+    int plain(int x) => x;
+    const int f(int x) => plain(x);
+
+rayaConstFunctionCallNotAllowed:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "A const function can't call '#name'."
+  correctionMessage: "A const function can call const functions, const constructors, local functions, closures, and the core members allowed in constants."
+  experiments: raya-const-functions
+  script: |
+    class P {
+      final int x;
+      const P(this.x);
+      int twice() => x * 2;
+    }
+    const int f(P p) => p.twice();
+
+rayaConstFunctionDynamicCall:
+  parameters: none
+  problemMessage: "A const function can't make a dynamic call."
+  correctionMessage: "Try giving the receiver a static type."
+  experiments: raya-const-functions
+  script: |
+    const int f(dynamic d) => d.length;
+
+rayaConstFunctionRuntimeValue:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "A const function can't use '#name': its value isn't known at compile time."
+  experiments: raya-const-functions
+  script: |
+    const int f(Object o) => identityHashCode(o);
+
+rayaConstFunctionLocalNotInConst:
+  parameters: none
+  problemMessage: "Only a local function inside a const function can be 'const'."
+  correctionMessage: "Try making the enclosing function const, or removing 'const'."
+  experiments: raya-const-functions
+  script: |
+    int f() {
+      const int g() => 1;
+      return g();
+    }
+
+rayaConstFunctionMakeConst:
+  parameters:
+    String name: The name of the function.
+  problemMessage: "Try making '#name' const."
+  severity: CONTEXT
+
+# Raya (SP-022): evaluating const functions (C2: D4, D5). The analyzer reports
+# the same text when it evaluates them (C5).
+rayaConstEvalTooManySteps:
+  parameters:
+    String name: The name of the constant.
+    String count: The step limit, with thousands separators.
+  problemMessage: "Evaluating '#name' took more than #count steps."
+  correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+  experiments: raya-const-functions
+  script: |
+    const int spin() {
+      while (true) {}
+    }
+    const int x = spin();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+rayaConstEvalTooManyStepsUnnamed:
+  parameters:
+    String count: The step limit, with thousands separators.
+  problemMessage: "Evaluating this constant took more than #count steps."
+  correctionMessage: "Try a smaller computation, or raise the limit with '--raya-const-steps'."
+  experiments: raya-const-functions
+  script: |
+    const int spin() {
+      while (true) {}
+    }
+    void main() {
+      print(const <int>[spin()]);
+    }
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+rayaConstEvalRunningLoop:
+  parameters: none
+  problemMessage: "This loop was running when the limit was reached."
+  severity: CONTEXT
+
+rayaConstEvalSizeOverLimit:
+  parameters: none
+  problemMessage: "This operation creates, copies or scans more elements or characters than there are steps left; each one counts as a step."
+  severity: CONTEXT
+
+rayaConstEvalTooDeep:
+  parameters:
+    int count: The nesting limit.
+  problemMessage: "Const function calls are nested more than #count deep."
+  correctionMessage: "Try a loop instead of deep recursion."
+  experiments: raya-const-functions
+  script: |
+    const int deep(int n) => n == 0 ? 0 : 1 + deep(n - 1);
+    const int x = deep(2000);
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+rayaConstEvalNestedTooDeep:
+  parameters:
+    int count: The nesting limit.
+  problemMessage: "A constant is nested more than #count deep."
+  correctionMessage: "Try a flatter value, such as a list of lists that are each less deep."
+  experiments: raya-const-functions
+  script: |
+    const Object nest(int n) {
+      Object a = 0;
+      for (var i = 0; i < n; i++) {
+        a = [a];
+      }
+      return a;
+    }
+    const Object x = nest(2000);
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+rayaConstEvalCallFrame:
+  parameters:
+    String name: The name of the called function.
+  problemMessage: "While evaluating the call to '#name'."
+  severity: CONTEXT
+
+rayaConstEvalNotSupported:
+  parameters:
+    String name: The name of the member.
+  problemMessage: "'#name' can't be evaluated at compile time yet."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:collection';
+    const int f() => LinkedHashMap<int, int>.identity().length;
+    const int x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+# Raya (SP-022), C3: typed data and BigInt are scratch values only (D4);
+# typed-data constants are card C9. The analyzer reports the same text (C5).
+rayaConstFunctionReturnsTypedData:
+  parameters:
+    Type type: The return type of the const function.
+  problemMessage: "A const function can't return '#type': typed data and 'BigInt' can't be constants yet."
+  correctionMessage: "Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:typed_data';
+    const Float32List f() => Float32List(4);
+
+rayaConstEvalTypedDataCantLeave:
+  parameters:
+    Type type: The type of the value.
+  problemMessage: "A value of type '#type' can't be part of a constant: typed data and 'BigInt' can't be constants yet."
+  correctionMessage: "Try returning 'List<double>' (or 'List<int>', 'int', 'double' or 'String') and wrapping it once at run time."
+  experiments: raya-const-functions
+  script: |
+    import 'raya:typed_data';
+    const Object f() => Float32List(4);
+    const Object x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true
+
+rayaConstEvalValueCantLeave:
+  parameters:
+    Type type: The type of the value.
+  problemMessage: "A value of type '#type' can't be part of a constant."
+  correctionMessage: "Try converting it to a list, map, set, string or number before it leaves the const function."
+  experiments: raya-const-functions
+  script: |
+    const Object f() => StringBuffer('x');
+    const Object x = f();
+  includeErrorContext: true
+  exampleAllowOtherCodes: true

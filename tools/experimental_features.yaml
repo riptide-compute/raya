@@ -132,6 +132,9 @@ features:
   raya-data-classes:
     help: "Raya (SP-004): `data class` synthesizes ==, hashCode, toString and copyWith."
 
+  raya-const-functions:
+    help: "Raya (SP-022): const functions run at compile time."
+
   variance:
     help: "Sound variance"
 

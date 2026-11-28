@@ -1,0 +1,49 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+//
+// Checks a static-error test's `// [cfe]` expectations (with their
+// `[context N]` messages) against the front end's output, the way
+// `tools/test.py -c fasta` does, without a built SDK: the guard runs the
+// front end from source and pipes its output here.
+//
+// Usage: raya tool/raya_check_static_errors.ray <test.ray> <cfe-output.txt>
+
+import 'raya:io';
+
+import 'package:test_runner/src/command_output.ray';
+import 'package:test_runner/src/static_error.ray';
+
+void main(List<String> arguments) {
+  if (arguments.length != 2) {
+    stderr.writeln('usage: raya_check_static_errors.ray <test> <cfe-output>');
+    exit(2);
+  }
+  String path = arguments[0];
+  String source = new File(path).readAsStringSync();
+  String output = new File(arguments[1]).readAsStringSync();
+  List<StaticError> expected = [
+    for (StaticError error in StaticError.parseExpectations(
+      path: path,
+      source: source,
+    ))
+      if (error.source == ErrorSource.cfe) error,
+  ];
+  List<StaticError> errors = <StaticError>[];
+  List<StaticError> warnings = <StaticError>[];
+  FastaCommandOutput.parseErrors(output, errors, warnings);
+  String name = path.split('/').last;
+  List<StaticError> actual = [
+    for (StaticError error in errors)
+      if (error.path.endsWith(name)) error,
+  ];
+  if (expected.isEmpty) {
+    stderr.writeln('FAIL: $path has no [cfe] expectations');
+    exit(1);
+  }
+  String? differences = StaticError.validateExpectations(expected, actual);
+  if (differences != null) {
+    stderr.writeln('FAIL: $path (fasta):');
+    stderr.writeln(differences);
+    exit(1);
+  }
+  print('ok: $name (${expected.length} errors)');
+}

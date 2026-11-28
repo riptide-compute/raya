@@ -1,0 +1,10 @@
+// The int64 storage of `StructList` (raya_struct_list_lib.ray) where ints are
+// 64-bit: the VM (JIT and AOT) and dart2wasm. dart2js and DDC import
+// raya_struct_list_i64_js.ray instead (Raya #1099 VL6). Raya's SDK tests and
+// riptide_struct carry identical copies of this file.
+
+import 'raya:typed_data';
+
+/// An `Int64List`: the generated accessors read and write int64 fields as one
+/// element each.
+typedef RayaI64List = Int64List;

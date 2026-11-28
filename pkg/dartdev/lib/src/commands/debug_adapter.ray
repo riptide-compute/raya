@@ -83,7 +83,7 @@ class DebugAdapterCommand extends DartdevCommand {
       // case of a user running this command to explain it's for tools).
       onError: (e) => stderr.writeln(
         'Input could not be parsed as a Debug Adapter Protocol message.\n'
-        'The "dart debug_adapter" command is intended for use by tooling that '
+        'The "raya debug_adapter" command is intended for use by tooling that '
         'communicates using the Debug Adapter Protocol.\n\n'
         '$e',
       ),

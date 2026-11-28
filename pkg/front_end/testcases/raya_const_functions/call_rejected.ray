@@ -1,0 +1,19 @@
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+
+// A constant expression may call a const function (C2 evaluates it: `a` is
+// 9). A call to a non-const function is still rejected, with the hint "Try
+// making 'f' const." at the function.
+
+const int square(int x) => x * x;
+
+int plain(int x) => x;
+
+class C {
+  static int plainStatic() => 1;
+}
+
+const int a = square(3);
+const int b = plain(3);
+const int c = C.plainStatic();
+
+void main() {}

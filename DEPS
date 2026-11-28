@@ -126,7 +126,14 @@ vars = {
   # well so that the format presubmit check uses the same style as the repo.
   #
   # See: https://github.com/dart-lang/dart_style/wiki/Release-process
-  "dart_style_rev": "39edc2d946a5d7bd1caf6f1695f366b00f7b873c", # rolled manually
+  #
+  # Raya: dart_style is vendored in this tree (third_party/pkg/dart_style, see
+  # third_party/pkg/VENDORED.md) and is Raya's private fork of the formatter:
+  # it carries Raya patches (SP-022 const functions, RAYA_PATCHES.md). This
+  # revision is only the upstream commit the fork started from; the formatter
+  # Raya and Evelyn ship is pinned by Raya's own revision (Evelyn's
+  # raya_revision). Nothing is fetched for it.
+  "dart_style_rev": "39edc2d946a5d7bd1caf6f1695f366b00f7b873c", # upstream base of the vendored fork
 
   ### /third_party/pkg dependencies
   # 'tools/rev_sdk_deps.ray' will rev pkg dependencies to their latest; put an
