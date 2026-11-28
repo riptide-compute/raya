@@ -112,6 +112,9 @@ So a conditional import is written `if (raya.library.io) 'io_impl.ray'`.
 ### The tool is `raya`
 
 Every `dart` command is a `raya` command: `raya run`, `raya pub get`, `raya compile exe`, and so on.
+Package commands also have short names: `raya add` (= `raya pub add`), `raya get` (= `raya pub get`) and
+`raya pkg …` (= `raya pub …`). The `pub` spellings keep working; the short names are newer than the 0.0.1
+SDK. See [Packages](tools/packages.md).
 `raya --version` prints the Raya SDK version; `raya info` shows the Dart version it is based on.
 
 ### Raya experiments
@@ -133,16 +136,17 @@ Upstream Dart allows `--experimental-shared-data` (shared statics with `@pragma(
 | `import 'dart:math';` | `import 'raya:math';` | `dart:` imports are an error. |
 | `import 'package:x/x.dart';` | `import 'package:x/x.ray';` | |
 | `dart.library.io` (conditional imports, `bool.fromEnvironment`) | `raya.library.io` | Also `dart.vm.*`, `dart.tool.*`, `dart.developer.*`, `dart.isVM`. |
-| `dart run`, `dart test`, `dart compile exe`, `dart pub add` … | `raya run`, `raya test`, `raya compile exe`, `raya pub add` … | Same options. |
+| `dart run`, `dart test`, `dart compile exe` … | `raya run`, `raya test`, `raya compile exe` … | Same options. |
+| `dart pub add`, `dart pub get`, `dart pub upgrade` | `raya add`, `raya get`, `raya pkg upgrade` | `raya pub add` and the other `pub` spellings work too. |
 | `dart --version` | `raya --version` | Prints `Raya SDK version: …`. |
 | `~/.pub-cache` | `~/.raya/pub-cache` | Packages there are already rewritten for Raya. |
 | `.dart_tool/package_config.json` | `.raya_tool/package_config.json` | In `main`; Raya reads an existing `.dart_tool/` too. The 0.0.1 SDK build still writes `.dart_tool/`. |
 | Packages from pub.dev, used as published | Rewritten to Raya names on download | See [below](#packages-from-pubdev). |
 | `freezed` / `equatable` for `==`, `hashCode`, `copyWith` | `data class` | Experiment `raya-data-classes`. [Data classes](language/data-classes.md). |
-| `json_serializable` + `build_runner` | `toJson` / `fromJson` on data classes | Coming next (branch `raya/sp-016-json`). |
+| `json_serializable` + `build_runner` | `toJson` / `fromJson` on data classes | Generated with the data class. [Data classes](language/data-classes.md#json). |
 | A small immutable class that allocates on every operation | `@pragma('raya:value')` value class | No identity; kept in registers in AOT code. [Value classes](language/value-classes.md). |
 | `--experimental-shared-data`: dev and main channels only | Works on every Raya build | [Shared data](language/shared-data.md). |
-| `const-functions` experiment (unfinished upstream) | `raya-const-functions` | Coming next, on a branch. [Const functions](language/const-functions.md). |
+| `const-functions` experiment (unfinished upstream) | `raya-const-functions` | In `main`, not in the 0.0.1 SDK. [Const functions](language/const-functions.md). |
 
 ## Packages from pub.dev
 
@@ -155,11 +159,12 @@ into the cache:
 - the environment names `dart.library.*`, `dart.vm.*`, `dart.tool.*`, `dart.developer.*` and `dart.isVM`
   become `raya.*`.
 
-After `raya pub add collection`, the package's `lib/` folder in
+After `raya add collection` (`raya pub add collection` on 0.0.1), the package's `lib/` folder in
 `~/.raya/pub-cache/hosted/pub.dev/collection-1.19.1/` holds `algorithms.ray`, `collection.ray`,
 `equality.ray`, `iterable_zip.ray`, `priority_queue.ray`, `wrappers.ray` and `src/`, and its sources import
 `raya:collection`, `raya:typed_data` and `raya:math`. You never edit these files;
-`raya pub get` produces them.
+`raya get` produces them. Git and path dependencies are not converted; [Packages](tools/packages.md)
+explains why and what to do.
 
 ## Raya experiments
 
@@ -182,8 +187,10 @@ analyzer:
 
 | Experiment | What it adds | Status |
 |---|---|---|
-| `raya-data-classes` | `data class`: `==`, `hashCode`, `toString`, `copyWith` from the primary constructor | In `main` |
-| `raya-const-functions` | Functions marked `const` that run at compile time | Coming next (branches `raya/const-fn-*`) |
+| `raya-data-classes` | `data class`: `==`, `hashCode`, `toString`, `copyWith`, `toJson`, `fromJson` from the primary constructor | In `main` and the 0.0.1 SDK |
+| `raya-const-functions` | Functions marked `const` that run at compile time | In `main`; not in the 0.0.1 SDK |
+
+[Experiments and VM flags](tools/experiments.md) lists every experiment and VM flag.
 
 Some Raya features need no experiment, because they don't change what a program means:
 

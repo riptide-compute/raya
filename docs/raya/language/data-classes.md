@@ -14,6 +14,7 @@ constructor, and Raya writes `==`, `hashCode`, `toString` and `copyWith` for you
 - [Const data classes](#const-data-classes)
 - [Generic data classes](#generic-data-classes)
 - [Writing your own members](#writing-your-own-members)
+- [JSON](#json)
 - [Rules and errors](#rules-and-errors)
 - [Set up a project](#set-up-a-project)
 - [Known gaps](#known-gaps)
@@ -223,6 +224,82 @@ true
 
 `==`, `hashCode` and `copyWith` are still generated.
 
+## JSON
+
+Every non-generic data class also gets `Map<String, Object?> toJson()` and
+`factory Name.fromJson(Map<String, Object?> json)`, written from the primary constructor's parameter
+types. That replaces `json_serializable`, `build_runner` and the generated `.g.dart` file:
+
+<!-- run: raya run --enable-experiment=raya-data-classes -->
+```raya
+import 'raya:convert';
+
+enum Size { small, large }
+
+data class Item(final String name, final double price, final Size size, final DateTime at, final List<int> tags);
+
+void main() {
+  final i = Item('tea', 2, Size.large, DateTime.utc(2026, 11, 28), [1, 2]);
+  final j = jsonEncode(i.toJson());
+  print(j);
+  final back = Item.fromJson(jsonDecode(j) as Map<String, Object?>);
+  print(back);
+  print(back == i);
+}
+```
+
+```text
+{"name":"tea","price":2.0,"size":"large","at":"2026-11-28T00:00:00.000Z","tags":[1,2]}
+Item(name: tea, price: 2.0, size: Size.large, at: 2026-11-28 00:00:00.000Z, tags: [1, 2])
+true
+```
+
+What the generated code does with each type:
+
+| Field type | In JSON |
+|---|---|
+| `int`, `num`, `bool`, `String`, `Object` | As is |
+| `double` | As is; `fromJson` also accepts a JSON integer |
+| `DateTime` | An ISO 8601 string |
+| An enum | Its `name` |
+| `List`, `Set`, `Iterable`, `Map<String, T>` of these | Converted element by element |
+| Another data class, or any class with `toJson()` and a one-argument `fromJson` | Its own `toJson()` / `fromJson` |
+| `T?` | `null` stays `null` |
+
+Keys are the field names. Two pragmas change them: `@pragma('raya:json-keys', 'snake_case')` on the class
+for every field, and `@pragma('raya:json-key', 'name')` on one parameter. A named parameter with a default
+keeps its default when the key is missing, and bad input is a `FormatException` that names the key:
+
+<!-- run: raya run --enable-experiment=raya-data-classes -->
+```raya
+@pragma('raya:json-keys', 'snake_case')
+data class Account(
+  final String displayName,
+  @pragma('raya:json-key', 'id') final int accountNumber, {
+  final bool active = true,
+});
+
+void main() {
+  print(Account('Ada', 7).toJson());
+  print(Account.fromJson({'display_name': 'Ada', 'id': 7}));
+  try {
+    Account.fromJson({'display_name': 1, 'id': 7});
+  } on FormatException catch (e) {
+    print(e.message);
+  }
+}
+```
+
+```text
+{display_name: Ada, id: 7, active: true}
+Account(displayName: Ada, accountNumber: 7, active: true)
+Account.fromJson: 'display_name' should be String, got int
+```
+
+An enum with a value named `unknown` decodes names it doesn't know to that value, so a server can add enum
+values without breaking older clients. If you declare `toJson` or `fromJson` yourself, yours is used and
+that one isn't generated.
+
 ## Rules and errors
 
 Every parameter of the primary constructor must be a `final` field. A data class is a value holder, so a
@@ -279,8 +356,8 @@ package depends on it, so you can publish data classes in a library.
   `type 'String' is not a subtype of type 'int' in type cast`.
 - **The formatter doesn't know data classes yet.** `raya format` refuses a file that contains one (with or
   without the experiment flag). Formatter support is phase 2 of the patch.
-- **JSON** (`toJson` and `fromJson` generated from the primary constructor, with no `build_runner`) is
-  coming next, on branch `raya/sp-016-json`. It is not in `main` yet.
+- **JSON is not generated for generic data classes** (`data class Box<T>(...)`). Write `toJson` and
+  `fromJson` yourself for those.
 
 ## Data class or value class?
 

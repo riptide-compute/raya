@@ -14,7 +14,8 @@ output are shortened to `./`.
 - [At a glance](#at-a-glance)
 - [Global options](#global-options)
 - [Getting help](#getting-help)
-- **Project:** [create](#raya-create) · [run](#raya-run) · [test](#raya-test) · [pub](#raya-pub) ·
+- **Project:** [create](#raya-create) · [run](#raya-run) · [test](#raya-test) ·
+  [add, get, pkg](#raya-add-raya-get-raya-pkg) · [pub](#raya-pub) ·
   [compile](#raya-compile) · [build](#raya-build)
 - **Source code:** [analyze](#raya-analyze) · [fix](#raya-fix) · [format](#raya-format)
 - **Global tools:** [install](#raya-install) · [installed](#raya-installed) · [uninstall](#raya-uninstall)
@@ -30,7 +31,10 @@ output are shortened to `./`.
 | Project | [`raya create`](#raya-create) | Create a new project from a template |
 | | [`raya run`](#raya-run) | Run a `.ray` file, a package executable or a snapshot (JIT) |
 | | [`raya test`](#raya-test) | Run the project's tests (`package:test`) |
-| | [`raya pub`](#raya-pub) | Work with packages: get, add, upgrade, publish… |
+| | [`raya add`](#raya-add-raya-get-raya-pkg) | Add packages to `pubspec.yaml` and download them (= `raya pub add`) |
+| | [`raya get`](#raya-add-raya-get-raya-pkg) | Download the packages `pubspec.yaml` asks for (= `raya pub get`) |
+| | [`raya pkg`](#raya-add-raya-get-raya-pkg) | Every other package command: upgrade, remove, outdated, publish… (= `raya pub`) |
+| | [`raya pub`](#raya-pub) | The same package commands under their Dart names |
 | | [`raya compile`](#raya-compile) | Compile to a native executable, AOT/JIT snapshot, kernel, JavaScript, Wasm or a C shared library |
 | | [`raya build`](#raya-build) | Build a CLI app bundle (executable plus native libraries) |
 | Source code | [`raya analyze`](#raya-analyze) | Static analysis: errors, warnings, lints |
@@ -131,7 +135,7 @@ Created project hello in hello! In order to get started, run the following comma
 - The directory name becomes the package name. Use lowercase letters, digits and underscores
   (`my_app`, not `my-app`). `raya create -t server-shelf t_server-shelf` creates a package called
   `t_server_shelf`.
-- `pub get` needs the network the first time. Pass `--no-pub` and run `raya pub get` later if you are
+- `pub get` needs the network the first time. Pass `--no-pub` and run `raya get` (`raya pub get` on 0.0.1) later if you are
   offline.
 - The `server-shelf` template's `Dockerfile` starts `FROM raya:stable`. No such public image exists yet;
   change the base image before you build it.
@@ -162,6 +166,8 @@ With no file in a project directory, `raya run` runs `bin/<package name>.ray`.
 certificates and so on).
 
 <!-- run: raya run -->
+<!-- file: hello.ray -->
+<!-- args: world -->
 ```raya
 void main(List<String> args) {
   print('Hello, ${args.isEmpty ? 'Raya' : args.first}!');
@@ -229,9 +235,35 @@ raya test
 - Test files must end in `_test.ray` to be found when you pass a directory.
 - A test that uses a language experiment needs the same flag: `raya test --enable-experiment=raya-data-classes`.
 
+### `raya add`, `raya get`, `raya pkg`
+
+Short names for the package manager's commands. They take the same options and return the same exit
+codes as the `raya pub` commands they stand for:
+
+| Command | Same as |
+|---|---|
+| `raya add <package>…` | `raya pub add <package>…` |
+| `raya get` | `raya pub get` |
+| `raya pkg <subcommand>` | `raya pub <subcommand>` (any subcommand in the tables below) |
+
+```sh
+raya add characters            # add a dependency
+raya add dev:test              # add a dev dependency
+raya get --enforce-lockfile    # CI: fail instead of changing pubspec.lock
+raya pkg upgrade               # newest allowed versions
+raya pkg outdated              # what could be upgraded
+```
+
+> **SDK note:** these short names are newer than the 0.0.1 SDK, which answers
+> `Could not find a command named "add".` On 0.0.1, use `raya pub add`, `raya pub get` and so on.
+
+[Packages](packages.md) explains the workflow.
+
 ### `raya pub`
 
-The package manager. [packages.md](packages.md) explains the workflow; this is the command reference.
+The package manager under its Dart name. `raya pub` stays exactly as in Dart, so `dart pub …` and
+`flutter pub …` instructions work as `raya pub …`. [Packages](packages.md) explains the workflow; this is
+the command reference.
 
 ```text
 raya pub [-C <dir>] [-v] <subcommand> [arguments]
@@ -285,8 +317,10 @@ Changed 1 dependency!
 
 **Pitfalls**
 
-- `raya pub publish` uploads to the default registry (see [packages.md](packages.md#where-packages-come-from))
-  unless `publish_to:` says otherwise. Add `publish_to: none` to private projects.
+- `raya pub publish` uploads to pub.dev (see [packages.md](packages.md#publishing)) unless `publish_to:`
+  says otherwise. Raya has no registry of its own yet, so add `publish_to: none` to every Raya package.
+- Git and path dependencies are used as they are; only pub.dev downloads are converted to Raya names
+  ([packages.md](packages.md#packages-written-for-dart)).
 - In `raya pub add`, quote descriptors: `raya pub add "foo@{path: ../foo}"`. Without quotes the shell
   splits them.
 - `--enforce-lockfile` is the option for CI: it fails instead of changing `pubspec.lock`.
@@ -640,4 +674,5 @@ raya compile exe --extra-gen-snapshot-options=--parallel-aot-workers=1 bin/hello
 | `jit-snapshot` file lands in `bin/` | Options after the entry point are training arguments | Put `-o` before the entry point |
 | `Channel "stable" requires valid revision.` | Cross-compiling with `--target-os` | Build on the target platform |
 | `The pubspec.yaml contained no executables section.` | `raya install` on a package without `executables:` | Add the section |
+| `Could not find a command named "add".` | `raya add` / `raya get` on the 0.0.1 SDK | `raya pub add` / `raya pub get` |
 | Your program sees `--enable-asserts` in `args` | Option placed after the file | Put `raya run` options before the file |

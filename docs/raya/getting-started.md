@@ -137,12 +137,16 @@ Other templates: `raya create -t <template>` with `cli` (argument parsing), `pac
 
 ## Add a package
 
-Packages come from the [pub.dev](https://pub.dev) registry. `raya pub add` adds one to `pubspec.yaml` and
+Packages come from the [pub.dev](https://pub.dev) registry. `raya add` adds one to `pubspec.yaml` and
 downloads it:
 
 ```sh
-raya pub add collection
+raya add collection
 ```
+
+`raya add` is short for `raya pub add`, and `raya get` for `raya pub get`; the `pub` spellings keep
+working, so Dart and Flutter tutorials apply as written. The short names are newer than the 0.0.1 SDK: on
+0.0.1, type `raya pub add collection`. The output below is from 0.0.1.
 
 ```text
 Resolving dependencies...
@@ -153,7 +157,7 @@ Changed 1 dependency!
 
 Packages on pub.dev are written for Dart. Raya rewrites each one as it downloads it (`dart:` imports become
 `raya:`, `.dart` files become `.ray`), so you import them with `.ray` paths like any other Raya code.
-[Coming from Dart](coming-from-dart.md#packages-from-pubdev) explains the rewrite.
+[Packages](tools/packages.md) explains the rewrite, git and path dependencies, and lockfiles.
 
 Use it in `bin/hello_raya.ray`:
 
@@ -236,5 +240,9 @@ classes and records turned into registers, native SIMD instructions, numeric loo
 - [Coming from Dart](coming-from-dart.md): what is the same, what is different, and a table of every name
   that changed.
 - [Language tour](language/index.md): what Raya adds to the language, one short example each.
+- [Packages](tools/packages.md): `raya add`, `raya get`, `pubspec.yaml` and lockfiles.
+- [Making Raya code fast](performance/index.md): where the time goes and what to use.
+- [The `raya` command](tools/cli.md): every subcommand.
+- [FAQ](faq.md) and the [documentation home](README.md).
 - [RAYA_PATCHES.md](../../RAYA_PATCHES.md): every change Raya makes on top of Dart, with the test that
   guards it and whether it is in `main` yet.
