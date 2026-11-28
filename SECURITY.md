@@ -4,5 +4,4 @@ Please report security problems privately to **samario@riptidecompute.com (subje
 affected, how to reproduce it, and the Raya version (`raya --version`). We'll reply within three working days and keep
 you updated until it's fixed.
 
-If the problem is also in upstream Dart, we'll coordinate with the Dart team. Dart's policy is kept as
-[SECURITY.dart-sdk.md](SECURITY.dart-sdk.md).
+If the problem also affects other projects, we'll coordinate the fix with them.

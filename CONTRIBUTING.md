@@ -28,6 +28,3 @@ Raya code follows the formatter: `raya format .`. C++ in `runtime/` follows the 
 ## Licence
 
 By contributing, you agree your contribution is licensed under the repository's [LICENSE](LICENSE) (BSD 3-clause).
-
-Dart's original contributing guide is kept as [CONTRIBUTING.dart-sdk.md](CONTRIBUTING.dart-sdk.md); issues that are in
-upstream Dart and not in Raya belong at https://github.com/dart-lang/sdk.
