@@ -131,3 +131,4 @@ runtime/tools/heapsnapshot/.dart_tool
 gemini.md
 /tools/riptide_steps/.bin/
 /tools/riptide_steps/.dart_tool/
+/.claude/
