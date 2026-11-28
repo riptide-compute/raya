@@ -1,0 +1,18 @@
+// Shared helpers for the Raya versions: kernel time in nanoseconds and FNV-1a 64.
+int elapsedNs(Stopwatch s) {
+  final f = Stopwatch().frequency;
+  return f == 1000000000 ? s.elapsedTicks : s.elapsedTicks * (1000000000 ~/ f);
+}
+
+const fnvOffset = -3750763034362895579; // 14695981039346656037 as a signed 64-bit int
+const fnvPrime = 1099511628211;
+
+int fnvBytes(int h, List<int> bytes) {
+  for (final b in bytes) {
+    h = (h ^ (b & 0xff)) * fnvPrime;
+  }
+  return h;
+}
+
+/// Unsigned decimal of a 64-bit value, matching C's %llu.
+String u64(int v) => v >= 0 ? '$v' : BigInt.from(v).toUnsigned(64).toString();

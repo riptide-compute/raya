@@ -1,0 +1,63 @@
+// Element-by-element check of the matrix results (BENCH_DUMP), n = 1024:
+//  int8: Raya kernel vs C loops, every int32 must be equal.
+//  f32 / f64: max |difference| between Raya kernel, C + Accelerate and C loops, each vs a float64/exact reference
+//  computed here for 4,096 sampled elements from the same rounded inputs.
+import 'raya:io';
+import 'raya:typed_data';
+
+int va(int i) => (i * 7919) % 255 - 127;
+int vb(int i) => (i * 104729 + 13) % 255 - 127;
+
+Future<Uint8List> dump(String exe, List<String> args) async {
+  final path = '${Directory.systemTemp.path}/bench-dump-${args.join('-')}.bin';
+  final r = await Process.run(exe, args, environment: {'BENCH_DUMP': path});
+  if (r.exitCode != 0) throw '$exe ${args.join(' ')} failed';
+  final bytes = File(path).readAsBytesSync();
+  File(path).deleteSync();
+  return bytes;
+}
+
+Future<void> main() async {
+  const n = 1024;
+  final k = await dump('bin/matmul_raya', ['i8', '$n', 'kernel']);
+  final c = await dump('bin/matmul_c', ['i8', '$n', 'loops']);
+  final ki = k.buffer.asInt32List(), ci = c.buffer.asInt32List();
+  var diff = 0;
+  for (var i = 0; i < ki.length; i++) if (ki[i] != ci[i]) diff++;
+  stdout.writeln('int8 1024: Raya kernel vs C loops: $diff of ${ki.length} int32 results differ');
+  for (final mode in ['f32', 'f64']) {
+    final outs = {
+      'Raya kernel': await dump('bin/matmul_raya', [mode, '$n', 'kernel']),
+      'C + Accelerate': await dump('bin/matmul_c', [mode, '$n', 'accelerate']),
+      'C loops': await dump('bin/matmul_c', [mode, '$n', 'loops']),
+    };
+    List<double> asD(Uint8List b) => mode == 'f32' ? b.buffer.asFloat32List() : b.buffer.asFloat64List();
+    double inA(int i) => mode == 'f32' ? (Float32List(1)..[0] = va(i) / 127.0)[0] : va(i) / 127.0;
+    double inB(int i) => mode == 'f32' ? (Float32List(1)..[0] = vb(i) / 127.0)[0] : vb(i) / 127.0;
+    final names = outs.keys.toList();
+    for (var x = 0; x < names.length; x++) {
+      for (var y = x + 1; y < names.length; y++) {
+        final p = asD(outs[names[x]]!), q = asD(outs[names[y]]!);
+        var m = 0.0, same = 0;
+        for (var i = 0; i < p.length; i++) {
+          final d = (p[i] - q[i]).abs();
+          if (d > m) m = d;
+          if (p[i] == q[i]) same++;
+        }
+        stdout.writeln('$mode 1024: ${names[x]} vs ${names[y]}: max |diff| ${m.toStringAsExponential(2)}, identical ${(100 * same / p.length).toStringAsFixed(1)}%');
+      }
+    }
+    // float64 reference (exact for these inputs up to f64 rounding) on a sample.
+    final err = {for (final name in names) name: 0.0};
+    for (var s = 0; s < 4096; s++) {
+      final idx = (s * 2654435761) % (n * n), i = idx ~/ n, j = idx % n;
+      var ref = 0.0;
+      for (var q = 0; q < n; q++) ref += inA(i * n + q) * inB(q * n + j);
+      for (final name in names) {
+        final e = (asD(outs[name]!)[idx] - ref).abs();
+        if (e > err[name]!) err[name] = e;
+      }
+    }
+    for (final name in names) stdout.writeln('$mode 1024: $name max |error| vs float64 reference (4,096 samples): ${err[name]!.toStringAsExponential(2)}');
+  }
+}

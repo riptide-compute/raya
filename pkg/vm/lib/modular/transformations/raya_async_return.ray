@@ -1,6 +1,6 @@
-// Copyright (c) 2026, SplitClub. Raya (#2154): `return` in an async function
+// Copyright (c) 2026, Riptide. Raya (#2154): `return` in an async function
 // awaits a returned future inside `try`.
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // In an `async` function, `return e;` evaluates `e` to `v`, and when `v` is a
 // `Future<F>` (`F` the function's future value type) the function awaits it

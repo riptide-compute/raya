@@ -1,5 +1,5 @@
 // Raya (SP-002): value classes, `@pragma('raya:value')`, and records.
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 
 #include "vm/compiler/backend/raya_value.h"
 

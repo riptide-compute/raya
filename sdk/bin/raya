@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Raya: SplitClub's fork of the Dart SDK. `raya` is an alias for `dart`:
+# Raya: Riptide's fork of the Dart SDK. `raya` is an alias for `dart`:
 # the same CLI, the same dart: libraries, the same arguments.
 
 function follow_links() {

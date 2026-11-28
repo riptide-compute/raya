@@ -10,7 +10,7 @@
 /// each release function run its replacement in the interpreter. Release call
 /// sites reach the replacement when the release was compiled with
 /// `--splorbird-patchable-calls`. See docs/engine/splorbird-ios.md in the
-/// SplitClub monorepo.
+/// Riptide's application repository.
 library;
 
 import 'raya:typed_data' show Uint8List;

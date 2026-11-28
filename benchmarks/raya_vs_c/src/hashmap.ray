@@ -1,0 +1,34 @@
+// Hash-map heavy, idiomatic Raya: the standard Map<int, int> (an insertion-ordered LinkedHashMap). One isolate.
+import 'common.ray';
+
+void main(List<String> args) {
+  final n = args.isNotEmpty ? int.parse(args[0]) : 2000000;
+  const mask = 0xffffffffffff;
+  final m = <int, int>{};
+  final t = Stopwatch()..start();
+  var x = 88172645463325252;
+  int next() {
+    x ^= x << 13;
+    x ^= x >>> 7;
+    x ^= x << 17;
+    return x;
+  }
+
+  for (var i = 0; i < n; i++) m[next() & mask] = i;
+  x = 88172645463325252;
+  for (var i = 0; i < n; i++) m[next() & mask] = m[x & mask]! + 3;
+  var sum = 0, hits = 0;
+  x = 88172645463325252;
+  for (var i = 0; i < 2 * n; i++) {
+    final r = next();
+    final k = i.isOdd ? (r & mask) | 0x1000000000000 : r & mask;
+    final v = m[k];
+    if (v != null) {
+      sum += v;
+      hits++;
+    }
+  }
+  final ns = elapsedNs(t);
+  print('CHECK ${m.length} $hits ${u64(sum)}');
+  print('NS $ns');
+}

@@ -1,80 +1,188 @@
-# Raya
+<p align="center">
+  <img src="docs/assets/raya/raya-wordmark.svg" alt="Raya" width="280">
+</p>
 
-**Raya is Riptide's programming language: its compiler, runtime and SDK.** It started from Dart and keeps
-what makes Dart good (sound null safety, a fast VM for development, ahead-of-time compilation to native
-code, hot reload), then goes much further for the work we do: exact maths, engines, operating-system code
-and machine-learning kernels.
+<h3 align="center">One language, from the GPU kernel to the app.</h3>
 
-Source files are `.ray`, the core libraries are `raya:` (`raya:core`, `raya:typed_data`, `raya:io`,
-`raya:concurrent` ...), and the tool is `raya`:
+<p align="center">
+  <a href="https://riptidecompute.com/raya">riptidecompute.com/raya</a> ·
+  <a href="docs/raya/README.md">Documentation</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#raya-vs-c-and-c">Raya vs C and C++</a> ·
+  <a href="docs/benchmarks.md">Every benchmark</a> ·
+  <a href="RAYA_PATCHES.md">Every change, with its test</a> ·
+  <a href="https://riptidecompute.com/support"><b>Support Raya</b></a>
+</p>
 
-```sh
-raya run main.ray
+---
+
+**Raya** is a programming language, compiler and runtime from [Riptide](https://riptidecompute.com). It
+starts from Dart and keeps what makes Dart good: sound null safety, a fast VM with hot reload for
+development, and ahead-of-time compilation to native code. Then it goes further for the code we write every
+day: **exact maths, values that live in registers, native SIMD, and the CPU's matrix unit**, in the language.
+
+```raya
+// main.ray
+data class Point(final int x, final int y);
+
+void main() {
+  final a = Point(3, 4);
+  print(a);                   // Point(x: 3, y: 4)
+  print(a == Point(3, 4));    // true
+  print(a.copyWith(y: 5));    // Point(x: 3, y: 5)
+}
 ```
 
-Raya ships inside the Riptide SDK, in lockstep with Evelyn, our UI framework: one version number for both
-(the current pin is in `~/Riptide-releases/CURRENT`).
+```sh
+raya run --enable-experiment=raya-data-classes main.ray
+```
 
-## What Raya adds
+Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:typed_data`, `raya:io`,
+`raya:concurrent` …). The tool is `raya`.
 
-Every change is listed, with its guarding test, in [RAYA_PATCHES.md](RAYA_PATCHES.md). A change without a
-test that guards it is not accepted, and `main` only moves when every test passes.
+## Documentation
+
+**[docs/raya](docs/raya/README.md)**: getting started, coming from Dart, the language (value classes, data
+classes, shared data), performance (SIMD, the matrix unit, allocation-free loops), exact maths, the `raya`
+tool, packages, experiments and an FAQ. Every runnable sample in the docs is run by
+`tool/raya_docs_check.sh`, so the docs can't drift from the language.
+
+## Install
+
+| | |
+|---|---|
+| **macOS (Homebrew)** | `brew install riptide-compute/tap/raya` |
+| **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
+| **mise** | `mise use -g github:riptide-compute/raya` |
+| **Windows (winget / Scoop)** | coming with the first Windows build |
+| **Docker** | `docker run --rm -it ghcr.io/riptide-compute/raya` (coming with the first Linux build) |
+
+Today's builds: **macOS on Apple silicon**. Linux (x64, arm64) and Windows (x64) builds are next.
+
+Libraries come through Raya's package manager:
+
+```sh
+raya create my_app      # a new project
+cd my_app
+raya pub add <package>  # add a dependency to pubspec.yaml
+raya run
+raya compile exe bin/my_app.ray   # one native executable
+```
+
+## Raya vs C and C++
+
+Apple M5 Pro, macOS 27.2.1, Apple clang 21.0.0 `-O3` (C++ `-std=c++20`). 15 runs of every variant in
+shuffled order, each started with the machine's load under 4.5; medians with 95% confidence intervals.
+Every result was checked: each language printed the same answer. Ratio = their time ÷ Raya's time
+(above 1 means Raya is faster).
+
+### Matrix maths: built into the runtime, on the CPU's matrix unit
+
+| | Raya | C | C++ | Raya is |
+|---|---|---|---|---|
+| exact int8 → int32 multiply, 1024³ | **0.63 ms** | 42.9 ms (clang-vectorized loops) | 42.0 ms | **68× faster** than C |
+| exact int8 → int32 multiply, 2048³ | **3.99 ms** | 337 ms | 336 ms | **84× faster** than C |
+| float64 multiply, 1024³, one core | **5.42 ms** | 13.6 ms with Apple's Accelerate | 121 ms (loops) | **2.5× faster** than Accelerate |
+| float32 multiply, 1024³ | **1.18 ms** | 1.62 ms with Apple's Accelerate | – | **1.38× faster** than Accelerate |
+
+All 1,048,576 int8 results match C exactly. Apple's Accelerate has no int8 matrix multiply, so plain loops
+are what C gets out of the box; Raya calls its runtime's matrix kernels from ordinary Raya code.
+
+### Exact geometry: 8 million pairs of 3D vectors, which are within 45° of each other?
+
+| | time | answer |
+|---|---|---|
+| **Raya, exact whole-number geometry** | **36.0 ms** | **1,179,183: every pair right** |
+| C, `sqrt` + `acos` | 59.9 ms | 1,179,023: misses 160 pairs at exactly 45° |
+| C++, `std::sqrt` + `std::acos` | 60.4 ms | 1,179,023: misses 160 pairs |
+
+Raya's exact form is **1.66× faster than C's usual form, and right**. (C written with the same integer
+test is exact too; [docs/benchmarks.md](docs/benchmarks.md) has every row.)
+
+### The classic benchmarks
+
+| | Raya | C | C++ | vs C | vs C++ |
+|---|---|---|---|---|---|
+| binary-trees, depth 18 | **403 ms** | 620 ms | 794 ms (`std::unique_ptr`) | **1.54×** | **1.97×** |
+| spectral-norm, n = 3000 | **221 ms** | 276 ms | 276 ms | **1.25×** | **1.25×** |
+| fannkuch-redux, n = 10 | **150 ms** | 159 ms | 132 ms | **1.06×** | |
+| hash map, 2M keys / 8M operations | **304 ms** | 117 ms | 402 ms (`std::unordered_map`) | | **1.32×** |
+
+The full table, including the benchmarks where C is still ahead today (start-up time, string building,
+n-body, mandelbrot, JSON), is in **[docs/benchmarks.md](docs/benchmarks.md)**, with how each was measured.
+
+## What Raya adds to Dart
+
+Every change is listed in [RAYA_PATCHES.md](RAYA_PATCHES.md) with the test that guards it. A change without
+a guarding test isn't accepted, and `main` only moves when every test passes.
 
 **In `main` today**
-- **Value classes** (`@pragma('raya:value')`): no identity, so engine maths (vectors, rotors, fractions)
-  can live in registers instead of on the heap.
-- **`data class`**: `==`, `hashCode`, `toString` and `copyWith` from the primary constructor, with no code
-  generator.
-- **Shared data between isolates** (`raya:concurrent`) on stable builds.
+
+- **Value classes** (`@pragma('raya:value')`): no identity, so vectors, rotors and fractions live in
+  registers instead of on the heap.
+- **Data classes**: `==`, `hashCode`, `toString` and `copyWith` from the primary constructor, with no code
+  generator (`--enable-experiment=raya-data-classes`).
 - **Allocation-free hot loops**: escape analysis turns records and value classes into registers.
 - **Native SIMD on arm64**: `Float32x4`, `Int32x4` and `Float64x2` operations become single NEON
-  instructions; int8 dot products and int8 multiply-accumulate.
-- **The CPU's matrix unit from Raya** (SME): `raya_matmul_f32`, exact `i8` → `i32` and `i16` → `i64`, and
-  exact int32 / int64 products built from int16 pieces. The kernels are generated by a Raya program
-  (`tools/raya_matrix_gen/matrix_gen.ray`).
-- **Parallel AOT compilation**: `gen_snapshot` compiles on every core.
+  instructions, with int8 dot products, multiply-accumulate and byte table lookups.
+- **The CPU's matrix unit**: float32, exact int8 → int32 and int16 → int64 matrix multiply in the runtime.
+- **Shared data between isolates** (`raya:concurrent`) on stable builds.
+- **Parallel AOT compilation**: `raya compile` uses every core.
 
-**On branches, landing next** (each named in RAYA_PATCHES.md)
-- **Inline layout**: value-class fields stored inline in other objects, one unboxed slot per field.
-- **Bounds checks hoisted out of loops**: one proven guard per loop nest instead of one per access.
-- **JSON for data classes**: `toJson` / `fromJson` with no build_runner, Freezed or json_serializable.
-- **Zero failing and zero skipped tests** on macOS arm64, JIT and AOT.
-- **Code push for iOS**: release functions replaced by verified bytecode run by the VM's interpreter,
-  with no new machine code.
+**Landing next**
 
-## What's written in Raya
+- Value-class fields stored inline in other objects, one unboxed slot per field.
+- Bounds checks hoisted out of loops: one proven guard per loop nest.
+- `const` functions that run at compile time.
+- JSON for data classes, with no `build_runner`.
+- Zero failing and zero skipped tests on macOS arm64, JIT and AOT.
 
-Riptide writes everything it can in Raya, from apps to the operating system:
-- **RiptideOS's ACPI interpreter** (`riptide_acpi`): written from the public ACPI 6.5 specification in
-  about 4,600 lines of Raya (6,400 with its tests), replacing the role of uACPI, a C library of about
-  35,000 lines. No dependencies beyond `raya:`.
-- **A real-time 3D graphics engine** (`riptide_render`, on Evelyn's GPU layer: Metal on Apple, Vulkan elsewhere;
-  the engine code is Raya, with its shaders alongside):
-  - physically based materials, image-based lighting (GPU-prefiltered environments, spherical-harmonics
-    irradiance), cascaded sun shadows with soft PCF / PCSS penumbrae;
-  - bloom, ACES / AgX / PBR Neutral tone mapping, FXAA and 4× MSAA;
-  - a glTF 2.0 and KTX2 loader;
-  - character animation: animation state machines with any-state transitions and events, 1D and 2D blend
-    spaces, additive layers, root motion, GPU skinning (linear and dual-quaternion), morph targets, and IK
-    (FABRIK, CCD, two-bone);
-  - automatic levels of detail (quadric mesh simplification) and meshlets with cone culling;
-  - digital humans: one skeleton for body, hands and face, sparse blend shapes in compute, and a parametric
-    human body model built from scratch from anthropometric survey data.
-- **Physics** (`riptide_physics`): rigid bodies with contacts and joints, XPBD cloth and soft bodies, SPH and
-  stable fluids, finite elements and heat conduction, orbital mechanics, and typed SI units with CODATA
-  constants.
-- **A 2D scene and game layer** (`riptide_stage`, `riptide_game_kit`) for animated graphics inside apps and for
-  games, with a game loop that draws nothing while nothing moves.
-- **Riptide Lab**: physics and mathematics, classic and rational, side by side; about 3,000 `.ray` files.
-- **Evelyn** apps and the Riptide build tools.
+## Written in Raya
 
-## Building
+- **[Riptorch](https://riptidecompute.com)**: a machine-learning framework that runs PyTorch code; its
+  engine (tensors, autograd) is Raya. `import riptorch as torch`.
+- **An ACPI interpreter**, written from the public ACPI 6.5 specification in 4,629 lines of Raya, where the
+  C library it replaces (uACPI) is 35,413.
+- **A real-time 3D renderer** on Metal and Vulkan: physically based materials, image-based lighting, soft
+  shadows, glTF 2.0, character animation with IK, levels of detail and digital humans.
+- **Physics**: rigid bodies, cloth and soft bodies, fluids, finite elements and heat, orbital mechanics, and
+  typed SI units.
 
-See `docs/engine/raya.md` in the Riptide monorepo for the build, the release process and how the SDK is
-assembled. Upstream syncs run through `tool/raya_sync.sh <upstream-tag>`.
+## Build from source
+
+Raya's own tools are written in Raya, so building Raya needs a Raya SDK first (the bootstrap).
+
+```sh
+git clone https://github.com/riptide-compute/raya.git && cd raya
+tool/raya_bootstrap.sh --download            # a released Raya SDK into tools/sdks/dart-sdk
+./tools/build.py --mode release --arch arm64 create_sdk runtime
+xcodebuild/ReleaseARM64/dart-sdk/bin/raya --version
+tool/raya_gate.sh                             # every guarding test
+```
+
+The third-party packages are in the repository, so there is no dependency sync step. See
+[docs/Building.md](docs/Building.md) for each platform's toolchain.
+
+## Support Raya
+
+Raya is free and open source. If it helps you, help keep it moving:
+
+- **Tip:** [$3](https://pay.splitclub.com/b/6oU00jeIf2UV6Sq4sw5EY05) · [$5](https://pay.splitclub.com/b/9B65kD9nV2UV1y6aQU5EY06) · [$10](https://pay.splitclub.com/b/aFa6oH8jRfHH6Sq6AE5EY07) · [$25](https://pay.splitclub.com/b/aFaaEXgQncvvekS4sw5EY08) · [any amount](https://pay.splitclub.com/b/fZu00j43B0MNgt03os5EY09)
+- **Support monthly:** [$5/mo](https://pay.splitclub.com/b/4gMeVd2ZxfHH6Sq8IM5EY0a) · [$10/mo](https://pay.splitclub.com/b/bJe7sL9nV8ffa4Cf7a5EY0b) · [$25/mo](https://pay.splitclub.com/b/8x2dR97fNcvv2CacZ25EY0c)
+- **Sponsor as a company:** Founding Partner, Gold, Silver or Bronze. Your logo goes here and on
+  [riptidecompute.com/raya](https://riptidecompute.com/raya). See [the tiers](https://riptidecompute.com/support#sponsors).
+
+### Sponsors
+
+*Your company here.* [Become a sponsor](https://riptidecompute.com/support#sponsors).
+
+## Contributing
+
+Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go to the
+address in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Raya is built on the Dart SDK (BSD 3-clause, see [LICENSE](LICENSE) and [PATENT_GRANT](PATENT_GRANT)).
-Raya is not affiliated with or endorsed by Google. The upstream README is kept as
-[README.dart-sdk](README.dart-sdk). This repository is private.
+Raya is built on the [Dart SDK](https://github.com/dart-lang/sdk) and keeps its BSD 3-clause licence and
+patent grant ([LICENSE](LICENSE), [PATENT_GRANT](PATENT_GRANT)). Raya is not affiliated with or endorsed
+by Google. Dart's own README is kept as [README.dart-sdk](README.dart-sdk).

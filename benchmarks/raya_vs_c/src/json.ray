@@ -1,0 +1,37 @@
+// JSON parse into a DOM + walk it, idiomatic Raya: jsonDecode from raya:convert (the standard library). One isolate.
+import 'raya:convert';
+import 'common.ray';
+
+String makeDoc(int count) {
+  final b = StringBuffer('[');
+  for (var i = 0; i < count; i++) {
+    if (i > 0) b.write(',');
+    b.write('{"id":$i,"name":"item$i","tags":["t${i % 7}","t${i % 11}"],"price":${(i * 0.25).toStringAsFixed(2)},'
+        '"ok":${i % 3 == 0},"meta":{"a":${i % 100},"b":null}}');
+  }
+  b.write(']');
+  return b.toString();
+}
+
+void main(List<String> args) {
+  final count = args.isNotEmpty ? int.parse(args[0]) : 200000;
+  final doc = makeDoc(count);
+  final t = Stopwatch()..start();
+  final root = jsonDecode(doc) as List<dynamic>;
+  var ids = 0, tags = 0, names = 0, oks = 0, metaA = 0, nulls = 0;
+  var price = 0.0;
+  for (final e in root) {
+    final o = e as Map<String, dynamic>;
+    ids += o['id'] as int;
+    names += (o['name'] as String).length;
+    tags += (o['tags'] as List).length;
+    price += (o['price'] as num).toDouble();
+    if (o['ok'] as bool) oks++;
+    final m = o['meta'] as Map<String, dynamic>;
+    metaA += m['a'] as int;
+    if (m['b'] == null) nulls++;
+  }
+  final ns = elapsedNs(t);
+  print('CHECK $ids $names $tags $oks $metaA $nulls ${price.toStringAsFixed(2)} ${doc.length}');
+  print('NS $ns');
+}

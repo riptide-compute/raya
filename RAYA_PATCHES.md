@@ -5,7 +5,7 @@ Every change Raya carries on top of upstream Dart is listed here. A sync
 not move `main` unless all of them pass. A patch without a guarding test
 is not accepted.
 
-Base: Dart `3.13.7` (`416e33b0`). Owner of the fork: SplitClub engine team.
+Base: Dart `3.13.7` (`416e33b0`). Maintained by Riptide.
 
 Raya was called Raya until 2026-11-15; the patch ids (SP-001 ...) are kept and
 are called Raya patches. The tags `raya-3.13.7-1` ... `-6` (built as

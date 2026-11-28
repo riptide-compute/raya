@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya: data class equality.
+// Copyright (c) 2026, Riptide. Raya: data class equality.
 //
 // Called by the `==` and `hashCode` of data classes for fields that can hold
 // collections (pkg/kernel's raya_data_class transformation, run by every

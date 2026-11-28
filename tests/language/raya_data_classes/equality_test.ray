@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya: data class == and hashCode compare
+// Copyright (c) 2026, Riptide. Raya: data class == and hashCode compare
 // List, Set and Map fields by content.
 // SharedOptions=--enable-experiment=raya-data-classes
 

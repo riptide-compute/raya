@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-004): `data class` (#1065).
+// Copyright (c) 2026, Riptide. Raya (SP-004): `data class` (#1065).
 //
 // A `data class` with a primary constructor gets `==`, `hashCode`, `toString`
 // and `copyWith`, unless the class declares them itself. Phase 1 desugars at

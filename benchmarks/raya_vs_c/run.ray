@@ -1,0 +1,122 @@
+// Timed runs. Every variant of a benchmark runs once per round, in a shuffled order, for --rounds rounds.
+// Before each run the 1-minute load (sysctl vm.loadavg) is sampled; with --wait-load L the run waits (up to
+// --max-wait seconds) until load < L. Each run appends one JSON line to results/runs.jsonl.
+//   raya run run.ray [--rounds 15] [--only nbody,matmul-f32-1024] [--wait-load 4.5] [--max-wait 900]
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math';
+
+final class Variant {
+  final String bench, label, lang, exe;
+  final List<String> args;
+  final Map<String, String> env;
+  final String group; // runs in the same group must print the same CHECK
+  Variant(this.bench, this.label, this.lang, this.exe, this.args, {this.env = const {}, String? group})
+      : group = group ?? bench;
+}
+
+List<Variant> variants() {
+  final v = <Variant>[];
+  void trio(String bench, String prog, List<String> args) {
+    v
+      ..add(Variant(bench, 'Raya', 'Raya', 'bin/${prog}_raya', args))
+      ..add(Variant(bench, 'C', 'C', 'bin/${prog}_c', args))
+      ..add(Variant(bench, 'C++', 'C++', 'bin/${prog}_cpp', args));
+  }
+
+  trio('nbody', 'nbody', ['10000000']);
+  trio('spectralnorm', 'spectralnorm', ['3000']);
+  trio('binarytrees', 'binarytrees', ['18']);
+  trio('fannkuch', 'fannkuch', ['10']);
+  trio('mandelbrot', 'mandelbrot', ['4000']);
+  trio('json', 'json', ['200000']);
+  trio('strings', 'strings', ['5000000']);
+  trio('hashmap', 'hashmap', ['2000000']);
+  for (final mode in ['f32', 'f64', 'i8']) {
+    for (final n in [1024, 2048]) {
+      final b = 'matmul-$mode-$n', reps = n == 1024 ? '20' : '5';
+      v
+        ..add(Variant(b, 'Raya kernel', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps]))
+        ..add(Variant(b, 'Raya kernel, 1 thread', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps],
+            env: {'RAYA_MATRIX_THREADS': '1'}));
+      if (mode != 'i8') {
+        v
+          ..add(Variant(b, 'C + Accelerate', 'C', 'bin/matmul_c', [mode, '$n', 'accelerate', reps]))
+          ..add(Variant(b, 'C + Accelerate, 1 thread', 'C', 'bin/matmul_c', [mode, '$n', 'accelerate', reps],
+              env: {'VECLIB_MAXIMUM_THREADS': '1'}));
+      }
+      if (n == 1024 || mode == 'i8') {
+        v
+          ..add(Variant(b, 'C loops', 'C', 'bin/matmul_c', [mode, '$n', 'loops']))
+          ..add(Variant(b, 'C++ loops', 'C++', 'bin/matmul_cpp', [mode, '$n']));
+      }
+      if (n == 1024) v.add(Variant(b, 'Raya loops', 'Raya', 'bin/matmul_raya', [mode, '$n', 'loops']));
+    }
+  }
+  for (final impl in ['rational', 'trig']) {
+    v
+      ..add(Variant('geometry', 'Raya $impl', 'Raya', 'bin/geometry_raya', ['4000', impl], group: 'geometry-$impl'))
+      ..add(Variant('geometry', 'C $impl', 'C', 'bin/geometry_c', ['4000', impl], group: 'geometry-$impl'))
+      ..add(Variant('geometry', 'C++ $impl', 'C++', 'bin/geometry_cpp', ['4000', impl], group: 'geometry-$impl'));
+  }
+  trio('parallel', 'parallel', ['8000', '8']);
+  for (final l in [('Raya', 'raya'), ('C', 'c'), ('C++', 'cpp')]) {
+    v.add(Variant('startup', l.$1, l.$1, 'bin/spawnloop', ['20', 'bin/hello_${l.$2}']));
+  }
+  return v;
+}
+
+Future<(double, double)> load() async {
+  final r = await Process.run('sysctl', ['-n', 'vm.loadavg']);
+  final f = (r.stdout as String).replaceAll(RegExp(r'[{}]'), ' ').trim().split(RegExp(r'\s+'));
+  return (double.parse(f[0]), double.parse(f[1]));
+}
+
+String? opt(List<String> a, String name) {
+  final i = a.indexOf(name);
+  return i >= 0 && i + 1 < a.length ? a[i + 1] : null;
+}
+
+Future<void> main(List<String> args) async {
+  final rounds = int.parse(opt(args, '--rounds') ?? '15');
+  final only = opt(args, '--only')?.split(',').toSet();
+  final waitLoad = double.tryParse(opt(args, '--wait-load') ?? '');
+  final maxWait = int.parse(opt(args, '--max-wait') ?? '900');
+  final runId = DateTime.now().toIso8601String();
+  final all = variants().where((v) => only == null || only.contains(v.bench)).toList();
+  // --only also sets the order (headline benchmarks first).
+  final benches = only != null ? [for (final b in opt(args, '--only')!.split(',')) if (all.any((v) => v.bench == b)) b] : [for (final v in all) v.bench].toSet().toList();
+  final sink = File('results/runs.jsonl').openSync(mode: FileMode.append);
+  final rng = Random(DateTime.now().microsecondsSinceEpoch);
+  for (final bench in benches) {
+    final vs = all.where((v) => v.bench == bench).toList();
+    for (var round = 0; round < rounds; round++) {
+      vs.shuffle(rng);
+      for (final v in vs) {
+        var (l1, l5) = await load();
+        var waited = 0;
+        while (waitLoad != null && l1 >= waitLoad && waited < maxWait) {
+          await Future.delayed(const Duration(seconds: 5));
+          waited += 5;
+          (l1, l5) = await load();
+        }
+        final sw = Stopwatch()..start();
+        final r = await Process.run(v.exe, v.args, environment: v.env);
+        sw.stop();
+        final lines = (r.stdout as String).split('\n');
+        final check = lines.firstWhere((s) => s.startsWith('CHECK'), orElse: () => 'MISSING');
+        final ns = int.tryParse(lines.firstWhere((s) => s.startsWith('NS '), orElse: () => 'NS -1').substring(3)) ?? -1;
+        final row = {
+          'run': runId, 'bench': bench, 'variant': v.label, 'lang': v.lang, 'group': v.group, 'round': round,
+          'ns': ns, 'wall_ns': sw.elapsedMicroseconds * 1000, 'check': check, 'exit': r.exitCode,
+          'load1': l1, 'load5': l5, 'waited_s': waited, 'time': DateTime.now().toIso8601String(),
+        };
+        sink.writeStringSync('${jsonEncode(row)}\n');
+        sink.flushSync();
+        stdout.writeln('$bench | ${v.label.padRight(26)} | r$round | ${(ns / 1e6).toStringAsFixed(3).padLeft(10)} ms | '
+            'load $l1${waited > 0 ? ' (waited ${waited}s)' : ''}');
+      }
+    }
+  }
+  sink.closeSync();
+}

@@ -5,7 +5,7 @@
 # Usage: tool/raya_sync.sh <upstream-tag>          e.g. tool/raya_sync.sh 3.14.0
 #
 # Environment:
-#   RAYA_MONOREPO      SplitClub monorepo checkout whose Dart/Flutter suites run against the built SDK (required)
+#   RAYA_MONOREPO      an application repository whose suites run against the built SDK (optional)
 #   RAYA_FLUTTER_ROOT  a Flutter checkout used only for gates; its bin/cache/dart-sdk is replaced by the built SDK
 #                        (optional; without it the Flutter suites are skipped and the run is not marked green)
 #   RAYA_MAC_SDK       macOS SDK for the build (default: the 26.5 Command Line Tools SDK, readable by Dart's lld)
@@ -73,7 +73,7 @@ python3 tools/test.py --mode release --arch arm64 --progress line vm/dart > "$lo
   || fail "vm/dart suite (see $log_dir/test-vm.log)"
 
 echo "== 5c. monorepo suites against the built SDK"
-mono="${RAYA_MONOREPO:?set RAYA_MONOREPO to the SplitClub monorepo checkout}"
+mono="${RAYA_MONOREPO:?set RAYA_MONOREPO to an application repository}"
 flutter_ok=0
 for pub in "$mono"/packages/*/pubspec.yaml; do
   pkg="$(dirname "$pub")"

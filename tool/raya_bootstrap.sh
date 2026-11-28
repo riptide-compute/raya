@@ -4,9 +4,20 @@
 # kept on the Riptide SSD. After a build that should become the new bootstrap:
 #   tool/raya_bootstrap.sh --save xcodebuild/ReleaseARM64/dart-sdk
 # Usage: tool/raya_bootstrap.sh            # install the saved bootstrap
+#        tool/raya_bootstrap.sh --download [version]   # download a released Raya SDK (no local store needed)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 store="${RAYA_BOOTSTRAP_STORE:-/Volumes/RiptideCode/raya-bootstrap}"
+if [[ "${1:-}" == "--download" ]]; then
+  os=$(uname -s | tr '[:upper:]' '[:lower:]'); [[ "$os" == darwin ]] && os=macos
+  arch=$(uname -m); case "$arch" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=x64 ;; esac
+  tag="raya-${2:-$(curl -fsSL https://api.github.com/repos/riptide-compute/raya/releases/latest | sed -n 's/.*"tag_name": *"raya-\([^"]*\)".*/\1/p' | head -n1)}"
+  asset="$tag-$os-$arch.zip"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  curl -fSL "https://github.com/riptide-compute/raya/releases/download/$tag/$asset" -o "$tmp/$asset"
+  rm -rf "$root/tools/sdks/dart-sdk" && mkdir -p "$root/tools/sdks" && (cd "$tmp" && unzip -q "$asset") && mv "$tmp/dart-sdk" "$root/tools/sdks/dart-sdk"
+  echo "bootstrap: $("$root/tools/sdks/dart-sdk/bin/raya" --version)"
+  exit 0
+fi
 if [[ "${1:-}" == "--save" ]]; then
   sdk="${2:?usage: $0 --save <built-sdk>}"
   rm -rf "$store/next" && cp -R "$sdk" "$store/next"

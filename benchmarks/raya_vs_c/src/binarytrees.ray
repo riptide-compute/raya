@@ -1,0 +1,29 @@
+// binary-trees, idiomatic Raya: a Node class, garbage-collected, one isolate.
+import 'common.ray';
+
+final class Node {
+  final Node? l, r;
+  Node(this.l, this.r);
+  int check() => 1 + (l == null ? 0 : l!.check() + r!.check());
+}
+
+Node make(int d) => d > 0 ? Node(make(d - 1), make(d - 1)) : Node(null, null);
+
+void main(List<String> args) {
+  var maxd = args.isNotEmpty ? int.parse(args[0]) : 18;
+  if (maxd < 6) maxd = 6;
+  final t = Stopwatch()..start();
+  var h = fnvOffset;
+  h = (h ^ make(maxd + 1).check()) * fnvPrime;
+  final longLived = make(maxd);
+  for (var d = 4; d <= maxd; d += 2) {
+    final it = 1 << (maxd - d + 4);
+    var sum = 0;
+    for (var i = 0; i < it; i++) sum += make(d).check();
+    h = (h ^ sum) * fnvPrime;
+  }
+  h = (h ^ longLived.check()) * fnvPrime;
+  final ns = elapsedNs(t);
+  print('CHECK ${u64(h)}');
+  print('NS $ns');
+}

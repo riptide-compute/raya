@@ -1,0 +1,27 @@
+// mandelbrot (1 bit per pixel, 50 iterations, |z| > 2), idiomatic Raya (Uint8List), one isolate.
+import 'raya:typed_data';
+import 'common.ray';
+
+void main(List<String> args) {
+  final n = args.isNotEmpty ? int.parse(args[0]) : 4000;
+  final rowBytes = (n + 7) >> 3;
+  final out = Uint8List(rowBytes * n);
+  final t = Stopwatch()..start();
+  for (var y = 0; y < n; y++) {
+    final ci = 2.0 * y / n - 1.0;
+    for (var x = 0; x < n; x++) {
+      final cr = 2.0 * x / n - 1.5;
+      var zr = 0.0, zi = 0.0, tr = 0.0, ti = 0.0;
+      for (var i = 0; i < 50 && tr + ti <= 4.0; i++) {
+        zi = 2.0 * zr * zi + ci;
+        zr = tr - ti + cr;
+        tr = zr * zr;
+        ti = zi * zi;
+      }
+      if (tr + ti <= 4.0) out[y * rowBytes + (x >> 3)] |= 0x80 >> (x & 7);
+    }
+  }
+  final ns = elapsedNs(t);
+  print('CHECK ${u64(fnvBytes(fnvOffset, out))}');
+  print('NS $ns');
+}
