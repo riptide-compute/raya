@@ -4,7 +4,7 @@
 # branches into main; fast-forwards main only when green.
 #
 # Usage: tool/raya_gate.sh <release-tag>     e.g. tool/raya_gate.sh 3.13.7-1 (tags raya-3.13.7-1)
-#   RAYA_MONOREPO   SplitClub monorepo checkout; its pure-Dart packages are tested (required)
+#   RAYA_MONOREPO   optional: an application repository whose pure-Raya packages are also tested
 #   RAYA_PUSH=1     push main and the tag to origin when green
 #   RAYA_TAG=0      fast-forward main but don't tag (a patch landing between releases; the release flow tags)
 #   RAYA_JOBS       ninja and tools/test.py parallelism (default: half the cores)
@@ -104,33 +104,37 @@ for san in asan tsan; do
   done
 done
 
-echo "== monorepo pure-Dart packages"
-mono="${RAYA_MONOREPO:?set RAYA_MONOREPO}"
-# An APFS clone of packages/ with the other top-level entries symlinked (for tests that read repo files); the checkout
-# itself is untouched. Raya (SP-001): the copy is a pub workspace of the monorepo's pure-Dart members
-# (tool/raya_gate_workspace.ray), so members that reach each other through the workspace resolve as in the monorepo.
-# If that workspace doesn't resolve, each package resolves on its own with `resolution: workspace` dropped, as before.
-copy="$(mktemp -d)/mono"; mkdir -p "$copy"; cp -c -R "$mono/packages" "$copy/"
-for e in "$mono"/* "$mono"/.[!.]*; do
-  case "$(basename "$e")" in packages|pubspec.yaml|pubspec.lock|.dart_tool|.git) continue ;; esac
-  [ -e "$e" ] && ln -s "$e" "$copy/$(basename "$e")"
-done
-pkgs="$("$sdk/bin/raya" "$root/tool/raya_gate_workspace.ray" "$mono" "$copy")"
-if (cd "$copy" && "$sdk/bin/dart" pub get --no-example) > "$log_dir/mono-workspace.log" 2>&1; then
-  for pkg in $pkgs; do
-    (cd "$pkg" && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
-      || fail "monorepo $(basename "$pkg")"
+echo "== application packages (optional)"
+if [[ -n "${RAYA_MONOREPO:-}" ]]; then
+  mono="$RAYA_MONOREPO"
+  # An APFS clone of packages/ with the other top-level entries symlinked (for tests that read repo files); the checkout
+  # itself is untouched. Raya (SP-001): the copy is a pub workspace of the monorepo's pure-Dart members
+  # (tool/raya_gate_workspace.ray), so members that reach each other through the workspace resolve as in the monorepo.
+  # If that workspace doesn't resolve, each package resolves on its own with `resolution: workspace` dropped, as before.
+  copy="$(mktemp -d)/mono"; mkdir -p "$copy"; cp -c -R "$mono/packages" "$copy/"
+  for e in "$mono"/* "$mono"/.[!.]*; do
+    case "$(basename "$e")" in packages|pubspec.yaml|pubspec.lock|.dart_tool|.git) continue ;; esac
+    [ -e "$e" ] && ln -s "$e" "$copy/$(basename "$e")"
   done
+  pkgs="$("$sdk/bin/raya" "$root/tool/raya_gate_workspace.ray" "$mono" "$copy")"
+  if (cd "$copy" && "$sdk/bin/dart" pub get --no-example) > "$log_dir/mono-workspace.log" 2>&1; then
+    for pkg in $pkgs; do
+      (cd "$pkg" && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
+        || fail "monorepo $(basename "$pkg")"
+    done
+  else
+    echo "   pure-Dart workspace didn't resolve (see $log_dir/mono-workspace.log); resolving packages one by one"
+    for pkg in $pkgs; do
+      sed -i '' '/^resolution: *workspace/d' "$pkg/pubspec.yaml"; rm -rf "$pkg/.dart_tool" "$pkg/pubspec.lock"
+      (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
+        || fail "monorepo $(basename "$pkg")"
+    done
+  fi
+  echo "   $(echo $pkgs | wc -w | tr -d ' ') packages"
+  rm -rf "$(dirname "$copy")"
 else
-  echo "   pure-Dart workspace didn't resolve (see $log_dir/mono-workspace.log); resolving packages one by one"
-  for pkg in $pkgs; do
-    sed -i '' '/^resolution: *workspace/d' "$pkg/pubspec.yaml"; rm -rf "$pkg/.dart_tool" "$pkg/pubspec.lock"
-    (cd "$pkg" && "$sdk/bin/dart" pub get && "$sdk/bin/dart" test -j "$jobs") > "$log_dir/mono-$(basename "$pkg").log" 2>&1 \
-      || fail "monorepo $(basename "$pkg")"
-  done
+  echo "   skipped: set RAYA_MONOREPO to an application repository to also run its pure-Raya package tests"
 fi
-echo "   $(echo $pkgs | wc -w | tr -d ' ') packages"
-rm -rf "$(dirname "$copy")"
 # Flutter suites are not run here: SP-002/003 change only the standalone VM and
 # SP-004 is behind an experiment flag. tool/raya_sync.sh runs them on syncs.
 

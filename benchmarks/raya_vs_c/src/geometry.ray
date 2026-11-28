@@ -1,0 +1,54 @@
+// All pairs of n integer 3D vectors (coordinates in [-20, 20]): count pairs at most 45 degrees apart.
+// "rational": exact integer test with squared lengths (dot >= 0 and 2 dot^2 >= Q(a) Q(b)), no sqrt, no acos.
+// "trig": the classic sqrt + acos path, for a like-for-like row. Idiomatic Raya on Int32List / Int64List. One isolate.
+import 'raya:math';
+import 'raya:typed_data';
+import 'common.ray';
+
+void main(List<String> args) {
+  final n = args.isNotEmpty ? int.parse(args[0]) : 4000;
+  final rational = args.length > 1 && args[1] == 'rational';
+  final x = Int32List(n), y = Int32List(n), z = Int32List(n);
+  var s = 0x9E3779B97F4A7C15;
+  int next() {
+    s = s * 6364136223846793005 + 1442695040888963407;
+    return (s >>> 33) % 41 - 20;
+  }
+
+  for (var i = 0; i < n;) {
+    final a = next(), b = next(), c = next();
+    if (a != 0 || b != 0 || c != 0) {
+      x[i] = a;
+      y[i] = b;
+      z[i] = c;
+      i++;
+    }
+  }
+  var count = 0;
+  final t = Stopwatch()..start();
+  if (rational) {
+    final q = Int64List(n);
+    for (var i = 0; i < n; i++) q[i] = x[i] * x[i] + y[i] * y[i] + z[i] * z[i];
+    for (var i = 0; i < n; i++) {
+      final xi = x[i], yi = y[i], zi = z[i], qi = q[i];
+      for (var j = i + 1; j < n; j++) {
+        final d = xi * x[j] + yi * y[j] + zi * z[j];
+        if (d >= 0 && 2 * d * d >= qi * q[j]) count++;
+      }
+    }
+  } else {
+    final len = Float64List(n);
+    for (var i = 0; i < n; i++) len[i] = sqrt((x[i] * x[i] + y[i] * y[i] + z[i] * z[i]).toDouble());
+    const quarter = pi / 4;
+    for (var i = 0; i < n; i++) {
+      final xi = x[i], yi = y[i], zi = z[i], li = len[i];
+      for (var j = i + 1; j < n; j++) {
+        final d = (xi * x[j] + yi * y[j] + zi * z[j]).toDouble();
+        if (acos(d / (li * len[j])) <= quarter) count++;
+      }
+    }
+  }
+  final ns = elapsedNs(t);
+  print('CHECK $count');
+  print('NS $ns');
+}

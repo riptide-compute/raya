@@ -1,0 +1,47 @@
+// Parallel mandelbrot (same pixels as mandelbrot.ray), n x n, rows interleaved over W isolates.
+// Isolates share no memory: each worker returns its own rows (Isolate.run hands the result back without a copy),
+// and the main isolate copies them into the final bitmap; that copy is inside the timed region.
+import 'raya:isolate';
+import 'raya:typed_data';
+import 'common.ray';
+
+Uint8List rows(int n, int w, int workers) {
+  final rowBytes = (n + 7) >> 3;
+  final mine = (n - w + workers - 1) ~/ workers;
+  final out = Uint8List(rowBytes * mine);
+  var r = 0;
+  for (var y = w; y < n; y += workers, r++) {
+    final ci = 2.0 * y / n - 1.0;
+    for (var x = 0; x < n; x++) {
+      final cr = 2.0 * x / n - 1.5;
+      var zr = 0.0, zi = 0.0, tr = 0.0, ti = 0.0;
+      for (var i = 0; i < 50 && tr + ti <= 4.0; i++) {
+        zi = 2.0 * zr * zi + ci;
+        zr = tr - ti + cr;
+        tr = zr * zr;
+        ti = zi * zi;
+      }
+      if (tr + ti <= 4.0) out[r * rowBytes + (x >> 3)] |= 0x80 >> (x & 7);
+    }
+  }
+  return out;
+}
+
+Future<void> main(List<String> args) async {
+  final n = args.isNotEmpty ? int.parse(args[0]) : 8000;
+  final workers = args.length > 1 ? int.parse(args[1]) : 8;
+  final rowBytes = (n + 7) >> 3;
+  final out = Uint8List(rowBytes * n);
+  final t = Stopwatch()..start();
+  final parts = await Future.wait([for (var w = 0; w < workers; w++) Isolate.run(() => rows(n, w, workers))]);
+  for (var w = 0; w < workers; w++) {
+    final p = parts[w];
+    var r = 0;
+    for (var y = w; y < n; y += workers, r++) {
+      out.setRange(y * rowBytes, (y + 1) * rowBytes, p, r * rowBytes);
+    }
+  }
+  final ns = elapsedNs(t);
+  print('CHECK ${u64(fnvBytes(fnvOffset, out))}');
+  print('NS $ns');
+}

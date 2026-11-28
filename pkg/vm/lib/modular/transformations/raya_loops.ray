@@ -1,5 +1,5 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-007): allocation-free loops.
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Copyright (c) 2026, Riptide. Raya (SP-007): allocation-free loops.
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // Loops over typed lists: `for (x in l)` and `l.forEach(f)`,
 // where `l`'s static type is a typed-data list (`Float64List`, `Int32List`,

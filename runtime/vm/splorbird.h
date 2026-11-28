@@ -6,7 +6,7 @@
 // bytecode (dart2bytecode in patch mode, from Raya's splorbird_link) whose
 // functions replace release functions; they run in the dynamic-modules
 // interpreter. No machine code is created or changed. See
-// docs/engine/splorbird-ios.md in the SplitClub monorepo.
+// Riptide's code-push design notes.
 
 #ifndef RUNTIME_VM_SPLORBIRD_H_
 #define RUNTIME_VM_SPLORBIRD_H_

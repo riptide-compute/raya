@@ -1,0 +1,127 @@
+// Matrix multiply C = A·B (row-major, n x n), modes f32, f64, i8 (exact int32 result).
+// impl "kernel": Raya's matrix-unit kernels exported by the Raya runtime (raya_matmul_f32_f32 / f64_f64 / s8s8_i32),
+//   called from Raya with leaf @Native calls on typed data; RAYA_MATRIX_THREADS pins the thread count.
+// impl "loops": plain Raya i-k-j loops on typed lists, one isolate.
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:typed_data';
+import 'common.ray';
+
+@Native<Void Function(Pointer<Float>, Pointer<Float>, Pointer<Float>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_f32_f32', isLeaf: true)
+external void _f32(Pointer<Float> a, Pointer<Float> b, Pointer<Float> c, int m, int n, int k, int bRows);
+
+@Native<Void Function(Pointer<Double>, Pointer<Double>, Pointer<Double>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_f64_f64', isLeaf: true)
+external void _f64(Pointer<Double> a, Pointer<Double> b, Pointer<Double> c, int m, int n, int k, int bRows);
+
+@Native<Void Function(Pointer<Int8>, Pointer<Int8>, Pointer<Int32>, Int64, Int64, Int64, Int64)>(
+    symbol: 'raya_matmul_s8s8_i32', isLeaf: true)
+external void _i8(Pointer<Int8> a, Pointer<Int8> b, Pointer<Int32> c, int m, int n, int k, int bRows);
+
+int va(int i) => (i * 7919) % 255 - 127;
+int vb(int i) => (i * 104729 + 13) % 255 - 127;
+
+void dump(TypedData c) {
+  final path = Platform.environment['BENCH_DUMP'];
+  if (path != null) File(path).writeAsBytesSync(c.buffer.asUint8List(c.offsetInBytes, c.lengthInBytes));
+}
+
+void main(List<String> args) {
+  final mode = args.isNotEmpty ? args[0] : 'f32';
+  final n = args.length > 1 ? int.parse(args[1]) : 1024;
+  final loops = args.length > 2 && args[2] == 'loops';
+  // kernel calls: 1 warm-up + reps timed calls, NS = mean per call (loops run once)
+  final reps = args.length > 3 ? int.parse(args[3]) : 1;
+  final nn = n * n;
+  final t = Stopwatch();
+  if (mode == 'i8') {
+    final a = Int8List(nn), b = Int8List(nn), c = Int32List(nn);
+    for (var i = 0; i < nn; i++) {
+      a[i] = va(i);
+      b[i] = vb(i);
+    }
+    t.start();
+    if (loops) {
+      for (var i = 0; i < n; i++) {
+        final ci = i * n;
+        for (var k = 0; k < n; k++) {
+          final aik = a[i * n + k], bk = k * n;
+          for (var j = 0; j < n; j++) c[ci + j] += aik * b[bk + j];
+        }
+      }
+    } else {
+      t.stop();
+      _i8(a.address, b.address, c.address, n, n, n, 0);
+      t.reset();
+      t.start();
+      for (var r = 0; r < reps; r++) _i8(a.address, b.address, c.address, n, n, n, 0);
+    }
+    t.stop();
+    var s = 0;
+    for (final v in c) s += v;
+    print('CHECK $s ${u64(fnvBytes(fnvOffset, c.buffer.asUint8List()))}');
+    dump(c);
+  } else if (mode == 'f64') {
+    final a = Float64List(nn), b = Float64List(nn), c = Float64List(nn);
+    for (var i = 0; i < nn; i++) {
+      a[i] = va(i) / 127.0;
+      b[i] = vb(i) / 127.0;
+    }
+    t.start();
+    if (loops) {
+      for (var i = 0; i < n; i++) {
+        final ci = i * n;
+        for (var k = 0; k < n; k++) {
+          final aik = a[i * n + k], bk = k * n;
+          for (var j = 0; j < n; j++) c[ci + j] += aik * b[bk + j];
+        }
+      }
+    } else {
+      t.stop();
+      _f64(a.address, b.address, c.address, n, n, n, 0);
+      t.reset();
+      t.start();
+      for (var r = 0; r < reps; r++) _f64(a.address, b.address, c.address, n, n, n, 0);
+    }
+    t.stop();
+    var s = 0.0, sa = 0.0;
+    for (final v in c) {
+      s += v * v;
+      sa += v.abs();
+    }
+    print('CHECKF ${s.toStringAsExponential(6)} ${sa.toStringAsExponential(6)}');
+    dump(c);
+  } else {
+    final a = Float32List(nn), b = Float32List(nn), c = Float32List(nn);
+    for (var i = 0; i < nn; i++) {
+      a[i] = va(i) / 127.0;
+      b[i] = vb(i) / 127.0;
+    }
+    t.start();
+    if (loops) {
+      for (var i = 0; i < n; i++) {
+        final ci = i * n;
+        for (var k = 0; k < n; k++) {
+          final aik = a[i * n + k], bk = k * n;
+          for (var j = 0; j < n; j++) c[ci + j] += aik * b[bk + j];
+        }
+      }
+    } else {
+      t.stop();
+      _f32(a.address, b.address, c.address, n, n, n, 0);
+      t.reset();
+      t.start();
+      for (var r = 0; r < reps; r++) _f32(a.address, b.address, c.address, n, n, n, 0);
+    }
+    t.stop();
+    var s = 0.0, sa = 0.0;
+    for (final v in c) {
+      s += v * v;
+      sa += v.abs();
+    }
+    print('CHECKF ${s.toStringAsExponential(6)} ${sa.toStringAsExponential(6)}');
+    dump(c);
+  }
+  print('NS ${loops ? elapsedNs(t) : elapsedNs(t) ~/ reps}');
+}

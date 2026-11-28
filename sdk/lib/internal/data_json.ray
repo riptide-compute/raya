@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-016): JSON for data classes.
+// Copyright (c) 2026, Riptide. Raya (SP-016): JSON for data classes.
 //
 // Helpers called by the bodies that pkg/kernel's raya_data_json transformation
 // (run by every target) writes for `toJson` and `fromJson` on data classes.

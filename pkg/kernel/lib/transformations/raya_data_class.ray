@@ -1,5 +1,5 @@
-// Copyright (c) 2026, SplitClub. Raya: data class equality by content.
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Copyright (c) 2026, Riptide. Raya: data class equality by content.
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // The data-class desugaring marks the `==` and `hashCode` it synthesizes with
 // `@pragma('raya:data')`. They compare fields with `==`, which for `List`,

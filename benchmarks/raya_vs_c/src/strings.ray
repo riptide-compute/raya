@@ -1,0 +1,20 @@
+// String building, idiomatic Raya: StringBuffer with interpolation-free writes, toString() at the end. One isolate.
+import 'common.ray';
+
+void main(List<String> args) {
+  final n = args.isNotEmpty ? int.parse(args[0]) : 5000000;
+  final t = Stopwatch()..start();
+  final b = StringBuffer();
+  for (var i = 0; i < n; i++) {
+    b
+      ..write('key')
+      ..write(i)
+      ..write('=')
+      ..write(i * 7)
+      ..write(';');
+  }
+  final s = b.toString();
+  final ns = elapsedNs(t);
+  print('CHECK ${s.length} ${u64(fnvBytes(fnvOffset, s.codeUnits))}');
+  print('NS $ns');
+}

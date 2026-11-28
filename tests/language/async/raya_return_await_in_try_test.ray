@@ -1,5 +1,5 @@
-// Copyright (c) 2026, SplitClub. Raya (#2154).
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Copyright (c) 2026, Riptide. Raya (#2154).
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 
 // Inside `try`, `return e;` in an async function awaits `e` when it is a
 // `Future<F>`: the `catch` sees the error and `finally` runs after the future

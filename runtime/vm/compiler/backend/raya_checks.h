@@ -1,5 +1,5 @@
 // Raya (SP-006): bounds-check elimination by loop versioning and check
-// combining (AOT). Raya is SplitClub's fork of the Dart SDK; see
+// combining (AOT). Raya is Riptide's fork of the Dart SDK; see
 // RAYA_PATCHES.md.
 
 #ifndef RUNTIME_VM_COMPILER_BACKEND_RAYA_CHECKS_H_

@@ -1,0 +1,240 @@
+# Getting started with Raya
+
+This page takes you from nothing to a tested, compiled program. It takes about ten minutes. Every command
+and every output below was run on a real Raya SDK.
+
+- [Install](#install)
+- [Your first program](#your-first-program)
+- [A project](#a-project)
+- [Add a package](#add-a-package)
+- [Test it](#test-it)
+- [Compile it to one native executable](#compile-it-to-one-native-executable)
+- [JIT, AOT and hot reload](#jit-aot-and-hot-reload)
+- [Where to go next](#where-to-go-next)
+
+## Install
+
+Pick one. All three install the same SDK, which gives you one command: `raya`.
+
+| Method | Command |
+|---|---|
+| Homebrew | `brew install riptide-compute/tap/raya` |
+| Install script | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
+| mise | `mise use -g github:riptide-compute/raya` |
+
+> **Platforms today:** builds exist for **macOS on Apple silicon** only. Linux (x64, arm64) and Windows
+> (x64) builds will come from the release workflow; until then the install script and mise have nothing to
+> install on those systems.
+
+Check that it worked:
+
+```sh
+raya --version
+```
+
+```text
+Raya SDK version: 0.0.1 (Unknown timestamp) on "macos_arm64"
+```
+
+## Your first program
+
+Raya source files end in `.ray`. A program starts at a top-level function called `main`.
+
+Create `hello.ray`:
+
+<!-- run: raya run -->
+```raya
+void main() {
+  print('Hello, Raya!');
+}
+```
+
+Run it:
+
+```sh
+raya run hello.ray
+```
+
+```text
+Hello, Raya!
+```
+
+`raya run` compiles the file and runs it straight away. There is no separate build step while you work.
+
+## A project
+
+A single file is fine for experiments. As soon as you want dependencies or tests, make a project. A project
+is a folder with a `pubspec.yaml`, which names the project and lists what it depends on.
+
+```sh
+raya create hello_raya
+```
+
+```text
+  .gitignore
+  analysis_options.yaml
+  CHANGELOG.md
+  pubspec.yaml
+  README.md
+  bin/hello_raya.ray
+  lib/hello_raya.ray
+  test/hello_raya_test.ray
+
+Running pub get...
+  Resolving dependencies...
+  Downloading packages...
+  Changed 50 dependencies!
+
+Created project hello_raya in hello_raya! In order to get started, run the following commands:
+
+  cd hello_raya
+  raya run
+```
+
+`raya create` downloads the project's dependencies, so it needs a network connection.
+
+What each part is for:
+
+| Path | What it holds |
+|---|---|
+| `bin/hello_raya.ray` | The program's `main`. `raya run` with no file runs this one. |
+| `lib/hello_raya.ray` | Code other files import, as `package:hello_raya/hello_raya.ray`. |
+| `test/hello_raya_test.ray` | Tests, run by `raya test`. |
+| `pubspec.yaml` | The project's name, SDK constraint and dependencies. |
+| `analysis_options.yaml` | Settings for the analyzer and lints. |
+
+`lib/hello_raya.ray`:
+
+```raya-fragment
+int calculate() {
+  return 6 * 7;
+}
+```
+
+`bin/hello_raya.ray`:
+
+```raya-fragment
+import 'package:hello_raya/hello_raya.ray' as hello_raya;
+
+void main(List<String> arguments) {
+  print('Hello world: ${hello_raya.calculate()}!');
+}
+```
+
+Run it from inside the project:
+
+```sh
+cd hello_raya
+raya run
+```
+
+```text
+Hello world: 42!
+```
+
+Other templates: `raya create -t <template>` with `cli` (argument parsing), `package` (a library),
+`server-shelf` (an HTTP server) or `web`.
+
+## Add a package
+
+Packages come from the [pub.dev](https://pub.dev) registry. `raya pub add` adds one to `pubspec.yaml` and
+downloads it:
+
+```sh
+raya pub add collection
+```
+
+```text
+Resolving dependencies...
+Downloading packages...
+  collection 1.19.1 (from transitive dependency to direct dependency)
+Changed 1 dependency!
+```
+
+Packages on pub.dev are written for Dart. Raya rewrites each one as it downloads it (`dart:` imports become
+`raya:`, `.dart` files become `.ray`), so you import them with `.ray` paths like any other Raya code.
+[Coming from Dart](coming-from-dart.md#packages-from-pubdev) explains the rewrite.
+
+Use it in `bin/hello_raya.ray`:
+
+```raya-fragment
+import 'package:collection/collection.ray';
+import 'package:hello_raya/hello_raya.ray' as hello_raya;
+
+void main(List<String> arguments) {
+  print('Hello world: ${hello_raya.calculate()}!');
+  final words = ['raya', 'is', 'here'];
+  print(words.sortedBy<num>((w) => w.length));
+}
+```
+
+```sh
+raya run
+```
+
+```text
+Hello world: 42!
+[is, raya, here]
+```
+
+## Test it
+
+Tests use `package:test`, which `raya create` already added. `test/hello_raya_test.ray`:
+
+```raya-fragment
+import 'package:hello_raya/hello_raya.ray';
+import 'package:test/test.ray';
+
+void main() {
+  test('calculate', () {
+    expect(calculate(), 42);
+  });
+}
+```
+
+```sh
+raya test
+```
+
+```text
+00:00 +0: loading test/hello_raya_test.ray
+00:00 +0: test/hello_raya_test.ray: calculate
+00:00 +1: All tests passed!
+```
+
+## Compile it to one native executable
+
+`raya run` is for development. To ship a program, compile it ahead of time into one native executable. The
+result starts fast, needs no SDK on the machine that runs it, and gets Raya's AOT-only optimizations (see
+the next section).
+
+```sh
+raya compile exe bin/hello_raya.ray -o hello
+./hello
+```
+
+```text
+Generated: <your project>/hello
+Hello world: 42!
+```
+
+The executable for this project is about 8 MB. It runs on the same operating system and CPU it was built
+on.
+
+## JIT, AOT and hot reload
+
+Raya has two ways to run code, and you use both. **`raya run` uses the JIT** (just-in-time compiler): it
+starts from source in a moment, compiles functions as they run, and keeps a VM service open so an IDE
+debugger can set breakpoints, inspect values and hot-reload changed code into the running program without
+restarting it. **`raya compile exe` uses the AOT** (ahead-of-time) compiler: it compiles the whole program
+once, before it runs, into machine code. Several Raya features do their real work only in AOT: value
+classes and records turned into registers, native SIMD instructions, numeric loops compiled through LLVM. Your program gives the same answers either way; AOT is where it gets fast. So: develop with
+`raya run`, measure and ship with `raya compile exe`.
+
+## Where to go next
+
+- [Coming from Dart](coming-from-dart.md): what is the same, what is different, and a table of every name
+  that changed.
+- [Language tour](language/index.md): what Raya adds to the language, one short example each.
+- [RAYA_PATCHES.md](../../RAYA_PATCHES.md): every change Raya makes on top of Dart, with the test that
+  guards it and whether it is in `main` yet.

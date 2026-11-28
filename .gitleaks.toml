@@ -1,0 +1,6 @@
+# Upstream Dart and pub test data: fake keys, test certificates, and pub's own leak-detector patterns.
+[extend]
+useDefault = true
+[allowlist]
+description = "upstream test fixtures and detector patterns"
+paths = ['''^third_party/''', '''^tests/standalone/io/''', '''^pkg/analyzer/test/''', '''^pkg/compiler/test/codesize/''', '''^pkg/dwds_test_common/fixtures/''', '''^pkg/dtd_impl/dtd_protocol.md''']

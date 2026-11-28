@@ -1,0 +1,43 @@
+// Builds every contestant (nice -n 5) and records toolchain versions in results/toolchain.txt.
+//   raya run build.ray            (RAYA=<path to raya> to pick the SDK; default: Raya main build)
+import 'raya:io';
+
+final raya = Platform.environment['RAYA'] ?? 'raya'; // the raya on PATH, or RAYA=/path/to/raya
+const cFlags = ['-O3', '-mcpu=native'];
+const cxxFlags = ['-O3', '-mcpu=native', '-std=c++20'];
+const programs = ['nbody', 'spectralnorm', 'binarytrees', 'fannkuch', 'mandelbrot', 'json', 'strings', 'hashmap',
+  'matmul', 'geometry', 'parallel', 'hello'];
+
+Future<void> sh(List<String> cmd) async {
+  final r = await Process.run('nice', ['-n', '5', ...cmd]);
+  if (r.exitCode != 0) throw 'failed: ${cmd.join(' ')}\n${r.stdout}${r.stderr}';
+}
+
+Future<String> out(String exe, List<String> args) async {
+  final r = await Process.run(exe, args);
+  return '${r.stdout}${r.stderr}'.trim();
+}
+
+Future<void> main() async {
+  Directory('bin').createSync();
+  Directory('results').createSync();
+  for (final p in programs) {
+    final extra = p == 'matmul' ? ['-framework', 'Accelerate'] : <String>[];
+    await sh(['clang', ...cFlags, '-o', 'bin/${p}_c', 'src/$p.c', ...extra]);
+    await sh(['clang++', ...cxxFlags, '-o', 'bin/${p}_cpp', 'src/$p.cc']);
+    await sh([raya, 'compile', 'exe', 'src/$p.ray', '-o', 'bin/${p}_raya']);
+    stdout.writeln('built $p');
+  }
+  await sh(['clang', '-O2', '-o', 'bin/spawnloop', 'src/spawnloop.c']);
+  final info = StringBuffer()
+    ..writeln('date: ${DateTime.now().toIso8601String()}')
+    ..writeln('machine: ${await out('sysctl', ['-n', 'machdep.cpu.brand_string'])}, '
+        '${await out('sysctl', ['-n', 'hw.ncpu'])} cores, ${int.parse(await out('sysctl', ['-n', 'hw.memsize'])) >> 30} GB')
+    ..writeln('os: ${await out('sw_vers', ['-productVersion'])} (${await out('uname', ['-r'])})')
+    ..writeln('raya: ${await out(raya, ['--version'])} [$raya]')
+    ..writeln('clang: ${(await out('clang', ['--version'])).split('\n').first}')
+    ..writeln('clang++: ${(await out('clang++', ['--version'])).split('\n').first}')
+    ..writeln('C flags: ${cFlags.join(' ')}; C++ flags: ${cxxFlags.join(' ')}; Raya: raya compile exe (AOT)');
+  File('results/toolchain.txt').writeAsStringSync(info.toString());
+  stdout.write(info);
+}

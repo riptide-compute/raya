@@ -1,5 +1,5 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-002): `@pragma('raya:value')`.
-// Raya is SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md.
+// Copyright (c) 2026, Riptide. Raya (SP-002): `@pragma('raya:value')`.
+// Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // Value classes have no identity. This transformation makes that a property
 // of the program instead of a hope (B1, #1095; B3, #1097):

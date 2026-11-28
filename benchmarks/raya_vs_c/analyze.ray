@@ -1,0 +1,166 @@
+// Reads results/runs.jsonl and writes results/summary.json + results/tables.md.
+// Per variant: median kernel time, bootstrap 95% CI of the median (10,000 resamples), load (median / max of the
+// per-run 1-minute load), correctness (every run's CHECK equal within its group; CHECKF within a relative tolerance).
+// Rows are "publishable" when at least 15 runs of the variant had load < 4.5; then only those runs are used.
+// Otherwise every run is used and the row is "preview".
+//   raya run analyze.ray [--limit 4.5]
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math';
+
+const minRuns = 15;
+final rng = Random(20261124);
+
+double median(List<double> xs) {
+  final s = [...xs]..sort();
+  final m = s.length >> 1;
+  return s.length.isOdd ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+List<double> resampleMedians(List<double> xs, int b) =>
+    [for (var i = 0; i < b; i++) median([for (var j = 0; j < xs.length; j++) xs[rng.nextInt(xs.length)]])];
+
+(double, double) ci(List<double> boot) {
+  final s = [...boot]..sort();
+  return (s[(0.025 * (s.length - 1)).round()], s[(0.975 * (s.length - 1)).round()]);
+}
+
+double tolFor(String bench) => bench.startsWith('matmul-f32') ? 1e-4 : 2e-6;
+
+bool sameCheck(String a, String b, String bench) {
+  if (a == b) return true;
+  if (!a.startsWith('CHECKF') || !b.startsWith('CHECKF')) return false;
+  final x = a.split(' ').skip(1).map(double.parse).toList(), y = b.split(' ').skip(1).map(double.parse).toList();
+  if (x.length != y.length) return false;
+  for (var i = 0; i < x.length; i++) {
+    if ((x[i] - y[i]).abs() > tolFor(bench) * max(x[i].abs(), y[i].abs()) + 1e-12) return false;
+  }
+  return true;
+}
+
+void main(List<String> args) {
+  final limit = args.contains('--limit') ? double.parse(args[args.indexOf('--limit') + 1]) : 4.5;
+  final rows = File('results/runs.jsonl')
+      .readAsLinesSync()
+      .where((l) => l.trim().isNotEmpty)
+      .map((l) => jsonDecode(l) as Map<String, dynamic>)
+      .where((r) => r['exit'] == 0 && (r['ns'] as int) > 0)
+      .toList();
+  final keys = <String>[];
+  final byKey = <String, List<Map<String, dynamic>>>{};
+  for (final r in rows) {
+    final k = '${r['bench']}|${r['variant']}';
+    if (!byKey.containsKey(k)) keys.add(k);
+    (byKey[k] ??= []).add(r);
+  }
+  // Reference CHECK per group: the C variant's most common value (else the first seen).
+  final groupRef = <String, String>{};
+  for (final r in rows) {
+    final g = r['group'] as String;
+    if (r['lang'] == 'C' || !groupRef.containsKey(g)) {
+      if (r['lang'] == 'C' || groupRef[g] == null) groupRef[g] = r['check'] as String;
+    }
+  }
+  final out = <Map<String, dynamic>>[];
+  final boots = <String, List<double>>{};
+  for (final k in keys) {
+    final all = byKey[k]!;
+    final quiet = all.where((r) => (r['load1'] as num) < limit).toList();
+    final publishable = quiet.length >= minRuns;
+    final use = publishable ? quiet : all;
+    final ms = [for (final r in use) (r['ns'] as int) / 1e6];
+    final loads = [for (final r in use) (r['load1'] as num).toDouble()];
+    final boot = resampleMedians(ms, 10000);
+    boots[k] = boot;
+    final (lo, hi) = ci(boot);
+    final bench = all.first['bench'] as String, group = all.first['group'] as String;
+    final ref = groupRef[group]!;
+    final bad = use.where((r) => !sameCheck(r['check'] as String, ref, bench)).length;
+    out.add({
+      'bench': bench, 'variant': all.first['variant'], 'lang': all.first['lang'], 'group': group,
+      'n': use.length, 'runs_total': all.length, 'median_ms': median(ms), 'ci_lo_ms': lo, 'ci_hi_ms': hi,
+      'load_median': median(loads), 'load_max': loads.reduce(max), 'status': publishable ? 'publishable' : 'preview',
+      'check': use.first['check'], 'check_ok': bad == 0, 'check_mismatches': bad, 'check_ref': ref,
+    });
+  }
+  // Ratios: C (or C++) median / Raya median, > 1 means Raya is faster. CI from the paired bootstrap medians.
+  String fmt(double ms) => ms >= 100 ? ms.toStringAsFixed(0) : ms >= 10 ? ms.toStringAsFixed(1) : ms >= 1 ? ms.toStringAsFixed(2) : ms.toStringAsFixed(3);
+  final md = StringBuffer();
+  final benches = [for (final o in out) o['bench'] as String].toSet();
+  for (final b in benches) {
+    final vs = out.where((o) => o['bench'] == b).toList()..sort((x, y) => (x['median_ms'] as double).compareTo(y['median_ms'] as double));
+    md
+      ..writeln('### $b')
+      ..writeln()
+      ..writeln('| variant | median ms | 95% CI ms | runs | load median / max | status | correctness |')
+      ..writeln('|---|---|---|---|---|---|---|');
+    for (final o in vs) {
+      md.writeln('| ${o['variant']} | ${fmt(o['median_ms'])} | ${fmt(o['ci_lo_ms'])}–${fmt(o['ci_hi_ms'])} | ${o['n']} | '
+          '${(o['load_median'] as double).toStringAsFixed(1)} / ${(o['load_max'] as double).toStringAsFixed(1)} | ${o['status']} | '
+          '${o['check_ok'] ? 'equal (${o['group']})' : '${o['check_mismatches']} runs differ: ${o['check']} vs ${o['check_ref']}'} |');
+    }
+    md.writeln();
+  }
+  final ratios = <Map<String, dynamic>>[];
+  void ratio(String bench, String raya, String other) {
+    final a = boots['$bench|$raya'], c = boots['$bench|$other'];
+    if (a == null || c == null) return;
+    final r = [for (var i = 0; i < a.length; i++) c[i] / a[i]];
+    final (lo, hi) = ci(r);
+    final ra = out.firstWhere((o) => o['bench'] == bench && o['variant'] == raya);
+    final oc = out.firstWhere((o) => o['bench'] == bench && o['variant'] == other);
+    ratios.add({
+      'bench': bench, 'raya': raya, 'other': other, 'raya_ms': ra['median_ms'], 'other_ms': oc['median_ms'],
+      'ratio': (oc['median_ms'] as double) / (ra['median_ms'] as double), 'ci_lo': lo, 'ci_hi': hi,
+      'status': ra['status'] == 'publishable' && oc['status'] == 'publishable' ? 'publishable' : 'preview',
+      'load_max': max(ra['load_max'] as double, oc['load_max'] as double),
+    });
+  }
+
+  for (final b in ['nbody', 'spectralnorm', 'binarytrees', 'fannkuch', 'mandelbrot', 'json', 'strings', 'hashmap', 'parallel', 'startup']) {
+    ratio(b, 'Raya', 'C');
+    ratio(b, 'Raya', 'C++');
+  }
+  for (final m in ['f32', 'f64']) {
+    for (final n in [1024, 2048]) {
+      ratio('matmul-$m-$n', 'Raya kernel', 'C + Accelerate');
+      ratio('matmul-$m-$n', 'Raya kernel, 1 thread', 'C + Accelerate, 1 thread');
+      ratio('matmul-$m-$n', 'Raya kernel', 'C loops');
+      ratio('matmul-$m-$n', 'Raya kernel', 'C++ loops');
+      ratio('matmul-$m-$n', 'Raya loops', 'C loops');
+    }
+  }
+  for (final n in [1024, 2048]) {
+    ratio('matmul-i8-$n', 'Raya kernel', 'C loops');
+    ratio('matmul-i8-$n', 'Raya kernel, 1 thread', 'C loops');
+    ratio('matmul-i8-$n', 'Raya kernel', 'C++ loops');
+    ratio('matmul-i8-$n', 'Raya loops', 'C loops');
+  }
+  ratio('geometry', 'Raya rational', 'C trig');
+  ratio('geometry', 'Raya rational', 'C++ trig');
+  ratio('geometry', 'Raya rational', 'C rational');
+  ratio('geometry', 'Raya rational', 'C++ rational');
+  ratio('geometry', 'Raya trig', 'C trig');
+  md
+    ..writeln('### Ratios (other / Raya; above 1 = Raya faster)')
+    ..writeln()
+    ..writeln('| benchmark | Raya | vs | Raya ms | other ms | ratio | 95% CI | status | max load |')
+    ..writeln('|---|---|---|---|---|---|---|---|---|');
+  for (final r in ratios) {
+    md.writeln('| ${r['bench']} | ${r['raya']} | ${r['other']} | ${fmt(r['raya_ms'])} | ${fmt(r['other_ms'])} | '
+        '${(r['ratio'] as double).toStringAsFixed(2)}× | ${(r['ci_lo'] as double).toStringAsFixed(2)}–${(r['ci_hi'] as double).toStringAsFixed(2)} | '
+        '${r['status']} | ${(r['load_max'] as double).toStringAsFixed(1)} |');
+  }
+  // Binary sizes (bytes) of the hello-world executables.
+  final sizes = {for (final l in ['raya', 'c', 'cpp']) l: File('bin/hello_$l').lengthSync()};
+  md
+    ..writeln()
+    ..writeln('### Hello-world executable size')
+    ..writeln()
+    ..writeln('| Raya (`raya compile exe`) | C | C++ |')
+    ..writeln('|---|---|---|')
+    ..writeln('| ${sizes['raya']} B | ${sizes['c']} B | ${sizes['cpp']} B |');
+  File('results/summary.json').writeAsStringSync(const JsonEncoder.withIndent(' ').convert({'variants': out, 'ratios': ratios, 'sizes': sizes, 'limit': limit}));
+  File('results/tables.md').writeAsStringSync(md.toString());
+  stdout.write(md);
+}

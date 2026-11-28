@@ -1,4 +1,4 @@
-// Raya (SP-019): the CPU matrix unit from Raya. Raya is SplitClub's fork of
+// Raya (SP-019): the CPU matrix unit from Raya. Raya is Riptide's fork of
 // the Dart SDK; see RAYA_PATCHES.md.
 //
 // Matrix multiply C = A · op(B), row-major, exported as C symbols that Raya
