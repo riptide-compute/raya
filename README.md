@@ -137,26 +137,30 @@ n-body, mandelbrot, JSON), is in **[docs/benchmarks.md](docs/benchmarks.md)**, w
 Every change is listed in [RAYA_PATCHES.md](RAYA_PATCHES.md) with the test that guards it. A change without
 a guarding test isn't accepted, and `main` only moves when every test passes.
 
-**In `main` today**
+**In `main` today** ([the full guide](docs/raya/README.md))
 
 - **Value classes** (`@pragma('raya:value')`): no identity, so vectors, rotors and fractions live in
-  registers instead of on the heap.
-- **Data classes**: `==`, `hashCode`, `toString` and `copyWith` from the primary constructor, with no code
-  generator (`--enable-experiment=raya-data-classes`).
-- **Allocation-free hot loops**: escape analysis turns records and value classes into registers.
+  registers instead of on the heap; their fields are stored inline in other objects, one unboxed slot each.
+- **Data classes**: `==`, `hashCode`, `toString`, `copyWith` and **JSON** (`toJson` / `fromJson`) from the
+  primary constructor, with no code generator (`--enable-experiment=raya-data-classes`).
+- **Allocation-free hot loops**: escape analysis turns records and value classes into registers, and bounds
+  checks are hoisted out of loops, one proven guard per loop nest.
 - **Native SIMD on arm64**: `Float32x4`, `Int32x4` and `Float64x2` operations become single NEON
-  instructions, with int8 dot products, multiply-accumulate and byte table lookups.
+  instructions, with int8 dot products, multiply-accumulate, byte table lookups and a float32 loop vectoriser.
 - **The CPU's matrix unit**: float32, exact int8 → int32 and int16 → int64 matrix multiply in the runtime.
+- **LLVM for numeric code**: `raya compile exe` can compile numeric loops with LLVM (`@pragma('raya:native')`).
+- **Code push for iOS**: patch a released app's functions with verified bytecode, no new App Store build.
 - **Shared data between isolates** (`raya:concurrent`) on stable builds.
+- **Const functions** that run at compile time (`--enable-experiment=raya-const-functions`).
+- **Packages**: `raya add` / `raya get` / `raya pkg`, registry packages converted to Raya as they download,
+  and build hooks that generate sources every tool sees, with no generated files in git.
 - **Parallel AOT compilation**: `raya compile` uses every core.
+- **Zero failing and zero skipped tests** on macOS arm64, JIT and AOT.
 
 **Landing next**
 
-- Value-class fields stored inline in other objects, one unboxed slot per field.
-- Bounds checks hoisted out of loops: one proven guard per loop nest.
-- `const` functions that run at compile time.
-- JSON for data classes, with no `build_runner`.
-- Zero failing and zero skipped tests on macOS arm64, JIT and AOT.
+- The IDE evaluates const function calls (hover, fixes and assists).
+- Ready-made SDK downloads for macOS and Linux, with Homebrew and a one-line installer.
 
 ## Written in Raya
 
