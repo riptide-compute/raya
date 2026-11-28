@@ -172,6 +172,7 @@ a guarding test isn't accepted, and `main` only moves when every test passes.
 ## Build from source
 
 Raya's own tools are written in Raya, so building Raya needs a Raya SDK first (the bootstrap).
+`--download` fetches it from the first GitHub release, which is being built now.
 
 ```sh
 git clone https://github.com/riptide-compute/raya.git && cd raya
