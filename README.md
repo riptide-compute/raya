@@ -174,7 +174,23 @@ Raya is free and open source. If it helps you, help keep it moving:
 
 ### Sponsors
 
-*Your company here.* [Become a sponsor](https://riptidecompute.com/support#sponsors).
+These spots are open. Claim one and your company's logo goes here and on [riptidecompute.com/raya](https://riptidecompute.com/raya).
+
+**Founding Partners**
+
+<p><a href="https://pay.splitclub.com/b/eVqeVd8jRfHH5Om6AE5EY0d"><img src="https://riptidecompute.com/assets/img/sponsor-founding.svg" width="270" alt="Your logo here: founding spot available"></a> <a href="https://pay.splitclub.com/b/eVqeVd8jRfHH5Om6AE5EY0d"><img src="https://riptidecompute.com/assets/img/sponsor-founding.svg" width="270" alt="Your logo here: founding spot available"></a> <a href="https://pay.splitclub.com/b/eVqeVd8jRfHH5Om6AE5EY0d"><img src="https://riptidecompute.com/assets/img/sponsor-founding.svg" width="270" alt="Your logo here: founding spot available"></a> </p>
+
+**Gold**
+
+<p><a href="https://pay.splitclub.com/b/fZu8wPfMjbrrccK8IM5EY0e"><img src="https://riptidecompute.com/assets/img/sponsor-gold.svg" width="200" alt="Your logo here: gold spot available"></a> <a href="https://pay.splitclub.com/b/fZu8wPfMjbrrccK8IM5EY0e"><img src="https://riptidecompute.com/assets/img/sponsor-gold.svg" width="200" alt="Your logo here: gold spot available"></a> <a href="https://pay.splitclub.com/b/fZu8wPfMjbrrccK8IM5EY0e"><img src="https://riptidecompute.com/assets/img/sponsor-gold.svg" width="200" alt="Your logo here: gold spot available"></a> <a href="https://pay.splitclub.com/b/fZu8wPfMjbrrccK8IM5EY0e"><img src="https://riptidecompute.com/assets/img/sponsor-gold.svg" width="200" alt="Your logo here: gold spot available"></a> </p>
+
+**Silver**
+
+<p><a href="https://pay.splitclub.com/b/eVq4gz0RpeDDdgOcZ25EY0f"><img src="https://riptidecompute.com/assets/img/sponsor-silver.svg" width="160" alt="Your logo here: silver spot available"></a> <a href="https://pay.splitclub.com/b/eVq4gz0RpeDDdgOcZ25EY0f"><img src="https://riptidecompute.com/assets/img/sponsor-silver.svg" width="160" alt="Your logo here: silver spot available"></a> <a href="https://pay.splitclub.com/b/eVq4gz0RpeDDdgOcZ25EY0f"><img src="https://riptidecompute.com/assets/img/sponsor-silver.svg" width="160" alt="Your logo here: silver spot available"></a> <a href="https://pay.splitclub.com/b/eVq4gz0RpeDDdgOcZ25EY0f"><img src="https://riptidecompute.com/assets/img/sponsor-silver.svg" width="160" alt="Your logo here: silver spot available"></a> <a href="https://pay.splitclub.com/b/eVq4gz0RpeDDdgOcZ25EY0f"><img src="https://riptidecompute.com/assets/img/sponsor-silver.svg" width="160" alt="Your logo here: silver spot available"></a> </p>
+
+**Bronze**
+
+<p><a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> <a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> <a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> <a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> <a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> <a href="https://pay.splitclub.com/b/7sY28rdEbdzzb8G9MQ5EY0g"><img src="https://riptidecompute.com/assets/img/sponsor-bronze.svg" width="130" alt="Your logo here: bronze spot available"></a> </p>
 
 ## Contributing
 
