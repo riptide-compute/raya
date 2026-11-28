@@ -1,0 +1,216 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-027): `raya add`, `raya get` and `raya pkg` are exactly
+// `raya pub add`, `raya pub get` and `raya pub`: same pubspec.yaml edits,
+// same output, same exit codes, every flag forwarded. `raya pub` is unchanged.
+
+import 'raya:io';
+
+import 'package:args/args.ray';
+import 'package:dartdev/dartdev.ray';
+import 'package:path/path.ray' as path;
+import 'package:test/test.ray';
+
+import '../utils.ray';
+
+void main() {
+  group('pub shortcuts (parse)', parsing);
+  group('pub shortcuts', integration, timeout: longTimeout);
+}
+
+/// The words of the command line that [results] stands for.
+List<String> _commandPath(ArgResults results) {
+  final words = <String>[];
+  for (var c = results.command; c != null; c = c.command) {
+    words.add(c.name!);
+  }
+  return words;
+}
+
+/// These run dartdev from source (no SDK build needed).
+void parsing() {
+  ArgResults parse(List<String> args) =>
+      DartdevRunner(['--suppress-analytics']).parse(args);
+
+  void expectSameAs(List<String> shortcut, List<String> pub) {
+    final a = parse(shortcut);
+    final b = parse(pub);
+    expect(_commandPath(a), _commandPath(b), reason: '$shortcut vs $pub');
+    var ca = a, cb = b;
+    while (ca.command != null) {
+      ca = ca.command!;
+      cb = cb.command!;
+    }
+    expect(ca.rest, cb.rest);
+    for (final option in cb.options) {
+      expect(ca[option], cb[option], reason: '--$option');
+    }
+    expect(a.flag('verbose'), b.flag('verbose'));
+    expect(a.flag('suppress-analytics'), b.flag('suppress-analytics'));
+  }
+
+  test('add == pub add, flags forwarded', () {
+    expect(_commandPath(parse(['add', 'path'])), ['pub', 'add']);
+    expectSameAs(
+      ['add', 'path', '--dev', '--offline', '-C', 'x'],
+      ['pub', 'add', 'path', '--dev', '--offline', '-C', 'x'],
+    );
+    expectSameAs(
+      ['add', 'foo', '--path', '../foo', '--dry-run'],
+      ['pub', 'add', 'foo', '--path', '../foo', '--dry-run'],
+    );
+  });
+
+  test('get == pub get, flags forwarded', () {
+    expect(_commandPath(parse(['get'])), ['pub', 'get']);
+    expectSameAs(
+      ['get', '--offline', '--enforce-lockfile'],
+      ['pub', 'get', '--offline', '--enforce-lockfile'],
+    );
+  });
+
+  test('pkg <sub> == pub <sub>', () {
+    expect(_commandPath(parse(['pkg', 'deps'])), ['pub', 'deps']);
+    expectSameAs(['pkg', 'deps', '--json'], ['pub', 'deps', '--json']);
+    expectSameAs(
+      ['pkg', '-C', 'dir', 'upgrade', '--major-versions'],
+      ['pub', '-C', 'dir', 'upgrade', '--major-versions'],
+    );
+    expectSameAs(['pkg', 'cache', 'list'], ['pub', 'cache', 'list']);
+    expectSameAs(['pkg'], ['pub']);
+  });
+
+  test('global options before the shortcut are kept', () {
+    expectSameAs(
+      ['--suppress-analytics', '-v', 'add', 'path'],
+      ['--suppress-analytics', '-v', 'pub', 'add', 'path'],
+    );
+  });
+
+  test('help add|get|pkg == help pub ...', () {
+    expect(parse(['help', 'add']).command!.rest, ['pub', 'add']);
+    expect(parse(['help', 'get']).command!.rest, ['pub', 'get']);
+    expect(parse(['help', 'pkg', 'deps']).command!.rest, ['pub', 'deps']);
+  });
+
+  test('other commands are unchanged', () {
+    expect(_commandPath(parse(['pub', 'add', 'path'])), ['pub', 'add']);
+    expect(_commandPath(parse(['pub', 'get'])), ['pub', 'get']);
+    // `add`, `get` and `pkg` as arguments of another command stay arguments.
+    final run = parse(['run', 'add', 'get', 'pkg']).command!;
+    expect(run.name, 'run');
+    expect(run.rest, ['add', 'get', 'pkg']);
+    expect(parse(['pub', 'add', 'pkg']).command!.command!.rest, ['pkg']);
+    expect(parse(['help', 'pub']).command!.rest, ['pub']);
+  });
+
+  test('raya help lists add, get and pkg', () {
+    final usage = DartdevRunner(['--suppress-analytics']).usage;
+    expect(
+      usage,
+      contains('Add a dependency to pubspec.yaml (same as `raya pub add`).'),
+    );
+    expect(
+      usage,
+      contains(
+        "Get the current package's dependencies (same as `raya pub get`).",
+      ),
+    );
+    expect(usage, contains('Work with packages (same as `raya pub`).'));
+    expect(usage, contains('  pub '));
+  });
+}
+
+/// These run the `raya` of the SDK under test (a new SDK build).
+void integration() {
+  late TestProject p;
+  late TestProject q;
+  late String foo;
+
+  setUp(() {
+    foo = project(name: 'foo').dirPath;
+    // Same name for both, so pub's output can be compared byte for byte.
+    p = project();
+    q = project();
+  });
+
+  String pubspec(TestProject t) =>
+      File(path.join(t.dirPath, 'pubspec.yaml')).readAsStringSync();
+
+  void expectSameResult(ProcessResult a, ProcessResult b) {
+    expect(a.exitCode, b.exitCode, reason: '${a.stderr}\n${b.stderr}');
+    expect(a.stdout, b.stdout);
+    expect(a.stderr, b.stderr);
+  }
+
+  test(
+    'raya add adds the dependency to pubspec.yaml like raya pub add',
+    () async {
+      final a = await p.run(['add', 'foo', '--path', foo]);
+      final b = await q.run(['pub', 'add', 'foo', '--path', foo]);
+      expect(a.exitCode, 0, reason: '${a.stdout}${a.stderr}');
+      expectSameResult(a, b);
+      expect(pubspec(p), contains('foo:'));
+      expect(pubspec(p), pubspec(q));
+    },
+  );
+
+  test('raya get resolves like raya pub get', () async {
+    final a = await p.run(['get', '--offline']);
+    final b = await q.run(['pub', 'get', '--offline']);
+    expect(a.exitCode, 0, reason: '${a.stdout}${a.stderr}');
+    expectSameResult(a, b);
+    expect(
+      File(path.join(p.dirPath, 'pubspec.lock')).existsSync(),
+      isTrue,
+    );
+  });
+
+  test('raya pkg deps == raya pub deps', () async {
+    await p.run(['pub', 'get', '--offline']);
+    expectSameResult(
+      await p.run(['pkg', 'deps']),
+      await p.run(['pub', 'deps']),
+    );
+    expectSameResult(
+      await p.run(['pkg', 'deps', '--json']),
+      await p.run(['pub', 'deps', '--json']),
+    );
+  });
+
+  test('same exit codes on errors', () async {
+    final a = await p.run(['add']);
+    final b = await p.run(['pub', 'add']);
+    expect(a.exitCode, 64);
+    expectSameResult(a, b);
+    final c = await p.run(['get', '--no-such-flag']);
+    final d = await p.run(['pub', 'get', '--no-such-flag']);
+    expect(c.exitCode, 64);
+    expectSameResult(c, d);
+  });
+
+  test('raya help lists them; help add == add --help', () async {
+    final help = await p.run(['help']);
+    expect(help.exitCode, 0);
+    expect(
+      help.stdout,
+      contains('Add a dependency to pubspec.yaml (same as `raya pub add`).'),
+    );
+    expect(
+      help.stdout,
+      contains(
+        "Get the current package's dependencies (same as `raya pub get`).",
+      ),
+    );
+    expect(help.stdout, contains('Work with packages (same as `raya pub`).'));
+    expectSameResult(
+      await p.run(['help', 'add']),
+      await p.run(['pub', 'add', '--help']),
+    );
+    expectSameResult(
+      await p.run(['add', '--help']),
+      await p.run(['pub', 'add', '--help']),
+    );
+  });
+}

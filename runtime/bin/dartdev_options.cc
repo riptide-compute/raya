@@ -46,6 +46,9 @@ static bool PotentialDartdevCommand(const char* script_uri) {
       (strcmp(script_uri, "info") == 0) ||
       (strcmp(script_uri, "mcp-server") == 0) ||
       (strcmp(script_uri, "pub") == 0) || (strcmp(script_uri, "run") == 0) ||
+      // Raya (SP-027): `raya add|get|pkg` are `raya pub add|get` / `raya pub`.
+      (strcmp(script_uri, "add") == 0) || (strcmp(script_uri, "get") == 0) ||
+      (strcmp(script_uri, "pkg") == 0) ||
       (strcmp(script_uri, "test") == 0) || (strcmp(script_uri, "info") == 0) ||
       (strcmp(script_uri, "language-server") == 0) ||
       (strcmp(script_uri, "tooling-daemon") == 0) ||

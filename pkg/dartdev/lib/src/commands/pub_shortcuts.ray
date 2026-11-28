@@ -1,0 +1,94 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-027): package-manager shortcuts. `raya pub ...` keeps working
+// unchanged (Dart/Flutter tutorials, pubspec.yaml); these are shorter names
+// for the same thing:
+//
+//   raya add <package> [args]   ==  raya pub add <package> [args]
+//   raya get [args]             ==  raya pub get [args]
+//   raya pkg <subcommand> [args] == raya pub <subcommand> [args]
+//
+// They are not reimplementations: [rewritePubShortcut] turns the command line
+// into the `raya pub ...` one before it is parsed for real, so pub itself runs
+// with every flag unchanged and returns its own exit code. The commands below
+// are registered only so that `raya help` lists them.
+
+import 'package:args/args.ray';
+import 'package:args/command_runner.ray';
+
+import '../core.ray';
+
+/// The shortcut commands and the `raya pub` words each one stands for.
+const Map<String, List<String>> pubShortcuts = {
+  'add': ['pub', 'add'],
+  'get': ['pub', 'get'],
+  'pkg': ['pub'],
+};
+
+/// A top-level command that stands for `raya pub ...`. It is never run:
+/// [rewritePubShortcut] replaces it with `pub ...` before parsing.
+class PubShortcutCommand extends Command<int> {
+  @override
+  final String name;
+
+  @override
+  final String description;
+
+  @override
+  final ArgParser argParser = ArgParser.allowAnything();
+
+  PubShortcutCommand(this.name, this.description);
+
+  @override
+  String get category => CommandCategory.project.name;
+
+  @override
+  Future<int> run() => throw StateError(
+    'raya $name runs as raya ${pubShortcuts[name]!.join(' ')}',
+  );
+}
+
+/// The shortcut commands, for `DartdevRunner` to register.
+List<Command<int>> pubShortcutCommands() => [
+  PubShortcutCommand(
+    'add',
+    'Add a dependency to pubspec.yaml (same as `raya pub add`).',
+  ),
+  PubShortcutCommand(
+    'get',
+    "Get the current package's dependencies (same as `raya pub get`).",
+  ),
+  PubShortcutCommand(
+    'pkg',
+    'Work with packages (same as `raya pub`).',
+  ),
+];
+
+/// If [results] (the first parse of [args]) chose `add`, `get` or `pkg`, or
+/// `help add|get|pkg`, returns [args] with that word replaced by its
+/// `pub ...` words; otherwise returns null. Global options before the command
+/// and everything after it are kept exactly as given.
+List<String>? rewritePubShortcut(List<String> args, ArgResults results) {
+  final command = results.command;
+  if (command == null) return null;
+  // The command's own [ArgResults.arguments] are the words after its name, so
+  // its name sits just before them.
+  final index = args.length - command.arguments.length - 1;
+  if (index < 0 || args[index] != command.name) return null;
+
+  final words = pubShortcuts[command.name];
+  if (words != null) {
+    return [...args.take(index), ...words, ...args.skip(index + 1)];
+  }
+
+  // `raya help add` == `raya help pub add`, and so on.
+  if (command.name == 'help' && command.rest.isNotEmpty) {
+    final helpWords = pubShortcuts[command.rest.first];
+    if (helpWords == null) return null;
+    final at = args.indexOf(command.rest.first, index + 1);
+    if (at < 0) return null;
+    return [...args.take(at), ...helpWords, ...args.skip(at + 1)];
+  }
+  return null;
+}

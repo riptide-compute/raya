@@ -91,6 +91,9 @@ Project
   compile               Compile Dart to various formats.
   create                Create a new Dart project.
   pub                   Work with packages.
+  add                   Add a dependency to pubspec.yaml (same as `raya pub add`).
+  get                   Get the current package's dependencies (same as `raya pub get`).
+  pkg                   Work with packages (same as `raya pub`).
   run                   Run a Dart program from a file or a local or remote package.
   test                  Run tests for a project.
 
