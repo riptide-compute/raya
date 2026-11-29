@@ -56,7 +56,7 @@ void devtools() {
     expect(
       result.stdout,
       contains(
-        'Usage: dart [vm-options] devtools [arguments] [service protocol uri]',
+        'Usage: raya [vm-options] devtools [arguments] [service protocol uri]',
       ),
     );
 

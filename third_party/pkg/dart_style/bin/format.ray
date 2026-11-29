@@ -9,7 +9,7 @@ import 'package:dart_style/src/cli/format_command.ray';
 void main(List<String> arguments) async {
   var runner = CommandRunner<int>(
     'format',
-    'Idiomatically format Dart source code.',
+    'Idiomatically format Raya source code.',
   );
   runner.argParser.addFlag(
     'verbose',

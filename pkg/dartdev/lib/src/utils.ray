@@ -85,7 +85,7 @@ ArgParser globalDartdevOptionsParser({bool verbose = false}) {
   argParser.addFlag(
     'version',
     negatable: false,
-    help: 'Print the Dart SDK version.',
+    help: 'Print the Raya SDK version.',
   );
   argParser.addFlag(
     'enable-analytics',
@@ -116,7 +116,7 @@ ArgParser globalDartdevOptionsParser({bool verbose = false}) {
     defaultsTo: true,
     negatable: true,
     help:
-        'Allow or disallow analytics for this `dart *` run without '
+        'Allow or disallow analytics for this `raya *` run without '
         'changing the analytics configuration.  '
         'Deprecated: use `--suppress-analytics` instead.',
     hide: true,
@@ -126,7 +126,7 @@ ArgParser globalDartdevOptionsParser({bool verbose = false}) {
     'suppress-analytics',
     negatable: false,
     help:
-        'Disallow analytics for this `dart *` run without changing the '
+        'Disallow analytics for this `raya *` run without changing the '
         'analytics configuration.',
   );
   return argParser;

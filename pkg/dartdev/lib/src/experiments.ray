@@ -36,7 +36,7 @@ extension ArgParserExtensions on ArgParser {
       allowedHelp: verbose ? allowedHelp : null,
       help:
           'Enable one or more experimental features '
-          '(see https://dart.dev/go/experiments).',
+          '(see https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/experiments.md).',
       hide: !verbose,
     );
   }

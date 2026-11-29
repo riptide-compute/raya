@@ -23,7 +23,7 @@ void defineCreateTests() {
     final p = project();
     var result = await p.run(['create', '--help']);
 
-    expect(result.stdout, contains('Create a new Dart project.'));
+    expect(result.stdout, contains('Create a new Raya project.'));
     expect(
       result.stdout,
       contains('Usage: raya create [arguments] <directory>'),
@@ -36,10 +36,10 @@ void defineCreateTests() {
     final p = project();
     var result = await p.run(['create', '--help', '--verbose']);
 
-    expect(result.stdout, contains('Create a new Dart project.'));
+    expect(result.stdout, contains('Create a new Raya project.'));
     expect(
       result.stdout,
-      contains('Usage: dart [vm-options] create [arguments] <directory>'),
+      contains('Usage: raya [vm-options] create [arguments] <directory>'),
     );
     expect(result.stderr, isEmpty);
     expect(result.exitCode, 0);
@@ -177,8 +177,8 @@ void defineCreateTests() {
     expect(
       result.stderr,
       contains(
-        '"bad_package^name" is not a valid Dart project name.\n\n'
-        'See https://dart.dev/tools/pub/pubspec#name for more information.',
+        '"bad_package^name" is not a valid Raya project name.\n\n'
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for more information.',
       ),
     );
     expect(result.exitCode, 73);

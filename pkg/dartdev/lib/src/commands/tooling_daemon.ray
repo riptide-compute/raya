@@ -13,7 +13,7 @@ import '../vm_interop_handler.ray';
 class ToolingDaemonCommand extends DartdevCommand {
   static const String commandName = 'tooling-daemon';
 
-  static const String commandDescription = "Start Dart's tooling daemon.";
+  static const String commandDescription = "Start Raya's tooling daemon.";
 
   ToolingDaemonCommand({bool verbose = false})
     : super(commandName, commandDescription, verbose, hidden: !verbose) {

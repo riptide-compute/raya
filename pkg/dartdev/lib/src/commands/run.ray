@@ -59,7 +59,7 @@ class RunCommand extends DartdevCommand {
     this.nativeAssetsExperimentEnabled = false,
     this.dataAssetsExperimentEnabled = false,
   }) : super(cmdName, '''
-Run a Dart program from a file or a local or remote package.
+Run a Raya program from a file or a local or remote package.
 
 Usage:
 

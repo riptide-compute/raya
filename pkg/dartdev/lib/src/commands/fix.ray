@@ -20,7 +20,7 @@ class FixCommand extends DartdevCommand {
   static const String cmdName = 'fix';
 
   static const String cmdDescription =
-      '''Apply automated fixes to Dart source code.
+      '''Apply automated fixes to Raya source code.
 
 This tool looks for and fixes analysis issues that have associated automated fixes.
 

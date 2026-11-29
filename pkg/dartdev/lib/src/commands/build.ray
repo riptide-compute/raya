@@ -36,7 +36,7 @@ class BuildCommand extends DartdevCommand {
     required this.dataAssetsExperimentEnabled,
   }) : super(
          cmdName,
-         'Build a Dart application including code assets.',
+         'Build a Raya application including code assets.',
          verbose,
        ) {
     addSubcommand(
@@ -80,7 +80,7 @@ class BuildCliSubcommand extends CompileSubcommandCommand {
     required this.dataAssetsExperimentEnabled,
   }) : super(
          cmdName,
-         '''Build a Dart application with a command line interface (CLI).
+         '''Build a Raya application with a command line interface (CLI).
 
 The resulting CLI app bundle is structured in the following manner:
 

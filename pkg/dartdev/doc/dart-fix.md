@@ -23,7 +23,7 @@ directory; for details see the [documentation](https://github.com/flutter/flutte
 ## Command line usage
 
 ```
-Apply automated fixes to Dart source code.
+Apply automated fixes to Raya source code.
 
 This tool looks for and fixes analysis issues that have associated automated fixes.
 

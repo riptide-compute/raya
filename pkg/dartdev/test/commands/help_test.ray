@@ -82,34 +82,34 @@ void help() {
 Available commands:
 
 Global
-  install               Install or upgrade a Dart CLI tool for global use.
-  installed             List globally installed Dart CLI tools.
-  uninstall             Remove a globally installed Dart CLI tool.
+  install               Install or upgrade a Raya CLI tool for global use.
+  installed             List globally installed Raya CLI tools.
+  uninstall             Remove a globally installed Raya CLI tool.
 
 Project
-  build                 Build a Dart application including code assets.
-  compile               Compile Dart to various formats.
-  create                Create a new Dart project.
+  build                 Build a Raya application including code assets.
+  compile               Compile Raya to various formats.
+  create                Create a new Raya project.
+  hooks                 Run build hooks on demand.
   pub                   Work with packages.
   add                   Add a dependency to pubspec.yaml (same as `raya pub add`).
   get                   Get the current package's dependencies (same as `raya pub get`).
   pkg                   Work with packages (same as `raya pub`).
-  run                   Run a Dart program from a file or a local or remote package.
+  run                   Run a Raya program from a file or a local or remote package.
   test                  Run tests for a project.
 
 Source code
-  analyze               Analyze Dart code in a directory.
-  doc                   Generate API documentation for Dart projects.
-  fix                   Apply automated fixes to Dart source code.
-  format                Idiomatically format Dart source code.
+  analyze               Analyze Raya code in a directory.
+  fix                   Apply automated fixes to Raya source code.
+  format                Idiomatically format Raya source code.
 
 Tools
   compilation-server    Control resident frontend compilers.
-  development-service   Start Dart's development service.
+  development-service   Start Raya's development service.
   devtools              Open DevTools (optionally connecting to an existing application).
   info                  Show diagnostic information about the installed tooling.
-  language-server       Start Dart's analysis server.
-  tooling-daemon        Start Dart's tooling daemon.
+  language-server       Start Raya's analysis server.
+  tooling-daemon        Start Raya's tooling daemon.
 '''),
     );
   });

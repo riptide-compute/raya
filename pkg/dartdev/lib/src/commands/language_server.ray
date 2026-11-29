@@ -19,7 +19,7 @@ class LanguageServerCommand extends DartdevCommand {
   CommandCategory get commandCategory => CommandCategory.tools;
 
   static const String commandDescription = '''
-Start Dart's analysis server.
+Start Raya's analysis server.
 
 This is a long-running process used to provide language services to IDEs and other tooling clients.
 

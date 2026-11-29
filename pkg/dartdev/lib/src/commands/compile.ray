@@ -1366,7 +1366,7 @@ class CompileCommand extends DartdevCommand {
   CompileCommand({
     bool verbose = false,
     bool nativeAssetsExperimentEnabled = false,
-  }) : super(cmdName, 'Compile Dart to various formats.', verbose) {
+  }) : super(cmdName, 'Compile Raya to various formats.', verbose) {
     addSubcommand(CompileJSCommand(verbose: verbose));
     addSubcommand(CompileDDCCommand(verbose: verbose));
     addSubcommand(CompileJitSnapshotCommand(verbose: verbose));

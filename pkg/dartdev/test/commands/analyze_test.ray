@@ -16,13 +16,13 @@ void main() {
   group('analyze', defineAnalyze, timeout: longTimeout);
 }
 
-const String _analyzeDescriptionText = 'Analyze Dart code in a directory.';
+const String _analyzeDescriptionText = 'Analyze Raya code in a directory.';
 
 const String _analyzeUsageText =
     'Usage: raya analyze [arguments] [<directory>]';
 
 const String _analyzeVerboseUsageText =
-    'Usage: dart [vm-options] analyze [arguments] [<directory>]';
+    'Usage: raya [vm-options] analyze [arguments] [<directory>]';
 
 const String _unusedImportAnalysisOptions = '''
 analyzer:

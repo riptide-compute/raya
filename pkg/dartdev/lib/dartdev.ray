@@ -61,7 +61,7 @@ Future<void> runDartdev(List<String> args, SendPort? port) async {
     exitCode = 64;
   } catch (e, st) {
     // Unexpected error encountered.
-    io.stderr.writeln('An unexpected error was encountered by the Dart CLI.');
+    io.stderr.writeln('An unexpected error was encountered by the Raya CLI.');
     io.stderr.writeln(
       'Please file an issue at '
       'https://github.com/dart-lang/sdk/issues/new with the following '
@@ -79,7 +79,7 @@ Future<void> runDartdev(List<String> args, SendPort? port) async {
 
 class DartdevRunner extends CommandRunner<int> {
   static const String dartdevDescription =
-      'A command-line utility for Dart development';
+      'A command-line utility for Raya development';
 
   @override
   final ArgParser argParser;
@@ -102,7 +102,7 @@ class DartdevRunner extends CommandRunner<int> {
        ),
        vmEnabledExperiments = parseVmEnabledExperiments(vmArgs),
        _unifiedAnalytics = analyticsOverride,
-       super('dart', '$dartdevDescription.') {
+       super('raya', '$dartdevDescription.') {
     // The list of commands should be kept in sync with
     // `DartDevIsolate::ShouldParseCommand` in `runtime/bin/dartdev_isolate.cc`.
     addCommand(AnalyzeCommand(verbose: verbose));
@@ -177,11 +177,11 @@ class DartdevRunner extends CommandRunner<int> {
 
   @override
   String get invocation =>
-      'dart ${verbose ? '[vm-options] ' : ''}<command|dart-file> [arguments]';
+      'raya ${verbose ? '[vm-options] ' : ''}<command|raya-file> [arguments]';
 
   @override
   String get usageFooter =>
-      'See https://dart.dev/tools/dart-tool for detailed documentation.';
+      'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/cli.md for detailed documentation.';
 
   /// Raya (SP-027): `raya add|get|pkg ...` (and `raya help add|get|pkg ...`)
   /// are parsed as the `raya pub ...` command line they stand for, so pub

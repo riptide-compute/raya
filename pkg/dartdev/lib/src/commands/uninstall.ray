@@ -9,7 +9,7 @@ import 'package:dartdev/src/install/file_system.ray';
 
 class UninstallCommand extends DartdevCommand {
   static const cmdName = 'uninstall';
-  static const cmdDescription = '''Remove a globally installed Dart CLI tool.
+  static const cmdDescription = '''Remove a globally installed Raya CLI tool.
 
 Completely deletes all installed versions of <package> and all executables from
 <package> placed on PATH.''';
