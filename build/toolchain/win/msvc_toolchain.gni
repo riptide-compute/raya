@@ -6,6 +6,10 @@ declare_args() {
   # Path to the clang toolchain.
   clang_base_path = "//buildtools/win-x64/clang"
 }
+if (host_os == "mac") {
+  # Cross-compiling from a Mac (see //build/toolchain/win/BUILD.gn).
+  clang_base_path = "//buildtools/mac-$host_cpu/clang"
+}
 
 import("//build/toolchain/rbe.gni")
 
@@ -38,7 +42,7 @@ if (use_rbe) {
   compiler_prefix = ""
 }
 
-if (current_toolchain == default_toolchain) {
+if (current_toolchain == default_toolchain && host_os != "mac") {
   if (is_debug) {
     configuration = "Debug"
   } else {
@@ -72,6 +76,19 @@ template("msvc_toolchain") {
 
     cl = invoker.cl
 
+    # Mac host: tools run directly (no `ninja -t msvc` environment, no tool_wrapper.py, no cmd).
+    if (host_os == "mac") {
+      _msvc_run = ""
+      _link_run = ""
+      _exe = ""
+    } else {
+      _msvc_run = "$ninja_path -t msvc -e $env -- "
+      _link_run = "$python_path $tool_wrapper_path link-wrapper $env False "
+      _exe = ".exe"
+    }
+
+    prefix_ml = rebase_path("$clang_base_path/bin", root_build_dir)
+
     # Make these apply to all tools below.
     lib_switch = ""
     lib_dir_switch = "/LIBPATH:"
@@ -82,7 +99,7 @@ template("msvc_toolchain") {
       # TODO(brettw) enable this when GN support in the binary has been rolled.
       #precompiled_header_type = "msvc"
       pdbname = "{{target_out_dir}}/{{target_output_name}}_c.pdb"
-      command = "$ninja_path -t msvc -e $env -- $cl /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} /c {{source}} /Fo{{output}} /Fd$pdbname"
+      command = "$_msvc_run$cl /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} /c {{source}} /Fo{{output}} /Fd$pdbname"
       depsformat = "msvc"
       description = "CC {{output}}"
       outputs = [
@@ -103,7 +120,7 @@ template("msvc_toolchain") {
       if (is_clang && invoker.current_cpu == "x86") {
         flags = "-m32"
       }
-      command = "$ninja_path -t msvc -e $env -- $cl $flags /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_cc}} /c {{source}} /Fo{{output}} /Fd$pdbname"
+      command = "$_msvc_run$cl $flags /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_cc}} /c {{source}} /Fo{{output}} /Fd$pdbname"
       depsformat = "msvc"
       description = "CXX {{output}}"
       outputs = [
@@ -114,7 +131,11 @@ template("msvc_toolchain") {
 
     tool("rc") {
       pool = "//build/toolchain:local_action_pool($host_toolchain)"
+      if (host_os == "mac") {
+        command = "$prefix_ml/llvm-rc /nologo {{defines}} {{include_dirs}} /fo{{output}} {{source}}"
+      } else {
       command = "$python_path $tool_wrapper_path rc-wrapper $env rc.exe /nologo {{defines}} {{include_dirs}} /fo{{output}} {{source}}"
+      }
       depsformat = "msvc"
       outputs = [
         "{{source_out_dir}}/{{target_output_name}}.{{source_name_part}}.res",
@@ -126,6 +147,8 @@ template("msvc_toolchain") {
       pool = "//build/toolchain:local_action_pool($host_toolchain)"
       if (toolchain_args.current_cpu == "x86") {
         command = "$python_path $tool_wrapper_path asm-wrapper $env ml.exe {{defines}} {{include_dirs}} {{asmflags}} /c /Fo {{output}} {{source}}"
+      } else if (toolchain_args.current_cpu == "x64" && host_os == "mac") {
+        command = "$prefix_ml/llvm-ml64 -m64 -D_ML64_X64 {{defines}} {{include_dirs}} {{asmflags}} /c /Fo {{output}} {{source}}"
       } else if (toolchain_args.current_cpu == "x64") {
         command = "$python_path $tool_wrapper_path asm-wrapper $env ml64.exe -D_ML64_X64 {{defines}} {{include_dirs}} {{asmflags}} /c /Fo {{output}} {{source}}"
       } else if (toolchain_args.current_cpu == "arm") {
@@ -143,8 +166,8 @@ template("msvc_toolchain") {
 
     if (is_clang) {
       prefix = rebase_path("$clang_base_path/bin", root_build_dir)
-      lib = "$prefix/lld-link.exe /lib"
-      link = "$prefix/lld-link.exe"
+      lib = "$prefix/lld-link$_exe /lib"
+      link = "$prefix/lld-link$_exe"
     } else {
       lib = "lib.exe"
       link = "link.exe"
@@ -153,7 +176,7 @@ template("msvc_toolchain") {
     tool("alink") {
       pool = "//build/toolchain:local_action_pool($host_toolchain)"
       rspfile = "{{output}}.rsp"
-      command = "$python_path $tool_wrapper_path link-wrapper $env False $lib /nologo /ignore:4221 /OUT:{{output}} @$rspfile"
+      command = "$_link_run$lib /nologo /ignore:4221 /OUT:{{output}} @$rspfile"
       description = "LIB {{output}}"
       outputs = [
         # Ignore {{output_extension}} and always use .lib, there's no reason to
@@ -175,7 +198,7 @@ template("msvc_toolchain") {
                                                                                    # foo.dll.lib
       rspfile = "${dllname}.rsp"
 
-      link_command = "$python_path $tool_wrapper_path link-wrapper $env False $link /nologo /IMPLIB:$libname /DLL /OUT:$dllname /PDB:${dllname}.pdb @$rspfile"
+      link_command = "$_link_run$link /nologo /IMPLIB:$libname /DLL /OUT:$dllname /PDB:${dllname}.pdb @$rspfile"
 
       # TODO(brettw) support manifests #manifest_command = "$python_path
       # $tool_wrapper_path manifest-wrapper $env mt.exe -nologo -manifest
@@ -231,7 +254,7 @@ template("msvc_toolchain") {
       rspfile = "$binary_output.rsp"
       pdbfile = "$binary_output.pdb"
 
-      link_command = "$python_path $tool_wrapper_path link-wrapper $env False $link /nologo /OUT:$binary_output /PDB:$pdbfile @$rspfile"
+      link_command = "$_link_run$link /nologo /OUT:$binary_output /PDB:$pdbfile @$rspfile"
 
       # TODO(brettw) support manifests #manifest_command = "$python_path
       # $tool_wrapper_path manifest-wrapper $env mt.exe -nologo -manifest
@@ -255,12 +278,20 @@ template("msvc_toolchain") {
     }
 
     tool("stamp") {
-      command = "cmd /c type nul > \"{{output}}\""
+      if (host_os == "mac") {
+        command = "touch {{output}}"
+      } else {
+        command = "cmd /c type nul > \"{{output}}\""
+      }
       description = "STAMP {{output}}"
     }
 
     tool("copy") {
-      command = "$python_path $tool_wrapper_path recursive-mirror {{source}} {{output}}"
+      if (host_os == "mac") {
+        command = "ln -f {{source}} {{output}} 2>/dev/null || (rm -rf {{output}} && cp -af {{source}} {{output}})"
+      } else {
+        command = "$python_path $tool_wrapper_path recursive-mirror {{source}} {{output}}"
+      }
       description = "COPY {{source}} {{output}}"
     }
   }
