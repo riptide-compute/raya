@@ -110,6 +110,9 @@ library_for_all_configs("libdart_vm") {
   }
   if (!is_win) {
     sources += [ "ffi_trampolines_arm64.S" ]
+
+    # Raya (SP-021): GNU assembler syntax, guarded to Apple arm64 inside; Windows assembles .S with ml64.
+    sources += [ "raya_matrix_kernels_apple_arm64.S" ]
   }
   include_dirs = [
     "..",

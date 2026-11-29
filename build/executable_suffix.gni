@@ -7,3 +7,11 @@ if (host_os == "win") {
 } else {
   executable_suffix = ""
 }
+
+# Raya: the suffix of executables built for the current toolchain's OS. It differs from executable_suffix when a
+# Windows SDK is cross-built on a Mac (tool/raya_build_win_x64_on_mac.sh): the SDK's binaries are .exe files.
+if (is_win) {
+  target_executable_suffix = ".exe"
+} else {
+  target_executable_suffix = ""
+}

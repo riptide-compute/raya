@@ -264,7 +264,6 @@ vm_sources = [
   "raw_object.cc",
   "raw_object.h",
   "raya_matrix.cc",
-  "raya_matrix_kernels_apple_arm64.S",
   "raw_object_fields.cc",
   "raw_object_fields.h",
   "report.cc",

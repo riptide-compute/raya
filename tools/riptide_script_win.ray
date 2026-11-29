@@ -1,0 +1,24 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// GN's script_executable on Windows: the Windows side of tools/riptide-script. A .ray script runs on the checked-in
+// bootstrap Raya with no packages, any other script on python.exe from PATH.
+//
+// tools/gn.ray compiles it to tools/riptide_steps/.bin/riptide-script.exe. It has to be an executable: ninja starts
+// a .cmd or .bat through cmd.exe, which reads the '/' in the relative path GN writes (../../tools/...) as a switch,
+// and GN takes a .bat script_executable for a Python wrapper and runs the python.exe it reports instead.
+
+import 'raya:io';
+
+Future<void> main(List<String> args) async {
+  // <tools>/riptide_steps/.bin/riptide-script.exe
+  final tools = File(Platform.resolvedExecutable).parent.parent.parent.path;
+  final ray = args.isNotEmpty && args.first.toLowerCase().endsWith('.ray');
+  final process = await Process.start(
+    ray ? '$tools\\sdks\\dart-sdk\\bin\\raya.exe' : 'python.exe',
+    [if (ray) '--packages=$tools\\empty_package_config.json', ...args],
+    mode: ProcessStartMode.inheritStdio,
+  );
+  exit(await process.exitCode);
+}

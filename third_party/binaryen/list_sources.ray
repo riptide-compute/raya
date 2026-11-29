@@ -6,8 +6,9 @@
 
 import 'raya:io';
 
+// Entries are joined with '\' on Windows.
 void main(List<String> args) {
-  final names = Directory(args.first).listSync().map((e) => e.path.split('/').last).toList()..sort();
+  final names = Directory(args.first).listSync().map((e) => e.path.split(RegExp(r'[/\\]')).last).toList()..sort();
   for (final name in names) {
     if (name.endsWith('.cpp') || name.endsWith('.h')) stdout.writeln(name);
   }
