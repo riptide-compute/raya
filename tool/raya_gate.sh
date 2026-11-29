@@ -16,6 +16,10 @@ branch="$(git rev-parse --abbrev-ref HEAD)"
 log_dir="$root/../raya-gate-logs/$tag"; mkdir -p "$log_dir"
 jobs="${RAYA_JOBS:-$(( $(sysctl -n hw.ncpu 2>/dev/null || nproc) / 2 ))}"
 fail() { echo "RAYA GATE FAILED: $*" >&2; echo "main is unchanged." >&2; exit 1; }
+# gn gen the way tools/gn.ray runs it: an empty environment and tools/riptide-script as GN's script_executable
+# (.gn says python3; exec_script() and action() scripts such as tools/make_version.ray are Raya now). A plain
+# `gn gen` fails in a fresh tree: python3 can't run sdk_args.gni's tools/make_version.ray.
+gn_gen() { env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin "$root/buildtools/gn" gen "$1" --script-executable="$root/tools/riptide-script"; }
 [[ -z "$(git status --porcelain --untracked-files=no)" ]] || fail "uncommitted changes"
 git merge-base --is-ancestor main HEAD || fail "$branch does not contain main"
 
@@ -63,7 +67,7 @@ echo "== SP-009 Splorbird: dynamic-modules build (xcodebuild/ReleaseARM64DM) and
 dm="$root/xcodebuild/ReleaseARM64DM"
 if [[ ! -f "$dm/args.gn" ]] || ! cmp -s <(sed 's/^dart_dynamic_modules = .*/dart_dynamic_modules = true/' "$out/args.gn") "$dm/args.gn"; then
   mkdir -p "$dm"; sed 's/^dart_dynamic_modules = .*/dart_dynamic_modules = true/' "$out/args.gn" > "$dm/args.gn"
-  buildtools/gn gen "$dm" > "$log_dir/build-dm-gn.log" 2>&1 || fail "gn gen $dm (see $log_dir/build-dm-gn.log)"
+  gn_gen "$dm" > "$log_dir/build-dm-gn.log" 2>&1 || fail "gn gen $dm (see $log_dir/build-dm-gn.log)"
 fi
 rm -f "$dm/gen/runtime/version.cc"; touch "$dm/args.gn"
 buildtools/ninja/ninja -j "$jobs" -C "$dm" dart dartvm dartaotruntime_product gen_snapshot_product vm_platform.dill \
@@ -100,7 +104,7 @@ for san in asan tsan; do
   want="$(sed -e "s/^is_$san = .*/is_$san = true/" -e '/^codesigning_identity/d' "$out/args.gn")"
   if [[ ! -f "$sd/args.gn" ]] || [[ "$want" != "$(cat "$sd/args.gn")" ]]; then
     mkdir -p "$sd"; echo "$want" > "$sd/args.gn"
-    buildtools/gn gen "$sd" > "$log_dir/build-$san-gn.log" 2>&1 || fail "gn gen $sd (see $log_dir/build-$san-gn.log)"
+    gn_gen "$sd" > "$log_dir/build-$san-gn.log" 2>&1 || fail "gn gen $sd (see $log_dir/build-$san-gn.log)"
   fi
   rm -f "$sd/gen/runtime/version.cc"; touch "$sd/args.gn"
   buildtools/ninja/ninja -j "$jobs" -C "$sd" dart dartvm dartaotruntime gen_snapshot vm_platform.dill run_vm_tests \
