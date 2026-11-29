@@ -67,6 +67,17 @@ dependency_overrides:
     print(result.stdout);
     exit(-1);
   }
+  // Raya (SP-023): a bootstrap SDK with SP-023 writes `.raya_tool/`; the build (BUILD.gn, utils/) reads
+  // `.dart_tool/package_config.json`, so copy what pub just wrote there. Without this the build reads a stale
+  // `.dart_tool/` (or none) and misses packages added since, e.g. raya_sources (SP-026).
+  final rayaTool = Directory.fromUri(repoRoot.resolve('.raya_tool/'));
+  if (File.fromUri(rayaTool.uri.resolve('package_config.json')).existsSync()) {
+    Directory.fromUri(repoRoot.resolve('.dart_tool/')).createSync();
+    for (final name in ['package_config.json', 'package_graph.json']) {
+      final f = File.fromUri(rayaTool.uri.resolve(name));
+      if (f.existsSync()) f.copySync(repoRoot.resolve('.dart_tool/$name').toFilePath());
+    }
+  }
   final packageConfig = jsonDecode(
     File.fromUri(
       repoRoot.resolve('.dart_tool/package_config.json'),
