@@ -109,8 +109,15 @@ for t in "$corpus"/*_test.ray; do
   "$raya" pkg/vm/bin/gen_kernel.ray --platform="$lib/vm_platform_product.dill" \
     --aot --tfa -Ddart.vm.product=true $flag -o "$work/$name.aot.dill" "$t" \
     || fail "$name (dartkp kernel)"
-  "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf \
-    --elf="$work/$name.so" "$work/$name.aot.dill" || fail "$name (dartkp snapshot)"
+  # macOS 26 kills dartaotruntime (hardened runtime) when it runs code from an ELF snapshot's unsigned pages; a Mach-O
+  # snapshot loads through dyld, as raya compile writes it there.
+  if [[ "$(uname -s)" == Darwin ]]; then
+    "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-macho-dylib \
+      --macho="$work/$name.so" "$work/$name.aot.dill" || fail "$name (dartkp snapshot)"
+  else
+    "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf \
+      --elf="$work/$name.so" "$work/$name.aot.dill" || fail "$name (dartkp snapshot)"
+  fi
   "$sdk/bin/dartaotruntime" "$work/$name.so" || fail "$name (dartkp)"
   # dart2js
   "$raya" pkg/compiler/lib/src/dart2js.ray --libraries-spec="$sdk/lib/libraries.json" \
