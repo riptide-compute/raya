@@ -5,8 +5,11 @@
 // Prints the lowest local SDK version at or above a minimum (GN exec_script); with --print_sdk_path, the SDK's path
 // first. Replaces find_sdk.py, same options:
 //
-//   find_sdk.ray [--verify] [--sdk_path <path>] [--print_sdk_path] [--create_symlink_at <dir>]
+//   find_sdk.ray [--verify] [--sdk_path <path>] [--print_sdk_path] [--create_symlink_at <dir>] [--missing_ok]
 //                [--platform mac|iphone|iphone_simulator|watch|watch_simulator] <min version>
+//
+// --missing_ok: when this Mac has no SDK for the platform (an iOS SDK with only the Command Line Tools installed), print
+// an empty path and version 0 instead of failing (a macOS build defines the iOS toolchains but doesn't use them).
 //
 // GN runs it with an empty environment, so the Xcode tools are called by absolute path.
 
@@ -40,7 +43,7 @@ int compareVersions(List<int> a, List<int> b) {
 }
 
 String run(List<String> argv) {
-  var verify = false, printSdkPath = false;
+  var verify = false, printSdkPath = false, missingOk = false;
   var sdkPath = '', platformName = 'mac';
   String? createSymlinkAt;
   final args = <String>[];
@@ -56,6 +59,8 @@ String run(List<String> argv) {
         sdkPath = value();
       case '--print_sdk_path':
         printSdkPath = true;
+      case '--missing_ok':
+        missingOk = true;
       case '--create_symlink_at':
         createSymlinkAt = value();
       case '--platform':
@@ -86,6 +91,10 @@ String run(List<String> argv) {
   // No Xcode (Command Line Tools only): macOS builds use the tools' own macOS SDKs. iOS still needs Xcode.
   final cltOnly = !sdkDir.existsSync() && platform == 'MacOSX' && Directory('$devDir/SDKs').existsSync();
   if (cltOnly) sdkDir = Directory('$devDir/SDKs');
+  if (!sdkDir.existsSync() && missingOk) {
+    if (printSdkPath) stdout.writeln('');
+    return '0';
+  }
   if (!sdkDir.existsSync()) {
     throw StateError('Install Xcode, launch it, accept the license agreement, and run '
         '`sudo xcode-select -s /path/to/Xcode.app` to continue.');
