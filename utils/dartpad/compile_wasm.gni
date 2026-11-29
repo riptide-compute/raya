@@ -55,7 +55,11 @@ template("compile_dart2wasm") {
 
     # The wasm-opt binary provided by //third_party/binaryen:wasm-opt target
     if (product_mode) {
-      wasm_opt_binary = "$root_out_dir/wasm-opt$executable_suffix"
+      if (current_os == "win") {
+        wasm_opt_binary = "$root_out_dir/wasm-opt.exe"
+      } else {
+        wasm_opt_binary = "$root_out_dir/wasm-opt$executable_suffix"
+      }
     }
 
     inputs = [

@@ -60,10 +60,25 @@ template("win_toolchains") {
   }
 }
 
+if (host_os == "mac") {
+  # Cross-compiling from a Mac: the Raya clang bundle's clang-cl and lld-link against an xwin sysroot; no Visual
+  # Studio to detect, no environment file. Host tools build with //build/toolchain/mac.
+  msvc_toolchain_suite("clang_" + target_cpu) {
+    environment = ""
+    prefix = rebase_path("$clang_base_path/bin", root_build_dir)
+    _x = rebase_path(win_xwin_sysroot)
+    cl = "$prefix/clang-cl --target=x86_64-pc-windows-msvc -fms-compatibility-version=19.40 /imsvc$_x/crt/include /imsvc$_x/sdk/include/ucrt /imsvc$_x/sdk/include/um /imsvc$_x/sdk/include/shared /imsvc$_x/sdk/include/winrt"
+    toolchain_args = {
+      current_cpu = target_cpu
+      is_clang = true
+    }
+  }
+} else {
 win_toolchains(target_cpu) {
   toolchain_arch = target_cpu
 }
-if (host_cpu != target_cpu) {
+}
+if (host_os != "mac" && host_cpu != target_cpu) {
   win_toolchains(host_cpu) {
     toolchain_arch = host_cpu
   }

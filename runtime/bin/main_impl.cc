@@ -1181,7 +1181,9 @@ void main(int argc, char** argv) {
 
   // On Windows, the argv strings are code page encoded and not
   // utf8. We need to convert them to utf8.
-  bool argv_converted = ShellUtils::GetUtf8Argv(argc, argv);
+  // A Raya shared library's VM gets its argv from raya_shared_start (already UTF-8), not from the host process's
+  // command line (on Windows GetUtf8Argv re-reads GetCommandLineW: python.exe's own arguments).
+  bool argv_converted = !raya_shared_mode && ShellUtils::GetUtf8Argv(argc, argv);
 
 #if !defined(DART_PRECOMPILED_RUNTIME)
   // Processing of some command line flags directly manipulates dfe.
