@@ -18,10 +18,10 @@ namespace bin {
 // Raya: the version people see, the Riptide SDK's lockstep number (Raya,
 // Evelyn and the Riptide SDK share one version; riptide
 // docs/engine/riptide-sdk.md, "Versioning"). Bump it in the commit a
-// raya-X.Y.Z tag names. The language version underneath (Dart_VersionString,
+// vX.Y.Z tag names (raya-X.Y.Z before 0.4.0). The language version underneath (Dart_VersionString,
 // tools/VERSION) stays as it is: language features and package constraints
 // are keyed to it, so it is never printed here.
-#define RAYA_SDK_VERSION "0.3.4"
+#define RAYA_SDK_VERSION "0.4.0"
 
 static void _PrintVersion() {
   // Dart_VersionString() is "<lang> (<channel>) (<date>) on "<os_arch>"";

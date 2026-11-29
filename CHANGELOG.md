@@ -2,8 +2,32 @@
 
 Every Raya release, newest first. Each entry leads with what you can now do, then fixes. Patch ids (`SP-0xx`)
 link each change to its row in [RAYA_PATCHES.md](RAYA_PATCHES.md), which names the test that guards it.
-Releases are tagged `raya-<version>`; downloadable builds are published on
+Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable builds are published on
 [Releases](https://github.com/riptide-compute/raya/releases).
+
+## 0.4.0 (2026-11-30)
+
+Raya on every desktop platform: `raya-0.4.0-<os>-<arch>.zip` for macOS (Apple silicon and Intel), Linux (x64 and
+arm64) and Windows x64 on [Releases](https://github.com/riptide-compute/raya/releases). Released in lockstep with
+Evelyn, Riptorch and the Riptide SDK 0.4.0.
+
+**New**
+
+- **Linux and Windows SDKs**: native Linux x64/arm64 builds and a native Windows x64 SDK with `raya.exe`; the
+  Windows SDK also cross-builds on a Mac (clang-cl, lld-link, xwin).
+- **Intel Mac**: the macOS x64 runtime and AOT tools, cross-built from an Apple silicon Mac.
+- **`raya compile shared` on Linux**: `libraya_runtime.so` with a soname and `$ORIGIN` rpath, binding its own
+  symbols; a shared library loaded by a `raya compile exe` program starts correctly.
+- **Installer**: `install.sh` finds releases tagged either way and picks the zip for your OS and CPU (SP-032).
+
+**Fixes**
+
+- `raya compile` takes `-o` after a JIT-snapshot entry point; cross-compiling says which parts are missing (SP-032).
+- A forced `--raya-simd-i8mm` or `--raya-simd-dotprod` never emits an instruction the CPU lacks (SP-018).
+- Building from source needs only the Command Line Tools on macOS (no Xcode) and builds from public sources
+  (`tool/raya_public_deps.py`); the release gate runs on macOS, Linux and Windows.
+- Test portability: x64 NaN bits, descriptor caps named in `http_close_stack_overflow_test`, the SP-005 and SP-026
+  test fixtures, and the SP-022 guard on macOS 26.
 
 ## 0.3.4 (2026-11-28)
 
