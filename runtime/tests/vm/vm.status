@@ -33,10 +33,12 @@ dart/isolates/fast_object_copy_test: Pass, Slow # Slow due to doing a lot of tra
 dart/minimal_kernel_test: Pass, Slow # Spawns several subprocesses
 dart/print_object_layout_test: Pass, Slow # Spawns several subprocesses
 dart/regress32619_test: Pass, Slow
+dart/run_appended_aot_snapshot_test: Pass, Slow # Spawns several subprocesses (kernel, AOT snapshot, appended exe)
 dart/raya_parallel_aot_test: Pass, Slow # Raya (SP-015): runs gen_snapshot 10 times, three with a 1 MB new space.
 dart/slow_path_shared_stub_test: Pass, Slow # Uses --shared-slow-path-triggers-gc flag.
 dart/spawn_uri_aot_test: Pass, Slow # Runs various subprocesses for testing AOT.
 dart/split_aot_kernel_generation_test: Pass, Slow # Spawns several subprocesses
+dart/split_aot_kernel_generation2_test: Pass, Slow # Spawns several subprocesses (gen_kernel from source, twice)
 dart/stack_overflow_shared_test: Pass, Slow # Uses --shared-slow-path-triggers-gc flag.
 dart/timeline_recorder_file_test: Pass, Slow
 dart/use_dwarf_stack_traces_flag_deferred_test: Pass, Slow # Spawns several subprocesses
