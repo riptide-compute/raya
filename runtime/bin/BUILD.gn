@@ -34,7 +34,11 @@ config("libdart_builtin_config") {
 }
 
 # Raya shared libraries: libraya_runtime also exports raya_* (raya_shared.cc)
-# and is found next to the library that loads it (@rpath).
+# and is found next to the library that loads it (@rpath). On ELF hosts it
+# binds its own symbols (-Bsymbolic): loaded into a process that has a VM
+# already (a raya program using dart:ffi), its Dart_* calls otherwise resolve
+# to that VM's ("Setting VM flags failed: Flags already set"). macOS's
+# two-level namespace does this by default.
 config("raya_runtime_symbols") {
   if (is_mac || is_ios) {
     ldflags = [
@@ -46,6 +50,7 @@ config("raya_runtime_symbols") {
     ldflags = [
       "-Wl,--export-dynamic-symbol=raya_*",
       "-Wl,-soname,libraya_runtime.so",
+      "-Wl,-Bsymbolic",
     ]
   }
 }
