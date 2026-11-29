@@ -47,6 +47,10 @@ if (use_rbe) {
 # Google's clang does not work for alpine, use alpine's system clang
 if (dart_sysroot == "alpine") {
   rebased_clang_dir = "/usr/bin"
+} else if (host_os == "mac") {
+  # Cross-compiling Linux from a Mac: the host's clang targets Linux with --target and the sysroot.
+  rebased_clang_dir =
+      rebase_path("//buildtools/mac-$host_cpu/clang/bin", root_build_dir)
 } else if (host_cpu == "arm64") {
   rebased_clang_dir =
       rebase_path("//buildtools/linux-arm64/clang/bin", root_build_dir)
