@@ -70,7 +70,16 @@ DART_EXPORT void raya_register_export(int64_t index, void* function) {
 // Safe to call more than once; only the first call does anything. Returns 0
 // once the VM is up.
 DART_EXPORT int raya_shared_start(const char* snapshot_path) {
+  // Start-up runs the library's main() on this thread; if anything in it calls
+  // back into the library here, call_once would wait on itself forever. Fail
+  // that call instead (the caller reports "cannot start") rather than hang.
+  static thread_local bool starting = false;
+  if (starting) {
+    fprintf(stderr, "raya: %s called back into the library while it was starting\n", snapshot_path);
+    return 1;
+  }
   std::call_once(started, [snapshot_path] {
+    starting = true;
     static char program[] = "raya";
     static char* path = strdup(snapshot_path);
     static char* argv[] = {program, path, nullptr};
@@ -83,6 +92,7 @@ DART_EXPORT int raya_shared_start(const char* snapshot_path) {
       Dart_SetMessageNotifyCallback(NotifyMessage);
       if (!entered) Dart_ExitIsolate();
     }
+    starting = false;
   });
   return start_result;
 }

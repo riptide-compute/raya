@@ -1237,10 +1237,18 @@ void main(int argc, char** argv) {
   // snapshot, load and run that.
   // Any arguments passed to such an executable are meant for the actual
   // application so skip all Dart VM flag parsing.
+  //
+  // Raya (SP-032): not in a shared library. There the executable is the host, and
+  // when the host is itself a `raya compile exe` program its appended snapshot
+  // is the host's, not the library's. Loading it ran the host's main() again
+  // inside the library's VM; that main() called the library, which re-entered
+  // raya_shared_start and waited forever on the start-up still in progress.
+  // The library's snapshot is the path raya_shared_start passed in.
 
   const size_t kPathBufSize = PATH_MAX + 1;
   char executable_path[kPathBufSize];
-  if (Platform::ResolveExecutablePathInto(executable_path, kPathBufSize) > 0) {
+  if (!raya_shared_mode &&
+      Platform::ResolveExecutablePathInto(executable_path, kPathBufSize) > 0) {
     app_snapshot = Snapshot::TryReadAppendedAppSnapshot(executable_path);
     if (app_snapshot != nullptr) {
       script_name = argv[0];
