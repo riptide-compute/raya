@@ -60,6 +60,8 @@ if [[ $from_source == 1 ]]; then
   dart2js() { run_src "$here/pkg/compiler/lib/src/dart2js.ray" --platform-binaries="$internal/" \
     --libraries-spec="$sdk/lib/libraries.json" --packages="$pc" -o "$1" "$2"; }
   ddc_tool() { run_src "$here/pkg/dev_compiler/bin/dartdevc.ray" "$@"; }
+  # A dart2wasm option, given to dart2wasm.ray directly.
+  wasm_opt() { echo "$1"; }
   how="compilers from $here/pkg on $sdk"
 else
   dart2wasm() { local o="$1" f="$2"; shift 2; "$raya" compile wasm --packages="$pc" "$@" -o "$o" "$f"; }
@@ -67,6 +69,9 @@ else
   vm_run() { "$1"; }
   dart2js() { "$raya" compile js --packages="$pc" -o "$1" "$2"; }
   ddc_tool() { "$sdk/bin/dartaotruntime" "$sdk/bin/snapshots/dartdevc_aot.dart.snapshot" "$@"; }
+  # A dart2wasm option through `raya compile wasm`, which passes dart2wasm's own
+  # options with --extra-compiler-option (-E); it has no flag of its own for them.
+  wasm_opt() { echo "--extra-compiler-option=$1"; }
   how="$sdk"
 fi
 # DDC CommonJS modules, compiled from the checkout's root (the test imports
@@ -161,7 +166,7 @@ hexdigits="${hexdigits// /}"
 nbytes=$(( ${#hexdigits} / 2 ))
 
 echo "   raya_value_inline_fields_test: dart2wasm, slots in the kernel before TFA"
-run_wasm raya_value_inline_fields_test --dump-kernel-before-tfa="$work/inline_fields.kernel.txt"
+run_wasm raya_value_inline_fields_test "$(wasm_opt --dump-kernel-before-tfa="$work/inline_fields.kernel.txt")"
 for slot in '_sc$pos$x' '_sc$acc$z' '_sc$frame$origin$y' '_sc$frame$visible'; do
   grep -qF "field core::" "$work/inline_fields.kernel.txt" && grep -qF " $slot;" "$work/inline_fields.kernel.txt" \
     || { echo "FAIL: dart2wasm did not store Body's value fields inline (no $slot)" >&2; exit 1; }
