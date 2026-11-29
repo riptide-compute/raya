@@ -11,8 +11,16 @@ store="${RAYA_BOOTSTRAP_STORE:-/Volumes/RiptideCode/raya-bootstrap}"
 if [[ "${1:-}" == "--download" ]]; then
   os=$(uname -s | tr '[:upper:]' '[:lower:]'); [[ "$os" == darwin ]] && os=macos
   arch=$(uname -m); case "$arch" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=x64 ;; esac
-  tag="raya-${2:-$(curl -fsSL https://api.github.com/repos/riptide-compute/raya/releases/latest | sed -n 's/.*"tag_name": *"raya-\([^"]*\)".*/\1/p' | head -n1)}"
-  asset="$tag-$os-$arch.zip"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  # Release tags are v<version> (raya-<version> before 0.4.0); the zips are raya-<version>-<os>-<arch>.zip.
+  api=https://api.github.com/repos/riptide-compute/raya/releases
+  if [[ -n "${2:-}" ]]; then
+    ver=${2#v}; ver=${ver#raya-}; tag=""
+    for t in "v$ver" "raya-$ver"; do curl -fsSL -o /dev/null "$api/tags/$t" 2>/dev/null && { tag=$t; break; }; done
+  else
+    tag=$(curl -fsSL "$api/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1); ver=${tag#v}; ver=${ver#raya-}
+  fi
+  [[ -n "$tag" ]] || { echo "no Raya release ${2:-} found" >&2; exit 1; }
+  asset="raya-$ver-$os-$arch.zip"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   curl -fSL "https://github.com/riptide-compute/raya/releases/download/$tag/$asset" -o "$tmp/$asset"
   rm -rf "$root/tools/sdks/dart-sdk" && mkdir -p "$root/tools/sdks" && (cd "$tmp" && unzip -q "$asset") && mv "$tmp/dart-sdk" "$root/tools/sdks/dart-sdk"
   echo "bootstrap: $("$root/tools/sdks/dart-sdk/bin/raya" --version)"

@@ -1,0 +1,121 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-032): `raya compile jit-snapshot <file> -o <out>` writes <out>, as
+// every other `raya compile` subcommand does with -o after the file; `--`
+// keeps what follows for the training run. Cross-compiling (`--target-os`,
+// `--target-arch`) says this SDK has no binaries for the target instead of
+// downloading Dart's (which can't read Raya kernel) and failing with a 404.
+
+import 'raya:io';
+
+import 'package:dartdev/src/commands/compile.ray'
+    show crossCompileErrorExitCode, rayaJitTrailingArgs;
+import 'package:path/path.ray' as path;
+import 'package:test/test.ray';
+
+import '../utils.ray';
+
+void main() {
+  group('rayaJitTrailingArgs -', () {
+    void split(
+      List<String> rest,
+      String? output,
+      List<String> training, {
+      bool given = false,
+    }) {
+      final r = rayaJitTrailingArgs(rest, outputGiven: given);
+      expect(r.trailingOutput, output);
+      expect(r.trainingArgs, training);
+    }
+
+    test('nothing after the entry point', () {
+      split([], null, <String>[]);
+    });
+    test('-o <file>', () {
+      split(['-o', 'a.jit'], 'a.jit', <String>[]);
+    });
+    test('-o<file>', () {
+      split(['-oa.jit', 'x'], 'a.jit', ['x']);
+    });
+    test('--output <file> and training arguments', () {
+      split(['--output', 'a.jit', 'x', '-o', 'y'], 'a.jit', ['x', '-o', 'y']);
+    });
+    test('--output=<file>', () {
+      split(['--output=a.jit'], 'a.jit', <String>[]);
+    });
+    test('-- keeps the rest for the training run', () {
+      split(['--', '-o', 'a.jit'], null, ['-o', 'a.jit']);
+    });
+    test('-o before the entry point wins', () {
+      split(['-o', 'a.jit'], null, ['-o', 'a.jit'], given: true);
+      split(['--', 'x'], null, ['x'], given: true);
+    });
+    test('training arguments only', () {
+      split(['x', '-o', 'y'], null, ['x', '-o', 'y']);
+    });
+    test('a lone -o is a training argument', () {
+      split(['-o'], null, ['-o']);
+    });
+  });
+
+  group('raya compile -', () {
+    late Directory tmp;
+    late String hello;
+    setUp(() {
+      ensureRunFromSdkBinDart();
+      tmp = Directory.systemTemp.createTempSync('raya_compile_args_');
+      hello = path.join(tmp.path, 'hello.ray');
+      File(hello).writeAsStringSync(
+        "void main(List<String> a) { print('hello \${a.join(',')}'); }\n",
+      );
+    });
+    tearDown(() => tmp.deleteSync(recursive: true));
+
+    test('jit-snapshot <file> -o <out> writes <out>', () async {
+      final out = path.join(tmp.path, 'other.jit');
+      final r = await Process.run(Platform.resolvedExecutable, [
+        'compile',
+        'jit-snapshot',
+        hello,
+        '-o',
+        out,
+        'train',
+      ]);
+      expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+      expect(File(out).existsSync(), isTrue);
+      expect(File(path.join(tmp.path, 'hello.jit')).existsSync(), isFalse);
+      final run = await Process.run(Platform.resolvedExecutable, [
+        'run',
+        out,
+        'x',
+      ]);
+      expect(run.stdout.toString().trim(), 'hello x');
+    });
+
+    test('--target-os names what is missing, without a download', () async {
+      // A Linux target this host can't run: the other arch on Linux.
+      final arch = Platform.isLinux && Platform.version.contains('_x64')
+          ? 'arm64'
+          : 'x64';
+      final r = await Process.run(Platform.resolvedExecutable, [
+        'compile',
+        'exe',
+        '--target-os',
+        'linux',
+        '--target-arch',
+        arch,
+        '-o',
+        path.join(tmp.path, 'hello_cross'),
+        hello,
+      ]);
+      expect(
+        r.exitCode,
+        crossCompileErrorExitCode,
+        reason: '${r.stdout}${r.stderr}',
+      );
+      expect(r.stderr, isNot(contains('404')));
+      expect(r.stderr, isNot(contains('storage.googleapis.com')));
+    });
+  });
+}
