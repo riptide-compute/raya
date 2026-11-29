@@ -77,17 +77,17 @@ template("msvc_toolchain") {
     cl = invoker.cl
 
     # Mac host: tools run directly (no `ninja -t msvc` environment, no tool_wrapper.py, no cmd).
+    # (prefix_ml is set only there: GN rejects a variable a Windows host never reads.)
     if (host_os == "mac") {
       _msvc_run = ""
       _link_run = ""
       _exe = ""
+      prefix_ml = rebase_path("$clang_base_path/bin", root_build_dir)
     } else {
       _msvc_run = "$ninja_path -t msvc -e $env -- "
       _link_run = "$python_path $tool_wrapper_path link-wrapper $env False "
       _exe = ".exe"
     }
-
-    prefix_ml = rebase_path("$clang_base_path/bin", root_build_dir)
 
     # Make these apply to all tools below.
     lib_switch = ""

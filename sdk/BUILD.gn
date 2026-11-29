@@ -314,7 +314,7 @@ if (target_os != current_os && target_os == "fuchsia") {
     visibility = [ ":*" ]
     deps = [ "../runtime/bin:dartvm" ]
     dart_out = get_label_info("../runtime/bin:dartvm", "root_out_dir")
-    sources = [ "$dart_out/${dartvm_stripped_binary}${executable_suffix}" ]
+    sources = [ "$dart_out/${dartvm_stripped_binary}${target_executable_suffix}" ]
     if (is_win && dart_lib_export_symbols) {
       sources += [ "$dart_out/dartvm.lib" ]
     }
@@ -330,7 +330,7 @@ if (dart_target_arch != "ia32" && dart_target_arch != "x86") {
     visibility = [ ":*" ]
     deps = [ "../runtime/bin:dart" ]
     src_dir = get_label_info("../runtime/bin:dart", "root_out_dir")
-    sources = [ "$src_dir/${dart_stripped_binary}${executable_suffix}" ]
+    sources = [ "$src_dir/${dart_stripped_binary}${target_executable_suffix}" ]
     if (_has_dot_sym) {
       sources += [ "$src_dir/dart.sym" ]
     }
@@ -341,8 +341,8 @@ if (dart_target_arch != "ia32" && dart_target_arch != "x86") {
     visibility = [ ":*" ]
     deps = [ "../runtime/bin:dartvm" ]
     src_dir = get_label_info("../runtime/bin:dartvm", "root_out_dir")
-    sources = [ "$src_dir/${dartvm_stripped_binary}${executable_suffix}" ]
-    outputs = [ "$root_out_dir/$dart_sdk_output/bin/dart${executable_suffix}" ]
+    sources = [ "$src_dir/${dartvm_stripped_binary}${target_executable_suffix}" ]
+    outputs = [ "$root_out_dir/$dart_sdk_output/bin/dart${target_executable_suffix}" ]
   }
 }
 
@@ -350,11 +350,15 @@ if (dart_target_arch != "ia32" && dart_target_arch != "x86") {
 copy("copy_raya_alias") {
   visibility = [ ":*" ]
   if (is_win) {
-    sources = [ "bin/raya.bat" ]
+    # raya.exe is dart.exe under Raya's name: an executable, so it starts without a shell (CreateProcess,
+    # Process.start, PowerShell's call operator, IDEs); a .bat alias does not.
+    deps = [ ":copy_dart" ]
+    sources = [ "$root_out_dir/$dart_sdk_output/bin/dart.exe" ]
+    outputs = [ "$root_out_dir/$dart_sdk_output/bin/raya.exe" ]
   } else {
     sources = [ "bin/raya" ]
+    outputs = [ "$root_out_dir/$dart_sdk_output/bin/{{source_file_part}}" ]
   }
-  outputs = [ "$root_out_dir/$dart_sdk_output/bin/{{source_file_part}}" ]
 }
 
 copy("copy_dart_aotruntime") {
@@ -363,9 +367,9 @@ copy("copy_dart_aotruntime") {
   src_dir =
       get_label_info("../runtime/bin:dartaotruntime_product", "root_out_dir")
   sources =
-      [ "$src_dir/${dart_aotruntime_stripped_binary}${executable_suffix}" ]
+      [ "$src_dir/${dart_aotruntime_stripped_binary}${target_executable_suffix}" ]
   outputs = [
-    "$root_out_dir/$dart_sdk_output/bin/dartaotruntime${executable_suffix}",
+    "$root_out_dir/$dart_sdk_output/bin/dartaotruntime${target_executable_suffix}",
   ]
 }
 if (_has_dot_sym) {
@@ -374,7 +378,7 @@ if (_has_dot_sym) {
     deps = [ "../runtime/bin:dartaotruntime_product" ]
     src_dir =
         get_label_info("../runtime/bin:dartaotruntime_product", "root_out_dir")
-    sources = [ "$src_dir/dartaotruntime_product${executable_suffix}.sym" ]
+    sources = [ "$src_dir/dartaotruntime_product${target_executable_suffix}.sym" ]
     outputs = [ "$root_out_dir/$dart_sdk_output/bin/dartaotruntime.sym" ]
   }
 }
@@ -417,8 +421,8 @@ if (!using_sanitizer && current_os == "linux" &&
               "../runtime/bin:dartaotruntime_product(${current_toolchain}_${sanitizer})",
               "root_out_dir")
       sources =
-          [ "$src_dir/${dart_aotruntime_stripped_binary}${executable_suffix}" ]
-      outputs = [ "$root_out_dir/$dart_sdk_output/bin/dartaotruntime_${sanitizer}${executable_suffix}" ]
+          [ "$src_dir/${dart_aotruntime_stripped_binary}${target_executable_suffix}" ]
+      outputs = [ "$root_out_dir/$dart_sdk_output/bin/dartaotruntime_${sanitizer}${target_executable_suffix}" ]
     }
     copy_sanitizer_deps += [ ":copy_dart_aotruntime_$sanitizer" ]
   }
@@ -436,9 +440,9 @@ copy("copy_gen_snapshot_exe") {
   deps = [ "../runtime/bin:gen_snapshot_product" ]
   src_dir =
       get_label_info("../runtime/bin:gen_snapshot_product", "root_out_dir")
-  sources = [ "$src_dir/${gen_snapshot_stripped_binary}${executable_suffix}" ]
+  sources = [ "$src_dir/${gen_snapshot_stripped_binary}${target_executable_suffix}" ]
   outputs = [
-    "$root_out_dir/$dart_sdk_output/bin/utils/gen_snapshot${executable_suffix}",
+    "$root_out_dir/$dart_sdk_output/bin/utils/gen_snapshot${target_executable_suffix}",
   ]
 }
 
@@ -446,7 +450,7 @@ if (_has_dot_sym) {
   copy("copy_gen_snapshot_sym") {
     deps = [ "../runtime/bin:gen_snapshot_product" ]
     sources = [ "$root_out_dir/gen_snapshot_product.sym" ]
-    outputs = [ "$root_out_dir/$dart_sdk_output/bin/utils/gen_snapshot${executable_suffix}.sym" ]
+    outputs = [ "$root_out_dir/$dart_sdk_output/bin/utils/gen_snapshot${target_executable_suffix}.sym" ]
   }
 }
 
@@ -620,7 +624,7 @@ copy("copy_wasm_opt") {
     ":copy_libraries",
     "../third_party/binaryen:wasm-opt",
   ]
-  sources = [ "$root_out_dir/${wasm_opt_stripped_binary}${executable_suffix}" ]
+  sources = [ "$root_out_dir/${wasm_opt_stripped_binary}${target_executable_suffix}" ]
   outputs = [ "$root_out_dir/$dart_sdk_output/bin/utils/{{source_file_part}}" ]
 }
 

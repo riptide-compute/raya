@@ -76,7 +76,10 @@ bool isRosetta() {
 
 // The architectures that can run on this machine.
 List<String> getHostArchitectures() {
-  final m = (Process.runSync('uname', ['-m']).stdout as String).trim();
+  // Windows has no uname: platform.machine() (what utils.py used) reads the same environment variables.
+  final m = Platform.isWindows
+      ? (env['PROCESSOR_ARCHITEW6432'] ?? env['PROCESSOR_ARCHITECTURE'] ?? '')
+      : (Process.runSync('uname', ['-m']).stdout as String).trim();
   if (Platform.isMacOS) {
     if (m == 'arm64' || isRosetta()) return ['arm64', 'x64']; // ARM64 Macs also run x64.
     if (m == 'x86_64') return ['x64']; // x64 Macs no longer run ia32.
@@ -551,10 +554,32 @@ List<String> buildGnCommand(Options o, String mode, String arch, String targetOs
   final gnArgs = [...toCommandLine(toGnArgs(o, mode, arch, targetOs, sanitizer)), ...getGnArgs(o)];
   if (o.ide) command.add(ideSwitch(hostOs));
   if (o.exportCompileCommands) command.add('--export-compile-commands');
-  // Raya: exec_script() and action() scripts run under tools/riptide-script (.ray on Raya, others on python3).
-  if (!Platform.isWindows) command.add('--script-executable=$dartRoot/tools/riptide-script');
+  // Raya: exec_script() and action() scripts run under tools/riptide-script (.ray on Raya, others on python3);
+  // on Windows under the same split compiled to an executable (tools/riptide_script_win.ray).
+  final scriptExecutable = Platform.isWindows ? windowsScriptExecutable() : '$dartRoot/tools/riptide-script';
+  command.add('--script-executable=$scriptExecutable');
   command.add('--args=${gnArgs.join(' ')}');
   return command;
+}
+
+// tools/riptide_script_win.ray compiled by the bootstrap Raya into tools/riptide_steps/.bin/riptide-script.exe
+// (next to the Mac build's riptide-steps), again whenever the source is newer than the executable.
+String windowsScriptExecutable() {
+  final source = File('$dartRoot/tools/riptide_script_win.ray');
+  final exe = File('$dartRoot/tools/riptide_steps/.bin/riptide-script.exe');
+  if (!exe.existsSync() || exe.lastModifiedSync().isBefore(source.lastModifiedSync())) {
+    exe.parent.createSync(recursive: true);
+    final r = Process.runSync('$dartRoot/tools/sdks/dart-sdk/bin/raya.exe', [
+      'compile',
+      'exe',
+      '--packages=$dartRoot/tools/empty_package_config.json',
+      source.path,
+      '-o',
+      exe.path,
+    ]);
+    if (r.exitCode != 0) throw StateError('compiling ${source.path} failed:\n${r.stdout}${r.stderr}');
+  }
+  return exe.path;
 }
 
 Future<int> runGnOnConfiguredConfigurations(Options o, [Map<String, String>? env]) async {
