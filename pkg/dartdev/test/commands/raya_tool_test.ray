@@ -45,7 +45,7 @@ void main() {
         });
 
         test('raya compile shared', () async {
-          final lib = path.join(scratch.out, 'libapp.dylib');
+          final lib = path.join(scratch.out, Platform.isMacOS ? 'libapp.dylib' : 'libapp.so');
           final r = await scratch.raya([
             'compile',
             'shared',
@@ -61,7 +61,7 @@ void main() {
             lib,
           ]);
           expect(call.stdout.toString().trim(), '${layout.expected.length}');
-        }, skip: Platform.isMacOS ? false : 'compile shared builds a .dylib');
+        }, skip: Platform.isMacOS || Platform.isLinux ? false : 'compile shared builds a .dylib or a .so');
       });
     }
   }, timeout: longTimeout);
