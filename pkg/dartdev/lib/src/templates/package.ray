@@ -10,8 +10,8 @@ class PackageGenerator extends DefaultGenerator {
   PackageGenerator()
     : super(
         'package',
-        'Dart Package',
-        'A package containing shared Dart libraries.',
+        'Raya Package',
+        'A package containing shared Raya libraries.',
         categories: const ['dart'],
         alternateId: 'package-simple',
       ) {
@@ -35,20 +35,20 @@ class PackageGenerator extends DefaultGenerator {
 }
 
 final String _gitignore = '''
-# https://dart.dev/tools/private-files
+# https://riptidecompute.com/raya
 # Created by `raya pub`
 .raya_tool/
 .dart_tool/
 
 # Avoid committing pubspec.lock for library packages; see
-# https://dart.dev/tools/pub/private-files#pubspec-lock.
+# https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 pubspec.lock
 ''';
 
 final String _pubspec =
     '''
 name: __projectName__
-description: A starting point for Dart libraries or applications.
+description: A starting point for Raya libraries or applications.
 version: 1.0.0
 # repository: https://github.com/my_org/my_repo
 
@@ -70,10 +70,10 @@ This README describes the package. If you publish this package to pub.dev,
 this README's contents appear on the landing page for your package.
 
 For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
+[packages](https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md).
 
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/tools/pub/create-packages)
+For general information about developing packages, see the Raya guide for
+[packages](https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md)
 and the Flutter guide for
 [developing packages and plugins](https://flutter.dev/to/develop-packages).
 -->
@@ -95,7 +95,7 @@ start using the package.
 TODO: Include short and useful examples for package users. Add longer examples
 to `/example` folder.
 
-```dart
+```raya
 const like = 'sample';
 ```
 

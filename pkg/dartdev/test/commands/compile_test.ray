@@ -186,7 +186,7 @@ void defineCompileTests() {
     expect(result.stdout, isNot(contains('js-dev')));
     expect(
       result.stdout,
-      contains('Usage: dart [vm-options] compile <subcommand> [arguments]'),
+      contains('Usage: raya [vm-options] compile <subcommand> [arguments]'),
     );
     expect(result.exitCode, 0);
   });

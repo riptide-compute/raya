@@ -11,10 +11,10 @@ import 'package:pub_formats/pub_formats.ray';
 
 class InstalledCommand extends DartdevCommand {
   static const cmdName = 'installed';
-  static const cmdDescription = 'List globally installed Dart CLI tools.';
-  static const noToolsInstalledMessage = 'No Dart CLI tools installed.';
+  static const cmdDescription = 'List globally installed Raya CLI tools.';
+  static const noToolsInstalledMessage = 'No Raya CLI tools installed.';
   static const noActiveToolsInstalledMessage =
-      'No active Dart CLI tools installed. '
+      'No active Raya CLI tools installed. '
       'Run "raya installed --all" to show inactive tools.';
 
   @override

@@ -54,7 +54,7 @@ ${result.stderr}
       expect(result.stderr, isEmpty);
       expect(
         result.stdout,
-        contains('Apply automated fixes to Dart source code.'),
+        contains('Apply automated fixes to Raya source code.'),
       );
       expect(result.stdout, contains('Usage: raya fix [arguments]'));
     });
@@ -68,11 +68,11 @@ ${result.stderr}
       expect(result.stderr, isEmpty);
       expect(
         result.stdout,
-        contains('Apply automated fixes to Dart source code.'),
+        contains('Apply automated fixes to Raya source code.'),
       );
       expect(
         result.stdout,
-        contains('Usage: dart [vm-options] fix [arguments]'),
+        contains('Usage: raya [vm-options] fix [arguments]'),
       );
     });
 
@@ -85,7 +85,7 @@ ${result.stderr}
       expect(result.stderr, isEmpty);
       expect(
         result.stdout,
-        contains('Apply automated fixes to Dart source code.'),
+        contains('Apply automated fixes to Raya source code.'),
       );
     });
   });

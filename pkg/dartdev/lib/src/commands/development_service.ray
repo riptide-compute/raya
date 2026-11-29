@@ -14,7 +14,7 @@ import '../vm_interop_handler.ray';
 class DevelopmentServiceCommand extends DartdevCommand {
   static const String commandName = 'development-service';
 
-  static const String commandDescription = "Start Dart's development service.";
+  static const String commandDescription = "Start Raya's development service.";
 
   DevelopmentServiceCommand({bool verbose = false})
     : super(commandName, commandDescription, verbose, hidden: !verbose) {

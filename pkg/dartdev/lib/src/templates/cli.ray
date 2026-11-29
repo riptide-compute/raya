@@ -74,7 +74,7 @@ ArgParser buildParser() {
 }
 
 void printUsage(ArgParser argParser) {
-  print('Usage: dart __projectName__.ray <flags> [arguments]');
+  print('Usage: raya __projectName__.ray <flags> [arguments]');
   print(argParser.usage);
 }
 

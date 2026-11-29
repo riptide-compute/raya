@@ -107,7 +107,7 @@ void run() {
 
     expect(
       result.stdout,
-      contains('Run a Dart program from a file or a local or remote package.'),
+      contains('Run a Raya program from a file or a local or remote package.'),
     );
     expect(result.stdout, contains('Debugging options:'));
     expect(
@@ -126,7 +126,7 @@ void run() {
 
     expect(
       result.stdout,
-      contains('Run a Dart program from a file or a local or remote package.'),
+      contains('Run a Raya program from a file or a local or remote package.'),
     );
     expect(result.stdout, contains('Debugging options:'));
     expect(

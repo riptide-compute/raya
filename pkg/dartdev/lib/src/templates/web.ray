@@ -13,7 +13,7 @@ class WebGenerator extends DefaultGenerator {
     : super(
         'web',
         'Bare-bones Web App',
-        'A web app that uses only core Dart libraries.',
+        'A web app that uses only core Raya libraries.',
         alternateId: 'web-simple',
         categories: const ['dart', 'web'],
       ) {
@@ -55,7 +55,7 @@ dev_dependencies:
 ''';
 
 final String _readme = '''
-A bare-bones Dart web app.
+A bare-bones Raya web app.
 
 Uses [`package:web`](https://pub.dev/packages/web)
 to interop with JS and the DOM.
@@ -63,7 +63,7 @@ to interop with JS and the DOM.
 ## Running and building
 
 To run the app,
-activate and use [`package:webdev`](https://dart.dev/tools/webdev):
+activate and use [`package:webdev`](https://pub.dev/packages/webdev):
 
 ```
 raya pub global activate webdev
@@ -78,7 +78,7 @@ webdev build
 ```
 
 To learn how to interop with web APIs and other JS libraries,
-check out https://dart.dev/interop/js-interop.
+check out https://github.com/riptide-compute/raya/blob/main/docs/raya/README.md.
 ''';
 
 final String _index = '''
@@ -89,7 +89,7 @@ final String _index = '''
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="scaffolded-by" content="https://github.com/dart-lang/sdk">
+    <meta name="scaffolded-by" content="https://github.com/riptide-compute/raya">
     <title>__projectName__</title>
     <link rel="stylesheet" href="styles.css">
     <script defer src="main.dart.js"></script>
@@ -111,7 +111,7 @@ void main() {
   final element = web.document.querySelector('#output') as web.HTMLDivElement;
   element.textContent =
       'The time is \${now.hour}:\${now.minute} '
-      'and your Dart web app is running!';
+      'and your Raya web app is running!';
 }
 ''';
 

@@ -7,7 +7,7 @@ import '../sdk.ray';
 String get sdkConstraint => 'sdk: ^${sdk.version}';
 
 const String gitignore = '''
-# https://dart.dev/tools/private-files
+# https://riptidecompute.com/raya
 # Created by `raya pub`
 .raya_tool/
 .dart_tool/
@@ -19,7 +19,7 @@ const String analysisOptions = '''
 #
 # This enables the 'recommended' set of lints from `package:lints`.
 # This set helps identify many issues that may lead to problems when running
-# or consuming Dart code, and enforces writing Dart using a single, idiomatic
+# or consuming Raya code, and enforces writing Raya using a single, idiomatic
 # style and format.
 #
 # If you want a smaller set of lints you can change this to specify
@@ -40,10 +40,10 @@ include: package:lints/recommended.yaml
 #     - path/to/excluded/files/**
 
 # For more information about the core and recommended set of lints, see
-# https://dart.dev/go/core-lints
+# https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/cli.md
 
 # For additional information about configuring this file, see
-# https://dart.dev/tools/analysis
+# https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/cli.md
 ''';
 
 const String changelog = '''

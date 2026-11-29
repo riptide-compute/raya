@@ -32,7 +32,7 @@ class CreateCommand extends DartdevCommand {
   };
 
   CreateCommand({bool verbose = false})
-    : super(cmdName, 'Create a new Dart project.', verbose) {
+    : super(cmdName, 'Create a new Raya project.', verbose) {
     argParser.addOption(
       'template',
       allowed: legalTemplateIds(includeDeprecated: true),
@@ -101,8 +101,8 @@ class CreateCommand extends DartdevCommand {
 
     if (!isValidPackageName(projectName)) {
       log.stderr(
-        '"$projectName" is not a valid Dart project name.\n\n'
-        'See https://dart.dev/tools/pub/pubspec#name for more information.',
+        '"$projectName" is not a valid Raya project name.\n\n'
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for more information.',
       );
       return 73;
     }

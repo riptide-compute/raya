@@ -21,7 +21,7 @@ import '../raya_tool.ray';
 class InstallCommand extends DartdevCommand {
   static const cmdName = 'install';
   static const cmdDescription =
-      '''Install or upgrade a Dart CLI tool for global use.
+      '''Install or upgrade a Raya CLI tool for global use.
 
 Install all executables specified in a package's pubspec.yaml executables
 section (https://dart.dev/tools/pub/pubspec#executables) on the PATH. If the

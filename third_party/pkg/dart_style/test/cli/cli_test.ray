@@ -101,7 +101,7 @@ void main() {
       var process = await runFormatter(['--help']);
       await expectLater(
         process.stdout,
-        emits('Idiomatically format Dart source code.'),
+        emits('Idiomatically format Raya source code.'),
       );
       await expectLater(process.stdout, emitsThrough(contains('-o, --output')));
       await expectLater(process.stdout, neverEmits(contains('--summary')));
@@ -112,7 +112,7 @@ void main() {
       var process = await runFormatter(['--help', '--verbose']);
       await expectLater(
         process.stdout,
-        emits('Idiomatically format Dart source code.'),
+        emits('Idiomatically format Raya source code.'),
       );
       await expectLater(process.stdout, emitsThrough(contains('-o, --output')));
       await expectLater(process.stdout, emitsThrough(contains('--show')));

@@ -82,7 +82,7 @@ void main([List<String> args = const []]) async {
     (
       'install',
       '''
-Install or upgrade a Dart CLI tool for global use.
+Install or upgrade a Raya CLI tool for global use.
 
 Install all executables specified in a package's pubspec.yaml executables
 section (https://dart.dev/tools/pub/pubspec#executables) on the PATH. If the
@@ -110,27 +110,27 @@ Usage: raya install <package>[@<descriptor>]
 -h, --help         Print this usage information.
     --overwrite    Overwrite executables from other packages with the same name.
 
-Run "dart help" to see global options.''',
+Run "raya help" to see global options.''',
     ),
     (
       'installed',
       '''
-List globally installed Dart CLI tools.
+List globally installed Raya CLI tools.
 
-Usage: dart installed [arguments]
+Usage: raya installed [arguments]
 -h, --help        Print this usage information.
 -a, --[no-]all    Also list packages which are currently not active.
                   Active package have executables on `PATH`.
                   App bundles of packages on disk which have no executables
                   on `PATH` are non-active.
 
-Run "dart help" to see global options.
+Run "raya help" to see global options.
 ''',
     ),
     (
       'uninstall',
       '''
-Remove a globally installed Dart CLI tool.
+Remove a globally installed Raya CLI tool.
 
 Completely deletes all installed versions of <package> and all executables from
 <package> placed on PATH.
@@ -138,7 +138,7 @@ Completely deletes all installed versions of <package> and all executables from
 Usage: raya uninstall <package>
 -h, --help    Print this usage information.
 
-Run "dart help" to see global options.
+Run "raya help" to see global options.
 ''',
     ),
   ];

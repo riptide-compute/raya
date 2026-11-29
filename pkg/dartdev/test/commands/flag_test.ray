@@ -18,7 +18,7 @@ void main() {
 }
 
 void expectUsage(String msg) {
-  expect(msg, contains('Usage: dart <command|dart-file> [arguments]'));
+  expect(msg, contains('Usage: raya <command|raya-file> [arguments]'));
   expect(msg, contains('Global options:'));
   expect(msg, contains('Available commands:'));
   expect(msg, contains('analyze '));
@@ -133,7 +133,7 @@ void help() {
     expect(result.exitCode, 0);
     expect(
       result.stdout,
-      contains('Usage: dart [vm-options] <command|dart-file> [arguments]'),
+      contains('Usage: raya [vm-options] <command|raya-file> [arguments]'),
     );
   });
 
@@ -144,7 +144,7 @@ void help() {
     expect(result.exitCode, 0);
     expect(
       result.stdout,
-      contains('Usage: dart [vm-options] <command|dart-file> [arguments]'),
+      contains('Usage: raya [vm-options] <command|raya-file> [arguments]'),
     );
   });
 }
