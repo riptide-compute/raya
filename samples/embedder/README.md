@@ -1,19 +1,18 @@
-# Dart VM Embedding examples
+# Embedding the Raya VM
 
-Examples of using Dart VM and executing Dart code from C++ binaries.
+Examples of embedding the Raya VM and running Raya code from C++ programs.
 
 All examples can run either AOT or Kernel snapshots, depending on
 which shared library variant they depend on.
 
-Since snapshot file formats are unstable, the `dart` binary needs to
-be of a matching version. The simplest way to ensure this is to build
-Dart SDK from the same checkout, see [Building Dart
-SDK](https://github.com/dart-lang/sdk/blob/main/docs/Building.md#building).
+Snapshot formats change between versions, so the snapshot must come from the same
+checkout as the embedder. Build both from this repository; see
+[Building](../../docs/Building.md).
 
 ## `run_main.cc`
 
 This is the simplest example, which just calls a `main` function from a given AOT/Kernel
-snapshot. It does not handle isolate messages, so it cannot run Dart
+snapshot. It does not handle isolate messages, so it cannot run Raya
 programs with async functions.
 
 To run the example with a Kernel snapshot:
@@ -32,8 +31,8 @@ To run the example with an AOT snapshot:
 
 ## `run_two_programs.cc`
 
-This example calls a function from one Dart snapshot and then passes
-the returned string to another Dart snapshot.
+This example calls a function from one Raya snapshot and then passes
+the returned string to another Raya snapshot.
 
 ## `run_timer.cc`
 

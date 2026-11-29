@@ -1,1 +1,6 @@
-This directory contains sample Dart programs.
+Sample Raya programs:
+
+  embedder/   embedding the Raya VM in a C++ program (see embedder/README.md)
+  ffi/        calling C from Raya with raya:ffi
+
+The documentation samples live in docs/raya and are run by tool/raya_docs_check.sh.
