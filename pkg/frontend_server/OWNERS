@@ -1,7 +1,0 @@
-set noparent
-file:/tools/OWNERS_MODEL
-# In addition to CFE and Dart Model teams allow global owners.
-file:/OWNERS
-
-# Add the VM team as owners of ResidentFrontendServer-related files.
-per-file lib/resident_frontend_server_utils.ray,lib/src/resident_frontend_server.ray,test/src/resident_frontend_server_test.dart=file:/tools/OWNERS_VM

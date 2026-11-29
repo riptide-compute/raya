@@ -753,6 +753,18 @@ copy("copy_license") {
   outputs = [ "$root_out_dir/$dart_sdk_output/LICENSE" ]
 }
 
+# This rule copies the upstream licence and its authors list, which the
+# upstream BSD terms require every binary distribution to reproduce.
+copy("copy_upstream_licenses") {
+  visibility = [ ":*" ]
+  sources = [
+    "../licenses/README.md",
+    "../licenses/UPSTREAM-AUTHORS",
+    "../licenses/UPSTREAM-BSD-3-Clause.txt",
+  ]
+  outputs = [ "$root_out_dir/$dart_sdk_output/licenses/{{source_file_part}}" ]
+}
+
 # This rule generates a custom dartdoc_options.yaml file.
 action("write_dartdoc_options") {
   visibility = [ ":*" ]
@@ -838,6 +850,7 @@ group("create_most_sdk") {
     ":copy_libraries",
     ":copy_libraries_specification",
     ":copy_license",
+    ":copy_upstream_licenses",
     ":copy_readme",
     ":copy_sdk_packages_yaml",
     ":copy_raya_sources",  # Raya (SP-026)

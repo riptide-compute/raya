@@ -132,3 +132,15 @@ gemini.md
 /tools/riptide_steps/.bin/
 /tools/riptide_steps/.dart_tool/
 /.claude/
+
+# Local AI-assistant and editor-agent files never belong in the repository.
+.agents/
+.agent/
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+AGENTS.md
+CLAUDE.md
+GEMINI.md

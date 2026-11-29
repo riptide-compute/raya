@@ -66,7 +66,8 @@ SDK, and its output is checked against the page.
 
 ## What is the licence?
 
-BSD 3-clause, the same licence as the Dart SDK it is built from. See [LICENSE](../../LICENSE).
+BSD 3-Clause, the same licence as the Dart SDK it is built from. See [LICENSE](../../LICENSE); the upstream
+licence and its authors are kept, unchanged, in [licenses/](../../licenses/).
 
 ## How fast is it compared with C?
 

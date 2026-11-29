@@ -1,5 +1,0 @@
-set noparent
-file:/pkg/front_end/OWNERS
-
-# For updating expect files containing `raya:ffi` code.
-file:/tools/OWNERS_VM
