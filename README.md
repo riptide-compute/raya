@@ -164,7 +164,7 @@ a guarding test isn't accepted, and `main` only moves when every test passes.
 
 ## Written in Raya
 
-- **[Riptorch](https://riptidecompute.com)**: a machine-learning framework that runs PyTorch code; its
+- **[Riptorch](https://riptidecompute.com/riptorch)**: a machine-learning framework that runs PyTorch code; its
   engine (tensors, autograd) is Raya. `import riptorch as torch`.
 - **An ACPI interpreter**, written from the public ACPI 6.5 specification in 4,629 lines of Raya, where the
   C library it replaces (uACPI) is 35,413.
