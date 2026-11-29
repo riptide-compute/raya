@@ -5,11 +5,22 @@
 #include <cmath>
 #include <limits>
 
+#if defined(HOST_ARCH_ARM64) && !defined(DART_INCLUDE_SIMULATOR)
+#if defined(DART_HOST_OS_MACOS) || defined(DART_HOST_OS_IOS)
+#include <sys/sysctl.h>
+#elif defined(DART_HOST_OS_LINUX) || defined(DART_HOST_OS_ANDROID)
+#include <sys/auxv.h>
+#elif defined(DART_HOST_OS_WINDOWS)
+#include <processthreadsapi.h>
+#endif
+#endif
+
 #include "vm/compiler/backend/flow_graph_compiler.h"
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/backend/loops.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/object.h"
+#include "vm/os.h"
 #include "vm/symbols.h"
 
 namespace dart {
@@ -154,16 +165,71 @@ const Intrinsic kIntrinsics[] = {
 #undef X
 #undef K
 
+// Raya (SP-018 hardening): an optional arm64 feature the code may only use
+// when this CPU reports it. Asking for it with --raya-simd-dotprod or
+// --raya-simd-i8mm on a CPU without it would emit instructions that trap
+// (SIGILL), so the flag is ignored there, with one warning per process, and
+// the intrinsics' Raya bodies run. The probe is the host's: JIT code runs
+// here, and gen_snapshot on an arm64 host compiles for a CPU like its own.
+// A cross compiler (another host architecture, or the simulator) can't see
+// the target CPU and keeps the flag as given.
+enum class ArmFeature { kDotProd, kI8mm };
+
+bool HostReports(ArmFeature feature) {
+#if defined(HOST_ARCH_ARM64) && !defined(DART_INCLUDE_SIMULATOR)
+#if defined(DART_HOST_OS_MACOS) || defined(DART_HOST_OS_IOS)
+  const char* name = feature == ArmFeature::kDotProd
+                         ? "hw.optional.arm.FEAT_DotProd"
+                         : "hw.optional.arm.FEAT_I8MM";
+  int value = 0;
+  size_t size = sizeof(value);
+  return sysctlbyname(name, &value, &size, nullptr, 0) == 0 && value != 0;
+#elif defined(DART_HOST_OS_LINUX) || defined(DART_HOST_OS_ANDROID)
+  // HWCAP_ASIMDDP (AT_HWCAP bit 20) and HWCAP2_I8MM (AT_HWCAP2 bit 13), from
+  // the kernel's arch/arm64/include/uapi/asm/hwcap.h.
+  return feature == ArmFeature::kDotProd
+             ? (getauxval(AT_HWCAP) & (1UL << 20)) != 0
+             : (getauxval(AT_HWCAP2) & (1UL << 13)) != 0;
+#elif defined(DART_HOST_OS_WINDOWS)
+  // PF_ARM_V82_DP_INSTRUCTIONS_AVAILABLE (43); Windows has no I8MM probe.
+  return feature == ArmFeature::kDotProd && IsProcessorFeaturePresent(43);
+#else
+  return false;  // No probe for this OS: the Raya bodies are always correct.
+#endif
+#else
+  return true;
+#endif
+}
+
+bool UsableFeature(ArmFeature feature) {
+  const bool reported = HostReports(feature);
+  if (!reported) {
+    const bool dotprod = feature == ArmFeature::kDotProd;
+    OS::PrintErr(
+        "Raya: --raya-simd-%s is ignored: this CPU does not report %s, so "
+        "the %s intrinsics run their Raya bodies.\n",
+        dotprod ? "dotprod" : "i8mm", dotprod ? "FEAT_DotProd" : "FEAT_I8MM",
+        dotprod ? "int8 dot-product" : "int8 matrix multiply-accumulate");
+  }
+  return reported;
+}
+
 // Raya (SP-018): ops that need an optional arm64 feature.
 bool FeatureEnabled(const Intrinsic& in) {
   switch (in.kind) {
     case SimdOpInstr::kRayaInt32x4Sdot:
-    case SimdOpInstr::kRayaInt32x4Udot:
-      return FLAG_raya_simd_dotprod;
+    case SimdOpInstr::kRayaInt32x4Udot: {
+      if (!FLAG_raya_simd_dotprod) return false;
+      static const bool usable = UsableFeature(ArmFeature::kDotProd);
+      return usable;
+    }
     case SimdOpInstr::kRayaInt32x4Smmla:
     case SimdOpInstr::kRayaInt32x4Ummla:
-    case SimdOpInstr::kRayaInt32x4Usmmla:
-      return FLAG_raya_simd_i8mm;
+    case SimdOpInstr::kRayaInt32x4Usmmla: {
+      if (!FLAG_raya_simd_i8mm) return false;
+      static const bool usable = UsableFeature(ArmFeature::kI8mm);
+      return usable;
+    }
     default:
       return true;
   }

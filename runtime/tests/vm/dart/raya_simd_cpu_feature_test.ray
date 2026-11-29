@@ -1,0 +1,168 @@
+// Copyright (c) 2026, the Raya project authors. Use of this source code is
+// governed by a BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-018 hardening): --raya-simd-i8mm and --raya-simd-dotprod can never
+// make the VM emit an instruction this CPU lacks. On an arm64 CPU that doesn't
+// report FEAT_I8MM (Apple M1 and A14, GitHub's macos-15 runners) or
+// FEAT_DotProd, the compiler ignores the forced flag with one warning and the
+// intrinsics' Raya bodies run; where the CPU reports the feature there is no
+// warning and the instruction is used. Either way the program runs and its
+// results equal the plain scalar reference. JIT: the VM compiles the child
+// program; AOT: gen_snapshot does, and dartaotruntime runs the snapshot.
+
+import 'raya:ffi';
+import 'raya:io';
+
+import 'package:expect/config.ray';
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as path;
+
+import 'use_flag_test_helper.ray';
+
+const _program = r'''
+import 'raya:typed_data';
+
+int _s8(int lane, int k) => (((lane >> (8 * k)) & 0xff) ^ 0x80) - 0x80;
+int _u8(int lane, int k) => (lane >> (8 * k)) & 0xff;
+
+Int32x4 _dot(Int32x4 acc, Int32x4 a, Int32x4 b, int Function(int, int) f) {
+  int lane(int c, int p, int q) =>
+      c + f(p, 0) * f(q, 0) + f(p, 1) * f(q, 1) + f(p, 2) * f(q, 2) + f(p, 3) * f(q, 3);
+  return Int32x4(lane(acc.x, a.x, b.x), lane(acc.y, a.y, b.y), lane(acc.z, a.z, b.z), lane(acc.w, a.w, b.w));
+}
+
+Int32x4 _mmla(Int32x4 acc, Int32x4 a, Int32x4 b, int Function(int, int) fa, int Function(int, int) fb) {
+  final al = [a.x, a.y, a.z, a.w], bl = [b.x, b.y, b.z, b.w];
+  int row(int r, int c) {
+    var s = 0;
+    for (var k = 0; k < 8; k++) {
+      s += fa(al[2 * r + (k >> 2)], k & 3) * fb(bl[2 * c + (k >> 2)], k & 3);
+    }
+    return s;
+  }
+  return Int32x4(acc.x + row(0, 0), acc.y + row(0, 1), acc.z + row(1, 0), acc.w + row(1, 1));
+}
+
+extension on Int32x4 {
+  @pragma('raya:simd', 'i32x4.sdot')
+  Int32x4 sdot(Int32x4 a, Int32x4 b) => _dot(this, a, b, _s8);
+  @pragma('raya:simd', 'i32x4.udot')
+  Int32x4 udot(Int32x4 a, Int32x4 b) => _dot(this, a, b, _u8);
+  @pragma('raya:simd', 'i32x4.smmla')
+  Int32x4 smmla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _s8, _s8);
+  @pragma('raya:simd', 'i32x4.ummla')
+  Int32x4 ummla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _u8, _u8);
+  @pragma('raya:simd', 'i32x4.usmmla')
+  Int32x4 usmmla(Int32x4 a, Int32x4 b) => _mmla(this, a, b, _u8, _s8);
+}
+
+List<int> _l(Int32x4 v) => [v.x, v.y, v.z, v.w];
+
+@pragma('vm:never-inline')
+String check(Int32x4 c, Int32x4 a, Int32x4 b) {
+  final pairs = [
+    (_l(c.sdot(a, b)), _l(_dot(c, a, b, _s8)), 'sdot'),
+    (_l(c.udot(a, b)), _l(_dot(c, a, b, _u8)), 'udot'),
+    (_l(c.smmla(a, b)), _l(_mmla(c, a, b, _s8, _s8)), 'smmla'),
+    (_l(c.ummla(a, b)), _l(_mmla(c, a, b, _u8, _u8)), 'ummla'),
+    (_l(c.usmmla(a, b)), _l(_mmla(c, a, b, _u8, _s8)), 'usmmla'),
+  ];
+  for (final (got, want, name) in pairs) {
+    for (var i = 0; i < 4; i++) {
+      if (got[i] != want[i]) return '$name: $got != $want';
+    }
+  }
+  return '';
+}
+
+void main() {
+  var seed = 2026;
+  int next() => seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+  int word() => ((next() << 16) ^ next()).toSigned(32);
+  for (var i = 0; i < 20000; i++) {
+    final c = Int32x4(word(), word(), word(), word());
+    final a = Int32x4(word(), word(), word(), word());
+    final b = Int32x4(word(), word(), word(), word());
+    final error = check(c, a, b);
+    if (error.isNotEmpty) {
+      print('MISMATCH $error');
+      return;
+    }
+  }
+  print('ok');
+}
+''';
+
+/// What this CPU reports, the way the VM asks: sysctl on macOS, the kernel's
+/// feature list (HWCAP) on Linux and Android.
+bool _cpuReports(String macName, String linuxName) {
+  if (Platform.isMacOS) {
+    final r = Process.runSync('/usr/sbin/sysctl', ['-n', 'hw.optional.arm.$macName']);
+    return r.exitCode == 0 && (r.stdout as String).trim() == '1';
+  }
+  if (Platform.isLinux || Platform.isAndroid) {
+    for (final line in File('/proc/cpuinfo').readAsLinesSync()) {
+      if (line.startsWith('Features') && line.split(RegExp(r'\s+')).contains(linuxName)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return false;
+}
+
+Future<void> main() async {
+  if (Platform.isAndroid) return; // No SDK tree on the device.
+  final arm64Host = Abi.current() == Abi.macosArm64 ||
+      Abi.current() == Abi.linuxArm64 ||
+      Abi.current() == Abi.androidArm64 ||
+      Abi.current() == Abi.iosArm64;
+  // Only a native arm64 compiler probes the CPU; a cross compiler or the
+  // simulator keeps the flags as given (no warning).
+  final probes = arm64Host && !isSimulator;
+  final expectI8mmWarning = probes && !_cpuReports('FEAT_I8MM', 'i8mm');
+  final expectDotWarning = probes && !_cpuReports('FEAT_DotProd', 'asimddp');
+  print('arm64 host: $arm64Host; warnings expected: i8mm $expectI8mmWarning, '
+      'dotprod $expectDotWarning');
+
+  await withTempDir('raya_simd_cpu_feature', (String dir) async {
+    final source = path.join(dir, 'program.ray');
+    File(source).writeAsStringSync(_program);
+    final dill = path.join(dir, 'program.dill');
+    const forced = ['--raya-simd-i8mm', '--raya-simd-dotprod'];
+
+    String compileErr;
+    ProcessResult result;
+    if (isVmAotConfiguration) {
+      await run('pkg/vm/tool/gen_kernel', ['--aot', '--platform=$platformDill', '-o', dill, source]);
+      final snapshot = path.join(dir, 'program.snapshot');
+      final compiled = await runHelper(genSnapshot, [
+        ...forced,
+        if (Platform.isMacOS) ...[
+          '--snapshot-kind=app-aot-macho-dylib',
+          '--macho=$snapshot',
+          '--macho-install-name=@rpath/program.dylib',
+        ] else ...['--snapshot-kind=app-aot-elf', '--elf=$snapshot'],
+        dill,
+      ]);
+      Expect.equals(0, compiled.exitCode, 'gen_snapshot: ${compiled.stderr}');
+      compileErr = compiled.stderr as String;
+      result = await runHelper(dartPrecompiledRuntime, [snapshot]);
+    } else {
+      await run('pkg/vm/tool/gen_kernel', ['--platform=$platformDill', '-o', dill, source]);
+      // A low threshold: check() is optimized (where the intrinsics are chosen) early.
+      result = await runHelper(Platform.executable, [...forced, '--optimization-counter-threshold=100', dill]);
+      compileErr = result.stderr as String;
+    }
+
+    // No SIGILL, and every intrinsic (instruction or Raya body) equals the
+    // scalar reference.
+    Expect.equals(0, result.exitCode, '${result.stdout}${result.stderr}');
+    Expect.equals('ok', (result.stdout as String).trim());
+
+    int count(String flag) => RegExp('--$flag is ignored').allMatches(compileErr).length;
+    // One warning per process at most, and only when the CPU lacks the feature.
+    Expect.equals(expectI8mmWarning ? 1 : 0, count('raya-simd-i8mm'), compileErr);
+    Expect.equals(expectDotWarning ? 1 : 0, count('raya-simd-dotprod'), compileErr);
+  });
+}

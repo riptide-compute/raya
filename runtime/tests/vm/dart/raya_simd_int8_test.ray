@@ -6,7 +6,9 @@
 // must equal an independent reference built from Int8List/Uint8List views of
 // the same bytes, which also pins the byte order: byte k of a vector is byte
 // k % 4 (little-endian) of lane k ~/ 4. Lanes wrap modulo 2^32 like the
-// hardware.
+// hardware. A forced flag on a CPU without the feature (I8MM on M1) is
+// ignored with a warning and the bodies run, so every variant passes on
+// every arm64 CPU (raya_simd_cpu_feature_test.ray checks the warning).
 //
 // VMOptions=
 // VMOptions=--raya-simd-i8mm
