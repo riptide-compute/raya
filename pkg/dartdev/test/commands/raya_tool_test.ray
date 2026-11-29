@@ -61,10 +61,43 @@ void main() {
             lib,
           ]);
           expect(call.stdout.toString().trim(), '${layout.expected.length}');
+
+          // The same caller as a `raya compile exe` program. Its own appended
+          // snapshot is not the library's: the library's runtime once loaded it,
+          // ran the caller's main() again inside the library and hung on its own
+          // start-up lock.
+          final caller = path.join(scratch.out, 'call_answer');
+          final c = await scratch.raya([
+            'compile',
+            'exe',
+            scratch.callAnswer,
+            '-o',
+            caller,
+          ]);
+          expect(c.exitCode, 0, reason: '${c.stdout}${c.stderr}');
+          final exe = await _runWithTimeout(caller, [lib], const Duration(seconds: 60));
+          expect(exe.stdout.toString().trim(), '${layout.expected.length}', reason: '${exe.stderr}');
+          expect(exe.exitCode, 0, reason: '${exe.stderr}');
         }, skip: Platform.isMacOS || Platform.isLinux ? false : 'compile shared builds a .dylib or a .so');
       });
     }
   }, timeout: longTimeout);
+}
+
+/// Runs [exe] and fails instead of waiting forever when it doesn't exit within
+/// [limit] (the process is killed).
+Future<ProcessResult> _runWithTimeout(String exe, List<String> args, Duration limit) async {
+  final p = await Process.start(exe, args);
+  final out = p.stdout.transform(utf8.decoder).join();
+  final err = p.stderr.transform(utf8.decoder).join();
+  final code = await p.exitCode.timeout(
+    limit,
+    onTimeout: () {
+      p.kill(ProcessSignal.sigkill);
+      fail('$exe ${args.join(' ')} did not exit within ${limit.inSeconds} s');
+    },
+  );
+  return ProcessResult(p.pid, code, await out, await err);
 }
 
 /// Which package config files the scratch package has. `.raya_tool` maps
