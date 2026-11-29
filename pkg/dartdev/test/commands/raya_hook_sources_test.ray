@@ -17,7 +17,6 @@ import 'raya:isolate';
 
 import 'package:test/test.ray' hide test;
 import 'package:test/test.ray' as t show test, Timeout;
-import 'package:yaml/yaml.ray';
 
 /// The packages the fixture takes from this checkout.
 const _fromCheckout = {
@@ -92,18 +91,28 @@ void main() {
     ws = await temp.resolveSymbolicLinks();
     app = '$ws/app';
     genPkg = '$ws/gen_pkg';
-    final checkout = (await Isolate.packageConfig)!.resolve('../');
-    final rootPubspec =
-        loadYaml(File.fromUri(checkout.resolve('pubspec.yaml')).readAsStringSync())
-            as YamlMap;
+    // Each package's root from the checkout's own package config: that
+    // covers the root pubspec's dependency_overrides and its workspace members
+    // (pkg/meta is a member, not an override), so `pub get --offline` needs
+    // nothing from the pub cache.
+    final packageConfigUri = (await Isolate.packageConfig)!;
+    final packageConfig =
+        jsonDecode(File.fromUri(packageConfigUri).readAsStringSync())
+            as Map<String, Object?>;
+    final roots = {
+      for (final p in (packageConfig['packages'] as List<Object?>)
+          .cast<Map<String, Object?>>())
+        p['name'] as String: packageConfigUri.resolve(p['rootUri'] as String),
+    };
+    final missing = _fromCheckout.where((p) => !roots.containsKey(p)).toList();
+    if (missing.isNotEmpty) {
+      fail('Not in $packageConfigUri: ${missing.join(', ')}');
+    }
     final overrides = StringBuffer('dependency_overrides:\n');
-    for (final MapEntry(:key, :value)
-        in (rootPubspec['dependency_overrides'] as YamlMap).entries) {
-      if (!_fromCheckout.contains(key)) continue;
-      final path = checkout.resolve((value as YamlMap)['path'] as String);
+    for (final name in _fromCheckout) {
       overrides
-        ..writeln('  $key:')
-        ..writeln('    path: ${path.toFilePath()}');
+        ..writeln('  $name:')
+        ..writeln('    path: ${roots[name]!.toFilePath()}');
     }
     for (final (path, contents) in [
       (
