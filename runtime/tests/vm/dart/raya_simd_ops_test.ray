@@ -110,7 +110,10 @@ void main() {
     Expect.equals(m, signMaskF(Float32x4(l[0], l[1], l[2], l[3])));
     Expect.equals(m, signMaskI(Int32x4(l[0] < 0 ? -5 : 5, l[1] < 0 ? -5 : 5, l[2] < 0 ? -5 : 5, l[3] < 0 ? -5 : 5)));
   }
-  Expect.equals(0xF, signMaskF(Float32x4(-0.0, -double.nan, -double.infinity, -1e-40)));
+  // A NaN with its sign bit set, spelled out: double.nan is 0/0, which is the negative default NaN on x64 (so
+  // -double.nan is positive there) and the positive one on arm64.
+  final negativeNaN = (ByteData(8)..setUint64(0, 0xFFF8000000000000)).getFloat64(0);
+  Expect.equals(0xF, signMaskF(Float32x4(-0.0, negativeNaN, -double.infinity, -1e-40)));
   Expect.equals(0x5, signMaskI(Int32x4(0x80000000, 0x7fffffff, -1, 0)));
 
   // Multiply by element.
