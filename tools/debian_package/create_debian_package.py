@@ -27,8 +27,10 @@ def BuildOptions():
 
 
 def GenerateCopyright(filename):
-    with open(join(DART_DIR, 'LICENSE')) as lf:
-        license_lines = lf.readlines()
+    license_lines = []
+    for name in ['LICENSE', join('licenses', 'UPSTREAM-BSD-3-Clause.txt')]:
+        with open(join(DART_DIR, name)) as lf:
+            license_lines += lf.readlines() + ['\n']
 
     with open(filename, 'w') as f:
         f.write('Name: dart\n')

@@ -224,5 +224,5 @@ address in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Raya is open source under the BSD 3-clause licence, with a patent grant: see [LICENSE](LICENSE) and
-[PATENT_GRANT](PATENT_GRANT), which keep the original authors' notices.
+Raya is open source under the BSD 3-Clause licence: see [LICENSE](LICENSE). Raya builds on an earlier
+open-source compiler and runtime whose licence and authors are kept, unchanged, in [licenses/](licenses/).
