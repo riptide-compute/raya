@@ -13,8 +13,10 @@
 
 ## Is Raya Dart?
 
-Raya is a fork of the Dart SDK, taken at Dart 3.13.7 and maintained by
-[Riptide](https://riptidecompute.com). It is not affiliated with or endorsed by Google or the Dart team.
+Raya is Riptide's own language, compiler and runtime. It grew from Dart 3.13.7, so Dart code, pub packages and
+the familiar tools work from day one, and everything past that (value classes, exact maths, SIMD, the matrix unit,
+LLVM for numeric loops, code push) is Raya's. Raya is made by [Riptide](https://riptidecompute.com) and is not
+affiliated with or endorsed by Google or the Dart team.
 
 The language is Dart 3.13's language, with additions behind experiment flags. The differences you meet
 first are names: source files end in `.ray`, core libraries are `raya:core`, `raya:math` and so on, and the

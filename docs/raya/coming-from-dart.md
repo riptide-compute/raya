@@ -1,7 +1,7 @@
 # Coming from Dart
 
-Raya is a fork of the Dart SDK, taken at Dart 3.13.7. If you know Dart, you already know almost all of Raya.
-This page lists what stays the same, what changes, and why.
+Raya grew from Dart 3.13.7, so your Dart code, your pub packages and the tools you know come with you on day one.
+If you know Dart, you already know almost all of Raya. This page lists what stays the same, what changes, and why.
 
 - [What is the same](#what-is-the-same)
 - [What is different](#what-is-different)
