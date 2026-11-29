@@ -38,11 +38,45 @@ void raiseOpenFileLimit(int wanted) {
   final limit = calloc<Uint64>(2); // struct rlimit { rlim_cur, rlim_max }
   try {
     if (getrlimit(resource, limit) != 0) throw StateError('getrlimit failed');
-    if (limit[0] >= wanted) return;
-    limit[0] = limit[1] < wanted ? limit[1] : wanted;
-    if (setrlimit(resource, limit) != 0) throw StateError('setrlimit failed');
+    if (limit[0] < wanted) {
+      limit[0] = limit[1] < wanted ? limit[1] : wanted;
+      if (setrlimit(resource, limit) != 0) throw StateError('setrlimit failed');
+    }
+    if (limit[0] < wanted) {
+      throw StateError(
+        'needs $wanted file descriptors; the hard limit allows ${limit[1]}',
+      );
+    }
   } finally {
     calloc.free(limit);
+  }
+  // macOS also caps every process at kern.maxfilesperproc, whatever its
+  // rlimit says (10240 on a small VM such as GitHub's 7.5 GB macOS runners).
+  if (Platform.isMacOS) {
+    final sysctlbyname = libc
+        .lookupFunction<
+          Int32 Function(Pointer<Utf8>, Pointer<Int32>, Pointer<IntPtr>,
+              Pointer<Void>, IntPtr),
+          int Function(Pointer<Utf8>, Pointer<Int32>, Pointer<IntPtr>,
+              Pointer<Void>, int)
+        >('sysctlbyname');
+    final name = 'kern.maxfilesperproc'.toNativeUtf8();
+    final value = calloc<Int32>();
+    final size = calloc<IntPtr>()..value = sizeOf<Int32>();
+    try {
+      if (sysctlbyname(name, value, size, nullptr, 0) == 0 &&
+          value.value < wanted) {
+        throw StateError(
+          'needs $wanted file descriptors; kern.maxfilesperproc is '
+          '${value.value} (raise it: sudo sysctl -w kern.maxfiles=131072 '
+          'kern.maxfilesperproc=65536)',
+        );
+      }
+    } finally {
+      calloc.free(name);
+      calloc.free(value);
+      calloc.free(size);
+    }
   }
 }
 
