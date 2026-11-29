@@ -21,7 +21,7 @@ mac_toolchain_suite("ios_clang_arm64") {
   strip = "${prefix}/llvm-strip"
   nm = "${prefix}/llvm-nm"
   is_clang = true
-  if (ios_enable_relative_sdk_path) {
+  if (ios_enable_relative_sdk_path && ios_sdk_path != "") {
     ios_sdk_path = rebase_path(ios_sdk_path, root_build_dir)
   }
   sysroot_flags = "-isysroot $ios_sdk_path -miphoneos-version-min=$ios_sdk_min"
@@ -41,7 +41,7 @@ mac_toolchain_suite("ios_clang_arm64_sim") {
   strip = "${prefix}/llvm-strip"
   nm = "${prefix}/llvm-nm"
   is_clang = true
-  if (ios_enable_relative_sdk_path) {
+  if (ios_enable_relative_sdk_path && ios_sdk_path != "") {
     ios_sdk_path = rebase_path(ios_sdk_path, root_build_dir)
   }
   sysroot_flags =
@@ -62,7 +62,7 @@ mac_toolchain_suite("ios_clang_x64_sim") {
   strip = "${prefix}/llvm-strip"
   nm = "${prefix}/llvm-nm"
   is_clang = true
-  if (ios_enable_relative_sdk_path) {
+  if (ios_enable_relative_sdk_path && ios_sdk_path != "") {
     ios_sdk_path = rebase_path(ios_sdk_path, root_build_dir)
   }
   sysroot_flags =
@@ -84,7 +84,7 @@ if (is_watchos) {
     strip = "${prefix}/llvm-strip"
     nm = "${prefix}/llvm-nm"
     is_clang = true
-    if (ios_enable_relative_sdk_path) {
+    if (ios_enable_relative_sdk_path && ios_sdk_path != "") {
       ios_sdk_path = rebase_path(ios_sdk_path, root_build_dir)
     }
     sysroot_flags = "-isysroot $ios_sdk_path -mwatchos-version-min=$ios_sdk_min"
@@ -104,7 +104,7 @@ if (is_watchos) {
     strip = "${prefix}/llvm-strip"
     nm = "${prefix}/llvm-nm"
     is_clang = true
-    if (ios_enable_relative_sdk_path) {
+    if (ios_enable_relative_sdk_path && ios_sdk_path != "") {
       ios_sdk_path = rebase_path(ios_sdk_path, root_build_dir)
     }
     sysroot_flags =
