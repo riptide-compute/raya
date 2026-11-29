@@ -1,7 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: I want help writing Dart code
-    url: https://stackoverflow.com/tags/dart
-    about: >-
-      Visit Stack Overflow for how-to questions related to using the Dart
-      language, core libraries, or developer tools.
+  - name: Report a security problem
+    url: https://github.com/riptide-compute/raya/blob/main/SECURITY.md
+    about: Please report security problems privately, never in a public issue.
+  - name: Documentation
+    url: https://github.com/riptide-compute/raya/tree/main/docs/raya
+    about: Getting started, the language, performance, the raya tool and the FAQ.

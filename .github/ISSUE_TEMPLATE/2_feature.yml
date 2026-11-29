@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a language feature, library addition or tool improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Raya is opinionated (exact maths, values in registers, SIMD, the matrix unit), so a short discussion here
+        before a pull request saves everyone time.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: How it would look in Raya code, or how the tool would behave.
+      render: raya
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

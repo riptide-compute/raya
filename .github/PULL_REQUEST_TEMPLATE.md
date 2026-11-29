@@ -1,15 +1,15 @@
-- Thanks for your contribution! Please replace this text with a description of what this PR is changing or adding and why, list any relevant issues, and review the contribution guidelines below.
+## What this changes and why
 
----
+<!-- One or two sentences. Link the issue it fixes, for example "Fixes #123". -->
 
-- [ ] I’ve reviewed the contributor guide and applied the relevant portions to this PR.
+## How it was tested
 
-<details>
-  <summary>Contribution guidelines:</summary><br>
+<!-- The guarding test you added or extended, and the commands you ran. -->
 
-- See our [contributor guide](https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md) for general expectations for PRs.
-- Larger or significant changes should be discussed in an issue before creating a PR.
-- Contributions to our repos should follow the [Dart style guide](https://dart.dev/guides/language/effective-dart) and use `raya format`.
+## Checklist
 
-Note that this repository uses Gerrit for code reviews. Your pull request will be automatically converted into a Gerrit CL and a link to the CL written into this PR. The review will happen on Gerrit but you can also push additional commits to this PR to update the code review.
-</details>
+- [ ] The change ships with the test that guards it.
+- [ ] New Raya patches have a row in `RAYA_PATCHES.md` (id, files, guarding test).
+- [ ] `tool/raya_gate.sh` passes.
+- [ ] `tool/raya_docs_check.sh` passes if docs or samples changed.
+- [ ] `raya format` was run on changed Raya code.

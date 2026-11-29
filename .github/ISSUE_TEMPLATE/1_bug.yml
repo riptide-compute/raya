@@ -1,0 +1,62 @@
+name: Bug report
+description: Raya did something wrong, crashed, or gave a wrong answer.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The smallest `.ray` program that shows the problem is the most useful thing you can send.
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest program that shows it
+      description: A complete `.ray` program (or a link to a repository) and the exact command you ran.
+      render: raya
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Paste the full output, including any stack trace or crash report.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Raya version
+      description: The output of `raya --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Platform
+      options:
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux x64
+        - Linux arm64
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How it ran
+      multiple: true
+      options:
+        - raya run (JIT)
+        - raya compile exe (AOT)
+        - Hot reload
+        - raya test
+        - Analyzer or formatter
+        - Other
