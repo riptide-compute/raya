@@ -42,7 +42,7 @@ Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:type
 ## What Raya offers
 
 - **Faster than C and C++** where it counts: exact matrix maths **84× faster** than C, binary-trees **1.97×**
-  faster than C++, float64 matrix multiply **2.5×** faster than Apple's Accelerate.
+  faster than C++, float64 matrix multiply on one core **2.5×** faster than Apple's Accelerate (1024³).
 - **Exact maths in the language**: whole numbers and fractions that never round, so geometry gives every
   answer right where C and C++ miss some.
 - **The CPU's matrix unit and native SIMD, built in**: no BLAS to install, no intrinsics to write.
@@ -50,7 +50,7 @@ Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:type
 - **Fast to work in**: sound null safety, hot reload while you develop, one native executable to ship.
 - **Thousands of packages, ready on day one**: `raya add <package>` downloads one and converts it to Raya.
 
-<p align="center"><img src="docs/images/raya-vs-c-speedup.png" alt="How many times faster Raya is than C and C++: 84× on exact int8 matrix multiply at 2048³, 68× at 1024³, 2.5× on float64 vs Apple Accelerate, 1.54× (C) and 1.97× (C++) on binary-trees, 1.66× on exact geometry, 1.38× on float32, 1.25× on spectral-norm, 1.32× on a hash map vs C++" width="860"></p>
+<p align="center"><img src="docs/images/raya-vs-c-speedup.png" alt="How many times faster Raya is than C and C++: 84× on exact int8 matrix multiply at 2048³ vs C loops, 68× at 1024³, 2.5× on float64 on one core vs Apple Accelerate (1024³), 1.54× (C) and 1.97× (C++) on binary-trees, 1.66× on exact geometry, 1.38× on float32 vs Apple Accelerate (1024³), 1.25× on spectral-norm, 1.32× on a hash map vs C++" width="860"></p>
 
 ## Documentation
 
@@ -97,10 +97,10 @@ Every result was checked: each language printed the same answer. Ratio = their t
 |---|---|---|---|---|
 | exact int8 → int32 multiply, 1024³ | **0.63 ms** | 42.9 ms (clang-vectorized loops) | 42.0 ms | **68× faster** than C |
 | exact int8 → int32 multiply, 2048³ | **3.99 ms** | 337 ms | 336 ms | **84× faster** than C |
-| float64 multiply, 1024³, one core | **5.42 ms** | 13.6 ms with Apple's Accelerate | 121 ms (loops) | **2.5× faster** than Accelerate |
+| float64 multiply, 1024³, one core each (`VECLIB_MAXIMUM_THREADS=1`) | **5.42 ms** | 13.6 ms with Apple's Accelerate on one core | 121 ms (loops) | **2.5× faster** than Accelerate on one core |
 | float32 multiply, 1024³ | **1.18 ms** | 1.62 ms with Apple's Accelerate | – | **1.38× faster** than Accelerate |
 
-<p align="center"><img src="docs/images/raya-matrix-multiply.png" alt="Matrix multiply times in milliseconds: Raya 0.63 vs C 42.9 and C++ 42.0 (int8 1024³); 3.99 vs 337 and 336 (int8 2048³); 5.42 vs 13.6 and 121 (float64); 1.18 vs 1.62 (float32)" width="820"></p>
+<p align="center"><img src="docs/images/raya-matrix-multiply.png" alt="Matrix multiply times in milliseconds: Raya 0.63 vs C 42.9 and C++ 42.0 (int8 1024³); 3.99 vs 337 and 336 (int8 2048³); 5.42 vs 13.6 and 121 (float64, one core each); 1.18 vs 1.62 (float32)" width="820"></p>
 
 All 1,048,576 int8 results match C exactly. Apple's Accelerate has no int8 matrix multiply, so plain loops
 are what C gets out of the box; Raya calls its runtime's matrix kernels from ordinary Raya code.
