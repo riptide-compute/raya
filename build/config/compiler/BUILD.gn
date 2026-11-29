@@ -361,6 +361,11 @@ config("compiler") {
     }
   }
 
+  # Cross-compiling Linux from a Mac: the host has no GNU ld; the toolchain's lld links for Linux.
+  if (is_linux && is_clang && host_os == "mac") {
+    ldflags += [ "-fuse-ld=lld" ]
+  }
+
   # Clang-specific compiler flags setup.
   # ------------------------------------
   if (is_clang) {
@@ -431,7 +436,10 @@ config("compiler") {
   # not be compatible with newer ones. To achieve this, we insert a synthetic
   # define into the compile line.
   if (is_clang && (is_linux || is_mac || is_ios) && dart_sysroot != "alpine") {
-    if (is_linux && host_cpu == "arm64") {
+    if (is_linux && host_os == "mac") {
+      toolchain_stamp_file =
+          "//buildtools/mac-$host_cpu/clang/.versions/clang.cipd_version"
+    } else if (is_linux && host_cpu == "arm64") {
       toolchain_stamp_file =
           "//buildtools/linux-arm64/clang/.versions/clang.cipd_version"
     } else if (is_linux) {
