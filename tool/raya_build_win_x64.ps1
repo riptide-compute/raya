@@ -4,6 +4,9 @@
 #   - Visual Studio 2022 Build Tools with "Desktop development with C++" and a Windows 11 SDK, e.g.
 #       vs_buildtools.exe --quiet --wait --add Microsoft.VisualStudio.Workload.VCTools
 #         --add Microsoft.VisualStudio.Component.Windows11SDK.22621 --includeRecommended
+#   - the Windows SDK's "Debugging Tools for Windows" (gn gen copies dbghelp.dll from Windows Kits\10\Debuggers), e.g.
+#       winsdksetup.exe /features OptionId.WindowsDesktopDebuggers /quiet /norestart
+#     (winsdksetup.exe: https://go.microsoft.com/fwlink/?linkid=2286561, the Windows SDK 10.0.26100 installer)
 #   - Python 3 on PATH as python.exe (python.org installer, "Add python.exe to PATH")
 #   - Git on PATH (the version string carries the commit)
 # and in the checkout:

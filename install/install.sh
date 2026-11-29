@@ -7,11 +7,17 @@ dest="${RAYA_HOME:-$HOME/.raya}"
 os=$(uname -s | tr '[:upper:]' '[:lower:]'); arch=$(uname -m)
 case "$os" in darwin) os=macos ;; linux) ;; *) echo "raya: no build for $os yet (Windows: see https://riptidecompute.com/raya)" >&2; exit 1 ;; esac
 case "$arch" in arm64|aarch64) arch=arm64 ;; x86_64|amd64) arch=x64 ;; *) echo "raya: no build for $arch yet" >&2; exit 1 ;; esac
-if [ -n "${RAYA_VERSION:-}" ]; then tag="raya-$RAYA_VERSION"; else
-  tag=$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)
+# Release tags are v<version> (raya-<version> before 0.4.0); the zips are raya-<version>-<os>-<arch>.zip either way.
+api="https://api.github.com/repos/$repo/releases"
+if [ -n "${RAYA_VERSION:-}" ]; then
+  ver=${RAYA_VERSION#v}; ver=${ver#raya-}; tag=""
+  for t in "v$ver" "raya-$ver"; do curl -fsSL -o /dev/null "$api/tags/$t" 2>/dev/null && { tag=$t; break; }; done
+else
+  tag=$(curl -fsSL "$api/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)
+  ver=${tag#v}; ver=${ver#raya-}
 fi
-[ -n "$tag" ] || { echo "raya: couldn't find a release" >&2; exit 1; }
-asset="$tag-$os-$arch.zip"; base="https://github.com/$repo/releases/download/$tag"
+[ -n "$tag" ] || { echo "raya: couldn't find a release${RAYA_VERSION:+ $RAYA_VERSION}" >&2; exit 1; }
+asset="raya-$ver-$os-$arch.zip"; base="https://github.com/$repo/releases/download/$tag"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 echo "Downloading $asset"
 curl -fSL --progress-bar "$base/$asset" -o "$tmp/$asset" || { echo "raya: no $os-$arch build in $tag yet" >&2; exit 1; }

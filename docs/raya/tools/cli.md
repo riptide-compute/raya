@@ -383,12 +383,12 @@ Generated wasm module 'out.wasm', and JS init file 'out.mjs'.
 
 **Pitfalls**
 
-- **`jit-snapshot`: put options before the entry point.** Everything after it is a training argument
-  for the run that warms the snapshot. `raya compile jit-snapshot bin/hello.ray -o hello.jit` passes
-  `-o hello.jit` to your program and writes `bin/hello.jit`.
-- **Cross-compiling does not work yet.** `--target-os linux` fails with
-  `Channel "stable" requires valid revision.` because the tool tries to download prebuilt target
-  binaries. Build on the platform you target.
+- **`jit-snapshot`: everything after the entry point is a training argument** for the run that warms
+  the snapshot, except `-o <file>` right after it, which names the output as for the other subcommands.
+  To pass `-o` to your program, put `--` first: `raya compile jit-snapshot bin/hello.ray -- -o x`.
+- **Cross-compiling does not work yet.** The SDK doesn't include `gen_snapshot` and `dartaotruntime`
+  for other platforms, so `--target-os` / `--target-arch` for another platform says so and exits with
+  128. Compile on the platform you target, with its Raya SDK.
 - **`compile shared` fails in SDK 0.0.1** with `libraya_runtime not found in <sdk>`: that build does not
   ship the runtime library it links against. A file with no `@pragma('raya:export')` function is rejected
   with `no @pragma('raya:export') functions`.

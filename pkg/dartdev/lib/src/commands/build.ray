@@ -218,6 +218,7 @@ then that is used instead.''',
       }
 
       final targetBinaries = await resolveTargetBinaries(crossTarget);
+      if (targetBinaries == null) return crossCompileErrorExitCode;
       genSnapshotBinary = targetBinaries.genSnapshot;
       dartAotRuntimeBinary = targetBinaries.dartAotRuntime;
     }

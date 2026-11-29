@@ -8,11 +8,9 @@ import 'raya:io';
 import 'package:args/args.ray';
 import 'package:code_assets/code_assets.ray' show Architecture, OS;
 import 'package:dart2native/generate.ray';
-import 'package:dartdev/src/unified_analytics.ray';
 import 'package:front_end/src/api_prototype/compiler_options.ray'
     show Verbosity;
 import 'package:hooks_runner/hooks_runner.ray' show Target;
-import 'package:http/http.ray' as http;
 import 'package:path/path.ray' as path;
 import 'package:vm/target_os.ray';
 
@@ -21,7 +19,6 @@ import 'compile_shared.ray';
 import '../experiments.ray';
 import '../native_assets.ray';
 import '../sdk.ray';
-import '../sdk_cache.ray';
 import '../utils.ray';
 import '../vm_interop_handler.ray';
 
@@ -397,6 +394,38 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
   }
 }
 
+/// Raya (SP-032): splits what follows a `jit-snapshot` entry point into an
+/// output path and the training run's arguments.
+///
+/// The first of them may name the output (`-o <path>`, `-o<path>`,
+/// `--output <path>`, `--output=<path>`) when no `-o` came before the entry
+/// point; a leading `--` is dropped and keeps everything after it for the
+/// training run.
+({String? trailingOutput, List<String> trainingArgs}) rayaJitTrailingArgs(
+  List<String> rest, {
+  required bool outputGiven,
+}) {
+  if (rest.isEmpty) return (trailingOutput: null, trainingArgs: rest);
+  final first = rest.first;
+  if (first == '--') {
+    return (trailingOutput: null, trainingArgs: rest.sublist(1));
+  }
+  if (outputGiven) return (trailingOutput: null, trainingArgs: rest);
+  if ((first == '-o' || first == '--output') && rest.length > 1) {
+    return (trailingOutput: rest[1], trainingArgs: rest.sublist(2));
+  }
+  if (first.startsWith('--output=')) {
+    return (
+      trailingOutput: first.substring('--output='.length),
+      trainingArgs: rest.sublist(1),
+    );
+  }
+  if (first.startsWith('-o') && first.length > 2) {
+    return (trailingOutput: first.substring(2), trainingArgs: rest.sublist(1));
+  }
+  return (trailingOutput: null, trainingArgs: rest);
+}
+
 class CompileJitSnapshotCommand extends CompileSubcommandCommand {
   static const help =
       'Compile Dart to a JIT snapshot.\n'
@@ -453,7 +482,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
 
   @override
   String get invocation =>
-      '${super.invocation} <dart entry point> [<training arguments>]';
+      '${super.invocation} <dart entry point> [-o <file>] [--] [<training arguments>]';
 
   @override
   ArgParser createArgParser() {
@@ -476,6 +505,13 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     if (!checkFile(sourcePath)) {
       return genericErrorExitCode;
     }
+    // Raya (SP-032): `-o` right after the entry point names the output, as
+    // for every other `raya compile` subcommand; `--` passes what follows to
+    // the training run unchanged.
+    final (:trailingOutput, :trainingArgs) = rayaJitTrailingArgs(
+      args.rest.sublist(1),
+      outputGiven: args.option(outputFileOption.flag) != null,
+    );
     // Raya (SP-026): hook-generated sources, before anything compiles.
     if (!await DartNativeAssetsBuilder.runRayaSourcesPassFor(
       File(sourcePath).absolute.parent.uri,
@@ -485,7 +521,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     }
 
     // Determine output file name.
-    String? outputFile = args.option(outputFileOption.flag);
+    String? outputFile = args.option(outputFileOption.flag) ?? trailingOutput;
     if (outputFile == null) {
       final inputWithoutExtension = withoutRayaSourceExtension(sourcePath);
       outputFile = '$inputWithoutExtension.jit';
@@ -548,9 +584,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     buildArgs.add(path.canonicalize(sourcePath));
 
     // Add the training arguments.
-    if (args.rest.length > 1) {
-      buildArgs.addAll(args.rest.sublist(1));
-    }
+    buildArgs.addAll(trainingArgs);
 
     log.stdout('Compiling $sourcePath to jit-snapshot file $outputFile.');
     // TODO(bkonyi): perform compilation in same process.
@@ -729,6 +763,7 @@ Remove debugging information from the output and save it separately to the speci
       }
 
       final targetBinaries = await resolveTargetBinaries(target);
+      if (targetBinaries == null) return crossCompileErrorExitCode;
       genSnapshotBinary = targetBinaries.genSnapshot;
       dartAotRuntimeBinary = targetBinaries.dartAotRuntime;
     }
@@ -1267,8 +1302,10 @@ For example: raya compile $name --packages=/tmp/pkgs.json main.ray''',
 
   /// Resolves the target-specific gen_snapshot and dartaotruntime binaries.
   ///
-  /// Returns a record with `(genSnapshot: String, dartAotRuntime: String)`.
-  Future<({String genSnapshot, String dartAotRuntime})> resolveTargetBinaries(
+  /// Returns a record with `(genSnapshot: String, dartAotRuntime: String)`, or
+  /// null (after saying why on stderr) when this SDK has no binaries for
+  /// [target].
+  Future<({String genSnapshot, String dartAotRuntime})?> resolveTargetBinaries(
     Target target,
   ) async {
     String? localGenSnapshot;
@@ -1312,51 +1349,14 @@ For example: raya compile $name --packages=/tmp/pkgs.json main.ray''',
       );
     }
 
-    var cacheDir = getDartStorageDirectory();
-    if (cacheDir != null) {
-      cacheDir = Directory(path.join(cacheDir.path, 'dartdev', 'sdk_cache'));
-    } else {
-      cacheDir = Directory.systemTemp.createTempSync();
-      log.stdout(
-        'Cannot get dart storage directory. '
-        'Using temp dir ${cacheDir.path}',
-      );
-    }
-    final httpClient = http.Client();
-    try {
-      final cache = SdkCache(
-        directory: cacheDir.path,
-        verbose: verbose,
-        httpClient: httpClient,
-      );
-      ArchiveFolder? archiveFolder;
-      Future<ArchiveFolder> getArchiveFolder() async {
-        return archiveFolder ??= await cache.resolveVersion(
-          version: Runtime.runtime.version,
-          revision: sdk.revision ?? '',
-          channelName: Runtime.runtime.channel ?? 'unknown',
-        );
-      }
-
-      final genSnapshotBinary =
-          localGenSnapshot ??
-          await cache.ensureGenSnapshot(
-            archiveFolder: await getArchiveFolder(),
-            target: target,
-          );
-      final dartAotRuntimeBinary =
-          localDartAotRuntime ??
-          await cache.ensureDartAotRuntime(
-            archiveFolder: await getArchiveFolder(),
-            target: target,
-          );
-      return (
-        genSnapshot: genSnapshotBinary,
-        dartAotRuntime: dartAotRuntimeBinary,
-      );
-    } finally {
-      httpClient.close();
-    }
+    // Raya (SP-032): Dart's archive has no Raya binaries (a Dart gen_snapshot
+    // can't read Raya kernel), so nothing is downloaded: say what is missing.
+    stderr.writeln(
+      'Cross-compiling to $target needs Raya\'s gen_snapshot and '
+      'dartaotruntime for $target, and this SDK does not include them yet.\n'
+      'Compile on $target with the Raya SDK for that platform.',
+    );
+    return null;
   }
 }
 

@@ -60,6 +60,12 @@ class CompileSharedCommand extends DartdevCommand {
       }
       inits[f.uri.toString()] = fns;
     }
+    // Raya (SP-032): the library is linked with clang against libraya_runtime and finds its snapshot with dladdr,
+    // which macOS and Linux have; Windows isn't supported yet, so say so instead of failing to find the runtime.
+    if (Platform.isWindows) {
+      stderr.writeln('raya compile shared builds macOS and Linux libraries; Windows is not supported yet.');
+      return 1;
+    }
     final exports = findExports(input.readAsStringSync());
     if (exports.isEmpty) {
       stderr.writeln("${input.path}: no @pragma('raya:export') functions");
