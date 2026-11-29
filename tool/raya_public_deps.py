@@ -40,7 +40,7 @@ PUBLIC = {
     "webcore.git": "https://dart.googlesource.com/webcore.git",
     "zlib.git": CHROMIUM + "/chromium/src/third_party/zlib.git",
 }
-CIPD = "https://chrome-infra-packages.appspot.com/prpc/cipd.v1.Repository/ResolveVersion"
+CIPD = "https://chrome-infra-packages.appspot.com/prpc/cipd.Repository/ResolveVersion"
 
 
 def load_deps(path):
@@ -104,7 +104,7 @@ def check_cipd(d):
     try:
         txt = urllib.request.urlopen(req, timeout=60).read().decode()
         inst = json.loads(txt.split("\n", 1)[1] if txt.startswith(")]}'") else txt)
-        return dict(d, ok=True, why=inst.get("instanceId", ""))
+        return dict(d, ok=True, why=(inst.get("instance") or inst).get("instanceId", ""))
     except Exception as e:  # noqa: BLE001
         return dict(d, ok=False, why=f"{type(e).__name__}: {e}"[:300])
 

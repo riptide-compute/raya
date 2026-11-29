@@ -43,6 +43,7 @@ jobs:
           persist-credentials: false
       - name: tool/raya_public_deps.py check
         run: |
+          set -o pipefail
           python3 tool/raya_public_deps.py check -j 16 | tee deps.txt
           { echo "### DEPS from public sources"; echo; echo '```'; cat deps.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - if: always()
