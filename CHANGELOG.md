@@ -5,7 +5,10 @@ link each change to its row in [RAYA_PATCHES.md](RAYA_PATCHES.md), which names t
 Releases are tagged `raya-<version>`; downloadable builds are published on
 [Releases](https://github.com/riptide-compute/raya/releases).
 
-## Unreleased (in `main`)
+## 0.3.4 (2026-11-28)
+
+The first downloadable Raya SDK: `raya-0.3.4-macos-arm64.zip` on
+[Releases](https://github.com/riptide-compute/raya/releases), for macOS on Apple silicon.
 
 **New**
 
@@ -23,11 +26,18 @@ Releases are tagged `raya-<version>`; downloadable builds are published on
 - **Value classes and `StructList` everywhere**: inline struct storage now works the same under JIT, AOT, hot
   reload and the web compilers, and value classes pass to native code by value (SP-002, SP-005).
 - **`.raya_tool/`** replaces the old tool folder in projects (SP-023).
+- **Packages converted to Raya on download**: registry packages are rewritten once as they enter
+  `~/.raya/pub-cache` (SP-031).
+- **`raya compile shared`**: C shared libraries from Raya libraries, with `--obfuscate` to rename identifiers and
+  strip symbols, paths and debug info (the map and debug info stay next to the output, private).
 
 **Fixes**
 
 - The VM's service, DevTools and tooling-daemon messages say "Raya" (SP-020).
 - `raya --version` prints the Raya and Riptide SDK versions.
+- `raya help`, `raya create` and the command descriptions say Raya and link Raya's documentation.
+- Building from source: `tool/raya_build.sh` runs `tools/build.ray`, and the build's package config includes
+  every package when the bootstrap SDK writes `.raya_tool/`.
 
 ## 0.3.3 (2026-11-21)
 
