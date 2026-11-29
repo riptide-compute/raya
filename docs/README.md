@@ -1,39 +1,27 @@
-Welcome to the developer documentation for the Dart SDK!
+# Raya documentation
 
-[Contributions](../CONTRIBUTING.md) welcome! Please help us keep these docs
-up-to-date.
+**Using Raya?** Start at the [Raya documentation](raya/README.md): getting started, the language, performance,
+exact maths, the `raya` tool and packages. Every runnable example there is checked against the language on every
+change.
 
-## Important pages
+**Working on Raya itself?** This folder is the handbook for the compiler, runtime and tools.
 
-Important pages include:
+## Build and test
 
-- [Building the SDK](Building.md)
-- [Filing Dart issues](Filing-Dart-issues.md)
-- Workarounds for [Flutter Pinned Packages](Flutter-Pinned-Packages.md)
-- [How the issue tracker works](How-the-issue-tracker-works.md)
-- [Testing](Testing.md)
+- [Building the SDK](Building.md), and for [ARM or RISC-V](Building-Dart-SDK-for-ARM-or-RISC-V.md) and
+  [Android](Building-the-Dart-VM-for-Android.md)
+- [Testing](Testing.md), [testing the VM](Testing-the-VM.md) and [test requirements](Test-Requirements.md)
+- [Benchmarks](benchmarks.md): Raya against C and C++, the wins and the losses, and how each was measured
 
-Also, check out the combined
-[Dart and Flutter roadmap](https://github.com/flutter/flutter/blob/master/docs/roadmap/Roadmap.md)
-on the Flutter wiki.
+## Changing the language and the runtime
 
-## Process pages
-
-Various process pages include:
-
-- [Dart SDK breaking change process](process/breaking-changes.md)
-- [Dart SDK process for changes behind experimental flags](process/experimental-flags.md)
-- [Language Versioning and Experiments](process/language-versions-and-experiments.md)
+- [Experimental flags](Experimental-Flags.md) and [language versions and experiments](process/language-versions-and-experiments.md)
+- [Breaking change process](process/breaking-changes.md) and [changes behind experiment flags](process/experimental-flags.md)
+- The compiler's intermediate form: [Kernel documentation](Kernel-Documentation.md),
+  [type system](Kernel-Type-System.md), [operational semantics](Kernel-Operational-Semantics.md)
 
 ## Contributing
 
-Contributions welcome via Gerrit CLs or GitHub PRs. See our
-[contributing](../CONTRIBUTING.md) doc for more information.
-
-Contributions could include helping to keep pages up-to-date, adding additional
-context to this main page, or re-organizing the documentation.
-
-## Google Summer of Code
-
-Interested in the latest on our Google Summer of Code projects? See
-[Google Summer of Code 2024](gsoc/Dart-GSoC-2024-Project-Ideas.md).
+Every change to Raya is listed in [RAYA_PATCHES.md](../RAYA_PATCHES.md) with the test that guards it, and a change
+without a guarding test isn't accepted. Contributions come as GitHub pull requests; see
+[CONTRIBUTING](../CONTRIBUTING.md). Issues go to [GitHub Issues](https://github.com/riptide-compute/raya/issues).
