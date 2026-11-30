@@ -235,12 +235,42 @@ DEFINE_NATIVE_ENTRY(DartApiDLMinorVersion, 0, 0) {
   return Integer::New(DART_API_DL_MINOR_VERSION);
 }
 
+// Raya: every function is listed a second time under its Raya C API name
+// (Raya_PostCObject for Dart_PostCObject), which raya_api_dl.c's
+// Raya_InitializeApiDL looks up. The two prefixes have the same length, so the
+// Raya name is the Dart name with its first four characters replaced. The
+// Dart_* entries stay first and unchanged for libraries built with the
+// internal dart_api_dl.c (packages that bundle their own copy).
+template <size_t N>
+struct RayaApiName {
+  char chars[N];
+  constexpr explicit RayaApiName(const char (&name)[N]) : chars() {
+    chars[0] = 'R';
+    chars[1] = 'a';
+    chars[2] = 'y';
+    chars[3] = 'a';
+    for (size_t i = 4; i < N; i++) {
+      chars[i] = name[i];
+    }
+  }
+};
+#define RAYA_API_NAME(name, R, A)                                              \
+  static_assert(sizeof(#name) > 5 && (#name)[4] == '_', #name);                \
+  static constexpr RayaApiName<sizeof(#name)> kRayaApiName_##name(#name);
+DART_API_ALL_DL_SYMBOLS(RAYA_API_NAME)
+#undef RAYA_API_NAME
+
 static const DartApiEntry dart_api_entries[] = {
 #define ENTRY(name, R, A)                                                      \
   DartApiEntry{#name, reinterpret_cast<void (*)()>(name)},
     DART_API_ALL_DL_SYMBOLS(ENTRY)
 #undef ENTRY
-        DartApiEntry{nullptr, nullptr}};
+#define RAYA_ENTRY(name, R, A)                                                 \
+  DartApiEntry{kRayaApiName_##name.chars,                                      \
+               reinterpret_cast<void (*)()>(name)},
+        DART_API_ALL_DL_SYMBOLS(RAYA_ENTRY)
+#undef RAYA_ENTRY
+            DartApiEntry{nullptr, nullptr}};
 
 static const DartApi dart_api_data = {
     DART_API_DL_MAJOR_VERSION, DART_API_DL_MINOR_VERSION, dart_api_entries};

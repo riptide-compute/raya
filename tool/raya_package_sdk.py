@@ -167,10 +167,12 @@ def main():
     if a.runtime_lib:
         shutil.copy2(a.runtime_lib, os.path.join(dst, 'lib', '_internal'))
 
-    # What a user sees: the folder, bin/ and the root files. Nothing there may carry the upstream names.
+    # What a user sees: the folder, bin/, include/ (the C API: raya_*.h only) and the root files. Nothing there may
+    # carry the upstream names.
     seen = [STAGE_NAME] + sorted(os.listdir(dst))
-    for root, dirs, files in os.walk(b):
-        seen += [os.path.relpath(os.path.join(root, x), dst) for x in dirs + files]
+    for top in (b, os.path.join(dst, 'include')):
+        for root, dirs, files in os.walk(top):
+            seen += [os.path.relpath(os.path.join(root, x), dst) for x in dirs + files]
     bad = [x for x in seen if any(w in x.lower() for w in ('dart', 'flutter', 'google'))]
     if bad:
         sys.exit('upstream names left in the release layout:\n  ' + '\n  '.join(bad))

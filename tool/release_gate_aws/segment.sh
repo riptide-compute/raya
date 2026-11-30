@@ -166,6 +166,16 @@ smoke)
       --platform="$vmplat" -o hello_aot.dill hello.ray >/dev/null \
     && x "$gsnap" --snapshot-kind=app-aot-elf --elf=hello.elf hello_aot.dill >/dev/null \
     && x "$aotrt" hello.elf | grep -x "Hello, Raya!"' _ "$t/w"
+  # Raya's C API: a native extension built with only the zip's include/ (raya_*.h, raya_api_dl.c), loaded through
+  # raya:ffi under the JIT VM and as an AOT executable; include/ has nothing else; the runtimes export Raya_*.
+  if [[ -f runtime/tests/raya_c_api/extension/run.sh ]]; then
+    ccx="${CC:-}"
+    [[ $os == windows && -z "$ccx" ]] && ccx="$root/buildtools/win-x64/clang/bin/clang.exe"
+    [[ $os == macos && -z "$ccx" ]] && ccx=/usr/bin/clang
+    CC="${ccx:-}" bash runtime/tests/raya_c_api/extension/run.sh "$s" > "$log_dir/c-api-extension.log" 2>&1
+    if [[ $? -eq 0 ]]; then rec PASS "smoke c api extension" "$(grep -c '^ok ' "$log_dir/c-api-extension.log") checks: $(tail -1 "$log_dir/c-api-extension.log")"
+    else rec FAIL "smoke c api extension" "$(grep '^FAIL' "$log_dir/c-api-extension.log" | head -5 | tr '\n\t\r' '   ' | cut -c1-600)"; fi
+  fi
   rm -rf "$t" ;;
 gates)
   k=1; n=1; [[ -n "${2:-}" ]] && { k=${2%/*}; n=${2#*/}; }
