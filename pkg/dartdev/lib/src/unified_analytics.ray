@@ -12,19 +12,13 @@ import 'sdk.ray';
 const String _dartDirectoryName = '.ray';
 
 const String analyticsDisabledNoticeMessage =
-    'Analytics reporting disabled. '
-    'In order to enable it, run: raya --enable-analytics';
+    'Raya collects no usage data; there is nothing to enable or disable.';
 
 /// Create the `Analytics` instance to be used to report analytics.
-Analytics createUnifiedAnalytics({bool disableAnalytics = false}) {
-  if (disableAnalytics) {
-    return NoOpAnalytics();
-  }
-  return Analytics(
-    tool: DashTool.dartTool,
-    dartVersion: Runtime.runtime.version,
-  );
-}
+///
+/// Raya collects no usage data: this is always a no-op instance.
+Analytics createUnifiedAnalytics({bool disableAnalytics = false}) =>
+    const NoOpAnalytics();
 
 String userHomeDir() {
   var envKey = Platform.operatingSystem == 'windows' ? 'APPDATA' : 'HOME';

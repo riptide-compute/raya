@@ -67,7 +67,7 @@ Future<void> runDartdev(List<String> args, SendPort? port) async {
       'https://github.com/dart-lang/sdk/issues/new with the following '
       'details:\n',
     );
-    io.stderr.writeln("Invocation: 'dart ${args.join(' ')}'");
+    io.stderr.writeln("Invocation: 'raya ${args.join(' ')}'");
     io.stderr.writeln("Exception: '$e'");
     io.stderr.writeln('Stack Trace:');
     io.stderr.writeln(st.toString());
@@ -198,105 +198,21 @@ class DartdevRunner extends CommandRunner<int> {
   Future<int> runCommand(ArgResults topLevelResults) async {
     final stopwatch = Stopwatch()..start();
 
-    // We don't want to run analytics when we're running in a CI environment
-    // unless we're explicitly testing analytics for dartdev.
-    final implicitlySuppressAnalytics = isBot() && !_isAnalyticsTest;
-    final envSuppressAnalytics =
-        io.Platform.environment[DashEnvVar.suppressAnalytics.name] == 'true';
-    bool suppressAnalytics =
-        !topLevelResults.flag('analytics') ||
-        topLevelResults.flag('suppress-analytics') ||
-        implicitlySuppressAnalytics ||
-        envSuppressAnalytics;
-
-    if (topLevelResults.wasParsed('analytics')) {
-      io.stderr.writeln(
-        '`--[no-]analytics` is deprecated.  Use `--suppress-analytics` '
-        'to disable analytics for one run instead.',
-      );
-    }
+    // Raya collects no usage data. The analytics flags are accepted (hidden) so
+    // existing scripts keep working; enable/disable only print a notice.
     final enableAnalytics = topLevelResults.flag('enable-analytics');
     final disableAnalytics = topLevelResults.flag('disable-analytics');
-
-    if (!implicitlySuppressAnalytics &&
-        !envSuppressAnalytics &&
-        suppressAnalytics &&
-        (enableAnalytics || disableAnalytics)) {
-      // This isn't an error if we're implicitly disabling analytics because
-      // we're running in a CI environment.
-      io.stderr.writeln(
-        '`--suppress-analytics` cannot be used with either'
-        ' `--enable-analytics` or `--disable-analytics`.',
-      );
-      return 254;
-    }
-
-    // Propagate analytics environment variables to subtools.
-
-    // Since VmInteropHandler.setEnvironmentVariable is non-overwriting by design
-    // in C++, we unset the variable first to ensure the explicitly resolved
-    // value takes precedence.
     await VmInteropHandler.setEnvironmentVariable(
       DashEnvVar.suppressAnalytics.name,
       null,
     );
-
     await VmInteropHandler.setEnvironmentVariable(
       DashEnvVar.suppressAnalytics.name,
-      suppressAnalytics.toString(),
+      'true',
     );
-    final envTool = io.Platform.environment[DashEnvVar.tool.name];
-    if (envTool == null) {
-      await VmInteropHandler.setEnvironmentVariable(
-        DashEnvVar.tool.name,
-        DashTool.dartTool.label,
-      );
-    }
-
-    // The Analytics instance used to report information back to Google Analytics;
-    // see lib/src/unified_analytics.dart.
-    _unifiedAnalytics ??= createUnifiedAnalytics(
-      disableAnalytics: suppressAnalytics,
-    );
-
-    // If we have not printed the analytics notification to stdout, the user is
-    // on a terminal, and the machine is not a bot, then print the disclosure.
-    bool analyticsMessagePrinted = false;
-    if (unifiedAnalytics.shouldShowMessage &&
-        io.stdout.hasTerminal &&
-        !isBot()) {
-      print(unifiedAnalytics.getConsentMessage);
-      unifiedAnalytics.clientShowedMessage();
-      analyticsMessagePrinted = true;
-    }
-
-    // When `--disable-analytics` or `--enable-analytics` are called we perform
-    // the respective intention and print any notices to standard out and exit.
-    if (disableAnalytics) {
-      // Disable sending data via the unified analytics package.
-      await unifiedAnalytics.setTelemetry(false);
-      try {
-        await unifiedAnalytics.close().timeout(
-          const Duration(milliseconds: 250),
-        );
-      } on TimeoutException catch (_) {}
-
-      // Alert the user that analytics has been disabled.
+    _unifiedAnalytics ??= createUnifiedAnalytics(disableAnalytics: true);
+    if (enableAnalytics || disableAnalytics) {
       print(analyticsDisabledNoticeMessage);
-      return 0;
-    } else if (enableAnalytics) {
-      // Enable sending data via the unified analytics package.
-      await unifiedAnalytics.setTelemetry(true);
-      try {
-        await unifiedAnalytics.close().timeout(
-          const Duration(milliseconds: 250),
-        );
-      } on TimeoutException catch (_) {}
-
-      // Alert the user again that data will be collected.
-      if (!analyticsMessagePrinted) {
-        print(unifiedAnalytics.getConsentMessage);
-      }
       return 0;
     }
 
