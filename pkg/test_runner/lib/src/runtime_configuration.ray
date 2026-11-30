@@ -221,7 +221,7 @@ class D8RuntimeConfiguration extends CommandLineJavaScriptRuntime {
       return [
         Dart2WasmCommandLineCommand(
           moniker,
-          'pkg/dart2wasm/tool/run_benchmark',
+          'pkg/dart2wasm/tool/run_benchmark$shellScriptExtension',
           // Default stack trace limit in V8 is 10, which hides some of the
           // stack frames we check in stack trace tests.
           ['--d8', '--shell-option=--stack-trace-limit=20', ...arguments],
@@ -268,10 +268,12 @@ class JSCRuntimeConfiguration extends CommandLineJavaScriptRuntime {
       throw 'No test runner setup for jsc + dart2js yet';
     }
     return [
-      Dart2WasmCommandLineCommand(moniker, 'pkg/dart2wasm/tool/run_benchmark', [
-        '--jsc',
-        ...arguments,
-      ], environmentOverrides),
+      Dart2WasmCommandLineCommand(
+        moniker,
+        'pkg/dart2wasm/tool/run_benchmark$shellScriptExtension',
+        ['--jsc', ...arguments],
+        environmentOverrides,
+      ),
     ];
   }
 }
@@ -295,7 +297,7 @@ class JsshellRuntimeConfiguration extends CommandLineJavaScriptRuntime {
       return [
         Dart2WasmCommandLineCommand(
           moniker,
-          'pkg/dart2wasm/tool/run_benchmark',
+          'pkg/dart2wasm/tool/run_benchmark$shellScriptExtension',
           ['--jsshell', ...arguments],
           environmentOverrides,
         ),

@@ -31,13 +31,16 @@ sdk="$(cd "$sdk" && pwd)"
 from_source=0
 [[ "${2:-}" == --from-source ]] && from_source=1
 here="$(cd "$(dirname "$0")/.." && pwd)"
+# package_config.json needs a file URI for rootUri; under Git Bash on Windows "$here" is /c/..., not one.
+here_uri="$here"
+if command -v cygpath >/dev/null 2>&1; then here_uri="file:///$(cygpath -m "$here")"; fi
 node="$(command -v node || true)"
 [[ -n "$node" ]] || { echo "FAIL: node is not on PATH" >&2; exit 1; }
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/.dart_tool"
 cat > "$work/.dart_tool/package_config.json" <<JSON
-{"configVersion":2,"packages":[{"name":"expect","rootUri":"$here/pkg/expect","packageUri":"lib/"}]}
+{"configVersion":2,"packages":[{"name":"expect","rootUri":"$here_uri/pkg/expect","packageUri":"lib/"}]}
 JSON
 pc="$work/.dart_tool/package_config.json"
 internal="$sdk/lib/_internal"

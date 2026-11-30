@@ -19,8 +19,8 @@ IF %SDK_DIR:~-1%==\ set SDK_DIR=%SDK_DIR:~0,-1%
 
 set DART=%BIN_DIR%\dart
 
-set EXTRA_OPTIONS=
-set EXTRA_VM_OPTIONS="--no_sound_null_safety"
+set EXTRA_OPTIONS=--invoker=development_script
+set EXTRA_VM_OPTIONS=
 
 if _%DART2JS_DEVELOPER_MODE%_ == _1_ (
   set EXTRA_VM_OPTIONS=%EXTRA_VM_OPTIONS% --enable-asserts
@@ -37,7 +37,7 @@ for %%i in ("%SDK_DIR%\..\") do set DART_ROOT=%%~fi
 rem Remove trailing backslash if there is one
 if %DART_ROOT:~-1%==\ set DART_ROOT=%DART_ROOT:~0,-1%
 
-set DART2JS=%DART_ROOT%\pkg\compiler\lib\src\dart2js.ray
+set DART2JS=package:compiler/src/dart2js.ray
 
 "%DART%" "--packages=%DART_ROOT%\.dart_tool\package_config.json" %EXTRA_VM_OPTIONS% "%DART2JS%" %EXTRA_OPTIONS% %*
 

@@ -14,13 +14,16 @@
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk>}"
 here="$(cd "$(dirname "$0")/.." && pwd)"
+# package_config.json needs a file URI for rootUri; under Git Bash on Windows "$here" is /c/..., not one.
+here_uri="$here"
+if command -v cygpath >/dev/null 2>&1; then here_uri="file:///$(cygpath -m "$here")"; fi
 tests="$here/tests/language/raya_data_classes"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/.dart_tool"
 # The tests import package:expect; give them a package config pointing at the SDK's copy.
 cat > "$work/.dart_tool/package_config.json" <<JSON
-{"configVersion":2,"packages":[{"name":"expect","rootUri":"$here/pkg/expect","packageUri":"lib/"}]}
+{"configVersion":2,"packages":[{"name":"expect","rootUri":"$here_uri/pkg/expect","packageUri":"lib/"}]}
 JSON
 flag=--enable-experiment=raya-data-classes
 # raya analyze reads experiments from analysis_options.yaml.

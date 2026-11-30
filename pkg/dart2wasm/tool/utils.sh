@@ -25,6 +25,12 @@ UTILS_SCRIPT="$(follow_links "${BASH_SOURCE[0]}")"
 UTILS_DIR="$(cd "${UTILS_SCRIPT%/*}" ; pwd -P)"
 SDK_DIR="$(cd "${UTILS_DIR}/../../.." ; pwd -P)"
 
+# Windows (Git for Windows' bash, MSYS2): native programs need their .exe suffix named.
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*) EXE_SUFFIX=".exe" ;;
+  *) EXE_SUFFIX="" ;;
+esac
+
 function get_host_arch() {
   case `uname -m` in
     x86_64) echo "x64" ;;

@@ -58,6 +58,15 @@ abstract class CompilerConfiguration {
 
   bool get _useSdk => _configuration.useSdk;
 
+  /// The checkout's VM launcher. sdk/bin/dart runs the built SDK's VM
+  /// (out/<configuration>/dart-sdk/bin/dart); on Windows there is only
+  /// sdk\bin\dart.bat, and a batch file can't be a test command (the runner
+  /// starts the executable directly, and batch-mode compilers keep it alive),
+  /// so the built VM is named directly.
+  String get _checkoutDart => Platform.isWindows
+      ? '${_configuration.buildDirectory}/dart-sdk/bin/dart.exe'
+      : 'sdk/bin/dart';
+
   bool get _enableAsserts => _configuration.enableAsserts;
 
   /// Whether to run the runtime on the compilation result of a test which
@@ -559,7 +568,7 @@ class Dart2WasmCompilerConfiguration extends CompilerConfiguration {
       }
       return '${_configuration.buildDirectory}/dart-sdk/bin/dart';
     }
-    return 'pkg/dart2wasm/tool/compile_benchmark';
+    return 'pkg/dart2wasm/tool/compile_benchmark$shellScriptExtension';
   }
 
   @override
@@ -683,8 +692,9 @@ class DevCompilerConfiguration extends CompilerConfiguration {
     // spawn as a subprocess is a Dart VM.
     // Internally the [DevCompilerCompilationCommand] will prepend the snapshot
     // or Dart library entrypoint that is executed by the VM.
-    var dir = _useSdk ? '${_configuration.buildDirectory}/dart-sdk' : 'sdk';
-    var executable = _useSdk && !_isIA32 ? 'dartaotruntime' : 'dart';
+    if (!_useSdk) return _checkoutDart;
+    var dir = '${_configuration.buildDirectory}/dart-sdk';
+    var executable = !_isIA32 ? 'dartaotruntime' : 'dart';
     return '$dir/bin/$executable$executableExtension';
   }
 
@@ -764,7 +774,9 @@ class DevCompilerConfiguration extends CompilerConfiguration {
     var compilerPath = _useSdk && !_enableHostAsserts
         ? '${_configuration.buildDirectory}/dart-sdk/bin/snapshots/'
               '$snapshotName'
-        : Repository.uri.resolve('pkg/dev_compiler/bin/dartdevc.ray').path;
+        : Repository.uri
+              .resolve('pkg/dev_compiler/bin/dartdevc.ray')
+              .toFilePath();
     var command = DevCompilerCompilationCommand(
       outputFile,
       bootstrapDependencies(),
@@ -813,9 +825,12 @@ class DevCompilerConfiguration extends CompilerConfiguration {
         '--interop-null-assertions',
       );
       var repositoryUri = Uri.directory(Repository.dir.toNativePath());
+      // A file path for d8's load(): on Windows C:/..., not the URI path
+      // /C:/... (and no backslashes: the path goes into a JS string).
       var dartLibraryPath = repositoryUri
           .resolve('pkg/dev_compiler/lib/js/ddc/ddc_module_loader.js')
-          .path;
+          .toFilePath()
+          .replaceAll(r'\', '/');
       var sdkJsDir = Uri.directory(
         _configuration.buildDirectory,
       ).resolve('$buildOptionsDir/sdk/ddc');
@@ -1584,14 +1599,12 @@ class AnalyzerCompilerConfiguration extends CompilerConfiguration {
 
   @override
   String computeCompilerPath() {
-    var prefix = 'sdk/bin';
     if (_enableHostAsserts) {
       throw "--host-asserts cannot be used for dartanalyzer";
     }
-    if (_useSdk) {
-      prefix = '${_configuration.buildDirectory}/dart-sdk/bin';
-    }
-    return '$prefix/dart$executableExtension';
+    if (!_useSdk) return _checkoutDart;
+    var bin = '${_configuration.buildDirectory}/dart-sdk/bin';
+    return '$bin/dart$executableExtension';
   }
 
   String computeAnalyzerCliPath() {
@@ -1647,7 +1660,8 @@ class AnalyzerCompilerConfiguration extends CompilerConfiguration {
       // analyzer.ray requires normalized path for dart-sdk.
       if (!_useSdk) ...[
         '--use-analysis-driver-memory-byte-store',
-        '--dart-sdk=${Repository.dir.absolute.join(Path('sdk'))}',
+        '--dart-sdk='
+            '${Repository.dir.absolute.join(Path('sdk')).toNativePath()}',
       ],
       if (_configuration.useAnalyzerCfe) '--use-cfe',
       if (_configuration.useAnalyzerFastaParser) '--use-fasta-parser',

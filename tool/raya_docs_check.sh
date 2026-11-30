@@ -21,7 +21,14 @@ set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 raya="${1:-raya}"
 docs="${2:-$root/docs/raya}"
-exec python3 - "$raya" "$docs" <<'PY'
+# Windows (Git Bash): python.org installs python.exe (python3 may be the Store stub), and Python needs Windows paths.
+py=python3
+python3 -c 'import sys' >/dev/null 2>&1 || py=python
+if command -v cygpath >/dev/null 2>&1; then
+  [[ "$raya" == */* ]] && raya="$(cygpath -m "$raya")"
+  docs="$(cygpath -m "$docs")"
+fi
+exec "$py" - "$raya" "$docs" <<'PY'
 import os, re, shlex, subprocess, sys, tempfile
 
 raya, docs = sys.argv[1], sys.argv[2]
@@ -54,21 +61,22 @@ with tempfile.TemporaryDirectory() as tmp:
             if not f.endswith('.md'):
                 continue
             path = os.path.join(d, f)
-            text = open(path).read()
+            text = open(path, encoding='utf-8').read()
             for i, m in enumerate(sample.finditer(text), 1):
                 total += 1
                 line = text.count('\n', 0, m.start()) + 1
-                rel = os.path.relpath(path, docs)
+                rel = os.path.relpath(path, docs).replace(os.sep, '/')
                 meta = dict(re.findall(r'<!--\s*(file|args|expect-exit|output):\s*(.*?)\s*-->', m.group('meta')))
                 name = meta.get('file', 'main.ray')
                 want_exit = int(meta.get('expect-exit', '0'))
                 work = os.path.join(tmp, f'{rel.replace("/", "_")[:-3]}_{i}')
                 os.makedirs(work)
-                open(os.path.join(work, name), 'w').write(m.group('code'))
+                open(os.path.join(work, name), 'w', encoding='utf-8', newline='').write(m.group('code'))
                 cmd = [raya, *shlex.split(m.group('pre')), 'run', *shlex.split(m.group('flags')), name,
                        *shlex.split(meta.get('args', ''))]
                 try:
-                    p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=300)
+                    p = subprocess.run(cmd, cwd=work, capture_output=True, text=True, encoding='utf-8',
+                                       errors='replace', timeout=300)
                     out, code = p.stdout + p.stderr, p.returncode
                 except subprocess.TimeoutExpired:
                     out, code = 'timed out after 300 s', -1
