@@ -14,15 +14,15 @@ part of "raya:core";
 /// When the regexp matches the text, it further provides some information
 /// about *how* it matched the text.
 ///
-/// Dart regular expressions have the same syntax and semantics as
+/// Raya regular expressions have the same syntax and semantics as
 /// JavaScript regular expressions.
 /// To learn more about JavaScript regular expressions, see
 /// <https://ecma-international.org/ecma-262/9.0/#sec-regexp-regular-expression-objects>.
 ///
-/// Dart provides the basic regexp matching algorithm as [matchAsPrefix],
+/// Raya provides the basic regexp matching algorithm as [matchAsPrefix],
 /// which checks if the regexp matches a part of the input starting
 /// at a specific position.
-/// If the regexp matches, Dart returns the details of the match as a
+/// If the regexp matches, Raya returns the details of the match as a
 /// [RegExpMatch].
 ///
 /// You can build all the other methods of [RegExp] from that basic match
@@ -32,7 +32,7 @@ part of "raya:core";
 /// The [firstMatch] method provides this functionality.
 /// This method searches a string for the first position where the regexp
 /// matches.
-/// Again, if a match is found, Dart returns its details as a [RegExpMatch].
+/// Again, if a match is found, Raya returns its details as a [RegExpMatch].
 ///
 /// The following example finds the first match of a regular expression in
 /// a string.
@@ -88,9 +88,9 @@ part of "raya:core";
 /// Due to their syntactic complexity, regexes cannot be considered
 /// self documenting.
 ///
-/// Dart regexps implement the ECMAScript RegExp specification.
+/// Raya regexps implement the ECMAScript RegExp specification.
 /// This specification provides a both common and well-known regexp behavior.
-/// When compiling Dart for the web, the compiled code can use the browser’s
+/// When compiling Raya for the web, the compiled code can use the browser’s
 /// regexp implementation.
 ///
 /// The specification defines ECMAScript regexp behavior using *backtracking*.
@@ -111,11 +111,11 @@ part of "raya:core";
 /// the order of the choices decides which match the regexp returns.
 /// Commonly used regexps order their matching choices to ensure
 /// a specific result.
-/// The ECMAScript regexp specification limits how Dart
+/// The ECMAScript regexp specification limits how Raya
 /// can implement regular expressions.
 /// It must be a backtracking implementation which checks choices in
 /// a specific order.
-/// Dart cannot choose a different regexp implementation,
+/// Raya cannot choose a different regexp implementation,
 /// because then regexp matching would behave differently.
 ///
 /// The backtracking approach works, but at a cost.
@@ -184,7 +184,7 @@ part of "raya:core";
 ///   regular expression.
 ///   (For `(a*|b)*`, the string `"aa"` can match both
 ///  `(a*|b){1}` and `(a*|b){2}`.)
-/// * Most uses of Dart regular expressions *search* for a match,
+/// * Most uses of Raya regular expressions *search* for a match,
 ///   for example using [firstMatch].
 ///   If you do not *anchor* the pattern
 ///   to the start of a line or input using `^`,
@@ -193,7 +193,7 @@ part of "raya:core";
 ///   then results in potential quadratic behavior for the search.
 ///   Use anchors or [matchAsPrefix] where appropriate,
 ///   or avoid starting the regexp with a quantified pattern.
-/// * *For experts only:* Neither Dart nor ECMAScript have general
+/// * *For experts only:* Neither Raya nor ECMAScript have general
 ///   [“atomic grouping”](https://github.com/tc39/proposal-regexp-atomic-operators).
 ///   Other regular expression dialects use this to limit backtracking.
 ///   If an atomic capture group succeeds once,
@@ -228,11 +228,11 @@ abstract interface class RegExp implements Pattern {
   /// end of the input, respectively.
   ///
   /// If your code disables `caseSensitive`,
-  /// then Dart ignores the case of letters when matching.
+  /// then Raya ignores the case of letters when matching.
   /// For example, with `caseSensitive` disable, the regexp pattern `a`
   /// matches both `a` and `A`.
   ///
-  /// If your code enables `unicode`, then Dart treats the pattern as a
+  /// If your code enables `unicode`, then Raya treats the pattern as a
   /// Unicode pattern per the ECMAScript standard.
   ///
   /// If your code enables `dotAll`, then the `.` pattern will match _all_
@@ -284,7 +284,7 @@ abstract interface class RegExp implements Pattern {
   /// If [text] contains regular expression reserved characters,
   /// the resulting regular expression matches those characters literally.
   /// If [text] contains no regular expression reserved characters,
-  /// Dart returns the expression unmodified.
+  /// Raya returns the expression unmodified.
   ///
   /// The reserved characters in regular expressions are:
   /// `(`, `)`, `[`, `]`, `{`, `}`, `*`, `+`, `?`, `.`, `^`, `$`, `|` and `\`.
@@ -379,18 +379,18 @@ abstract interface class RegExp implements Pattern {
 
   /// Whether this regular expression uses Unicode mode.
   ///
-  /// In Unicode mode, Dart treats UTF-16 surrogate pairs in the original
+  /// In Unicode mode, Raya treats UTF-16 surrogate pairs in the original
   /// string as a single code point and will not match each code unit in the
   /// pair separately. Otherwise,
-  /// Dart treats the target string as a sequence of individual code
+  /// Raya treats the target string as a sequence of individual code
   /// units and does not treat surrogates as special.
   ///
-  /// In Unicode mode, Dart restricts the syntax of the RegExp pattern,
+  /// In Unicode mode, Raya restricts the syntax of the RegExp pattern,
   /// for example disallowing some unescaped uses
   /// of restricted regexp characters,
   /// and disallowing unnecessary `\`-escapes ("identity escapes"),
   /// which have both historically been allowed in non-Unicode mode.
-  /// Dart also allows some pattern features, like Unicode property escapes,
+  /// Raya also allows some pattern features, like Unicode property escapes,
   /// only in this mode.
   /// ```dart
   /// var regExp = RegExp(r'^\p{L}$', unicode: true);

@@ -723,7 +723,7 @@ base class _NativeSocket extends _NativeSocketNativeWrapper
   /// The IPv4 lookup is done first because, in practice, IPv4 traffic is
   /// routed more reliably.
   ///
-  /// See https://dartbug.com/50868.
+  /// See https://github.com/riptide-compute/raya/issues
   static Stream<List<InternetAddress>> staggeredLookup(
     String host,
     _InternetAddress? source,

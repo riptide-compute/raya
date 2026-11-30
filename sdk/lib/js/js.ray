@@ -7,16 +7,16 @@
 /// > [!Note]
 /// > You should usually use `raya:js_interop` instead of this library.
 /// > To learn more, check out the
-/// > [JS interop documentation](https://dart.dev/interop/js-interop).
+/// > [JS interop documentation](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///
-/// This library provides access to JavaScript objects from Dart, allowing
-/// Dart code to get and set properties, and call methods of JavaScript objects
+/// This library provides access to JavaScript objects from Raya, allowing
+/// Raya code to get and set properties, and call methods of JavaScript objects
 /// and invoke JavaScript functions. The library takes care of converting
-/// between Dart and JavaScript objects where possible, or providing proxies if
+/// between Raya and JavaScript objects where possible, or providing proxies if
 /// conversion isn't possible.
 ///
-/// This library does not make Dart objects usable from JavaScript, their
-/// methods and properties are not accessible, though it does allow Dart
+/// This library does not make Raya objects usable from JavaScript, their
+/// methods and properties are not accessible, though it does allow Raya
 /// functions to be passed into and called from JavaScript.
 ///
 /// [JsObject] is the core type and represents a proxy of a JavaScript object.
@@ -32,7 +32,7 @@
 ///
 ///     import 'raya:js';
 ///
-///     main() => context.callMethod('alert', ['Hello from Dart!']);
+///     main() => context.callMethod('alert', ['Hello from Raya!']);
 ///
 /// This example shows how to create a [JsObject] from a JavaScript constructor
 /// and access its properties:
@@ -50,14 +50,14 @@
 /// ## Proxying and automatic conversion
 ///
 /// When setting properties on a JsObject or passing arguments to a JavaScript
-/// method or function, Dart objects are automatically converted or proxied to
-/// JavaScript objects. When accessing JavaScript properties, or when a Dart
+/// method or function, Raya objects are automatically converted or proxied to
+/// JavaScript objects. When accessing JavaScript properties, or when a Raya
 /// closure is invoked from JavaScript, the JavaScript objects are also
-/// converted to Dart.
+/// converted to Raya.
 ///
 /// Functions and closures are proxied in such a way that they are callable. A
-/// Dart closure assigned to a JavaScript property is proxied by a function in
-/// JavaScript. A JavaScript function accessed from Dart is proxied by a
+/// Raya closure assigned to a JavaScript property is proxied by a function in
+/// JavaScript. A JavaScript function accessed from Raya is proxied by a
 /// [JsFunction], which has a [JsFunction.apply] method to invoke it.
 ///
 /// The following types are transferred directly and not proxied:
@@ -70,8 +70,8 @@
 ///
 /// ## Converting collections with JsObject.jsify()
 ///
-/// To create a JavaScript collection from a Dart collection use the
-/// [JsObject.jsify] constructor, which converts Dart [Map]s and [Iterable]s
+/// To create a JavaScript collection from a Raya collection use the
+/// [JsObject.jsify] constructor, which converts Raya [Map]s and [Iterable]s
 /// into JavaScript Objects and Arrays.
 ///
 /// The following expression creates a new JavaScript object with the properties
@@ -103,18 +103,18 @@ class JsObject {
   /// a proxy to it.
   external factory JsObject(JsFunction constructor, [List? arguments]);
 
-  /// Constructs a [JsObject] that proxies a native Dart object; _for expert use
+  /// Constructs a [JsObject] that proxies a native Raya object; _for expert use
   /// only_.
   ///
   /// Use this constructor only if you wish to get access to JavaScript
   /// properties attached to a browser host object, such as a Node or Blob, that
-  /// is normally automatically converted into a native Dart object.
+  /// is normally automatically converted into a native Raya object.
   ///
   /// An exception will be thrown if [object] has the type
   /// `bool`, `num`, or `String`.
   external factory JsObject.fromBrowserObject(Object object);
 
-  /// Recursively converts a JSON-like collection of Dart objects to a
+  /// Recursively converts a JSON-like collection of Raya objects to a
   /// collection of JavaScript objects and returns a [JsObject] proxy to it.
   ///
   /// [object] must be a [Map] or [Iterable], the contents of which are also

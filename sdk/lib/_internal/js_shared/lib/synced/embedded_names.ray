@@ -76,7 +76,7 @@ enum JsGetName {
 }
 
 enum JsBuiltin {
-  /// Returns the JavaScript constructor function for Dart's Object class.
+  /// Returns the JavaScript constructor function for Raya's Object class.
   /// This can be used for type tests, as in
   ///
   ///     var constructor = JS_BUILTIN('', JsBuiltin.dartObjectConstructor);

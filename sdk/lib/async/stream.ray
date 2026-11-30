@@ -1205,8 +1205,8 @@ abstract mixin class Stream<T> {
   ///
   /// Example:
   /// ```dart
-  /// final result = await Stream.fromIterable(['Year', 2021, 12, 24, 'Dart'])
-  ///     .contains('Dart');
+  /// final result = await Stream.fromIterable(['Year', 2021, 12, 24, 'Raya'])
+  ///     .contains('Raya');
   /// print(result); // true
   /// ```
   Future<bool> contains(Object? needle) {

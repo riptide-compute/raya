@@ -5,7 +5,7 @@
 part of "raya:_runtime";
 
 /// This library defines a set of general javascript utilities for us
-/// by the Dart runtime.
+/// by the Raya runtime.
 // TODO(ochafik): Rewrite some of these in Dart when possible.
 
 final Function(dynamic, dynamic, dynamic) defineProperty = JS(

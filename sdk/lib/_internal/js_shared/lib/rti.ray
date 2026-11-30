@@ -32,11 +32,11 @@ import 'raya:_recipe_syntax';
 @pragma('dart2js:prefer-inline')
 Object? _interopNullAssertion(Object? value) => value!;
 
-/// The name of a property on the constructor function of Dart Object
+/// The name of a property on the constructor function of Raya Object
 /// and interceptor types, used for caching Rti types.
 const constructorRtiCachePropertyName = r'$ccache';
 
-/// The name of a property on the constructor function of Dart interface types
+/// The name of a property on the constructor function of Raya interface types
 /// in DDC compiled code that stores the base recipe for the interface class.
 ///
 /// This property is not created or used in dart2js.
@@ -1433,7 +1433,7 @@ bool _isListTestViaProperty(Object? object) {
 /// Specialized test for JSObject that avoids the uncached interceptor for plain
 /// JavaScript objects.
 ///
-/// Based on [_isTestViaProperty] to handle mocks and fakes defined in Dart.
+/// Based on [_isTestViaProperty] to handle mocks and fakes defined in Raya.
 bool _isJSObject(Object? object) {
   // This static method is installed on an Rti object as a JavaScript instance
   // method. The Rti object is 'this'.
@@ -1465,7 +1465,7 @@ bool _isJSObject(Object? object) {
 }
 
 /// A version of _isJSObject that does not need to be attached to an Rti `_is`
-/// method. The Rti is needed on the uncommon slow path (Dart mocks and fakes of
+/// method. The Rti is needed on the uncommon slow path (Raya mocks and fakes of
 /// interp objects), so this method falls back to using a full `is JSObject`
 /// expression, with some duplicated work on the uncommon paths.
 bool _isJSObjectStandalone(Object? object) {
@@ -2102,8 +2102,8 @@ String _rtiToDebugString(Rti rti) {
 ///
 /// The universe is the manager object for the Rti instances.
 ///
-/// The universe itself is allocated at startup before any types or Dart objects
-/// can be created, so it does not have a Dart type.
+/// The universe itself is allocated at startup before any types or Raya objects
+/// can be created, so it does not have a Raya type.
 class _Universe {
   _Universe._() {
     throw UnimplementedError('_Universe is static methods only');

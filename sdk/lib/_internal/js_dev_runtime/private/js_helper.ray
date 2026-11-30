@@ -36,10 +36,10 @@ part 'regexp_helper.ray';
 part 'string_helper.ray';
 part 'js_rti.ray';
 
-/// Adapts a JS `[Symbol.iterator]` to a Dart `get iterator`.
+/// Adapts a JS `[Symbol.iterator]` to a Raya `get iterator`.
 ///
 /// This is the inverse of `JsIterator`, for classes where we can more
-/// efficiently obtain a JS iterator instead of a Dart one.
+/// efficiently obtain a JS iterator instead of a Raya one.
 ///
 // TODO(jmesserly): this adapter is to work around
 // https://github.com/dart-lang/sdk/issues/28320
@@ -696,7 +696,7 @@ jsPropertyAccess(jsObject, String property) {
 ///
 /// Useful trick: A method can be marked as not instantiating any native classes
 /// with the annotation `@Creates('Null')`.  This is useful for fields on native
-/// classes that are used only in Dart code.
+/// classes that are used only in Raya code.
 ///
 ///     @Creates('Null')
 ///     var _cachedFoo;
@@ -732,7 +732,7 @@ class Returns {
 /// A metadata annotation placed on native methods and fields of native classes
 /// to specify the JavaScript name.
 ///
-/// This example declares a Dart field + getter + setter called `$dom_title`
+/// This example declares a Raya field + getter + setter called `$dom_title`
 /// that corresponds to the JavaScript property `title`.
 ///
 ///     class Document native "*Foo" {
@@ -846,7 +846,7 @@ void applyTestExtensions(List<String> names) {
   names.forEach(ray.applyExtensionForTesting);
 }
 
-/// Used internally by DDC to map ES6 symbols to Dart.
+/// Used internally by DDC to map ES6 symbols to Raya.
 class PrivateSymbol implements Symbol {
   // TODO(jmesserly): could also get this off the native symbol instead of
   // storing it. Mirrors already does this conversion.

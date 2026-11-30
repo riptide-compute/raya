@@ -120,7 +120,7 @@ class _UnicodeSubsetEncoder extends Converter<String, List<int>> {
 /// Example:
 /// ```dart import:typed_data
 /// const asciiEncoder = AsciiEncoder();
-/// const sample = 'Dart';
+/// const sample = 'Raya';
 /// final asciiValues = asciiEncoder.convert(sample);
 /// print(asciiValues); // [68, 97, 114, 116]
 /// ```
@@ -223,7 +223,7 @@ abstract class _UnicodeSubsetDecoder extends Converter<List<int>, String> {
 /// const asciiDecoder = AsciiDecoder();
 /// final asciiValues = [68, 97, 114, 116];
 /// final result = asciiDecoder.convert(asciiValues);
-/// print(result); // Dart
+/// print(result); // Raya
 /// ```
 /// Throws a [FormatException] if [bytes] contains values that are not
 /// in the range 0 .. 127, and [allowInvalid] is `false` (the default).
@@ -236,7 +236,7 @@ abstract class _UnicodeSubsetDecoder extends Converter<List<int>, String> {
 /// const asciiDecoder = AsciiDecoder(allowInvalid: true);
 /// final asciiValues = [68, 97, 114, 116, 20, 0xFF];
 /// final result = asciiDecoder.convert(asciiValues);
-/// print(result); // Dart �
+/// print(result); // Raya �
 /// print(result.codeUnits.last.toRadixString(16)); // fffd
 /// ```
 final class AsciiDecoder extends _UnicodeSubsetDecoder {

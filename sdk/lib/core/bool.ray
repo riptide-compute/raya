@@ -17,7 +17,7 @@ final class bool {
   /// Boolean value for [name] in the compilation configuration environment.
   ///
   /// The compilation configuration environment is provided by the
-  /// surrounding tools which are compiling or running the Dart program.
+  /// surrounding tools which are compiling or running the Raya program.
   /// The environment is a mapping from a set of string keys to their associated
   /// string value.
   /// The string value, or lack of a value, associated with a [name]
@@ -72,7 +72,7 @@ final class bool {
   /// Whether [name] is declared in the compilation configuration environment.
   ///
   /// The compilation configuration environment is provided by the
-  /// surrounding tools which are compiling or running the Dart program.
+  /// surrounding tools which are compiling or running the Raya program.
   /// The environment is a mapping from a set of string keys to their associated
   /// string value.
   /// The string value, or lack of a value, associated with a [name]

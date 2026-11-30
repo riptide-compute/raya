@@ -8,7 +8,7 @@
 /// communicating only via messages.
 ///
 /// *NOTE*: The `raya:isolate` library is currently only supported by the
-/// [Dart Native](https://dart.dev/overview#platform) platform.
+/// [Raya Native](https://github.com/riptide-compute/raya/tree/main/docs/raya) platform.
 ///
 /// To use this library in your code:
 /// ```dart
@@ -38,9 +38,9 @@ class IsolateSpawnException implements Exception {
   String toString() => "IsolateSpawnException: $message";
 }
 
-/// An isolated Dart execution context.
+/// An isolated Raya execution context.
 ///
-/// All Dart code runs in an isolate, and code can access classes and values
+/// All Raya code runs in an isolate, and code can access classes and values
 /// only from the same isolate. Different isolates can communicate by sending
 /// values through ports (see [ReceivePort], [SendPort]).
 ///
@@ -202,9 +202,9 @@ final class Isolate {
   /// files and sockets (see [SendPort.send] for details).
   ///
   /// If [computation] is a closure then it may implicitly send unexpected
-  /// state to the isolate due to limitations in the Dart implementation. This
+  /// state to the isolate due to limitations in the Raya implementation. This
   /// can cause performance issues, increased memory usage
-  /// (see http://dartbug.com/36983) or, if the state includes objects that
+  /// (see https://github.com/riptide-compute/raya/issues) or, if the state includes objects that
   /// can't be spent between isolates, a runtime failure.
   ///
   /// ```dart import:convert import:io
@@ -416,9 +416,9 @@ final class Isolate {
   /// The function may accept any number of optional parameters,
   /// as long as it *can* be called with just a single argument. If
   /// [entryPoint] is a closure then it may implicitly send unexpected state
-  /// to the isolate due to limitations in the Dart implementation. This can
+  /// to the isolate due to limitations in the Raya implementation. This can
   /// cause performance issues, increased memory usage
-  /// (see http://dartbug.com/36983) or, if the state includes objects that
+  /// (see https://github.com/riptide-compute/raya/issues) or, if the state includes objects that
   /// can't be spent between isolates, a runtime failure. See [run] for an
   /// example.
   ///
@@ -467,12 +467,12 @@ final class Isolate {
 
   /// Spawns an isolate running the script file specified by [uri].
   ///
-  /// Creates and spawns a new isolate that runs the Dart program which has
+  /// Creates and spawns a new isolate that runs the Raya program which has
   /// the [uri] file as the entry point that provides the `main` method.
   /// The new isolate belongs to a new [isolate group][], different from
   /// the isolate group of the spawning isolate.
   ///
-  /// [isolate group]: https://dart.dev/language/concurrency#performance-and-isolate-groups
+  /// [isolate group]: https://github.com/riptide-compute/raya/tree/main/docs/raya
   ///
   /// The isolate starts executing the top-level `main` function of the library
   /// with the given URI.
@@ -809,14 +809,14 @@ final class Isolate {
   /// isolate to another (see [SendPort.send] for more details). It also throws
   /// if a [finalMessagePort] is associated with an isolate spawned outside of
   /// current isolate group, spawned via [spawnUri]. Please refer to
-  /// [isolate group](https://dart.dev/language/concurrency#performance-and-isolate-groups)
+  /// [isolate group](https://github.com/riptide-compute/raya/tree/main/docs/raya)
   /// for more details about isolate groups.
   ///
   /// If successful, a call to this method does not return. Pending `finally`
   /// blocks are not executed, control flow will not go back to the event loop,
   /// scheduled asynchronous asks will never run, and even pending isolate
   /// control commands may be ignored. (The isolate will send messages to ports
-  /// already registered using [Isolate.addOnExitListener], but no further Dart
+  /// already registered using [Isolate.addOnExitListener], but no further Raya
   /// code will run in the isolate.)
   ///
   /// If [finalMessagePort] is provided, and the [message] can be sent through
@@ -851,7 +851,7 @@ final class Isolate {
 
   /// Create a new isolate in the current isolate group.
   ///
-  /// Similar to `Dart_CreateIsolateInGroup` Dart VM C API.
+  /// Similar to `Dart_CreateIsolateInGroup` Raya VM C API.
   ///
   /// The isolate has been created, but its event loop is not running.
   ///
@@ -886,7 +886,7 @@ final class Isolate {
   /// exclusive access to it from another thread will fail with
   /// an error.
   ///
-  /// Equivalent to `Dart_SetCurrentThreadOwnsIsolate` Dart VM C API.
+  /// Equivalent to `Dart_SetCurrentThreadOwnsIsolate` Raya VM C API.
   ///
   /// Returns `true` on success and `false` otherwise (e.g. if target isolate
   /// is already pinned to another thread).
@@ -895,7 +895,7 @@ final class Isolate {
 
   /// Whether the isolate is pinned to the current OS thread.
   ///
-  /// Equivalent to `Dart_GetCurrentThreadOwnsIsolate` Dart VM C API.
+  /// Equivalent to `Dart_GetCurrentThreadOwnsIsolate` Raya VM C API.
   @Since("3.13")
   external bool get isPinnedToCurrentThread;
 
@@ -911,7 +911,7 @@ final class Isolate {
   ///
   /// The isolate will be marked as pinned to the current thread.
   ///
-  /// Similar to `Dart_RunLoop` Dart VM C API, but unlike `Dart_RunLoop` this
+  /// Similar to `Dart_RunLoop` Raya VM C API, but unlike `Dart_RunLoop` this
   /// function executes isolate's event loop on the current thread instead
   /// of delegating it into the thread-pool.
   ///
@@ -931,10 +931,10 @@ final class Isolate {
   /// [NativeCallable.isolateGroupBound].
   ///
   /// IMPORTANT: [Isolate.handleEvent] *MUST NOT* be called from the
-  /// `callback` as this will cause a dead-locks of the Dart execution
+  /// `callback` as this will cause a dead-locks of the Raya execution
   /// environment.
   ///
-  /// Similar to `Dart_SetMessageNotifyCallback` Dart VM C API.
+  /// Similar to `Dart_SetMessageNotifyCallback` Raya VM C API.
   @Since("3.13")
   external void set onEvent(void Function(Isolate) callback);
 
@@ -947,7 +947,7 @@ final class Isolate {
   /// between turns of its event loop, when no other thread is
   /// executing code in the target isolate.
   ///
-  /// Similar to `Dart_HandleMessage` Dart VM C API.
+  /// Similar to `Dart_HandleMessage` Raya VM C API.
   @Since("3.13")
   external void handleEvent();
 }
@@ -1016,10 +1016,10 @@ abstract interface class SendPort implements Capability {
   /// port can receive the message as soon as its isolate's event loop is ready
   /// to deliver it, independently of what the sending isolate is doing.
   ///
-  /// Note: Due to an implementation choice the Dart VM made for how closures
+  /// Note: Due to an implementation choice the Raya VM made for how closures
   /// represent captured state, closures can currently capture more state than
   /// they need, which can cause the transitive closure to be larger than
-  /// needed. Open bug to address this: http://dartbug.com/36983
+  /// needed. Open bug to address this: https://github.com/riptide-compute/raya/issues
   void send(Object? message);
 
   /// Tests whether [other] is a [SendPort] pointing to the same

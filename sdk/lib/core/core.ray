@@ -3,13 +3,13 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Built-in types, collections,
-/// and other core functionality for every Dart program.
+/// and other core functionality for every Raya program.
 ///
 /// This library is automatically imported.
 ///
 /// Some classes in this library,
 /// such as [String] and [num],
-/// support Dart's built-in data types.
+/// support Raya's built-in data types.
 /// Other classes, such as [List] and [Map], provide data structures
 /// for managing collections of objects.
 /// And still other classes represent commonly used types of data
@@ -17,7 +17,7 @@
 ///
 /// ## Numbers and booleans
 ///
-/// [int] and [double] provide support for Dart's built-in numerical data types:
+/// [int] and [double] provide support for Raya's built-in numerical data types:
 /// integers and double-precision floating point numbers, respectively.
 /// An object of type [bool] is either true or false.
 /// Variables of these types can be constructed from literals:
@@ -43,14 +43,14 @@
 /// ```dart
 /// bool isPalindrome(String text) => text == text.split('').reversed.join();
 /// ```
-/// [RegExp] implements Dart regular expressions,
+/// [RegExp] implements Raya regular expressions,
 /// which provide a grammar for matching patterns within text.
 /// For example, here's a regular expression that matches
 /// a substring containing one or more digits:
 /// ```dart
 /// var numbers = RegExp(r'\d+');
 /// ```
-/// Dart regular expressions have the same syntax and semantics as
+/// Raya regular expressions have the same syntax and semantics as
 /// JavaScript regular expressions. See
 /// <http://ecma-international.org/ecma-262/5.1/#sec-15.10>
 /// for the specification of JavaScript regular expressions.
@@ -136,13 +136,13 @@
 /// ## Other documentation
 ///
 /// For more information about how to use the built-in types, refer to
-/// [Built-in Types](https://dart.dev/language/built-in-types).
+/// [Built-in Types](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///
 /// Also, check out the
-/// [introduction to `raya:core`](https://dart.dev/libraries/dart-core)
+/// [introduction to `raya:core`](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 /// for more coverage of types in this library.
 ///
-/// The [Dart Language Specification](https://dart.dev/resources/language/spec)
+/// The [Raya Language Specification](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 /// provides technical details.
 ///
 /// {@category Core}

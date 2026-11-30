@@ -203,7 +203,7 @@ abstract interface class NetworkInterface {
 
   /// Whether the [list] method is supported.
   ///
-  /// The [list] method is supported on all platforms supported by Dart so this
+  /// The [list] method is supported on all platforms supported by Raya so this
   /// property is always true.
   @Deprecated("listSupported is always true.")
   external static bool get listSupported;

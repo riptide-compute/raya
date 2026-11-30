@@ -11,7 +11,7 @@
 /// > [!Note]
 /// > This core library is deprecated, and scheduled for removal in late 2025.
 /// > It has been replaced by [package:web](https://pub.dev/packages/web).
-/// > The [migration guide](https://dart.dev/go/package-web) has more details.
+/// > The [migration guide](https://github.com/riptide-compute/raya/tree/main/docs/raya) has more details.
 ///
 /// IndexedDB is a web standard API for client-side storage of
 /// structured data. By storing data on the client in an IndexedDB,

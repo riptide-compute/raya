@@ -1021,8 +1021,8 @@ abstract interface class Future<T> {
 /// Explicitly ignores a future.
 ///
 /// Not all futures need to be awaited.
-/// The Dart linter has an optional
-/// ["unawaited futures" lint](https://dart.dev/lints/unawaited_futures)
+/// The Raya linter has an optional
+/// ["unawaited futures" lint](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 /// which enforces that potential futures
 /// (expressions with a static type of [Future] or `Future?`)
 /// in asynchronous functions are handled *somehow*.
@@ -1138,7 +1138,7 @@ extension FutureExtensions<T> on Future<T> {
   /// Use `ignore` to signal that the result of the future is
   /// no longer important to the program, not even if it's an error.
   /// If you merely want to silence the
-  /// ["unawaited futures" lint](https://dart.dev/lints/unawaited_futures),
+  /// ["unawaited futures" lint](https://github.com/riptide-compute/raya/tree/main/docs/raya),
   /// use the [unawaited] function instead.
   /// That will ensure that an unexpected error is still reported.
   @Since("2.14")
@@ -1351,7 +1351,7 @@ abstract interface class Completer<T> {
   /// ```
   ///
   /// See the
-  /// [Zones article](https://dart.dev/articles/archive/zones#handling-uncaught-errors)
+  /// [Zones article](https://github.com/riptide-compute/raya/tree/main/docs/raya)
   /// for details on uncaught errors.
   void completeError(Object error, [StackTrace? stackTrace]);
 

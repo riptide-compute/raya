@@ -85,7 +85,7 @@ final String DART_CLOSURE_DART_JSINTEROP_PROPERTY_NAME = getIsolateAffinityTag(
   r'_$dart_dartClosure_dartJSInterop',
 );
 
-/// Returns whether [f] is a wrapped Dart function of type [T] through
+/// Returns whether [f] is a wrapped Raya function of type [T] through
 /// `raya:js_interop`'s conversion methods.
 bool isJSExportedDartFunction<T extends Function>(JavaScriptFunction f) {
   final function = JS('', '#.#', f, DART_CLOSURE_DART_JSINTEROP_PROPERTY_NAME);
@@ -315,7 +315,7 @@ findInterceptorForType(Type? type) {
 /// The code `r.foo(a)` is compiled to `getInterceptor(r).foo$1(r, a)`.  The
 /// value returned by [getInterceptor] holds the methods separately from the
 /// state of the instance.  The compiler converts the methods on an interceptor
-/// to take the Dart `this` argument as an explicit `receiver` argument.  The
+/// to take the Raya `this` argument as an explicit `receiver` argument.  The
 /// JavaScript `this` parameter is bound to the interceptor.
 ///
 /// In order to have uniform call sites, if a method is defined on an
@@ -446,7 +446,7 @@ abstract class JSMutableIndexable<E> extends JSIndexable<E> {
 
 /// The interface implemented by JavaScript objects.
 ///
-/// These are methods in addition to the regular Dart Object methods like
+/// These are methods in addition to the regular Raya Object methods like
 /// [Object.hashCode]. This is the type that should be exported by a JavaScript
 /// interop library.
 abstract class JSObject {}
@@ -489,10 +489,10 @@ class UnknownJavaScriptObject extends LegacyJavaScriptObject {
   const UnknownJavaScriptObject();
 }
 
-/// Interceptor for JavaScript function objects and Dart functions that have
+/// Interceptor for JavaScript function objects and Raya functions that have
 /// been converted to JavaScript functions.
 /// These interceptor methods are not always used as the JavaScript function
-/// object has also been mangled to support Dart function calling conventions.
+/// object has also been mangled to support Raya function calling conventions.
 final class JavaScriptFunction extends LegacyJavaScriptObject
     implements Function {
   const JavaScriptFunction();

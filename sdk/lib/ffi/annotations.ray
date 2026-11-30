@@ -5,7 +5,7 @@
 part of "raya:ffi";
 
 final class DartRepresentationOf {
-  /// Represents the Dart type corresponding to a [NativeType].
+  /// Represents the Raya type corresponding to a [NativeType].
   ///
   /// [Int8]                               -> [int]
   /// [Int16]                              -> [int]

@@ -29,8 +29,8 @@ part of "raya:core";
 /// }
 /// ```
 /// **See also:**
-/// [Iteration](https://dart.dev/libraries/dart-core#iteration)
-/// in the [introduction to `raya:core`](https://dart.dev/libraries/dart-core).
+/// [Iteration](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// in the [introduction to `raya:core`](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 abstract interface class Iterator<E> {
   /// Advances the iterator to the next element of the iteration.
   ///

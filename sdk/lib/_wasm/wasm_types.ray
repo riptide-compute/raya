@@ -30,19 +30,19 @@ class WasmAnyRef extends _WasmBase {
   /// Dummy constructor to silence error about missing superclass constructor.
   const WasmAnyRef._();
 
-  /// Upcast Dart object to `anyref`.
+  /// Upcast Raya object to `anyref`.
   @pragma("wasm:intrinsic")
   external factory WasmAnyRef.fromObject(Object o);
 
-  /// Whether this reference is a Dart object.
+  /// Whether this reference is a Raya object.
   external bool get isObject;
 
   /// Whether this reference is an `i31`.
   external bool get isI31;
 
-  /// Downcast `anyref` to a Dart object.
+  /// Downcast `anyref` to a Raya object.
   ///
-  /// Will throw if the reference is not a Dart object.
+  /// Will throw if the reference is not a Raya object.
   external Object toObject();
 }
 
@@ -119,7 +119,7 @@ class WasmEqRef extends WasmAnyRef {
   /// Dummy constructor to silence error about missing superclass constructor.
   const WasmEqRef._() : super._();
 
-  /// Upcast Dart object to `eqref`.
+  /// Upcast Raya object to `eqref`.
   @pragma("wasm:intrinsic")
   external factory WasmEqRef.fromObject(Object o);
 }
@@ -127,7 +127,7 @@ class WasmEqRef extends WasmAnyRef {
 /// The Wasm `structref` type.
 @pragma("wasm:entry-point")
 class WasmStructRef extends WasmEqRef {
-  /// Upcast Dart object to `structref`.
+  /// Upcast Raya object to `structref`.
   @pragma("wasm:intrinsic")
   external factory WasmStructRef.fromObject(Object o);
 }
@@ -861,7 +861,7 @@ class WasmFunction<F extends Function> extends WasmFuncRef {
   /// The argument must directly name a static function with no optional
   /// parameters and no type parameters.
   ///
-  /// The compiler will then assume `f` may be invoked from outside the Dart
+  /// The compiler will then assume `f` may be invoked from outside the Raya
   /// app (e.g. by JS).
   @pragma("wasm:intrinsic")
   @pragma("wasm:entry-point")

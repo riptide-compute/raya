@@ -46,7 +46,7 @@ part of "raya:core";
 /// from a superclass and retain it in a subclass, so it needs to be possible
 /// to deprecate the member only in the superclass.
 ///
-/// A tool that processes Dart source code may report when:
+/// A tool that processes Raya source code may report when:
 ///
 /// - the code imports a deprecated library.
 /// - the code exports a deprecated library, or any deprecated member of
@@ -235,11 +235,11 @@ class _Override {
 
 /// Annotation on instance members which override an interface member.
 ///
-/// Annotations have no effect on the meaning of a Dart program.
-/// This annotation is recognized by the Dart analyzer, and it allows the
+/// Annotations have no effect on the meaning of a Raya program.
+/// This annotation is recognized by the Raya analyzer, and it allows the
 /// analyzer to provide hints or warnings for some potential problems of an
 /// otherwise valid program.
-/// As such, the meaning of this annotation is defined by the Dart analyzer.
+/// As such, the meaning of this annotation is defined by the Raya analyzer.
 ///
 /// The `@override` annotation expresses the intent
 /// that a declaration *should* override an interface method,
@@ -257,13 +257,13 @@ class _Override {
 /// it means that the variable's implicit getter and setter (if any)
 /// are marked as overriding. It has no effect on the variable itself.
 ///
-/// Further [lints](https://dart.dev/lints)
+/// Further [lints](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 /// can be used to enable more warnings based on `@override` annotations.
 const Object override = _Override();
 
 /// A hint to tools.
 ///
-/// Tools that work with Dart programs may accept hints to guide their behavior
+/// Tools that work with Raya programs may accept hints to guide their behavior
 /// as `pragma` annotations on declarations.
 /// Each tool decides which hints it accepts, what they mean, and whether and
 /// how they apply to sub-parts of the annotated entity.

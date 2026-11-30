@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// This library defines the operations that define and manipulate Dart
+/// This library defines the operations that define and manipulate Raya
 /// classes.  Included in this are:
 ///   - Generics
 ///   - Class metadata
@@ -214,7 +214,7 @@ getTypeSignatureContainer(obj) {
 getLibraryUri(value) => JS('', '#[#]', value, _libraryUri);
 setLibraryUri(f, uri) => JS('', '#[#] = #', f, _libraryUri, uri);
 
-/// Returns the name of the Dart class represented by [cls].
+/// Returns the name of the Raya class represented by [cls].
 @notNull
 String getClassName(Object? cls) {
   if (cls != null) {
@@ -228,7 +228,7 @@ String getClassName(Object? cls) {
 
 /// Returns the class of the instance [obj].
 ///
-/// The passed [obj] is expected to have a Dart class representation.
+/// The passed [obj] is expected to have a Raya class representation.
 Object getClass(obj) => _jsInstanceOf(obj, Object)
     ? JS('', '#.constructor', obj)
     : JS('', '#[#]', obj, _extensionType);
@@ -435,7 +435,7 @@ void _installIdentityEquals() {
 
 final _extensionMap = JS('', 'new Map()');
 
-/// Adds Dart properties to native JS types.
+/// Adds Raya properties to native JS types.
 void _applyExtension(jsType, dartExtType) {
   // Exit early when encountering a JS type without a prototype (such as
   // structs).
@@ -521,7 +521,7 @@ registerExtension(name, dartExtType) {
 /// This method's only purpose is to aid in testing native classes. Most native
 /// tests define JavaScript classes in user code (e.g. in an eval string). The
 /// dartdevc compiler properly calls `registerExtension` when processing the
-/// native class declarations in Dart, but at that point in time the JavaScript
+/// native class declarations in Raya, but at that point in time the JavaScript
 /// counterpart is not defined.
 ///
 /// This method is used to lookup those registrations and reapply the extension
@@ -542,7 +542,7 @@ applyExtensionForTesting(name) {
 ///
 /// This takes a list of names, which are the extension methods implemented.
 /// It will add a forwarder, so the extension method name redirects to the
-/// normal Dart method name. For example:
+/// normal Raya method name. For example:
 ///
 ///     defineExtensionMembers(MyType, ['add', 'remove']);
 ///

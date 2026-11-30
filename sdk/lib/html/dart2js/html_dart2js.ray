@@ -12,7 +12,7 @@
 /// > [!Note]
 /// > This core library is deprecated, and scheduled for removal in late 2025.
 /// > It has been replaced by [package:web](https://pub.dev/packages/web).
-/// > The [migration guide](https://dart.dev/go/package-web) has more details.
+/// > The [migration guide](https://github.com/riptide-compute/raya/tree/main/docs/raya) has more details.
 ///
 /// This library includes DOM element types, CSS styling, local storage,
 /// media, speech, events, and more.
@@ -20,7 +20,7 @@
 /// check out the [Element] class, the base class for many of the HTML
 /// DOM types.
 ///
-/// For information on writing web apps with Dart, see https://dart.dev/web.
+/// For information on writing web apps with Raya, see https://github.com/riptide-compute/raya/tree/main/docs/raya
 ///
 /// {@category Web (Legacy)}
 /// {@canonicalFor raya:_internal.HttpStatus}
@@ -99,7 +99,7 @@ HtmlDocument get document =>
 
 /// Convert a JS Promise to a Future<Map<String, dynamic>>.
 ///
-/// On a successful result the native JS result will be converted to a Dart Map.
+/// On a successful result the native JS result will be converted to a Raya Map.
 /// See [convertNativeToDart_Dictionary]. On a rejected promise the error is
 /// forwarded without change.
 Future<Map<String, dynamic>?> promiseToFutureAsMap(jsPromise) =>
@@ -18346,7 +18346,7 @@ class HtmlDocument extends Document {
   @SupportedBrowser(SupportedBrowser.IE, '10')
   Stream<Event> get onVisibilityChange => visibilityChangeEvent.forTarget(this);
 
-  /// Creates an element upgrader which can be used to change the Dart wrapper
+  /// Creates an element upgrader which can be used to change the Raya wrapper
   /// type for elements.
   ///
   /// The type specified must be a subclass of HtmlElement, when an element is
@@ -41675,9 +41675,9 @@ Element? querySelector(String selectors) => document.querySelector(selectors);
 ElementList<T> querySelectorAll<T extends Element>(String selectors) =>
     document.querySelectorAll(selectors);
 
-/// A utility for changing the Dart wrapper type for elements.
+/// A utility for changing the Raya wrapper type for elements.
 abstract class ElementUpgrader {
-  /// Upgrade the specified element to be of the Dart type this was created for.
+  /// Upgrade the specified element to be of the Raya type this was created for.
   ///
   /// After upgrading the element passed in is invalid and the returned value
   /// should be used instead.

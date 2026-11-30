@@ -1299,8 +1299,8 @@ class _RawSecureSocket extends Stream<RawSocketEvent>
 }
 
 /// A circular buffer backed by an external byte array.  Accessed from
-/// both C++ and Dart code in an unsynchronized way, with one reading
-/// and one writing.  All updates to start and end are done by Dart code.
+/// both C++ and Raya code in an unsynchronized way, with one reading
+/// and one writing.  All updates to start and end are done by Raya code.
 class _ExternalBuffer {
   // This will be an ExternalByteArray, backed by C allocated data.
   @pragma("vm:entry-point")

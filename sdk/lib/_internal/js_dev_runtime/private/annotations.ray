@@ -59,13 +59,13 @@ class Native {
 
 class JsPeerInterface {
   /// The JavaScript type that we should match the API of.
-  /// Used for classes where Dart subclasses should be callable from JavaScript
+  /// Used for classes where Raya subclasses should be callable from JavaScript
   /// matching the JavaScript calling conventions.
   final String name;
   const JsPeerInterface({required this.name});
 }
 
-/// A Dart interface may only be implemented by a native JavaScript object
+/// A Raya interface may only be implemented by a native JavaScript object
 /// if it is marked with this annotation.
 class SupportJsExtensionMethods {
   const SupportJsExtensionMethods();

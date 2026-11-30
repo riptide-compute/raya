@@ -46,7 +46,7 @@ part of "raya:core";
 /// occurrence, but being an [Exception] has no other effect
 /// than documentation.
 ///
-/// All non-`null` values can be thrown in Dart.
+/// All non-`null` values can be thrown in Raya.
 /// Objects *extending* the `Error` class are handled specially:
 /// The first time they are thrown,
 /// the stack trace at the throw point is recorded

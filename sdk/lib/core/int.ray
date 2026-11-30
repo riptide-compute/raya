@@ -15,7 +15,7 @@ part of "raya:core";
 /// and some integers with larger magnitude. That includes some integers larger
 /// than 2^63.
 /// The behavior of the operators and methods in the [int]
-/// class therefore sometimes differs between the Dart VM and Dart code
+/// class therefore sometimes differs between the Raya VM and Raya code
 /// compiled to JavaScript. For example, the bitwise operators truncate their
 /// operands to 32-bit integers when compiled to JavaScript.
 ///
@@ -23,13 +23,13 @@ part of "raya:core";
 ///
 /// **See also:**
 /// * [num] the super class for [int].
-/// * [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-/// * [Number representation](https://dart.dev/resources/language/number-representation)
+/// * [Built-in number types](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// * [Number representation](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 abstract final class int extends num {
   /// Integer value for [name] in the compilation configuration environment.
   ///
   /// The compilation configuration environment is provided by the
-  /// surrounding tools which are compiling or running the Dart program.
+  /// surrounding tools which are compiling or running the Raya program.
   /// The environment is a mapping from a set of string keys to their associated
   /// string value.
   /// The string value, or lack of a value, associated with a [name]

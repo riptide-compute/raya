@@ -82,7 +82,7 @@ final class _Compound implements NativeType {
 ///
 /// The field declarations of a [Struct] subclass *must* be marked `external`. A
 /// struct subclass points directly into a location of native memory ([Pointer])
-/// or Dart memory ([TypedData]), and the external field's getter and setter
+/// or Raya memory ([TypedData]), and the external field's getter and setter
 /// implementations directly read and write bytes at appropriate offsets from
 /// that location. This does not allow for non-native fields to also exist.
 ///
@@ -91,7 +91,7 @@ final class _Compound implements NativeType {
 /// [Struct.create], FFI call return values, FFI callback arguments,
 /// [StructArray], and accessing [Struct] fields. To create an instance backed
 /// by native memory, use [StructPointer.ref]. To create an instance backed by
-/// Dart memory, use [Struct.create].
+/// Raya memory, use [Struct.create].
 abstract base class Struct extends _Compound implements SizedNativeType {
   /// Construct a reference to the [nullptr].
   ///
@@ -115,7 +115,7 @@ abstract base class Struct extends _Compound implements SizedNativeType {
   /// [TypedData.offsetInBytes] and [TypedData.lengthInBytes]._
   ///
   /// If [typedData] is omitted, a fresh [ByteBuffer], with precisely enough
-  /// bytes for the [sizeOf] of the created struct, is allocated on the Dart
+  /// bytes for the [sizeOf] of the created struct, is allocated on the Raya
   /// heap, and used as memory to store the struct fields.
   ///
   /// If [offset] is provided, the indexing into [typedData] is offset by
@@ -131,7 +131,7 @@ abstract base class Struct extends _Compound implements SizedNativeType {
   ///   @Double()
   ///   external double y;
   ///
-  ///   /// Creates Dart managed memory to hold a `Point` and returns the
+  ///   /// Creates Raya managed memory to hold a `Point` and returns the
   ///   /// `Point` view on it.
   ///   factory Point(double x, double y) {
   ///     return Struct.create()

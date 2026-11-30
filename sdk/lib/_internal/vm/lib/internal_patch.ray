@@ -283,19 +283,19 @@ class FinalizerBase {
   /// entry gets collected, the finalizer is not run when the
   /// [FinalizerEntry.value] is collected.
   ///
-  /// TODO(http://dartbug.com/47777): For native finalizers, what data structure
+  /// TODO(https://github.com/riptide-compute/raya/issues): For native finalizers, what data structure
   /// can we use that we can modify in the VM. So that we don't have to send a
-  /// message to Dart to clean up entries for which the GC has run.
+  /// message to Raya to clean up entries for which the GC has run.
   ///
   /// Requirements for data structure:
   /// 1. Keeps entries reachable. Entries that are collected will never run
   ///    the GC.
-  /// 2. Atomic insert in Dart on `attach`. GC should not run in between.
-  /// 3. Atomic remove in Dart on `detach`. multiple GC tasks run in parallel.
+  /// 2. Atomic insert in Raya on `attach`. GC should not run in between.
+  /// 3. Atomic remove in Raya on `detach`. multiple GC tasks run in parallel.
   /// 4. Atomic remove in C++ on value being collected. Multiple GC tasks run in
   ///    parallel.
   ///
-  /// For Dart finalizers we execute the remove in Dart, much simpler.
+  /// For Raya finalizers we execute the remove in Raya, much simpler.
   @pragma("vm:recognized", "other")
   @pragma('vm:prefer-inline')
   external Set<FinalizerEntry> get _allEntries;

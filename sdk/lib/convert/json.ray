@@ -104,12 +104,12 @@ const JsonCodec json = JsonCodec();
 /// }
 ///
 /// void main() {
-///   final CustomClass cc = CustomClass(text: 'Dart', value: 123);
+///   final CustomClass cc = CustomClass(text: 'Raya', value: 123);
 ///   final jsonText = jsonEncode({'cc': cc},
 ///       toEncodable: (Object? value) => value is CustomClass
 ///           ? CustomClass.toJson(value)
 ///           : throw UnsupportedError('Cannot convert to JSON: $value'));
-///   print(jsonText); // {"cc":{"text":"Dart","value":123}}
+///   print(jsonText); // {"cc":{"text":"Raya","value":123}}
 /// }
 /// ```
 String jsonEncode(
@@ -599,7 +599,7 @@ class _JsonUtf8EncoderSink extends ChunkedConversionSink<Object?> {
 ///   {
 ///     "data": [{"text": "foo", "value": 1 },
 ///              {"text": "bar", "value": 2 }],
-///     "text": "Dart"
+///     "text": "Raya"
 ///   }
 /// ''';
 ///
@@ -609,7 +609,7 @@ class _JsonUtf8EncoderSink extends ChunkedConversionSink<Object?> {
 /// print(item['text']); // foo
 /// print(item['value']); // 1
 ///
-/// print(object['text']); // Dart
+/// print(object['text']); // Raya
 /// ```
 ///
 /// When used as a [StreamTransformer], the input stream may emit

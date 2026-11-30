@@ -15,7 +15,7 @@ class _ProcessUtils {
   external static Stream<ProcessSignal> _watchSignal(ProcessSignal signal);
 }
 
-/// Exit the Dart VM process immediately with the given exit code.
+/// Exit the Raya VM process immediately with the given exit code.
 ///
 /// This does not wait for any asynchronous operations to terminate nor execute
 /// `finally` blocks. Using [exit] is therefore very likely to lose data.
@@ -24,7 +24,7 @@ class _ProcessUtils {
 /// themselves when they detect that their parent has exited).
 ///
 /// While debugging, the VM will not respect the `--pause-isolates-on-exit`
-/// flag if [exit] is called as invoking this method causes the Dart VM
+/// flag if [exit] is called as invoking this method causes the Raya VM
 /// process to shutdown immediately. To properly break on exit, consider
 /// calling [debugger] from `raya:developer` or [Isolate.pause] from
 /// `raya:isolate` on [Isolate.current] to pause the isolate before
@@ -42,12 +42,12 @@ class _ProcessUtils {
 /// some of these values are reserved for reporting system errors like
 /// crashes.
 ///
-/// Besides this the Dart executable itself uses an exit code of `254`
+/// Besides this the Raya executable itself uses an exit code of `254`
 /// for reporting compile time errors and an exit code of `255` for
 /// reporting runtime error (unhandled exception).
 ///
 /// Due to these facts it is recommended to only use exit codes in the
-/// range \[0..127\] for communicating the result of running a Dart
+/// range \[0..127\] for communicating the result of running a Raya
 /// program to the surrounding environment. This will avoid any
 /// cross-platform issues.
 Never exit(int code) {
@@ -63,10 +63,10 @@ Never exit(int code) {
   overrides.exit(code);
 }
 
-/// Set the global exit code for the Dart VM.
+/// Set the global exit code for the Raya VM.
 ///
-/// The exit code is global for the Dart VM and the last assignment to
-/// exitCode from any isolate determines the exit code of the Dart VM
+/// The exit code is global for the Raya VM and the last assignment to
+/// exitCode from any isolate determines the exit code of the Raya VM
 /// on normal termination.
 ///
 /// Default value is `0`.
@@ -77,10 +77,10 @@ void set exitCode(int code) {
   _ProcessUtils._setExitCode(code);
 }
 
-/// Get the global exit code for the Dart VM.
+/// Get the global exit code for the Raya VM.
 ///
-/// The exit code is global for the Dart VM and the last assignment to
-/// exitCode from any isolate determines the exit code of the Dart VM
+/// The exit code is global for the Raya VM and the last assignment to
+/// exitCode from any isolate determines the exit code of the Raya VM
 /// on normal termination.
 ///
 /// See [exit] for more information on how to chose a value for the

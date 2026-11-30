@@ -1,6 +1,6 @@
 part of html_common;
 
-/// Converts native values to their Dart equivalent
+/// Converts native values to their Raya equivalent
 ///
 /// This includes other maps, lists, or values that don't need a conversion e.g.
 /// bool, String.
@@ -21,7 +21,7 @@ _convertNativeToDart_Value(value) {
   return value;
 }
 
-/// Recursively converts a JavaScript object with properties into a Dart Map.
+/// Recursively converts a JavaScript object with properties into a Raya Map.
 /// This includes maps, lists, and other values that don't need a conversion.
 Map<String, dynamic>? convertNativeToDart_Dictionary(object) {
   if (object == null) return null;
@@ -39,7 +39,7 @@ Map<String, dynamic>? convertNativeToDart_Dictionary(object) {
   return dict;
 }
 
-/// Converts values that occur within a Dart map for map conversion.
+/// Converts values that occur within a Raya map for map conversion.
 ///
 /// This includes other maps, lists, or values that don't need a conversion e.g.
 /// bool, String.
@@ -57,7 +57,7 @@ _convertDartToNative_Value(Object? value) {
   return value;
 }
 
-/// Converts a potentially nested Dart map to a JavaScript object with
+/// Converts a potentially nested Raya map to a JavaScript object with
 /// properties.
 ///
 /// This method requires that the values within the map are either maps

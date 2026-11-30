@@ -52,7 +52,7 @@ F assertInterop<F extends Function?>(F f) {
   return f;
 }
 
-/// Returns `true` when [obj] represents a Dart class.
+/// Returns `true` when [obj] represents a Raya class.
 @notNull
 bool isDartClass(Object? obj) {
   // All Dart classes are instances of JavaScript functions.
@@ -65,7 +65,7 @@ bool isDartClass(Object? obj) {
   return JS<bool>('!', '#.# != null', obj, rti.interfaceTypeRecipePropertyName);
 }
 
-/// Returns `true` when [obj] represents a Dart function.
+/// Returns `true` when [obj] represents a Raya function.
 @notNull
 bool isDartFunction(Object? obj) {
   // All Dart functions are instances of JavaScript functions.

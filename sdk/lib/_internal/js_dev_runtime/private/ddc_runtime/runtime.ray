@@ -197,9 +197,9 @@ final JsSymbol = JS('', 'Symbol');
 /// JavaScript Object prototype.
 final hOP = JS('!', '#.Object.prototype.hasOwnProperty', global_);
 
-/// The prototype used for all Dart libraries.
+/// The prototype used for all Raya libraries.
 ///
-/// This makes it easy to identify Dart library objects, and also improves
+/// This makes it easy to identify Raya library objects, and also improves
 /// performance (JS engines such as V8 tend to assume `Object.create(null)` is
 /// used for a Map, so they don't optimize it as they normally would for
 /// class-like objects).

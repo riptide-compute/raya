@@ -19,13 +19,13 @@ void _trySetStackTrace(Object error, StackTrace stackTrace) {
   }
 }
 
-/// This function adapts ES6 generators to implement Dart's async/await.
+/// This function adapts ES6 generators to implement Raya's async/await.
 ///
-/// It's designed to interact with Dart's Future and follow Dart async/await
+/// It's designed to interact with Raya's Future and follow Raya async/await
 /// semantics.
 ///
 /// See https://github.com/dart-lang/sdk/issues/27315 for ideas on reconciling
-/// Dart's Future and ES6 Promise. At that point we should use native JS
+/// Raya's Future and ES6 Promise. At that point we should use native JS
 /// async/await.
 ///
 /// Inspired by `co`: https://github.com/tj/co/blob/master/index.js, which is a
@@ -275,7 +275,7 @@ class _AsyncStarImpl<T> {
   /// current [Zone]. This works because a single subscription stream should
   /// always be running in its original zone. An `async*` method will always
   /// save/restore the zone that was active when `listen()` was first called,
-  /// similar to a stream. This follows from section 16.14 of the Dart 4th
+  /// similar to a stream. This follows from section 16.14 of the Raya 4th
   /// edition spec:
   ///
   /// > If `f` is marked `async*` (9), then a fresh instance `s` implementing

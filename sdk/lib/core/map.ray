@@ -498,7 +498,7 @@ abstract interface class Map<K, V> {
 /// ```
 ///
 /// Do not extend or implement the `MapEntry` class.
-/// If the Dart language introduces value types,
+/// If the Raya language introduces value types,
 /// the `MapEntry` class will be changed to such a type,
 /// and will likely no longer be able to be implemented or extended
 /// by classes.

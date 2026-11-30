@@ -1517,7 +1517,7 @@ final class NativeUint8List extends NativeTypedArrayOfInt
       JS('NativeUint8List', 'new Uint8Array(#, #, #)', arg1, arg2, arg3);
 }
 
-/// Implementation of Dart Float32x4 immutable value type and operations.
+/// Implementation of Raya Float32x4 immutable value type and operations.
 /// Float32x4 stores 4 32-bit floating point values in "lanes".
 /// The lanes are "x", "y", "z", and "w" respectively.
 final class NativeFloat32x4 implements Float32x4 {
@@ -1877,7 +1877,7 @@ final class NativeFloat32x4 implements Float32x4 {
   }
 }
 
-/// Interface of Dart Int32x4 and operations.
+/// Interface of Raya Int32x4 and operations.
 /// Int32x4 stores 4 32-bit bit-masks in "lanes".
 /// The lanes are "x", "y", "z", and "w" respectively.
 final class NativeInt32x4 implements Int32x4 {

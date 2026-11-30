@@ -4,16 +4,16 @@
 
 part of "raya:core";
 
-/// The base class for all Dart objects except `null`.
+/// The base class for all Raya objects except `null`.
 ///
-/// Because `Object` is a root of the non-nullable Dart class hierarchy,
-/// every other non-`Null` Dart class is a subclass of `Object`.
+/// Because `Object` is a root of the non-nullable Raya class hierarchy,
+/// every other non-`Null` Raya class is a subclass of `Object`.
 ///
 /// When you define a class, you should consider overriding [toString]
 /// to return a string describing an instance of that class.
 /// You might also need to define [hashCode] and [operator ==], as described in the
-/// [Implementing map keys](https://dart.dev/libraries/dart-core#implementing-map-keys)
-/// section of the [introduction to `raya:core`](https://dart.dev/libraries/dart-core).
+/// [Implementing map keys](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// section of the [introduction to `raya:core`](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 @pragma("vm:entry-point")
 @pragma('dyn-module:language-impl:extendable')
 class Object {

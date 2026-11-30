@@ -108,7 +108,7 @@ class JSArrayIteratorAdapter<T> implements Iterator<T> {
   T get current => dartifyRaw(array[index].toExternRef) as T;
 }
 
-/// [JSArrayIterableAdapter] lazily adapts a [JSArray] to Dart's [Iterable]
+/// [JSArrayIterableAdapter] lazily adapts a [JSArray] to Raya's [Iterable]
 /// interface.
 class JSArrayIterableAdapter<T> extends EfficientLengthIterable<T>
     implements HideEfficientLengthIterable<T> {
@@ -336,7 +336,7 @@ String stringify(WasmExternRef? object) =>
 /// error was undefined.
 ///
 /// The second argument is needed as dart2wasm implicitly converts all JS
-/// `undefined`s to Dart `null` when boxing JS values.
+/// `undefined`s to Raya `null` when boxing JS values.
 void promiseThenWithIsUndefined(
   WasmExternRef? promise,
   WasmExternRef? successFunc,
@@ -593,7 +593,7 @@ int externRefType(WasmExternRef? ref) {
   return val;
 }
 
-/// Non-recursively converts [ref] from a JS value to a Dart value for some JS
+/// Non-recursively converts [ref] from a JS value to a Raya value for some JS
 /// types.
 ///
 /// If [refType] is not null, it is treated as one of the values from

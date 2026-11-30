@@ -182,10 +182,10 @@ class FileLock {
 ///
 /// ## Other resources
 ///
-/// * The [Files and directories](https://dart.dev/guides/libraries/library-tour#files-and-directories)
+/// * The [Files and directories](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 ///   section of the library tour.
 ///
-/// * [Write Command-Line Apps](https://dart.dev/tutorials/server/cmdline),
+/// * [Write Command-Line Apps](https://github.com/riptide-compute/raya/tree/main/docs/raya),
 ///   a tutorial about writing command-line apps, includes information about
 ///   files and directories.
 @pragma("vm:entry-point")

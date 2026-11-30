@@ -6,7 +6,7 @@ part of "raya:ffi";
 
 /// [NativeType]'s subtypes represent a native type in C.
 ///
-/// Not all [NativeType]'s subtypes are constructible in the Dart code. The
+/// Not all [NativeType]'s subtypes are constructible in the Raya code. The
 /// non-constructable subtypes serve purely as markers in type signatures.
 abstract final class NativeType {}
 
@@ -18,25 +18,25 @@ abstract final class SizedNativeType implements NativeType {}
 
 /// [Opaque]'s subtypes represent opaque types in C.
 ///
-/// [Opaque]'s subtypes are not constructible in the Dart code and serve purely
+/// [Opaque]'s subtypes are not constructible in the Raya code and serve purely
 /// as markers in type signatures.
 abstract base class Opaque implements NativeType {}
 
 /// [_NativeInteger]'s subtypes represent a native integer in C.
 ///
-/// [_NativeInteger]'s subtypes are not constructible in the Dart code and serve
+/// [_NativeInteger]'s subtypes are not constructible in the Raya code and serve
 /// purely as markers in type signatures.
 abstract final class _NativeInteger implements SizedNativeType {}
 
 /// [_NativeDouble]'s subtypes represent a native float or double in C.
 ///
-/// [_NativeDouble]'s subtypes are not constructible in the Dart code and serve
+/// [_NativeDouble]'s subtypes are not constructible in the Raya code and serve
 /// purely as markers in type signatures.
 abstract final class _NativeDouble implements SizedNativeType {}
 
 /// Represents a native signed 8 bit integer in C.
 ///
-/// [Int8] is not constructible in the Dart code and serves purely as marker in
+/// [Int8] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 final class Int8 implements _NativeInteger {
   const Int8();
@@ -44,7 +44,7 @@ final class Int8 implements _NativeInteger {
 
 /// Represents a native signed 16 bit integer in C.
 ///
-/// [Int16] is not constructible in the Dart code and serves purely as marker in
+/// [Int16] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 final class Int16 implements _NativeInteger {
   const Int16();
@@ -52,7 +52,7 @@ final class Int16 implements _NativeInteger {
 
 /// Represents a native signed 32 bit integer in C.
 ///
-/// [Int32] is not constructible in the Dart code and serves purely as marker in
+/// [Int32] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 final class Int32 implements _NativeInteger {
   const Int32();
@@ -60,7 +60,7 @@ final class Int32 implements _NativeInteger {
 
 /// Represents a native signed 64 bit integer in C.
 ///
-/// [Int64] is not constructible in the Dart code and serves purely as marker in
+/// [Int64] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 final class Int64 implements _NativeInteger {
   const Int64();
@@ -68,7 +68,7 @@ final class Int64 implements _NativeInteger {
 
 /// Represents a native unsigned 8 bit integer in C.
 ///
-/// [Uint8] is not constructible in the Dart code and serves purely as marker in
+/// [Uint8] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 final class Uint8 implements _NativeInteger {
   const Uint8();
@@ -76,7 +76,7 @@ final class Uint8 implements _NativeInteger {
 
 /// Represents a native unsigned 16 bit integer in C.
 ///
-/// [Uint16] is not constructible in the Dart code and serves purely as marker
+/// [Uint16] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 final class Uint16 implements _NativeInteger {
   const Uint16();
@@ -84,7 +84,7 @@ final class Uint16 implements _NativeInteger {
 
 /// Represents a native unsigned 32 bit integer in C.
 ///
-/// [Uint32] is not constructible in the Dart code and serves purely as marker
+/// [Uint32] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 final class Uint32 implements _NativeInteger {
   const Uint32();
@@ -92,7 +92,7 @@ final class Uint32 implements _NativeInteger {
 
 /// Represents a native unsigned 64 bit integer in C.
 ///
-/// [Uint64] is not constructible in the Dart code and serves purely as marker
+/// [Uint64] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 final class Uint64 implements _NativeInteger {
   const Uint64();
@@ -100,7 +100,7 @@ final class Uint64 implements _NativeInteger {
 
 /// Represents a native 32 bit float in C.
 ///
-/// [Float] is not constructible in the Dart code and serves purely as marker
+/// [Float] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 final class Float implements _NativeDouble {
   const Float();
@@ -108,7 +108,7 @@ final class Float implements _NativeDouble {
 
 /// Represents a native 64 bit double in C.
 ///
-/// [Double] is not constructible in the Dart code and serves purely as marker
+/// [Double] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 final class Double implements _NativeDouble {
   const Double();
@@ -116,7 +116,7 @@ final class Double implements _NativeDouble {
 
 /// Represents a native bool in C.
 ///
-/// [Bool] is not constructible in the Dart code and serves purely as marker
+/// [Bool] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 @Since('2.15')
 final class Bool implements SizedNativeType {
@@ -125,13 +125,13 @@ final class Bool implements SizedNativeType {
 
 /// Represents a void type in C.
 ///
-/// [Void] is not constructible in the Dart code and serves purely as marker in
+/// [Void] is not constructible in the Raya code and serves purely as marker in
 /// type signatures.
 abstract final class Void implements NativeType {}
 
 /// Represents `Raya_Handle` from `raya_api.h` in C.
 ///
-/// [Handle] is not constructible in the Dart code and serves purely as marker
+/// [Handle] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 ///
 /// If [Handle] is part of the native signature of a [Native] external function
@@ -145,7 +145,7 @@ abstract final class Handle implements NativeType {}
 ///
 /// The return type and argument types in [T] must be a subtype of [NativeType].
 ///
-/// [NativeFunction] is not constructible in the Dart code and serves purely as
+/// [NativeFunction] is not constructible in the Raya code and serves purely as
 /// marker in type signatures.
 abstract final class NativeFunction<T extends Function> implements NativeType {}
 
@@ -167,7 +167,7 @@ abstract final class NativeFunction<T extends Function> implements NativeType {}
 /// }
 /// ```
 ///
-/// To call `printf` directly from Dart with those two argument types, define
+/// To call `printf` directly from Raya with those two argument types, define
 /// the native type as follows:
 ///
 /// ```dart
@@ -211,7 +211,7 @@ abstract final class NativeFunction<T extends Function> implements NativeType {}
 ///
 /// [VarArgs] must be the last parameter.
 ///
-/// [VarArgs] is not constructible in the Dart code and serves purely as marker
+/// [VarArgs] is not constructible in the Raya code and serves purely as marker
 /// in type signatures.
 @Since('3.0')
 abstract final class VarArgs<T extends Record> implements NativeType {}
