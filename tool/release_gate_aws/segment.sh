@@ -70,18 +70,17 @@ guards() {  # guards <sdk>
   done
 }
 
-# The Splorbird guards emit a Mach-O dylib and sign it (iOS code push). Off macOS the same checks run on an ELF .so.
+# The Splorbird guards emit a Mach-O dylib and sign it: Splorbird is iOS code push, so they run on macOS only and
+# every other platform records them as skipped by platform.
 splorbird_guard() {  # splorbird_guard <script> <label> <dm out>
-  local g="$1" label="$2" dm="$3" script="tool/$1.sh" kind=""
+  local g="$1" label="$2" dm="$3"
   if [[ $os != macos ]]; then
-    script="tool/.$g.elf.sh"; kind=", ELF"
-    sed -e 's/app-aot-macho-dylib --macho=\([A-Za-z_]*\)\.dylib/app-aot-elf --elf=\1.so/g' -e 's/^codesign .*$/:/' \
-        -e 's/\.dylib/.so/g' "tool/$g.sh" > "$script"
+    rec SKIP "guard $label ($g)" "iOS-only (Mach-O dylib code push); runs on macOS"
+    return 0
   fi
-  if bash "$script" "$dm" > "$log_dir/guard-$label.log" 2>&1; then
-    rec PASS "guard $label ($g$kind)" "$(grep -c 'OK:' "$log_dir/guard-$label.log") OK lines"
-  else rec FAIL "guard $label ($g$kind)" "$(tail_of "$log_dir/guard-$label.log")"; fi
-  [[ $os != macos ]] && rm -f "$script"
+  if bash "tool/$g.sh" "$dm" > "$log_dir/guard-$label.log" 2>&1; then
+    rec PASS "guard $label ($g)" "$(grep -c 'OK:' "$log_dir/guard-$label.log") OK lines"
+  else rec FAIL "guard $label ($g)" "$(tail_of "$log_dir/guard-$label.log")"; fi
   return 0
 }
 
@@ -99,8 +98,13 @@ docs-build|docs-release)
 bench)
   s="${RAYA_CANDIDATE_SDK:?}"
   b="$root/benchmarks/raya_vs_c"
+  # Windows: the checkout's clang (buildtools/win-x64, from DEPS) links against the VS Build Tools' libraries.
+  if [[ $os == windows && -z "${CC:-}" ]]; then
+    wc="$root/buildtools/win-x64/clang/bin"
+    export CC="$wc/clang.exe" CXX="$wc/clang++.exe"
+  fi
   {
-    echo "host: $(uname -srm), $ncpu cores; $(clang++ --version 2>/dev/null | head -1 || c++ --version | head -1)"
+    echo "host: $(uname -srm), $ncpu cores; $("${CXX:-clang++}" --version 2>/dev/null | head -1 || c++ --version | head -1)"
     "$s/bin/raya$exe" --version; echo "load before: $(uptime)"
   } > "$log_dir/bench-machine.txt" 2>&1
   ok=1
