@@ -12,6 +12,7 @@
 # Environment:
 #   RG_PLATFORMS   default "macos-arm64 linux-x64 linux-arm64 windows-x64"
 #   RG_SEGMENTS    "all" (default) or a comma-separated subset of segments.txt (re-run what failed)
+#   RG_WINDOWS_HOSTS  Windows hosts for windows-x64 (default 1); each builds and runs every N-th segment
 #   RG_MAC_HOSTS   EC2 Mac instances (Name tags) for macos-arm64, default "raya-gate-mac-1"; they are kept running
 #   RG_PROFILE     AWS profile (default s7); RG_BUCKET, RG_REGION
 #   RG_LINUX_X64_TYPE / RG_LINUX_ARM64_TYPE / RG_WINDOWS_TYPE   instance types (c7i.16xlarge / c7g.16xlarge / c7i.16xlarge)
@@ -75,8 +76,8 @@ net() {  # net <region>: prints "<subnet> <security group>"
   echo "$subnet $sg"
 }
 
-launch() {  # launch <platform> <run>: prints "<instance id> <region>"
-  local plat="$1" run="$2" type param vol=1000 ud reg
+launch() {  # launch <platform> <run> [name]: prints "<instance id> <region> <type>"
+  local plat="$1" run="$2" name="${3:-raya-gate-$1}" type param vol=1000 ud reg
   case "$plat" in
     linux-x64) type="${RG_LINUX_X64_TYPE:-c7i.16xlarge}"; param=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id ;;
     linux-arm64) type="${RG_LINUX_ARM64_TYPE:-c7g.16xlarge}"; param=/aws/service/canonical/ubuntu/server/24.04/stable/current/arm64/hvm/ebs-gp3/ami-id ;;
@@ -94,7 +95,7 @@ launch() {  # launch <platform> <run>: prints "<instance id> <region>"
       --metadata-options HttpTokens=required,HttpEndpoint=enabled \
       --block-device-mappings "[{\"DeviceName\":\"/dev/sda1\",\"Ebs\":{\"VolumeSize\":$vol,\"VolumeType\":\"gp3\",\"Iops\":16000,\"Throughput\":1000,\"DeleteOnTermination\":true}}]" \
       --user-data "$ud" \
-      --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=raya-gate-$plat},{Key=Project,Value=raya-gate-aws},{Key=GateRun,Value=$run}]" \
+      --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$name},{Key=Project,Value=raya-gate-aws},{Key=GateRun,Value=$run}]" \
       --query 'Instances[0].InstanceId' --output text 2>"/tmp/rg-launch-$plat.err")
     if [[ "$id" == i-* ]]; then echo "$id $reg $type"; return 0; fi
     echo "$plat: $reg: $(tail -1 "/tmp/rg-launch-$plat.err")" >&2
@@ -140,20 +141,33 @@ launch_platforms() {
           dispatch_unix "$i" "$run" "$sha" "$plat" "$h"
           break   # one Mac host builds and runs every segment of a macOS platform
         done ;;
+      windows-*)
+        # RG_WINDOWS_HOSTS hosts, each building the tree itself and running every N-th segment (longest first)
+        local n="${RG_WINDOWS_HOSTS:-1}" k
+        for ((k = 1; k <= n; k++)); do
+          local h="raya-gate-$plat"; ((n > 1)) && h="raya-gate-$plat-$k"
+          local li; li=$(launch "$plat" "$run" "$h") || { echo "$h: no region could launch it" >&2; continue; }
+          ledger "${li%% *} $h launched for gate run $run (${li#* })"
+          segments_for "$plat" | awk -v k="$k" -v n="$n" '(NR - k) % n == 0' | aws s3 cp - "s3://$BUCKET/runs/$run/$plat/assign/$h" --only-show-errors
+          s3put "runs/$run/$plat/instance-$h" "$li"
+        done ;;
       *)
         local li; li=$(launch "$plat" "$run") || { echo "$plat: no region could launch it" >&2; continue; }
         ledger "${li%% *} $plat launched for gate run $run (${li#* })"
         segments_for "$plat" | aws s3 cp - "s3://$BUCKET/runs/$run/$plat/assign/raya-gate-$plat" --only-show-errors
-        s3put "runs/$run/$plat/instance" "$li" ;;
+        s3put "runs/$run/$plat/instance-raya-gate-$plat" "$li" ;;
     esac
   done
   for plat in $PLATFORMS; do
     case "$plat" in macos-*) continue ;; esac
-    local li id reg; li=$(s3get "runs/$run/$plat/instance") || continue
-    read -r id reg _ <<<"$li"
-    ( wait_ssm_online "$reg" "$id" >/dev/null
-      if [[ $plat == windows-* ]]; then dispatch_windows "$id" "$run" "$sha" "$reg"
-      else dispatch_unix "$id" "$run" "$sha" "$plat" "raya-gate-$plat" "$reg"; fi ) &
+    local key
+    for key in $(aws s3 ls "s3://$BUCKET/runs/$run/$plat/" | awk '$NF ~ /^instance-/ {print $NF}'); do
+      local li id reg h="${key#instance-}"; li=$(s3get "runs/$run/$plat/$key") || continue
+      read -r id reg _ <<<"$li"
+      ( wait_ssm_online "$reg" "$id" >/dev/null
+        if [[ $plat == windows-* ]]; then dispatch_windows "$id" "$run" "$sha" "$reg" "$h"
+        else dispatch_unix "$id" "$run" "$sha" "$plat" "$h" "$reg"; fi ) &
+    done
   done
   wait
 }
@@ -174,13 +188,13 @@ sudo -u $user -H env PATH=/usr/local/bin:/snap/bin:/usr/bin:/bin:/usr/sbin:/sbin
   ledger "$i $plat ($host): gate run $run dispatched (ssm $cid)"
 }
 
-dispatch_windows() {  # dispatch_windows <instance> <run> <sha> [region]
-  local i="$1" run="$2" sha="$3" reg="${4:-$AWS_REGION}"
+dispatch_windows() {  # dispatch_windows <instance> <run> <sha> [region] [host]
+  local i="$1" run="$2" sha="$3" reg="${4:-$AWS_REGION}" host="${5:-raya-gate-windows-x64}"
   local body="New-Item -ItemType Directory -Force C:\\rg\\scripts | Out-Null
 foreach (\$o in (Get-S3Object -BucketName $BUCKET -KeyPrefix runs/$run/scripts/ -Region $AWS_REGION)) { Read-S3Object -BucketName $BUCKET -Key \$o.Key -File (Join-Path C:\\rg\\scripts (Split-Path \$o.Key -Leaf)) -Region $AWS_REGION | Out-Null }
-powershell -ExecutionPolicy Bypass -File C:\\rg\\scripts\\host_windows.ps1 -Run $run -Sha $sha -HostName raya-gate-windows-x64 -Bucket $BUCKET -BucketRegion $AWS_REGION"
+powershell -ExecutionPolicy Bypass -File C:\\rg\\scripts\\host_windows.ps1 -Run $run -Sha $sha -HostName $host -Bucket $BUCKET -BucketRegion $AWS_REGION"
   local cid; cid=$(ssm_send "$i" AWS-RunPowerShellScript "$run" "$body" "$reg")
-  ledger "$i windows-x64: gate run $run dispatched (ssm $cid)"
+  ledger "$i windows-x64 ($host): gate run $run dispatched (ssm $cid)"
 }
 
 state() {  # state <run>: one line per platform/segment, and "ALL-DONE" when nothing is pending

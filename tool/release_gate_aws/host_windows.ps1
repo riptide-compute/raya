@@ -45,6 +45,9 @@ for ($k = 0; $k -lt 3 -and -not (Get-Command python -ErrorAction SilentlyContinu
   Start-Process "$W\dl\python.exe" -ArgumentList '/quiet InstallAllUsers=1 PrependPath=1 Include_test=0' -Wait
   RefreshPath
 }
+# python3: the tests and tool scripts call python3 (as on macOS and Linux); python.org's installer provides python.exe only
+$pyExe = (Get-Command python -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*WindowsApps*' } | Select-Object -First 1).Source
+if ($pyExe -and -not (Test-Path (Join-Path (Split-Path $pyExe) 'python3.exe'))) { Copy-Item $pyExe (Join-Path (Split-Path $pyExe) 'python3.exe') }
 # Node for the web guards (dart2js / dart2wasm output runs on node)
 if (-not (Test-Path "$W\node\node.exe")) {
   Invoke-WebRequest 'https://nodejs.org/dist/v22.21.1/node-v22.21.1-win-x64.zip' -OutFile "$W\dl\node.zip"

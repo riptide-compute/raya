@@ -58,12 +58,13 @@ def state(plan, plats):
         n_done = sum(r['status'].startswith('DONE') for r in pl['rows'])
         np_ = sum(x[0] == 'PASS' for r in pl['rows'] for x in r['results'])
         nf = sum(x[0] == 'FAIL' for r in pl['rows'] for x in r['results'])
+        ns = sum(x[0] == 'SKIP' for r in pl['rows'] for x in r['results'])
         cur = [r['seg'] for r in pl['rows'] if r['status'].startswith('RUNNING')]
-        out.append(f"{p}: build {pl['build'].split(' ')[0]}; segments {n_done}/{len(pl['rows'])} done; checks {np_} pass, {nf} fail"
+        out.append(f"{p}: build {pl['build'].split(' ')[0]}; segments {n_done}/{len(pl['rows'])} done; checks {np_} pass, {nf} fail, {ns} skipped"
                    + (f"; running: {', '.join(cur)}" if cur else ''))
         for r in pl['rows']:
             for x in r['results']:
-                if x[0] == 'FAIL': out.append(f"  FAIL [{r['seg']}] {x[1]}: {x[2][:300]}")
+                if x[0] in ('FAIL', 'SKIP'): out.append(f"  {x[0]} [{r['seg']}] {x[1]}: {x[2][:300]}")
     if plats and all(done(pl) for pl in plats.values()): out.append('ALL-DONE')
     return '\n'.join(out)
 
@@ -73,7 +74,7 @@ CSS = """
 body{background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px}
 h1{font-size:22px;margin:8px 0} h2{font-size:17px;margin:28px 0 6px} .mut{color:var(--mut)}
 table{border-collapse:collapse;width:100%;margin:6px 0 10px} td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--mut)} .PASS{color:var(--pass);font-weight:600} .FAIL{color:var(--fail);font-weight:600} .PEND{color:var(--pend)}
+th{font-weight:600;color:var(--mut)} .PASS{color:var(--pass);font-weight:600} .FAIL{color:var(--fail);font-weight:600} .PEND{color:var(--pend)} .SKIP{color:var(--mut);font-weight:600}
 code,pre{font:12px ui-monospace,Menlo,monospace} pre{white-space:pre-wrap;margin:0} .wrap{overflow-x:auto}
 """
 
@@ -84,14 +85,15 @@ def page(run, plan, plats):
          f'<h1>Raya release gate on AWS</h1><p class="mut">run {e(run)} · REF {e(plan.get("REF", ""))} = '
          f'<code>{e(plan.get("SHA", ""))}</code> · started {e(plan.get("STARTED", ""))} · generated '
          f'{datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}</p>']
-    h.append('<div class="wrap"><table><tr><th>platform</th><th>build</th><th>segments</th><th>checks passed</th><th>checks failed</th></tr>')
+    h.append('<div class="wrap"><table><tr><th>platform</th><th>build</th><th>segments</th><th>checks passed</th><th>checks failed</th><th>skipped (platform)</th></tr>')
     for p, pl in plats.items():
         np_ = sum(x[0] == 'PASS' for r in pl['rows'] for x in r['results'])
         nf = sum(x[0] == 'FAIL' for r in pl['rows'] for x in r['results'])
+        ns = sum(x[0] == 'SKIP' for r in pl['rows'] for x in r['results'])
         nd = sum(r['status'].startswith('DONE') for r in pl['rows'])
         b = pl['build'].split(' ')[0]
         h.append(f'<tr><td>{p}</td><td class="{"PASS" if b == "OK" else "FAIL" if b == "FAIL" else "PEND"}">{e(pl["build"])}</td>'
-                 f'<td>{nd}/{len(pl["rows"])}</td><td class="PASS">{np_}</td><td class="{"FAIL" if nf else "PASS"}">{nf}</td></tr>')
+                 f'<td>{nd}/{len(pl["rows"])}</td><td class="PASS">{np_}</td><td class="{"FAIL" if nf else "PASS"}">{nf}</td><td class="SKIP">{ns}</td></tr>')
     h.append('</table></div>')
     for p, pl in plats.items():
         h.append(f'<h2>{p}</h2>')
@@ -100,9 +102,9 @@ def page(run, plan, plats):
         for r in pl['rows']:
             np_ = sum(x[0] == 'PASS' for x in r['results']); nf = sum(x[0] == 'FAIL' for x in r['results'])
             t = next((w for w in r['status'].split() if w.endswith('s') and w[:-1].isdigit()), '')
-            det = '<br>'.join(f'<b>{e(x[1])}</b>: {e(x[2][:700])}' for x in r['results'] if x[0] == 'FAIL')
+            det = '<br>'.join(f'<b class="{x[0]}">{x[0]}</b> <b>{e(x[1])}</b>: {e(x[2][:700])}' for x in r['results'] if x[0] in ('FAIL', 'SKIP'))
             if not r['results']: det = f'<span class="PEND">{e(r["status"])}</span>'
-            elif not nf: det = '<span class="mut">' + e('; '.join(x[2] for x in r['results'] if x[2])[:300]) + '</span>'
+            elif not det: det = '<span class="mut">' + e('; '.join(x[2] for x in r['results'] if x[2])[:300]) + '</span>'
             h.append(f'<tr><td>{e(r["seg"])}</td><td class="PASS">{np_}</td><td class="{"FAIL" if nf else "mut"}">{nf}</td>'
                      f'<td class="mut">{e(t)}</td><td>{det}</td></tr>')
         h.append('</table></div>')
