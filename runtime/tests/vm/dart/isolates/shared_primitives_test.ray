@@ -69,8 +69,8 @@ void main(List<String> args) async {
       ])).join('\n');
       print('stderr: $stderr');
       Expect.contains(
-        'Encountered raya:concurrent when functionality is disabled. '
-        'Pass --experimental-shared-data',
+        'imports raya:concurrent, which needs the VM flag '
+        '--experimental-shared-data',
         stderr,
       );
     } else {

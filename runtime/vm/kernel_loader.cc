@@ -19,6 +19,7 @@
 #include "vm/kernel_binary.h"
 #include "vm/longjump.h"
 #include "vm/object_store.h"
+#include "vm/os.h"
 #include "vm/parser.h"
 #include "vm/reusable_handles.h"
 #include "vm/service_isolate.h"
@@ -1076,6 +1077,20 @@ void KernelLoader::FinishTopLevelClassLoading(
   toplevel_class.set_is_loaded(true);
 }
 
+// Raya: raya:concurrent and @pragma('vm:shared') need the VM flag
+// --experimental-shared-data. Without it the VM stops with an error that names
+// the flag and the exit code of a compile-time error (254), instead of FATAL's
+// crash dump. It prints and exits rather than reporting a Dart error because
+// the check also runs where an error can't be returned (a class loaded lazily,
+// gen_snapshot).
+static DART_NORETURN void ExitSharedDataDisabled(const char* what) {
+  OS::PrintErr(
+      "error: %s, which needs the VM flag --experimental-shared-data. Run: "
+      "raya --experimental-shared-data run <file>\n",
+      what);
+  OS::Exit(254);
+}
+
 void KernelLoader::LoadLibraryImportsAndExports(Library* library,
                                                 const Class& toplevel_class) {
   Array& show_names = Array::Handle(Z);
@@ -1160,9 +1175,9 @@ void KernelLoader::LoadLibraryImportsAndExports(Library* library,
     }
     if (target_library.url() == Symbols::DartConcurrent().ptr() &&
         !FLAG_experimental_shared_data) {
-      FATAL(
-          "Encountered raya:concurrent when functionality is disabled. "
-          "Pass --experimental-shared-data");
+      ExitSharedDataDisabled(
+          OS::SCreate(Z, "%s imports raya:concurrent",
+                      String::Handle(Z, library->url()).ToCString()));
     }
     String& prefix = H.DartSymbolPlain(dependency_helper.name_index_);
     ns = Namespace::New(target_library, show_names, hide_names, *library);
@@ -1755,9 +1770,9 @@ void KernelLoader::ReadVMAnnotations(const Library& library,
         if (constant_reader.IsStringConstant(name_index, "vm:shared")) {
           if (!FLAG_experimental_shared_data) {
             if (!library.IsAnyCoreLibrary()) {
-              FATAL(
-                  "Encountered vm:shared when functionality is disabled. "
-                  "Pass --experimental-shared-data");
+              ExitSharedDataDisabled(
+                  OS::SCreate(Z, "@pragma('vm:shared') in %s",
+                              String::Handle(Z, library.url()).ToCString()));
             }
           }
           *pragma_bits = SharedPragma::update(true, *pragma_bits);
