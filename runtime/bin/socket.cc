@@ -1526,9 +1526,8 @@ Socket* Socket::GetSocketIdNativeField(Dart_Handle socket_obj) {
 void FUNCTION_NAME(SocketControlMessage_fromHandles)(
     Dart_NativeArguments args) {
 #if defined(DART_HOST_OS_WINDOWS) || defined(DART_HOST_OS_FUCHSIA)
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "This is not supported on this operating system"));
 #else
   Dart_Handle handles_dart = Dart_GetNativeArgument(args, 0);
   if (Dart_IsNull(handles_dart)) {
@@ -1570,9 +1569,8 @@ void FUNCTION_NAME(SocketControlMessage_fromHandles)(
 void FUNCTION_NAME(SocketControlMessageImpl_extractHandles)(
     Dart_NativeArguments args) {
 #if defined(DART_HOST_OS_WINDOWS) || defined(DART_HOST_OS_FUCHSIA)
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "This is not supported on this operating system"));
 #else
   Dart_Handle handle_type = ThrowIfError(
       DartUtils::GetDartType(DartUtils::kIOLibURL, "ResourceHandle"));
@@ -1626,9 +1624,8 @@ void FUNCTION_NAME(SocketControlMessageImpl_extractHandles)(
 
 void FUNCTION_NAME(ResourceHandleImpl_toFile)(Dart_NativeArguments args) {
 #if defined(DART_HOST_OS_WINDOWS) || defined(DART_HOST_OS_FUCHSIA)
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "This is not supported on this operating system"));
 #else
   Dart_Handle handle_object = ThrowIfError(Dart_GetNativeArgument(args, 0));
   Dart_Handle handle_field = ThrowIfError(
@@ -1663,17 +1660,17 @@ void FUNCTION_NAME(ResourceHandleImpl_toFile)(Dart_NativeArguments args) {
 #endif  // defined(DART_HOST_OS_WINDOWS) || defined(DART_HOST_OS_FUCHSIA)
 }
 
+// Raya: the unsupported conversions throw their UnsupportedError (they used to
+// return it, so the caller got a TypeError instead).
 void FUNCTION_NAME(ResourceHandleImpl_toSocket)(Dart_NativeArguments args) {
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "ResourceHandle.toSocket is not supported; use toRawSocket"));
 }
 
 void FUNCTION_NAME(ResourceHandleImpl_toRawSocket)(Dart_NativeArguments args) {
 #if defined(DART_HOST_OS_WINDOWS) || defined(DART_HOST_OS_FUCHSIA)
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "This is not supported on this operating system"));
 #else
   Dart_Handle handle_object = ThrowIfError(Dart_GetNativeArgument(args, 0));
   Dart_Handle handle_field = ThrowIfError(
@@ -1683,8 +1680,7 @@ void FUNCTION_NAME(ResourceHandleImpl_toRawSocket)(Dart_NativeArguments args) {
   RawAddr raw;
   if (!SocketBase::GetSocketName(fd, &raw)) {
     OSError os_error(-1, "Failed to get socket address", OSError::kUnknown);
-    Dart_SetReturnValue(args, DartUtils::NewDartOSError(&os_error));
-    return;
+    Dart_ThrowException(DartUtils::NewDartOSError(&os_error));
   }
 
   const SocketAddress socket_address(raw);
@@ -1707,9 +1703,8 @@ void FUNCTION_NAME(ResourceHandleImpl_toRawSocket)(Dart_NativeArguments args) {
 
 void FUNCTION_NAME(ResourceHandleImpl_toRawDatagramSocket)(
     Dart_NativeArguments args) {
-  Dart_SetReturnValue(args,
-                      DartUtils::NewDartUnsupportedError(
-                          "This is not supported on this operating system"));
+  Dart_ThrowException(DartUtils::NewDartUnsupportedError(
+      "ResourceHandle.toRawDatagramSocket is not supported"));
 }
 
 }  // namespace bin

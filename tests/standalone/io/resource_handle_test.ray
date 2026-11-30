@@ -30,6 +30,31 @@ Future testToCallsAfterFromFile(String tempDirPath) async {
   throws(handle.toWritePipe, (e) => e is StateError);
 }
 
+// toSocket and toRawDatagramSocket aren't supported: they throw an
+// UnsupportedError (they used to return it, so the caller got a TypeError).
+Future testUnsupportedConversionsThrow(String tempDirPath) async {
+  final file = File('$tempDirPath/sock2');
+  await file.create();
+
+  final socketHandle = ResourceHandle.fromFile(await file.open());
+  await throws(socketHandle.toSocket, (e) => e is UnsupportedError);
+
+  final datagramHandle = ResourceHandle.fromFile(await file.open());
+  await throws(
+    datagramHandle.toRawDatagramSocket,
+    (e) => e is UnsupportedError,
+  );
+}
+
+// toRawSocket on a handle that isn't a socket throws an OSError (it used to
+// return it, so the caller got a TypeError).
+Future testToRawSocketOnFileThrows(String tempDirPath) async {
+  final file = File('$tempDirPath/sock3');
+  await file.create();
+  final handle = ResourceHandle.fromFile(await file.open());
+  await throws(handle.toRawSocket, (e) => e is OSError);
+}
+
 void main(List<String> args) async {
   if (!Platform.isMacOS && !Platform.isLinux && !Platform.isAndroid) {
     return;
@@ -37,5 +62,7 @@ void main(List<String> args) async {
 
   await withTempDir('resource_handle_test', (Directory dir) async {
     await testToCallsAfterFromFile('${dir.path}');
+    await testUnsupportedConversionsThrow('${dir.path}');
+    await testToRawSocketOnFileThrows('${dir.path}');
   });
 }
