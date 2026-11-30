@@ -91,6 +91,8 @@ foreach ($n in 'dart-sdk', 'raya-sdk') {
   Remove-Item -Recurse -Force "$sdkRoot\tools\sdks\$n" -ErrorAction SilentlyContinue
   Copy-Item -Recurse (SdkIn "$W\boot") "$sdkRoot\tools\sdks\$n"
 }
+# a release SDK (raya-sdk layout) as the bootstrap also gets the build's names (bin\dart.exe, ...)
+& python "$sdkRoot\tool\raya_package_sdk.py" --restore-build-names "$sdkRoot\tools\sdks\dart-sdk"
 Log "checkout: $(git -C $sdkRoot log --oneline -1); bootstrap $bz"
 
 # 3. native build

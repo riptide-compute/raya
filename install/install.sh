@@ -26,7 +26,10 @@ want=$(grep " $asset\$" "$tmp/SHA256SUMS" | cut -d' ' -f1)
 got=$( (command -v sha256sum >/dev/null && sha256sum "$tmp/$asset" || shasum -a 256 "$tmp/$asset") | cut -d' ' -f1)
 [ -n "$want" ] && [ "$want" = "$got" ] || { echo "raya: checksum mismatch for $asset" >&2; exit 1; }
 rm -rf "$dest.new" && mkdir -p "$dest.new" && (cd "$dest.new" && unzip -q "$tmp/$asset")
-rm -rf "$dest" && mv "$dest.new/dart-sdk" "$dest" && rm -rf "$dest.new"
+# the SDK folder in the zip: raya-sdk (0.4.0 on); older releases used another name
+sdkdir=$(cd "$dest.new" && ls -d */ | head -n1); sdkdir=${sdkdir%/}
+[ -n "$sdkdir" ] && [ -x "$dest.new/$sdkdir/bin/raya" ] || { echo "raya: unexpected layout in $asset" >&2; exit 1; }
+rm -rf "$dest" && mv "$dest.new/$sdkdir" "$dest" && rm -rf "$dest.new"
 "$dest/bin/raya" --version
 case ":$PATH:" in *":$dest/bin:"*) ;; *)
   for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do

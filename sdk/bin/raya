@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Raya: Riptide's fork of the Dart SDK. `raya` is an alias for `dart`:
-# the same CLI, the same dart: libraries, the same arguments.
+# The raya CLI in a build tree: runs the native CLI binary next to this file.
+# (A release SDK has the native bin/raya itself; see tool/raya_package_sdk.py.)
 
 function follow_links() {
   file="$1"

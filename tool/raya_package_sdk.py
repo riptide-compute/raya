@@ -4,6 +4,7 @@
 """Stages a built SDK as a Raya release SDK: the folder users get in raya-<version>-<os>-<arch>.zip.
 
     tool/raya_package_sdk.py <built sdk dir> <stage dir> [--runtime-lib <libraya_runtime>]
+    tool/raya_package_sdk.py --restore-build-names <sdk>    (a release SDK as the build's bootstrap)
 
 The build (GN) keeps its upstream output names, out/<cfg>/dart-sdk with bin/dart, dartvm and dartaotruntime, because
 embedders (Evelyn's engine) build Raya from source and expect them. This step gives the release its own names:
@@ -47,7 +48,50 @@ def raya_release_name(name):
     return name
 
 
+def restore_build_names(sdk):
+    """Gives a release SDK used as the build's bootstrap (tools/sdks/dart-sdk) the build's names too.
+
+    GN's prebuilt actions (build/dart/dart_action.gni) run tools/sdks/dart-sdk/bin/dart and dartaotruntime with the
+    upstream snapshot names; this adds those names next to the release ones (symlinks, or copies on Windows)."""
+    b = os.path.join(sdk, 'bin')
+    win = os.path.exists(os.path.join(b, 'raya.exe'))
+    exe = '.exe' if win else ''
+
+    def link(new, old):
+        n, o = os.path.join(b, new), os.path.join(b, old)
+        if os.path.lexists(n) and not os.path.lexists(o):
+            if win:
+                shutil.copy2(n, o)
+            else:
+                os.symlink(os.path.basename(n), o)
+
+    link('raya' + exe, 'dart' + exe)
+    for old in ('dartvm', 'dartaotruntime'):
+        link(raya_release_name(old) + exe, old + exe)
+    snaps = os.path.join(b, 'snapshots')
+    if os.path.isdir(snaps):
+        # every upstream name whose release name is present
+        names = set(os.listdir(snaps))
+        for up in _UPSTREAM_SNAPSHOTS:
+            r = raya_release_name(up)
+            if r in names and up not in names:
+                link(os.path.join('snapshots', r), os.path.join('snapshots', up))
+
+
+# Upstream snapshot names in bin/snapshots (sdk/BUILD.gn), for restore_build_names.
+_UPSTREAM_SNAPSHOTS = [
+    'analysis_server.dart.snapshot', 'analysis_server_aot.dart.snapshot', 'dart2bytecode.dart.snapshot',
+    'dart2bytecode.snapshot', 'dart2js_aot.dart.snapshot', 'dart2wasm_product.snapshot',
+    'dart_tooling_daemon_aot.dart.snapshot', 'dartdev_aot.dart.snapshot', 'dartdevc.dart.snapshot',
+    'dartdevc_aot.dart.snapshot', 'dds_aot.dart.snapshot', 'frontend_server_aot.dart.snapshot',
+    'gen_kernel_aot.dart.snapshot', 'kernel-service.dart.snapshot', 'kernel_worker_aot.dart.snapshot',
+]
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == '--restore-build-names':
+        restore_build_names(os.path.abspath(sys.argv[2]))
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument('sdk')
     ap.add_argument('stage')
