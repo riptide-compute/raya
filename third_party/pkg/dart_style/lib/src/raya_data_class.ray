@@ -1,0 +1,118 @@
+// Copyright (c) 2026, Riptide. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Raya (SP-004): formatting `data class` declarations.
+//
+// The parser desugars a data class at the token level before it parses the
+// declaration: it removes `data` and adds `==`, `hashCode`, `toString` and
+// `copyWith` as synthesized tokens. The formatter can't format that, so it
+// formats the class with `data` replaced by `base`, the same number of
+// characters: `base class Point(final int x, final int y);` is an ordinary
+// class with a primary constructor, which the formatter knows. Offsets,
+// selections and line widths don't change. Then it puts `data` back.
+//
+// This only happens with `--enable-experiment=raya-data-classes`: without the
+// experiment a data class is a syntax error, as it is for the compilers.
+
+import 'package:analyzer/dart/analysis/features.ray';
+import 'package:analyzer/dart/analysis/utilities.ray';
+import 'package:analyzer/dart/ast/token.ray';
+
+/// The experiment that enables `data class`.
+const rayaDataClassesExperiment = 'raya-data-classes';
+
+/// [text] with every `data class` written as `base class`, and which `base`
+/// tokens of the result were `data`.
+final class RayaDataClassMask {
+  /// The source with each `data` of a `data class` replaced by `base`.
+  final String text;
+
+  /// The positions, among all the `base` tokens of [text] in order, of the
+  /// ones that replaced `data`.
+  final Set<int> _maskedOrdinals;
+
+  RayaDataClassMask._(this.text, this._maskedOrdinals);
+
+  /// Masks the data classes of [text], or returns `null` when it has none.
+  ///
+  /// [featureSet] is the formatter's feature set without the data class
+  /// experiment, so `data` stays in the token stream.
+  static RayaDataClassMask? of(String text, FeatureSet featureSet) {
+    if (!text.contains('data')) return null;
+    var offsets = <int>[];
+    for (var token in _tokens(text, featureSet)) {
+      if (token.lexeme != 'data' || !token.isIdentifier) continue;
+      if (_nextReal(token)?.keyword == Keyword.CLASS) offsets.add(token.offset);
+    }
+    if (offsets.isEmpty) return null;
+
+    var buffer = StringBuffer();
+    var start = 0;
+    for (var offset in offsets) {
+      buffer
+        ..write(text.substring(start, offset))
+        ..write('base');
+      start = offset + 4;
+    }
+    buffer.write(text.substring(start));
+    var masked = buffer.toString();
+
+    var maskedOrdinals = <int>{};
+    var ordinal = 0;
+    var next = 0;
+    for (var token in _tokens(masked, featureSet)) {
+      if (token.lexeme != 'base') continue;
+      while (next < offsets.length && offsets[next] < token.offset) {
+        next++;
+      }
+      if (next < offsets.length && offsets[next] == token.offset) {
+        maskedOrdinals.add(ordinal);
+      }
+      ordinal++;
+    }
+    return RayaDataClassMask._(masked, maskedOrdinals);
+  }
+
+  /// Puts `data` back into [formatted], the formatted [text].
+  ///
+  /// The formatter keeps the tokens in order, so the `base` tokens of
+  /// [formatted] are those of [text], in the same order.
+  String unmask(String formatted, FeatureSet featureSet) {
+    var chars = formatted.split('');
+    var ordinal = 0;
+    for (var token in _tokens(formatted, featureSet)) {
+      if (token.lexeme != 'base') continue;
+      if (_maskedOrdinals.contains(ordinal)) {
+        chars.replaceRange(token.offset, token.offset + 4, 'data'.split(''));
+      }
+      ordinal++;
+    }
+    return chars.join();
+  }
+
+  /// The non-synthetic tokens of [text], in order.
+  static Iterable<Token> _tokens(String text, FeatureSet featureSet) sync* {
+    var unit = parseString(
+      content: text,
+      featureSet: featureSet,
+      throwIfDiagnostics: false,
+    ).unit;
+    for (
+      Token? token = unit.beginToken;
+      token != null && !token.isEof;
+      token = token.next
+    ) {
+      if (!token.isSynthetic) yield token;
+    }
+  }
+
+  /// The first non-synthetic token after [token] (recovery may insert
+  /// synthetic tokens after `data`).
+  static Token? _nextReal(Token token) {
+    var next = token.next;
+    while (next != null && next.isSynthetic && !next.isEof) {
+      next = next.next;
+    }
+    return next;
+  }
+}

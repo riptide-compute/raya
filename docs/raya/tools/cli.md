@@ -496,9 +496,9 @@ raya format .
 Formatted 3 files (0 changed) in 0.01 seconds.
 ```
 
-**Pitfall:** the formatter does not understand `data class` yet and stops with a parse error on files that
-use it ("Formatted no files"). Leave those files out of `raya format` and `--set-exit-if-changed` checks
-for now.
+**Pitfall:** files with a `data class` need the experiment flag, as for the compilers:
+`raya format --enable-experiment=raya-data-classes .`. Without it the formatter stops with a parse error at
+`data` ("Formatted no files").
 
 ---
 

@@ -202,6 +202,46 @@ var variable =
     });
   });
 
+  group('Raya data classes', () {
+    var source = 'data class Point(final int x, final int y);\n\n'
+        '// data class in a comment\n'
+        'data class const Box<T>(final T value, {final String? label});\n';
+
+    test('are a parse error without the experiment', () {
+      var formatter = makeFormatter();
+      expect(
+        () => formatter.format(source),
+        throwsA(isA<FormatterException>()),
+      );
+    });
+
+    test('format with the experiment', () {
+      var formatter = DartFormatter(
+        languageVersion: DartFormatter.latestLanguageVersion,
+        experimentFlags: ['raya-data-classes'],
+      );
+      expect(formatter.format(source), source);
+      expect(
+        formatter.format('data   class   P  (  final  int  x  )  ;'),
+        'data class P(final int x);\n',
+      );
+    }, skip: !isTall);
+
+    test('keep the selection', () {
+      var formatter = DartFormatter(
+        languageVersion: DartFormatter.latestLanguageVersion,
+        experimentFlags: ['raya-data-classes'],
+      );
+      var input = 'data  class  P(final int x);';
+      var output = formatter.formatSource(
+        SourceCode(input, selectionStart: input.indexOf('P'), selectionLength: 1),
+      );
+      expect(output.text, 'data class P(final int x);\n');
+      expect(output.selectionStart, output.text.indexOf('P'));
+      expect(output.selectionLength, 1);
+    }, skip: !isTall);
+  });
+
   test('FormatterException.message() does not throw', () {
     // This is a regression test for #358 where an error whose position is
     // past the end of the source caused FormatterException to throw.

@@ -344,6 +344,7 @@ and pass the flag to the commands that compile:
 raya run --enable-experiment=raya-data-classes bin/main.ray
 raya test --enable-experiment=raya-data-classes
 raya compile exe --enable-experiment=raya-data-classes bin/main.ray -o main
+raya format --enable-experiment=raya-data-classes .
 ```
 
 A package that enables the experiment in its own `analysis_options.yaml` is analyzed with it when another
@@ -354,8 +355,6 @@ package depends on it, so you can publish data classes in a library.
 - **`copyWith` arguments are checked at run time, not by the analyzer.** `Point(1, 2).copyWith(x: 'one')`
   analyzes clean and throws a `TypeError` when it runs:
   `type 'String' is not a subtype of type 'int' in type cast`.
-- **The formatter doesn't know data classes yet.** `raya format` refuses a file that contains one (with or
-  without the experiment flag). Formatter support is phase 2 of the patch.
 - **JSON is not generated for generic data classes** (`data class Box<T>(...)`). Write `toJson` and
   `fromJson` yourself for those.
 
