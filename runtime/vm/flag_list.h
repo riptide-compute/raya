@@ -139,7 +139,7 @@ constexpr bool FLAG_support_il_printer = false;
     "compaction (0 means perform all work on the main thread, -1 means "       \
     "select an amount based on the number of active isolates).")               \
   P(mark_when_idle, bool, false,                                               \
-    "The Dart thread will assist in concurrent marking during idle time and "  \
+    "The mutator thread will assist in concurrent marking during idle time and "  \
     "is counted as one marker task")                                           \
   P(marker_tasks, int, 2,                                                      \
     "The number of tasks to spawn during old gen GC marking (0 means "         \

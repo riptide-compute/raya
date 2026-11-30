@@ -19,7 +19,7 @@ $ pub outdated random_argument
 [STDERR] -C, --directory=<dir>              Run this in the directory <dir>.
 [STDERR] 
 [STDERR] Run "pub help" to see global options.
-[STDERR] See https://dart.dev/tools/pub/cmd/pub-outdated for detailed documentation.
+[STDERR] See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for detailed documentation.
 [EXIT CODE] 64
 
 -------------------------------- END OF OUTPUT ---------------------------------
@@ -43,6 +43,6 @@ $ pub outdated --bad_flag
 [STDERR] -C, --directory=<dir>              Run this in the directory <dir>.
 [STDERR] 
 [STDERR] Run "pub help" to see global options.
-[STDERR] See https://dart.dev/tools/pub/cmd/pub-outdated for detailed documentation.
+[STDERR] See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for detailed documentation.
 [EXIT CODE] 64
 

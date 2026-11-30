@@ -14,5 +14,5 @@ Available subcommands:
   repair   Reinstall cached packages.
 
 Run "pub help" to see global options.
-See https://dart.dev/tools/pub/cmd/pub-cache for detailed documentation.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for detailed documentation.
 
