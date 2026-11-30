@@ -1,12 +1,12 @@
-# Native Null Assertions in Dart Dev Compiler and Dart2JS
+# Native Null Assertions in Dart Dev Compiler and raya2js
 
 ## Overview
 
 In the Dart web platform libraries, e.g. `raya:html`, there are APIs that depend
 on JS interoperability. With null-safety, the types returned from these interop
-procedures are not null-checked by default. In both DDC and dart2js, there
+procedures are not null-checked by default. In both DDC and raya2js, there
 exists a flag to turn on checks, or native null assertions, for these instances.
-In DDC, it's called `nativeNonNullAsserts` and in dart2js, it's called
+In DDC, it's called `nativeNonNullAsserts` and in raya2js, it's called
 `--native-null-assertions`.
 
 Specifically, the flag focused on two cases. The first case is checks around
@@ -37,9 +37,9 @@ Native null assertions will be turned on by default across different build
 systems. If it is enabled, here's how you can disable it in the following build
 systems:
 
-### dart2js
+### raya2js
 
-Pass the `--no-native-null-assertions` flag to dart2js. Note that in dart2js,
+Pass the `--no-native-null-assertions` flag to raya2js. Note that in raya2js,
 we turn off native null assertions when `-O3` or higher is specified.
 
 ### DDC

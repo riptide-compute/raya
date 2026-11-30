@@ -352,8 +352,8 @@ void initNativeDispatchContinue() {
 ///   or `null` if not available or prepatching is undesirable.
 /// * discriminator(tag) returns a function TBD.
 ///
-/// The web site can adapt a dart2js application by loading code ahead of the
-/// dart2js application that defines hook transformers to be after the built in
+/// The web site can adapt a raya2js application by loading code ahead of the
+/// raya2js application that defines hook transformers to be after the built in
 /// ones.  Code defining a transformer HT should use the following pattern to
 /// ensure multiple transformers can be composed:
 ///

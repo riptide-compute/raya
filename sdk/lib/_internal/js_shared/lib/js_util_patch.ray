@@ -567,7 +567,7 @@ Future<T> promiseToFuture<T>(Object jsPromise) {
   final success = convertDartClosureToJS((r) {
     if (restartGenerationBefore != null) {
       // These nested if statements are intended for simple optimization by
-      // dart2js.
+      // raya2js.
       if (!isCurrentHotRestartGeneration(restartGenerationBefore)) return;
     }
     return completer.complete(r);
@@ -575,7 +575,7 @@ Future<T> promiseToFuture<T>(Object jsPromise) {
   final error = convertDartClosureToJS((e) {
     if (restartGenerationBefore != null) {
       // These nested if statements are intended for simple optimization by
-      // dart2js.
+      // raya2js.
       if (!isCurrentHotRestartGeneration(restartGenerationBefore)) return;
     }
     // Note that `completeError` expects a non-nullable error regardless of

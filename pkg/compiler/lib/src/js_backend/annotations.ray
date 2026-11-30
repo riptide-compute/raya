@@ -200,14 +200,14 @@ EnumSet<PragmaAnnotation> processPragmaAnnotations(
         reporter.reportErrorMessage(
           computeSourceSpanFromTreeNode(node),
           MessageKind.generic,
-          {'text': "Unrecognized dart2js pragma @pragma('$name')"},
+          {'text': "Unrecognized raya2js pragma @pragma('$name')"},
         );
       }
     } else {
       reporter.reportErrorMessage(
         computeSourceSpanFromTreeNode(node),
         MessageKind.generic,
-        {'text': "Unknown dart2js pragma @pragma('$name')"},
+        {'text': "Unknown raya2js pragma @pragma('$name')"},
       );
     }
   }

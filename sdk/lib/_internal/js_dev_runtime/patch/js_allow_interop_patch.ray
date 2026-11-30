@@ -182,7 +182,7 @@ JavaScriptFunction _functionToJSN(Function f, int maxLength) {
 }
 
 // TODO(srujzs): We could add specific arity stubs for this like we do with
-// `Function.toJS`, but unlike dart2js, unused ones aren't tree-shaken away.
+// `Function.toJS`, but unlike raya2js, unused ones aren't tree-shaken away.
 // Considering this isn't a very commonly used API, that seems wasteful.
 JavaScriptFunction _functionToJSCaptureThisN(Function f, int maxLength) {
   if (!ray.isDartFunction(f)) {

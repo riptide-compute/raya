@@ -637,7 +637,7 @@ Future<api.CompilationResult> compile(
 
   if (invoker == null) {
     final message =
-        "The Raya to JS compiler's entrypoint script is deprecated, "
+        "The raya2js entrypoint script is deprecated, "
         "please use 'raya compile js' instead.";
     // Aside from asking for `-h`, dart2js fails when it is invoked from its
     // snapshot directly and not using the supported workflows.  However, we
@@ -653,7 +653,7 @@ Future<api.CompilationResult> compile(
   }
 
   if (arguments.isEmpty && entryUri == null && inputDillUri == null) {
-    _helpAndFail('No Dart file specified.');
+    _helpAndFail('No Raya file specified.');
   }
 
   if (arguments.length > 1) {
@@ -706,6 +706,20 @@ Future<api.CompilationResult> compile(
         ..environment = environment
         ..kernelInitializedCompilerState = kernelInitializedCompilerState
         ..optimizationLevel = optimizationLevel;
+  // Raya: a released SDK names its platform files raya2js_platform.dill and
+  // raya2js_server_platform.dill (tool/raya_package_sdk.py); a build tree and
+  // an embedder's platform folder keep dart2js_*.
+  final platformDir = compilerOptions.platformBinaries;
+  compilerOptions.rayaPlatformNames =
+      platformDir != null &&
+      platformDir.isScheme('file') &&
+      File.fromUri(
+        platformDir.resolve(
+          compilerOptions.compileForServer
+              ? 'raya2js_server_platform.dill'
+              : 'raya2js_platform.dill',
+        ),
+      ).existsSync();
 
   final errorMessage = compilerOptions.validateStage();
   if (errorMessage != null) {
@@ -793,13 +807,13 @@ Future<api.CompilationResult> compile(
         );
         inputName = 'input bytes ($sourceCharCount characters source)';
         inputSize = inputProvider.bytesRead;
-        summary = 'Dart file $input ';
+        summary = 'Raya file $input ';
         break;
       case CompilerStage.closedWorld:
       case CompilerStage.deferredLoadIds:
         inputName = 'input bytes';
         inputSize = inputProvider.bytesRead;
-        summary = 'Dart file $input ';
+        summary = 'Raya file $input ';
         break;
       case CompilerStage.globalInference:
         inputName = 'bytes data';
@@ -1051,7 +1065,7 @@ void help() {
   // used to print an error message.
   print(
     '''
-Compile Raya to JavaScript (Raya to JS).
+Compile Raya to JavaScript (raya2js).
 
 Usage: raya compile js [arguments] <raya entry point>
   -h, --help      Print this usage information.
@@ -1071,7 +1085,7 @@ Usage: raya compile js [arguments] <raya entry point>
 void verboseHelp() {
   print(
     r'''
-Compile Raya to JavaScript (Raya to JS).
+Compile Raya to JavaScript (raya2js).
 
 Usage: raya compile js [arguments] <raya entry point>
   -h, /h, /?, --help
@@ -1264,7 +1278,7 @@ be removed in a future version:
 void helpAndExit(bool wantHelp, bool wantVersion, bool verbose) {
   if (wantVersion) {
     var version = (buildID == null) ? '<non-SDK build>' : buildID;
-    print('Raya to JS compiler version: $version');
+    print('raya2js version: $version');
   }
   if (wantHelp) {
     if (verbose) {

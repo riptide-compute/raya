@@ -73,7 +73,9 @@ declare_args() {
 # ......dart_tools_api.h
 # ....lib/
 # ......libraries.json
-# ......_internal/
+# ......_internal/  (a Raya release names the web platforms raya2js_*.dill and
+#                    raya2wasm_*.dill, and web/dart_stack_trace_mapper.js
+#                    raya_stack_trace_mapper.js: tool/raya_package_sdk.py)
 # ........dart2js_platform.dill
 # ........dart2js_server_platform.dill
 # ........dart2wasm_outline.dill (if not on ia32)

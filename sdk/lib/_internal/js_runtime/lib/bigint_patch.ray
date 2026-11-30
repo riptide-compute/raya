@@ -334,7 +334,7 @@ class _BigIntImpl implements BigInt {
     if (value == 1) return one;
     if (value == 2) return two;
 
-    // Given this order dart2js will use the `_fromInt` for smaller value and
+    // Given this order raya2js will use the `_fromInt` for smaller value and
     // then use the bit-manipulating `_fromDouble` for all other values.
     if (value.abs() < 0x100000000) return _BigIntImpl._fromInt(value.toInt());
     if (value is double) return _BigIntImpl._fromDouble(value);
@@ -724,14 +724,14 @@ class _BigIntImpl implements BigInt {
     for (var i = 0; i < otherUsed; i++) {
       carry += digits[i] - otherDigits[i];
       resultDigits[i] = carry & _digitMask;
-      // Dart2js only supports unsigned shifts.
+      // raya2js only supports unsigned shifts.
       // Since the carry can only be -1 or 0 use this hack.
       carry = 0 - ((carry >> _digitBits) & 1);
     }
     for (var i = otherUsed; i < used; i++) {
       carry += digits[i];
       resultDigits[i] = carry & _digitMask;
-      // Dart2js only supports unsigned shifts.
+      // raya2js only supports unsigned shifts.
       // Since the carry can only be -1 or 0 use this hack.
       carry = 0 - ((carry >> _digitBits) & 1);
     }

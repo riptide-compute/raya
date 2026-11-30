@@ -149,18 +149,18 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
   void test_fromFile_library_firstExact() {
     FolderBasedDartSdk sdk = _createDartSdk();
     Folder dirHtml = sdk.libraryDirectory.getFolder("html");
-    Folder dirDartium = dirHtml.getFolder("dart2js");
-    File file = dirDartium.getFile("html_dart2js.ray");
+    Folder dirJs = dirHtml.getFolder("raya2js");
+    File file = dirJs.getFile("html_raya2js.ray");
     var source = sdk.fromFileUri(file.toUri())!;
     expect(source, isNotNull);
     expect(source.uri.toString(), "raya:html");
   }
 
-  void test_fromFile_library_html_common_dart2js() {
+  void test_fromFile_library_html_common_raya2js() {
     FolderBasedDartSdk sdk = _createDartSdk();
     Folder dirHtml = sdk.libraryDirectory.getFolder("html");
     Folder dirCommon = dirHtml.getFolder("html_common");
-    File file = dirCommon.getFile("html_common_dart2js.ray");
+    File file = dirCommon.getFile("html_common_raya2js.ray");
     var source = sdk.fromFileUri(file.toUri())!;
     expect(source, isNotNull);
     expect(source.uri.toString(), "raya:html_common");
@@ -235,9 +235,9 @@ class FolderBasedDartSdkTest with ResourceProviderMixin {
       'lib',
       'html',
       'html_common',
-      'html_common_dart2js.ray',
+      'html_common_raya2js.ray',
     ]);
-    _createFile(sdkDirectory, ['lib', 'html', 'dart2js', 'html_dart2js.ray']);
+    _createFile(sdkDirectory, ['lib', 'html', 'raya2js', 'html_raya2js.ray']);
     return FolderBasedDartSdk(resourceProvider, sdkDirectory);
   }
 
@@ -270,7 +270,7 @@ final Map<String, LibraryInfo> LIBRARIES = const <String, LibraryInfo> {
       dart2jsPatchPath: "_internal/js_runtime/lib/core_patch.ray"),
 
   "html": const LibraryInfo(
-      "html/dart2js/html_dart2js.ray",
+      "html/raya2js/html_raya2js.ray",
       categories: "Client",
       maturity: Maturity.WEB_STABLE),
 
@@ -278,7 +278,7 @@ final Map<String, LibraryInfo> LIBRARIES = const <String, LibraryInfo> {
       "html/html_common/html_common.ray",
       categories: "Client",
       maturity: Maturity.WEB_STABLE,
-      dart2jsPath: "html/html_common/html_common_dart2js.ray",
+      dart2jsPath: "html/html_common/html_common_raya2js.ray",
       documented: false,
       implementation: true),
 };

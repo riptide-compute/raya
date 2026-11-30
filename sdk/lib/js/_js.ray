@@ -16,6 +16,6 @@ library ray._js;
 external bool isBrowserObject(dynamic o);
 
 /// Convert a browser object to it's Raya counterpart. None of these types are
-/// wrapped, but this function is needed to inform dart2js about the possible
+/// wrapped, but this function is needed to inform raya2js about the possible
 /// types that are used and that therefore cannot be tree-shaken.
 external Object convertFromBrowserObject(dynamic o);

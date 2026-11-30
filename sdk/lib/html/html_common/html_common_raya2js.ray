@@ -23,7 +23,7 @@ export 'raya:_metadata';
 
 part 'css_class_set.ray';
 part 'conversions.ray';
-part 'conversions_dart2js.ray';
+part 'conversions_raya2js.ray';
 part 'device.ray';
 part 'filtered_element_list.ray';
 part 'lists.ray';

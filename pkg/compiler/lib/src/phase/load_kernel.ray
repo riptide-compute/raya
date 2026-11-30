@@ -120,7 +120,10 @@ ir.Reference _findMainMethod(Library entryLibrary) {
   return mainMethodReference;
 }
 
-String _getPlatformFilename(String targetName) => "${targetName}_platform.dill";
+String _getPlatformFilename(String targetName, CompilerOptions options) =>
+    options.rayaPlatformNames
+    ? "${targetName.replaceFirst('dart2js', 'raya2js')}_platform.dill"
+    : "${targetName}_platform.dill";
 
 class _LoadFromKernelResult {
   final ir.Component? component;
@@ -225,7 +228,7 @@ Future<_LoadFromKernelResult> _loadFromKernel(
   if (options.platformBinaries != null &&
       options.stage.shouldReadPlatformBinaries) {
     var platformUri = options.platformBinaries?.resolve(
-      _getPlatformFilename(targetName),
+      _getPlatformFilename(targetName, options),
     );
     // TODO(joshualitt): Change how we detect this case so it is less
     // brittle.
@@ -286,7 +289,9 @@ Future<_LoadFromSourceResult> _loadFromSource(
   List<Uri> dependencies = [];
   if (options.platformBinaries != null) {
     dependencies.add(
-      options.platformBinaries!.resolve(_getPlatformFilename(targetName)),
+      options.platformBinaries!.resolve(
+        _getPlatformFilename(targetName, options),
+      ),
     );
   }
   if (options.dillDependencies != null) {

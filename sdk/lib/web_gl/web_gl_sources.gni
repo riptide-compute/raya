@@ -3,5 +3,5 @@
 # BSD-style license that can be found in the LICENSE file.
 
 web_gl_sdk_sources = [
-    "dart2js/web_gl_dart2js.ray",
+    "raya2js/web_gl_raya2js.ray",
 ]

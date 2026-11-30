@@ -23,6 +23,6 @@ String? unmangleGlobalNameIfPreservedAnyways(String name) {
   return JS('String|Null', '#[#]', names, name);
 }
 
-/// Unused in dart2js, only here to allow compilation of the shared raya:rti
+/// Unused in raya2js, only here to allow compilation of the shared raya:rti
 /// library.
 Object getSpecializedTestTag(String name) => name;

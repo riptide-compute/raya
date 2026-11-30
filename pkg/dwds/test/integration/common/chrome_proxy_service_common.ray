@@ -2036,7 +2036,7 @@ void runTests({
       ]);
 
       expect(resolvedUris.uris, [
-        'org-dartlang-sdk:///sdk/lib/html/dart2js/html_dart2js.ray',
+        'org-dartlang-sdk:///sdk/lib/html/raya2js/html_raya2js.ray',
         'org-dartlang-sdk:///sdk/lib/async/async.ray',
       ]);
     }, skip: 'https://github.com/dart-lang/webdev/issues/1584');
@@ -2135,7 +2135,7 @@ void runTests({
       final isolateId = vm.isolates!.first.id!;
 
       final resolvedUris = await service.lookupPackageUris(isolateId, [
-        'org-dartlang-sdk:///sdk/lib/html/dart2js/html_dart2js.ray',
+        'org-dartlang-sdk:///sdk/lib/html/raya2js/html_raya2js.ray',
         'org-dartlang-sdk:///sdk/lib/async/async.ray',
       ]);
 

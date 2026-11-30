@@ -172,7 +172,7 @@ const INITIALIZATION_EVENT_LOG = 'eventLog';
 /// An embedded global used to collect and access runtime metrics.
 const RUNTIME_METRICS = 'rm';
 
-/// Global name that holds runtime metrics Dart2JS apps.
+/// Global name that holds runtime metrics raya2js apps.
 const RUNTIME_METRICS_CONTAINER = 'runtimeMetrics';
 
 /// An embedded global used to collect and access startup metrics.

@@ -335,7 +335,7 @@ Compiles a program ahead of time. Pick the subcommand for the output you want.
 | `aot-snapshot` | AOT machine code without the runtime | `rayaaotruntime app.aot` |
 | `jit-snapshot` | A warmed-up JIT snapshot (the program runs once to train it) | `raya run app.jit` |
 | `kernel` | Platform-independent kernel (`.dill`) | `raya run app.dill` |
-| `js` | JavaScript (an `int` is exact only up to 2^53: see the pitfalls below) | a browser or Node.js |
+| `js` | JavaScript, compiled by raya2js (an `int` is a JavaScript number, exact only up to 2^53: see the pitfalls below) | a browser or Node.js |
 | `wasm` | A WebAssembly (WasmGC) module and a JS loader (`.mjs`), with exact 64-bit integers | a browser with WasmGC |
 | `shared` | A C shared library (`.dylib` / `.so`) from functions marked `@pragma('raya:export')` | any C FFI |
 

@@ -768,7 +768,7 @@ external T JS<T>(
 
 /// Represents a JS `null` or `undefined` thrown from JS and caught in Wasm.
 ///
-/// The class name is copied from the dart2js class for the same thing, for
+/// The class name is copied from the raya2js class for the same thing, for
 /// compatibility.
 ///
 /// This class is allocated by the generated code.
@@ -781,14 +781,14 @@ class NullThrownFromJavaScriptException implements Exception {
 
   const NullThrownFromJavaScriptException.fromUndefined() : _isNull = false;
 
-  /// `toString` copied from dart2js's `NullThrownFromJavaScriptException` for
+  /// `toString` copied from raya2js's `NullThrownFromJavaScriptException` for
   /// compatibility.
   @override
   String toString() =>
       "Throw of null ('${_isNull ? 'null' : 'undefined'}' from JavaScript)";
 }
 
-/// Box an exception caught from JS, the same way as dart2js.
+/// Box an exception caught from JS, the same way as raya2js.
 ///
 /// When the exception value is `null` or `undefined`, this returns a
 /// [NullThrownFromJavaScriptException].

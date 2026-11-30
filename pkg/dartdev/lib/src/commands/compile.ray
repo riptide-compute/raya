@@ -128,7 +128,7 @@ class CompileJSCommand extends CompileSubcommandCommand {
   final ArgParser argParser = ArgParser.allowAnything();
 
   CompileJSCommand({bool verbose = false})
-    : super(cmdName, 'Compile Raya to JavaScript (Raya to JS).', verbose);
+    : super(cmdName, 'Compile Raya to JavaScript (raya2js).', verbose);
 
   @override
   String get invocation => '${super.invocation} <raya entry point>';

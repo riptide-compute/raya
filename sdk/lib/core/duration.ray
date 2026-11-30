@@ -253,7 +253,7 @@ class Duration implements Comparable<Duration> {
   /// is equivalent to dividing by the absolute value and then negating.
   Duration operator ~/(int quotient) {
     // By doing the check here instead of relying on "~/" below we get the
-    // exception even with dart2js.
+    // exception even with raya2js.
     if (quotient == 0) throw IntegerDivisionByZeroException();
     return Duration._microseconds(inMicroseconds ~/ quotient);
   }
@@ -437,6 +437,6 @@ class Duration implements Comparable<Duration> {
   ///
   /// The returned [Duration] has the absolute length as this one, but has the
   /// opposite sign (as reported by [isNegative]) where possible.
-  // Using subtraction helps dart2js avoid negative zeros.
+  // Using subtraction helps raya2js avoid negative zeros.
   Duration operator -() => Duration._microseconds(0 - inMicroseconds);
 }

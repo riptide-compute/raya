@@ -11,7 +11,7 @@
   "org-dartlang-sdk:///lib/core/errors.ray": {
     "Dynamic access of 'length'.": 2
   },
-  "org-dartlang-sdk:///lib/html/dart2js/html_dart2js.ray": {
+  "org-dartlang-sdk:///lib/html/raya2js/html_raya2js.ray": {
     "Dynamic access of 'attributes'.": 1,
     "Dynamic invocation of '[]'.": 1,
     "Dynamic invocation of 'call'.": 2,

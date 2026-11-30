@@ -9,7 +9,9 @@ import 'package:path/path.ray' as path;
 final Sdk sdk = Sdk._instance;
 
 /// The name a released Raya SDK gives an executable or snapshot in `bin/`
-/// (`rayavm`, `rayaaotruntime`, `snapshots/raya_cli_aot.snapshot`, ...).
+/// (`rayavm`, `rayaaotruntime`, `snapshots/raya_cli_aot.snapshot`,
+/// `snapshots/raya2js_aot.snapshot`, ...) or a platform file in
+/// `lib/_internal/` (`raya2js_platform.dill`, `raya2wasm_platform.dill`).
 ///
 /// Raya's release packaging (tool/raya_package_sdk.py) renames the build's
 /// files to these names; a build tree (and an embedder's SDK) keeps the
@@ -21,8 +23,9 @@ String rayaReleaseName(String name) {
   }
   const prefixes = [
     ('dart_tooling_daemon', 'tooling_daemon'),
-    ('dart2js', 'raya_to_js'),
+    ('dart2js', 'raya2js'),
     ('dart2wasm_product', 'raya_to_wasm'),
+    ('dart2wasm', 'raya2wasm'),
     ('dart2bytecode', 'raya_to_bytecode'),
     ('dartdevc', 'raya_devc'),
     ('dartdev_aot', 'raya_cli_aot'),
@@ -189,14 +192,16 @@ class Sdk {
     'dart2wasm_standalone_platform.dill',
   );
 
-  String _dillPathFor(String dillName) => path.absolute(
-    runFromBuildRoot
-        ? sdkPath
-        : path.join(
-            sdkPath,
-            'lib',
-            '_internal',
-          ),
+  String _dillPathFor(String dillName) => sdkFileIn(
+    path.absolute(
+      runFromBuildRoot
+          ? sdkPath
+          : path.join(
+              sdkPath,
+              'lib',
+              '_internal',
+            ),
+    ),
     dillName,
   );
 

@@ -484,7 +484,7 @@ abstract final class BigInt implements Comparable<BigInt> {
   /// precision.
   ///
   /// **Warning:** this function may give a different result on
-  /// dart2js, dev compiler, and the VM, due to the differences in
+  /// raya2js, dev compiler, and the VM, due to the differences in
   /// integer precision.
   ///
   /// Example:

@@ -104,7 +104,7 @@
         ]
       },
       "nativewrappers": {
-        "uri": "html/dartium/nativewrappers.ray"
+        "uri": "html/nativewrappers/nativewrappers.ray"
       },
       "typed_data": {
         "uri": "typed_data/typed_data.ray",
@@ -491,7 +491,7 @@
         ]
       },
       "nativewrappers": {
-        "uri": "html/dartium/nativewrappers.ray"
+        "uri": "html/nativewrappers/nativewrappers.ray"
       },
       "io": {
         "uri": "io/io.ray",
@@ -506,44 +506,44 @@
       }
     }
   },
-  "dart2js": {
+  "raya2js": {
     "include": [
       {
-        "target": "_dart2js_common"
+        "target": "_raya2js_common"
       }
     ],
     "libraries": {
       "html": {
-        "uri": "html/dart2js/html_dart2js.ray"
+        "uri": "html/raya2js/html_raya2js.ray"
       },
       "html_common": {
-        "uri": "html/html_common/html_common_dart2js.ray"
+        "uri": "html/html_common/html_common_raya2js.ray"
       },
       "indexed_db": {
-        "uri": "indexed_db/dart2js/indexed_db_dart2js.ray"
+        "uri": "indexed_db/raya2js/indexed_db_raya2js.ray"
       },
       "_js": {
         "uri": "js/_js.ray",
         "patches": "js/_js_client.ray"
       },
       "svg": {
-        "uri": "svg/dart2js/svg_dart2js.ray"
+        "uri": "svg/raya2js/svg_raya2js.ray"
       },
       "web_audio": {
-        "uri": "web_audio/dart2js/web_audio_dart2js.ray"
+        "uri": "web_audio/raya2js/web_audio_raya2js.ray"
       },
       "web_gl": {
-        "uri": "web_gl/dart2js/web_gl_dart2js.ray"
+        "uri": "web_gl/raya2js/web_gl_raya2js.ray"
       },
       "_metadata": {
         "uri": "html/html_common/metadata.ray"
       }
     }
   },
-  "dart2js_server": {
+  "raya2js_server": {
     "include": [
       {
-        "target": "_dart2js_common"
+        "target": "_raya2js_common"
       }
     ],
     "libraries": {
@@ -553,7 +553,7 @@
       }
     }
   },
-  "_dart2js_common": {
+  "_raya2js_common": {
     "libraries": {
       "_array_flags": {
         "uri": "_internal/js_runtime/lib/synced/array_flags.ray"
@@ -641,10 +641,10 @@
         "patches": "_internal/js_runtime/lib/internal_patch.ray"
       },
       "_dart2js_only": {
-        "uri": "_internal/js_runtime/lib/dart2js_only.ray"
+        "uri": "_internal/js_runtime/lib/raya2js_only.ray"
       },
       "_dart2js_runtime_metrics": {
-        "uri": "_internal/js_runtime/lib/dart2js_runtime_metrics.ray"
+        "uri": "_internal/js_runtime/lib/raya2js_runtime_metrics.ray"
       },
       "_js_helper": {
         "uri": "_internal/js_runtime/lib/js_helper.ray"
@@ -798,13 +798,13 @@
         "patches": "_internal/js_dev_runtime/patch/typed_data_patch.ray"
       },
       "html": {
-        "uri": "html/dart2js/html_dart2js.ray"
+        "uri": "html/raya2js/html_raya2js.ray"
       },
       "html_common": {
-        "uri": "html/html_common/html_common_dart2js.ray"
+        "uri": "html/html_common/html_common_raya2js.ray"
       },
       "indexed_db": {
-        "uri": "indexed_db/dart2js/indexed_db_dart2js.ray"
+        "uri": "indexed_db/raya2js/indexed_db_raya2js.ray"
       },
       "js": {
         "uri": "js/js.ray",
@@ -826,13 +826,13 @@
         ]
       },
       "svg": {
-        "uri": "svg/dart2js/svg_dart2js.ray"
+        "uri": "svg/raya2js/svg_raya2js.ray"
       },
       "web_audio": {
-        "uri": "web_audio/dart2js/web_audio_dart2js.ray"
+        "uri": "web_audio/raya2js/web_audio_raya2js.ray"
       },
       "web_gl": {
-        "uri": "web_gl/dart2js/web_gl_dart2js.ray"
+        "uri": "web_gl/raya2js/web_gl_raya2js.ray"
       }
     }
   }

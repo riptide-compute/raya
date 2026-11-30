@@ -34,7 +34,7 @@
   "sdk/lib/_internal/js_dev_runtime/patch/js_patch.ray": {
     "Dynamic invocation of '[]'.": 1
   },
-  "sdk/lib/html/dart2js/html_dart2js.ray": {
+  "sdk/lib/html/raya2js/html_raya2js.ray": {
     "Dynamic invocation of 'toList'.": 1,
     "Dynamic invocation of 'call'.": 2,
     "Dynamic access of 'attributes'.": 1,

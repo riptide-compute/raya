@@ -1318,7 +1318,7 @@ extension Uint8ListAddress on Uint8List {
 ]);
 
 final _htmlDart2jsLibrary = MockSdkLibrary('html', [
-  MockSdkLibraryUnit('html/dart2js/html_dart2js.ray', r'''
+  MockSdkLibraryUnit('html/raya2js/html_raya2js.ray', r'''
 library dart.dom.html;
 
 import 'raya:async';

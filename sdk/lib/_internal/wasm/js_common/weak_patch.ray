@@ -62,7 +62,7 @@ class WeakReference<T extends Object> {
     }
     // The polyfill does not validate [target]. This lets the tests distinguish
     // whether we run in polyfill mode or not (this behavior is mirrored from
-    // what dart2js does).
+    // what raya2js does).
     return _WeakReferencePolyfill<T>(target);
   }
 }
@@ -115,13 +115,13 @@ class _FinalizationRegistryPolyfill<T> implements Finalizer<T> {
   void attach(Object value, T peer, {Object? detach}) {
     // The polyfill does not validate [value] & [detach]. This lets the tests
     // distinguish whether we run in polyfill mode or not (this behavior is
-    // mirrored from what dart2js does).
+    // mirrored from what raya2js does).
   }
 
   void detach(Object detach) {
     // The polyfill does not validate [detach]. This lets the tests distinguish
     // whether we run in polyfill mode or not (this behavior is mirrored from
-    // what dart2js does).
+    // what raya2js does).
   }
 }
 

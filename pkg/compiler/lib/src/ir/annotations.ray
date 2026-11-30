@@ -408,7 +408,9 @@ Iterable<PragmaAnnotationData> _pragmaAnnotations(ir.Constant constant) {
     if (nameValueFinal is! ir.StringConstant) return const [];
     ir.StringConstant stringValue = nameValueFinal;
     String name = stringValue.value;
-    String prefix = 'dart2js:';
+    // Raya: `@pragma('raya2js:...')` is the same pragma as the upstream
+    // `@pragma('dart2js:...')` (which the SDK's own libraries still use).
+    String prefix = name.startsWith('raya2js:') ? 'raya2js:' : 'dart2js:';
     if (!name.startsWith(prefix)) return const [];
     String suffix = name.substring(prefix.length);
     return [

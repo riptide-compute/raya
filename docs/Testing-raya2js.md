@@ -1,6 +1,6 @@
-# Testing Raya to JS
+# Testing raya2js
 
-Raya to JS (`raya compile js`) has a lot of configurations. This page lists what to run locally before you send
+raya2js (`raya compile js`) has a lot of configurations. This page lists what to run locally before you send
 a change to the JavaScript compiler (`pkg/compiler`). [Testing](Testing.md) explains the test runner, selectors
 and configurations in general.
 
@@ -13,7 +13,7 @@ and configurations in general.
 - **Host assertions.** `--host-asserts` runs the compiler itself with assertions on while it compiles the test
   programs.
 
-Raya to JS is the default compiler for the JavaScript runtimes, so `-r d8` or `-r chrome` selects it without a
+raya2js is the default compiler for the JavaScript runtimes, so `-r d8` or `-r chrome` selects it without a
 `-c`.
 
 ## Build

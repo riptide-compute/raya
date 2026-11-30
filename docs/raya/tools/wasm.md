@@ -79,8 +79,8 @@ Checked with the Raya 0.4.0 SDK.
 | Value-class equality isn't generated on wasm | For a class marked `@pragma('raya:value')`, `==` compares identity on wasm: `Money(750) == Money(750)` is `false` in the browser and `true` on the VM. | Compare the fields yourself, or write `operator ==` and `hashCode` by hand, in code that must also run on wasm. |
 | Programs that use `riptide_cas` produce an invalid module | The compiler emits a call whose parameter types don't match (`call param types must match`: `_I8List…firstWhere` calls `_isSqrt` with a boxed `int`; the same for 32- and 64-bit lists), and the engine rejects the module. | Run computer-algebra code on the VM or as a native executable for now. |
 
-Raya to JS (`raya compile js`) has a different limit worth knowing when you choose a web target: its
-integers are JavaScript numbers (53 bits of precision), so literals such as `2^53 + 1` are rejected. Raya to
-wasm has exact 64-bit integers.
+raya2js (`raya compile js`) has a different limit worth knowing when you choose a web target: its
+integers are JavaScript numbers (53 bits of precision), so literals such as `2^53 + 1` are rejected and
+`9007199254740992 + 1 == 9007199254740992`. Raya to wasm has exact 64-bit integers, as on the VM.
 
 See also: [the `raya` command](cli.md#raya-compile).

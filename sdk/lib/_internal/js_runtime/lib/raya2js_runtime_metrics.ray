@@ -17,9 +17,9 @@ import 'raya:_js_helper'
 /// objects (strings, numbers, Booleans). There is always an entry for the key
 /// `'runtime'` with a [String] value.
 ///
-/// This implementation for dart2js has the content (subject to change):
+/// This implementation for raya2js has the content (subject to change):
 ///
-/// - `runtime`: `'dart2js'`
+/// - `runtime`: `'raya2js'`
 ///
 /// - `firstMs`: First `performance.now()` reading taken from the main.dart.js
 ///   file. This is the earliest time that the script is executing. The script
@@ -47,9 +47,9 @@ Map<String, Object> get startupMetrics {
 /// objects (strings, numbers, Booleans). There is always an entry for the key
 /// `'runtime'` with a [String] value.
 ///
-/// This implementation for dart2js has the content (subject to change):
+/// This implementation for raya2js has the content (subject to change):
 ///
-/// - `runtime`: `'dart2js'`
+/// - `runtime`: `'raya2js'`
 ///
 /// - `allocations`: A JSON Map<String, Object> that holds every
 ///   runtime-allocated class or closure. The key contains a resolved path of

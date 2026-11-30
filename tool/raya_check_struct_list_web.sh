@@ -47,6 +47,8 @@ cat > "$work/.dart_tool/package_config.json" <<JSON
 JSON
 pc="$work/.dart_tool/package_config.json"
 internal="$sdk/lib/_internal"
+# dart2wasm's platform: the release name (tool/raya_package_sdk.py) or a build tree's upstream name
+wasm_platform="$internal/raya2wasm_platform.dill"; [[ -e "$wasm_platform" ]] || wasm_platform="$internal/dart2wasm_platform.dill"
 raya="$sdk/bin/raya"
 [[ -x "$raya" ]] || raya="$sdk/bin/dart"
 
@@ -56,7 +58,7 @@ if [[ $from_source == 1 ]]; then
   [[ -f "$src_pc" ]] || { echo "FAIL: no $src_pc (run: $raya tools/generate_package_config.ray)" >&2; exit 1; }
   run_src() { "$raya" --packages="$src_pc" "$@"; }
   dart2wasm() { local o="$1" f="$2"; shift 2; run_src "$here/pkg/dart2wasm/bin/dart2wasm.ray" \
-    --platform="$internal/dart2wasm_platform.dill" --wasm-opt="$sdk/bin/utils/wasm-opt" --packages="$pc" "$@" "$f" "$o"; }
+    --platform="$wasm_platform" --wasm-opt="$sdk/bin/utils/wasm-opt" --packages="$pc" "$@" "$f" "$o"; }
   vm_aot() { # <out exe> <source>
     run_src "$here/pkg/vm/bin/gen_kernel.ray" --aot --platform="$internal/vm_platform_strong.dill" \
       --packages="$pc" -o "$1.dill" "$2"
