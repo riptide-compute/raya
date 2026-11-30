@@ -90,12 +90,14 @@ ArgParser globalDartdevOptionsParser({bool verbose = false}) {
   argParser.addFlag(
     'enable-analytics',
     negatable: false,
-    help: 'Enable analytics.',
+    help: 'Accepted for compatibility; Raya collects no usage data.',
+    hide: true,
   );
   argParser.addFlag(
     'disable-analytics',
     negatable: false,
-    help: 'Disable analytics.',
+    help: 'Accepted for compatibility; Raya collects no usage data.',
+    hide: true,
   );
   argParser.addFlag(
     'disable-telemetry',
@@ -125,9 +127,8 @@ ArgParser globalDartdevOptionsParser({bool verbose = false}) {
   argParser.addFlag(
     'suppress-analytics',
     negatable: false,
-    help:
-        'Disallow analytics for this `raya *` run without changing the '
-        'analytics configuration.',
+    help: 'Accepted for compatibility; Raya collects no usage data.',
+    hide: true,
   );
   return argParser;
 }
