@@ -1,6 +1,7 @@
 // Matrix multiply C = A·B (row-major, n x n), modes f32, f64, i8 (exact int32 result).
 // impl "kernel": Raya's matrix-unit kernels exported by the Raya runtime (raya_matmul_f32_f32 / f64_f64 / s8s8_i32),
-//   called from Raya with leaf @Native calls on typed data; RAYA_MATRIX_THREADS pins the thread count.
+//   called from Raya with leaf @Native calls on typed data; RAYA_MATRIX_THREADS pins the thread count. The kernels are
+//   Apple arm64 only (run.ray and verify.ray use them only there); elsewhere "kernel" exits with status 2.
 // impl "loops": plain Raya i-k-j loops on typed lists, one isolate.
 import 'raya:ffi';
 import 'raya:io';
@@ -31,6 +32,10 @@ void main(List<String> args) {
   final mode = args.isNotEmpty ? args[0] : 'f32';
   final n = args.length > 1 ? int.parse(args[1]) : 1024;
   final loops = args.length > 2 && args[2] == 'loops';
+  if (!loops && Abi.current() != Abi.macosArm64) {
+    stderr.writeln('matmul: the Raya matrix kernels are Apple arm64 only');
+    exit(2);
+  }
   // kernel calls: 1 warm-up + reps timed calls, NS = mean per call (loops run once)
   final reps = args.length > 3 ? int.parse(args[3]) : 1;
   final nn = n * n;

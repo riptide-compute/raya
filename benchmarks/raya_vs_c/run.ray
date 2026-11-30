@@ -1,18 +1,24 @@
 // Timed runs. Every variant of a benchmark runs once per round, in a shuffled order, for --rounds rounds.
-// Before each run the 1-minute load (sysctl vm.loadavg) is sampled; with --wait-load L the run waits (up to
-// --max-wait seconds) until load < L. Each run appends one JSON line to results/runs.jsonl.
+// Before each run the 1-minute load (sysctl vm.loadavg on macOS, /proc/loadavg on Linux, 0 on Windows) is sampled;
+// with --wait-load L the run waits (up to --max-wait seconds) until load < L. Each run appends one JSON line to results/runs.jsonl.
 //   raya run run.ray [--rounds 15] [--only nbody,matmul-f32-1024] [--wait-load 4.5] [--max-wait 900]
 import 'raya:convert';
+import 'raya:ffi';
 import 'raya:io';
 import 'raya:math';
+
+final exe = Platform.isWindows ? '.exe' : '';
+// Raya's matrix kernels are Apple arm64 only; Accelerate is macOS only.
+final rayaKernels = Abi.current() == Abi.macosArm64;
+final accelerate = Platform.isMacOS;
 
 final class Variant {
   final String bench, label, lang, exe;
   final List<String> args;
   final Map<String, String> env;
   final String group; // runs in the same group must print the same CHECK
-  Variant(this.bench, this.label, this.lang, this.exe, this.args, {this.env = const {}, String? group})
-      : group = group ?? bench;
+  Variant(this.bench, this.label, this.lang, String path, this.args, {this.env = const {}, String? group})
+      : exe = '$path${Platform.isWindows ? '.exe' : ''}', group = group ?? bench;
 }
 
 List<Variant> variants() {
@@ -35,11 +41,13 @@ List<Variant> variants() {
   for (final mode in ['f32', 'f64', 'i8']) {
     for (final n in [1024, 2048]) {
       final b = 'matmul-$mode-$n', reps = n == 1024 ? '20' : '5';
-      v
-        ..add(Variant(b, 'Raya kernel', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps]))
-        ..add(Variant(b, 'Raya kernel, 1 thread', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps],
-            env: {'RAYA_MATRIX_THREADS': '1'}));
-      if (mode != 'i8') {
+      if (rayaKernels) {
+        v
+          ..add(Variant(b, 'Raya kernel', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps]))
+          ..add(Variant(b, 'Raya kernel, 1 thread', 'Raya', 'bin/matmul_raya', [mode, '$n', 'kernel', reps],
+              env: {'RAYA_MATRIX_THREADS': '1'}));
+      }
+      if (mode != 'i8' && accelerate) {
         v
           ..add(Variant(b, 'C + Accelerate', 'C', 'bin/matmul_c', [mode, '$n', 'accelerate', reps]))
           ..add(Variant(b, 'C + Accelerate, 1 thread', 'C', 'bin/matmul_c', [mode, '$n', 'accelerate', reps],
@@ -61,14 +69,17 @@ List<Variant> variants() {
   }
   trio('parallel', 'parallel', ['8000', '8']);
   for (final l in [('Raya', 'raya'), ('C', 'c'), ('C++', 'cpp')]) {
-    v.add(Variant('startup', l.$1, l.$1, 'bin/spawnloop', ['20', 'bin/hello_${l.$2}']));
+    v.add(Variant('startup', l.$1, l.$1, 'bin/spawnloop', ['20', 'bin/hello_${l.$2}$exe']));
   }
   return v;
 }
 
 Future<(double, double)> load() async {
-  final r = await Process.run('sysctl', ['-n', 'vm.loadavg']);
-  final f = (r.stdout as String).replaceAll(RegExp(r'[{}]'), ' ').trim().split(RegExp(r'\s+'));
+  if (Platform.isWindows) return (0.0, 0.0); // Windows has no load average
+  final text = Platform.isLinux
+      ? File('/proc/loadavg').readAsStringSync()
+      : (await Process.run('sysctl', ['-n', 'vm.loadavg'])).stdout as String;
+  final f = text.replaceAll(RegExp(r'[{}]'), ' ').trim().split(RegExp(r'\s+'));
   return (double.parse(f[0]), double.parse(f[1]));
 }
 

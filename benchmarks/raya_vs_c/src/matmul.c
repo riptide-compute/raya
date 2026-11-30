@@ -1,15 +1,25 @@
 // Matrix multiply C = A·B (row-major, n x n). Modes f32, f64, i8 (int8 inputs, exact int32 result).
 // impl "loops": plain C, i-k-j order so clang -O3 vectorizes the inner loop (NEON), one thread.
 // impl "accelerate": Apple Accelerate cblas_sgemm / cblas_dgemm (default threading; VECLIB_MAXIMUM_THREADS to pin).
-// Accelerate's BLAS has no int8 GEMM, so i8 is loops only.
+// Accelerate's BLAS has no int8 GEMM, so i8 is loops only. Off Apple there is no Accelerate: "accelerate" fails.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if defined(__APPLE__)
 #define ACCELERATE_NEW_LAPACK
 #include <Accelerate/Accelerate.h>
+#define HAVE_ACCELERATE 1
+#else
+#define HAVE_ACCELERATE 0
+#define CblasRowMajor 0
+#define CblasNoTrans 0
+static void no_blas(void) { fprintf(stderr, "matmul: Accelerate is macOS only\n"); exit(2); }
+#define cblas_sgemm(...) no_blas()
+#define cblas_dgemm(...) no_blas()
+#endif
 #include "bench.h"
-static int va(long i) { return (int)((i * 7919) % 255) - 127; }
-static int vb(long i) { return (int)((i * 104729 + 13) % 255) - 127; }
+static int va(long long i) { return (int)((i * 7919) % 255) - 127; }
+static int vb(long long i) { return (int)((i * 104729 + 13) % 255) - 127; }
 static void dump(const void *p, size_t bytes) {
   const char *path = getenv("BENCH_DUMP"); if (!path) return;
   FILE *f = fopen(path, "wb"); fwrite(p, 1, bytes, f); fclose(f);
@@ -18,6 +28,7 @@ int main(int argc, char **argv) {
   const char *mode = argc > 1 ? argv[1] : "f32", *impl = argc > 3 ? argv[3] : "loops";
   long n = argc > 2 ? atol(argv[2]) : 1024, nn = n * n;
   int acc = !strcmp(impl, "accelerate");
+  if (acc && !HAVE_ACCELERATE) { fprintf(stderr, "matmul: Accelerate is macOS only\n"); return 2; }
   int reps = argc > 4 ? atoi(argv[4]) : 1;  // library calls: 1 warm-up + reps timed calls, NS = mean per call
   uint64_t t0, t1;
   if (!strcmp(mode, "i8")) {

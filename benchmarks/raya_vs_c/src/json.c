@@ -46,14 +46,14 @@ int main(int argc, char **argv) {
   size_t len; char *doc = make_doc(count, &len);
   uint64_t t0 = now_ns();
   p = doc; JVal *root = parse();
-  long ids = 0, tags = 0, names = 0, oks = 0, metaA = 0, nulls = 0; double price = 0;
+  long long ids = 0, tags = 0, names = 0, oks = 0, metaA = 0, nulls = 0; double price = 0;
   for (size_t i = 0; i < root->count; i++) {
     JVal *o = root->items[i];
-    ids += (long)get(o, "id")->num; names += (long)get(o, "name")->len; tags += (long)get(o, "tags")->count;
+    ids += (long long)get(o, "id")->num; names += (long long)get(o, "name")->len; tags += (long long)get(o, "tags")->count;
     price += get(o, "price")->num; oks += get(o, "ok")->b;
-    JVal *m = get(o, "meta"); metaA += (long)get(m, "a")->num; nulls += get(m, "b")->t == J_NULL;
+    JVal *m = get(o, "meta"); metaA += (long long)get(m, "a")->num; nulls += get(m, "b")->t == J_NULL;
   }
   jfree(root);
   uint64_t t1 = now_ns();
-  printf("CHECK %ld %ld %ld %ld %ld %ld %.2f %zu\nNS %llu\n", ids, names, tags, oks, metaA, nulls, price, len, (unsigned long long)(t1 - t0));
+  printf("CHECK %lld %lld %lld %lld %lld %lld %.2f %zu\nNS %llu\n", ids, names, tags, oks, metaA, nulls, price, len, (unsigned long long)(t1 - t0));
 }

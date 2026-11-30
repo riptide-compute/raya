@@ -1,42 +1,71 @@
-// Builds every contestant (nice -n 5) and records toolchain versions in results/toolchain.txt.
+// Builds every contestant (nice -n 5 off Windows) and records toolchain versions in results/toolchain.txt.
 //   raya run build.ray            (RAYA=<path to raya> to pick the SDK; default: Raya main build)
+// macOS, Linux and Windows; CC / CXX pick the compilers (default clang / clang++, on PATH).
+import 'raya:ffi';
 import 'raya:io';
 
 final raya = Platform.environment['RAYA'] ?? 'raya'; // the raya on PATH, or RAYA=/path/to/raya
-const cFlags = ['-O3', '-mcpu=native'];
-const cxxFlags = ['-O3', '-mcpu=native', '-std=c++20'];
+final cc = Platform.environment['CC'] ?? 'clang', cxx = Platform.environment['CXX'] ?? 'clang++';
+final exe = Platform.isWindows ? '.exe' : '';
+final arm64 = const [Abi.macosArm64, Abi.linuxArm64, Abi.windowsArm64].contains(Abi.current());
+// -mcpu=native on arm64; x86 spells it -march=native.
+final native = arm64 ? '-mcpu=native' : '-march=native';
+// Linux links libm and pthreads explicitly; Windows uses the static CRT, so the binaries run without the VC redist.
+final libs = Platform.isLinux ? ['-lm', '-pthread'] : Platform.isWindows ? ['-fms-runtime-lib=static'] : <String>[];
+final cFlags = ['-O3', native];
+final cxxFlags = ['-O3', native, '-std=c++20'];
 const programs = ['nbody', 'spectralnorm', 'binarytrees', 'fannkuch', 'mandelbrot', 'json', 'strings', 'hashmap',
   'matmul', 'geometry', 'parallel', 'hello'];
 
 Future<void> sh(List<String> cmd) async {
-  final r = await Process.run('nice', ['-n', '5', ...cmd]);
+  final r = Platform.isWindows ? await Process.run(cmd.first, cmd.sublist(1)) : await Process.run('nice', ['-n', '5', ...cmd]);
   if (r.exitCode != 0) throw 'failed: ${cmd.join(' ')}\n${r.stdout}${r.stderr}';
 }
 
 Future<String> out(String exe, List<String> args) async {
-  final r = await Process.run(exe, args);
-  return '${r.stdout}${r.stderr}'.trim();
+  try {
+    final r = await Process.run(exe, args);
+    return '${r.stdout}${r.stderr}'.trim();
+  } on ProcessException {
+    return '?';
+  }
+}
+
+Future<String> machine() async {
+  if (Platform.isMacOS) {
+    return '${await out('sysctl', ['-n', 'machdep.cpu.brand_string'])}, ${await out('sysctl', ['-n', 'hw.ncpu'])} cores, '
+        '${int.parse(await out('sysctl', ['-n', 'hw.memsize'])) >> 30} GB';
+  }
+  if (Platform.isLinux) {
+    final info = File('/proc/cpuinfo').readAsLinesSync();
+    String field(String name) =>
+        info.firstWhere((l) => l.startsWith(name), orElse: () => ': ').split(':').last.trim();
+    final model = field('model name');
+    final cpu = model.isNotEmpty ? model : 'arm64 (CPU implementer ${field('CPU implementer')}, part ${field('CPU part')})';
+    final mem = File('/proc/meminfo').readAsLinesSync().first.split(RegExp(r'\s+'))[1];
+    return '$cpu, ${Platform.numberOfProcessors} cores, ${int.parse(mem) >> 20} GB';
+  }
+  return '${Platform.environment['PROCESSOR_IDENTIFIER'] ?? '?'}, ${Platform.numberOfProcessors} cores';
 }
 
 Future<void> main() async {
   Directory('bin').createSync();
   Directory('results').createSync();
   for (final p in programs) {
-    final extra = p == 'matmul' ? ['-framework', 'Accelerate'] : <String>[];
-    await sh(['clang', ...cFlags, '-o', 'bin/${p}_c', 'src/$p.c', ...extra]);
-    await sh(['clang++', ...cxxFlags, '-o', 'bin/${p}_cpp', 'src/$p.cc']);
-    await sh([raya, 'compile', 'exe', 'src/$p.ray', '-o', 'bin/${p}_raya']);
+    final extra = p == 'matmul' && Platform.isMacOS ? ['-framework', 'Accelerate'] : <String>[];
+    await sh([cc, ...cFlags, '-o', 'bin/${p}_c$exe', 'src/$p.c', ...extra, ...libs]);
+    await sh([cxx, ...cxxFlags, '-o', 'bin/${p}_cpp$exe', 'src/$p.cc', ...libs]);
+    await sh([raya, 'compile', 'exe', 'src/$p.ray', '-o', 'bin/${p}_raya$exe']);
     stdout.writeln('built $p');
   }
-  await sh(['clang', '-O2', '-o', 'bin/spawnloop', 'src/spawnloop.c']);
+  await sh([cc, '-O2', '-o', 'bin/spawnloop$exe', 'src/spawnloop.c', ...libs]);
   final info = StringBuffer()
     ..writeln('date: ${DateTime.now().toIso8601String()}')
-    ..writeln('machine: ${await out('sysctl', ['-n', 'machdep.cpu.brand_string'])}, '
-        '${await out('sysctl', ['-n', 'hw.ncpu'])} cores, ${int.parse(await out('sysctl', ['-n', 'hw.memsize'])) >> 30} GB')
-    ..writeln('os: ${await out('sw_vers', ['-productVersion'])} (${await out('uname', ['-r'])})')
+    ..writeln('machine: ${await machine()}')
+    ..writeln('os: ${Platform.isMacOS ? '${await out('sw_vers', ['-productVersion'])} (${await out('uname', ['-r'])})' : Platform.operatingSystemVersion}')
     ..writeln('raya: ${await out(raya, ['--version'])} [$raya]')
-    ..writeln('clang: ${(await out('clang', ['--version'])).split('\n').first}')
-    ..writeln('clang++: ${(await out('clang++', ['--version'])).split('\n').first}')
+    ..writeln('clang: ${(await out(cc, ['--version'])).split('\n').first}')
+    ..writeln('clang++: ${(await out(cxx, ['--version'])).split('\n').first}')
     ..writeln('C flags: ${cFlags.join(' ')}; C++ flags: ${cxxFlags.join(' ')}; Raya: raya compile exe (AOT)');
   File('results/toolchain.txt').writeAsStringSync(info.toString());
   stdout.write(info);
