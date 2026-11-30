@@ -98,10 +98,17 @@ class DartDevelopmentServiceLauncher {
         sdkPath = path.absolute(path.dirname(executable));
         snapshotsDir = sdkPath;
       }
-      final dartAotRuntime = path.absolute(sdkPath,
-          Platform.isWindows ? 'dartaotruntime.exe' : 'dartaotruntime');
-      final ddsAotSnapshot =
-          path.absolute(snapshotsDir, 'dds_aot.dart.snapshot');
+      final exe = Platform.isWindows ? '.exe' : '';
+      // Raya: a released Raya SDK names these rayaaotruntime and
+      // dds_aot.snapshot; build trees keep the upstream names.
+      var dartAotRuntime = path.absolute(sdkPath, 'rayaaotruntime$exe');
+      if (!File(dartAotRuntime).existsSync()) {
+        dartAotRuntime = path.absolute(sdkPath, 'dartaotruntime$exe');
+      }
+      var ddsAotSnapshot = path.absolute(snapshotsDir, 'dds_aot.snapshot');
+      if (!File(ddsAotSnapshot).existsSync()) {
+        ddsAotSnapshot = path.absolute(snapshotsDir, 'dds_aot.dart.snapshot');
+      }
       if (File(dartAotRuntime).existsSync() &&
           File(ddsAotSnapshot).existsSync()) {
         executable = dartAotRuntime;

@@ -114,6 +114,11 @@ ${argParser.usage}
       : Uri.parse(devToolsServerAddressStr);
   if (serveDevTools) {
     devToolsBuildDirectory = _getDevToolsAssetPath();
+    // Raya: SDKs without DevTools assets (Raya 0.4.0 ships none) serve the
+    // VM service and DDS without a DevTools page.
+    if (!Directory.fromUri(devToolsBuildDirectory).existsSync()) {
+      devToolsBuildDirectory = null;
+    }
   }
   final enableServicePortFallback =
       argResults[DartDevelopmentServiceOptions.enableServicePortFallbackFlag];

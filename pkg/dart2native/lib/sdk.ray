@@ -8,6 +8,43 @@ import 'package:path/path.ray' as path;
 
 final Sdk sdk = Sdk._instance;
 
+/// The name a released Raya SDK gives an executable or snapshot in `bin/`
+/// (`rayavm`, `rayaaotruntime`, `snapshots/raya_cli_aot.snapshot`, ...).
+///
+/// Raya's release packaging (tool/raya_package_sdk.py) renames the build's
+/// files to these names; a build tree (and an embedder's SDK) keeps the
+/// upstream names, so every lookup tries this name first, then [name].
+String rayaReleaseName(String name) {
+  var n = name;
+  if (n.endsWith('.dart.snapshot')) {
+    n = '${n.substring(0, n.length - '.dart.snapshot'.length)}.snapshot';
+  }
+  const prefixes = [
+    ('dart_tooling_daemon', 'tooling_daemon'),
+    ('dart2js', 'raya_to_js'),
+    ('dart2wasm_product', 'raya_to_wasm'),
+    ('dart2bytecode', 'raya_to_bytecode'),
+    ('dartdevc', 'raya_devc'),
+    ('dartdev_aot', 'raya_cli_aot'),
+    ('dartaotruntime', 'rayaaotruntime'),
+    ('dartvm', 'rayavm'),
+  ];
+  for (final (from, to) in prefixes) {
+    if (n.startsWith(from)) return '$to${n.substring(from.length)}';
+  }
+  return n;
+}
+
+/// [dir]/[rayaReleaseName] of [name] if that file exists, else [dir]/[name].
+String sdkFileIn(String dir, String name) {
+  final raya = path.join(dir, rayaReleaseName(name));
+  if (raya != path.join(dir, name) &&
+      FileSystemEntity.typeSync(raya) != FileSystemEntityType.notFound) {
+    return raya;
+  }
+  return path.join(dir, name);
+}
+
 /// A utility class for finding and referencing paths within the Dart SDK.
 class Sdk {
   static final Sdk _instance = _createSingleton();
@@ -180,26 +217,30 @@ class Sdk {
         executableName = '$executableName.exe';
       }
     }
-    return path.absolute(
+    return sdkFileIn(
+      path.absolute(
+        runFromBuildRoot
+            ? sdkPath
+            : path.absolute(
+                sdkPath,
+                'bin',
+                sdkRelativePath,
+              ),
+      ),
+      executableName,
+    );
+  }
+
+  String _snapshotPathFor(String snapshotName) => sdkFileIn(
+    path.absolute(
       runFromBuildRoot
           ? sdkPath
           : path.absolute(
               sdkPath,
               'bin',
-              sdkRelativePath,
+              'snapshots',
             ),
-      executableName,
-    );
-  }
-
-  String _snapshotPathFor(String snapshotName) => path.absolute(
-    runFromBuildRoot
-        ? sdkPath
-        : path.absolute(
-            sdkPath,
-            'bin',
-            'snapshots',
-          ),
+    ),
     snapshotName,
   );
 
@@ -227,7 +268,7 @@ class Sdk {
       // the SDK snapshots with this SDK path. This is meant to handle
       // non-standard SDK layouts that can involve symlinks (e.g., Brew
       // installations, google3 tests, etc).
-      final snapshot = path.join(snapshotsDir, 'dartdev_aot.dart.snapshot');
+      final snapshot = sdkFileIn(snapshotsDir, 'dartdev_aot.dart.snapshot');
       if (FileSystemEntity.typeSync(snapshot) ==
           FileSystemEntityType.notFound) {
         return null;

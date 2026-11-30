@@ -108,10 +108,13 @@ $ver = if ("$verLine" -match '^Raya (\S+) ') { $Matches[1] } else { 'unknown' }
 $zip = "raya-$ver-windows-x64.zip"
 Remove-Item -Recurse -Force "$W\stage", "$W\candidate" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$W\stage", "$W\candidate" | Out-Null
-Copy-Item -Recurse $outSdk "$W\stage\$sdkName"
 $dll = Get-ChildItem $out -Filter raya_runtime.dll -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($dll) { Copy-Item $dll.FullName "$W\stage\$sdkName\lib\_internal\" }
-Compress-Archive -Path "$W\stage\$sdkName" -DestinationPath "$W\candidate\$zip" -Force
+# the release layout: raya-sdk\ with bin\raya.exe, rayavm.exe, rayaaotruntime.exe (tool\raya_package_sdk.py)
+$pkgArgs = @("$sdkRoot\tool\raya_package_sdk.py", $outSdk, "$W\stage")
+if ($dll) { $pkgArgs += @('--runtime-lib', $dll.FullName) }
+& python @pkgArgs
+if ($LASTEXITCODE -ne 0) { Put "$R/build/status" "FAIL package $(Get-Date -Format u)"; SyncLog; exit 1 }
+Compress-Archive -Path "$W\stage\raya-sdk" -DestinationPath "$W\candidate\$zip" -Force
 $h = (Get-FileHash "$W\candidate\$zip").Hash.ToLower()
 Set-Content "$W\candidate\SHA256SUMS" "$h  $zip"
 Set-Content "$W\candidate\MANIFEST.txt" @("zip: $zip", "version: $verLine", "source: riptide-compute/raya $Sha",

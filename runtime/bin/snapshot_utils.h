@@ -59,8 +59,11 @@ class Snapshot {
   static AppSnapshot* TryReadAppSnapshot(const char* script_uri,
                                          bool force_load_from_memory = false,
                                          bool decode_uri = true);
+  // |quiet|: no error message when the snapshot is not found (Raya tries its
+  // release name first, then the upstream name).
   static std::pair<AppSnapshot*, CStringUniquePtr> TryReadSDKSnapshot(
-      const char* snapshot_name);
+      const char* snapshot_name,
+      bool quiet = false);
   static void WriteAppSnapshot(const char* filename,
                                uint8_t* isolate_data_buffer,
                                intptr_t isolate_data_size,

@@ -27,6 +27,9 @@
 #                    `raya tools/generate_package_config.ray` once).
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk> [--from-source]}"
+# the AOT runtime and DDC snapshot: release names (tool/raya_package_sdk.py) or a build tree's upstream names
+aotrt="$sdk/bin/rayaaotruntime"; [[ -e "$aotrt" || -e "$aotrt.exe" ]] || aotrt="$sdk/bin/dartaotruntime"
+ddcsnap="$sdk/bin/snapshots/raya_devc_aot.snapshot"; [[ -e "$ddcsnap" ]] || ddcsnap="$sdk/bin/snapshots/dartdevc_aot.dart.snapshot"
 sdk="$(cd "$sdk" && pwd)"
 from_source=0
 [[ "${2:-}" == --from-source ]] && from_source=1
@@ -59,7 +62,7 @@ if [[ $from_source == 1 ]]; then
       --packages="$pc" -o "$1.dill" "$2"
     "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf --elf="$1.aot" "$1.dill"
   }
-  vm_run() { "$sdk/bin/dartaotruntime" "$1.aot"; }
+  vm_run() { "$aotrt" "$1.aot"; }
   dart2js() { run_src "$here/pkg/compiler/lib/src/dart2js.ray" --platform-binaries="$internal/" \
     --libraries-spec="$sdk/lib/libraries.json" --packages="$pc" -o "$1" "$2"; }
   ddc_tool() { run_src "$here/pkg/dev_compiler/bin/dartdevc.ray" "$@"; }
@@ -71,7 +74,7 @@ else
   vm_aot() { "$raya" compile exe --packages="$pc" -o "$1" "$2"; }
   vm_run() { "$1"; }
   dart2js() { "$raya" compile js --packages="$pc" -o "$1" "$2"; }
-  ddc_tool() { "$sdk/bin/dartaotruntime" "$sdk/bin/snapshots/dartdevc_aot.dart.snapshot" "$@"; }
+  ddc_tool() { "$aotrt" "$ddcsnap" "$@"; }
   # A dart2wasm option through `raya compile wasm`, which passes dart2wasm's own
   # options with --extra-compiler-option (-E); it has no flag of its own for them.
   wasm_opt() { echo "--extra-compiler-option=$1"; }

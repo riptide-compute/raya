@@ -109,9 +109,18 @@ class Server extends ServerBase {
         join(
           dirname(Platform.resolvedExecutable),
           'snapshots',
-          'analysis_server.dart.snapshot',
+          'analysis_server.snapshot',
         ),
       );
+      if (!FileSystemEntity.isFileSync(serverPath)) {
+        serverPath = normalize(
+          join(
+            dirname(Platform.resolvedExecutable),
+            'snapshots',
+            'analysis_server.dart.snapshot',
+          ),
+        );
+      }
 
       if (!FileSystemEntity.isFileSync(serverPath)) {
         // Look for dart-sdk/bin/snapshots/analysis_server.dart.snapshot.

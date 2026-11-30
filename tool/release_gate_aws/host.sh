@@ -105,13 +105,15 @@ EOF
   local ver; ver=$("$(sdk_in "$out")/bin/raya" --version 2>&1 | sed -n 's/^Raya \([^ ]*\) .*/\1/p' | head -1)
   [[ -n "$ver" ]] || { echo "no version in raya --version"; return 1; }
   local zip="raya-$ver-$plat.zip" stage="$W/stage" dist="$W/candidate"
-  rm -rf "$stage" "$dist"; mkdir -p "$stage" "$dist"; local sn; sn="$(basename "$(sdk_in "$out")")"; cp -R "$out/$sn" "$stage/$sn"
+  rm -rf "$stage" "$dist"; mkdir -p "$stage" "$dist"; local sn=raya-sdk
   local lib; lib=$(ls "$out"/libraya_runtime.{dylib,so} 2>/dev/null | head -1)
-  [[ -n "$lib" ]] && cp "$lib" "$stage/$sn/lib/_internal/"
-  (cd "$stage" && zip -qry "$dist/$zip" "$sn") || return 1
+  # the release layout: raya-sdk/ with bin/raya, rayavm, rayaaotruntime (tool/raya_package_sdk.py)
+  python3 tool/raya_package_sdk.py "$(sdk_in "$out")" "$stage" ${lib:+--runtime-lib "$lib"} || return 1
+  "$stage/raya-sdk/bin/raya" --version || return 1
+  (cd "$stage" && zip -qry "$dist/$zip" raya-sdk) || return 1
   (cd "$dist" && { shasum -a 256 "$zip" 2>/dev/null || sha256sum "$zip"; } > SHA256SUMS)
   {
-    echo "zip: $zip"; echo "version: $("$out/$sn/bin/raya" --version 2>&1 | head -1)"
+    echo "zip: $zip"; echo "version: $("$stage/$sn/bin/raya" --version 2>&1 | head -1)"
     echo "source: riptide-compute/raya $sha"
     echo "build: clean EC2 build (fresh checkout, gclient sync from public sources, tool/raya_build.sh ddc_stable_test raya_runtime)"
     echo "bootstrap: $bz"; echo "host: $(uname -srm), $ncpu cores$( [[ $os == macos ]] && echo ", macOS $(sw_vers -productVersion), $(sysctl -n machdep.cpu.brand_string)")"

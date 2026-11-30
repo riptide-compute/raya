@@ -21,6 +21,9 @@
 #                    `raya tools/generate_package_config.ray` once).
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk> [--from-source]}"
+# the AOT runtime and DDC snapshot: release names (tool/raya_package_sdk.py) or a build tree's upstream names
+aotrt="$sdk/bin/rayaaotruntime"; [[ -e "$aotrt" || -e "$aotrt.exe" ]] || aotrt="$sdk/bin/dartaotruntime"
+ddcsnap="$sdk/bin/snapshots/raya_devc_aot.snapshot"; [[ -e "$ddcsnap" ]] || ddcsnap="$sdk/bin/snapshots/dartdevc_aot.dart.snapshot"
 sdk="$(cd "$sdk" && pwd)"
 from_source=0
 [[ "${2:-}" == --from-source ]] && from_source=1
@@ -55,7 +58,7 @@ if [[ $from_source == 1 ]]; then
 else
   dart2js() { "$raya" compile js --packages="$pc" -o "$1" "$2"; }
   dart2wasm() { "$raya" compile wasm --packages="$pc" -o "$1" "$2"; }
-  ddc_tool() { "$sdk/bin/dartaotruntime" "$sdk/bin/snapshots/dartdevc_aot.dart.snapshot" "$@"; }
+  ddc_tool() { "$aotrt" "$ddcsnap" "$@"; }
   how="$sdk"
 fi
 # DDC CommonJS modules; run from $work so the module's export is its file name.

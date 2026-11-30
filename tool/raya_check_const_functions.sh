@@ -42,6 +42,9 @@
 # look for the platform there).
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk>}"
+# the AOT runtime and DDC snapshot: release names (tool/raya_package_sdk.py) or a build tree's upstream names
+aotrt="$sdk/bin/rayaaotruntime"; [[ -e "$aotrt" || -e "$aotrt.exe" ]] || aotrt="$sdk/bin/dartaotruntime"
+ddcsnap="$sdk/bin/snapshots/raya_devc_aot.snapshot"; [[ -e "$ddcsnap" ]] || ddcsnap="$sdk/bin/snapshots/dartdevc_aot.dart.snapshot"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 raya="$sdk/bin/raya"
 cd "$here"
@@ -118,7 +121,7 @@ for t in "$corpus"/*_test.ray; do
     "$sdk/bin/utils/gen_snapshot" --snapshot-kind=app-aot-elf \
       --elf="$work/$name.so" "$work/$name.aot.dill" || fail "$name (dartkp snapshot)"
   fi
-  "$sdk/bin/dartaotruntime" "$work/$name.so" || fail "$name (dartkp)"
+  "$aotrt" "$work/$name.so" || fail "$name (dartkp)"
   # dart2js
   "$raya" pkg/compiler/lib/src/dart2js.ray --libraries-spec="$sdk/lib/libraries.json" \
     --platform-binaries="$lib/" $flag -o "$work/$name.js" "$t" >"$work/$name.js.log" 2>&1 \

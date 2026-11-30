@@ -67,8 +67,11 @@ class Sdk {
       // non-standard SDK layouts that can involve symlinks (e.g., Homebrew
       // installations, google3 tests, etc).
       if (!_checkArtifactExists(
-        path.join(snapshotsDir, 'dartdev_aot.dart.snapshot'),
-      )) {
+            path.join(snapshotsDir, 'dartdev_aot.dart.snapshot'),
+          ) &&
+          !_checkArtifactExists(
+            path.join(snapshotsDir, 'raya_cli_aot.snapshot'),
+          )) {
         return null;
       }
       return Sdk._(sdkPath, runFromBuildRoot);
