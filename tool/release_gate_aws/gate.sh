@@ -14,6 +14,7 @@
 #   RG_PLATFORMS   default "macos-arm64 linux-x64 linux-arm64 windows-x64"
 #   RG_SEGMENTS    "all" (default) or a comma-separated subset of segments.txt (re-run what failed)
 #   RG_WINDOWS_HOSTS  Windows hosts for windows-x64 (default 1); each builds and runs every N-th segment
+#   RG_LINUX_HOSTS    the same for each Linux platform (default 1)
 #   RG_MAC_HOSTS   EC2 Mac instances (Name tags) for macos-arm64, default "raya-gate-mac-1"; they are kept running
 #   RG_PROFILE     AWS profile (default s7); RG_BUCKET, RG_REGION
 #   RG_LINUX_X64_TYPE / RG_LINUX_ARM64_TYPE / RG_WINDOWS_TYPE   instance types (c7i.16xlarge / c7g.16xlarge / c7i.16xlarge)
@@ -142,9 +143,11 @@ launch_platforms() {
           dispatch_unix "$i" "$run" "$sha" "$plat" "$h"
           break   # one Mac host builds and runs every segment of a macOS platform
         done ;;
-      windows-*)
-        # RG_WINDOWS_HOSTS hosts, each building the tree itself and running every N-th segment (longest first)
+      windows-*|linux-*)
+        # RG_WINDOWS_HOSTS / RG_LINUX_HOSTS hosts per platform, each building the tree itself and running every N-th
+        # segment (segments.txt is longest first)
         local n="${RG_WINDOWS_HOSTS:-1}" k
+        [[ $plat == linux-* ]] && n="${RG_LINUX_HOSTS:-1}"
         for ((k = 1; k <= n; k++)); do
           [[ -n "${RG_WINDOWS_SHARDS:-}" && " $RG_WINDOWS_SHARDS " != *" $k "* ]] && continue
           local h="raya-gate-$plat"; ((n > 1)) && h="raya-gate-$plat-$k"
@@ -154,11 +157,6 @@ launch_platforms() {
           ledger "${li%% *} $h launched for gate run $run (${li#* })"
           s3put "runs/$run/$plat/instance-$h" "$li"
         done ;;
-      *)
-        local li; li=$(launch "$plat" "$run") || { echo "$plat: no region could launch it" >&2; continue; }
-        ledger "${li%% *} $plat launched for gate run $run (${li#* })"
-        segments_for "$plat" | aws s3 cp - "s3://$BUCKET/runs/$run/$plat/assign/raya-gate-$plat" --only-show-errors
-        s3put "runs/$run/$plat/instance-raya-gate-$plat" "$li" ;;
     esac
   done
   for plat in $PLATFORMS; do
@@ -180,7 +178,8 @@ launch_platforms() {
 dispatch_unix() {  # dispatch_unix <instance> <run> <sha> <plat> <host> [region]
   local i="$1" run="$2" sha="$3" plat="$4" host="$5" reg="${6:-$AWS_REGION}" W user win=0
   case "$plat" in macos-*) W=/Volumes/ephemeral0/rg-$run-$plat; user=ec2-user ;; *) W=/opt/rg; user=gate ;; esac
-  [[ $plat == linux-x64 && " $PLATFORMS " == *" windows-x64 "* ]] && win=1
+  # the first linux-x64 host packs its synced tree for the Windows hosts
+  [[ $plat == linux-x64 && " $PLATFORMS " == *" windows-x64 "* && ( $host == raya-gate-linux-x64 || $host == raya-gate-linux-x64-1 ) ]] && win=1
   local body="set -u
 mkdir -p $W/scripts
 export PATH=/usr/local/bin:/snap/bin:\$PATH
