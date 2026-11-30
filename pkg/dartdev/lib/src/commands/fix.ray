@@ -151,7 +151,7 @@ To use the tool, run either ['raya fix --dry-run'] for a preview of the proposed
 
     server.onCrash.then((_) {
       log.stderr('The analysis server shut down unexpectedly.');
-      log.stdout('Please report this at dartbug.com.');
+      log.stdout('Please report this at https://github.com/riptide-compute/raya/issues.');
       io.exit(1);
     });
 
