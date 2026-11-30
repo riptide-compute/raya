@@ -127,7 +127,7 @@ void main() {
 
 ## Bounds-check flags
 
-Every list access in Dart is checked against the list's length. In a hot loop those checks cost time.
+Every list access is checked against the list's length. In a hot loop those checks cost time.
 These AOT passes remove the checks they can prove unnecessary, and keep an exact slow path so that an
 out-of-range access still throws the same `RangeError` at the same point.
 
@@ -162,7 +162,7 @@ out-of-range access still throws the same `RangeError` at the same point.
 |---|---|---|
 | `experimental_shared_data` | off | Allow `@pragma('vm:shared')` fields and the `raya:concurrent` library: data shared between isolates. |
 
-Upstream Dart allows this flag only on its dev and main channels; Raya allows it on every build. See
+Raya allows this flag on every build, stable releases included. See
 [Shared data](../language/shared-data.md), which also covers compiled executables.
 
 ```sh
@@ -190,15 +190,16 @@ covers when it helps and when it doesn't.
 
 ## Listing every flag
 
-`--print-flags` lists every VM flag with its current value and description (about 290 of them; most come
-from Dart). It needs a file to run:
+`--print-flags` lists every VM flag with its current value and description (about 290 of them). It needs a
+file to run:
 
 ```sh
 raya --print-flags main.ray | grep -i raya
 ```
 
+Output, with one deprecated flag left out:
+
 ```text
-enable_deprecated_wait_for: false (Enable deprecated raya:cli waitFor. This feature will be fully removed in Dart 3.4 release. See https://dartbug.com/52121.)
 enable_ffi: true (Disable to make importing raya:ffi an error.)
 enable_mirrors: true (Disable to make importing raya:mirrors an error.)
 raya_check_combining: true (Raya: replace bounds checks on base+c indices in one block by one guard with an exact slow path (AOT).)
@@ -220,7 +221,7 @@ raya_value_sink_escapes: true (Re-allocate @pragma('raya:value') instances and r
 trace_raya_checks: false (Raya: trace SP-006.)
 trace_raya_simd: false (Raya: trace the RayaSimd pass.)
 trace_raya_value: false (Trace @pragma('raya:value') phi splitting and escape sinking.)
-trace_splorbird_patch: false (Raya (SP-013): print what Dart_SplorbirdApplyPatch did.)
+trace_splorbird_patch: false (Raya (SP-013): print what Raya_SplorbirdApplyPatch did.)
 ```
 
 Your program runs after the list. `trace_splorbird_patch` belongs to the embedder API for code push on

@@ -11,8 +11,8 @@ Every runnable example in these pages was run on the Raya SDK and its output is 
 from the language. Every change to the language is listed in [RAYA_PATCHES.md](../../RAYA_PATCHES.md) with the
 test that guards it.
 
-**New to Raya?** Start with [Getting started](getting-started.md). **Coming from Dart?** Read
-[Coming from Dart](coming-from-dart.md); it is short.
+**New to Raya?** Start with [Getting started](getting-started.md). **Bringing existing code?** Read
+[Migrating existing code](migrating.md); it is short.
 
 ## What Raya can do
 
@@ -149,7 +149,7 @@ We write everything we can in Raya, and these are real, measured programs:
 | Page | What it covers |
 |---|---|
 | [Getting started](getting-started.md) | Install, first program, a project, a package, tests, a native executable |
-| [Coming from Dart](coming-from-dart.md) | What is the same, what changed, every renamed thing in one table |
+| [Migrating existing code](migrating.md) | Bringing existing code and packages into Raya, every renamed thing in one table |
 | [FAQ](faq.md) | Packages, platforms, production readiness, testing, licence, speed |
 
 ### Language
