@@ -7,7 +7,7 @@ library from "org-dartlang-test:///main.ray" as main {
 // part "raya:foo/nonexisting.ray";
 //      ^
 //
-// org-dartlang-test:///main.ray:1:6: Error: Dart library 'raya:foo/nonexisting.ray' is not available on this platform.
+// org-dartlang-test:///main.ray:1:6: Error: Raya library 'raya:foo/nonexisting.ray' is not available on this platform.
 // part "raya:foo/nonexisting.ray";
 //      ^
 //

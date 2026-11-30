@@ -18,21 +18,21 @@ class DartClass {}
 
 class DartExtendJSClass extends JSClass {}
 //    ^
-// [web] Dart class 'DartExtendJSClass' cannot extend JS interop class 'JSClass'.
+// [web] Raya class 'DartExtendJSClass' cannot extend JS interop class 'JSClass'.
 
 class DartExtendAnonymousClass extends AnonymousClass {}
 //    ^
-// [web] Dart class 'DartExtendAnonymousClass' cannot extend JS interop class 'AnonymousClass'.
+// [web] Raya class 'DartExtendAnonymousClass' cannot extend JS interop class 'AnonymousClass'.
 
 @JS()
 class JSExtendDartClass extends DartClass {}
 //    ^
-// [web] JS interop class 'JSExtendDartClass' cannot extend Dart class 'DartClass'.
+// [web] JS interop class 'JSExtendDartClass' cannot extend Raya class 'DartClass'.
 
 @JS()
 @anonymous
 class AnonymousExtendDartClass extends DartClass {}
 //    ^
-// [web] JS interop class 'AnonymousExtendDartClass' cannot extend Dart class 'DartClass'.
+// [web] JS interop class 'AnonymousExtendDartClass' cannot extend Raya class 'DartClass'.
 
 void main() {}

@@ -10,7 +10,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:32:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:32:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 // Context: The unavailable library 'raya:ui' is imported through these packages:
@@ -34,7 +34,7 @@ library;
 //     main.no_link.ray => main_lib2.ray => main_lib3.ray => raya:ui
 //
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:36:8: Error: Dart library 'raya:html' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:36:8: Error: Raya library 'raya:html' is not available on this platform.
 // import 'raya:html';
 //        ^
 // Context: The unavailable library 'raya:html' is imported through these packages:
@@ -58,7 +58,7 @@ library;
 //     main.no_link.ray => main_lib2.ray => main_lib3.ray => raya:html
 //
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:37:8: Error: Dart library 'raya:js' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib.ray:37:8: Error: Raya library 'raya:js' is not available on this platform.
 // import 'raya:js';
 //        ^
 // Context: The unavailable library 'raya:js' is imported through these packages:
@@ -123,15 +123,15 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:5:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:5:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:9:8: Error: Dart library 'raya:html' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:9:8: Error: Raya library 'raya:html' is not available on this platform.
 // import 'raya:html';
 //        ^
 //
-// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:10:8: Error: Dart library 'raya:js' is not available on this platform.
+// pkg/front_end/testcases/general/unresolved_dart_library/main_lib3.ray:10:8: Error: Raya library 'raya:js' is not available on this platform.
 // import 'raya:js';
 //        ^
 //

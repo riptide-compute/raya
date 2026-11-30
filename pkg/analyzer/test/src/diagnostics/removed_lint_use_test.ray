@@ -35,7 +35,7 @@ linter:
     await resolveTestCodeWithDiagnostics(r'''
 // ignore_for_file: super_goes_last
 //                  ^^^^^^^^^^^^^^^
-// [diag.removedLintUse] 'super_goes_last' was removed in Dart '3.0.0'
+// [diag.removedLintUse] 'super_goes_last' was removed in SDK version '3.0.0'
 
 void f() { }
 ''');
@@ -45,7 +45,7 @@ void f() { }
     await resolveTestCodeWithDiagnostics(r'''
 // ignore: super_goes_last
 //         ^^^^^^^^^^^^^^^
-// [diag.removedLintUse] 'super_goes_last' was removed in Dart '3.0.0'
+// [diag.removedLintUse] 'super_goes_last' was removed in SDK version '3.0.0'
 void f() { }
 ''');
   }

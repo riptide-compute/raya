@@ -20,7 +20,7 @@ class UseOfNativeExtensionTest extends PubPackageResolutionTest {
     await resolveTestCodeWithDiagnostics(r'''
 /// @docImport 'dart-ext:x';
 //             ^^^^^^^^^^^^
-// [diag.useOfNativeExtension] Dart native extensions are deprecated and aren't available in Dart 2.15.
+// [diag.useOfNativeExtension] Native extensions are deprecated and aren't available in Raya.
 library;
 ''');
   }
@@ -29,7 +29,7 @@ library;
     await resolveTestCodeWithDiagnostics(r'''
 export 'dart-ext:x';
 //     ^^^^^^^^^^^^
-// [diag.useOfNativeExtension] Dart native extensions are deprecated and aren't available in Dart 2.15.
+// [diag.useOfNativeExtension] Native extensions are deprecated and aren't available in Raya.
 ''');
   }
 
@@ -37,7 +37,7 @@ export 'dart-ext:x';
     await resolveTestCodeWithDiagnostics(r'''
 import 'dart-ext:x';
 //     ^^^^^^^^^^^^
-// [diag.useOfNativeExtension] Dart native extensions are deprecated and aren't available in Dart 2.15.
+// [diag.useOfNativeExtension] Native extensions are deprecated and aren't available in Raya.
 ''');
   }
 }

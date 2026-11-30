@@ -8,7 +8,7 @@ extension type Window._(JSObject _) implements JSObject {}
 
 void main() {
   int dartInt = 0;
-  // DRY_RUN: 6, Cast from 'int' to 'JSObject' casts a Dart value to a JS
+  // DRY_RUN: 6, Cast from 'int' to 'JSObject' casts a Raya value to a JS
   // interop type
   dartInt as JSObject;
   // DRY_RUN: 7, Runtime check between 'int' and 'JSBoolean' checks whether a

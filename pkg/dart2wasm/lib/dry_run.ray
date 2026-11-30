@@ -91,7 +91,7 @@ class _DryRunError {
 /// ```
 /// Found incompatibilities with WebAssembly.
 ///
-/// package:dryrun/test.ray 6:7 - JS interop class 'B' cannot extend Dart class 'A'. (2)
+/// package:dryrun/test.ray 6:7 - JS interop class 'B' cannot extend Raya class 'A'. (2)
 /// ````
 class DryRunSummarizer {
   final _avoidDoubleAndIntChecks = AvoidDoubleAndIntChecks();

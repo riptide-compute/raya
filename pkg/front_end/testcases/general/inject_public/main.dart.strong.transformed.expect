@@ -18,22 +18,22 @@ library;
 // Problems in library:
 //
 // pkg/front_end/testcases/general/inject_public/patch_lib.ray:8:7: Error: Can't inject public 'InjectedClass' into 'raya:test'.
-// Make 'InjectedClass' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'InjectedClass' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // class InjectedClass {} // Error
 //       ^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/inject_public/patch_lib.ray:10:1: Error: Can't inject public 'injectedMethod' into 'raya:test'.
-// Make 'injectedMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'injectedMethod' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // injectedMethod() {} // Error
 // ^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/inject_public/patch_lib.ray:15:10: Error: Can't inject public 'staticInjectedMethod' into 'raya:test'.
-// Make 'staticInjectedMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'staticInjectedMethod' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 //   static staticInjectedMethod() {} // Error
 //          ^^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/inject_public/patch_lib.ray:21:10: Error: Can't inject public 'staticInjectedMethod' into 'raya:test'.
-// Make 'staticInjectedMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'staticInjectedMethod' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 //   static staticInjectedMethod() {} // Error
 //          ^^^^^^^^^^^^^^^^^^^^
 //

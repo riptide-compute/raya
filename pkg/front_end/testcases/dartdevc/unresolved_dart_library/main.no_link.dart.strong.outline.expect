@@ -1,35 +1,35 @@
 //
 // Problems outside component:
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/flutter_package/lib/export_flutter_lib.ray:7:1: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/flutter_package/lib/export_flutter_lib.ray:7:1: Error: Raya library 'raya:ui' is not available on this platform.
 // export 'raya:ui';
 // ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/flutter_package/lib/import_flutter_lib.ray:7:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/flutter_package/lib/import_flutter_lib.ray:7:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/export_flutter_lib1.ray:7:1: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/export_flutter_lib1.ray:7:1: Error: Raya library 'raya:ui' is not available on this platform.
 // export 'raya:ui';
 // ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/import_flutter_lib1.ray:7:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/import_flutter_lib1.ray:7:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/vm_package/lib/export_vm_lib.ray:9:1: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/vm_package/lib/export_vm_lib.ray:9:1: Error: Raya library 'raya:cli' is not available on this platform.
 // export 'raya:cli';
 // ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/vm_package/lib/import_vm_lib.ray:9:8: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/vm_package/lib/import_vm_lib.ray:9:8: Error: Raya library 'raya:cli' is not available on this platform.
 // import 'raya:cli';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/export_vm_lib1.ray:9:1: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/export_vm_lib1.ray:9:1: Error: Raya library 'raya:cli' is not available on this platform.
 // export 'raya:cli';
 // ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/import_vm_lib1.ray:9:8: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/user_package/lib/import_vm_lib1.ray:9:8: Error: Raya library 'raya:cli' is not available on this platform.
 // import 'raya:cli';
 //        ^
 //
@@ -46,7 +46,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib.ray:32:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib.ray:32:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 // Context: The unavailable library 'raya:ui' is imported through these packages:
@@ -70,7 +70,7 @@ library;
 //     main.no_link.ray => main_lib2.ray => main_lib3.ray => raya:ui
 //
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib.ray:33:8: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib.ray:33:8: Error: Raya library 'raya:cli' is not available on this platform.
 // import 'raya:cli';
 //        ^
 // Context: The unavailable library 'raya:cli' is imported through these packages:
@@ -135,11 +135,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib3.ray:5:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib3.ray:5:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib3.ray:6:8: Error: Dart library 'raya:cli' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_dart_library/main_lib3.ray:6:8: Error: Raya library 'raya:cli' is not available on this platform.
 // import 'raya:cli';
 //        ^
 //

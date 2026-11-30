@@ -11,6 +11,6 @@ library ray.async;
 part 'raya:async/future.ray';
 //   ^^^^^^^^^^^^^^^^^^^^^^^^
 // [cfe] Can't use 'org-dartlang-untranslatable-uri:dart%3Aasync%2Ffuture.ray' as a part, because it has no 'part of' declaration.
-// [cfe] Dart library 'raya:async/future.ray' is not available on this platform.
+// [cfe] Raya library 'raya:async/future.ray' is not available on this platform.
 // [analyzer] COMPILE_TIME_ERROR.PART_OF_DIFFERENT_LIBRARY
 main() {}

@@ -60,7 +60,7 @@ base class NativeClassy extends NativeFieldWrapperClass1 {
   external void toImageSync(int width, int height, Object outImage);
   //            ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-  // [cfe] Expected type 'void Function(Pointer<Void>, int, int, Object)' to be 'Never Function(Pointer<Void>, int, int, Object?)', which is the Dart type corresponding to 'NativeFunction<Handle Function(Pointer<Void>, Uint32, Uint32, Handle)>'.
+  // [cfe] Expected type 'void Function(Pointer<Void>, int, int, Object)' to be 'Never Function(Pointer<Void>, int, int, Object?)', which is the Raya type corresponding to 'NativeFunction<Handle Function(Pointer<Void>, Uint32, Uint32, Handle)>'.
 }
 
 // Error: Too many Native parameters.
@@ -109,19 +109,19 @@ external static int badNamedParam();
 // [cfe] Can't have modifier 'static' here.
 //                  ^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_NATIVE_FUNCTION_TYPE
-// [cfe] Expected type 'int Function()' to be 'void Function()', which is the Dart type corresponding to 'NativeFunction<Void Function()>'.
+// [cfe] Expected type 'int Function()' to be 'void Function()', which is the Raya type corresponding to 'NativeFunction<Void Function()>'.
 
 @Native<IntPtr Function(Double)>(symbol: 'doesntmatter')
 external int wrongFfiParameter(int v);
 //           ^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-// [cfe] Expected type 'int Function(int)' to be 'int Function(double)', which is the Dart type corresponding to 'NativeFunction<IntPtr Function(Double)>'.
+// [cfe] Expected type 'int Function(int)' to be 'int Function(double)', which is the Raya type corresponding to 'NativeFunction<IntPtr Function(Double)>'.
 
 @Native<IntPtr Function(IntPtr)>(symbol: 'doesntmatter')
 external double wrongFfiReturnType(int v);
 //              ^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-// [cfe] Expected type 'double Function(int)' to be 'int Function(int)', which is the Dart type corresponding to 'NativeFunction<IntPtr Function(IntPtr)>'.
+// [cfe] Expected type 'double Function(int)' to be 'int Function(int)', which is the Raya type corresponding to 'NativeFunction<IntPtr Function(IntPtr)>'.
 
 @Native<IntPtr Function(int)>(symbol: 'doesntmatter')
 // [error column 2]
