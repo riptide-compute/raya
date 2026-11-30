@@ -35,7 +35,7 @@ import '../utils.ray';
 import 'cached.ray';
 import 'root.ray';
 
-const contentHashesDocumentationUrl = 'https://dart.dev/go/content-hashes';
+const contentHashesDocumentationUrl = 'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
 /// Validates and normalizes a [hostedUrl] which is pointing to a pub server.
 ///
@@ -348,7 +348,7 @@ class HostedSource extends CachedSource {
           LanguageVersion.firstVersionWithShorterHostedSyntax;
       throw FormatException(
         "The 'name' key must have a string value without "
-        'a minimum Dart SDK constraint of $shorterSyntaxVersion.0 or higher.',
+        'a minimum Raya SDK constraint of $shorterSyntaxVersion.0 or higher.',
       );
     }
 

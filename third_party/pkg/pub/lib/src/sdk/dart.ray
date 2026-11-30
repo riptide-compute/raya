@@ -16,7 +16,7 @@ import 'sdk_package_config.ray';
 /// Unlike other SDKs, this is always available.
 class DartSdk extends Sdk {
   @override
-  String get name => 'Dart';
+  String get name => 'Raya';
   @override
   bool get isAvailable => true;
   @override

@@ -24,9 +24,9 @@ class SdkConstraintValidator extends Validator {
       if (originalConstraint.max == null) {
         errors.add(
           'Published packages should have an upper bound constraint on the '
-          'Dart SDK (typically this should restrict to less than the next '
+          'Raya SDK (typically this should restrict to less than the next '
           'major version to guard against breaking changes).\n'
-          'See https://dart.dev/tools/pub/pubspec#sdk-constraints for '
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for '
           'instructions on setting an sdk version constraint.',
         );
       }
@@ -38,11 +38,11 @@ class SdkConstraintValidator extends Validator {
           constraintMin.isPreRelease &&
           !packageVersion.isPreRelease) {
         warnings.add(
-          'Packages with an SDK constraint on a pre-release of the Dart SDK '
+          'Packages with an SDK constraint on a pre-release of the Raya SDK '
           'should themselves be published as a pre-release version. '
-          'If this package needs Dart version $constraintMin, consider '
+          'If this package needs Raya version $constraintMin, consider '
           'publishing the package as a pre-release instead.\n'
-          'See https://dart.dev/tools/pub/publishing#publishing-prereleases '
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md '
           'For more information on pre-releases.',
         );
       }

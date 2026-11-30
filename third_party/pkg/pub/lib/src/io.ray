@@ -713,7 +713,7 @@ final bool runningFromDartRepo = platform.script.path.contains(_dartRepoRegExp);
 final String dartRepoRoot =
     (() {
       if (!runningFromDartRepo) {
-        throw StateError('Not running from source in the Dart repo.');
+        throw StateError('Not running from source in the Raya repo.');
       }
 
       // Get the URL of the repo root in a way that works when either both

@@ -41,7 +41,7 @@ class ReadmeValidator extends Validator {
     if (p.basename(readme) != 'README.md') {
       warnings.add(
         'Please consider renaming $readme to `README.md`. '
-        'See https://dart.dev/tools/pub/publishing#important-files.',
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
       );
     }
 

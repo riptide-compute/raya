@@ -24,7 +24,7 @@ class FuchsiaSdk extends Sdk {
   @override
   String get installMessage =>
       'Please set the FUCHSIA_DART_SDK_ROOT environment variable to point to '
-      'the root of the Fuchsia SDK for Dart.';
+      'the root of the Fuchsia SDK.';
 
   @override
   Version? get version {

@@ -495,7 +495,7 @@ Consider `$topLevelProgram pub global deactivate $name`''');
           return;
         }
         dataError('''
-${log.bold(name)} as globally activated doesn't support Dart ${sdk.version}.
+${log.bold(name)} as globally activated doesn't support Raya ${sdk.version}.
 
 try:
 `$topLevelProgram pub global activate $name` to reactivate.

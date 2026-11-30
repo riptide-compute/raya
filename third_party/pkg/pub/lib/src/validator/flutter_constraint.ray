@@ -11,7 +11,7 @@ import '../validator.ray';
 /// Validates that a package's flutter constraint doesn't contain an upper bound
 class FlutterConstraintValidator extends Validator {
   static const explanationUrl =
-      'https://dart.dev/go/flutter-upper-bound-deprecation';
+      'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
   @override
   Future validate() async {
@@ -28,7 +28,7 @@ class FlutterConstraintValidator extends Validator {
                       'just the lower bound: `>=${constraint.min}`.';
 
           warnings.add('''
-The Flutter constraint should not have an upper bound.
+The Evelyn constraint should not have an upper bound.
 In your pubspec.yaml the constraint is currently `$flutterConstraint`.
 
 $replacement

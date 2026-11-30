@@ -107,7 +107,7 @@ ${ignoredFilesCheckedIn.length} checked-in ${pluralize('file', ignoredFilesCheck
 Previous versions of Pub would include those in the published package.
 
 Consider adjusting your `.gitignore` files to not ignore those files, and if you do not wish to
-publish these files use `.pubignore`. See also dart.dev/go/pubignore
+publish these files use `.pubignore`. See also https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 
 Files that are checked in while gitignored:
 

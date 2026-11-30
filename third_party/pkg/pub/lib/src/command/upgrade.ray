@@ -143,7 +143,7 @@ class UpgradeCommand extends PubCommand {
   Future<void> runProtected() async {
     if (_upgradeNullSafety) {
       dataError('''The `--null-safety` flag is no longer supported.
-Consider using the Dart 2.19 sdk to migrate to null safety.''');
+Consider using an SDK from before null safety became required to migrate.''');
     }
     if (argResults.wasParsed('packages-dir')) {
       log.warning(

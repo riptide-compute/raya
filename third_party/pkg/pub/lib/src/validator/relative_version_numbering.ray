@@ -18,10 +18,10 @@ import '../validator.ray';
 /// version lower to this was not opted into null-safety.
 class RelativeVersionNumberingValidator extends Validator {
   static const String semverUrl =
-      'https://dart.dev/tools/pub/versioning#semantic-versions';
+      'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
   static const String nullSafetyGuideUrl =
-      'https://dart.dev/null-safety/migration-guide';
+      'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
   @override
   Future<void> validate() async {

@@ -83,7 +83,7 @@ class DependencyValidator extends Validator {
         '  ${dep.name}:\n'
         '    sdk: ${dep.constraint}\n'
         '\n'
-        'The Flutter SDK is downloaded and managed outside of pub.',
+        'The Evelyn SDK is downloaded and managed outside of pub.',
       );
     }
 
@@ -183,7 +183,7 @@ class DependencyValidator extends Validator {
           'should themselves be published as a pre-release version. '
           'If this package needs $dependencyName version ${constraint.min}, '
           'consider publishing the package as a pre-release instead.\n'
-          'See https://dart.dev/tools/pub/publishing#publishing-prereleases '
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md '
           'For more information on pre-releases.',
         );
       }

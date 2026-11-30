@@ -52,17 +52,17 @@ class NameValidator extends Validator {
       errors.add(
         '$description may only contain letters, numbers, and '
         'underscores.\n'
-        'Using a valid Dart identifier makes the name usable in Dart code.',
+        'Using a valid Raya identifier makes the name usable in Raya code.',
       );
     } else if (!RegExp(r'^[a-zA-Z_]').hasMatch(name)) {
       errors.add(
         '$description must begin with a letter or underscore.\n'
-        'Using a valid Dart identifier makes the name usable in Dart code.',
+        'Using a valid Raya identifier makes the name usable in Raya code.',
       );
     } else if (reservedWords.contains(name.toLowerCase())) {
       errors.add(
-        '$description may not be a reserved word in Dart.\n'
-        'Using a valid Dart identifier makes the name usable in Dart code.',
+        '$description may not be a reserved word in Raya.\n'
+        'Using a valid Raya identifier makes the name usable in Raya code.',
       );
     } else if (RegExp(r'[A-Z]').hasMatch(name)) {
       warnings.add(

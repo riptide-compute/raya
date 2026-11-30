@@ -25,7 +25,7 @@ class ChangelogValidator extends Validator {
     if (changelog == null) {
       warnings.add(
         'Please add a `CHANGELOG.md` to your package. '
-        'See https://dart.dev/tools/pub/publishing#important-files.',
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
       );
       return;
     }
@@ -33,7 +33,7 @@ class ChangelogValidator extends Validator {
     if (p.basename(changelog) != 'CHANGELOG.md') {
       warnings.add(
         'Please consider renaming $changelog to `CHANGELOG.md`. '
-        'See https://dart.dev/tools/pub/publishing#important-files.',
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
       );
     }
 

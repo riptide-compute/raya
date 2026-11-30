@@ -47,7 +47,7 @@ class CacheRepairCommand extends PubCommand {
       if (!entrypoint.canFindWorkspaceRoot) {
         log.message(
           'No pubspec.yaml found. '
-          'Run from a Dart project or use --all to repair all cached packages.',
+          'Run from a Raya project or use --all to repair all cached packages.',
         );
         return;
       }

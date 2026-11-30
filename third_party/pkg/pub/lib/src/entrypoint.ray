@@ -1189,7 +1189,7 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
       if (generatorVersion == null ||
           generatorVersion.major != sdk.version.major ||
           generatorVersion.minor != sdk.version.minor) {
-        log.fine('The Dart SDK was updated since last package resolution.');
+        log.fine('The Raya SDK was updated since last package resolution.');
         return false;
       }
       return true;
@@ -1205,12 +1205,12 @@ To update `$lockFilePath` run `$topLevelProgram pub get`$suffix without
             ? null
             : p.toUri(p.absolute(flutter.rootDirectory!)).toString();
     if (packageConfig.additionalProperties['flutterRoot'] != flutterRoot) {
-      log.fine('Flutter has moved since last invocation.');
+      log.fine('Evelyn has moved since last invocation.');
       return null;
     }
     if (packageConfig.additionalProperties['flutterVersion'] !=
         (flutter.isAvailable ? flutter.version.toString() : null)) {
-      log.fine('Flutter has updated since last invocation.');
+      log.fine('Evelyn has updated since last invocation.');
       return null;
     }
     // If the pub cache was moved we should have a new resolution.
@@ -1396,7 +1396,7 @@ You should edit $pubspecPath to contain an SDK constraint:
 environment:
   sdk: '${suggestedConstraint.asCompatibleWithIfPossible()}'
 
-See https://dart.dev/go/sdk-constraint
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 ''');
     }
     if (!LanguageVersion.fromSdkConstraint(
@@ -1406,9 +1406,9 @@ See https://dart.dev/go/sdk-constraint
 The lower bound of "sdk: '$dartSdkConstraint'" must be 2.12.0'
 or higher to enable null safety.
 
-The current Dart SDK (${sdk.version}) only supports null safety.
+The current Raya SDK (${sdk.version}) only supports null safety.
 
-For details, see https://dart.dev/null-safety
+For details, see https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 ''');
     }
     for (final sdk in pubspec.sdkConstraints.keys) {
@@ -1427,7 +1427,7 @@ Did you mean to add it as a dependency?
 Either remove the constraint, or upgrade to a version of pub that supports the
 given sdk.
 
-See https://dart.dev/go/sdk-constraint
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 ''', keyNode.span);
       }
     }
@@ -1481,7 +1481,7 @@ See https://dart.dev/go/sdk-constraint
     }
     if (deletedAny) {
       log.warning(
-        'See https://dart.dev/go/workspaces-stray-files for details.',
+        'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for details.',
       );
     }
   }

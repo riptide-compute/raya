@@ -103,7 +103,7 @@ class PubCommandRunner extends CommandRunner<int> implements PubTopLevel {
   PubCommandRunner()
     : super(
         'pub',
-        'Pub is a package manager for Dart.',
+        'Pub is the package manager for Raya.',
         usageLineLength: lineLength,
       ) {
     argParser.addFlag('version', negatable: false, help: 'Print pub version.');

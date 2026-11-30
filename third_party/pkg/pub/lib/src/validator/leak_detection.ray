@@ -23,7 +23,7 @@ import '../validator.ray';
 const _asciiAllowInvalid = AsciiCodec(allowInvalid: true);
 
 /// Link to the documentation for the `false_secrets` key in `pubspec.yaml`.
-const _falseSecretsDocumentationLink = 'https://dart.dev/go/false-secrets';
+const _falseSecretsDocumentationLink = 'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
 /// A validator that validates attempts to find secrets that are about to be
 /// accidentally leaked.
@@ -336,7 +336,7 @@ final leakPatterns = List<LeakPattern>.unmodifiable([
     ],
   ),
   LeakPattern._(
-    kind: 'Google API Key',
+    kind: 'Cloud API Key',
     pattern: r'''[^0-9A-Za-z\-_](AIza[0-9A-Za-z\-_]{35})[^0-9A-Za-z\-_]''',
     // Added a requirement that start/end is differnet from [^0-9A-Za-z\-_]
     // This minimize false positives in large base64 blobs.
@@ -371,7 +371,7 @@ final leakPatterns = List<LeakPattern>.unmodifiable([
     ],
   ),
   LeakPattern._(
-    kind: 'Google OAuth ID',
+    kind: 'OAuth Client ID',
     pattern: r'[0-9]+-([0-9A-Za-z_]{32})\.apps\.googleusercontent\.com',
     entropyThresholds: {
       // Add entropy requirement for the first group, only the random part of
@@ -412,7 +412,7 @@ final leakPatterns = List<LeakPattern>.unmodifiable([
     ],
   ),
   LeakPattern._(
-    kind: 'Google OAuth Refresh Token',
+    kind: 'OAuth Refresh Token',
     pattern: r'[^0-9A-Za-z_\-/+&](1//?[0-9A-Za-z_-]{28,255})[^0-9A-Za-z_\-/+=]',
     // We don't know length of the format, probably there isn't a formal one.
     // But shorter than 28 or longer than 255 seems unlikely. Maybe it could be
@@ -454,7 +454,7 @@ final leakPatterns = List<LeakPattern>.unmodifiable([
     ],
   ),
   LeakPattern._(
-    kind: 'Google OAuth Access Token',
+    kind: 'OAuth Access Token',
     pattern: r'[^0-9A-Za-z._-]ya29\.([0-9A-Za-z_-]{30,255})[^0-9A-Za-z._-]',
     // Added minimum size of 30 to minimize false positives
     entropyThresholds: {
