@@ -135,9 +135,10 @@ def main():
         mv('dart.sym', 'raya.sym')
     for f in ('dart.bat', 'dart2js', 'dart2js.bat', 'dart2js_developer', 'dart2js_developer.bat'):
         rm('bin/' + f)
-    for old in ('dartvm', 'dartaotruntime'):
-        for ext in (exe, '.sym', '.pdb'):
-            mv(old + ext, raya_release_name(old) + ext)
+    # dartvm, dartaotruntime and the sanitizer runtimes (dartaotruntime_asan, ...), with .sym/.pdb
+    for f in sorted(os.listdir(b)):
+        if f.startswith(('dartvm', 'dartaotruntime')):
+            mv(f, raya_release_name(f))
     snaps = os.path.join(b, 'snapshots')
     if os.path.isdir(snaps):
         for f in sorted(os.listdir(snaps)):
