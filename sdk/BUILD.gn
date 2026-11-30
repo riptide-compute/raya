@@ -767,7 +767,7 @@ copy("copy_upstream_licenses") {
   sources = [
     "../licenses/README.md",
     "../licenses/UPSTREAM-AUTHORS",
-    "../licenses/UPSTREAM-BSD-3-Clause.txt",
+    "../licenses/THIRD_PARTY_BSD.txt",
   ]
   outputs = [ "$root_out_dir/$dart_sdk_output/licenses/{{source_file_part}}" ]
 }

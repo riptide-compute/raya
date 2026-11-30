@@ -28,7 +28,7 @@ def BuildOptions():
 
 def GenerateCopyright(filename):
     license_lines = []
-    for name in ['LICENSE', join('licenses', 'UPSTREAM-BSD-3-Clause.txt')]:
+    for name in ['LICENSE', join('licenses', 'THIRD_PARTY_BSD.txt')]:
         with open(join(DART_DIR, name)) as lf:
             license_lines += lf.readlines() + ['\n']
 
