@@ -1,0 +1,70 @@
+// Copyright (c) 2026, Riptide. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Loads the native extension run.sh built from raya_c_api_ext.c (Raya C API,
+// dynamically linked) and raya_c_api_direct.c (Raya_* symbols), and checks
+// each call. Usage: raya run raya_c_api_ext_test.ray <library> [--no-direct]
+
+import 'raya:async';
+import 'raya:ffi';
+import 'raya:io';
+import 'raya:isolate';
+
+var failures = 0;
+
+void check(bool ok, String what) {
+  print('${ok ? 'ok  ' : 'FAIL'} $what');
+  if (!ok) failures++;
+}
+
+Future<void> main(List<String> args) async {
+  final lib = DynamicLibrary.open(args[0]);
+  final direct = !args.contains('--no-direct');
+
+  final init = lib.lookupFunction<IntPtr Function(Pointer<Void>), int Function(Pointer<Void>)>('ext_init');
+  final post = lib.lookupFunction<Bool Function(Int64), bool Function(int)>('ext_post');
+  final sendPort = lib.lookupFunction<Handle Function(Int64), Object Function(int)>('ext_send_port');
+  final echo = lib.lookupFunction<Handle Function(Handle), Object Function(Object)>('ext_echo');
+  final isNull = lib.lookupFunction<Bool Function(Handle), bool Function(Object)>('ext_is_null');
+  final openPort = lib.lookupFunction<Int64 Function(), int Function()>('ext_open_port');
+  final closePort = lib.lookupFunction<Bool Function(Int64), bool Function(int)>('ext_close_port');
+
+  final minor = init(NativeApi.initializeApiDLData);
+  check(minor >= 0, 'Raya_InitializeApiDL accepts the runtime (header minor $minor, runtime ${NativeApi.majorVersion}.${NativeApi.minorVersion})');
+  if (minor < 0) exit(1);
+
+  final rp = ReceivePort();
+  final messages = StreamIterator(rp);
+  Future<Object?> next() async => await messages.moveNext().timeout(const Duration(seconds: 20)) ? messages.current : null;
+
+  check(post(rp.sendPort.nativePort), 'Raya_PostCObject_DL returns true');
+  check(await next() == 42, 'Raya_PostCObject_DL posted 42');
+  check(await next() == 'Raya_PostCObject_DL', 'Raya_PostCObject_DL posted a string');
+
+  final mine = sendPort(rp.sendPort.nativePort);
+  check(mine is SendPort, 'Raya_NewSendPort_DL makes a SendPort');
+  (mine as SendPort).send('through Raya_NewSendPort_DL');
+  check(await next() == 'through Raya_NewSendPort_DL', 'a message through that SendPort arrives');
+
+  final port = openPort();
+  check(port != 0, 'Raya_NewNativePort_DL opens a native port');
+  (sendPort(port) as SendPort).send([rp.sendPort, 41]);
+  check(await next() == 42, 'the native port handler answers with Raya_PostInteger_DL');
+  check(closePort(port), 'Raya_CloseNativePort_DL closes it');
+
+  final object = <String>['handle'];
+  check(identical(echo(object), object), 'a Raya_Handle round trip (Raya_IsError_DL) keeps identity');
+  check(!isNull(object), 'Raya_IsNull_DL');
+
+  if (direct) {
+    final directInt = lib.lookupFunction<Handle Function(Int64), Object Function(int)>('ext_direct_int');
+    final directString = lib.lookupFunction<Handle Function(), Object Function()>('ext_direct_string');
+    check(directInt(1 << 40) == 1 << 40, 'Raya_NewInteger, linked by its exported Raya_* name');
+    check(directString() == 'Raya_NewStringFromCString', 'Raya_NewStringFromCString, linked by its exported Raya_* name');
+  }
+
+  rp.close();
+  print(failures == 0 ? 'raya c api extension: all passed' : 'raya c api extension: $failures failed');
+  exit(failures == 0 ? 0 : 1);
+}
