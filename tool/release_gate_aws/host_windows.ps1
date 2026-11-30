@@ -116,7 +116,10 @@ $pkgArgs = @("$sdkRoot\tool\raya_package_sdk.py", $outSdk, "$W\stage")
 if ($dll) { $pkgArgs += @('--runtime-lib', $dll.FullName) }
 & python @pkgArgs
 if ($LASTEXITCODE -ne 0) { Put "$R/build/status" "FAIL package $(Get-Date -Format u)"; SyncLog; exit 1 }
-Compress-Archive -Path "$W\stage\raya-sdk" -DestinationPath "$W\candidate\$zip" -Force
+# bsdtar (C:\Windows\System32\tar.exe) writes forward-slash entry names; Compress-Archive in Windows PowerShell 5.1
+# writes backslashes, which unzip -Z1 and other tools read as one file name (raya-sdk\bin\raya.exe)
+& "$env:SystemRoot\System32\tar.exe" -a -c -f "$W\candidate\$zip" -C "$W\stage" raya-sdk
+if ($LASTEXITCODE -ne 0) { Put "$R/build/status" "FAIL zip $(Get-Date -Format u)"; SyncLog; exit 1 }
 $h = (Get-FileHash "$W\candidate\$zip").Hash.ToLower()
 Set-Content "$W\candidate\SHA256SUMS" "$h  $zip"
 Set-Content "$W\candidate\MANIFEST.txt" @("zip: $zip", "version: $verLine", "source: riptide-compute/raya $Sha",
