@@ -81,7 +81,7 @@ DEFINE_FLAG(charp,
             timeline_streams,
             nullptr,
             "Comma separated list of timeline streams to record. "
-            "Valid values: all, API, Compiler, CompilerVerbose, Dart, "
+            "Valid values: all, API, Compiler, CompilerVerbose, Raya, "
             "Debugger, Embedder, GC, Isolate, Microtask, and VM.");
 DEFINE_FLAG(charp,
             timeline_recorder,

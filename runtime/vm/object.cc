@@ -1113,7 +1113,7 @@ void Object::Init(IsolateGroup* isolate_group) {
 
   String& error_str = String::Handle();
   error_str = String::New(
-      "Callbacks into the Dart VM are currently prohibited. Either there are "
+      "Callbacks into the Raya VM are currently prohibited. Either there are "
       "outstanding pointers from Dart_TypedDataAcquireData that have not been "
       "released with Dart_TypedDataReleaseData, or a finalizer is running.",
       Heap::kOld);
@@ -5106,7 +5106,7 @@ ObjectPtr Instance::EvaluateCompiledExpression(
 #else
   if (IsInternalOnlyClassId(klass.id()) || (klass.id() == kTypeArgumentsCid)) {
     const auto& exception = Instance::Handle(
-        zone, String::New("Expressions can be evaluated only with regular Dart "
+        zone, String::New("Expressions can be evaluated only with regular Raya "
                           "instances/classes."));
     return UnhandledException::New(exception, StackTrace::null_instance());
   }

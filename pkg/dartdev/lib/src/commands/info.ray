@@ -63,7 +63,15 @@ class _DumpCommand extends DartdevCommand {
     print('');
     print('#### General info');
     print('');
-    print('- Raya ${Platform.version}');
+    // Raya's version as `raya --version` prints it (the VM's own version
+    // string is the upstream language version).
+    var rayaVersion = 'Raya ${Platform.version}';
+    try {
+      final r = Process.runSync(Platform.resolvedExecutable, ['--version']);
+      final line = '${r.stdout}${r.stderr}'.trim().split('\n').first.trim();
+      if (r.exitCode == 0 && line.startsWith('Raya ')) rayaVersion = line;
+    } on ProcessException catch (_) {}
+    print('- $rayaVersion');
     print(
       '- on ${Platform.operatingSystem} / '
       '${Platform.operatingSystemVersion}',

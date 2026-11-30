@@ -79,7 +79,7 @@ DECLARE_FLAG(bool, print_class_table);
 DEFINE_FLAG(bool,
             trace_splorbird_patch,
             false,
-            "Raya (SP-013): print what Dart_SplorbirdApplyPatch did.");
+            "Raya (SP-013): print what the Splorbird patch call did.");
 #if defined(DEBUG) && !defined(DART_PRECOMPILED_RUNTIME)
 DEFINE_FLAG(bool,
             check_function_fingerprints,
@@ -834,7 +834,7 @@ DART_EXPORT void Dart_PropagateError(Dart_Handle handle) {
   if (thread->top_exit_frame_info() == 0) {
     // There are no dart frames on the stack so it would be illegal to
     // propagate an error here.
-    FATAL("No Dart frames on stack, cannot propagate error.");
+    FATAL("No Raya frames on stack, cannot propagate error.");
   }
   // Unwind all the API scopes till the exit frame before propagating.
   const Error* error;
@@ -2689,7 +2689,7 @@ DART_EXPORT Dart_Handle Dart_NewIntegerFromUint64(uint64_t value) {
   if (Integer::IsValueInRange(value)) {
     return Api::NewHandle(T, Integer::NewFromUint64(value));
   }
-  return Api::NewError("%s: Cannot create Dart integer from value %" Pu64,
+  return Api::NewError("%s: Cannot create a Raya integer from value %" Pu64,
                        CURRENT_FUNC, value);
 }
 
@@ -2700,7 +2700,7 @@ DART_EXPORT Dart_Handle Dart_NewIntegerFromHexCString(const char* str) {
   const String& str_obj = String::Handle(Z, String::New(str));
   IntegerPtr integer = Integer::New(str_obj);
   if (integer == Integer::null()) {
-    return Api::NewError("%s: Cannot create Dart integer from string %s",
+    return Api::NewError("%s: Cannot create a Raya integer from string %s",
                          CURRENT_FUNC, str);
   }
   return Api::NewHandle(T, integer);
@@ -3473,7 +3473,7 @@ static ObjectPtr ThrowArgumentError(const char* exception_message) {
     // There are no dart frames on the stack so it would be illegal to
     // throw an exception here.
     const String& message = String::Handle(
-        String::New("No Dart frames on stack, cannot throw exception"));
+        String::New("No Raya frames on stack, cannot throw exception"));
     return ApiError::New(message);
   }
   // Unwind all the API scopes till the exit frame before throwing an
@@ -4949,7 +4949,7 @@ DART_EXPORT Dart_Handle Dart_ThrowException(Dart_Handle exception) {
   if (thread->top_exit_frame_info() == 0) {
     // There are no dart frames on the stack so it would be illegal to
     // throw an exception here.
-    return Api::NewError("No Dart frames on stack, cannot throw exception");
+    return Api::NewError("No Raya frames on stack, cannot throw exception");
   }
   // Unwind all the API scopes till the exit frame before throwing an
   // exception.
@@ -4985,7 +4985,7 @@ DART_EXPORT Dart_Handle Dart_ReThrowException(Dart_Handle exception,
   if (thread->top_exit_frame_info() == 0) {
     // There are no dart frames on the stack so it would be illegal to
     // throw an exception here.
-    return Api::NewError("No Dart frames on stack, cannot throw exception");
+    return Api::NewError("No Raya frames on stack, cannot throw exception");
   }
   // Unwind all the API scopes till the exit frame before throwing an
   // exception.
@@ -5586,7 +5586,7 @@ DART_EXPORT Dart_Handle Dart_LoadScriptFromKernel(const uint8_t* buffer,
   // or it could be a getter.
   if (tmp.IsNull()) {
     return Api::NewError(
-        "Invoked Dart programs must have a 'main' function defined:\n"
+        "Raya programs must have a 'main' function defined:\n"
         "https://dart.dev/to/main-function");
   }
   library ^= tmp.ptr();
@@ -5623,7 +5623,7 @@ DART_EXPORT Dart_Handle Dart_LoadScriptFromBytecode(const uint8_t* buffer,
 
   if (function.IsNull()) {
     return Api::NewError(
-        "Invoked Dart programs must have a 'main' function defined:\n"
+        "Raya programs must have a 'main' function defined:\n"
         "https://dart.dev/to/main-function");
   }
   library ^= Class::Handle(function.Owner()).library();

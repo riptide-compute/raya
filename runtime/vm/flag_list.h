@@ -104,7 +104,7 @@ constexpr bool FLAG_support_il_printer = false;
   P(concurrent_mark, bool, true, "Concurrent mark for old generation.")        \
   P(concurrent_sweep, bool, true, "Concurrent sweep for old generation.")      \
   C(deoptimize_alot, false, false, bool, false,                                \
-    "Deoptimizes we are about to return to Dart code from native entries.")    \
+    "Deoptimizes we are about to return to Raya code from native entries.")    \
   C(deoptimize_every, 0, 0, int, 0,                                            \
     "Deoptimize on every N stack overflow checks")                             \
   P(deoptimize_on_runtime_call_every, int, 0,                                  \

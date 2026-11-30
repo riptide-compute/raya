@@ -302,7 +302,7 @@ static Dart_Isolate IsolateSetupHelper(Dart_Isolate isolate,
   if (!isolate_run_app_snapshot && kernel_buffer == nullptr &&
       !Dart_IsKernelIsolate(isolate)) {
     if (!dfe.CanUseDartFrontend()) {
-      const char* format = "Dart frontend unavailable to compile script %s.";
+      const char* format = "Raya front end unavailable to compile script %s.";
       intptr_t len = snprintf(nullptr, 0, format, script_uri) + 1;
       *error = reinterpret_cast<char*>(malloc(len));
       ASSERT(error != nullptr);
@@ -952,7 +952,7 @@ static bool FileModifiedCallback(const char* url, int64_t since) {
 
 static void EmbedderInformationCallback(Dart_EmbedderInformation* info) {
   info->version = DART_EMBEDDER_INFORMATION_CURRENT_VERSION;
-  info->name = "Dart VM";
+  info->name = "Raya VM";
   Process::GetRSSInformation(&(info->max_rss), &(info->current_rss));
 }
 

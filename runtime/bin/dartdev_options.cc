@@ -325,7 +325,7 @@ bool Options::ParseDartDevArguments(int argc,
       }
     } else {
       Syslog::PrintErr(
-          "Attempted to use --disable-dart-dev with a Dart CLI command.\n");
+          "Attempted to use --disable-dart-dev with a raya CLI command.\n");
       return false;
     }
     i++;
