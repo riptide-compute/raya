@@ -184,6 +184,12 @@ We write everything we can in Raya, and these are real, measured programs:
 | [Experiments and VM flags](tools/experiments.md) | Every experiment and Raya VM flag, where it goes, and its status |
 | [The C API](tools/c-api.md) | The `raya_*.h` headers in the SDK's `include/`, the `Raya_*` names, calling the runtime from an FFI library |
 
+### Research
+
+| Page | What it covers |
+|---|---|
+| [Number types from Wildberger's foundations](research/number-types/README.md) | Msets, polynumbers, multinumbers, maxels, vexels, boxes and exact rationals from N J Wildberger's lectures as Raya types, measured against C, GMP and `BigInt`: wins and losses |
+
 ### Reference
 
 | Page | What it covers |
