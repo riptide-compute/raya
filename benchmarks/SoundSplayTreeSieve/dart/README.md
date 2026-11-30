@@ -4,8 +4,8 @@ for a `SplayTreeSet` from `raya:collection` and a `SoundSplayTreeSet` that
 declares variance modifiers for its type parameters.
 
 ## Running the benchmark
-These are instructions for running the benchmark, assuming you are in the `sdk`
-directory.
+These are instructions for running the benchmark from the root of the repository,
+with a Raya SDK's `bin` on your PATH.
 
 These benchmarks print a result similar to this (with varying runtimes):
 ```
@@ -13,19 +13,19 @@ CollectionSieves-SplayTreeSet-removeLoop(RunTime): 4307.52688172043 us.
 CollectionSieves-SoundSplayTreeSet-removeLoop(RunTime): 4344.902386117137 us.
 ```
 
-**Dart2JS**
+**Raya to JS**
 ```
-$ sdk/bin/dart2js_developer benchmarks/SoundSplayTreeSieve/dart/SoundSplayTreeSieve.ray --enable-experiment=variance --out=soundsplay_d2js.js
-$ third_party/d8/linux/d8 soundsplay_d2js.js
-```
-
-**Dart2JS (Omit implicit checks)**
-```
-$ sdk/bin/dart2js_developer benchmarks/SoundSplayTreeSieve/dart/SoundSplayTreeSieve.ray --enable-experiment=variance --omit-implicit-checks --out=soundsplay_d2js_omit.js --lax-runtime-type-to-string
-$ third_party/d8/linux/d8 soundsplay_d2js_omit.js
+$ raya compile js --enable-experiment=variance -o soundsplay_js.js benchmarks/SoundSplayTreeSieve/*/SoundSplayTreeSieve.ray
+$ third_party/d8/linux/d8 soundsplay_js.js
 ```
 
-**DDK**
+**Raya to JS (omit implicit checks)**
 ```
-$ pkg/dev_compiler/tool/ddb -d -r chrome --enable-experiment=variance -k benchmarks/SoundSplayTreeSieve/dart/SoundSplayTreeSieve.ray
+$ raya compile js --enable-experiment=variance --omit-implicit-checks --lax-runtime-type-to-string -o soundsplay_js_omit.js benchmarks/SoundSplayTreeSieve/*/SoundSplayTreeSieve.ray
+$ third_party/d8/linux/d8 soundsplay_js_omit.js
+```
+
+**The development JS compiler**
+```
+$ pkg/dev_compiler/tool/ddb -d -r chrome --enable-experiment=variance -k benchmarks/SoundSplayTreeSieve/*/SoundSplayTreeSieve.ray
 ```
