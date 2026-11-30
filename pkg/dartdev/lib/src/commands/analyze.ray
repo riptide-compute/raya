@@ -96,7 +96,7 @@ class AnalyzeCommand extends DartdevCommand {
       ..addOption(
         'sdk-path',
         valueHelp: 'path',
-        help: 'The path to the Dart SDK.',
+        help: 'The path to the Raya SDK.',
         hide: !verbose,
       )
       ..addFlag(
@@ -176,7 +176,7 @@ class AnalyzeCommand extends DartdevCommand {
     if (args.wasParsed('sdk-path')) {
       sdkPath = io.Directory(args.option('sdk-path')!);
       if (!sdkPath.existsSync()) {
-        usageException('Invalid Dart SDK path: ${sdkPath.path}');
+        usageException('Invalid Raya SDK path: ${sdkPath.path}');
       }
       final snapshotName = useAotSnapshot
           ? 'analysis_server_aot.dart.snapshot'
@@ -189,7 +189,7 @@ class AnalyzeCommand extends DartdevCommand {
       );
       if (!io.File(snapshotPath).existsSync()) {
         usageException(
-          "Invalid Dart SDK path has no '$snapshotName' file: "
+          "Invalid Raya SDK path has no '$snapshotName' file: "
           '${sdkPath.path}',
         );
       }

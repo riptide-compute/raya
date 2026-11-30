@@ -128,10 +128,10 @@ class CompileJSCommand extends CompileSubcommandCommand {
   final ArgParser argParser = ArgParser.allowAnything();
 
   CompileJSCommand({bool verbose = false})
-    : super(cmdName, 'Compile Dart to JavaScript.', verbose);
+    : super(cmdName, 'Compile Raya to JavaScript (Raya to JS).', verbose);
 
   @override
-  String get invocation => '${super.invocation} <dart entry point>';
+  String get invocation => '${super.invocation} <raya entry point>';
 
   @override
   bool get isAot => true;
@@ -207,13 +207,13 @@ class CompileDDCCommand extends CompileSubcommandCommand {
   CompileDDCCommand({bool verbose = false})
     : super(
         cmdName,
-        'Compile Dart to JavaScript using ddc.',
+        'Compile Raya to JavaScript using ddc.',
         verbose,
         hidden: true,
       );
 
   @override
-  String get invocation => '${super.invocation} <dart entry point>';
+  String get invocation => '${super.invocation} <raya entry point>';
 
   @override
   FutureOr<int> run() async {
@@ -260,7 +260,7 @@ class CompileDDCCommand extends CompileSubcommandCommand {
 class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
   static const commandName = 'kernel';
   static const help =
-      'Compile Dart to a kernel snapshot.\n'
+      'Compile Raya to a kernel snapshot.\n'
       'To run the snapshot use: raya run <kernel file>';
 
   CompileKernelSnapshotCommand({bool verbose = false})
@@ -329,9 +329,9 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
     final args = argResults!;
     if (args.rest.isEmpty) {
       // This throws.
-      usageException('Missing Dart entry point.');
+      usageException('Missing Raya entry point.');
     } else if (args.rest.length > 1) {
-      usageException('Unexpected arguments after Dart entry point.');
+      usageException('Unexpected arguments after Raya entry point.');
     }
 
     final String sourcePath = args.rest[0];
@@ -363,7 +363,7 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
     final bool soundNullSafety = args.flag('sound-null-safety');
     if (!soundNullSafety) {
       log.stdout(
-        'Error: the flag --no-sound-null-safety is not supported in Dart 3.',
+        'Error: the flag --no-sound-null-safety is not supported in Raya.',
       );
       return compileErrorExitCode;
     }
@@ -428,7 +428,7 @@ class CompileKernelSnapshotCommand extends CompileSubcommandCommand {
 
 class CompileJitSnapshotCommand extends CompileSubcommandCommand {
   static const help =
-      'Compile Dart to a JIT snapshot.\n'
+      'Compile Raya to a JIT snapshot.\n'
       'The executable will be run once to snapshot a warm JIT.\n'
       'To run the snapshot use: raya run <JIT file>';
 
@@ -482,7 +482,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
 
   @override
   String get invocation =>
-      '${super.invocation} <dart entry point> [-o <file>] [--] [<training arguments>]';
+      '${super.invocation} <raya entry point> [-o <file>] [--] [<training arguments>]';
 
   @override
   ArgParser createArgParser() {
@@ -498,7 +498,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     final args = argResults!;
     if (args.rest.isEmpty) {
       // This throws.
-      usageException('Missing Dart entry point.');
+      usageException('Missing Raya entry point.');
     }
 
     final String sourcePath = args.rest[0];
@@ -545,7 +545,7 @@ class CompileJitSnapshotCommand extends CompileSubcommandCommand {
     final bool soundNullSafety = args.flag('sound-null-safety');
     if (!soundNullSafety) {
       log.stdout(
-        'Error: the flag --no-sound-null-safety is not supported in Dart 3.',
+        'Error: the flag --no-sound-null-safety is not supported in Raya.',
       );
       return compileErrorExitCode;
     }
@@ -607,7 +607,7 @@ class CompileNativeCommand extends CompileSubcommandCommand {
     required this.help,
     bool verbose = false,
     this.nativeAssetsExperimentEnabled = false,
-  }) : super(commandName, 'Compile Dart $help', verbose) {
+  }) : super(commandName, 'Compile Raya $help', verbose) {
     argParser
       ..addOption(
         outputFileOption.flag,
@@ -708,7 +708,7 @@ Remove debugging information from the output and save it separately to the speci
   }
 
   @override
-  String get invocation => '${super.invocation} <dart entry point>';
+  String get invocation => '${super.invocation} <raya entry point>';
 
   @override
   FutureOr<int> run() async {
@@ -733,7 +733,7 @@ Remove debugging information from the output and save it separately to the speci
     // We expect a single rest argument; the dart entry point.
     if (args.rest.length != 1) {
       // This throws.
-      usageException('Missing Dart entry point.');
+      usageException('Missing Raya entry point.');
     }
     final String sourcePath = args.rest[0];
     if (!checkFile(sourcePath)) {
@@ -742,7 +742,7 @@ Remove debugging information from the output and save it separately to the speci
 
     if (!args.flag('sound-null-safety')) {
       log.stdout(
-        'Error: the flag --no-sound-null-safety is not supported in Dart 3.',
+        'Error: the flag --no-sound-null-safety is not supported in Raya.',
       );
       return compileErrorExitCode;
     }
@@ -887,7 +887,7 @@ Remove debugging information from the output and save it separately to the speci
 
 class CompileWasmCommand extends CompileSubcommandCommand {
   static const String commandName = 'wasm';
-  static const String help = 'Compile Dart to a WebAssembly/WasmGC module.';
+  static const String help = 'Compile Raya to a WebAssembly/WasmGC module (Raya to wasm).';
 
   @override
   bool get isAot => true;
@@ -925,7 +925,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
       )
       ..addFlag(
         'print-kernel',
-        help: 'Print human-readable Dart kernel debug output',
+        help: 'Print human-readable kernel debug output',
         hide: !verbose,
         negatable: false,
       )
@@ -944,7 +944,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
         'standalone',
         help:
             'Compile to a WebAssembly module without JavaScript interop. '
-            'Dart-specific host imports are necessary to load these modules.',
+            'Raya-specific host imports are necessary to load these modules.',
         negatable: false,
         hide: !verbose,
       )
@@ -959,7 +959,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
       ..addMultiOption(
         'phases',
         help:
-            'Specifies which phases of the dart2wasm compiler to run. Each '
+            'Specifies which phases of the Raya to wasm compiler to run. Each '
             'phase will emit a partial result that is then the input to the '
             'next phase.',
         allowed: ['cfe', 'tfa', 'codegen', 'opt'],
@@ -970,7 +970,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
       ..addMultiOption(
         'extra-compiler-option',
         abbr: 'E',
-        help: 'An extra option to pass to the dart2wasm compiler.',
+        help: 'An extra option to pass to the Raya to wasm compiler.',
         hide: !verbose,
         splitCommas: false,
       )
@@ -993,7 +993,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
       ..addFlag(
         'enable-deferred-loading',
         help:
-            'Emit multiple modules based on the Dart program\'s deferred '
+            'Emit multiple modules based on the program\'s deferred '
             'import graph.',
         hide: !verbose,
         defaultsTo: false,
@@ -1028,7 +1028,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
   }
 
   @override
-  String get invocation => '${super.invocation} <dart entry point>';
+  String get invocation => '${super.invocation} <raya entry point>';
 
   @override
   FutureOr<int> run() async {
@@ -1045,7 +1045,7 @@ class CompileWasmCommand extends CompileSubcommandCommand {
     // We expect a single rest argument; the dart entry point.
     if (args.rest.length != 1) {
       // This throws.
-      usageException('Missing Dart entry point.');
+      usageException('Missing Raya entry point.');
     }
     final String sourcePath = args.rest[0];
     final extraCompilerOptions = args.multiOption('extra-compiler-option');
@@ -1166,12 +1166,12 @@ class CompileWasmCommand extends CompileSubcommandCommand {
     if (standalone) {
       log.stdout(
         "Generated wasm module '$outputFile'. See "
-        'https://github.com/dart-lang/sdk/blob/main/pkg/dart2wasm/docs/standalone.md '
+        'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/wasm.md '
         'for usage instructions.',
       );
       log.stdout(
-        'The standalone option is experimental, and used imports may change'
-        'across Dart SDK releases.',
+        'The standalone option is experimental, and used imports may change '
+        'across Raya releases.',
       );
     } else {
       final mjsFile = '$outputFileBasename.mjs';

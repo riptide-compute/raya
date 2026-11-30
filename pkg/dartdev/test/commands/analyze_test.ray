@@ -436,7 +436,7 @@ analyzer:
     var result = await p.runAnalyze(['--sdk-path=bad']);
 
     expect(result.exitCode, 64);
-    expect(result.stderr, contains('Invalid Dart SDK path: bad'));
+    expect(result.stderr, contains('Invalid Raya SDK path: bad'));
     expect(result.stderr, contains(_analyzeUsageText));
   });
 

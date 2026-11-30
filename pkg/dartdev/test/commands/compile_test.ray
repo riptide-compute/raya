@@ -156,7 +156,7 @@ void defineCompileTests() {
   test('Implicit --help', () async {
     final p = project();
     final result = await p.run(['compile']);
-    expect(result.stderr, contains('Compile Dart'));
+    expect(result.stderr, contains('Compile Raya'));
     expect(result.stderr, isNot(contains('js-dev')));
     expect(result.exitCode, 64);
   });
@@ -164,7 +164,7 @@ void defineCompileTests() {
   test('--help', () async {
     final p = project();
     final result = await p.run(['compile', '--help']);
-    expect(result.stdout, contains('Compile Dart'));
+    expect(result.stdout, contains('Compile Raya'));
     expect(
       result.stdout,
       contains('Usage: raya compile <subcommand> [arguments]'),
@@ -182,7 +182,7 @@ void defineCompileTests() {
   test('--help --verbose', () async {
     final p = project();
     final result = await p.run(['compile', '--help', '--verbose']);
-    expect(result.stdout, contains('Compile Dart'));
+    expect(result.stdout, contains('Compile Raya'));
     expect(result.stdout, isNot(contains('js-dev')));
     expect(
       result.stdout,
@@ -1206,7 +1206,7 @@ void main() {}
       result.stderr,
       predicate(
         (dynamic o) =>
-            '$o'.contains('Unexpected arguments after Dart entry point.'),
+            '$o'.contains('Unexpected arguments after Raya entry point.'),
       ),
     );
     expect(result.exitCode, 64);
