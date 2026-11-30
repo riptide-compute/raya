@@ -139,6 +139,20 @@ def main():
     for f in sorted(os.listdir(b)):
         if f.startswith(('dartvm', 'dartaotruntime')):
             mv(f, raya_release_name(f))
+    # The Windows import library of the JIT VM (for native extensions linked against the VM's Dart_* API) names the
+    # executable its imports load from: rayavm.exe now. Every name in it ("dartvm.exe", __IMPORT_DESCRIPTOR_dartvm,
+    # dartvm_NULL_THUNK_DATA) is rewritten in place; "rayavm" has the same length, so no offset or size changes, and
+    # the symbol table's sort order stays the same.
+    vmlib = os.path.join(b, 'rayavm.lib')
+    if os.path.exists(vmlib):
+        with open(vmlib, 'rb') as f:
+            data = f.read()
+        if b'dartvm' in data:
+            data = data.replace(b'dartvm', b'rayavm').replace(b'DARTVM', b'RAYAVM')
+            with open(vmlib, 'wb') as f:
+                f.write(data)
+        if b'rayavm.exe' not in data.lower():
+            sys.exit('bin/rayavm.lib names no rayavm.exe')
     snaps = os.path.join(b, 'snapshots')
     if os.path.isdir(snaps):
         for f in sorted(os.listdir(snaps)):
