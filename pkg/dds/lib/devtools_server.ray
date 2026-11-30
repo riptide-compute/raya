@@ -112,7 +112,7 @@ class DevToolsServer {
       ..addOption(
         argDtdExposedUri,
         valueHelp: 'uri',
-        help: 'An optional URI for the DartTooling Daemon (--dtd-uri) that has '
+        help: 'An optional URI for the Tooling Daemon (--dtd-uri) that has '
             'been exposed to the front-end to support environments split across '
             'machines such as a web-based editor.',
       )
