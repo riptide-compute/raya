@@ -153,7 +153,7 @@ ArgParser argParser = new ArgParser(allowTrailingOptions: true)
   ..addOption(
     'packages',
     help:
-        '.raya_tool/package_config.json (or .dart_tool/package_config.json) '
+        '.raya_tool/package_config.json '
         'file to use for compilation',
     defaultsTo: null,
   )

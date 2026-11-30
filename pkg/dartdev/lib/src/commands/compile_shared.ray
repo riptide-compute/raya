@@ -28,7 +28,7 @@ class CompileSharedCommand extends DartdevCommand {
       ..addOption('output', abbr: 'o', help: 'The shared library to write, e.g. build/libfoo.dylib.', valueHelp: 'path')
       ..addOption('packages',
           help: 'The package config to compile with. Default: the nearest .raya_tool/package_config.json '
-              '(or .dart_tool/package_config.json) at or above the library.',
+              'at or above the library.',
           valueHelp: 'path')
       ..addMultiOption('init',
           help: "Also compile this library and run its @pragma('raya:init') functions at startup.",

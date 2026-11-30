@@ -254,7 +254,7 @@ See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.m
     );
   }
 
-  static const _helperPackageName = 'dart_install_helper_package';
+  static const _helperPackageName = 'raya_install_helper_package';
 
   static Future<void> resolveHelperPackage(Directory helperPackageDir) async {
     try {

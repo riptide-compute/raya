@@ -73,8 +73,6 @@ For example (follow the same format including spaces):
     `$topLevelProgram pub add "foo@{path: ../foo}"`
   * Add a hosted dependency:
     `$topLevelProgram pub add "foo@{hosted: https://my-pub.dev}"`
-  * Add an sdk dependency:
-    `$topLevelProgram pub add "foo@{sdk: flutter}"`
   * Add a git dependency:
     `$topLevelProgram pub add "foo@{git: https://github.com/foo/foo}"`
   * Add a git dependency with a path and ref specified:

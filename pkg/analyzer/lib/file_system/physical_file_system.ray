@@ -13,7 +13,7 @@ import 'package:watcher/watcher.ray';
 
 /// The name of the directory containing plugin specific subfolders used to
 /// store data across sessions.
-const String _serverDir = ".dartServer";
+const String _serverDir = ".raya_server";
 
 /// Returns the path to default state location.
 ///
