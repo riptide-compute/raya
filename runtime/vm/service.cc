@@ -3143,7 +3143,7 @@ static void BuildExpressionEvaluationScope(Thread* thread, JSONStream* js) {
           (IsInternalOnlyClassId(cls.id()) || cls.id() == kTypeArgumentsCid)) {
         js->PrintError(
             kInvalidParams,
-            "Expressions can be evaluated only with regular Dart instances");
+            "Expressions can be evaluated only with regular Raya instances");
         return;
       }
 
@@ -5019,7 +5019,7 @@ static intptr_t GetProcessMemoryUsageHelper(JSONStream* js) {
         JSONObject profiler(&vm_children);
         profiler.AddProperty("name", "Profiler");
         profiler.AddProperty("description",
-                             "Samples from the Dart VM's profiler");
+                             "Samples from the Raya VM's profiler");
         intptr_t size = Profiler::Size();
         vm_size += size;
         profiler.AddProperty64("size", size);
@@ -5041,7 +5041,7 @@ static intptr_t GetProcessMemoryUsageHelper(JSONStream* js) {
       {
         JSONObject zone(&vm_children);
         zone.AddProperty("name", "Zone");
-        zone.AddProperty("description", "Arena allocation in the Dart VM");
+        zone.AddProperty("description", "Arena allocation in the Raya VM");
         intptr_t size = Zone::Size();
         vm_size += size;
         zone.AddProperty64("size", size);
@@ -5079,7 +5079,7 @@ static intptr_t GetProcessMemoryUsageHelper(JSONStream* js) {
         JSONObject group(&vm_children);
         group.AddPropertyF("name", "IsolateGroup %s",
                            isolate_group->source()->name);
-        group.AddProperty("description", "Dart heap capacity");
+        group.AddProperty("description", "Raya heap capacity");
         vm_size += capacity;
         group.AddProperty64("size", capacity);
         JSONArray group_children(&group, "children");
@@ -5102,7 +5102,7 @@ static intptr_t GetProcessMemoryUsageHelper(JSONStream* js) {
       });
     }  // vm_children
 
-    vm.AddProperty("name", "Dart VM");
+    vm.AddProperty("name", "Raya VM");
     vm.AddProperty("description", "");
     vm.AddProperty64("size", vm_size);
   }

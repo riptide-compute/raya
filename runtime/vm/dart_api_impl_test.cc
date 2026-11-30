@@ -7583,7 +7583,7 @@ TEST_CASE(DartAPI_ThrowException) {
 
   // Throwing an exception here should result in an error.
   result = Dart_ThrowException(NewString("This doesn't work"));
-  EXPECT_ERROR(result, "No Dart frames on stack, cannot throw exception");
+  EXPECT_ERROR(result, "No Raya frames on stack, cannot throw exception");
   EXPECT(!Dart_ErrorHasException(result));
 
   // Invoke 'test' and check for an uncaught exception.
@@ -8104,7 +8104,7 @@ TEST_CASE(DartAPI_RootLibraryMissingMain) {
   Dart_Handle result = LoadScript(TestCase::url(), kScriptChars);
 
   EXPECT_ERROR(result,
-               "Invoked Dart programs must have a 'main' function defined:\n"
+               "Raya programs must have a 'main' function defined:\n"
                "https://dart.dev/to/main-function");
 }
 

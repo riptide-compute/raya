@@ -392,7 +392,7 @@ static bool FileModifiedCallback(const char* url, int64_t since) {
 
 static void EmbedderInformationCallback(Dart_EmbedderInformation* info) {
   info->version = DART_EMBEDDER_INFORMATION_CURRENT_VERSION;
-  info->name = "Dart VM";
+  info->name = "Raya VM";
   Process::GetRSSInformation(&(info->max_rss), &(info->current_rss));
 }
 

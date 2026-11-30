@@ -82,7 +82,7 @@ constexpr bool kDefaultTargetAddressSanitizer = false;
 DEFINE_FLAG(bool,
             target_address_sanitizer,
             kDefaultTargetAddressSanitizer,
-            "Generate Dart code compatible with Address Sanitizer");
+            "Generate Raya code compatible with Address Sanitizer");
 #if defined(TARGET_USES_MEMORY_SANITIZER)
 constexpr bool kDefaultTargetMemorySanitizer = true;
 #else
@@ -91,7 +91,7 @@ constexpr bool kDefaultTargetMemorySanitizer = false;
 DEFINE_FLAG(bool,
             target_memory_sanitizer,
             kDefaultTargetMemorySanitizer,
-            "Generate Dart code compatible with Memory Sanitizer");
+            "Generate Raya code compatible with Memory Sanitizer");
 
 #if defined(TARGET_USES_THREAD_SANITIZER)
 constexpr bool kDefaultTargetThreadSanitizer = true;
@@ -101,7 +101,7 @@ constexpr bool kDefaultTargetThreadSanitizer = false;
 DEFINE_FLAG(bool,
             target_thread_sanitizer,
             kDefaultTargetThreadSanitizer,
-            "Generate Dart code compatible with Thread Sanitizer");
+            "Generate Raya code compatible with Thread Sanitizer");
 #endif
 
 // Raya (SP-003).

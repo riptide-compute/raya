@@ -247,7 +247,7 @@ static int ParseArguments(int argc,
     PrintUsage();
     Platform::Exit(0);
   } else if (version) {
-    Syslog::PrintErr("Dart SDK version: %s\n", Dart_VersionString());
+    Syslog::PrintErr("Raya SDK version: %s\n", Dart_VersionString());
     Platform::Exit(0);
   }
 

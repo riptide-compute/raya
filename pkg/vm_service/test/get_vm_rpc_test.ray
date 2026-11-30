@@ -39,7 +39,7 @@ void main([args = const <String>[]]) =>
       expect(isolateGroups[0].id, startsWith('isolateGroups/'));
 
       // Private properties.
-      expect(vm.embedder, 'Dart VM');
+      expect(vm.embedder, 'Raya VM');
       expect(vm.currentMemory, greaterThan(0));
       expect(vm.currentRSS, greaterThan(0));
       expect(vm.maxRSS, greaterThan(0));

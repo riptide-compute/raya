@@ -1145,7 +1145,7 @@ void KernelLoader::LoadLibraryImportsAndExports(Library* library,
     if (!FLAG_enable_mirrors &&
         target_library.url() == Symbols::DartMirrors().ptr()) {
       H.ReportError(
-          "import of raya:mirrors is not supported in the current Dart "
+          "import of raya:mirrors is not supported in the current Raya "
           "runtime");
     }
     if (!Api::IsFfiEnabled() &&
@@ -1156,7 +1156,7 @@ void KernelLoader::LoadLibraryImportsAndExports(Library* library,
         library->url() != Symbols::DartIo().ptr() &&
         library->url() != Symbols::DartFfi().ptr()) {
       H.ReportError(
-          "import of raya:ffi is not supported in the current Dart runtime");
+          "import of raya:ffi is not supported in the current Raya runtime");
     }
     if (target_library.url() == Symbols::DartConcurrent().ptr() &&
         !FLAG_experimental_shared_data) {
