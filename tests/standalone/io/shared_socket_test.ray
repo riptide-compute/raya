@@ -20,9 +20,13 @@ const requestPause = Duration(milliseconds: 150);
 const clientSeconds = 20;
 // At most 16 / 0.15 s connections a second, plus slack for timing; at least
 // enough served requests to keep the workers busy while they are killed and
-// respawned (what the test is for).
+// respawned (what the test is for). Worker 0 is killed and respawned about
+// every second, so 40 served requests in 20 s span every cycle; how many more
+// get served depends on the host's load (a release gate runs 64 tests at once
+// next to this one, and served 173 there), so the floor isn't a throughput
+// target.
 const maxConnectionsPerSecond = 120;
-const minConnections = 200;
+const minConnections = 40;
 
 void main() async {
   // Start a server to obtain a randomly assigned, free port.
