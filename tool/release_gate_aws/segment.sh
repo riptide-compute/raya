@@ -4,6 +4,7 @@
 # (tool/raya_gate_ci.sh on ci/release-gate): every check in the segment runs, one line per check goes to
 # $RAYA_CI_RESULTS (<status>\t<check>\t<detail>), and the exit status is 1 if any check failed.
 #
+# A check a platform can't run by design is recorded as SKIP with the reason (rec SKIP <check> <reason>).
 # Usage: segment.sh guards | guards-release | docs-build | docs-release | bench | smoke
 #        segment.sh gates [K/N]                                   tool/raya_gates.txt, every N-th line from K
 #        segment.sh dm                                            dynamic-modules build and the Splorbird guards
@@ -37,7 +38,12 @@ tail_of() { tail -c 1500 "$1" | tr '\n\t\r' '   '; }
 # removes the tree at the end): another segment may be running test.py on the same build.
 testpy_in() {  # testpy_in <check name> <log> <test.py args...>
   local name="$1" log="$2"; shift 2
-  "$py" tools/test.py -m release -a "$arch" -j "$jobs" -t "$timeout" --progress line "$@" > "$log" 2>&1
+  # Windows AOT runs the format Raya ships there (raya compile exe / aot-snapshot): ELF, which dartaotruntime loads
+  # with its own loader and registers unwind records for. test.py's default, an assembled DLL, has no unwind records,
+  # so a crash in AOT code can't reach the crash handler.
+  local fmt=()
+  [[ $os == windows && " $* " == *" dartkp "* ]] && fmt=(--gen-snapshot-format=elf)
+  "$py" tools/test.py -m release -a "$arch" -j "$jobs" -t "$timeout" --progress line ${fmt[@]+"${fmt[@]}"} "$@" > "$log" 2>&1
   local rc=$?
   local summary; summary="$(grep -o '[0-9]* tests\{0,1\} passed.*\|All [0-9]* tests\{0,1\} passed' "$log" | tail -1)"
   local fails; fails="$({ grep '^FAILED:' "$log" || true; } | awk '{print $NF}' | tr -d '\r' | tr '\n' ' ')"
