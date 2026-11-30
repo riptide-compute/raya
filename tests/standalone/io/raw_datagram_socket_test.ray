@@ -283,10 +283,42 @@ Future<NetworkInterface> _loopbackInterface(InternetAddressType type) async {
   );
 }
 
+// Linux's lo device hands every packet it transmits back as a received one, so
+// there IP_MULTICAST_LOOP can't keep the sender's host from receiving its own
+// datagram. On Linux the IPv4 cases use the first non-loopback IPv4 interface
+// instead: the copy the kernel delivers locally is exactly what
+// IP_MULTICAST_LOOP controls, and no multicast support from the network is
+// needed (the sender's own host is the only receiver). Returns null when the
+// host has no such interface.
+Future<(NetworkInterface, InternetAddress)?> _linuxMulticastInterface() async {
+  final interfaces = await NetworkInterface.list(
+    includeLoopback: false,
+    type: InternetAddressType.IPv4,
+  );
+  for (final i in interfaces) {
+    for (final a in i.addresses) {
+      if (a.type == InternetAddressType.IPv4 && !a.isLoopback) return (i, a);
+    }
+  }
+  return null;
+}
+
 testLoopbackMulticast() {
   test(bindAddress, multicastAddress, enabled) async {
     asyncStart();
-    final loopback = await _loopbackInterface(multicastAddress.type);
+    var iface = await _loopbackInterface(multicastAddress.type);
+    var interfaceAddress = InternetAddress.loopbackIPv4;
+    if (Platform.isLinux && multicastAddress.type == InternetAddressType.IPv4) {
+      final linux = await _linuxMulticastInterface();
+      if (linux != null) {
+        (iface, interfaceAddress) = linux;
+      } else if (!enabled) {
+        // Only lo: it delivers the datagram whatever IP_MULTICAST_LOOP says.
+        print('skipped: no non-loopback IPv4 interface for $multicastAddress with multicastLoopback false');
+        asyncEnd();
+        return;
+      }
+    }
     final values = await Future.wait([
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
       RawDatagramSocket.bind(bindAddress, 0, reuseAddress: false),
@@ -308,17 +340,17 @@ testLoopbackMulticast() {
         ? RawSocketOption(
             RawSocketOption.levelIPv4,
             RawSocketOption.IPv4MulticastInterface,
-            InternetAddress.loopbackIPv4.rawAddress,
+            interfaceAddress.rawAddress,
           )
         : RawSocketOption.fromInt(
             RawSocketOption.levelIPv6,
             RawSocketOption.IPv6MulticastInterface,
-            loopback.index,
+            iface.index,
           );
     sender.setRawOption(outgoing);
     receiver.setRawOption(outgoing);
-    sender.joinMulticast(multicastAddress, loopback);
-    receiver.joinMulticast(multicastAddress, loopback);
+    sender.joinMulticast(multicastAddress, iface);
+    receiver.joinMulticast(multicastAddress, iface);
     // On Windows at least the receiver needs to have multicast
     // loop enabled whereas on Linux at least the sender needs to.
     receiver.multicastLoopback = enabled;
