@@ -79,7 +79,7 @@ class InitializeMessageHandler
       InitializeResult(
         capabilities: capabilities,
         serverInfo: ServerInfo(
-          name: 'Dart SDK LSP Analysis Server',
+          name: 'Raya language server',
           version: sdkVersion,
         ),
       ),

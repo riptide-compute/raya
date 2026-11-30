@@ -458,7 +458,7 @@ class InitializationTest extends AbstractLspAnalysisServerTest {
     var initResult = InitializeResult.fromJson(
       initResponse.result as Map<String, Object?>,
     );
-    expect(initResult.serverInfo!.name, 'Dart SDK LSP Analysis Server');
+    expect(initResult.serverInfo!.name, 'Raya language server');
     expect(initResult.serverInfo!.version, isNotNull);
     expect(initResult.capabilities, isNotNull);
     expect(initResult.capabilities.textDocumentSync, isNull);

@@ -37,7 +37,7 @@ class HoverTest extends LspOverLegacyTest {
 class [!A^aa!] {}
 ''',
       r'''
-```dart
+```raya
 class Aaa
 ```
 Declared in *package:test/test.dart*.

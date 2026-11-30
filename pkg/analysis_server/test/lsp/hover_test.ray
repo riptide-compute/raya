@@ -172,7 +172,7 @@ class A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String? a
 ```
 Type: `String?`
@@ -190,7 +190,7 @@ class {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String? a
 ```
 Type: `String?`
@@ -209,7 +209,7 @@ class A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String? a
 ```
 Type: `String?`
@@ -245,7 +245,7 @@ class A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String? a
 ```
 Type: `String?`
@@ -261,7 +261,7 @@ class A {}
 [!A^!]? a;
 ''';
     var expected = '''
-```dart
+```raya
 class A
 ```
 Declared in *package:test/main.dart*.''';
@@ -278,7 +278,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 (new) A.named()
 ```
 Declared in `A` in *package:test/main.dart*.''';
@@ -295,7 +295,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 (const) A.named()
 ```
 Declared in `A` in *package:test/main.dart*.''';
@@ -310,7 +310,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 (new) A()
 ```
 Declared in `A` in *package:test/main.dart*.''';
@@ -327,7 +327,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 (const) A()
 ```
 Declared in `A` in *package:test/main.dart*.''';
@@ -344,7 +344,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 A method()
 ```
 Type: `A Function()`
@@ -368,7 +368,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 B method()
 ```
 Type: `B Function()`
@@ -387,7 +387,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 A get field
 ```
 Type: `A`
@@ -404,7 +404,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 A get one
 ```
 Type: `A`
@@ -423,7 +423,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 A get getter
 ```
 Type: `A`
@@ -441,7 +441,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 MyEnum get one
 ```
 Type: `MyEnum`
@@ -458,7 +458,7 @@ enum E {
 }
 ''';
     var expected = '''
-```dart
+```raya
 E one
 ```
 Type: `E`
@@ -479,7 +479,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 List<MyEnum> get values
 ```
 Type: `List<MyEnum>`
@@ -496,7 +496,7 @@ class A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 int get _
 ```
 Type: `int`
@@ -512,7 +512,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String iii
 ```
 Type: `String`''';
@@ -528,7 +528,7 @@ void f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 String iii
 ```
 Type: `String`''';
@@ -560,7 +560,7 @@ Type: `String`''';
 import 'raya:core' as [!l^ib!];
 ''';
     var expected = '''
-```dart
+```raya
 import 'raya:core' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -574,7 +574,7 @@ import '\$bug.ray' as [!l^ib!];
 const bug = 'bug';
 ''';
     var expected = '''
-```dart
+```raya
 import '<unknown>' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -591,7 +591,7 @@ import 'raya:math' as lib;
 import 'lib.ray' as [!l^ib!];
 ''';
     var expected = '''
-```dart
+```raya
 import 'raya:math' as lib;
 import 'lib.ray' as lib;
 ```
@@ -608,7 +608,7 @@ library my.lib;
 import 'package:test/lib.ray' as [!l^ib!];
 ''';
     var expected = '''
-```dart
+```raya
 import 'package:test/lib.ray' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -622,7 +622,7 @@ Declared in *package:test/main.dart*.''';
 import 'lib.ray' as [!l^ib!];
 ''';
     var expected = '''
-```dart
+```raya
 import 'lib.ray' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -640,7 +640,7 @@ import 'lib.ray' as lib;
 [!li^b!].C? c;
 ''';
     var expected = '''
-```dart
+```raya
 import 'lib.ray' as lib;
 ```
 Declared in *package:test/main.dart*.''';
@@ -654,7 +654,7 @@ f() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 int _
 ```
 Type: `int`''';
@@ -678,7 +678,7 @@ Type: `int`''';
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String? abc
 ```
 Type: `String?`
@@ -713,7 +713,7 @@ void f(int i) {
 }
 ''';
     var expected = '''
-```dart
+```raya
 void f(int i)
 ```
 Type: `void Function(int)`
@@ -733,7 +733,7 @@ void f(int i) {
 }
 ''';
     var expected = '''
-```dart
+```raya
 void f(int i)
 ```
 Type: `void Function(int)`
@@ -785,7 +785,7 @@ class A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 int _()
 ```
 Type: `int Function()`
@@ -823,7 +823,7 @@ Declared in `A` in *package:test/main.dart*.''';
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String? abc
 ```
 Type: `String?`
@@ -840,7 +840,7 @@ Declared in *package:test/main.dart*.
 f(int [!^_!]) { }
 ''';
     var expected = '''
-```dart
+```raya
 int _
 ```
 Type: `int`''';
@@ -988,7 +988,7 @@ void f(aaa) {
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 dynamic aaa
 ```
 Type: `String`
@@ -1004,7 +1004,7 @@ var i = 1;
 var a = i [!+^!] i;
 ''';
     var expected = '''
-```dart
+```raya
 num +(num other)
 ```
 Declared in `num` in *raya:core*.''';
@@ -1018,7 +1018,7 @@ void f(int i) {
 }
 ''';
     var expected = '''
-```dart
+```raya
 num +(num other)
 ```
 Declared in `num` in *raya:core*.''';
@@ -1065,7 +1065,7 @@ int f(int i) {
 }
 ''';
     var expected = '''
-```dart
+```raya
 num +(num other)
 ```
 Declared in `num` in *raya:core*.''';
@@ -1079,7 +1079,7 @@ int f(int i) {
 }
 ''';
     var expected = '''
-```dart
+```raya
 num +(num other)
 ```
 Declared in `num` in *raya:core*.''';
@@ -1121,7 +1121,7 @@ Object f(([!dou^ble!], double) param) {
     }
     ''',
     startsWith('''
-```dart
+```raya
 (new) Foo(
   String arg1,
   String arg2, [
@@ -1141,7 +1141,7 @@ Object f(([!dou^ble!], double) param) {
     }
     ''',
     startsWith('''
-```dart
+```raya
 (new) Foo(String a, String b)
 ```'''),
   );
@@ -1157,7 +1157,7 @@ final data = A<String?>().[!myF^ield!];
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String? get myField
 ```
 Type: `String?`
@@ -1180,7 +1180,7 @@ final data = A().[!myG^etter!];
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String get myGetter
 ```
 Type: `String`
@@ -1204,7 +1204,7 @@ final data = A<String?>().[!myG^etter!];
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String? get myGetter
 ```
 Type: `String?`
@@ -1229,7 +1229,7 @@ void f() {
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 set mySetter(String value)
 ```
 Type: `String`
@@ -1254,7 +1254,7 @@ void f() {
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 set mySetter(String value)
 ```
 Type: `String`
@@ -1273,7 +1273,7 @@ Declared in `A` in *package:test/main.dart*.
 
     var expectedHoverContent =
         '''
-```dart
+```raya
 String? abc
 ```
 Type: `String?`
@@ -1315,7 +1315,7 @@ Declared in *package:test/main.dart*.
 String? [!a^bc!];
 ''';
     var expected = '''
-```dart
+```raya
 String? abc
 ```
 Type: `String?`
@@ -1345,7 +1345,7 @@ class C extends B {
 }
 ''';
     var expected = '''
-```dart
+```raya
 int a
 ```
 Type: `int`
@@ -1367,7 +1367,7 @@ class B extends A {
 }
 ''';
     var expected = '''
-```dart
+```raya
 int a
 ```
 Type: `int`''';
@@ -1380,7 +1380,7 @@ int _() => 1;
 int f() => [!^_!]();
 ''';
     var expected = '''
-```dart
+```raya
 int _()
 ```
 Type: `int Function()`
@@ -1395,7 +1395,7 @@ int _ = 1;
 int f() => [!^_!];
 ''';
     var expected = '''
-```dart
+```raya
 int get _
 ```
 Type: `int`
@@ -1411,7 +1411,7 @@ void foo() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 Exception error
 ```
 Type: `Exception`''';
@@ -1425,7 +1425,7 @@ void foo() {
 }
 ''';
     var expected = '''
-```dart
+```raya
 StackTrace stack
 ```
 Type: `StackTrace`''';
@@ -1452,7 +1452,7 @@ class C<[!^_!]> {}
 [!lib^rary!];
 ''';
     var expected = '''
-```dart
+```raya
 library package:test/main.ray
 ```
 Declared in *package:test/main.dart*.
@@ -1468,7 +1468,7 @@ This is a string.''';
 String? [!a^bc!];
 ''';
     var expected = '''
-```dart
+```raya
 String? abc
 ```
 Type: `String?`
