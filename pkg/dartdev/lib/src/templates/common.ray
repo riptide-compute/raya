@@ -10,7 +10,6 @@ const String gitignore = '''
 # https://riptidecompute.com/raya
 # Created by `raya pub`
 .raya_tool/
-.dart_tool/
 ''';
 
 const String analysisOptions = '''
