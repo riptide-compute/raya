@@ -358,6 +358,11 @@ source_set("dart_api") {
     "include/dart_tools_api.h",
     "include/dart_version.h",
     "include/internal/dart_api_dl_impl.h",
+    "include/raya_api.h",
+    "include/raya_api_dl.h",
+    "include/raya_native_api.h",
+    "include/raya_tools_api.h",
+    "include/raya_version.h",
   ]
 }
 

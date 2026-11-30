@@ -9,6 +9,8 @@
 
 #include "dart_api.h" /* NOLINT */
 
+/* compatibility: use raya_tools_api.h. This file keeps the pre-0.4 names for existing code. */
+
 /** \mainpage Dart Tools Embedding API Reference
  *
  * This reference describes the Dart embedding API for tools. Tools include
