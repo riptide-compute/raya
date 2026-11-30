@@ -439,7 +439,18 @@ enum _CompileState { started, waitingForKey, gettingSourceDiffs, done }
 /// Frontend server interaction states for a `reject` call.
 enum _RejectState { started, waitingForKey, done }
 
-final _dartAotRuntimePath = p.join(sdkDir, 'bin', 'dartaotruntime');
+// Raya: a released Raya SDK names these rayaaotruntime and
+// frontend_server_aot.snapshot (tool/raya_package_sdk.py); build trees and
+// embedders keep the upstream names.
+String _rayaFirst(String raya, String name) =>
+    FileSystemEntity.typeSync(raya) != FileSystemEntityType.notFound
+    ? raya
+    : name;
+
+final _dartAotRuntimePath = _rayaFirst(
+  p.join(sdkDir, 'bin', Platform.isWindows ? 'rayaaotruntime.exe' : 'rayaaotruntime'),
+  p.join(sdkDir, 'bin', 'dartaotruntime'),
+);
 
 final _feServerAppJitSnapshotPath = p.join(
   sdkDir,
@@ -448,9 +459,7 @@ final _feServerAppJitSnapshotPath = p.join(
   'frontend_server.dart.snapshot',
 );
 
-final _feServerAotSnapshotPath = p.join(
-  sdkDir,
-  'bin',
-  'snapshots',
-  'frontend_server_aot.dart.snapshot',
+final _feServerAotSnapshotPath = _rayaFirst(
+  p.join(sdkDir, 'bin', 'snapshots', 'frontend_server_aot.snapshot'),
+  p.join(sdkDir, 'bin', 'snapshots', 'frontend_server_aot.dart.snapshot'),
 );
