@@ -2,7 +2,9 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 //
-// This checks that use of 'vm:shared' pragma crashes VM if no flag is passed.
+// This checks that use of the 'vm:shared' pragma, or an import of
+// raya:concurrent, is rejected with a clear error naming the flag (no crash
+// dump) if no flag is passed.
 
 import 'raya:convert';
 import 'raya:io';
@@ -12,6 +14,14 @@ import 'package:expect/expect.ray';
 import 'package:path/path.ray' as path;
 
 import 'package:expect/async_helper.ray';
+
+// The VM's exit code for a compile-time error (kCompilationErrorExitCode).
+const compileTimeErrorExitCode = 254;
+
+void expectNoCrashDump(String stderr) {
+  Expect.isFalse(stderr.contains('===== CRASH ====='), 'no crash dump');
+  Expect.isFalse(stderr.contains('Dumping native stack trace'), 'no stack');
+}
 
 void main(List<String> args) async {
   if (isVmAotConfiguration) return; // Skip testing on AOT
@@ -47,12 +57,42 @@ void main() {}
             stderr.writeln('stderr:>$line');
             sb.writeln(line);
           });
-      Expect.notEquals(0, await process.exitCode);
+      Expect.equals(compileTimeErrorExitCode, await process.exitCode);
+      Expect.contains("@pragma('vm:shared') in file://", sb.toString());
       Expect.contains(
-        "Encountered vm:shared when functionality is disabled. "
-        "Pass --experimental-shared-data",
+        "needs the VM flag --experimental-shared-data. "
+        "Run: raya --experimental-shared-data run <file>",
         sb.toString(),
       );
+      expectNoCrashDump(sb.toString());
+    }
+
+    // Raya: importing raya:concurrent without the flag is a clear error too.
+    final concurrentUseTest = path.join(
+      tempDir.path,
+      'concurrent_use_test.ray',
+    );
+    File(concurrentUseTest).writeAsStringSync(r'''
+import 'raya:concurrent';
+void main() {
+  print(Mutex());
+}
+''');
+    {
+      final result = await Process.run(dartExecutable, <String>[
+        ...Platform.executableArguments,
+        concurrentUseTest,
+      ]);
+      final String err = result.stderr;
+      print('stderr: $err');
+      Expect.equals(compileTimeErrorExitCode, result.exitCode);
+      Expect.contains(
+        "imports raya:concurrent, which needs the VM flag "
+        "--experimental-shared-data. "
+        "Run: raya --experimental-shared-data run <file>",
+        err,
+      );
+      expectNoCrashDump(err);
     }
 
     {

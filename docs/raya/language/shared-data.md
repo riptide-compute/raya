@@ -243,18 +243,23 @@ Unhandled exception:
 Invalid argument(s): Only trivially-immutable values are allowed: Instance(length:0) of '_GrowableList'.
 ```
 
-Forgetting the VM flag stops the VM before your program starts, with a crash report that begins:
+Forgetting the VM flag stops the VM before your program starts, with an error that names the flag (exit
+code 254):
 
 ```text
-.../runtime/vm/kernel_loader.cc: 1165: error: Encountered raya:concurrent when functionality is disabled. Pass --experimental-shared-data
+error: file:///home/me/counter/bin/main.ray imports raya:concurrent, which needs the VM flag --experimental-shared-data. Run: raya --experimental-shared-data run <file>
 ```
+
+`@pragma('vm:shared')` without the flag says the same: `@pragma('vm:shared') in <library>, which needs the VM
+flag --experimental-shared-data`. (SDKs before 0.4.1 stopped with a crash report: "Encountered raya:concurrent when
+functionality is disabled. Pass --experimental-shared-data".)
 
 Put the flag before `run`: `raya --experimental-shared-data run main.ray`.
 
 ## Compiled executables
 
 On the 0.0.1 SDK, `raya compile exe` doesn't support shared data out of the box. A plain compile stops
-with the same "functionality is disabled" crash report (exit code 254), because the flag has to reach the
+with the same error (exit code 254), because the flag has to reach the
 AOT compiler. Passing it there produces an executable, but that executable refuses to start, because the
 runtime inside it has shared data turned off:
 

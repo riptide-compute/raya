@@ -673,7 +673,7 @@ raya compile exe --extra-gen-snapshot-options=--parallel-aot-workers=1 bin/hello
 | `Error when reading '…:io': StandardFileSystem only supports file:* and data:* URIs` | A core-library import under the older scheme | Use `raya:io` (and `raya:core`, `raya:math`, …) |
 | `Could not find an option named "--no-raya-simd"` | VM flag placed after `run` | `raya --no-raya-simd run file.ray` |
 | `Variables must be declared using the keywords 'const', 'final', 'var'…` on `data class` | Experiment not enabled | `--enable-experiment=raya-data-classes` (and in `analysis_options.yaml` for the analyzer) |
-| `Encountered vm:shared when functionality is disabled. Pass --experimental-shared-data`, then a crash dump | `@pragma('vm:shared')` without the VM flag | `raya --experimental-shared-data run file.ray` |
+| `… imports raya:concurrent, which needs the VM flag --experimental-shared-data` or `@pragma('vm:shared') in …, which needs the VM flag --experimental-shared-data` (before 0.4.1: `Encountered … when functionality is disabled`, then a crash dump) | `raya:concurrent` or `@pragma('vm:shared')` without the VM flag | `raya --experimental-shared-data run file.ray` |
 | `jit-snapshot` file lands in `bin/` | Options after the entry point are training arguments | Put `-o` before the entry point |
 | `Channel "stable" requires valid revision.` | Cross-compiling with `--target-os` | Build on the target platform |
 | `The pubspec.yaml contained no executables section.` | `raya install` on a package without `executables:` | Add the section |
