@@ -98,6 +98,14 @@ VirtualMemory* VirtualMemory::AllocateCodeImage(intptr_t size,
   // Near the VM binary, as Allocate does for executable memory.
   void* hint = reinterpret_cast<void*>(&AllocateCodeImage);
   void* address = mmap(hint, size, PROT_READ | PROT_WRITE, map_flags, -1, 0);
+  if (address == MAP_FAILED && (map_flags & MAP_JIT) != 0) {
+    // A hardened-runtime binary without the com.apple.security.cs.allow-jit
+    // entitlement (analyze_snapshot, an embedder) gets EINVAL for MAP_JIT.
+    // Such a process can still load and read the image; only executing its
+    // code needs MAP_JIT.
+    address = mmap(hint, size, PROT_READ | PROT_WRITE,
+                   map_flags & ~MAP_JIT, -1, 0);
+  }
   if (address == MAP_FAILED) {
     return nullptr;
   }

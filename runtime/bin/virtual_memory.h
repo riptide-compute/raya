@@ -51,6 +51,8 @@ class VirtualMemory {
   // a plain anonymous mapping that was writable before, so the ELF loader
   // reserves the image with this. (MAP_JIT can't be combined with MAP_FIXED,
   // so the code pages can't be re-mapped later inside a plain reservation.)
+  // MAP_JIT needs the com.apple.security.cs.allow-jit entitlement under the
+  // hardened runtime; without it this falls back to a plain reservation.
   static VirtualMemory* AllocateCodeImage(intptr_t size, const char* name);
 #endif
 
