@@ -120,8 +120,9 @@ String formatVersionString(String version, bool noGitHash, bool noSdkHash, Strin
 
   version = version.replaceAll('{{CHANNEL}}', readVersionFile()!.channel);
 
-  String? versionTime;
-  if (!noGitHash) versionTime = _git(['log', '-n', '1', '--pretty=format:%cd']);
+  // The commit time is the build date `raya --version` prints. It takes no part in the SDK hash, so an embedder that
+  // builds without the git hash (Evelyn: dart_version_git_info = false) still shows it instead of "Unknown timestamp".
+  final String? versionTime = _git(['log', '-n', '1', '--pretty=format:%cd']);
   version = version.replaceAll('{{COMMIT_TIME}}', versionTime ?? 'Unknown timestamp');
 
   version = version.replaceAll('{{SNAPSHOT_HASH}}', makeSnapshotHashString());
