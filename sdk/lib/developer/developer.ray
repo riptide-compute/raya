@@ -176,7 +176,7 @@ enum TimelineRecorder {
 /// Specific sets of events whose recording can be enabled separately.
 @Since('3.11')
 enum TimelineStream {
-  /// Calls to `Dart_*` VM C API functions.
+  /// Calls to `Raya_*` C API functions.
   api,
 
   /// Events related to compilation to machine code.
@@ -191,7 +191,7 @@ enum TimelineStream {
   /// Events related to debugger.
   debugger,
 
-  /// Events created by `Dart_RecordTimelineEvent`.
+  /// Events created by `Raya_RecordTimelineEvent`.
   embedder,
 
   /// Events related to garbage collection and/or heap iteration.

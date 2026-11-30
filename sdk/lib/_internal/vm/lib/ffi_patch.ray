@@ -1838,6 +1838,9 @@ external int _dartApiMinorVersion();
 
 @patch
 abstract final class NativeApi {
+  // The strings below are the entry names the runtime looks up; they stay as
+  // they are. The C API calls these Raya_PostCObject, Raya_NewNativePort and
+  // Raya_CloseNativePort (raya_native_api.h).
   @patch
   static Pointer<NativeFunction<Int8 Function(Int64, Pointer<Dart_CObject>)>>
   get postCObject =>
