@@ -4,7 +4,7 @@
 > [RAYA_PATCHES.md](../../../RAYA_PATCHES.md)). No flag and no new syntax: this is how the AOT compiler
 > treats the records you already write.
 
-Records (`(1.0, 2.0)`, `(min: 1, max: 9)`) are Dart's built-in way to group a few values without declaring
+Records (`(1.0, 2.0)`, `(min: 1, max: 9)`) are the language's built-in way to group a few values without declaring
 a class. In Raya's AOT compiler they are also **values**: a record carried around a loop lives in registers,
 not on the heap.
 
@@ -18,8 +18,8 @@ not on the heap.
 ## Why
 
 The language already says records have no identity: two records with equal fields are equal, and
-`identical` on records is not something you can rely on. Dart's VM still allocates a new record object every
-time you build one. In a loop that updates a pair of numbers, that is one allocation per iteration, for
+`identical` on records is not something you can rely on. A plain VM still allocates a new record object
+every time you build one. In a loop that updates a pair of numbers, that is one allocation per iteration, for
 data that would fit in two registers.
 
 Raya uses the freedom the language already gives. Because a record has no identity, the AOT compiler

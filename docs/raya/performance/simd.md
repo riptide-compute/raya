@@ -6,7 +6,7 @@ four 32-bit floats, four 32-bit integers, two 64-bit doubles, or sixteen bytes.
 When your data has that shape (pixels, audio samples, 3D vectors, embedding
 vectors, byte strings) one instruction can do the work of four or sixteen.
 
-Raya, like Dart, exposes these registers as values: `Float32x4`, `Int32x4` and
+Raya exposes these registers as values: `Float32x4`, `Int32x4` and
 `Float64x2`, stored in bulk in `Float32x4List`, `Int32x4List` and
 `Float64x2List`. What Raya adds on arm64:
 
@@ -18,7 +18,7 @@ Raya, like Dart, exposes these registers as values: `Float32x4`, `Int32x4` and
 - an **auto-vectoriser** (AOT) that turns simple element-wise
   `Float32List`/`Float64List` loops into SIMD code by itself.
 
-On other CPU architectures Raya keeps the upstream Dart code, and an intrinsic
+On other CPU architectures Raya keeps the upstream code, and an intrinsic
 falls back to the method's own body, so the same source runs everywhere.
 
 ## Single instructions for the built-in operations
@@ -31,7 +31,7 @@ code for this; it applies to every program, in JIT and AOT.
 
 ## Intrinsics: `@pragma('raya:simd', ...)`
 
-Some useful operations have no method in `dart:typed_data`, such as a
+Some useful operations have no method in `raya:typed_data`, such as a
 fused multiply-add or the sum of the four lanes. Raya lets you declare them
 yourself, with a pragma that names the instruction:
 
@@ -40,8 +40,8 @@ yourself, with a pragma that names the instruction:
 - the pragma `@pragma('raya:simd', 'f32x4.fma')` tells the compiler which
   instruction the method means;
 - on arm64 the compiler replaces each call with that instruction; anywhere
-  else (other architectures, `--no-raya-simd`, stock Dart, which ignores the
-  pragma) the body runs.
+  else (other architectures, `--no-raya-simd`, a compiler that ignores
+  the pragma) the body runs.
 
 Because the body is the fallback, it must compute the real result. A body
 that only throws is not replaced: the compiler treats such a call as one that
@@ -130,7 +130,7 @@ The intrinsic names in the Raya SDK 0.0.1 used to check this page:
 | `Int32x4` as 16 bytes, in `main` | `i32x4.tbl` (below) |
 
 The Raya repository's guarding tests declare every one of them with a
-reference body: `runtime/tests/vm/dart/raya_simd_intrinsics_test.ray`,
+reference body: `runtime/tests/vm/*/raya_simd_intrinsics_test.ray`,
 `raya_simd_int8_test.ray` and `raya_simd_tbl_test.ray`. Copy the declaration
 you need from there, so the signature matches.
 

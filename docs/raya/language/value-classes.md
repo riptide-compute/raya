@@ -18,7 +18,7 @@ the AOT compiler is free to keep them in registers instead of allocating them on
 ## Why
 
 Geometry, physics, colours, fixed-point numbers and money are full of small objects: a 2D vector, a
-rotation, a fraction. In Dart, every `a + b` on such a class allocates a new object. In a hot loop that is
+rotation, a fraction. With an ordinary class, every `a + b` allocates a new object. In a hot loop that is
 millions of allocations, and the garbage collector has to clean them all up.
 
 The compiler can't simply skip the allocation, because an ordinary object has identity: some code
@@ -62,7 +62,7 @@ true
 true
 ```
 
-The program is ordinary Dart-style code. You write it the clear way, with operators and new instances, and
+The program is ordinary Raya code. You write it the clear way, with operators and new instances, and
 the compiler removes the cost. Compiled with `raya compile exe`, the same program prints the same four
 lines; the loop no longer allocates.
 

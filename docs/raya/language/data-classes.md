@@ -22,7 +22,7 @@ constructor, and Raya writes `==`, `hashCode`, `toString` and `copyWith` for you
 
 ## Why
 
-In Dart, a class that only holds data still needs a constructor, an `==` that compares every field, a
+Written by hand, a class that only holds data needs a constructor, an `==` that compares every field, a
 `hashCode` that hashes the same fields, a `toString` for debugging, and usually a `copyWith`. That is five
 places that must list the same fields in the same way. When you add a field and forget one of them, you
 get a bug that no compiler error points to: two "equal" objects that aren't, or a map that can't find a key.
@@ -67,7 +67,7 @@ What you get:
 
 ## Named, optional and default parameters
 
-The primary constructor takes every kind of parameter a Dart constructor takes. The data class may also
+The primary constructor takes every kind of parameter an ordinary constructor takes. The data class may also
 have a body with extra members:
 
 <!-- run: raya run --enable-experiment=raya-data-classes -->
@@ -101,7 +101,7 @@ can't do that, because it uses `null` to mean "not given". The generated one tel
 
 ## Collections compare by content
 
-Dart's `==` on two lists is identity: `[1, 2] == [1, 2]` is `false`. That makes a hand-written `==` on a
+`==` on two lists is identity: `[1, 2] == [1, 2]` is `false`. That makes a hand-written `==` on a
 class with a `List` field wrong unless you remember to compare element by element. Data classes compare
 `List`, `Set` and `Map` fields by content, recursively. Lists compare in order; sets and maps compare in
 any order. Fields typed `Object`, `dynamic` or a type parameter get the same treatment, because they may
@@ -228,7 +228,7 @@ true
 
 Every non-generic data class also gets `Map<String, Object?> toJson()` and
 `factory Name.fromJson(Map<String, Object?> json)`, written from the primary constructor's parameter
-types. That replaces `json_serializable`, `build_runner` and the generated `.g.dart` file:
+types. That replaces `json_serializable`, `build_runner` and the generated code they produce:
 
 <!-- run: raya run --enable-experiment=raya-data-classes -->
 ```raya
