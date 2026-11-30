@@ -62,6 +62,11 @@ EDITS = {
          'The buffer is opaque, produced by the platform\'s profiler symbol tool.', 1),
         ('.dart_tool/package_config.json', '.raya_tool/package_config.json', 1),
     ],
+    'dart_api_dl.h': [
+        # The DL version macros come with the DL header (Raya_InitializeApiDL's callers compare them).
+        ('#include "dart_native_api.h" /* NOLINT */\n',
+         '#include "dart_native_api.h" /* NOLINT */\n#include "dart_version.h"    /* NOLINT */\n', 1),
+    ],
     'dart_api_dl.c': [
         # One copy of the lookup per library, private to it: a library may also link another package's copy of the
         # internal file, which defines the same helper name.

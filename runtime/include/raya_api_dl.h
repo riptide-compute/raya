@@ -17,6 +17,7 @@
 
 #include "raya_api.h"        /* NOLINT */
 #include "raya_native_api.h" /* NOLINT */
+#include "raya_version.h"    /* NOLINT */
 
 /** \mainpage Dynamically Linked Raya API
  *
