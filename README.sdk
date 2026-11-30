@@ -5,10 +5,14 @@ reload, ahead-of-time compilation to native code, exact maths, value classes, na
 matrix unit.
 
   bin/raya            the raya tool: run, compile, test, analyze, format, add, get, pkg
+  bin/rayaaotruntime  runs programs compiled with raya compile aot-snapshot
+  bin/rayavm          the Raya VM
   lib/                the raya: core libraries
+
+On Windows the tools are raya.exe, rayaaotruntime.exe and rayavm.exe.
 
 Get started:   https://github.com/riptide-compute/raya/tree/main/docs/raya
 Source:        https://github.com/riptide-compute/raya
 Support Raya:  https://riptidecompute.com/support
 
-Licence: BSD 3-Clause (LICENSE). Upstream licence and authors: licenses/.
+Licence: BSD 3-Clause (LICENSE); third-party notices in licenses/.

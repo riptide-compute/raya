@@ -21,8 +21,8 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 1. Fork the repository and create a branch from `main`.
 2. Build Raya: `tool/raya_build.sh` (see "Build from source" in the [README](README.md) and
    [docs/Building.md](docs/Building.md) for each platform's toolchain).
-3. Make the change, and add or extend the test that guards it (`tests/language/raya_*`, `runtime/tests/vm/dart/raya_*`,
-   or a `pkg/*/test` file).
+3. Make the change, and add or extend the test that guards it (`tests/language/raya_*`, the VM's `raya_*` tests
+   under `runtime/tests/vm/`, or a `pkg/*/test` file).
 4. If the change is a new Raya patch, add a row to [RAYA_PATCHES.md](RAYA_PATCHES.md): what it does, the files it
    touches, and its guarding test. Every commit of a patch starts with its id (`SP-031: ...`).
 5. Run the checks:
