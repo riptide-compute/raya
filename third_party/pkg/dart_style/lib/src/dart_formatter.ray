@@ -19,6 +19,7 @@ import 'dart_version_history.ray';
 import 'exceptions.ray';
 import 'front_end/ast_node_visitor.ray';
 import 'front_end/formatting_style.ray';
+import 'raya_data_class.ray';
 import 'short/source_visitor.ray';
 import 'source_code.ray';
 import 'string_compare.ray' as string_compare;
@@ -162,6 +163,31 @@ final class DartFormatter {
       flags: experimentFlags,
     );
 
+    // Raya (SP-004): format each `data class` as a `base class` (see
+    // raya_data_class.ray) and put `data` back afterwards.
+    RayaDataClassMask? dataClasses;
+    FeatureSet? withoutDataClasses;
+    if (experimentFlags.contains(rayaDataClassesExperiment)) {
+      withoutDataClasses = FeatureSet.fromEnableFlags2(
+        sdkLanguageVersion: languageVersion,
+        flags: [
+          for (var flag in experimentFlags)
+            if (flag != rayaDataClassesExperiment) flag,
+        ],
+      );
+      dataClasses = RayaDataClassMask.of(text, withoutDataClasses);
+      if (dataClasses != null) {
+        text = dataClasses.text;
+        unitSourceCode = SourceCode(
+          text,
+          uri: unitSourceCode.uri,
+          isCompilationUnit: unitSourceCode.isCompilationUnit,
+          selectionStart: unitSourceCode.selectionStart,
+          selectionLength: unitSourceCode.selectionLength,
+        );
+      }
+    }
+
     // Parse it.
     var parseResult = parseString(
       content: text,
@@ -251,6 +277,16 @@ final class DartFormatter {
       // Use the old style.
       var visitor = SourceVisitor(this, lineInfo, unitSourceCode);
       output = visitor.run(node, inferredLineEnding);
+    }
+
+    if (dataClasses != null) {
+      output = SourceCode(
+        dataClasses.unmask(output.text, withoutDataClasses!),
+        uri: output.uri,
+        isCompilationUnit: output.isCompilationUnit,
+        selectionStart: output.selectionStart,
+        selectionLength: output.selectionLength,
+      );
     }
 
     // Sanity check that only whitespace was changed if that's all we expect.

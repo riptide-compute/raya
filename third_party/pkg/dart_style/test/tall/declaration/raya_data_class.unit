@@ -1,0 +1,52 @@
+40 columns                              |
+(experiment raya-data-classes)
+### Raya (SP-004): `data class` declarations.
+>>> Unsplit.
+data   class   P  (  final  int  x  ,  final  int  y  )  ;
+<<< 3.13
+data class P(final int x, final int y);
+>>> Const, generic, named and optional parameters.
+data  class  const  Box  <  T  >  (  final  T  value  ,  {  final  String  ?  label  }  )  ;
+<<< 3.13
+data class const Box<T>(
+  final T value, {
+  final String? label,
+});
+>>> Split parameters.
+data class Person(final String firstName, final String lastName, final int age);
+<<< 3.13
+data class Person(
+  final String firstName,
+  final String lastName,
+  final int age,
+);
+>>> With a body, clauses and members.
+data class Money(final int cents) implements Comparable<Money> { int compareTo(Money o) => cents - o.cents; }
+<<< 3.13
+data class Money(final int cents)
+    implements Comparable<Money> {
+  int compareTo(Money o) =>
+      cents - o.cents;
+}
+>>> Among other declarations, with `data` and `base` used elsewhere.
+// A data class follows.
+data class A(final int data);
+base class B {}
+var base = 'data class';
+data   class C(final A data);
+<<< 3.13
+// A data class follows.
+data class A(final int data);
+
+base class B {}
+
+var base = 'data class';
+data class C(final A data);
+>>> Annotation and doc comment.
+/// A point.
+@immutable
+data class P(final int x);
+<<< 3.13
+/// A point.
+@immutable
+data class P(final int x);
