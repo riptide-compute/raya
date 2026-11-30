@@ -211,9 +211,122 @@ void SSLCertContext::TrustBuiltinRoots() {
   SSL_CTX_set_cert_store(context(), X509_STORE_new());
 }
 
+#ifndef DART_TARGET_OS_WINDOWS_UWP
+// Raya: Windows doesn't keep every trusted root in its stores. A fresh
+// Windows 11 has about 20 and downloads the others on demand (automatic root
+// certificates update) the first time CryptoAPI builds a chain that needs one.
+// BoringSSL only reads the stores, so on such a machine a site whose root
+// hasn't been fetched yet (pub.dev: GlobalSign Root CA) failed with "unable to
+// get local issuer certificate". When the chain can't be completed from the
+// store, ask CryptoAPI to build it, which fetches the missing root; if Windows
+// trusts the chain, its root joins this context's store and verification goes
+// on (the host name, validity and the remaining checks still apply).
+static bool IsMissingIssuerError(int error) {
+  return error == X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT ||
+         error == X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY ||
+         error == X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE ||
+         error == X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN;
+}
+
+static bool AddEncodedCertificate(HCERTSTORE store,
+                                  X509* cert,
+                                  PCCERT_CONTEXT* added) {
+  unsigned char* der = nullptr;
+  int length = i2d_X509(cert, &der);
+  if (length <= 0) return false;
+  BOOL ok = CertAddEncodedCertificateToStore(
+      store, X509_ASN_ENCODING | PKCS_7_ASN_ENCODING, der, length,
+      CERT_STORE_ADD_ALWAYS, added);
+  OPENSSL_free(der);
+  return ok != 0;
+}
+
+// Builds the chain of `store_ctx`'s certificate with CryptoAPI (which may
+// download a missing root) and, when Windows trusts it for server
+// authentication, adds its root to `store_ctx`'s trust store.
+static bool TrustRootFromWindows(X509_STORE_CTX* store_ctx) {
+  X509* leaf = X509_STORE_CTX_get0_cert(store_ctx);
+  if (leaf == nullptr) return false;
+  HCERTSTORE memory = CertOpenStore(CERT_STORE_PROV_MEMORY, 0, 0,
+                                    CERT_STORE_CREATE_NEW_FLAG, nullptr);
+  if (memory == nullptr) return false;
+  bool trusted = false;
+  PCCERT_CONTEXT leaf_context = nullptr;
+  PCCERT_CHAIN_CONTEXT chain = nullptr;
+  if (AddEncodedCertificate(memory, leaf, &leaf_context)) {
+    STACK_OF(X509)* untrusted = X509_STORE_CTX_get0_untrusted(store_ctx);
+    for (size_t i = 0; untrusted != nullptr && i < sk_X509_num(untrusted);
+         i++) {
+      AddEncodedCertificate(memory, sk_X509_value(untrusted, i), nullptr);
+    }
+    char server_auth[] = szOID_PKIX_KP_SERVER_AUTH;
+    LPSTR usages[] = {server_auth};
+    CERT_CHAIN_PARA para = {};
+    para.cbSize = sizeof(para);
+    para.RequestedUsage.dwType = USAGE_MATCH_TYPE_AND;
+    para.RequestedUsage.Usage.cUsageIdentifier = 1;
+    para.RequestedUsage.Usage.rgpszUsageIdentifier = usages;
+    // No CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL: retrieval is what fetches a
+    // root Windows doesn't have yet.
+    if (CertGetCertificateChain(nullptr, leaf_context, nullptr, memory, &para,
+                                0, nullptr, &chain) &&
+        chain->cChain > 0) {
+      CERT_CHAIN_POLICY_PARA policy_para = {};
+      policy_para.cbSize = sizeof(policy_para);
+      CERT_CHAIN_POLICY_STATUS policy_status = {};
+      policy_status.cbSize = sizeof(policy_status);
+      // The SSL policy without a server name: BoringSSL checks the name.
+      if (CertVerifyCertificateChainPolicy(CERT_CHAIN_POLICY_SSL, chain,
+                                           &policy_para, &policy_status) &&
+          policy_status.dwError == 0) {
+        PCERT_SIMPLE_CHAIN simple = chain->rgpChain[0];
+        PCCERT_CONTEXT root =
+            simple->rgpElement[simple->cElement - 1]->pCertContext;
+        const unsigned char* der = root->pbCertEncoded;
+        X509* root_cert = d2i_X509(nullptr, &der, root->cbCertEncoded);
+        if (root_cert != nullptr) {
+          X509_STORE* store = X509_STORE_CTX_get0_store(store_ctx);
+          trusted = X509_STORE_add_cert(store, root_cert) != 0 ||
+                    ERR_GET_REASON(ERR_peek_last_error()) ==
+                        X509_R_CERT_ALREADY_IN_HASH_TABLE;
+          ERR_clear_error();
+          X509_free(root_cert);
+          if (SSL_LOG_STATUS) {
+            Syslog::Print("Trusted a root Windows fetched for the chain\n");
+          }
+        }
+      } else if (SSL_LOG_STATUS) {
+        Syslog::Print("Windows doesn't trust the chain either: 0x%lx\n",
+                      policy_status.dwError);
+      }
+    }
+  }
+  if (chain != nullptr) CertFreeCertificateChain(chain);
+  if (leaf_context != nullptr) CertFreeCertificateContext(leaf_context);
+  CertCloseStore(memory, 0);
+  return trusted;
+}
+
+static int CertificateVerificationCallbackWin(int preverify_ok,
+                                              X509_STORE_CTX* store_ctx) {
+  if (preverify_ok == 0 &&
+      IsMissingIssuerError(X509_STORE_CTX_get_error(store_ctx)) &&
+      !SSLCertContext::bypass_trusting_system_roots() &&
+      TrustRootFromWindows(store_ctx)) {
+    X509_STORE_CTX_set_error(store_ctx, X509_V_OK);
+    return 1;
+  }
+  return SSLCertContext::CertificateCallback(preverify_ok, store_ctx);
+}
+#endif  // ifndef DART_TARGET_OS_WINDOWS_UWP
+
 void SSLCertContext::RegisterCallbacks(SSL* ssl) {
-  // No callbacks to register for implementations using BoringSSL's built-in
-  // verification mechanism.
+#ifndef DART_TARGET_OS_WINDOWS_UWP
+  // A client verifies the server with BoringSSL and the Windows stores, and
+  // lets CryptoAPI complete a chain whose root Windows hasn't downloaded yet
+  // (a server's mode is set after this, in SSLFilter::Connect).
+  SSL_set_verify(ssl, SSL_VERIFY_PEER, CertificateVerificationCallbackWin);
+#endif
 }
 
 TrustEvaluateHandlerFunc SSLCertContext::GetTrustEvaluateHandler() {
