@@ -63,7 +63,7 @@ class _DumpCommand extends DartdevCommand {
     print('');
     print('#### General info');
     print('');
-    print('- Dart ${Platform.version}');
+    print('- Raya ${Platform.version}');
     print(
       '- on ${Platform.operatingSystem} / '
       '${Platform.operatingSystemVersion}',
@@ -94,7 +94,7 @@ class _DumpCommand extends DartdevCommand {
       print('');
 
       if (processInfo.isEmpty) {
-        print('No Dart processes found.');
+        print('No Raya processes found.');
       } else {
         var table = MarkdownTable();
         table.startRow()
@@ -128,7 +128,7 @@ class _RecordPerformanceCommand extends DartdevCommand {
   static const String cmdName = 'record-performance';
 
   static const String cmdDescription =
-      'Record performance data of running Dart tooling processes.';
+      'Record performance data of running Raya tooling processes.';
 
   @override
   CommandCategory get commandCategory => CommandCategory.tools;

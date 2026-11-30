@@ -506,7 +506,7 @@ See https://dart.dev/to/package-descriptors for more details.''';
       if (result.exitCode == 0) return;
 
       stdout.writeln(
-        'Warning: Dart installs executables into '
+        'Warning: Raya installs executables into '
         '$binDirPath, which is not on your path.\n'
         "You can fix that by adding that directory to your system's "
         '"Path" environment variable.\n'
@@ -535,7 +535,7 @@ See https://dart.dev/to/package-descriptors for more details.''';
           ? '(.zshrc, .bashrc, .bash_profile, etc.)'
           : '(.bashrc, .bash_profile, .zshrc, etc.)';
       stdout.writeln(
-        "'Warning: Dart installs executables into "
+        "'Warning: Raya installs executables into "
         '$binDir, which is not on your path.\n'
         "You can fix that by adding this to your shell's config file "
         '$shellConfigFiles:\n'
