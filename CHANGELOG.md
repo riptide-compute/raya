@@ -5,7 +5,7 @@ link each change to its row in [RAYA_PATCHES.md](RAYA_PATCHES.md), which names t
 Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable builds are published on
 [Releases](https://github.com/riptide-compute/raya/releases).
 
-## Unreleased (the 0.4.0 re-tag or 0.4.1)
+## 0.4.1 (unreleased)
 
 **New**
 

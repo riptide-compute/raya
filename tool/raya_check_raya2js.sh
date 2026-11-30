@@ -75,6 +75,9 @@ void main() {
 RAYA
 "$raya" compile js "$work/web.ray" -o "$work/web.js" > "$work/web.log" 2>&1 \
   || { cat "$work/web.log" >&2; fail "raya compile js web.ray (raya:html)"; }
+# the analyzer finds raya:html in lib/html/raya2js/ (sdk_library_metadata)
+"$raya" analyze --fatal-warnings "$work/web.ray" > "$work/analyze.log" 2>&1 \
+  || { cat "$work/analyze.log" >&2; fail "raya analyze web.ray (raya:html)"; }
 js_runs=""
 if [[ -n "$node" ]]; then
   out="$("$node" "$work/hello.js")"
@@ -103,4 +106,4 @@ JS
   wasm_runs=", ran on node (int exact)"
 fi
 layout="build tree"; [[ $release == 1 ]] && layout="release SDK, no dart in lib/"
-echo "OK: raya2js ($layout): libraries.json targets, raya2js/ folders, compile js (help, header, raya2js: pragma, raya:html)$js_runs; compile wasm$wasm_runs"
+echo "OK: raya2js ($layout): libraries.json targets, raya2js/ folders, compile js (help, header, raya2js: pragma, raya:html, analyze)$js_runs; compile wasm$wasm_runs"
