@@ -1,42 +1,35 @@
-> [!IMPORTANT]
-> This page was copied from https://github.com/dart-lang/sdk/wiki and needs review.
-> Please [contribute](../CONTRIBUTING.md) changes to bring it up-to-date -
-> removing this header - or send a CL to delete the file.
+# Experimental flags
 
----
+_This page is for people working on Raya itself. To **use** experiment flags, see
+[experiments](raya/tools/experiments.md) in the Raya documentation._
 
-## Experimental Flags
+New features are often controlled by a flag while they are developed. They are off by default during
+development and turned on by default once there is enough evidence that the feature is ready.
 
-_**NOTE**: This page is intended for developers working on the Dart SDK. If you are a developer and want to **use** experiment flags, see the [experiment flags documentation](https://dart.dev/tools/experiment-flags)._
+Experiment flags are defined in [`tools/experimental_features.yaml`](../tools/experimental_features.yaml).
+Raya's own experiments are the `raya-` entries there (for example `raya-data-classes` and
+`raya-const-functions`). [Changes behind experiment flags](process/experimental-flags.md) describes the flag
+format and how tools accept the flags.
 
-When working on new features, it is common to control the availability of the feature through a flag. These features are turned off by default during the development cycle and enabled by default after there is sufficient signal that the feature is ready.
+Once a feature is turned on by default in a release, the flag is retired.
 
-Experiment flags are defined in this SDK file:
-https://github.com/dart-lang/sdk/blob/main/tools/experimental_features.yaml
+## When are flags retired?
 
-Once there is a decision to enable the flag by default in a release, we need to retire the flag.
+Retire a flag once the feature has been on by default for a full release and has not caused significant
+issues:
 
-### When do we retire flags?
+1. The feature is developed behind a flag.
+2. The flag is turned on by default in release _n_.
+3. The flag is retired in release _n+1_.
 
-Flags should be retired once they have been in stable for a full release cycle (~3 months) and have not caused a significant amount of issues.
+A feature is usually available behind its flag before it is released, but there are exceptions. Development
+can span several releases, or be short enough that the experiment exists only between two releases.
 
-1. Feature is developed and hidden behind a flag, which is usually made public in beta 1 of version n-1.
-2. Feature flag is enabled by default in beta 1 of version n.
-3. Feature flag is retired in beta 1 of version n+1.
+## Retiring a flag
 
-Typically, a feature will be experimentally available in the SDK prior to the feature being officially released, but there can be exceptions.
-Development of a feature can span several versions, either because it's a big feature like null safety, or because the feature got deprioritized like triple-shift. Feature development can also be very short and happen entirely within a single release cycle, with the experiment only available through dev-releases of version n.
-
-Example:
-
-> The Dart community has been working on implementing telepathic code generation to be released in Dart 6.2.  Users of the Dart 6.1 beta can try this experimental feature using the `--enable-experiment=telepathy` flag. The feature seems to be stable and successful.  In dart 6.2 the feature is no longer behind an experimental flag and is enabled by default.  The team now cleans up the experimental flag tests and removes the flag before launching Dart 6.3.
-
-### Flag retirement work
-
-1. Clean up tests that use experimental flags.
-2. Ensure non-test code does not rely on experimental flags.
-3. Verify that tests in `/pkg/*` directory do not rely on experimental flags.
-4. Set `expired: true` in `tools/experimental_features.yaml` under the experimental flag entry.
-5. Run the update scripts to update generated flag-handling code.
-6. Alert the EngProd team of work completion.
-7. EngProd team increments the SDK version.
+1. Clean up tests that use the flag.
+2. Make sure non-test code doesn't rely on the flag.
+3. Check that tests under `pkg/*` don't rely on the flag.
+4. Set `expired: true` under the flag's entry in `tools/experimental_features.yaml`.
+5. Regenerate the flag-handling code with `raya tools/generate_experimental_flags.ray`.
+6. Note the change in [RAYA_PATCHES.md](../RAYA_PATCHES.md) if the flag belongs to a Raya patch.

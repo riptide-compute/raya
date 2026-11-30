@@ -1,58 +1,56 @@
-> [!IMPORTANT]
-> This page was copied from https://github.com/dart-lang/sdk/wiki and needs review.
-> Please [contribute](../CONTRIBUTING.md) changes to bring it up-to-date -
-> removing this header - or send a CL to delete the file.
+# Testing the VM
 
----
+In these commands, `raya` is the bootstrap SDK's `raya` (`tools/sdks/*-sdk/bin/raya`). See
+[Testing](Testing.md#configurations) for the AOT `-c`/`-r` values written here as `<AOT>` and `<AOT-runtime>`.
 
 ## JIT
 
-```
-./tools/build.py -m all runtime
-./tools/test.py -m all
-./tools/test.py -m all --checked
-```
-
-## [AddressSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizer)
-
-```
-./tools/gn.py -m release --asan
-./tools/build.py -m release runtime
-./tools/test.py -m release --builder-tag=asan -t240
+```bash
+raya tools/build.ray -m all runtime
+python3 tools/test.py -m all -r vm
 ```
 
-## [ThreadSanitizer](https://github.com/google/sanitizers/wiki/ThreadSanitizerCppManual)
+## AddressSanitizer
 
-```
-./tools/gn.py -m release --tsan
-./tools/build.py -m release runtime
-./tools/test.py -m release
-```
-
-## Noopt
-
-```
-./tools/build.py -mdebug,release runtime_and_noopt
-./tools/test.py -mdebug,release --noopt
+```bash
+raya tools/build.ray -m release --sanitizer asan runtime
+python3 tools/test.py -m release --sanitizer asan -r vm -t240
 ```
 
-## Precompilation
+## ThreadSanitizer
 
+```bash
+raya tools/build.ray -m release --sanitizer tsan runtime
+python3 tools/test.py -m release --sanitizer tsan -r vm
 ```
-./tools/build.py -mrelease runtime_precompiled
-./tools/test.py -mrelease -cprecompiler -rdart_precompiled
+
+More on sanitizer builds in [Debugging the VM with AddressSanitizer](Debugging-the-VM-with-AddressSanitizer.md).
+
+## Precompilation (AOT)
+
+```bash
+raya tools/build.ray -m release runtime_precompiled
+python3 tools/test.py -m release -c <AOT> -r <AOT-runtime>
 ```
 
 ## Precompilation on Android devices
-```
-./tools/build.py -mrelease -aarm --os=android runtime_precompiled
+
+```bash
+raya tools/build.ray -m release -a arm64 --os=android runtime_precompiled
 export PATH=$PATH:$PWD/third_party/android_tools/sdk/platform-tools
-./tools/test.py -mrelease -aarm --system=android -cprecompiler -rdart_precompiled --use-blobs
+python3 tools/test.py -m release -a arm64 --system=android -c <AOT> -r <AOT-runtime>
 ```
+
+See [Building the VM for Android](Building-the-VM-for-Android.md) for the Android setup.
 
 ## App snapshots
 
+```bash
+raya tools/build.ray -m all runtime
+python3 tools/test.py -m all -c app_jitk
 ```
-./tools/build.py -mall runtime
-./tools/test.py -mall -capp_jit
-```
+
+## The VM's own tests
+
+The VM's tests live in `runtime/tests/vm/` (the `vm` suite); Raya's additions are the `raya_*` tests there.
+The C++ unit tests are built as the `run_vm_tests` target.

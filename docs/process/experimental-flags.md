@@ -1,101 +1,74 @@
-# Dart SDK process for changes behind experimental flags
+# Changes behind experiment flags
 
-## Problem statement
+## Why flags
 
-The Dart SDK ships via a number of channels:
+Every Raya release ships from `main`, and `main` only moves when every test passes. So `main` must stay
+releasable at all times, and it must be clear which features are complete and supported. At the same time we
+need to land features that are not finished yet, to:
 
-- Via the [Dart SDK](https://dart.dev/get-dart#install)
-- Via the [Flutter SDK](https://flutter.dev/)
-- Internally at Google via an internal channel
+- build a feature that spans several components (front end, analyzer, VM, web compilers, tools);
+- run automated tests before the feature is complete;
+- let users and application developers try a feature early.
 
-Each of these channels use varying release calendars, and keeping these entirely
-aligned is not practical. Further, a number of developers interested in staying
-current with Dart changes, consume the Dart SDK via our dev
-channel. As a
-result, we should anticipate that any dev channel build has the potential to end
-up as a shipped SDK though some channel. And as a consequence of that, it is
-critical that we keep the quality of our dev channel high AND that we keep it
-consistent wrt. which features are complete and supported. At the same time, we
-need the ability to land incomplete features to facilitate a number of tasks:
+## The rule
 
-- Compose a feature that spans multiple components/areas
-- Automated testing prior to the full completion of the feature
-- Allow partner teams to get a preview of a future feature
-- Allow customers to get a preview of a future feature
-- Etc.
+Features in progress go behind experiment flags. Changes to a feature behind a flag are not breaking changes,
+even if the flag was in a released SDK, and such a feature can be changed or removed at any time.
 
-## Solution
+These must be developed behind a flag (when possible):
 
-To ensure completed & supported features can be differentiated from incomplete
-features in-progress, we will put all in-progress features behind a single set
-of flags. Changes to features behind these flags are not considered breaking
-(even if the feature behind the flag was in a stable SDK), and they are subject
-to removal at any time. For details about breaking changes, see the breaking
-change process.
+- all breaking changes;
+- all language changes.
 
-All new features that meet one of the following criteria must be developed
-behind a flag (when possible):
+Consider a flag as well when:
 
-- All breaking changes
-- All language changes
+- landing a large, user-visible change that will be in an intermediate state for several weeks or releases;
+- making a change that could hurt performance significantly for a while.
 
-Further, it is recommended to consider developing behind a flag when:
-
-- Landing larger, user-visible changes which will be in an intermediate state
-  over several weeks and perhaps even releases
-- Making changes with the potential to have significant negative performance
-  impact for several weeks and perhaps even across releases
+Raya's own language features follow this: data classes (`raya-data-classes`) and const functions
+(`raya-const-functions`) are behind flags. Each is a Raya patch in [RAYA_PATCHES.md](../../RAYA_PATCHES.md) with
+its guarding test.
 
 ## Details
 
-### Flag format for CLI-based tools
+### Flags for command-line tools
 
-Flags consist of one or more words, combined using dashes, using all lower-case.
-The single source of truth of these flags shall be a single shared .ray file.
-The tools are expected to offer a framework for querying these flags so that the
-implementation of the tools can easily access new flags.
+A flag is one or more lower-case words joined by dashes. Raya's own flags start with `raya-`. The single source
+of truth is [`tools/experimental_features.yaml`](../../tools/experimental_features.yaml); the tools' flag code is
+generated from it (`raya tools/generate_experimental_flags.ray`), so every tool can query the same flags.
 
-The flags are passed to CLI-based tools using the `--enable-experiment` flag
-Multiple flags can be passed by using multiple flags, or by passing several
-comma-separated flags. Examples:
+Flags are passed with `--enable-experiment`, after the command name. Pass several by repeating the option or by
+separating them with commas:
 
 ```
-dart --enable-experiment=super-mixins
-dart --enable-experiment=super-mixins,no-slow-checks,preview-dart3
-dart --enable-experiment=super-mixins --enable-experiment no-slow-checks --enable-experiment preview-dart3
+raya run --enable-experiment=raya-data-classes bin/main.ray
+raya run --enable-experiment=raya-data-classes,raya-const-functions bin/main.ray
+raya run --enable-experiment raya-data-classes --enable-experiment raya-const-functions bin/main.ray
 ```
 
-If the user passes a flag that is not recognized (for example, when the flag is
-no longer supported), the tool is required to inform about this by printing to
-stderr, and not fail.
+If a tool is given a flag it doesn't recognize (for example a retired one), it must say so on stderr and keep
+running, not fail:
 
 ```
-dart --enable-experiment better-mixins
 Unknown experiment flag 'better-mixins'.
 ```
 
-### Flag format for UI-based tools (IDEs/editors/etc.)
+### Flags in editors and IDEs
 
-IDEs and editors which offer the ability to invoke Dart tools, must support
-passing these flags. The support should be generic and flexible so that no UI
-change is required when we add or remove a flag. This is expected to take one of
-two forms:
+Editors that run Raya tools must support these flags generically, so no UI change is needed when a flag is
+added or removed:
 
-- Experiments affecting analysis can be enabled in `analysis_options.yaml` under
-  a single `enable-experiment:` key, e.g. to enable the flags `super-mixins` &
-  `no-slow-checks`:
+- Experiments that affect analysis are turned on in `analysis_options.yaml` under one `enable-experiment:` key:
 
-  ```
+  ```yaml
   analyzer:
     enable-experiment:
-      - super-mixins
-      - no-slow-checks
+      - raya-data-classes
+      - raya-const-functions
   ```
 
-- Experiments affecting launch/run behavior, can be enabled in the IDE specific
-  run Configuration, by passing the same `--enable-experiment` flag as listed in
-  the CLI section.
+- Experiments that affect running are turned on in the editor's run configuration, by passing the same
+  `--enable-experiment` option as on the command line.
 
-The current set of experiment flags is defined in a YAML file which the various
-tools access:
-[experimental_features.yaml](../../tools/experimental_features.yaml).
+For using experiments (rather than adding them), see [experiments](../raya/tools/experiments.md) in the Raya
+documentation. For retiring a flag, see [experimental flags](../Experimental-Flags.md).

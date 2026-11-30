@@ -8,17 +8,23 @@ change.
 
 ## Build and test
 
-- [Building the SDK](Building.md), and for [ARM or RISC-V](Building-Dart-SDK-for-ARM-or-RISC-V.md) and
-  [Android](Building-the-Dart-VM-for-Android.md)
-- [Testing](Testing.md), [testing the VM](Testing-the-VM.md) and [test requirements](Test-Requirements.md)
+- [Building the SDK](Building.md), and for [ARM or RISC-V](Building-for-ARM-or-RISC-V.md) and
+  [Android](Building-the-VM-for-Android.md)
+- [Testing](Testing.md) (the test runner, test formats and the gate), [testing the VM](Testing-the-VM.md),
+  [testing Raya to JS](Testing-Raya-to-JS.md), [status files](Status-files.md) and
+  [test requirements](Test-Requirements.md)
+- [Debugging the VM with AddressSanitizer](Debugging-the-VM-with-AddressSanitizer.md) and the other sanitizers
 - [Benchmarks](benchmarks.md): Raya against C and C++, the wins and the losses, and how each was measured
 
 ## Changing the language and the runtime
 
 - [Experimental flags](Experimental-Flags.md) and [language versions and experiments](process/language-versions-and-experiments.md)
-- [Breaking change process](process/breaking-changes.md) and [changes behind experiment flags](process/experimental-flags.md)
+- [Changes behind experiment flags](process/experimental-flags.md)
 - The compiler's intermediate form: [Kernel documentation](Kernel-Documentation.md),
-  [type system](Kernel-Type-System.md), [operational semantics](Kernel-Operational-Semantics.md)
+  [type system](Kernel-Type-System.md), [operational semantics](Kernel-Operational-Semantics.md) and
+  [developer notes](Kernel-developer-notes.md)
+- The VM: [frequently asked questions](VM-FAQ.md) (inlining) and
+  [setting VM flags in standalone executables](Settings-VM-flags-in-standalone-executables.md)
 
 ## Contributing
 

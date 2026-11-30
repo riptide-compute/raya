@@ -1,106 +1,93 @@
-# Introduction
+# Building the VM for Android
 
-It is possible to build and run the standalone Dart VM for Android devices.
+You can build the standalone Raya VM for Android devices and run it from the Android command line.
 
 ## Limitations
 
-* The host (build) machine must be an x64 Linux machine or a Mac.
-* The target (Android) device must be a device or emulator that supports the Android NDK.
-* The resulting Android Dart VM can only be run from the Android command line.
-* The resulting Android Dart VM only has access to raya:core APIs. It does not have access to the Android C or Java APIs.
-* The Android-related tools and emulator image files will take about 2GB of disk space on the host machine.
+- The build machine must be an x64 Linux machine or a Mac.
+- The target must be a device or emulator that supports the Android NDK.
+- The Android VM runs only from the Android command line (`adb shell`).
+- It has access to the core libraries only, not to the Android C or Java APIs.
+- The Android NDK, SDK and emulator images take about 2 GB of disk space.
 
-# One-time Setup
+<a id="setup"></a>
 
-Download and install the Dart source tree using the standard instructions for building Dart.
+## One-time setup
 
-Use a text editor to update your Dart .gclient file (which is located in the directory that contains the main 'dart' directory):
+Set up a checkout and the bootstrap SDK as described in [Building](Building.md).
+
+The Android NDK and SDK are not vendored in the repository because of their size. Install them and place
+them where the build expects them (`build/config/android/config.gni`):
+
+- the NDK at `third_party/android_tools/ndk`
+- the SDK at `third_party/android_tools/sdk`
+
+## Building for Android
+
+Build with the bootstrap SDK's `raya` and `--os=android`:
+
+```bash
+tools/sdks/*-sdk/bin/raya tools/build.ray --mode=release --arch=arm,arm64,x64,riscv64 --os=android runtime
+```
+
+The output is in `out/ReleaseAndroid<ARCH>/` on Linux and `xcodebuild/ReleaseAndroid<ARCH>/` on a Mac (for
+example `out/ReleaseAndroidARM64/`).
+
+## Testing the result
+
+Add `adb` to your `PATH`:
+
+```bash
+export PATH=$PATH:$PWD/third_party/android_tools/sdk/platform-tools
+```
+
+Start an emulator from the SDK (`emulator -avd <name>`), or connect a device (see below).
+
+### Running the VM on an emulator or device
+
+Create a directory on the device:
+
+```bash
+adb shell mkdir /data/local/tmp/raya
+```
+
+Copy the VM executable (the build target that becomes the SDK's `bin/rayavm`):
+
+```bash
+adb push out/ReleaseAndroidARM64/*vm /data/local/tmp/raya/rayavm
+```
+
+Create a small test script and copy it over:
+
+```bash
+echo 'void main() { print("Hello, world!"); }' > hello.ray
+adb push hello.ray /data/local/tmp/raya
+```
+
+Run it:
+
+```bash
+adb shell /data/local/tmp/raya/rayavm /data/local/tmp/raya/hello.ray
+```
 
 ```
-    "custom_vars": {
-      "download_android_deps": True,
-    },
-```
-
-Run gclient sync to install the Android NDK and SDK. This may take 10 minutes or more depending upon the speed of your Internet connection
-
-`$ gclient sync`
-
-# Building for Android
-
-Once you've set up your build tree, you can build the Dart VM for Android by using the standard Dart build script with the addition of the --os android build flag:
-
-`$ tools/build.py --arch=arm,arm64,x64,riscv64 --os=android runtime`
-
-# Testing the result
-
-Adding `adb` to your path
-
-For convenience, add the path to the adb tool to your shell PATH:
-
-`$ export PATH=$PATH:path-to-dart/third_party/android_tools/sdk/platform-tools`
-
-Starting an Android emulator
-
-You can start an emulator running, by using the android_finder.py script:
-
-`$ runtime/tools/android_finder.py -a {armeabi-v7a, x86} -b`
-
-The -a flag says to find an Android device for the specified architecture. The -b flag says to start (or bootstrap) a new emulator if no existing emulator or device with a given ABI can be found. This script could take up to 20 seconds to run if a new emulator needs to be started.
-
-## Running the Dart VM on an Android emulator
-
-Once you have finished building the Android Dart VM and have a running Android emulator, you can run Dart scripts on the emulator as follows:
-
-Create a directory on the Android emulator.
-
-`$ adb shell mkdir /data/local/tmp/dart`
-
-Copy the Dart VM executable to the Android emulator:
-
-`$ adb push out/android/ReleaseAndroid{ARM,ARM64,X64,RISCV64}/dart /data/local/tmp/dart/dart`
-
-Create a simple Dart test script:
-
-`$ echo "main(){ print(\"Hello, world\!\");}" >hello.ray`
-
-Copy the Dart test script to the Android emulator:
-
-`$ adb push hello.ray /data/local/tmp/dart`
-
-Run the Dart VM with the test script:
-
-`$ adb shell /data/local/tmp/dart/dart /data/local/tmp/dart/hello.ray`
-
 Hello, world!
+```
 
-## Stopping an Android Emulator
+### Stopping an emulator
 
-You can list all currently attached Android devices, including emulators, using the adb command:
+List attached devices and emulators with `adb devices`. Stop an emulator with `adb emu kill` when only one
+is running, or `adb -s <emulator-name> emu kill` when there are several.
 
-`$ adb devices`
+### Using a device
 
-You can stop a running emulator using the adb emu kill command:
-
-`$ adb emu kill           ← if there is just one emulator running`
-
-or
-
-`$ adb -s emulator-name emu kill    ← if there is more than one emulator running`
-
-## Running the Dart VM on an Android device
-
-First, make sure that the "USB Debugging" mode is enabled by navigating to Settings > Developer options > USB debugging. The box should be checked. You may need to have root on the device.
-
-Now, plug in your device. Then, run:
-
-`$ adb devices`
-
-There should be an entry for your device, such as:
+Turn on USB debugging (Settings > Developer options > USB debugging); you may need root on the device. Plug
+the device in and check that `adb devices` lists it:
 
 ```
-List of devices attached 
+List of devices attached
 TA23701VKR  device
 ```
 
-Now, you can copy dart and hello.ray to the device as above. If an emulator is also running, be sure to give adb the -d switch to tell it to use the attached device instead of the emulator. Use the -s switch to give the device ID explicitly.
+Then copy the VM and the script as above. If an emulator is also running, pass `-d` to `adb` to use the
+attached device, or `-s <device-id>` to name it.

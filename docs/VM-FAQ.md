@@ -1,29 +1,37 @@
-> [!IMPORTANT]
-> This page was copied from https://github.com/dart-lang/sdk/wiki and needs review.
-> Please [contribute](../CONTRIBUTING.md) changes to bring it up-to-date -
-> removing this header - or send a CL to delete the file.
+# Frequently asked questions about the Raya VM
 
----
+## Inlining of Raya methods by the JIT and AOT compilers
 
-# Frequently asked questions about the Dart VM
+1. What are the conditions and requirements for a method to be inlined?
 
-## Inlining of Dart methods by the JIT/AOT compilers
+    First, the compiler needs to work out that a particular call in the caller leads to a particular callee.
+    For static methods and constructors this is always the case. For instance methods it depends on the class
+    hierarchy, whether the method is overridden, and whether the compiler can determine (or speculate on) the
+    actual type of the receiver. A method is less likely to be inlined if the call site is polymorphic (can
+    call several different methods).
 
-1. What are the conditions and requirements for a method to be inlined ?
+    Once it knows the target of the call, the compiler uses a heuristic to decide whether to inline it. The
+    heuristic is based on the size of the caller and the callee, the number of call sites in the callee, loop
+    nesting in the caller and more. `@pragma("vm:prefer-inline")` on the callee bypasses the heuristic and
+    tells the compiler to inline the method whenever it can.
 
-    First, compiler needs to figure out that a particular call in the caller leads to a particular callee. For static methods and constructors this is always the case. For instance methods it depends on the class hierarchy, whether the method is overridden and whether compiler can determine (or speculate on) the actual type of the receiver. Method is less likely to be inlined if call site is polymorphic (can call multiple different methods).
-    
-    After figuring out the target of the call, compiler uses a very complex heuristic to decide whether to inline a method or not. The heuristic is based on the size of the caller and the callee, number of call sites in the callee, loop nesting in the caller etc. @pragma("vm:prefer-inline") on the callee bypasses those heuristics and tells compiler to inline annotated method if it is possible.
+    Some methods can't be inlined even with `@pragma("vm:prefer-inline")`: methods with a `try` block, methods
+    declared `async`, `async*` or `sync*`, and certain core library methods.
 
-    Currently compiler cannot inline certain methods, even if they are annotated with @pragma("vm:prefer-inline"). Those include methods with a try block, methods declared async, async*, sync* and certain core library methods.
+2. Is this pragma useful for public methods called from other classes that use private fields, as in this
+   example?
 
+    ```
+    @pragma("vm:prefer-inline")
+    void removeClient(int fd) => _serversByClients.remove(fd);
+    ```
 
-2. Could this pragma be useful for public methods which called from other classes and using private fields like in this example
-  `@pragma(vm:prefer-inline)`
-  `void removeClient(int fd) => _serversByClients.remove(fd);`?
+    Yes. But unless the method is critical for performance and you can measure that inlining it helps, rely on
+    the compiler's heuristic. Too much inlining makes code larger, and in some cases inlining makes performance
+    worse.
 
-    Absolutely. However, unless the method is critical for performance and you can measure that inlining of this method improves performance, consider relying on the compiler heuristic. Excessive inlining causes larger code size, and in certain cases inlining may regress performance instead of improving it.
+3. Does inlining happen in both JIT and AOT modes?
 
-3. Inlining is possible in JIT and AOT modes or only JIT?
-
-    Both JIT and AOT compilers do the method inlining. However, the heuristic for choosing whether to inline is slightly different and based on different information. JIT can inline speculatively, based on the collected feedback from executing program. AOT compiler uses whole-program analysis to determine possible call targets which can be inlined. Both JIT and AOT respect @pragma("vm:prefer-inline") annotation.
+    Yes. Both compilers inline, but their heuristics differ and use different information. The JIT can inline
+    speculatively, based on feedback collected while the program runs. The AOT compiler uses whole-program
+    analysis to find the possible call targets it can inline. Both respect `@pragma("vm:prefer-inline")`.
