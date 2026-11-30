@@ -350,9 +350,9 @@ abstract final class NativeFinalizer {
   /// a Dart isolate. This also means that passing an FFI trampoline (a function
   /// a function pointer obtained via [Pointer.fromFunction]) is not supported.
   ///
-  /// The callback is not allowed to re-enter the Dart VM via Dart C APIs, with
-  /// two exceptions: it is allowed to call `Dart_DeletePersistentHandle` and
-  /// `Dart_DeleteWeakPersistentHandle`. Calling any other Dart C API function
+  /// The callback is not allowed to re-enter the runtime via the Raya C API,
+  /// with two exceptions: it is allowed to call `Raya_DeletePersistentHandle`
+  /// and `Raya_DeleteWeakPersistentHandle`. Calling any other Raya C API function
   /// results in undefined behavior, which means it can cause anything from
   /// crashes and deadlocks to silent memory corruptions.
   ///

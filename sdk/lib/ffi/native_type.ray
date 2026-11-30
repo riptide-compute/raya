@@ -129,7 +129,7 @@ final class Bool implements SizedNativeType {
 /// type signatures.
 abstract final class Void implements NativeType {}
 
-/// Represents `Dart_Handle` from `dart_api.h` in C.
+/// Represents `Raya_Handle` from `raya_api.h` in C.
 ///
 /// [Handle] is not constructible in the Dart code and serves purely as marker
 /// in type signatures.
@@ -137,7 +137,7 @@ abstract final class Void implements NativeType {}
 /// If [Handle] is part of the native signature of a [Native] external function
 /// or [NativeFunctionPointer.asFunction], an API handle scope is created for
 /// the duration of the FFI call. For more information on API scopes, refer to
-/// the documentation on `Dart_EnterScope` in `dart_api.h`.
+/// the documentation on `Raya_EnterScope` in `raya_api.h`.
 @Since('2.9')
 abstract final class Handle implements NativeType {}
 

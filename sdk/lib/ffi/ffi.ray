@@ -2550,13 +2550,13 @@ extension BoolAddress on bool {
   external Pointer<Never> get address;
 }
 
-/// Extension to retrieve the native `Dart_Port` from a [SendPort].
+/// Extension to retrieve the native `Raya_Port` from a [SendPort].
 extension NativePort on SendPort {
   /// The native port of this [SendPort].
   ///
   /// The returned native port can for example be used by C code to post
-  /// messages to the connected [ReceivePort] via `Dart_PostCObject()` - see
-  /// `dart_native_api.h`.
+  /// messages to the connected [ReceivePort] via `Raya_PostCObject_DL()` - see
+  /// `raya_api_dl.h`.
   ///
   /// Only the send ports from the platform classes [ReceivePort] and
   /// [RawReceivePort] are supported. User-defined implementations of
@@ -2565,26 +2565,44 @@ extension NativePort on SendPort {
 }
 
 /// Opaque, not exposing it's members.
+///
+/// Use [Raya_CObject] in new code.
 final class Dart_CObject extends Opaque {}
 
+/// `Raya_CObject` from `raya_native_api.h`: a message posted to a port from C.
+///
+/// Opaque, not exposing its members.
+typedef Raya_CObject = Dart_CObject;
+
+/// Use [Raya_NativeMessageHandler] in new code.
 typedef Dart_NativeMessageHandler = Void Function(Int64, Pointer<Dart_CObject>);
 
-/// Utilities for accessing the Dart VM API from Dart code or
-/// from C code via `dart_api_dl.h`.
+/// `Raya_NativeMessageHandler` from `raya_native_api.h`: the C function that
+/// receives the messages posted to a native port.
+typedef Raya_NativeMessageHandler = Dart_NativeMessageHandler;
+
+/// Utilities for accessing the Raya runtime's C API from Raya code or
+/// from C code via `raya_api_dl.h`.
+///
+/// To call the C API from a native library, compile `raya_api_dl.c` (from the
+/// SDK's `include/` folder) into the library and pass [initializeApiDLData] to
+/// `Raya_InitializeApiDL`; the `Raya_*_DL` functions are then available.
 abstract final class NativeApi {
   /// On breaking changes the major version is increased.
   ///
-  /// The versioning covers the API surface in `dart_api_dl.h`.
+  /// The versioning covers the API surface in `raya_api_dl.h`
+  /// (`RAYA_API_DL_MAJOR_VERSION`).
   external static int get majorVersion;
 
   /// On backwards compatible changes the minor version is increased.
   ///
-  /// The versioning covers the API surface in `dart_api_dl.h`.
+  /// The versioning covers the API surface in `raya_api_dl.h`
+  /// (`RAYA_API_DL_MINOR_VERSION`).
   external static int get minorVersion;
 
   /// A function pointer to
-  /// `bool Dart_PostCObject(Dart_Port port_id, Dart_CObject* message)`
-  /// in `dart_native_api.h`.
+  /// `bool Raya_PostCObject(Raya_Port port_id, Raya_CObject* message)`
+  /// in `raya_native_api.h` (`Raya_PostCObject_DL` in `raya_api_dl.h`).
   external static Pointer<
     NativeFunction<Int8 Function(Int64, Pointer<Dart_CObject>)>
   >
@@ -2592,11 +2610,11 @@ abstract final class NativeApi {
 
   /// A function pointer to
   /// ```c
-  /// Dart_Port Dart_NewNativePort(const char* name,
-  ///                              Dart_NativeMessageHandler handler,
+  /// Raya_Port Raya_NewNativePort(const char* name,
+  ///                              Raya_NativeMessageHandler handler,
   ///                              bool handle_concurrently)
   /// ```
-  /// in `dart_native_api.h`.
+  /// in `raya_native_api.h` (`Raya_NewNativePort_DL` in `raya_api_dl.h`).
   external static Pointer<
     NativeFunction<
       Int64 Function(
@@ -2609,13 +2627,13 @@ abstract final class NativeApi {
   get newNativePort;
 
   /// A function pointer to
-  /// `bool Dart_CloseNativePort(Dart_Port native_port_id)`
-  /// in `dart_native_api.h`.
+  /// `bool Raya_CloseNativePort(Raya_Port native_port_id)`
+  /// in `raya_native_api.h` (`Raya_CloseNativePort_DL` in `raya_api_dl.h`).
   external static Pointer<NativeFunction<Int8 Function(Int64)>>
   get closeNativePort;
 
-  /// Pass this to `Dart_InitializeApiDL` in your native code to enable using the
-  /// symbols in `dart_api_dl.h`.
+  /// Pass this to `Raya_InitializeApiDL` in your native code to enable using the
+  /// `Raya_*_DL` functions in `raya_api_dl.h`.
   external static Pointer<Void> get initializeApiDLData;
 }
 
@@ -2683,8 +2701,8 @@ abstract final class NativeApi {
 /// Calling a `@Native` function, as well as reading or writing to a `@Native`
 /// variable, will try to resolve the [symbol] in (in the order):
 /// 1. the provided or default [assetId],
-/// 2. the native resolver set with `Dart_SetFfiNativeResolver` in
-///    `dart_api.h`, and
+/// 2. the native resolver set with `Raya_SetFfiNativeResolver` in
+///    `raya_api.h`, and
 /// 3. the current process.
 ///
 /// At least one of those three *must* provide a binding for the symbol,
