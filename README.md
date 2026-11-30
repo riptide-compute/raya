@@ -69,11 +69,13 @@ Raya 0.4.0 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Wi
 | **Windows (PowerShell)** | `irm https://riptidecompute.com/raya/install.ps1 \| iex` |
 | **Homebrew (macOS, Linux)** | `brew install riptide-compute/tap/raya` |
 | **mise** | `mise use -g github:riptide-compute/raya` |
-| **Download** | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases): `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64`, `windows-x64`, checked against `SHA256SUMS` |
+| **Download** | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases): `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64`, `windows-x64`, checked against `SHA256SUMS`; each zip holds one `raya-sdk/` folder |
 | **From source** | see [Build from source](#build-from-source) |
 
 The installers put the SDK in `~/.raya` (Windows: `%LOCALAPPDATA%\Raya`) and add its `bin` to your PATH;
 `RAYA_VERSION=0.4.0` picks a version.
+The SDK's `bin/` holds `raya` (the tool), `rayaaotruntime` (runs AOT snapshots) and `rayavm` (the VM);
+on Windows they are `raya.exe`, `rayaaotruntime.exe` and `rayavm.exe`.
 
 Libraries come through Raya's package manager:
 
@@ -225,5 +227,4 @@ address in [SECURITY.md](SECURITY.md).
 
 ## Licence
 
-Raya is open source under the BSD 3-Clause licence: see [LICENSE](LICENSE). Raya builds on an earlier
-open-source compiler and runtime whose licence and authors are kept, unchanged, in [licenses/](licenses/).
+Licence: BSD 3-Clause ([LICENSE](LICENSE)); third-party notices in [licenses/](licenses/).
