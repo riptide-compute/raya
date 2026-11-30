@@ -174,7 +174,7 @@ Future<void> writeAppendedMachOExecutable(
     final signingProcess = await Process.run('codesign', args);
     if (signingProcess.exitCode != 0) {
       stderr
-        ..write('Failed to replace the dartaotruntime signature, ')
+        ..write('Failed to replace the AOT runtime signature, ')
         ..write('subcommand terminated with exit code ')
         ..write(signingProcess.exitCode)
         ..writeln('.');

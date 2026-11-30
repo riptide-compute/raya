@@ -106,7 +106,7 @@ See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.m
             'this flag, the specified info file will be used, otherwise the '
             'default info file will be used. If there is not already a '
             'compiler associated with the selected info file, one will be '
-            "started. Refer to 'dart ${CompilationServerCommand.commandName} "
+            "started. Refer to 'raya ${CompilationServerCommand.commandName} "
             "start -h' for more information about info files.",
         hide: !verbose,
       )
@@ -193,9 +193,9 @@ See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.m
         'timeline-streams',
         help:
             'Enables recording for specific timeline streams.\n'
-            'Valid streams include: all, API, Compiler, CompilerVerbose, Dart, '
+            'Valid streams include: all, API, Compiler, CompilerVerbose, Raya, '
             'Debugger, Embedder, GC, Isolate, Microtask, VM.\n'
-            'Defaults to "Compiler, Dart, GC, Microtask" when --observe is '
+            'Defaults to "Compiler, Raya, GC, Microtask" when --observe is '
             'provided.',
         valueHelp: 'str1, str2, ...',
         hide: !verbose,

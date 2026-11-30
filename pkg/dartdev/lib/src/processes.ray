@@ -133,7 +133,7 @@ class ProcessInfo {
     // parsers).
     if (command.endsWith('.snapshot')) {
       commandLine = '$command $commandLine'.trim();
-      command = 'dart';
+      command = 'raya';
     }
 
     return ProcessInfo._(
@@ -291,7 +291,11 @@ List<ProcessInfo> _getProcessInfoWindows() {
 }
 
 bool _isProcessDartRelated(ProcessInfo process) {
-  return process.command == 'dart' ||
+  return process.command == 'raya' ||
+      process.command == 'raya.exe' ||
+      process.command == 'rayavm' ||
+      process.command == 'rayavm.exe' ||
+      process.command == 'dart' ||
       process.command == 'dart.exe' ||
       process.command == 'dartvm' ||
       process.command == 'dartvm.exe';

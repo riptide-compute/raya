@@ -181,10 +181,8 @@ class AnalyzeCommand extends DartdevCommand {
       final snapshotName = useAotSnapshot
           ? 'analysis_server_aot.dart.snapshot'
           : 'analysis_server.dart.snapshot';
-      final snapshotPath = path.join(
-        sdkPath.path,
-        'bin',
-        'snapshots',
+      final snapshotPath = sdkFileIn(
+        path.join(sdkPath.path, 'bin', 'snapshots'),
         snapshotName,
       );
       if (!io.File(snapshotPath).existsSync()) {
@@ -252,7 +250,7 @@ class AnalyzeCommand extends DartdevCommand {
 
     server.onCrash.then((_) {
       log.stderr('The analysis server shut down unexpectedly.');
-      log.stdout('Please report this at dartbug.com.');
+      log.stdout('Please report this at https://github.com/riptide-compute/raya/issues.');
       io.exit(_Result.crash.exitCode);
     });
 

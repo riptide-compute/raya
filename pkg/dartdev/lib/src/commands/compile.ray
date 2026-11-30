@@ -1385,7 +1385,7 @@ class CompileCommand extends DartdevCommand {
         commandName: CompileNativeCommand.aotSnapshotCmdName,
         help:
             'to an AOT snapshot.\n'
-            'To run the snapshot use: dartaotruntime <AOT snapshot file>',
+            'To run the snapshot use: rayaaotruntime <AOT snapshot file>',
         format: Kind.aot,
         verbose: verbose,
         nativeAssetsExperimentEnabled: nativeAssetsExperimentEnabled,

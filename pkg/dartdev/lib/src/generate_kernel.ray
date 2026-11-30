@@ -164,7 +164,7 @@ Future<void> ensureCompilationServerIsRunning(
       // Prints the server's address and port information
       sink(serverOutput);
       sink('');
-      sink('Run dart compilation-server shutdown to terminate the process.');
+      sink('Run raya compilation-server shutdown to terminate the process.');
     }
   } catch (e) {
     throw FrontendCompilerException._(

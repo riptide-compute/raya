@@ -32,7 +32,7 @@ class ToolingDaemonCommand extends DartdevCommand {
     final args = argResults!.arguments;
     if (!checkArtifactExists(sdk.dtdAotSnapshot, logError: false)) {
       log.stderr(
-        'Error: launching dart tooling daemon failed : '
+        'Error: launching the Raya tooling daemon failed: '
         'Unable to find snapshot for the tooling daemon',
       );
       return 255;

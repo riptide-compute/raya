@@ -16,7 +16,7 @@ class DartMCPServerCommand extends DartdevCommand {
   static const String cmdName = 'mcp-server';
 
   static const String cmdDescription = '''
-A stdio based Model Context Protocol (MCP) server to aid in Dart and Flutter development.''';
+A stdio based Model Context Protocol (MCP) server to aid in Raya development.''';
 
   static const _experimentFlag = 'experimental-mcp-server';
 
@@ -35,7 +35,7 @@ A stdio based Model Context Protocol (MCP) server to aid in Dart and Flutter dev
     print('''
 Usage: raya mcp-server [arguments]
 
-Note: This command is a wrapper around the dart_mcp_server package.
+Note: This command is a wrapper around an MCP server package.
 To see the options, run "$executable $name --help".
 
 Run "$executable help" to see global options.''');
