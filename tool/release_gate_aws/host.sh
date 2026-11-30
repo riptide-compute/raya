@@ -17,6 +17,7 @@ case "$(uname -m)" in arm64|aarch64) arch=arm64; AU=ARM64 ;; *) arch=x64; AU=X64
 export PATH="$W/node/bin:$W/depot_tools:/usr/local/bin:/opt/homebrew/bin:/snap/bin:$PATH" AWS_DEFAULT_REGION="$REGION"
 export DEPOT_TOOLS_UPDATE=0 PYTHONUNBUFFERED=1
 s3() { aws s3 "$@" --only-show-errors; }
+sdk_in() { local n; for n in raya-sdk dart-sdk; do [[ -d "$1/$n" ]] && { echo "$1/$n"; return; }; done; echo "$1/raya-sdk"; }
 put_status() { printf '%s\n' "$2" | aws s3 cp - "$1" --only-show-errors; }
 ncpu="$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
 
@@ -59,9 +60,9 @@ build() {
   rm -rf "$W/relsdk"; mkdir -p "$W/relsdk"
   s3 cp "s3://$BUCKET/inputs/$bz" "$W/dl/$bz" || return 1
   (cd "$W/relsdk" && unzip -q "$W/dl/$bz") || return 1
-  rm -rf "$W/bootstrap/current"; cp -R "$W/relsdk/dart-sdk" "$W/bootstrap/current" || return 1
+  rm -rf "$W/bootstrap/current"; cp -R "$(sdk_in "$W/relsdk")" "$W/bootstrap/current" || return 1
   export RAYA_BOOTSTRAP_STORE="$W/bootstrap"
-  "$W/relsdk/dart-sdk/bin/raya" --version || return 1
+  "$(sdk_in "$W/relsdk")/bin/raya" --version || return 1
   [[ -d "$W/depot_tools" ]] || git clone -q --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git "$W/depot_tools" || return 1
   # source at <sha> (a fresh checkout every run: the gate builds clean)
   rm -rf "$W/src"; mkdir -p "$W/src/sdk"; cd "$W/src/sdk" || return 1
@@ -92,7 +93,7 @@ EOF
   local targets="${RG_BUILD_TARGETS:-ddc_stable_test raya_runtime}" bcmd=(tool/raya_build.sh)
   if [[ $plat == macos-x64 && $arch == arm64 ]]; then
     # the Intel Mac SDK on an Apple silicon host: tools/build.ray --arch x64 (its host tools run under Rosetta 2)
-    out=xcodebuild/ReleaseX64; bcmd=(tools/sdks/dart-sdk/bin/raya tools/build.ray --mode release --arch x64 create_sdk runtime)
+    out=xcodebuild/ReleaseX64; bcmd=("$(sdk_in tools/sdks)/bin/raya" tools/build.ray --mode release --arch x64 create_sdk runtime)
   fi
   # shellcheck disable=SC2086
   if ! "${bcmd[@]}" $targets > "$W/build.log" 2>&1; then
@@ -101,16 +102,16 @@ EOF
   echo "build $(( $(date +%s) - ts )) s"; tail -3 "$W/build.log"
   s3 cp "$W/build.log" "$P/build.log"
   # the candidate zip: raya-<version>-<plat>.zip with libraya_runtime next to the SDK's internal libraries
-  local ver; ver=$("$out/dart-sdk/bin/raya" --version 2>&1 | sed -n 's/^Raya \([^ ]*\) .*/\1/p' | head -1)
+  local ver; ver=$("$(sdk_in "$out")/bin/raya" --version 2>&1 | sed -n 's/^Raya \([^ ]*\) .*/\1/p' | head -1)
   [[ -n "$ver" ]] || { echo "no version in raya --version"; return 1; }
   local zip="raya-$ver-$plat.zip" stage="$W/stage" dist="$W/candidate"
-  rm -rf "$stage" "$dist"; mkdir -p "$stage" "$dist"; cp -R "$out/dart-sdk" "$stage/dart-sdk"
+  rm -rf "$stage" "$dist"; mkdir -p "$stage" "$dist"; local sn; sn="$(basename "$(sdk_in "$out")")"; cp -R "$out/$sn" "$stage/$sn"
   local lib; lib=$(ls "$out"/libraya_runtime.{dylib,so} 2>/dev/null | head -1)
-  [[ -n "$lib" ]] && cp "$lib" "$stage/dart-sdk/lib/_internal/"
-  (cd "$stage" && zip -qry "$dist/$zip" dart-sdk) || return 1
+  [[ -n "$lib" ]] && cp "$lib" "$stage/$sn/lib/_internal/"
+  (cd "$stage" && zip -qry "$dist/$zip" "$sn") || return 1
   (cd "$dist" && { shasum -a 256 "$zip" 2>/dev/null || sha256sum "$zip"; } > SHA256SUMS)
   {
-    echo "zip: $zip"; echo "version: $("$out/dart-sdk/bin/raya" --version 2>&1 | head -1)"
+    echo "zip: $zip"; echo "version: $("$out/$sn/bin/raya" --version 2>&1 | head -1)"
     echo "source: riptide-compute/raya $sha"
     echo "build: clean EC2 build (fresh checkout, gclient sync from public sources, tool/raya_build.sh ddc_stable_test raya_runtime)"
     echo "bootstrap: $bz"; echo "host: $(uname -srm), $ncpu cores$( [[ $os == macos ]] && echo ", macOS $(sw_vers -productVersion), $(sysctl -n machdep.cpu.brand_string)")"
@@ -129,12 +130,12 @@ EOF
 
 candidate_sdk() {  # unzip the candidate once per host
   local run="$1" plat="$2" P="s3://$BUCKET/runs/$1/$2/build"
-  if [[ ! -x "$W/candsdk/dart-sdk/bin/raya" ]]; then
+  if [[ ! -x "$(sdk_in "$W/candsdk")/bin/raya" ]]; then
     rm -rf "$W/candsdk" "$W/candzip"; mkdir -p "$W/candsdk" "$W/candzip"
     s3 cp --recursive "$P/candidate/" "$W/candzip/"
     (cd "$W/candsdk" && unzip -q "$W"/candzip/raya-*.zip)
   fi
-  echo "$W/candsdk/dart-sdk"
+  sdk_in "$W/candsdk"
 }
 
 run_segments() {
