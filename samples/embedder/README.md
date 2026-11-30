@@ -19,7 +19,7 @@ To run the example with a Kernel snapshot:
 
 ```sh
 ./tools/build.py --mode=release samples/embedder:run_main_kernel && \
-  out/ReleaseX64/run_main_kernel out/ReleaseX64/gen/hello_kernel.dart.snapshot.
+  out/ReleaseX64/run_main_kernel out/ReleaseX64/gen/hello_kernel.*.snapshot
 ```
 
 To run the example with an AOT snapshot:
