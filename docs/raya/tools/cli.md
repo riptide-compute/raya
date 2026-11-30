@@ -7,9 +7,8 @@ will use, with one real example each and the mistakes people make with it.
 Every command and output on this page was run on Raya SDK 0.0.1 on macOS (Apple silicon). Long paths in
 output are shortened to `./`.
 
-> **Branding:** the tool's own help text still says "Dart" in many places (`Usage: dart <command>`,
-> "Create a new Dart project", links to dart.dev). The commands behave as documented here; the help text is
-> being updated.
+> **Help text:** parts of the tool's own help text still use older names and links. The commands behave
+> as documented here; the help text is being updated.
 
 - [At a glance](#at-a-glance)
 - [Global options](#global-options)
@@ -34,7 +33,7 @@ output are shortened to `./`.
 | | [`raya add`](#raya-add-raya-get-raya-pkg) | Add packages to `pubspec.yaml` and download them (= `raya pub add`) |
 | | [`raya get`](#raya-add-raya-get-raya-pkg) | Download the packages `pubspec.yaml` asks for (= `raya pub get`) |
 | | [`raya pkg`](#raya-add-raya-get-raya-pkg) | Every other package command: upgrade, remove, outdated, publish… (= `raya pub`) |
-| | [`raya pub`](#raya-pub) | The same package commands under their Dart names |
+| | [`raya pub`](#raya-pub) | The same package commands under the `pub` spelling |
 | | [`raya compile`](#raya-compile) | Compile to a native executable, AOT/JIT snapshot, kernel, JavaScript, Wasm or a C shared library |
 | | [`raya build`](#raya-build) | Build a CLI app bundle (executable plus native libraries) |
 | Source code | [`raya analyze`](#raya-analyze) | Static analysis: errors, warnings, lints |
@@ -198,8 +197,9 @@ raya run hello.jit        # a JIT snapshot from `raya compile jit-snapshot`
 - Raya VM flags such as `--no-raya-simd` are not `run` options. Put them before `run`, or run the file
   directly: `raya --no-raya-simd run main.ray` or `raya --no-raya-simd main.ray`. See
   [VM options](#vm-options).
-- Core libraries are `raya:` (`raya:io`, `raya:typed_data`, `raya:math`). An `import 'dart:io';` fails
-  with `Error when reading 'dart:io': StandardFileSystem only supports file:* and data:* URIs`.
+- Core libraries are `raya:` (`raya:io`, `raya:typed_data`, `raya:math`). An import that uses the older
+  core-library scheme fails with `Error when reading '…:io': StandardFileSystem only supports file:* and
+  data:* URIs`.
 
 ### `raya test`
 
@@ -261,8 +261,8 @@ raya pkg outdated              # what could be upgraded
 
 ### `raya pub`
 
-The package manager under its Dart name. `raya pub` stays exactly as in Dart, so `dart pub …` and
-`flutter pub …` instructions work as `raya pub …`. [Packages](packages.md) explains the workflow; this is
+The package manager under its compatible spelling. `raya pub` takes the subcommands and options that
+existing `… pub` instructions and scripts use, so they work as `raya pub …`. [Packages](packages.md) explains the workflow; this is
 the command reference.
 
 ```text
@@ -317,10 +317,10 @@ Changed 1 dependency!
 
 **Pitfalls**
 
-- `raya pub publish` uploads to pub.dev (see [packages.md](packages.md#publishing)) unless `publish_to:`
+- `raya pub publish` uploads to the default registry, pub.dev (see [packages.md](packages.md#publishing)) unless `publish_to:`
   says otherwise. Raya has no registry of its own yet, so add `publish_to: none` to every Raya package.
-- Git and path dependencies are used as they are; only pub.dev downloads are converted to Raya names
-  ([packages.md](packages.md#packages-written-for-dart)).
+- Git and path dependencies are used as they are; only registry downloads are converted to Raya names
+  ([packages.md](packages.md#converting-registry-packages)).
 - In `raya pub add`, quote descriptors: `raya pub add "foo@{path: ../foo}"`. Without quotes the shell
   splits them.
 - `--enforce-lockfile` is the option for CI: it fails instead of changing `pubspec.lock`.
@@ -332,7 +332,7 @@ Compiles a program ahead of time. Pick the subcommand for the output you want.
 | Subcommand | Output | Run it with |
 |---|---|---|
 | `exe` | A self-contained native executable | `./app` |
-| `aot-snapshot` | AOT machine code without the runtime | `dartaotruntime app.aot` |
+| `aot-snapshot` | AOT machine code without the runtime | `rayaaotruntime app.aot` |
 | `jit-snapshot` | A warmed-up JIT snapshot (the program runs once to train it) | `raya run app.jit` |
 | `kernel` | Platform-independent kernel (`.dill`) | `raya run app.dill` |
 | `js` | JavaScript | a browser or Node.js |
@@ -369,7 +369,7 @@ Hello world: 42!
 The other targets, from the same program:
 
 ```sh
-raya compile aot-snapshot bin/hello.ray -o hello.aot && dartaotruntime hello.aot
+raya compile aot-snapshot bin/hello.ray -o hello.aot && rayaaotruntime hello.aot
 raya compile jit-snapshot -o hello.jit bin/hello.ray && raya run hello.jit
 raya compile kernel bin/hello.ray -o hello.dill && raya run hello.dill
 raya compile js bin/hello.ray -o out.js
@@ -386,7 +386,7 @@ Generated wasm module 'out.wasm', and JS init file 'out.mjs'.
 - **`jit-snapshot`: everything after the entry point is a training argument** for the run that warms
   the snapshot, except `-o <file>` right after it, which names the output as for the other subcommands.
   To pass `-o` to your program, put `--` first: `raya compile jit-snapshot bin/hello.ray -- -o x`.
-- **Cross-compiling does not work yet.** The SDK doesn't include `gen_snapshot` and `dartaotruntime`
+- **Cross-compiling does not work yet.** The SDK doesn't include `gen_snapshot` and `rayaaotruntime`
   for other platforms, so `--target-os` / `--target-arch` for another platform says so and exits with
   128. Compile on the platform you target, with its Raya SDK.
 - **`compile shared` fails in SDK 0.0.1** with `libraya_runtime not found in <sdk>`: that build does not
@@ -526,12 +526,15 @@ raya install "t_cli@{path: $PWD/t_cli}"
 
 ```text
 Generated: <temporary directory>/build/bundle/bin/t_cli
-Installed: ~/Library/Application Support/Dart/install/bin/t_cli
-'Warning: Dart installs executables into $HOME/Library/Application Support/Dart/install/bin, which is not on your path.
+Installed: <install dir>/bin/t_cli
+'Warning: … installs executables into <install dir>/bin, which is not on your path.
 You can fix that by adding this to your shell's config file (.zshrc, .bashrc, .bash_profile, etc.):
 
-  export PATH="$PATH":"$HOME/Library/Application Support/Dart/install/bin"
+  export PATH="$PATH":"<install dir>/bin"
 ```
+
+`<install dir>` is a per-user folder under `~/Library/Application Support/` on macOS; the warning prints
+its full path.
 
 **Pitfalls**
 
@@ -567,8 +570,8 @@ raya uninstall t_cli
 ```
 
 ```text
-Deleting ~/Library/Application Support/Dart/install/bin/t_cli
-Deleting ~/Library/Application Support/Dart/install/app-bundles/t_cli/local/
+Deleting <install dir>/bin/t_cli
+Deleting <install dir>/app-bundles/t_cli/local/
 ```
 
 ---
@@ -596,7 +599,7 @@ raya devtools --version
 ```
 
 ```text
-Dart DevTools version 2.60.0
+DevTools version 2.60.0
 ```
 
 ### `raya info`
@@ -614,7 +617,7 @@ below to ensure it only contains things you're comfortable posting publicly.
 
 #### General info
 
-- Dart 3.13.7 (stable) (Unknown timestamp) on "macos_arm64"
+- Raya 3.13.7 (stable) (Unknown timestamp) on "macos_arm64"
 - on macos / Version 27.2.1 (Build 26B131)
 - locale is en-US
 
@@ -627,8 +630,8 @@ below to ensure it only contains things you're comfortable posting publicly.
 ```
 
 **Pitfall:** the "Process info" section lists the full command lines of every running Raya process. Read
-it before you paste it anywhere public. The version line shows the Dart base (3.13.7), not the Raya SDK
-version; use `raya --version` for that.
+it before you paste it anywhere public. The version line shows the language version the SDK implements
+(3.13.7), not the Raya SDK version; use `raya --version` for that.
 
 ---
 
@@ -667,7 +670,7 @@ raya compile exe --extra-gen-snapshot-options=--parallel-aot-workers=1 bin/hello
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Error when reading 'dart:io': StandardFileSystem only supports file:* and data:* URIs` | A `dart:` import | Use `raya:io` (and `raya:core`, `raya:math`, …) |
+| `Error when reading '…:io': StandardFileSystem only supports file:* and data:* URIs` | A core-library import under the older scheme | Use `raya:io` (and `raya:core`, `raya:math`, …) |
 | `Could not find an option named "--no-raya-simd"` | VM flag placed after `run` | `raya --no-raya-simd run file.ray` |
 | `Variables must be declared using the keywords 'const', 'final', 'var'…` on `data class` | Experiment not enabled | `--enable-experiment=raya-data-classes` (and in `analysis_options.yaml` for the analyzer) |
 | `Encountered vm:shared when functionality is disabled. Pass --experimental-shared-data`, then a crash dump | `@pragma('vm:shared')` without the VM flag | `raya --experimental-shared-data run file.ray` |

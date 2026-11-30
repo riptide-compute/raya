@@ -2,7 +2,7 @@
 
 A package is a folder with a `pubspec.yaml`. Your program is a package, and so is every library it uses.
 This page covers how to add packages, where they come from, how versions are chosen and locked, and how
-Raya uses the tens of thousands of packages written for Dart.
+Raya uses the tens of thousands of existing packages in the registry.
 
 - [The short version](#the-short-version)
 - [The commands: `raya add`, `raya get`, `raya pkg`](#the-commands-raya-add-raya-get-raya-pkg)
@@ -11,7 +11,7 @@ Raya uses the tens of thousands of packages written for Dart.
   - [The registry (pub.dev)](#the-registry-pubdev)
   - [Git](#git)
   - [A local path](#a-local-path)
-- [Packages written for Dart](#packages-written-for-dart)
+- [Converting registry packages](#converting-registry-packages)
 - [Versions and the lockfile](#versions-and-the-lockfile)
 - [Upgrading](#upgrading)
 - [Dev dependencies and overrides](#dev-dependencies-and-overrides)
@@ -39,7 +39,7 @@ clones the project runs `raya get` and gets the same versions.
 
 ## The commands: `raya add`, `raya get`, `raya pkg`
 
-Raya's package manager is pub, the same one Dart uses. Raya gives its most used commands short names:
+Raya's package manager is pub. Raya gives its most used commands short names:
 
 | Raya command | Same as | What it does |
 |---|---|---|
@@ -48,8 +48,8 @@ Raya's package manager is pub, the same one Dart uses. Raya gives its most used 
 | `raya pkg <subcommand>` | `raya pub <subcommand>` | Every other package command: `upgrade`, `remove`, `outdated`, `deps`, `publish`, … |
 
 The short names take exactly the same options and return the same exit codes. `raya pub …` keeps working
-unchanged, so Flutter and Dart tutorials that say `dart pub add` or `flutter pub get` work with `raya pub
-add` and `raya pub get`. Use whichever you like; this documentation uses the short names.
+unchanged as the compatible spelling, so existing tutorials and scripts that say `… pub add` or
+`… pub get` work with `raya pub add` and `raya pub get`. Use whichever you like; this documentation uses the short names.
 
 The full list of subcommands and their options is in [the `raya` command](cli.md#raya-pub).
 
@@ -79,7 +79,7 @@ dev_dependencies:
 |---|---|
 | `name` | The package name. Other code imports it as `package:<name>/...`. Lowercase with underscores. |
 | `version` | This package's version ([semantic versioning](https://semver.org)). Needed only to publish. |
-| `environment: sdk:` | The Dart language versions the package works with. Raya implements Dart 3.13.7's language, so `^3.13.7` is right for Raya code. It is not the Raya SDK version. |
+| `environment: sdk:` | The language versions the package works with. `^3.13.7` is the language version Raya implements, so it is right for Raya code. It is not the Raya SDK version. |
 | `dependencies` | Packages your code imports. |
 | `dev_dependencies` | Packages only your tests and tools import (`test`, `lints`). They are not passed on to packages that depend on yours. |
 | `publish_to` | Where `publish` uploads. Set `none` for anything private ([Publishing](#publishing)). |
@@ -105,9 +105,9 @@ write ranges (`'>=1.4.0 <1.6.0'`), an exact version (`1.4.1`) or `any`.
 
 ### The registry (pub.dev)
 
-By default packages come from [pub.dev](https://pub.dev), the registry Dart and Flutter use. That gives Raya
-the whole Dart ecosystem from day one, and the next section explains how Raya can use code written for
-Dart.
+By default packages come from pub.dev, the public package registry. That gives Raya tens of thousands of
+packages from day one, and [Converting registry packages](#converting-registry-packages) explains how Raya
+uses them.
 
 ```sh
 raya add characters
@@ -174,17 +174,13 @@ The URL can be anything `git clone` accepts: `https://github.com/example/greet.g
 as here, a repository on disk.
 
 **Git dependencies are used exactly as they are in the repository.** Raya does not convert them the way it
-converts pub.dev downloads (next section). The repository must already be in Raya form: `.ray` files and
-`raya:` imports. If it holds Dart code, the compile fails on the first `dart:` import:
+converts registry downloads ([Converting registry packages](#converting-registry-packages)). The repository must already be in Raya form: `.ray` files and
+`raya:` imports. If it holds code in the older form, the compile fails on the first core-library import, with
+`Error when reading '…:math': StandardFileSystem only supports file:* and data:* URIs` pointing at a file
+under `~/.raya/pub-cache/git/`.
 
-```text
-~/.raya/pub-cache/git/dgreet-4e060b04ebd6ec35190263e7706b584bd079faea/lib/dgreet.dart:1:8: Error: Error when reading 'dart:math': StandardFileSystem only supports file:* and data:* URIs
-import 'dart:math';
-       ^
-```
-
-To use a Dart package from git, convert the repository once (rename `.dart` to `.ray`, `dart:` imports to
-`raya:`) or use its published version from pub.dev.
+To use such a package from git, convert the repository once (rename its source files to `.ray` and its
+core-library imports to `raya:`) or use its published version from the registry.
 
 Quote the descriptor so the shell passes the braces through.
 
@@ -209,21 +205,21 @@ Changed 1 dependency!
 Like git dependencies, path dependencies are not converted. A package that depends on a path can't be
 published, because the path means nothing on anyone else's machine.
 
-## Packages written for Dart
+## Converting registry packages
 
-Packages on pub.dev are written for Dart: they import `dart:core`, `dart:math`, and their files end in
-`.dart`. Raya knows only `raya:` libraries and `.ray` files. Waiting for every author to publish a Raya
+Packages in the registry are written in the older form: they import the core libraries under the older
+scheme, and their source files use the older extension. Raya knows only `raya:` libraries and `.ray` files. Waiting for every author to publish a Raya
 version would leave Raya without an ecosystem, so Raya's package manager converts each package once, while
 it unpacks it into the cache:
 
 | In the package | After conversion |
 |---|---|
-| `import 'dart:math';` | `import 'raya:math';` |
-| `lib/src/foo.dart`, and every reference to it | `lib/src/foo.ray` |
-| `dart.library.io` (conditional imports, `bool.fromEnvironment`) | `raya.library.io` (also `dart.vm.*`, `dart.tool.*`, `dart.developer.*`, `dart.isVM`) |
+| Core-library imports and exports (the `math` library, say) | `import 'raya:math';` |
+| `lib/src/foo.<old extension>`, and every reference to it | `lib/src/foo.ray` |
+| The `library.io` environment name used by conditional imports and `bool.fromEnvironment` | `raya.library.io` (also `raya.vm.*`, `raya.tool.*`, `raya.developer.*`, `raya.isVM`) |
 
-That is why you import a pub.dev package with a `.ray` path (`package:characters/characters.ray`). Pure Dart
-packages (no Flutter, no native code Raya doesn't build) work this way without changes. You never edit the
+That is why you import a registry package with a `.ray` path (`package:characters/characters.ray`). Packages
+written in plain code (no UI framework, no native code Raya doesn't build) work this way without changes. You never edit the
 converted files, and you don't need to do anything to trigger the conversion; `raya add` and `raya get`
 do it.
 
@@ -266,8 +262,7 @@ raya pkg deps --style=compact
 ```
 
 ```text
-Dart SDK 3.13.7
-Flutter SDK 3.47.9
+…
 hello_pkg 1.0.0
 
 dependencies:
@@ -280,8 +275,7 @@ dev dependencies:
 ...
 ```
 
-(The first lines name the Dart language version the SDK implements and the Flutter version its package
-tooling is based on, not the Raya SDK version.)
+(The first lines, left out here, name SDK versions the package tooling reports, not the Raya SDK version.)
 
 ## Upgrading
 
@@ -306,8 +300,8 @@ other packages ask for. Use it to try a fix before it is released, then remove i
 ## Publishing
 
 `raya pkg publish` (`raya pub publish`) uploads to the registry named in `publish_to:`, and **by default
-that is pub.dev**. Raya does not have its own registry yet, and pub.dev is Dart's: a package with `.ray`
-files and `raya:` imports would not work for Dart users there.
+that is pub.dev**. Raya does not have its own registry yet, and a package with `.ray` files and `raya:`
+imports would not work for the other users of that registry.
 
 Until Raya has its own registry, put this in every Raya package's `pubspec.yaml`:
 
@@ -329,16 +323,16 @@ Downloaded packages live in one cache per user, shared by every project:
 | macOS and Linux | `~/.raya/pub-cache` |
 | Windows | `%LOCALAPPDATA%\Raya\PubCache` |
 
-Raya uses its own cache, not Dart's `~/.pub-cache`, because the packages in it are converted: Dart could not
-use them, and Raya could not use Dart's. Registry packages are in `hosted/pub.dev/<name>-<version>/`, git
+Raya uses its own cache, not the shared `~/.pub-cache`, because the packages in it are converted: other
+tools could not use them, and Raya could not use theirs unconverted. Registry packages are in `hosted/pub.dev/<name>-<version>/`, git
 checkouts in `git/`.
 
 The cache is safe to delete; `raya get` downloads what a project needs again. `raya pkg cache clean`
 empties it and `raya pkg cache repair` downloads every cached package again.
 
-Each project also has a folder with its resolved package locations (`package_config.json`). In the 0.0.1
-SDK that folder is `.dart_tool/`; newer builds write `.raya_tool/` and still read an existing
-`.dart_tool/`. Both are generated: keep them out of version control (`raya create`'s `.gitignore` does).
+Each project also has a folder with its resolved package locations (`package_config.json`). Newer builds
+write it to `.raya_tool/` and still read the older tool folder if a project has one; the 0.0.1 SDK writes
+only the older folder. Both are generated: keep them out of version control (`raya create`'s `.gitignore` does).
 
 ## Environment variables
 
@@ -352,8 +346,8 @@ SDK that folder is `.dart_tool/`; newer builds write `.raya_tool/` and still rea
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Could not find a command named "add".` (or `"get"`) | An SDK older than the short commands (0.0.1) | `raya pub add`, `raya pub get` |
-| `Error when reading 'dart:math': StandardFileSystem only supports file:* and data:* URIs` in a file under `pub-cache/git/` | A git dependency that holds Dart code; git dependencies aren't converted | Convert the repository to Raya form, or use the pub.dev release |
-| `Error when reading '.../foo.dart'` from your own import | Importing a pub.dev package with a `.dart` path | Import `package:foo/foo.ray` |
+| `Error when reading '…:math': StandardFileSystem only supports file:* and data:* URIs` in a file under `pub-cache/git/` | A git dependency in the older form; git dependencies aren't converted | Convert the repository to Raya form, or use the registry release |
+| `Error when reading '.../foo.<old extension>'` from your own import | Importing a registry package with its original file name | Import `package:foo/foo.ray` |
 | The shell reports a syntax error, or `add` takes only part of the descriptor | Unquoted `{...}` descriptor | Quote it: `raya add "foo:{path: ../foo}"` |
 | `publish` starts uploading a private package | No `publish_to:` | Add `publish_to: none` |
 | CI builds different versions than your machine | `pubspec.lock` not committed, or CI runs `upgrade` | Commit the lockfile; run `raya get --enforce-lockfile` |

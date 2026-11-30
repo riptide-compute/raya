@@ -15,7 +15,7 @@ why the floating-point version goes wrong.
 
 ## Integers in Raya
 
-A Raya `int` is a 64-bit two's-complement integer, as in Dart on the VM. Adding,
+A Raya `int` is a 64-bit two's-complement integer, on the VM and in AOT code. Adding,
 subtracting and multiplying are exact as long as the result stays between
 -2^63 and 2^63 - 1. Outside that range the result wraps around; there is no
 error. So the one thing to check is the size of the largest intermediate value.
