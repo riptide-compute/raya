@@ -13488,9 +13488,9 @@ Message _withArgumentsWebLiteralCannotBeRepresentedExactly({
   return new Message(
     webLiteralCannotBeRepresentedExactly,
     problemMessage:
-        """The integer literal ${integerLiteral_0} can't be represented exactly in JavaScript.""",
+        """The integer literal ${integerLiteral_0} can't be represented exactly in JavaScript. Raya to JS has 53-bit integers: compile with Raya to wasm (`raya compile wasm`) for exact 64-bit integers.""",
     correctionMessage:
-        """Try changing the literal to something that can be represented in JavaScript. In JavaScript ${nearestJsValue_0} is the nearest value that can be represented exactly.""",
+        """In JavaScript ${nearestJsValue_0} is the nearest value that can be represented exactly. Raya to JS (`raya compile js`) stores an int in a JavaScript number, which holds integers exactly only up to 2^53; for exact integers of any size, use BigInt.""",
     arguments: {
       'integerLiteral': integerLiteral,
       'nearestJsValue': nearestJsValue,

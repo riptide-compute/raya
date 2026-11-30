@@ -1,0 +1,29 @@
+// Copyright (c) 2026, Riptide. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+//
+// Raya to JS (`raya compile js`) stores an int in a JavaScript number, so an
+// integer literal that a JavaScript number can't hold exactly (above 2^53) is
+// a compile-time error. The error explains why and points to Raya to wasm for
+// exact 64-bit integers.
+
+import 'package:expect/expect.ray' show Expect;
+import 'package:front_end/src/codes/diagnostic.ray' as diag;
+
+void main() {
+  final message = diag.webLiteralCannotBeRepresentedExactly.withArguments(
+    integerLiteral: '9007199254740993',
+    nearestJsValue: '9007199254740992',
+  );
+  // The web compilers print only the problem message, so it carries the
+  // advice; the correction adds the nearest exact value.
+  Expect.equals(
+    "The integer literal 9007199254740993 can't be represented exactly in "
+    "JavaScript. Raya to JS has 53-bit integers: compile with Raya to wasm "
+    "(`raya compile wasm`) for exact 64-bit integers.",
+    message.problemMessage,
+  );
+  final correction = message.correctionMessage!;
+  Expect.contains('9007199254740992 is the nearest value', correction);
+  Expect.contains('only up to 2^53', correction);
+  Expect.contains('use BigInt', correction);
+}

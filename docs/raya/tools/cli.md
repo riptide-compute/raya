@@ -335,8 +335,8 @@ Compiles a program ahead of time. Pick the subcommand for the output you want.
 | `aot-snapshot` | AOT machine code without the runtime | `rayaaotruntime app.aot` |
 | `jit-snapshot` | A warmed-up JIT snapshot (the program runs once to train it) | `raya run app.jit` |
 | `kernel` | Platform-independent kernel (`.dill`) | `raya run app.dill` |
-| `js` | JavaScript | a browser or Node.js |
-| `wasm` | A WebAssembly (WasmGC) module and a JS loader (`.mjs`) | a browser with WasmGC |
+| `js` | JavaScript (an `int` is exact only up to 2^53: see the pitfalls below) | a browser or Node.js |
+| `wasm` | A WebAssembly (WasmGC) module and a JS loader (`.mjs`), with exact 64-bit integers | a browser with WasmGC |
 | `shared` | A C shared library (`.dylib` / `.so`) from functions marked `@pragma('raya:export')` | any C FFI |
 
 Options shared by most subcommands:
@@ -386,6 +386,14 @@ Generated wasm module 'out.wasm', and JS init file 'out.mjs'.
 - **`jit-snapshot`: everything after the entry point is a training argument** for the run that warms
   the snapshot, except `-o <file>` right after it, which names the output as for the other subcommands.
   To pass `-o` to your program, put `--` first: `raya compile jit-snapshot bin/hello.ray -- -o x`.
+- **`js`: an `int` is a JavaScript number, exact only up to 2^53.** Raya to JS (`raya compile js`)
+  stores every `int` in a JavaScript number, which holds integers exactly only up to 2^53
+  (9,007,199,254,740,992). An integer literal above that which a number can't hold exactly is a
+  compile-time error (`The integer literal 9007199254740993 can't be represented exactly in
+  JavaScript.`); arithmetic whose result passes 2^53 rounds without an error, and bitwise operators
+  work on 32 bits. The same program on the VM, in a native executable or with Raya to wasm (`raya
+  compile wasm`) uses exact 64-bit integers, so compile to wasm when you need them in a browser, or use
+  `BigInt`.
 - **Cross-compiling does not work yet.** The SDK doesn't include `gen_snapshot` and `rayaaotruntime`
   for other platforms, so `--target-os` / `--target-arch` for another platform says so and exits with
   128. Compile on the platform you target, with its Raya SDK.
@@ -674,6 +682,7 @@ raya compile exe --extra-gen-snapshot-options=--parallel-aot-workers=1 bin/hello
 | `Could not find an option named "--no-raya-simd"` | VM flag placed after `run` | `raya --no-raya-simd run file.ray` |
 | `Variables must be declared using the keywords 'const', 'final', 'var'…` on `data class` | Experiment not enabled | `--enable-experiment=raya-data-classes` (and in `analysis_options.yaml` for the analyzer) |
 | `… imports raya:concurrent, which needs the VM flag --experimental-shared-data` or `@pragma('vm:shared') in …, which needs the VM flag --experimental-shared-data` (before 0.4.1: `Encountered … when functionality is disabled`, then a crash dump) | `raya:concurrent` or `@pragma('vm:shared')` without the VM flag | `raya --experimental-shared-data run file.ray` |
+| `The integer literal … can't be represented exactly in JavaScript.` from `raya compile js` | Raya to JS has 53-bit integers (JavaScript numbers) | `raya compile wasm` for exact 64-bit integers, or `BigInt` |
 | `jit-snapshot` file lands in `bin/` | Options after the entry point are training arguments | Put `-o` before the entry point |
 | `Channel "stable" requires valid revision.` | Cross-compiling with `--target-os` | Build on the target platform |
 | `The pubspec.yaml contained no executables section.` | `raya install` on a package without `executables:` | Add the section |
