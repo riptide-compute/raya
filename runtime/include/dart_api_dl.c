@@ -4,8 +4,6 @@
  * BSD-style license that can be found in the LICENSE file.
  */
 
-/* compatibility: use raya_api_dl.c. This file keeps the pre-0.4 names for existing code. */
-
 #include "dart_api_dl.h"               /* NOLINT */
 #include "dart_version.h"              /* NOLINT */
 #include "internal/dart_api_dl_impl.h" /* NOLINT */

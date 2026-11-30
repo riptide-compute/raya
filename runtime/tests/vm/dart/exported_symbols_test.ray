@@ -418,5 +418,18 @@ main() {
     ],
   ];
 
+  // Raya: every function of the Raya C API is also exported as a Raya_* alias
+  // of the VM's function (runtime/bin/raya_api_symbols.gni). Each alias must
+  // name a function the VM exports.
+  final aliases = RegExp(r'\[ "(Raya_\w+)", "(Dart_\w+)" \]')
+      .allMatches(File('runtime/bin/raya_api_symbols.gni').readAsStringSync())
+      .map((m) => [m[1]!, m[2]!])
+      .toList();
+  Expect.isTrue(aliases.length > 300, 'raya_api_symbols.gni: ${aliases.length} aliases');
+  for (final alias in aliases) {
+    Expect.isTrue(expectedSymbols.contains(alias[1]), '${alias[0]} aliases ${alias[1]}, which is not exported');
+    expectedSymbols.add(alias[0]);
+  }
+
   Expect.setEquals(expectedSymbols, symbols);
 }

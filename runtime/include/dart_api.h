@@ -4,8 +4,6 @@
  * BSD-style license that can be found in the LICENSE file.
  */
 
-/* compatibility: use raya_api.h. This file keeps the pre-0.4 names for existing code. */
-
 #ifndef RUNTIME_INCLUDE_DART_API_H_
 #define RUNTIME_INCLUDE_DART_API_H_
 
