@@ -124,6 +124,14 @@ bench)
 smoke)
   # What a new user does with the zip: a clean HOME and pub cache, only the SDK's bin on PATH.
   s="${RAYA_CANDIDATE_SDK:?}"; want="${RAYA_EXPECT_VERSION:-}"
+  # Packaging: nothing from a developer's checkout or agent tooling, and no secrets, in the zip.
+  bad="$(cd "$s/.." && find . \( -name .git -o -name .github -o -name .claude -o -name .gemini -o -name .direnv \
+          -o -name .agents -o -name agent-artifacts -o -name AGENTS.md -o -name CLAUDE.md -o -name GEMINI.md \
+          -o -name '.env' -o -name '.env.*' -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.pfx' \
+          -o -name 'id_rsa*' -o -name 'id_ed25519*' -o -name '.netrc' -o -name '.npmrc' -o -name '.pypirc' \) -print \
+          2>/dev/null | head -20)"
+  if [[ -z "$bad" ]]; then rec PASS "smoke packaging" "no checkout, agent or secret files in the zip"
+  else rec FAIL "smoke packaging" "found: $(echo "$bad" | tr '\n' ' ')"; fi
   t="$(mktemp -d)"; mkdir -p "$t/home" "$t/w"
   r() { env -i PATH="$s/bin:/usr/bin:/bin:/usr/sbin:/sbin${SYSTEMROOT:+:$PATH}" HOME="$t/home" USERPROFILE="$t/home" \
           LOCALAPPDATA="$t/home" APPDATA="$t/home" PUB_CACHE="$t/pub" SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$t" TMP="$t" \
