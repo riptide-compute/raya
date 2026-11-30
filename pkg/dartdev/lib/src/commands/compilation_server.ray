@@ -22,7 +22,7 @@ class CompilationServerCommand extends DartdevCommand {
   static const legacyResidentServerInfoFileFlag = 'resident-server-info-file';
   static const residentCompilerInfoFileFlag = residentCompilerInfoFileOption;
   static const residentCompilerInfoFileFlagDescription =
-      'The path to an info file that the Dart CLI will use to communicate with '
+      'The path to an info file that the Raya CLI will use to communicate with '
       'a resident frontend compiler. Each unique info file is associated with '
       'a unique resident frontend compiler. If this flag is ommitted, the '
       'default info file will be used.';

@@ -410,7 +410,7 @@ Run "raya help" to see global options.
           expect(
             installResult.stdout,
             stringContainsInOrder([
-              'Warning: Dart installs executables into ',
+              'Warning: Raya installs executables into ',
               'which is not on your path.',
               "You can fix that by adding that directory to your system's ",
               '"Path" environment variable.',
@@ -421,7 +421,7 @@ Run "raya help" to see global options.
           expect(
             installResult.stdout,
             stringContainsInOrder([
-              'Warning: Dart installs executables into',
+              'Warning: Raya installs executables into',
               'You can fix that by adding this to your shell\'s config file ',
               'export PATH="\$PATH":',
             ]),

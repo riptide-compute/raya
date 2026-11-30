@@ -291,7 +291,7 @@ To use the tool, run either ['raya fix --dry-run'] for a preview of the proposed
       if (expectFile == null) {
         result.failCount++;
         log.stdout(
-          'No corresponding expect file for the Dart file at "$filePath".',
+          'No corresponding expect file for the Raya file at "$filePath".',
         );
         continue;
       }
@@ -330,7 +330,7 @@ To use the tool, run either ['raya fix --dry-run'] for a preview of the proposed
     for (var unmatchedExpectPath in expectFileMap.keys) {
       result.failCount++;
       log.stdout(
-        'No corresponding Dart file for the expect file at "$unmatchedExpectPath".',
+        'No corresponding Raya file for the expect file at "$unmatchedExpectPath".',
       );
     }
     return result;

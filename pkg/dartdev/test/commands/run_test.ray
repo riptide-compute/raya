@@ -1318,7 +1318,7 @@ Future<void> main() async {
     expect(
       result.stderr,
       contains(
-        'The Dart SDK has been upgraded or downgraded since the Resident '
+        'The Raya SDK has been upgraded or downgraded since the Resident '
         'Frontend Compiler was started, so the Resident Frontend Compiler will '
         'now be restarted for compatibility reasons.',
       ),

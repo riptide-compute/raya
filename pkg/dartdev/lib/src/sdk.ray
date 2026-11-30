@@ -21,13 +21,13 @@ bool checkArtifactExists(
     final file = p.basename(path);
     log.stderr(
       "WARNING: Attempting to access '$file' from a build root "
-      'executable. This file is only present in the context of a full Dart '
+      'executable. This file is only present in the context of a full Raya '
       'SDK.',
     );
   }
   if (FileSystemEntity.typeSync(path) == FileSystemEntityType.notFound) {
     if (logError) {
-      log.stderr('Could not find $path. Have you built the full Dart SDK?');
+      log.stderr('Could not find $path. Have you built the full Raya SDK?');
     }
     return false;
   }

@@ -35,7 +35,7 @@ void main() {
       var output = runResult.stdout as String;
 
       expect(output, contains('## General info'));
-      expect(output, contains('- Dart '));
+      expect(output, contains('- Raya '));
     });
 
     test('shows project info', () async {
