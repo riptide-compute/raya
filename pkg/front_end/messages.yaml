@@ -404,7 +404,7 @@ constEvalInvalidStaticInvocation:
 constEvalInvalidSymbolName:
   parameters:
     Constant name: The name of the invalid symbol.
-  problemMessage: "The symbol name must be a valid public Dart member name, public constructor name, or library name, optionally qualified, but was '#name'."
+  problemMessage: "The symbol name must be a valid public Raya member name, public constructor name, or library name, optionally qualified, but was '#name'."
 
 constEvalFailedAssertion:
   parameters: none
@@ -2046,7 +2046,7 @@ fastaUsageLong:
 
       --
         Stop option parsing, the rest of the command line is assumed to be
-        file names or arguments to the Dart program.
+        file names or arguments to the Raya program.
 
       --packages=<file>
         Use package resolution configuration <file>, which should contain a mapping
@@ -2054,7 +2054,7 @@ fastaUsageLong:
 
       --platform=<file>
         Read the SDK platform from <file>, which should be in Dill/Kernel IR format
-        and contain the Dart SDK.
+        and contain the Raya SDK.
 
       --target=dart2js|dart2js_server|dart2wasm|dart2wasm_js_compatibility|dart2wasm_standalone|dart_runner|dartdevc|flutter|flutter_runner|none|vm
         Specify the target configuration.
@@ -3503,7 +3503,7 @@ sdkSpecificationNotFound:
   parameters:
     Uri uri: The purported URI of the SDK libraries specification.
   problemMessage: "SDK libraries specification not found: #uri."
-  correctionMessage: "Normally, the specification is a file named 'libraries.json' in the Dart SDK install location."
+  correctionMessage: "Normally, the specification is a file named 'libraries.json' in the Raya SDK install location."
 
 thisAccessInFieldInitializer:
   parameters:
@@ -3949,7 +3949,7 @@ patchInjectionFailed:
     Name name: The public name that couldn't be injected.
     Uri uri: The URI that the public name couldn't be injected into.
   problemMessage: "Can't inject public '#name' into '#uri'."
-  correctionMessage: "Make '#name' private, or make sure injected library has \"dart\" scheme and is private (e.g. \"raya:_internal\")."
+  correctionMessage: "Make '#name' private, or make sure injected library has \"raya\" scheme and is private (e.g. \"raya:_internal\")."
 
 invalidUseOfNullAwareAccess:
   parameters: none
@@ -4276,7 +4276,7 @@ initializeFromDillNotSelfContained:
   problemMessage: |
     Tried to initialize from a previous compilation (#previousCompilationUri), but the file was not self-contained. This might be a bug.
 
-    The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+    The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
     If you are comfortable with it, it would improve the chances of fixing any bug if you included the file #gzFileUri in your error report, but be aware that this file includes your source code.
     Either way, you should probably delete the file so it doesn't use unnecessary disk space.
 
@@ -4289,7 +4289,7 @@ initializeFromDillNotSelfContainedNoDump:
   problemMessage: |
     Tried to initialize from a previous compilation (#previousCompilationUri), but the file was not self-contained. This might be a bug.
 
-    The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+    The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
 
   severity: WARNING
   external: test/incremental_load_from_invalid_dill_test.ray
@@ -4306,7 +4306,7 @@ initializeFromDillUnknownProblem:
     Stacktrace included '#stackTrace'.
     This might be a bug.
 
-    The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+    The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
     If you are comfortable with it, it would improve the chances of fixing any bug if you included the file #gzFileUri in your error report, but be aware that this file includes your source code.
     Either way, you should probably delete the file so it doesn't use unnecessary disk space.
 
@@ -4324,7 +4324,7 @@ initializeFromDillUnknownProblemNoDump:
     Stacktrace included '#stackTrace'.
     This might be a bug.
 
-    The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+    The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
 
   severity: WARNING
   external: test/incremental_load_from_invalid_dill_test.ray
@@ -4555,7 +4555,7 @@ untranslatableUri:
 unavailableDartLibrary:
   parameters:
     Uri uri: The URI of the library that is not available.
-  problemMessage: "Dart library '#uri' is not available on this platform."
+  problemMessage: "Raya library '#uri' is not available on this platform."
   script: |
     import "raya:non_existing_library";
 
@@ -4563,7 +4563,7 @@ unsupportedPlatformDartLibraryImport:
   parameters:
     Uri uri: The URI of the library that is unsupported.
   problemMessage: |
-    Using stub implementations for APIs in platform-specific Dart library
+    Using stub implementations for APIs in platform-specific Raya library
     '#uri', which will throw 'UnsupportedError' if invoked.
   severity: WARNING
   external: test/unsupported_platform_dart_library_import_test.ray
@@ -4890,7 +4890,7 @@ ffiTypeMismatch:
     Type actualType: The erroneous type.
     Type expectedType: The expected type.
     Type nativeType: The corresponding native type.
-  problemMessage: "Expected type '#actualType' to be '#expectedType', which is the Dart type corresponding to '#nativeType'."
+  problemMessage: "Expected type '#actualType' to be '#expectedType', which is the Raya type corresponding to '#nativeType'."
   external: test/ffi_test.ray
 
 ffiEmptyStruct:
@@ -4919,14 +4919,14 @@ ffiFieldAnnotation:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
-  problemMessage: "Field '#fieldName' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields."
+  problemMessage: "Field '#fieldName' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields."
   external: test/ffi_test.ray
 
 ffiFieldNoAnnotation:
   # Used by raya:ffi
   parameters:
     Name fieldName: The name of the erroneous field.
-  problemMessage: "Field '#fieldName' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Dart and native code."
+  problemMessage: "Field '#fieldName' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Raya and native code."
   external: test/ffi_test.ray
 
 ffiFieldCyclic:
@@ -4944,7 +4944,7 @@ ffiNotStatic:
   # Used by raya:ffi
   parameters:
     Name name: The name of the problematic element.
-  problemMessage: "#name expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context."
+  problemMessage: "#name expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context."
   external: test/ffi_test.ray
 
 ffiExpressionEvaluationNotSupported:
@@ -5607,7 +5607,7 @@ fieldNotPromotedBecauseNotEnabled:
   parameters:
     Name variableName: The name of the unpromoted variable.
     String documentationUrl: The URL of the documentation explaining the problem.
-  problemMessage: "'#variableName' couldn't be promoted because field promotion is only available in Dart 3.2 and above."
+  problemMessage: "'#variableName' couldn't be promoted because field promotion is only available in language version 3.2 and above."
   correctionMessage: "See #documentationUrl"
   script: |
     // @dart=3.1
@@ -5975,7 +5975,7 @@ jsInteropDartClassExtendsJSClass:
   parameters:
     Name className: The name of the class that cannot extend a JS interop class.
     Name superclassName: The name of the JS interop class.
-  problemMessage: "Dart class '#className' cannot extend JS interop class '#superclassName'."
+  problemMessage: "Raya class '#className' cannot extend JS interop class '#superclassName'."
   correctionMessage: "Try adding the JS interop annotation or removing it from the parent class."
 
 jsInteropDartJsInteropAnnotationForStaticInteropOnly:
@@ -6125,9 +6125,9 @@ jsInteropInvalidStaticClassMemberName:
 
 jsInteropJSClassExtendsDartClass:
   parameters:
-    Name className: The name of the class that extends a Dart class.
-    Name superclassName: The name of the extended Dart class.
-  problemMessage: "JS interop class '#className' cannot extend Dart class '#superclassName'."
+    Name className: The name of the class that extends a Raya class.
+    Name superclassName: The name of the extended Raya class.
+  problemMessage: "JS interop class '#className' cannot extend Raya class '#superclassName'."
   correctionMessage: "Try removing the JS interop annotation or adding it to the parent class."
 
 jsInteropNamedParameters:
@@ -6202,7 +6202,7 @@ jsInteropStaticInteropMockMissingGetterOrSetter:
     String accessorKindAbsent: The kind of accessor that is not present ("getter" or "setter").
     Name exportName: The export name.
     String missingMembers: A list of the missing members, separated by ", ".
-  problemMessage: "Dart class '#className' has a #accessorKindPresent, but does not have a #accessorKindAbsent to implement any of the following extension member(s) with export name '#exportName': #missingMembers."
+  problemMessage: "Raya class '#className' has a #accessorKindPresent, but does not have a #accessorKindAbsent to implement any of the following extension member(s) with export name '#exportName': #missingMembers."
   correctionMessage: "Declare an exportable #accessorKindAbsent that implements one of these extension members."
 
 jsInteropStaticInteropMockMissingImplements:
@@ -6210,7 +6210,7 @@ jsInteropStaticInteropMockMissingImplements:
     Name className: The name of the problematic class.
     Name exportName: The export name.
     String missingMembers: A list of the missing members, separated by ", ".
-  problemMessage: "Dart class '#className' does not have any members that implement any of the following extension member(s) with export name '#exportName': #missingMembers."
+  problemMessage: "Raya class '#className' does not have any members that implement any of the following extension member(s) with export name '#exportName': #missingMembers."
   correctionMessage: "Declare an exportable member that implements one of these extension members."
 
 jsInteropStaticInteropMockNotStaticInteropType:
@@ -6480,8 +6480,8 @@ exportedMain:
 
 unsupportedDartExt:
   parameters: none
-  problemMessage: "Dart native extensions are no longer supported."
-  correctionMessage: "Migrate to using FFI instead (https://dart.dev/guides/libraries/c-interop)"
+  problemMessage: "Native extensions are no longer supported."
+  correctionMessage: "Migrate to using FFI (raya:ffi) instead."
   script: |
     import 'dart-ext:foo.ray';
 

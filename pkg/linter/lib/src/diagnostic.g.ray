@@ -902,7 +902,7 @@ const LinterLintWithoutArguments avoidWebLibrariesInFlutter =
     LinterLintWithoutArguments(
       name: 'avoid_web_libraries_in_flutter',
       problemMessage:
-          "Don't use web-only libraries outside Flutter web plugins.",
+          "Don't use web-only libraries outside Evelyn web plugins.",
       correctionMessage: "Try finding a different library for your needs.",
       hasPublishedDocs: true,
       uniqueName: 'avoid_web_libraries_in_flutter',
@@ -1416,8 +1416,8 @@ fileNames = LinterLintTemplate(
 /// No parameters.
 const LinterLintWithoutArguments flutterStyleTodos = LinterLintWithoutArguments(
   name: 'flutter_style_todos',
-  problemMessage: "To-do comment doesn't follow the Flutter style.",
-  correctionMessage: "Try following the Flutter style for to-do comments.",
+  problemMessage: "To-do comment doesn't follow the Evelyn style.",
+  correctionMessage: "Try following the Evelyn style for to-do comments.",
   uniqueName: 'flutter_style_todos',
   expectedTypes: [],
 );
@@ -1502,15 +1502,15 @@ const LinterLintWithoutArguments initializeInFieldDeclaration =
     );
 
 /// No parameters.
-const LinterLintWithoutArguments invalidCasePatterns =
-    LinterLintWithoutArguments(
-      name: 'invalid_case_patterns',
-      problemMessage:
-          "This expression is not valid in a 'case' clause in Dart 3.0.",
-      correctionMessage: "Try refactoring the expression to be valid in 3.0.",
-      uniqueName: 'invalid_case_patterns',
-      expectedTypes: [],
-    );
+const LinterLintWithoutArguments
+invalidCasePatterns = LinterLintWithoutArguments(
+  name: 'invalid_case_patterns',
+  problemMessage:
+      "This expression is not valid in a 'case' clause in language version 3.0.",
+  correctionMessage: "Try refactoring the expression to be valid in 3.0.",
+  uniqueName: 'invalid_case_patterns',
+  expectedTypes: [],
+);
 
 /// Parameters:
 /// Object p0: undocumented
@@ -1542,11 +1542,11 @@ const DiagnosticWithArguments<
 invalidRuntimeCheckWithJsInteropTypesDartAsJs = LinterLintTemplate(
   name: 'invalid_runtime_check_with_js_interop_types',
   problemMessage:
-      "Cast from '{0}' to '{1}' casts a Dart value to a JS interop type, which "
+      "Cast from '{0}' to '{1}' casts a Raya value to a JS interop type, which "
       "might not be platform-consistent.",
   correctionMessage:
       "Try using conversion methods from 'raya:js_interop' to convert "
-      "between Dart types and JS interop types.",
+      "between Raya types and JS interop types.",
   hasPublishedDocs: true,
   uniqueName: 'invalid_runtime_check_with_js_interop_types_dart_as_js',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesDartAsJs,
@@ -1562,10 +1562,10 @@ const DiagnosticWithArguments<
 invalidRuntimeCheckWithJsInteropTypesDartIsJs = LinterLintTemplate(
   name: 'invalid_runtime_check_with_js_interop_types',
   problemMessage:
-      "Runtime check between '{0}' and '{1}' checks whether a Dart value is a JS "
+      "Runtime check between '{0}' and '{1}' checks whether a Raya value is a JS "
       "interop type, which might not be platform-consistent.",
   correctionMessage:
-      "Try using 'isA' from 'raya:js_interop' to check if the Dart value is "
+      "Try using 'isA' from 'raya:js_interop' to check if the Raya value is "
       "a JS interop type.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_dart_is_js',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesDartIsJs,
@@ -1581,11 +1581,11 @@ const DiagnosticWithArguments<
 invalidRuntimeCheckWithJsInteropTypesJsAsDart = LinterLintTemplate(
   name: 'invalid_runtime_check_with_js_interop_types',
   problemMessage:
-      "Cast from '{0}' to '{1}' casts a JS interop value to a Dart type, which "
+      "Cast from '{0}' to '{1}' casts a JS interop value to a Raya type, which "
       "might not be platform-consistent.",
   correctionMessage:
       "Try using conversion methods from 'raya:js_interop' to convert "
-      "between JS interop types and Dart types.",
+      "between JS interop types and Raya types.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_js_as_dart',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesJsAsDart,
   expectedTypes: [ExpectedType.object, ExpectedType.object],
@@ -1619,7 +1619,7 @@ invalidRuntimeCheckWithJsInteropTypesJsIsDart = LinterLintTemplate(
   name: 'invalid_runtime_check_with_js_interop_types',
   problemMessage:
       "Runtime check between '{0}' and '{1}' checks whether a JS interop value "
-      "is a Dart type, which might not be platform-consistent.",
+      "is a Raya type, which might not be platform-consistent.",
   uniqueName: 'invalid_runtime_check_with_js_interop_types_js_is_dart',
   withArguments: _withArgumentsInvalidRuntimeCheckWithJsInteropTypesJsIsDart,
   expectedTypes: [ExpectedType.object, ExpectedType.object],

@@ -1495,7 +1495,7 @@ Message _withArgumentsConstEvalInvalidSymbolName({required Constant name}) {
   return new Message(
     constEvalInvalidSymbolName,
     problemMessage:
-        """The symbol name must be a valid public Dart member name, public constructor name, or library name, optionally qualified, but was '${name_0}'.""" +
+        """The symbol name must be a valid public Raya member name, public constructor name, or library name, optionally qualified, but was '${name_0}'.""" +
         labeler.originMessages,
     arguments: {'name': name},
   );
@@ -3655,7 +3655,7 @@ const MessageCode fastaUsageLong = const MessageCode(
 
   --
     Stop option parsing, the rest of the command line is assumed to be
-    file names or arguments to the Dart program.
+    file names or arguments to the Raya program.
 
   --packages=<file>
     Use package resolution configuration <file>, which should contain a mapping
@@ -3663,7 +3663,7 @@ const MessageCode fastaUsageLong = const MessageCode(
 
   --platform=<file>
     Read the SDK platform from <file>, which should be in Dill/Kernel IR format
-    and contain the Dart SDK.
+    and contain the Raya SDK.
 
   --target=dart2js|dart2js_server|dart2wasm|dart2wasm_js_compatibility|dart2wasm_standalone|dart_runner|dartdevc|flutter|flutter_runner|none|vm
     Specify the target configuration.
@@ -4034,7 +4034,7 @@ Message _withArgumentsFfiFieldAnnotation({required String fieldName}) {
   return new Message(
     ffiFieldAnnotation,
     problemMessage:
-        """Field '${fieldName_0}' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.""",
+        """Field '${fieldName_0}' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.""",
     arguments: {'fieldName': fieldName},
   );
 }
@@ -4107,7 +4107,7 @@ Message _withArgumentsFfiFieldNoAnnotation({required String fieldName}) {
   return new Message(
     ffiFieldNoAnnotation,
     problemMessage:
-        """Field '${fieldName_0}' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Dart and native code.""",
+        """Field '${fieldName_0}' requires no annotation to declare its native type, it is a Pointer which is represented by the same type in Raya and native code.""",
     arguments: {'fieldName': fieldName},
   );
 }
@@ -4264,7 +4264,7 @@ Message _withArgumentsFfiNotStatic({required String name}) {
   return new Message(
     ffiNotStatic,
     problemMessage:
-        """${name_0} expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.""",
+        """${name_0} expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context.""",
     arguments: {'name': name},
   );
 }
@@ -4398,7 +4398,7 @@ Message _withArgumentsFfiTypeMismatch({
   return new Message(
     ffiTypeMismatch,
     problemMessage:
-        """Expected type '${actualType_0}' to be '${expectedType_0}', which is the Dart type corresponding to '${nativeType_0}'.""" +
+        """Expected type '${actualType_0}' to be '${expectedType_0}', which is the Raya type corresponding to '${nativeType_0}'.""" +
         labeler.originMessages,
     arguments: {
       'actualType': actualType,
@@ -4689,7 +4689,7 @@ Message _withArgumentsFieldNotPromotedBecauseNotEnabled({
   return new Message(
     fieldNotPromotedBecauseNotEnabled,
     problemMessage:
-        """'${variableName_0}' couldn't be promoted because field promotion is only available in Dart 3.2 and above.""",
+        """'${variableName_0}' couldn't be promoted because field promotion is only available in language version 3.2 and above.""",
     correctionMessage: """See ${documentationUrl_0}""",
     arguments: {
       'variableName': variableName,
@@ -5948,7 +5948,7 @@ Message _withArgumentsInitializeFromDillNotSelfContained({
     problemMessage:
         """Tried to initialize from a previous compilation (${previousCompilationUri_0}), but the file was not self-contained. This might be a bug.
 
-The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
 If you are comfortable with it, it would improve the chances of fixing any bug if you included the file ${gzFileUri_0} in your error report, but be aware that this file includes your source code.
 Either way, you should probably delete the file so it doesn't use unnecessary disk space.""",
     arguments: {
@@ -5978,7 +5978,7 @@ Message _withArgumentsInitializeFromDillNotSelfContainedNoDump({
     problemMessage:
         """Tried to initialize from a previous compilation (${previousCompilationUri_0}), but the file was not self-contained. This might be a bug.
 
-The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.""",
+The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.""",
     arguments: {'previousCompilationUri': previousCompilationUri},
   );
 }
@@ -6019,7 +6019,7 @@ Error message was '${exception_0}'.
 Stacktrace included '${stackTrace_0}'.
 This might be a bug.
 
-The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.
+The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.
 If you are comfortable with it, it would improve the chances of fixing any bug if you included the file ${gzFileUri_0} in your error report, but be aware that this file includes your source code.
 Either way, you should probably delete the file so it doesn't use unnecessary disk space.""",
     arguments: {
@@ -6064,7 +6064,7 @@ Error message was '${exception_0}'.
 Stacktrace included '${stackTrace_0}'.
 This might be a bug.
 
-The Dart team would greatly appreciate it if you would take a moment to report this problem at http://dartbug.com/new.""",
+The Raya team would greatly appreciate it if you would take a moment to report this problem at https://github.com/riptide-compute/raya/issues/new.""",
     arguments: {
       'previousCompilationUri': previousCompilationUri,
       'exception': exception,
@@ -7499,7 +7499,7 @@ Message _withArgumentsJsInteropDartClassExtendsJSClass({
   return new Message(
     jsInteropDartClassExtendsJSClass,
     problemMessage:
-        """Dart class '${className_0}' cannot extend JS interop class '${superclassName_0}'.""",
+        """Raya class '${className_0}' cannot extend JS interop class '${superclassName_0}'.""",
     correctionMessage:
         """Try adding the JS interop annotation or removing it from the parent class.""",
     arguments: {'className': className, 'superclassName': superclassName},
@@ -7989,7 +7989,7 @@ Message _withArgumentsJsInteropJSClassExtendsDartClass({
   return new Message(
     jsInteropJSClassExtendsDartClass,
     problemMessage:
-        """JS interop class '${className_0}' cannot extend Dart class '${superclassName_0}'.""",
+        """JS interop class '${className_0}' cannot extend Raya class '${superclassName_0}'.""",
     correctionMessage:
         """Try removing the JS interop annotation or adding it to the parent class.""",
     arguments: {'className': className, 'superclassName': superclassName},
@@ -8216,7 +8216,7 @@ Message _withArgumentsJsInteropStaticInteropMockMissingGetterOrSetter({
   return new Message(
     jsInteropStaticInteropMockMissingGetterOrSetter,
     problemMessage:
-        """Dart class '${className_0}' has a ${accessorKindPresent_0}, but does not have a ${accessorKindAbsent_0} to implement any of the following extension member(s) with export name '${exportName_0}': ${missingMembers_0}.""",
+        """Raya class '${className_0}' has a ${accessorKindPresent_0}, but does not have a ${accessorKindAbsent_0} to implement any of the following extension member(s) with export name '${exportName_0}': ${missingMembers_0}.""",
     correctionMessage:
         """Declare an exportable ${accessorKindAbsent_0} that implements one of these extension members.""",
     arguments: {
@@ -8254,7 +8254,7 @@ Message _withArgumentsJsInteropStaticInteropMockMissingImplements({
   return new Message(
     jsInteropStaticInteropMockMissingImplements,
     problemMessage:
-        """Dart class '${className_0}' does not have any members that implement any of the following extension member(s) with export name '${exportName_0}': ${missingMembers_0}.""",
+        """Raya class '${className_0}' does not have any members that implement any of the following extension member(s) with export name '${exportName_0}': ${missingMembers_0}.""",
     correctionMessage:
         """Declare an exportable member that implements one of these extension members.""",
     arguments: {
@@ -11694,7 +11694,7 @@ Message _withArgumentsSdkSpecificationNotFound({required Uri uri}) {
     sdkSpecificationNotFound,
     problemMessage: """SDK libraries specification not found: ${uri_0}.""",
     correctionMessage:
-        """Normally, the specification is a file named 'libraries.json' in the Dart SDK install location.""",
+        """Normally, the specification is a file named 'libraries.json' in the Raya SDK install location.""",
     arguments: {'uri': uri},
   );
 }
@@ -12896,7 +12896,7 @@ Message _withArgumentsUnavailableDartLibrary({required Uri uri}) {
   return new Message(
     unavailableDartLibrary,
     problemMessage:
-        """Dart library '${uri_0}' is not available on this platform.""",
+        """Raya library '${uri_0}' is not available on this platform.""",
     arguments: {'uri': uri},
   );
 }
@@ -13214,9 +13214,8 @@ const MessageCode unspecifiedGetterNameInObjectPattern = const MessageCode(
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
 const MessageCode unsupportedDartExt = const MessageCode(
   "UnsupportedDartExt",
-  problemMessage: """Dart native extensions are no longer supported.""",
-  correctionMessage:
-      """Migrate to using FFI instead (https://dart.dev/guides/libraries/c-interop)""",
+  problemMessage: """Native extensions are no longer supported.""",
+  correctionMessage: """Migrate to using FFI (raya:ffi) instead.""",
 );
 
 // DO NOT EDIT. THIS FILE IS GENERATED. SEE TOP OF FILE.
@@ -13233,7 +13232,7 @@ Message _withArgumentsUnsupportedPlatformDartLibraryImport({required Uri uri}) {
   return new Message(
     unsupportedPlatformDartLibraryImport,
     problemMessage:
-        """Using stub implementations for APIs in platform-specific Dart library
+        """Using stub implementations for APIs in platform-specific Raya library
 '${uri_0}', which will throw 'UnsupportedError' if invoked.""",
     arguments: {'uri': uri},
   );
