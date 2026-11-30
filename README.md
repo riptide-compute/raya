@@ -61,18 +61,19 @@ tool, packages, experiments and an FAQ. Every runnable sample in the docs is run
 
 ## Install
 
-Raya is open source as of November 2026, and the first downloadable release is being built now.
+Raya 0.4.0 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Windows x64.
 
 | | |
 |---|---|
-| **macOS (Homebrew)** | `brew install riptide-compute/tap/raya` (with the first release) |
-| **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` (with the first release) |
-| **mise** | `mise use -g github:riptide-compute/raya` (with the first release) |
-| **Windows** | after the first Linux and macOS releases |
+| **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
+| **Windows (PowerShell)** | `irm https://riptidecompute.com/raya/install.ps1 \| iex` |
+| **Homebrew (macOS, Linux)** | `brew install riptide-compute/tap/raya` |
+| **mise** | `mise use -g github:riptide-compute/raya` |
+| **Download** | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases): `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64`, `windows-x64`, checked against `SHA256SUMS` |
 | **From source** | see [Build from source](#build-from-source) |
 
-Watch the repository or check [Releases](https://github.com/riptide-compute/raya/releases) to know when the first
-build lands (macOS on Apple silicon first, then Linux x64 and arm64).
+The installers put the SDK in `~/.raya` (Windows: `%LOCALAPPDATA%\Raya`) and add its `bin` to your PATH;
+`RAYA_VERSION=0.4.0` picks a version.
 
 Libraries come through Raya's package manager:
 
@@ -156,11 +157,11 @@ a guarding test isn't accepted, and `main` only moves when every test passes.
   and build hooks that generate sources every tool sees, with no generated files in git.
 - **Parallel AOT compilation**: `raya compile` uses every core.
 - **Zero failing and zero skipped tests** on macOS arm64, JIT and AOT.
+- **SDKs for every desktop**: macOS arm64 and x64, Linux x64 and arm64, Windows x64, with a one-line installer.
 
 **Landing next**
 
 - The IDE evaluates const function calls (hover, fixes and assists).
-- Ready-made SDK downloads for macOS and Linux, with Homebrew and a one-line installer.
 
 ## Written in Raya
 
@@ -176,7 +177,7 @@ a guarding test isn't accepted, and `main` only moves when every test passes.
 ## Build from source
 
 Raya's own tools are written in Raya, so building Raya needs a Raya SDK first (the bootstrap).
-`--download` fetches it from the first GitHub release, which is being built now.
+`--download` fetches it from the latest GitHub release.
 
 ```sh
 git clone https://github.com/riptide-compute/raya.git && cd raya
