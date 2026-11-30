@@ -156,14 +156,29 @@ class _DebuggingSession {
     // Dart AOT runtime.
     final dartDir = File(Platform.executable).parent.path;
     final suffix = Platform.isWindows ? '.exe' : '';
-    final dartAotRuntime = 'dartaotruntime${suffix}';
-    final ray = 'dart${suffix}';
+    // Raya: a released Raya SDK names the AOT runtime and the DDS snapshot
+    // rayaaotruntime and dds_aot.snapshot; build trees keep the upstream names.
+    var dartAotRuntime = 'rayaaotruntime${suffix}';
+    if (FileSystemEntity.typeSync(
+          [dartDir, dartAotRuntime].join(Platform.pathSeparator),
+        ) ==
+        FileSystemEntityType.notFound) {
+      dartAotRuntime = 'dartaotruntime${suffix}';
+    }
+    final ray = File(Platform.executable).uri.pathSegments.last;
     var executable = [dartDir, dartAotRuntime].join(Platform.pathSeparator);
     var script = [
       dartDir,
       'snapshots',
-      'dds_aot.dart.snapshot',
+      'dds_aot.snapshot',
     ].join(Platform.pathSeparator);
+    if (FileSystemEntity.typeSync(script) == FileSystemEntityType.notFound) {
+      script = [
+        dartDir,
+        'snapshots',
+        'dds_aot.dart.snapshot',
+      ].join(Platform.pathSeparator);
+    }
     if (FileSystemEntity.typeSync(script) == FileSystemEntityType.notFound) {
       script = [dartDir, 'dds_aot.dart.snapshot'].join(Platform.pathSeparator);
       if (FileSystemEntity.typeSync(script) == FileSystemEntityType.notFound) {

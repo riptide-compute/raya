@@ -39,7 +39,11 @@ String getDTDSnapshotDir() {
     // non-standard SDK layouts that can involve symlinks (e.g., Brew
     // installations, google3 tests, etc).
     if (!File(
-      path.join(snapshotsDir, 'dart_tooling_daemon_aot.dart.snapshot'),
+      _rayaFirst(
+        snapshotsDir,
+        'tooling_daemon_aot.snapshot',
+        'dart_tooling_daemon_aot.dart.snapshot',
+      ),
     ).existsSync()) {
       // We do not have an AOT snpashot and hence look for the JIT snapshot.
       if (!File(
@@ -70,8 +74,11 @@ Future<DtdInfo?> startDtd({
 }) async {
   final snapshotDir = getDTDSnapshotDir();
   final dtdAotSnapshot = path.absolute(
-    snapshotDir,
-    'dart_tooling_daemon_aot.dart.snapshot',
+    _rayaFirst(
+      snapshotDir,
+      'tooling_daemon_aot.snapshot',
+      'dart_tooling_daemon_aot.dart.snapshot',
+    ),
   );
   final completer = Completer<DtdInfo?>();
   void completeForError([_]) => completer.complete(null);
@@ -144,4 +151,13 @@ Future<DtdInfo?> startDtd({
   errorPort.close();
   exitPort.close();
   return result;
+}
+
+// Raya: a released Raya SDK names this file [raya] (tool/raya_package_sdk.py);
+// build trees and embedders keep the upstream [name].
+String _rayaFirst(String dir, String raya, String name) {
+  final r = path.join(dir, raya);
+  return FileSystemEntity.typeSync(r) != FileSystemEntityType.notFound
+      ? r
+      : path.join(dir, name);
 }

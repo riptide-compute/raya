@@ -428,12 +428,22 @@ class DartDev {
     DartDev_Result_SetEnvironmentVariable = 4,
   } DartDev_Result;
 
+  // Raya: a released Raya SDK names the VM rayavm and the CLI snapshot
+  // snapshots/raya_cli_aot.snapshot (tool/raya_package_sdk.py); build trees and
+  // embedders keep the upstream names, so both are tried, Raya's first.
   static CStringUniquePtr ResolvedDartVmPath() {
 #if defined(DART_HOST_OS_WINDOWS)
-    const char* filename = "dartvm.exe";
+    auto result = ResolvedDartVmPathFor("rayavm.exe");
+    return result != nullptr ? std::move(result)
+                             : ResolvedDartVmPathFor("dartvm.exe");
 #else
-    const char* filename = "dartvm";
+    auto result = ResolvedDartVmPathFor("rayavm");
+    return result != nullptr ? std::move(result)
+                             : ResolvedDartVmPathFor("dartvm");
 #endif  // defined(DART_HOST_OS_WINDOWS)
+  }
+
+  static CStringUniquePtr ResolvedDartVmPathFor(const char* filename) {
     auto try_resolve_path = [&](CStringUniquePtr dir_prefix) {
       // |dir_prefix| includes the last path separator.
       // Assume 'dartvm' and 'dart' executables are in the same directory.
@@ -455,7 +465,13 @@ class DartDev {
   }
 
   static CStringUniquePtr ResolvedSnapshotPath() {
-    const char* filename = "dartdev_aot.dart.snapshot";
+    auto result = ResolvedSnapshotPathFor("raya_cli_aot.snapshot");
+    return result != nullptr
+               ? std::move(result)
+               : ResolvedSnapshotPathFor("dartdev_aot.dart.snapshot");
+  }
+
+  static CStringUniquePtr ResolvedSnapshotPathFor(const char* filename) {
 
     auto try_resolve_path = [&](CStringUniquePtr dir_prefix) {
       // |dir_prefix| includes the last path separator.
@@ -1116,8 +1132,14 @@ void main(int argc, char** argv) {
 
   Loader::InitOnce();
 
-  auto [app_snapshot, script_name] =
-      Snapshot::TryReadSDKSnapshot("dartdev_aot.dart.snapshot");
+  // Raya: snapshots/raya_cli_aot.snapshot in a released Raya SDK, the
+  // upstream name in build trees.
+  auto sdk_snapshot =
+      Snapshot::TryReadSDKSnapshot("raya_cli_aot.snapshot", /*quiet=*/true);
+  if (sdk_snapshot.first == nullptr) {
+    sdk_snapshot = Snapshot::TryReadSDKSnapshot("dartdev_aot.dart.snapshot");
+  }
+  auto& [app_snapshot, script_name] = sdk_snapshot;
   if (app_snapshot == nullptr) {
     FreeConvertedArgs(argc, argv, argv_converted);
     Platform::Exit(kErrorExitCode);

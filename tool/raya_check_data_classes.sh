@@ -13,6 +13,8 @@
 # Usage: tool/raya_check_data_classes.sh <path-to-dart-sdk>
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk>}"
+# the CLI: bin/dart in a build tree, bin/raya (native) in a release SDK
+cli="$cli"; [[ -e "$cli" || -e "$cli.exe" ]] || cli="$sdk/bin/raya"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 # package_config.json needs a file URI for rootUri; under Git Bash on Windows "$here" is /c/..., not one.
 here_uri="$here"
@@ -44,17 +46,17 @@ for t in "$tests"/*_test.ray; do
   [[ "$t" == *_error_test.ray ]] && continue
   name="$(basename "$t" .ray)"
   cp "$t" "$work/$name.ray"
-  "$sdk/bin/dart" run $flag "$work/$name.ray"
-  "$sdk/bin/dart" compile exe $flag "$work/$name.ray" -o "$work/$name.exe" >/dev/null
+  "$cli" run $flag "$work/$name.ray"
+  "$cli" compile exe $flag "$work/$name.ray" -o "$work/$name.exe" >/dev/null
   "$work/$name.exe"
-  "$sdk/bin/dart" analyze --fatal-infos "$work/$name.ray"
+  "$cli" analyze --fatal-infos "$work/$name.ray"
   "$sdk/bin/raya" compile js $flag "$work/$name.ray" -o "$work/$name.js" >/dev/null
   "$sdk/bin/raya" compile wasm $flag "$work/$name.ray" -o "$work/$name.wasm" >/dev/null
   if [[ -n "$node" && "$web_runs" == *" $name "* ]]; then
     "$node" "$work/$name.js"
     "$node" "$work/run_wasm.mjs" "$work/$name.mjs" "$work/$name.wasm"
   fi
-  if "$sdk/bin/dart" run "$work/$name.ray" >/dev/null 2>&1; then
+  if "$cli" run "$work/$name.ray" >/dev/null 2>&1; then
     echo "FAIL: $name: data class accepted without the experiment flag" >&2
     exit 1
   fi
@@ -68,8 +70,8 @@ printf 'name: a\nenvironment:\n  sdk: ^3.13.0\n' > "$work/xp/a/pubspec.yaml"
 printf 'data class const P(final int x);\n' > "$work/xp/a/lib/a.ray"
 printf 'name: b\nenvironment:\n  sdk: ^3.13.0\ndependencies:\n  a:\n    path: ../a\n' > "$work/xp/b/pubspec.yaml"
 printf "import 'package:a/a.ray';\n\nvoid main() {\n  if (const P(1).copyWith(x: 2) != P(2)) throw 'copyWith';\n}\n" > "$work/xp/b/bin/b.ray"
-(cd "$work/xp/b" && "$sdk/bin/dart" pub get --offline >/dev/null && "$sdk/bin/dart" analyze --fatal-infos bin/b.ray \
-  && "$sdk/bin/dart" run $flag bin/b.ray)
+(cd "$work/xp/b" && "$cli" pub get --offline >/dev/null && "$cli" analyze --fatal-infos bin/b.ray \
+  && "$cli" run $flag bin/b.ray)
 [[ $n -ge 2 ]] || { echo "FAIL: expected at least 2 runtime tests in $tests, found $n" >&2; exit 1; }
 web="dart2js, dart2wasm; run with node:${web_runs% }"
 [[ -n "$node" ]] || web="dart2js, dart2wasm (compiled only: no node on PATH)"

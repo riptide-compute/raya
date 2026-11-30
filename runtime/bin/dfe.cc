@@ -59,6 +59,7 @@ DFE dfe;
 #endif
 
 const char kKernelServiceSnapshot[] = "kernel-service.dart.snapshot";
+const char kRayaKernelServiceSnapshot[] = "kernel-service.snapshot";
 const char kSnapshotsDirectory[] = "snapshots";
 
 DFE::DFE()
@@ -96,25 +97,26 @@ void DFE::InitKernelServiceAndPlatformDills() {
   // |dir_prefix| includes the last path separator.
   auto dir_prefix = EXEUtils::GetDirectoryPrefixFromResolvedExeName();
 
-  // Look for the frontend snapshot next to the executable.
-  frontend_filename_ =
-      Utils::SCreate("%s%s", dir_prefix.get(), kKernelServiceSnapshot);
-  if (File::Exists(nullptr, frontend_filename_)) {
-    return;
-  }
-  free(frontend_filename_);
-  frontend_filename_ = nullptr;
+  // Look for the frontend snapshot next to the executable, then in the
+  // "snapshots" directory. Raya: a released Raya SDK names it
+  // kernel-service.snapshot; build trees keep the upstream name.
+  for (const char* name : {kRayaKernelServiceSnapshot, kKernelServiceSnapshot}) {
+    frontend_filename_ = Utils::SCreate("%s%s", dir_prefix.get(), name);
+    if (File::Exists(nullptr, frontend_filename_)) {
+      return;
+    }
+    free(frontend_filename_);
+    frontend_filename_ = nullptr;
 
-  // If the frontend snapshot is not found next to the executable, then look for
-  // it in the "snapshots" directory.
-  frontend_filename_ =
-      Utils::SCreate("%s%s%s%s", dir_prefix.get(), kSnapshotsDirectory,
-                     File::PathSeparator(), kKernelServiceSnapshot);
-  if (File::Exists(nullptr, frontend_filename_)) {
-    return;
+    frontend_filename_ =
+        Utils::SCreate("%s%s%s%s", dir_prefix.get(), kSnapshotsDirectory,
+                       File::PathSeparator(), name);
+    if (File::Exists(nullptr, frontend_filename_)) {
+      return;
+    }
+    free(frontend_filename_);
+    frontend_filename_ = nullptr;
   }
-  free(frontend_filename_);
-  frontend_filename_ = nullptr;
 }
 
 bool DFE::KernelServiceDillAvailable() const {

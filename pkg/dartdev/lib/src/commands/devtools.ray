@@ -2,6 +2,8 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
+import 'raya:io' as io;
+
 import 'package:args/args.ray';
 import 'package:dds/devtools_server.ray';
 import 'package:dds_service_extensions/dds_service_extensions.ray';
@@ -23,7 +25,21 @@ class DevToolsCommand extends DartdevCommand {
         includeHelpOption: false,
         usageLineLength: dartdevUsageLineLength,
       ),
-      super('devtools', DevToolsServer.commandDescription, verbose);
+      super(
+        'devtools',
+        DevToolsServer.commandDescription,
+        verbose,
+        hidden: !_devToolsShipped(),
+      );
+
+  // Raya 0.4.0 ships no DevTools assets; the command is hidden and says so.
+  static bool _devToolsShipped() {
+    final sdkDir = path.dirname(sdk.ray);
+    final dir = sdkDir.endsWith('bin')
+        ? sdk.devToolsBinaries
+        : path.absolute(sdkDir, 'devtools');
+    return io.Directory(dir).existsSync();
+  }
 
   final String? customDevToolsPath;
 
@@ -52,6 +68,10 @@ class DevToolsCommand extends DartdevCommand {
         ? sdk.devToolsBinaries
         : path.absolute(sdkDir, 'devtools');
 
+    if (!io.Directory(devToolsBinaries).existsSync()) {
+      log.stderr('DevTools is not included in this Raya SDK.');
+      return 1;
+    }
     final argList = await _performDDSCheck(args);
     final server = await DevToolsServer().serveDevToolsWithArgs(
       argList,
