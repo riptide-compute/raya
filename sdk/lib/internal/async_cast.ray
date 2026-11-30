@@ -19,6 +19,7 @@ class CastStream<S, T> extends Stream<T> {
   }) {
     return CastStreamSubscription<S, T>(
         _source.listen(null, onDone: onDone, cancelOnError: cancelOnError),
+        cancelOnError ?? false,
       )
       ..onData(onData)
       ..onError(onError);
@@ -39,7 +40,11 @@ class CastStreamSubscription<S, T> implements StreamSubscription<T> {
   /// Copy of _source's handleError so we can report errors in onData.
   Function? _handleError;
 
-  CastStreamSubscription(this._source) {
+  /// Whether a cast error ends the subscription, like an error event of the
+  /// source does when [Stream.listen] was given `cancelOnError: true`.
+  final bool _cancelOnError;
+
+  CastStreamSubscription(this._source, [this._cancelOnError = false]) {
     _source.onData(_onData);
   }
 
@@ -79,6 +84,11 @@ class CastStreamSubscription<S, T> implements StreamSubscription<T> {
     try {
       targetData = data as T;
     } catch (error, stack) {
+      // Raya: with cancelOnError, a cast error cancels the source first, so no
+      // later event (another error, or done) reaches a handler that has
+      // already finished, such as the one completing the Future of toList(),
+      // first or drain(); completing that Future twice crashed the runtime.
+      if (_cancelOnError) _source.cancel();
       var handleError = _handleError;
       if (handleError == null) {
         _zone.handleUncaughtError(error, stack);

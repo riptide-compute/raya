@@ -1,0 +1,89 @@
+// Copyright (c) 2026, Riptide. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// A cast error inside a `Stream.cast` stream is an error event. With
+// `cancelOnError: true` (which `toList`, `first`, `drain`, `join` and `await
+// for` use) it ends the subscription: the source is cancelled, so neither a
+// later event nor done reaches the handler again. Before the fix the source
+// kept running and completed the Future of `toList` a second time, which
+// crashed the runtime with "type 'AsyncError' is not a subtype of type
+// '_FutureListener'".
+
+import 'raya:async';
+
+import 'package:expect/async_helper.ray';
+import 'package:expect/expect.ray';
+
+Stream<Object> mixed() => Stream<Object>.fromIterable(<Object>[1, 'two', 3]);
+
+Future<void> testToList() async {
+  await asyncExpectThrows<TypeError>(mixed().cast<int>().toList());
+}
+
+Future<void> testFirstWhere() async {
+  await asyncExpectThrows<TypeError>(
+    mixed().cast<int>().firstWhere((x) => x > 2),
+  );
+}
+
+Future<void> testAwaitFor() async {
+  final seen = <int>[];
+  await asyncExpectThrows<TypeError>(() async {
+    await for (final x in mixed().cast<int>()) {
+      seen.add(x);
+    }
+  }());
+  Expect.listEquals(<int>[1], seen);
+}
+
+Future<void> testCancelOnError() async {
+  var cancelled = false;
+  final controller = StreamController<Object>(
+    onCancel: () {
+      cancelled = true;
+    },
+  );
+  final events = <String>[];
+  final done = Completer<void>();
+  controller.stream.cast<int>().listen(
+    (x) => events.add('data $x'),
+    onError: (Object e) {
+      events.add('error ${e is TypeError}');
+      done.complete();
+    },
+    onDone: () => events.add('done'),
+    cancelOnError: true,
+  );
+  controller
+    ..add(1)
+    ..add('two')
+    ..add(3);
+  await done.future;
+  await controller.close();
+  await Future<void>.delayed(Duration.zero);
+  Expect.isTrue(cancelled, 'the source is cancelled');
+  Expect.listEquals(<String>['data 1', 'error true'], events);
+}
+
+Future<void> testKeepListening() async {
+  // Without cancelOnError the stream goes on after the error event.
+  final events = <String>[];
+  final done = Completer<void>();
+  mixed().cast<int>().listen(
+    (x) => events.add('data $x'),
+    onError: (Object e) => events.add('error ${e is TypeError}'),
+    onDone: done.complete,
+  );
+  await done.future;
+  Expect.listEquals(<String>['data 1', 'error true', 'data 3'], events);
+}
+
+void main() {
+  asyncTest(() async {
+    await testToList();
+    await testFirstWhere();
+    await testAwaitFor();
+    await testCancelOnError();
+    await testKeepListening();
+  });
+}
