@@ -57,7 +57,7 @@ testpy_in() {  # testpy_in <check name> <log> <test.py args...>
 }
 
 # gn gen the way tools/gn.ray runs it: an empty environment and tools/riptide-script as GN's script_executable.
-gn_gen() { env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME="$HOME" "$root/buildtools/gn" gen "$1" --script-executable="$root/tools/riptide-script"; }
+gn_gen() { env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME="$HOME" ${DEVELOPER_DIR:+DEVELOPER_DIR="$DEVELOPER_DIR"} "$root/buildtools/gn" gen "$1" --script-executable="$root/tools/riptide-script"; }
 shard_args() { [[ -n "${1:-}" ]] && echo "--shards ${1#*/} --shard ${1%/*}"; }
 
 guards() {  # guards <sdk>
@@ -148,6 +148,9 @@ smoke)
   chk "run file" bash -c 'cd "$1" && shift && "$@" run hello.ray | grep -qx "Hello, Raya!" && echo "Hello, Raya!"' _ "$t/w" r
   chk create bash -c 'cd "$1" && shift && "$@" create my_app >/dev/null && test -f my_app/bin/my_app.ray && echo created' _ "$t/w" r
   chk "run project" bash -c 'cd "$1/my_app" && shift && "$@" run | grep "Hello world: 42!"' _ "$t/w" r
+  # raya test on the new project: package:test from pub.dev, run through the SDK's frontend server (0.4.0 #46: pub
+  # must map the SDK's release file names in downloaded packages)
+  chk "test project" bash -c 'cd "$1/my_app" && shift && test -d test && "$@" test 2>&1 | tail -3 | grep "All tests passed"' _ "$t/w" r
   chk "compile exe" bash -c 'cd "$1/my_app" && shift && "$@" compile exe bin/my_app.ray -o "app'"$exe"'" >/dev/null && "./app'"$exe"'" | grep "Hello world: 42!"' _ "$t/w" r
   chk "compile aot-snapshot" bash -c 'cd "$1" && shift && "$@" compile aot-snapshot hello.ray -o hello.aot >/dev/null && echo ok' _ "$t/w" r
   # the snapshot runs on the SDK's AOT runtime (macOS 27 killed it when the runtime mapped an ELF snapshot's code)

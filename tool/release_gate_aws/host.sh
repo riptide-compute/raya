@@ -16,6 +16,12 @@ case "$(uname -s)" in Darwin) os=macos; W="${RG_WORK:-/Volumes/ephemeral0/rg}" ;
 case "$(uname -m)" in arm64|aarch64) arch=arm64; AU=ARM64 ;; *) arch=x64; AU=X64 ;; esac
 export PATH="$W/node/bin:$W/depot_tools:/usr/local/bin:/opt/homebrew/bin:/snap/bin:$PATH" AWS_DEFAULT_REGION="$REGION"
 export DEPOT_TOOLS_UPDATE=0 PYTHONUNBUFFERED=1
+# macOS: build with the Command Line Tools, not Xcode. Xcode 27.2's MacOSX27.2 SDK breaks Raya's linker (ld64.lld can't
+# read its .tbd files); the CLT SDK links. RG_DEVELOPER_DIR overrides it.
+if [[ $os == macos ]]; then
+  dd="${RG_DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+  [[ -d "$dd" ]] && export DEVELOPER_DIR="$dd"
+fi
 s3() { aws s3 "$@" --only-show-errors; }
 sdk_in() { local n; for n in raya-sdk dart-sdk; do [[ -d "$1/$n" ]] && { echo "$1/$n"; return; }; done; echo "$1/raya-sdk"; }
 put_status() { printf '%s\n' "$2" | aws s3 cp - "$1" --only-show-errors; }
@@ -34,8 +40,19 @@ prep() {
   fi
   if [[ $os == linux ]]; then
     export DEBIAN_FRONTEND=noninteractive
-    apt-get -qq update && apt-get -qq install -y git python3 curl unzip zip xz-utils clang lld libc++-dev libc++abi-dev \
-      build-essential pkg-config >/dev/null
+    apt_install() {
+      local o; o="$(apt-get -qq update 2>&1)" || { echo "$o"; return 1; }
+      grep -qE '^(E:|W: Failed to fetch|Err:)|503' <<<"$o" && { echo "$o"; return 1; }
+      apt-get -qq install -y git python3 curl unzip zip xz-utils clang lld libc++-dev libc++abi-dev \
+        build-essential pkg-config >/dev/null
+    }
+    # The region's EC2 Ubuntu mirror sometimes answers 503 to everything: then the main archive (ports for arm64).
+    if ! apt_install; then
+      echo "apt: the EC2 mirror failed; falling back to archive.ubuntu.com / ports.ubuntu.com"
+      sed -i -E 's#https?://[a-z0-9-]+\.ec2\.archive\.ubuntu\.com#http://archive.ubuntu.com#g; s#https?://[a-z0-9-]+\.ec2\.ports\.ubuntu\.com#http://ports.ubuntu.com#g' \
+        /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null
+      apt_install || { echo "apt: install failed on the fallback mirror too"; return 1; }
+    fi
     id gate >/dev/null 2>&1 || useradd -m -s /bin/bash gate
     sysctl -qw fs.file-max=1048576 fs.inotify.max_user_watches=1048576 fs.inotify.max_user_instances=8192
     printf 'gate soft nofile 65536\ngate hard nofile 65536\n' > /etc/security/limits.d/gate.conf
