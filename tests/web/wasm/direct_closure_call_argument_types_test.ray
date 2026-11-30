@@ -1,0 +1,41 @@
+// Copyright (c) 2026, Riptide. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya: `_isSqrt` is the only closure passed to any `firstWhere`, and the
+// receiver comes from a `sync*` function, which TFA sees as any allocated
+// `Iterable`, typed-data lists included. So TFA replaces the `test` parameter
+// of every `firstWhere` with that constant, including the ones of `Int8List`,
+// `Int32List` and `Int64List`, where `test(element)` passes an int. A direct
+// call to `_isSqrt` there got a boxed int where it takes an `Expr`, and Raya
+// to wasm produced an invalid module ("call param types must match"). The
+// call has to stay a closure call.
+
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+abstract class Expr {}
+
+final class Sym extends Expr {}
+
+final class Pow extends Expr {
+  final int exp;
+  Pow(this.exp);
+}
+
+bool _isSqrt(Expr x) => x is Pow && x.exp == 2;
+
+Iterable<Expr> preorder(List<Expr> xs) sync* {
+  for (final x in xs) {
+    yield x;
+  }
+}
+
+void main() {
+  final lists = <List<int>>[Int8List(1), Int32List(2), Int64List(3)];
+  Expect.equals(6, lists.fold<int>(0, (sum, list) => sum + list.length));
+
+  final xs = <Expr>[Sym(), Pow(3), Pow(2)];
+  final Expr found = preorder(xs).firstWhere(_isSqrt);
+  Expect.identical(xs[2], found);
+}
