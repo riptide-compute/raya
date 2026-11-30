@@ -12,8 +12,8 @@ part of "raya:core";
 /// **See also:**
 /// * [int]: An integer number.
 /// * [double]: A double-precision floating point number.
-/// * [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-/// * [Number representation](https://dart.dev/resources/language/number-representation)
+/// * [Built-in number types](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// * [Number representation](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 sealed class num implements Comparable<num> {
   /// Test whether this value is numerically equal to `other`.
   ///

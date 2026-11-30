@@ -131,7 +131,7 @@ class ReceivePort {
 }
 
 /// ReceivePort is supported by dev_compiler because async test packages
-/// (async_helper, unittest) create a dummy receive port to keep the Dart VM
+/// (async_helper, unittest) create a dummy receive port to keep the Raya VM
 /// alive.
 class _ReceivePort extends Stream implements ReceivePort {
   _ReceivePort([String debugName = '']);

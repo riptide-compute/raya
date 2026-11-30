@@ -22,7 +22,7 @@ part of "raya:async";
 ///   // Do some work.
 /// }
 /// ```
-/// **Note:** If Dart code using [Timer] is compiled to JavaScript, the finest
+/// **Note:** If Raya code using [Timer] is compiled to JavaScript, the finest
 /// granularity available in the browser is 4 milliseconds.
 ///
 /// See also:

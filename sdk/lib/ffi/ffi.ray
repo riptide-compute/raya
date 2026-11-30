@@ -4,7 +4,7 @@
 
 /// Foreign Function Interface for interoperability with the C programming language.
 ///
-/// For further details, please see: https://dart.dev/server/c-interop.
+/// For further details, please see: https://github.com/riptide-compute/raya/tree/main/docs/raya
 ///
 /// {@category VM}
 @Since('2.6')
@@ -44,7 +44,7 @@ final class Pointer<T extends NativeType> implements SizedNativeType {
   /// Construction from raw integer.
   external factory Pointer.fromAddress(int ptr);
 
-  /// Convert Dart function to a C function pointer, automatically marshalling
+  /// Convert Raya function to a C function pointer, automatically marshalling
   /// the arguments and return value
   ///
   /// If an exception is thrown while calling `f()`, the native function will
@@ -60,7 +60,7 @@ final class Pointer<T extends NativeType> implements SizedNativeType {
   /// invoking it from native code will cause undefined behavior.
   ///
   /// [Pointer.fromFunction] only accepts static or top level functions. Use
-  /// [NativeCallable.isolateLocal] to create callbacks from any Dart function
+  /// [NativeCallable.isolateLocal] to create callbacks from any Raya function
   /// or closure.
   external static Pointer<NativeFunction<T>> fromFunction<T extends Function>(
     @DartRepresentationOf('T') Function f, [
@@ -343,16 +343,16 @@ final class _ArraySize<T extends NativeType> implements Array<T> {
 /// Extension on [Pointer] specialized for the type argument [NativeFunction].
 extension NativeFunctionPointer<NF extends Function>
     on Pointer<NativeFunction<NF>> {
-  /// Convert to Dart function, automatically marshalling the arguments and
+  /// Convert to Raya function, automatically marshalling the arguments and
   /// return value.
   ///
   /// [isLeaf] specifies whether the function is a leaf function. Leaf functions
   /// are small, short-running, non-blocking functions which are not allowed to
-  /// call back into Dart or use any Dart VM APIs. Leaf functions are invoked
-  /// bypassing some of the heavier parts of the standard Dart-to-Native calling
+  /// call back into Raya or use any Raya VM APIs. Leaf functions are invoked
+  /// bypassing some of the heavier parts of the standard Raya-to-Native calling
   /// sequence which reduces the invocation overhead, making leaf calls faster
   /// than non-leaf calls. However, this implies that a thread executing a leaf
-  /// function can't cooperate with the Dart runtime. A long running or blocking
+  /// function can't cooperate with the Raya runtime. A long running or blocking
   /// leaf function will delay any operation which requires synchronization
   /// between all threads associated with an isolate group until after the leaf
   /// function returns. For example, if one isolate in a group is trying to
@@ -365,9 +365,9 @@ extension NativeFunctionPointer<NF extends Function>
 
 /// A native callable which listens for calls to a native function.
 ///
-/// Creates a native function linked to a Dart function, so that calling the
-/// native function will call the Dart function in some way, with the arguments
-/// converted to Dart values.
+/// Creates a native function linked to a Raya function, so that calling the
+/// native function will call the Raya function in some way, with the arguments
+/// converted to Raya values.
 @Since('3.1')
 abstract final class NativeCallable<T extends Function> {
   /// Constructs a [NativeCallable] that must be invoked from the same thread
@@ -383,7 +383,7 @@ abstract final class NativeCallable<T extends Function> {
   /// be invoked from any thread.
   ///
   /// Unlike [Pointer.fromFunction], [NativeCallable]s can be constructed from
-  /// any Dart function or closure, not just static or top level functions.
+  /// any Raya function or closure, not just static or top level functions.
   ///
   /// This callback must be [close]d when it is no longer needed. The [Isolate]
   /// that created the callback will be kept alive until [close] is called.
@@ -539,7 +539,7 @@ abstract final class NativeCallable<T extends Function> {
 extension Int8Pointer on Pointer<Int8> {
   /// The 8-bit two's complement integer at [address].
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toSigned(8)`) before
   /// being stored, and the 8-bit value is sign-extended when it is loaded.
   external int get value;
 
@@ -547,13 +547,13 @@ extension Int8Pointer on Pointer<Int8> {
 
   /// The 8-bit two's complement integer at `address + sizeOf<Int8>() * index`.
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toSigned(8)`) before
   /// being stored, and the 8-bit value is sign-extended when it is loaded.
   external int operator [](int index);
 
   /// The 8-bit two's complement integer at `address + sizeOf<Int8>() * index`.
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toSigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toSigned(8)`) before
   /// being stored, and the 8-bit value is sign-extended when it is loaded.
   external void operator []=(int index, int value);
 
@@ -612,7 +612,7 @@ extension Int8Pointer on Pointer<Int8> {
 extension Int16Pointer on Pointer<Int16> {
   /// The 16-bit two's complement integer at [address].
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toSigned(16)`) before
   /// being stored, and the 16-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -622,7 +622,7 @@ extension Int16Pointer on Pointer<Int16> {
 
   /// The 16-bit two's complement integer at `address + sizeOf<Int16>() * index`.
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toSigned(16)`) before
   /// being stored, and the 16-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -630,7 +630,7 @@ extension Int16Pointer on Pointer<Int16> {
 
   /// The 16-bit two's complement integer at `address + sizeOf<Int16>() * index`.
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toSigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toSigned(16)`) before
   /// being stored, and the 16-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -693,7 +693,7 @@ extension Int16Pointer on Pointer<Int16> {
 extension Int32Pointer on Pointer<Int32> {
   /// The 32-bit two's complement integer at [address].
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toSigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toSigned(32)`) before
   /// being stored, and the 32-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -703,7 +703,7 @@ extension Int32Pointer on Pointer<Int32> {
 
   /// The 32-bit two's complement integer at `address + sizeOf<Int32>() * index`.
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toSigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toSigned(32)`) before
   /// being stored, and the 32-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -711,7 +711,7 @@ extension Int32Pointer on Pointer<Int32> {
 
   /// The 32-bit two's complement integer at `address + sizeOf<Int32>() * index`.
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toSigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toSigned(32)`) before
   /// being stored, and the 32-bit value is sign-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -846,7 +846,7 @@ extension Int64Pointer on Pointer<Int64> {
 extension Uint8Pointer on Pointer<Uint8> {
   /// The 8-bit unsigned integer at [address].
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
   /// being stored, and the 8-bit value is zero-extended when it is loaded.
   external int get value;
 
@@ -854,13 +854,13 @@ extension Uint8Pointer on Pointer<Uint8> {
 
   /// The 8-bit unsigned integer at `address + sizeOf<Uint8>() * index`.
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
   /// being stored, and the 8-bit value is zero-extended when it is loaded.
   external int operator [](int index);
 
   /// The 8-bit unsigned integer at `address + sizeOf<Uint8>() * index`.
   ///
-  /// A Dart integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
+  /// A Raya integer is truncated to 8 bits (as if by `.toUnsigned(8)`) before
   /// being stored, and the 8-bit value is zero-extended when it is loaded.
   external void operator []=(int index, int value);
 
@@ -919,7 +919,7 @@ extension Uint8Pointer on Pointer<Uint8> {
 extension Uint16Pointer on Pointer<Uint16> {
   /// The 16-bit unsigned integer at [address].
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
   /// being stored, and the 16-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -929,7 +929,7 @@ extension Uint16Pointer on Pointer<Uint16> {
 
   /// The 16-bit unsigned integer at `address + sizeOf<Uint16>() * index`.
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
   /// being stored, and the 16-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -937,7 +937,7 @@ extension Uint16Pointer on Pointer<Uint16> {
 
   /// The 16-bit unsigned integer at `address + sizeOf<Uint16>() * index`.
   ///
-  /// A Dart integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
+  /// A Raya integer is truncated to 16 bits (as if by `.toUnsigned(16)`) before
   /// being stored, and the 16-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 2-byte aligned.
@@ -1000,7 +1000,7 @@ extension Uint16Pointer on Pointer<Uint16> {
 extension Uint32Pointer on Pointer<Uint32> {
   /// The 32-bit unsigned integer at [address].
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
   /// being stored, and the 32-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1010,7 +1010,7 @@ extension Uint32Pointer on Pointer<Uint32> {
 
   /// The 32-bit unsigned integer at `address + sizeOf<Uint32>() * index`.
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
   /// being stored, and the 32-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1018,7 +1018,7 @@ extension Uint32Pointer on Pointer<Uint32> {
 
   /// The 32-bit unsigned integer at `address + sizeOf<Uint32>() * index`.
   ///
-  /// A Dart integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
+  /// A Raya integer is truncated to 32 bits (as if by `.toUnsigned(32)`) before
   /// being stored, and the 32-bit value is zero-extended when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1153,7 +1153,7 @@ extension Uint64Pointer on Pointer<Uint64> {
 extension FloatPointer on Pointer<Float> {
   /// The float at [address].
   ///
-  /// A Dart double loses precision before being stored, and the float value is
+  /// A Raya double loses precision before being stored, and the float value is
   /// converted to a double when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1163,7 +1163,7 @@ extension FloatPointer on Pointer<Float> {
 
   /// The float at `address + sizeOf<Float>() * index`.
   ///
-  /// A Dart double loses precision before being stored, and the float value is
+  /// A Raya double loses precision before being stored, and the float value is
   /// converted to a double when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1171,7 +1171,7 @@ extension FloatPointer on Pointer<Float> {
 
   /// The float at `address + sizeOf<Float>() * index`.
   ///
-  /// A Dart double loses precision before being stored, and the float value is
+  /// A Raya double loses precision before being stored, and the float value is
   /// converted to a double when it is loaded.
   ///
   /// The [address] must be 4-byte aligned.
@@ -1353,13 +1353,13 @@ extension BoolPointer on Pointer<Bool> {
 /// Bounds checking indexing methods on [Array]s of [Int8].
 @Since('2.13')
 extension Int8Array on Array<Int8> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1377,13 +1377,13 @@ extension Int8Array on Array<Int8> {
 /// Bounds checking indexing methods on [Array]s of [Int16].
 @Since('2.13')
 extension Int16Array on Array<Int16> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1401,13 +1401,13 @@ extension Int16Array on Array<Int16> {
 /// Bounds checking indexing methods on [Array]s of [Int32].
 @Since('2.13')
 extension Int32Array on Array<Int32> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1425,13 +1425,13 @@ extension Int32Array on Array<Int32> {
 /// Bounds checking indexing methods on [Array]s of [Int64].
 @Since('2.13')
 extension Int64Array on Array<Int64> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1449,13 +1449,13 @@ extension Int64Array on Array<Int64> {
 /// Bounds checking indexing methods on [Array]s of [Uint8].
 @Since('2.13')
 extension Uint8Array on Array<Uint8> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1473,13 +1473,13 @@ extension Uint8Array on Array<Uint8> {
 /// Bounds checking indexing methods on [Array]s of [Uint16].
 @Since('2.13')
 extension Uint16Array on Array<Uint16> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1497,13 +1497,13 @@ extension Uint16Array on Array<Uint16> {
 /// Bounds checking indexing methods on [Array]s of [Uint32].
 @Since('2.13')
 extension Uint32Array on Array<Uint32> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1521,13 +1521,13 @@ extension Uint32Array on Array<Uint32> {
 /// Bounds checking indexing methods on [Array]s of [Uint64].
 @Since('2.13')
 extension Uint64Array on Array<Uint64> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1545,13 +1545,13 @@ extension Uint64Array on Array<Uint64> {
 /// Bounds checking indexing methods on [Array]s of [Float].
 @Since('2.13')
 extension FloatArray on Array<Float> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external double operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1569,13 +1569,13 @@ extension FloatArray on Array<Float> {
 /// Bounds checking indexing methods on [Array]s of [Double].
 @Since('2.13')
 extension DoubleArray on Array<Double> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external double operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1593,13 +1593,13 @@ extension DoubleArray on Array<Double> {
 /// Bounds checking indexing methods on [Array]s of [Bool].
 @Since('2.15')
 extension BoolArray on Array<Bool> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external bool operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -1640,7 +1640,7 @@ extension Int8ListAddress on Int8List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Int8> get address;
 }
@@ -1671,7 +1671,7 @@ extension Int16ListAddress on Int16List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Int16> get address;
 }
@@ -1702,7 +1702,7 @@ extension Int32ListAddress on Int32List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Int32> get address;
 }
@@ -1733,7 +1733,7 @@ extension Int64ListAddress on Int64List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Int64> get address;
 }
@@ -1764,7 +1764,7 @@ extension Uint8ListAddress on Uint8List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Uint8> get address;
 }
@@ -1795,7 +1795,7 @@ extension Uint16ListAddress on Uint16List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Uint16> get address;
 }
@@ -1826,7 +1826,7 @@ extension Uint32ListAddress on Uint32List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Uint32> get address;
 }
@@ -1857,7 +1857,7 @@ extension Uint64ListAddress on Uint64List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Uint64> get address;
 }
@@ -1888,7 +1888,7 @@ extension Float32ListAddress on Float32List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Float> get address;
 }
@@ -1919,7 +1919,7 @@ extension Float64ListAddress on Float64List {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Double> get address;
 }
@@ -1941,7 +1941,7 @@ extension PointerPointer<T extends NativeType> on Pointer<Pointer<T>> {
 
   external void set value(Pointer<T> value);
 
-  /// Load a Dart value from this location offset by [index].
+  /// Load a Raya value from this location offset by [index].
   ///
   /// A [Pointer] is unboxed before being stored (as if by `.address`), and the
   /// pointer is boxed (as if by `Pointer.fromAddress`) when loaded.
@@ -1950,7 +1950,7 @@ extension PointerPointer<T extends NativeType> on Pointer<Pointer<T>> {
   /// platforms the [address] must be 8-byte aligned.
   external Pointer<T> operator [](int index);
 
-  /// Store a Dart value into this location offset by [index].
+  /// Store a Raya value into this location offset by [index].
   ///
   /// A [Pointer] is unboxed before being stored (as if by `.address`), and the
   /// pointer is boxed (as if by [Pointer.fromAddress]) when loaded.
@@ -1988,7 +1988,7 @@ extension PointerPointer<T extends NativeType> on Pointer<Pointer<T>> {
 
 /// Extension on [Pointer] specialized for the type argument [Struct].
 extension StructPointer<T extends Struct> on Pointer<T> {
-  /// A Dart view of the struct referenced by this pointer.
+  /// A Raya view of the struct referenced by this pointer.
   ///
   /// Reading [ref] creates a reference accessing the fields of this struct
   /// backed by native memory at [address].
@@ -2003,7 +2003,7 @@ extension StructPointer<T extends Struct> on Pointer<T> {
   external T get ref;
   external set ref(T value);
 
-  /// A Dart view of the struct referenced by this pointer.
+  /// A Raya view of the struct referenced by this pointer.
   ///
   /// Creates a reference accessing the fields of this struct backed by native
   /// memory at [address].
@@ -2073,7 +2073,7 @@ extension StructPointer<T extends Struct> on Pointer<T> {
 /// Extension on [Pointer] specialized for the type argument [Union].
 @Since('2.14')
 extension UnionPointer<T extends Union> on Pointer<T> {
-  /// A Dart view of the union referenced by this pointer.
+  /// A Raya view of the union referenced by this pointer.
   ///
   /// Reading [ref] creates a reference accessing the fields of this union
   /// backed by native memory at [address].
@@ -2088,7 +2088,7 @@ extension UnionPointer<T extends Union> on Pointer<T> {
   external T get ref;
   external set ref(T value);
 
-  /// A Dart view of the union referenced by this pointer.
+  /// A Raya view of the union referenced by this pointer.
   ///
   /// Creates a reference accessing the fields of this union backed by native
   /// memory at [address].
@@ -2201,13 +2201,13 @@ extension AbiSpecificIntegerPointer<T extends AbiSpecificInteger>
 /// Bounds checking indexing methods on [Array]s of [Pointer].
 @Since('2.13')
 extension PointerArray<T extends NativeType> on Array<Pointer<T>> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external Pointer<T> operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -2271,13 +2271,13 @@ extension ArrayArray<T extends NativeType> on Array<Array<T>> {
 /// Bounds checking indexing methods on [Array]s of [AbiSpecificInteger].
 @Since('2.16')
 extension AbiSpecificIntegerArray<T extends AbiSpecificInteger> on Array<T> {
-  /// Loads a Dart value from this array at [index].
+  /// Loads a Raya value from this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
   external int operator [](int index);
 
-  /// Stores a Dart value in this array at [index].
+  /// Stores a Raya value in this array at [index].
   ///
   /// This extension method must be invoked on a receiver of type `Array<T>`
   /// where `T` is a compile-time constant type.
@@ -2323,7 +2323,7 @@ extension ArrayAddress<T extends NativeType> on Array<T> {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<T> get address;
 }
@@ -2359,7 +2359,7 @@ extension StructAddress<T extends Struct> on T {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<T> get address;
 }
@@ -2395,7 +2395,7 @@ extension UnionAddress<T extends Union> on T {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<T> get address;
 }
@@ -2446,7 +2446,7 @@ extension IntAddress on int {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Never> get address;
 }
@@ -2497,7 +2497,7 @@ extension DoubleAddress on double {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Never> get address;
 }
@@ -2545,7 +2545,7 @@ extension BoolAddress on bool {
   /// then gives a native pointer to that storage.
   ///
   /// The `.address` is evaluated just before calling into native code when
-  /// invoking a leaf [Native] external function. This ensures the Dart garbage
+  /// invoking a leaf [Native] external function. This ensures the Raya garbage
   /// collector will not move the object that the address points in to.
   external Pointer<Never> get address;
 }
@@ -2651,10 +2651,10 @@ abstract final class NativeApi {
 /// library, which depends on the target platform.
 /// The compiler/runtime can then resolve/lookup symbols (identifiers)
 /// against the native library, to find a native function or a native global
-/// variable, and bind an `external` Dart function or variable declaration to
+/// variable, and bind an `external` Raya function or variable declaration to
 /// that native declaration.
 /// By default, the runtime expects a native symbol with the same name as the
-/// annotated function or variable in Dart. This can be overridden with the
+/// annotated function or variable in Raya. This can be overridden with the
 /// [symbol] parameter on the annotation.
 ///
 /// When used on a function, [T] must be a function type that represents the
@@ -2680,7 +2680,7 @@ abstract final class NativeApi {
 ///   - Subtype of compound types, such as [Struct] or [Union]
 ///
 /// For native global variables that cannot be reassigned, a `final` variable in
-/// Dart or a getter can be used to prevent modifications to the native field.
+/// Raya or a getter can be used to prevent modifications to the native field.
 ///
 /// Example:
 ///
@@ -2783,11 +2783,11 @@ final class Native<T> {
   /// Whether the function is a leaf function.
   ///
   /// Leaf functions are small, short-running, non-blocking functions which are
-  /// not allowed to call back into Dart or use any Dart VM APIs. Leaf functions
+  /// not allowed to call back into Raya or use any Raya VM APIs. Leaf functions
   /// are invoked bypassing some of the heavier parts of the standard
-  /// Dart-to-Native calling sequence which reduces the invocation overhead,
+  /// Raya-to-Native calling sequence which reduces the invocation overhead,
   /// making leaf calls faster than non-leaf calls. However, this implies that a
-  /// thread executing a leaf function can't cooperate with the Dart runtime. A
+  /// thread executing a leaf function can't cooperate with the Raya runtime. A
   /// long running or blocking leaf function will delay any operation which
   /// requires synchronization between all threads associated with an isolate
   /// group until after the leaf function returns. For example, if one isolate
@@ -2817,7 +2817,7 @@ final class Native<T> {
   /// int64_t sum(int64_t a, int64_t b) { return a + b; }
   /// ```
   ///
-  /// The following code binds `sum` to a Dart function declaration, and
+  /// The following code binds `sum` to a Raya function declaration, and
   /// extracts the address of the native `sum` implementation:
   ///
   /// ```dart
@@ -2839,7 +2839,7 @@ final class Native<T> {
   /// const char* myString;
   /// ```
   ///
-  /// The following code binds `myString` to a top-level variable in Dart, and
+  /// The following code binds `myString` to a top-level variable in Raya, and
   /// extracts the address of the underlying native field:
   ///
   /// ```dart
@@ -2869,7 +2869,7 @@ final class Native<T> {
 /// library, which depends on the target platform and architecture.
 /// The compiler/runtime can resolve identifiers (symbols)
 /// against the native library, looking up native function implementations
-/// which are then used as the implementation of `external` Dart function
+/// which are then used as the implementation of `external` Raya function
 /// declarations.
 ///
 /// If used as annotation on a `library` declaration, all [Native]-annotated

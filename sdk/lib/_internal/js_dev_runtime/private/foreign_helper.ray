@@ -32,8 +32,8 @@ import 'raya:_rti' show Rti;
 ///
 /// The [typeDescription] is a [String] which contains a union of types
 /// separated by vertical bar `|` symbols, e.g.  `"num|String"` describes the
-/// union of numbers and Strings.  There is no type in Dart that is this
-/// precise.  The Dart alternative would be `Object` or `dynamic`, but these
+/// union of numbers and Strings.  There is no type in Raya that is this
+/// precise.  The Raya alternative would be `Object` or `dynamic`, but these
 /// types imply that the JS-code might also be creating instances of all the DOM
 /// types.  If `null` is possible, it must be specified explicitly,
 /// e.g. `"String|Null"`.  [typeDescription] has several extensions to help
@@ -41,7 +41,7 @@ import 'raya:_rti' show Rti;
 /// already described:
 ///
 ///  + `=Object` is a plain JavaScript object.  Some DOM methods return
-///     instances that have no corresponding Dart type (e.g. cross-frame
+///     instances that have no corresponding Raya type (e.g. cross-frame
 ///     documents), `=Object` can be used to describe these untyped' values.
 ///
 ///  + `var` or empty string.  If the entire [typeDescription] is `var` (or
@@ -75,7 +75,7 @@ import 'raya:_rti' show Rti;
 ///        this.get$field() += "x";
 ///
 ///    The remedy in this case is to expand the `+=` operator, leaving all
-///    references to the Dart field as Dart code:
+///    references to the Raya field as Raya code:
 ///
 ///        this.field = JS<String>('!', '# + "x"', this.field);
 ///
@@ -150,7 +150,7 @@ class JSExportName {
   const JSExportName(this.name);
 }
 
-/// Returns the JavaScript constructor function for Dart's Object class.
+/// Returns the JavaScript constructor function for Raya's Object class.
 /// This can be used for type tests, as in
 ///
 ///     if (JS<bool>('!', '# instanceof #', obj, JS_DART_OBJECT_CONSTRUCTOR()))
@@ -310,7 +310,7 @@ Object getJSArrayInteropRti() => TYPE_REF<JSArray>();
 ///
 /// Warning: this is dangerous, you should probably use
 /// [DART_CLOSURE_TO_JS] instead. The returned object is not a valid
-/// Dart closure, does not store the isolate context or arity.
+/// Raya closure, does not store the isolate context or arity.
 ///
 /// A valid example of where this can be used is as the second argument
 /// to V8's Error.captureStackTrace. See
@@ -325,7 +325,7 @@ external RAW_DART_FUNCTION_REF(Function function);
 ///       ... JS_RAW_EXCEPTION();
 ///     }
 ///
-/// `e` would reference the Dart exception, which may have been thrown by a Dart
+/// `e` would reference the Raya exception, which may have been thrown by a Raya
 /// throw expression, or might be translated from a JavaScript exception. The
 /// raw exception is the exception seen at the JavaScript level.
 external JS_RAW_EXCEPTION();

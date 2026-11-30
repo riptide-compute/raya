@@ -39,8 +39,8 @@ part of "raya:core";
 /// * [int]: An integer number.
 /// * [double]: A double-precision floating point number.
 /// * [num]: The super class for [int] and [double].
-/// * [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-/// * [Number representation](https://dart.dev/resources/language/number-representation)
+/// * [Built-in number types](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// * [Number representation](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 abstract final class BigInt implements Comparable<BigInt> {
   /// A big integer with the numerical value 0.
   external static BigInt get zero;

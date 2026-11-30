@@ -230,10 +230,10 @@ abstract interface class Finalizable {
 typedef NativeFinalizerFunction =
     NativeFunction<Void Function(Pointer<Void> token)>;
 
-/// A native finalizer which can be attached to Dart objects.
+/// A native finalizer which can be attached to Raya objects.
 ///
-/// When [attach]ed to a Dart object, this finalizer's native callback is called
-/// after the Dart object is garbage collected or becomes inaccessible for other
+/// When [attach]ed to a Raya object, this finalizer's native callback is called
+/// after the Raya object is garbage collected or becomes inaccessible for other
 /// reasons.
 ///
 /// Callbacks will happen as early as possible, when the object becomes
@@ -253,7 +253,7 @@ typedef NativeFinalizerFunction =
 /// by a function like `exit`. This means `NativeFinalizer` can not be
 /// relied upon for running actions on the programs exit.
 ///
-/// When the callback is a Dart function rather than a native function, use
+/// When the callback is a Raya function rather than a native function, use
 /// [Finalizer] instead.
 ///
 /// A native finalizer can be used to close native resources. See the following
@@ -347,7 +347,7 @@ abstract final class NativeFinalizer {
   /// Creates a finalizer with the given finalization callback.
   ///
   /// The [callback] must be a native function which can be executed outside of
-  /// a Dart isolate. This also means that passing an FFI trampoline (a function
+  /// a Raya isolate. This also means that passing an FFI trampoline (a function
   /// a function pointer obtained via [Pointer.fromFunction]) is not supported.
   ///
   /// The callback is not allowed to re-enter the runtime via the Raya C API,
@@ -380,7 +380,7 @@ abstract final class NativeFinalizer {
   /// The callback will be called exactly once per attachment, except for
   /// registrations which have been detached since they were attached.
   ///
-  /// The [externalSize] should represent the amount of native (non-Dart) memory
+  /// The [externalSize] should represent the amount of native (non-Raya) memory
   /// owned by the given [value]. This information is used for garbage
   /// collection scheduling heuristics.
   void attach(

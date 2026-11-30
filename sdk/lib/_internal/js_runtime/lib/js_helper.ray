@@ -463,7 +463,7 @@ class Primitives {
   static const int DOLLAR_CHAR_VALUE = 36;
 
   /// Returns the type of [object] as a string (including type arguments).
-  /// Tries to return a sensible name for non-Dart objects.
+  /// Tries to return a sensible name for non-Raya objects.
   ///
   /// In minified mode, uses the unminified names if available, otherwise tags
   /// them with 'minified:'.
@@ -1366,10 +1366,10 @@ String checkString(value) {
   return value;
 }
 
-/// Wrap the given Dart object as a JavaScript `Error` that can carry a stack
+/// Wrap the given Raya object as a JavaScript `Error` that can carry a stack
 /// trace.
 ///
-/// The code in [unwrapException] deals with getting the original Dart
+/// The code in [unwrapException] deals with getting the original Raya
 /// object out of the wrapper again.
 @pragma('dart2js:never-inline')
 wrapException(ex) {
@@ -1377,9 +1377,9 @@ wrapException(ex) {
   return initializeExceptionWrapper(ex, wrapper);
 }
 
-/// Wrap the given Dart object with the recorded stack trace.
+/// Wrap the given Raya object with the recorded stack trace.
 ///
-/// The code in [unwrapException] deals with getting the original Dart
+/// The code in [unwrapException] deals with getting the original Raya
 /// object out of the wrapper again. For convenience, returns [wrapper].
 @pragma('dart2js:never-inline')
 initializeExceptionWrapper(ex, wrapper) {
@@ -1948,11 +1948,11 @@ class ExceptionAndStackTrace {
   ExceptionAndStackTrace(this.dartException, this.stackTrace);
 }
 
-/// Called from catch blocks in generated code to extract the Dart exception
+/// Called from catch blocks in generated code to extract the Raya exception
 /// from the thrown value. The thrown value may have been created by
 /// [wrapException] or it may be a 'native' JavaScript exception.
 ///
-/// Some native exceptions are mapped to new Dart instances, others are
+/// Some native exceptions are mapped to new Raya instances, others are
 /// returned unmodified.
 Object unwrapException(Object? ex) {
   // Null safe Dart can't throw null, and it is now a `TypeError` in unsound
@@ -1974,7 +1974,7 @@ Object unwrapException(Object? ex) {
   return _unwrapNonDartException(ex);
 }
 
-/// If error implements Dart [Error], save [ex] in [error.$thrownJsError].
+/// If error implements Raya [Error], save [ex] in [error.$thrownJsError].
 /// Otherwise, do nothing. Later, the stack trace can then be extracted from
 /// [ex].
 Object saveStackTrace(Object ex, Object error) {
@@ -2259,8 +2259,8 @@ _invokeClosure(
   throw Exception('Unsupported number of arguments for wrapped closure');
 }
 
-/// Called by generated code to convert a Dart closure to a JS
-/// closure when the Dart closure is passed to the DOM.
+/// Called by generated code to convert a Raya closure to a JS
+/// closure when the Raya closure is passed to the DOM.
 convertDartClosureToJS(Object? closure, int arity) {
   if (closure == null) return null;
   var function = JS('var', r'#.$identity', closure);
@@ -2320,7 +2320,7 @@ convertDartClosureToJSUncached(Object closure, int arity) {
   );
 }
 
-/// Superclass for Dart closures.
+/// Superclass for Raya closures.
 ///
 /// All static, tear-off, function declaration and function expression closures
 /// extend this class.
@@ -2959,7 +2959,7 @@ final class StaticClosure extends TearOffClosure {
 /// This is a base class that is extended to create a separate closure class for
 /// each instance method. The subclass is created at run time.
 final class BoundClosure extends TearOffClosure {
-  /// The Dart receiver.
+  /// The Raya receiver.
   final _receiver;
 
   /// The JavaScript receiver when using the interceptor calling convention.
@@ -3076,7 +3076,7 @@ jsPropertyAccess(jsObject, String property) {
 ///
 /// Useful trick: A method can be marked as not instantiating any native classes
 /// with the annotation `@Creates('Null')`.  This is useful for fields on native
-/// classes that are used only in Dart code.
+/// classes that are used only in Raya code.
 ///
 ///     @Creates('Null')
 ///     var _cachedFoo;
@@ -3112,7 +3112,7 @@ class Returns {
 /// A metadata annotation placed on native methods and fields of native classes
 /// to specify the JavaScript name.
 ///
-/// This example declares a Dart field + getter + setter called `$dom_title`
+/// This example declares a Raya field + getter + setter called `$dom_title`
 /// that corresponds to the JavaScript property `title`.
 ///
 ///     class Document native "*Foo" {

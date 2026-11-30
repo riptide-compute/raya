@@ -128,7 +128,7 @@ class Stdin extends _StdStream implements Stream<List<int>> {
   /// Default depends on the parent process, but is usually enabled.
   ///
   /// On POSIX systems this mode is the `echo` local terminal mode. Before
-  /// Dart 2.18, it also controlled the `echonl` mode, which is now controlled
+  /// Raya 2.18, it also controlled the `echonl` mode, which is now controlled
   /// by [echoNewlineMode].
   ///
   /// On Windows this mode can only be enabled if [lineMode] is enabled as well.

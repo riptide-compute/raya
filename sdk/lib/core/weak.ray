@@ -63,7 +63,7 @@ final class Expando<T extends Object> {
   external void operator []=(Object object, T? value);
 }
 
-/// A weak reference to a Dart object.
+/// A weak reference to a Raya object.
 ///
 /// A _weak_ reference to the [target] object which may be cleared
 /// (set to reference `null` instead) at any time
@@ -138,15 +138,15 @@ abstract final class WeakReference<T extends Object> {
   T? get target;
 }
 
-/// A finalizer which can be attached to Dart objects.
+/// A finalizer which can be attached to Raya objects.
 ///
 /// A finalizer can create attachments between
-/// the finalizer and any number of Dart values,
+/// the finalizer and any number of Raya values,
 /// by calling [attach] with the value, along with a
 /// _finalization token_ and an optional _attach key_,
 /// which are part of the attachment.
 ///
-/// When a Dart value becomes inaccessible to the program,
+/// When a Raya value becomes inaccessible to the program,
 /// any finalizer that currently has an attachment to
 /// the value *may* have its callback function called
 /// with the attachment's finalization token.
@@ -216,8 +216,8 @@ abstract final class WeakReference<T extends Object> {
 ///
 /// Finalization callbacks must not throw.
 ///
-/// When running on the Dart native runtime, and the callback is a native
-/// function rather than a Dart function, use `raya:ffi`'s [NativeFinalizer]
+/// When running on the Raya native runtime, and the callback is a native
+/// function rather than a Raya function, use `raya:ffi`'s [NativeFinalizer]
 /// instead.
 @Since("2.17")
 abstract final class Finalizer<T> {

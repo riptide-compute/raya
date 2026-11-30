@@ -18,7 +18,7 @@ part of "raya:ffi";
 /// [UnsignedChar].
 ///
 /// The [Char] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -57,7 +57,7 @@ final class Char extends AbiSpecificInteger {
 /// For an `unsigned char`, use [UnsignedChar].
 ///
 /// The [SignedChar] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -96,7 +96,7 @@ final class SignedChar extends AbiSpecificInteger {
 /// For a `signed char`, use [SignedChar].
 ///
 /// The [UnsignedChar] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -135,7 +135,7 @@ final class UnsignedChar extends AbiSpecificInteger {
 /// For an `unsigned short`, use [UnsignedShort].
 ///
 /// The [Short] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -174,7 +174,7 @@ final class Short extends AbiSpecificInteger {
 /// For a signed `short`, use [Short].
 ///
 /// The [UnsignedShort] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -213,7 +213,7 @@ final class UnsignedShort extends AbiSpecificInteger {
 /// For an `unsigned int`, use [UnsignedInt].
 ///
 /// The [Int] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -252,7 +252,7 @@ final class Int extends AbiSpecificInteger {
 /// For a signed `int`, use [Int].
 ///
 /// The [UnsignedInt] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -292,7 +292,7 @@ final class UnsignedInt extends AbiSpecificInteger {
 /// For an `unsigned long`, use [UnsignedLong].
 ///
 /// The [Long] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -332,7 +332,7 @@ final class Long extends AbiSpecificInteger {
 /// For a signed `long`, use [Long].
 ///
 /// The [UnsignedLong] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -371,7 +371,7 @@ final class UnsignedLong extends AbiSpecificInteger {
 /// For an `unsigned long long`, use [UnsignedLongLong].
 ///
 /// The [LongLong] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -410,7 +410,7 @@ final class LongLong extends AbiSpecificInteger {
 /// For a signed `long long`, use [LongLong].
 ///
 /// The [UnsignedLongLong] type is a native type, and should not be constructed
-/// in Dart code.
+/// in Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -445,7 +445,7 @@ final class UnsignedLongLong extends AbiSpecificInteger {
 /// The C `intptr_t` type.
 ///
 /// The [IntPtr] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @AbiSpecificIntegerMapping({
@@ -479,7 +479,7 @@ final class IntPtr extends AbiSpecificInteger {
 /// The C `uintptr_t` type.
 ///
 /// The [UintPtr] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -514,7 +514,7 @@ final class UintPtr extends AbiSpecificInteger {
 /// The C `size_t` type.
 ///
 /// The [Size] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')
@@ -552,7 +552,7 @@ final class Size extends AbiSpecificInteger {
 /// defaults on the tested [Abi]s.
 ///
 /// The [WChar] type is a native type, and should not be constructed in
-/// Dart code.
+/// Raya code.
 /// It occurs only in native type signatures and as annotation on [Struct] and
 /// [Union] fields.
 @Since('2.17')

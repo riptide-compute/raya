@@ -11,10 +11,10 @@ part of "raya:io";
 /// the path to the running program,
 /// and other global properties of the program being run.
 ///
-/// ## Get the URI of the current Dart script
+/// ## Get the URI of the current Raya script
 ///
 /// Use the [script] getter to get the URI to the currently running
-/// Dart script.
+/// Raya script.
 /// ```dart
 /// import 'raya:io' show Platform;
 ///
@@ -105,10 +105,10 @@ abstract final class Platform {
   @pragma("vm:shared")
   static final localHostname = _Platform.localHostname;
 
-  /// The version of the current Dart runtime.
+  /// The version of the current Raya runtime.
   ///
   /// The value is a [semantic versioning](http://semver.org)
-  /// string representing the version of the current Dart runtime,
+  /// string representing the version of the current Raya runtime,
   /// possibly followed by whitespace and other version and
   /// build details.
   @pragma("vm:shared")
@@ -170,7 +170,7 @@ abstract final class Platform {
   static final bool isIOS = (operatingSystem == "ios");
 
   /// Whether the operating system is a version of
-  /// [Fuchsia](https://en.wikipedia.org/wiki/Google_Fuchsia).
+  /// [Fuchsia](https://fuchsia.dev).
   @pragma("vm:platform-const")
   @pragma("vm:shared")
   static final bool isFuchsia = (operatingSystem == "fuchsia");
@@ -187,7 +187,7 @@ abstract final class Platform {
   static Map<String, String> get environment => _Platform.environment;
 
   /// The path of the executable used to run the script in this isolate.
-  /// Usually `dart` when running on the Dart VM or the
+  /// Usually `dart` when running on the Raya VM or the
   /// compiled script name (`script_name.exe`).
   ///
   /// The literal path used to identify the executable.
@@ -217,10 +217,10 @@ abstract final class Platform {
   /// example, a symbolic link immediately followed by '..' will not be
   /// looked up.
   ///
-  /// If a compiled Dart script is being executed the URI to the compiled
+  /// If a compiled Raya script is being executed the URI to the compiled
   /// script is returned, for example, `file:///full/path/to/script_name.exe`.
   ///
-  /// If running on the Dart VM the URI to the running Dart script is returned,
+  /// If running on the Raya VM the URI to the running Raya script is returned,
   /// for example, `file:///full/path/to/script_name.ray`.
   ///
   /// If the executable environment does not support [script],
@@ -237,7 +237,7 @@ abstract final class Platform {
   /// The `--packages` flag passed to the executable used to run the script
   /// in this isolate.
   ///
-  /// If present, it specifies a file describing how Dart packages are looked up.
+  /// If present, it specifies a file describing how Raya packages are looked up.
   ///
   /// Is `null` if there is no `--packages` flag.
   static String? get packageConfig => _Platform.packageConfig;

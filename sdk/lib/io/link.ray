@@ -63,7 +63,7 @@ abstract interface class Link implements FileSystemEntity {
   /// of a different type, but then the link will not be resolvable by
   /// [resolveSymbolicLinks].
   ///
-  /// In order to create a symbolic link on Windows, Dart must be run in
+  /// In order to create a symbolic link on Windows, Raya must be run in
   /// Administrator mode or the system must have Developer Mode enabled,
   /// otherwise a [FileSystemException] will be raised with
   /// `ERROR_PRIVILEGE_NOT_HELD` set as the errno when this call is made.
@@ -101,7 +101,7 @@ abstract interface class Link implements FileSystemEntity {
   /// of a different type, but then the link will not be resolvable by
   /// [resolveSymbolicLinks].
   ///
-  /// In order to create a symbolic link on Windows, Dart must be run in
+  /// In order to create a symbolic link on Windows, Raya must be run in
   /// Administrator mode or the system must have Developer Mode enabled,
   /// otherwise a [FileSystemException] will be raised with
   /// `ERROR_PRIVILEGE_NOT_HELD` set as the errno when this call is made.

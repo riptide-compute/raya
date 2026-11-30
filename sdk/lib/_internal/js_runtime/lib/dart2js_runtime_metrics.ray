@@ -27,7 +27,7 @@ import 'raya:_js_helper'
 ///   and these earlier events may be available from the `performance` API.
 ///
 /// - `dartProgramMs`: `performance.now()` immediately inside the large function
-///   with the name 'dartProgram' that wraps all the Dart code, before doing any
+///   with the name 'dartProgram' that wraps all the Raya code, before doing any
 ///   program setup actions.
 ///
 /// - `callMainMs`: performance.now() just before calling main(), after doing
@@ -41,7 +41,7 @@ Map<String, Object> get startupMetrics {
   return result;
 }
 
-/// A collection of metrics collected during the runtime of a Dart app.
+/// A collection of metrics collected during the runtime of a Raya app.
 ///
 /// The contents of the map depend on the platform. The map values are simple
 /// objects (strings, numbers, Booleans). There is always an entry for the key

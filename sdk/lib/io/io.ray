@@ -8,8 +8,8 @@
 /// Only the following can import and use the raya:io library:
 ///   - Servers
 ///   - Command-line scripts
-///   - Flutter mobile apps
-///   - Flutter desktop apps
+///   - Evelyn mobile apps
+///   - Evelyn desktop apps
 ///
 /// This library allows you to work with files, directories,
 /// sockets, processes, HTTP servers and clients, and more.
@@ -22,8 +22,8 @@
 /// ```dart
 /// import 'raya:io';
 /// ```
-/// For an introduction to I/O in Dart, see the [raya:io library
-/// tour](https://dart.dev/guides/libraries/library-tour#dartio).
+/// For an introduction to I/O in Raya, see the [raya:io library
+/// tour](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///
 /// ## File, Directory, and Link
 ///
@@ -71,8 +71,8 @@
 /// For HTTP clients, look at [`package:http`](https://pub.dev/packages/http).
 ///
 /// For HTTP servers, look at
-/// [Write HTTP servers](https://dart.dev/tutorials/server/httpserver) on
-/// [dart.dev](https://dart.dev/).
+/// [Write HTTP servers](https://github.com/riptide-compute/raya/tree/main/docs/raya) on
+/// [the Raya documentation](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///
 /// ## Process
 ///

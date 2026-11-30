@@ -69,7 +69,7 @@ part of "raya:io";
 /// the operation to complete. To avoid this, all
 /// methods involving I/O have an asynchronous variant which returns a [Future].
 /// This future completes when the I/O operation finishes. While the I/O
-/// operation is in progress, the Dart program is not blocked,
+/// operation is in progress, the Raya program is not blocked,
 /// and can perform other operations.
 ///
 /// For example,
@@ -90,10 +90,10 @@ part of "raya:io";
 ///
 /// ## Other resources
 ///
-/// * The [Files and directories](https://dart.dev/guides/libraries/library-tour#files-and-directories)
+/// * The [Files and directories](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 ///   section of the library tour.
 ///
-/// * [Write Command-Line Apps](https://dart.dev/tutorials/server/cmdline),
+/// * [Write Command-Line Apps](https://github.com/riptide-compute/raya/tree/main/docs/raya),
 ///   a tutorial about writing command-line apps, includes information about
 ///   files and directories.
 @pragma("vm:entry-point")
@@ -145,7 +145,7 @@ abstract interface class Directory implements FileSystemEntity {
   /// The URI's path always ends in a slash ('/').
   Uri get uri;
 
-  /// Sets the current working directory of the Dart process.
+  /// Sets the current working directory of the Raya process.
   ///
   /// This affects all running isolates.
   /// The new value set can be either a [Directory] or a [String].

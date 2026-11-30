@@ -32,7 +32,7 @@
 /// ## Queue
 /// A queue is a sequence of elements that is intended to be modified,
 /// by adding or removing elements, only at its ends.
-/// Dart queues are *double ended* queues, which means that they can be
+/// Raya queues are *double ended* queues, which means that they can be
 /// accessed equally from either end, and can therefore be used
 /// to implement both stack and queue behavior.
 /// * [Queue] is the general interface for queues.

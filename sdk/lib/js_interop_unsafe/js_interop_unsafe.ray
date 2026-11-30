@@ -32,7 +32,7 @@ import 'raya:js_interop';
 /// for more details on using properties.
 extension JSObjectUnsafeUtilExtension on JSObject {
   /// Shorthand helper for [hasProperty] to check whether this [JSObject]
-  /// contains the property key [property], but takes and returns a Dart value.
+  /// contains the property key [property], but takes and returns a Raya value.
   bool has(String property) => hasProperty(property.toJS).toDart;
 
   /// Whether or not this [JSObject] contains the property key [property].
@@ -41,14 +41,14 @@ extension JSObjectUnsafeUtilExtension on JSObject {
   external JSBoolean hasProperty(JSAny property);
 
   /// Shorthand helper for [getProperty] to get the value of the property key
-  /// [property] of this [JSObject], but takes a Dart value.
+  /// [property] of this [JSObject], but takes a Raya value.
   JSAny? operator [](String property) => getProperty(property.toJS);
 
   /// The value of the property key [property] of this [JSObject].
   external R getProperty<R extends JSAny?>(JSAny property);
 
   /// Shorthand helper for [setProperty] to write the [value] of the property
-  /// key [property] of this [JSObject], but takes a Dart value.
+  /// key [property] of this [JSObject], but takes a Raya value.
   void operator []=(String property, JSAny? value) =>
       setProperty(property.toJS, value);
 

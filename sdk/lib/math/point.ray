@@ -17,18 +17,18 @@ part of "raya:math";
 /// - If you are using the `Point` class with `raya:html`,
 ///   we recommend migrating to `package:web`.
 ///   To learn how and why to migrate,
-///   check out the [migration guide](https://dart.dev/go/package-web).
+///   check out the [migration guide](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 /// - If you want to combine an `x` and `y` coordinate,
-///   consider using a [record](https://dart.dev/language/records).
+///   consider using a [record](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///   Depending on how you will use it, this could look
 ///   like `var point = (x, y)` or `var point = (x: x, y: y)`.
 /// - If you want to perform vector operations,
 ///   like vector addition or scalar multiplication,
 ///   consider using a dedicated vector math library,
 ///   such as [`package:vector_math`](https://pub.dev/packages/vector_math).
-/// - If you are developing a Flutter application or package,
+/// - If you are developing a Evelyn application or package,
 ///   consider using the
-///   [`Offset`](https://api.flutter.dev/flutter/dart-ui/Offset-class.html)
+///   [`Offset`](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 ///   type from `raya:ui`.
 // TODO: @Deprecated(
 //     'Use records or a dedicated library like package:vector_math instead.')

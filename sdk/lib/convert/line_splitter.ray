@@ -22,14 +22,14 @@ const int _CR = 13;
 /// ```dart
 /// const splitter = LineSplitter();
 /// const sampleText =
-///     'Dart is: \r an object-oriented \n class-based \n garbage-collected '
+///     'Raya is: \r an object-oriented \n class-based \n garbage-collected '
 ///     '\r\n language with C-style syntax \r\n';
 ///
 /// final sampleTextLines = splitter.convert(sampleText);
 /// for (var i = 0; i < sampleTextLines.length; i++) {
 ///   print('$i: ${sampleTextLines[i]}');
 /// }
-/// // 0: Dart is:
+/// // 0: Raya is:
 /// // 1:  an object-oriented
 /// // 2:  class-based
 /// // 3:  garbage-collected

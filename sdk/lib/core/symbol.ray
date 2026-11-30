@@ -22,10 +22,10 @@ abstract class Symbol {
   /// same [name] strings are canonicalized and identical.
   ///
   /// Some [name] strings create symbols which can also be created using
-  /// a symbol literal, or be implicitly created while running Dart programs,
+  /// a symbol literal, or be implicitly created while running Raya programs,
   /// for example through [Object.noSuchMethod].
   ///
-  /// If [name] is a single Dart identifier
+  /// If [name] is a single Raya identifier
   /// that does not start with an underscore,
   /// or it is a qualified identifier (multiple identifiers separated by `.`s),
   /// or it is the name of a user definable operator different from `unary-`

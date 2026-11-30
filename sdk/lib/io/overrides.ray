@@ -366,7 +366,7 @@ abstract base class IOOverrides {
 
   // Process exit
 
-  /// Exit the Dart VM process immediately with the given exit code.
+  /// Exit the Raya VM process immediately with the given exit code.
   ///
   /// When this override is installed, this function overrides the behavior of
   /// `exit(...)`.

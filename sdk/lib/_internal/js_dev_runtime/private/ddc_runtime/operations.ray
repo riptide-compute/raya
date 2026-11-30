@@ -666,7 +666,7 @@ _checkAndCall(f, ftype, obj, typeArgs, args, named, displayName) {
   return callNSM(errorMessage);
 }
 
-/// Given a Dart function [f] that was wrapped in a `Function.toJS` call, and
+/// Given a Raya function [f] that was wrapped in a `Function.toJS` call, and
 /// the corresponding [args] used to call it, validates that the arity and types
 /// of [args] are correct.
 ///
@@ -1199,7 +1199,7 @@ String str(obj) {
   );
 }
 
-/// An version of [str] that is optimized for values that we know have the Dart
+/// An version of [str] that is optimized for values that we know have the Raya
 /// Core Object members on their prototype chain somewhere so it is safe to
 /// immediately call `.toString()` directly.
 ///
@@ -1272,7 +1272,7 @@ Type runtimeType(obj) {
 
 final identityHashCode_ = JS<Object>('!', 'Symbol("_identityHashCode")');
 
-/// Adapts a Dart `get iterator` into a JS `[Symbol.iterator]`.
+/// Adapts a Raya `get iterator` into a JS `[Symbol.iterator]`.
 // TODO(jmesserly): instead of an adaptor, we could compile Dart iterators
 // natively implementing the JS iterator protocol. This would allow us to
 // optimize them a bit.

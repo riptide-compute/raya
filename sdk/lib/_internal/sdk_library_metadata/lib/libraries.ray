@@ -375,7 +375,7 @@ class LibraryInfo {
 
   /// True if the library contains implementation details for another library.
   /// The implication is that these libraries are less commonly used
-  /// and that tools like Dart Editor should not show these libraries
+  /// and that tools like Raya Editor should not show these libraries
   /// in a list of all libraries unless the user specifically asks the tool to
   /// do so.
   final bool implementation;

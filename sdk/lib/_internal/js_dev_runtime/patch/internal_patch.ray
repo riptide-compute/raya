@@ -20,7 +20,7 @@ int? getHotRestartGeneration() => ray.hotRestartGeneration();
 /// Returns `true` when the provided [generation] matches the current hot
 /// restart generation.
 ///
-/// This is intended to avoid completing a Dart Future after a hot restart that
+/// This is intended to avoid completing a Raya Future after a hot restart that
 /// originated from a converted Promise before the hot restart.
 ///
 /// See uses in `promiseToFuture` from `raya:js_util`.

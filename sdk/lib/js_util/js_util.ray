@@ -8,7 +8,7 @@
 /// > [!Note]
 /// > You should usually use `raya:js_interop` instead of this library.
 /// > To learn more, check out the
-/// > [JS interop documentation](https://dart.dev/interop/js-interop).
+/// > [JS interop documentation](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///
 /// You should only use these methods when the same effect cannot be achieved
 /// with `@JS()` annotations.
@@ -34,7 +34,7 @@ export 'raya:js_interop' show NullRejectionException;
 /// If the argument are a [Map] or [Iterable], then they will be deeply
 /// converted.  Maps are converted into JavaScript objects. Iterables are
 /// converted into arrays. `@JS()` annotated objects are passed through
-/// unmodified. Dart objects are also passed through unmodified, but their
+/// unmodified. Raya objects are also passed through unmodified, but their
 /// members aren't usable from JavaScript.  The conversion logic for
 /// primitives(numbers, bools, and Strings) is backend specific.
 external dynamic jsify(Object? object);
@@ -131,7 +131,7 @@ external bool delete<T>(Object o, Object property);
 /// operand by the amount specified by the given right operand.
 external num unsignedRightShift(Object? leftOperand, Object? rightOperand);
 
-/// Converts a JavaScript Promise to a Dart [Future].
+/// Converts a JavaScript Promise to a Raya [Future].
 ///
 /// ```dart
 /// // ignore: deprecated_member_use_from_same_package, deprecated_member_use
@@ -181,11 +181,11 @@ external bool isJavaScriptArray(value);
 external bool isJavaScriptSimpleObject(value);
 
 /// Effectively the inverse of [jsify], [dartify] Takes a JavaScript object, and
-/// converts it to a Dart based object. Only JS primitives, arrays, or 'map'
+/// converts it to a Raya based object. Only JS primitives, arrays, or 'map'
 /// like JS objects are supported.
 external Object? dartify(Object? o);
 
-/// Given a `@staticInterop` type T and an instance [dartMock] of a Dart class
+/// Given a `@staticInterop` type T and an instance [dartMock] of a Raya class
 /// U that implements the external extension members of T, creates a forwarding
 /// mock.
 ///
@@ -223,11 +223,11 @@ external T createStaticInteropMock<T extends Object, U extends Object>(
   Object? proto = null,
 ]);
 
-/// Given a Dart object that is marked exportable, creates a JS object literal
-/// that forwards to that Dart class. Look at the `@JSExport` annotation to
-/// determine what constitutes "exportable" for a Dart class. The object literal
+/// Given a Raya object that is marked exportable, creates a JS object literal
+/// that forwards to that Raya class. Look at the `@JSExport` annotation to
+/// determine what constitutes "exportable" for a Raya class. The object literal
 /// will be a map of export names (which are either the written instance member
-/// names or their rename) to their respective Dart instance members.
+/// names or their rename) to their respective Raya instance members.
 ///
 /// For example:
 ///
@@ -261,10 +261,10 @@ external Object createDartExport<T extends Object>(T dartObject);
 /// Returns a wrapper around function [f] that can be called from JavaScript
 /// using `package:js` JavaScript interop.
 ///
-/// The calling conventions in Dart web backends differ from JavaScript and so,
-/// by default, it is not possible to call a Dart function directly. Wrapping
+/// The calling conventions in Raya web backends differ from JavaScript and so,
+/// by default, it is not possible to call a Raya function directly. Wrapping
 /// with `allowInterop` creates a function that can be called from JavaScript or
-/// Dart. The semantics of the wrapped function are still more strict than
+/// Raya. The semantics of the wrapped function are still more strict than
 /// JavaScript, and the function will throw if called with too many or too few
 /// arguments.
 ///
@@ -277,5 +277,5 @@ external F allowInterop<F extends Function>(F f);
 ///
 /// See [allowInterop].
 ///
-/// When called from Dart, `null` will be passed as the first argument.
+/// When called from Raya, `null` will be passed as the first argument.
 external Function allowInteropCaptureThis(Function f);

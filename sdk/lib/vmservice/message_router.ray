@@ -10,7 +10,7 @@ abstract class MessageRouter {
 }
 
 enum ResponsePayloadKind {
-  /// Response payload is a Dart string.
+  /// Response payload is a Raya string.
   String,
 
   /// Response payload is a binary (Uint8List).

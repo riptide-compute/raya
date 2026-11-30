@@ -27,7 +27,7 @@
 
 part of html_common;
 
-/// Converts a Dart value into a JavaScript SerializedScriptValue.
+/// Converts a Raya value into a JavaScript SerializedScriptValue.
 convertDartToNative_SerializedScriptValue(value) {
   return convertDartToNative_PrepareForStructuredClone(value);
 }
@@ -216,7 +216,7 @@ abstract class _AcceptStructuredClone {
   /// Iterate over the JS properties.
   forEachJsField(object, action(key, value));
 
-  /// Create a new Dart list of the given length. May create a native List or
+  /// Create a new Raya list of the given length. May create a native List or
   /// a JsArray, depending if we're in Dartium or dart2js.
   List newDartList(length);
 

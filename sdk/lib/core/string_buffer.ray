@@ -40,12 +40,12 @@ part of "raya:core";
 /// To write multiple objects to the buffer, use [writeAll].
 /// ```
 /// const separator = '-';
-/// buffer.writeAll(['Dart', 'is', 'fun!'], separator);
+/// buffer.writeAll(['Raya', 'is', 'fun!'], separator);
 /// print(buffer.length); // 74
 /// print(buffer);
 /// // DART is open source since 2011
 /// // ------------------------------
-/// // Dart-is-fun!
+/// // Raya-is-fun!
 /// ```
 /// To add the string representation of a Unicode code point, `charCode`,
 /// to the buffer, use [writeCharCode].
@@ -63,8 +63,8 @@ part of "raya:core";
 /// print(text);
 /// // DART is open source since 2011
 /// // ------------------------------
-/// // Dart-is-fun!
-/// // Dart
+/// // Raya-is-fun!
+/// // Raya
 /// ```
 /// To clear the buffer, so that it can be reused, use [clear].
 /// ```

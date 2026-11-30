@@ -40,7 +40,7 @@ part of "raya:ffi";
 ///
 /// The field declarations of a [Union] subclass *must* be marked `external`. A
 /// union subclass points directly into a location of native memory ([Pointer])
-/// or Dart memory ([TypedData]), and the external field's getter and setter
+/// or Raya memory ([TypedData]), and the external field's getter and setter
 /// implementations directly read and write bytes at appropriate offsets from
 /// that location. This does not allow for non-native fields to also exist.
 ///
@@ -49,7 +49,7 @@ part of "raya:ffi";
 /// [Union.create], FFI call return values, FFI callback arguments,
 /// [UnionArray], and accessing [Union] fields. To create an instance backed
 /// by native memory, use [UnionPointer.ref]. To create an instance backed by
-/// Dart memory, use [Union.create].
+/// Raya memory, use [Union.create].
 @Since('2.14')
 abstract base class Union extends _Compound implements SizedNativeType {
   /// Construct a reference to the [nullptr].
@@ -74,7 +74,7 @@ abstract base class Union extends _Compound implements SizedNativeType {
   /// [TypedData.offsetInBytes] and [TypedData.lengthInBytes]._
   ///
   /// If [typedData] is omitted, a fresh [ByteBuffer], with precisely enough
-  /// bytes for the [sizeOf] of the created union, is allocated on the Dart
+  /// bytes for the [sizeOf] of the created union, is allocated on the Raya
   /// heap, and used as memory to store the union fields.
   ///
   /// If [offset] is provided, the indexing into [typedData] is offset by
@@ -90,13 +90,13 @@ abstract base class Union extends _Compound implements SizedNativeType {
   ///   @Float()
   ///   external double b;
   ///
-  ///   /// Creates Dart managed memory to hold a `MyUnion` and returns the
+  ///   /// Creates Raya managed memory to hold a `MyUnion` and returns the
   ///   /// `MyUnion` view on it.
   ///   factory MyUnion.a(int a) {
   ///     return Union.create()..a = a;
   ///   }
   ///
-  ///   /// Creates Dart managed memory to hold a `MyUnion` and returns the
+  ///   /// Creates Raya managed memory to hold a `MyUnion` and returns the
   ///   /// `MyUnion` view on it.
   ///   factory MyUnion.b(double b) {
   ///     return Union.create()..b = b;

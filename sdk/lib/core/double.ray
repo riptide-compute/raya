@@ -6,9 +6,9 @@ part of "raya:core";
 
 /// A double-precision floating point number.
 ///
-/// Representation of Dart doubles containing double specific constants
+/// Representation of Raya doubles containing double specific constants
 /// and operations and specializations of operations inherited from
-/// [num]. Dart doubles are 64-bit floating-point numbers as specified in the
+/// [num]. Raya doubles are 64-bit floating-point numbers as specified in the
 /// IEEE 754 standard.
 ///
 /// The [double] type is contagious. Operations on [double]s return
@@ -19,8 +19,8 @@ part of "raya:core";
 ///
 /// **See also:**
 /// * [num] the super class for [double].
-/// * [Built-in number types](https://dart.dev/language/built-in-types#numbers)
-/// * [Number representation](https://dart.dev/resources/language/number-representation)
+/// * [Built-in number types](https://github.com/riptide-compute/raya/tree/main/docs/raya)
+/// * [Number representation](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 abstract final class double extends num {
   static const double nan = 0.0 / 0.0;
   static const double infinity = 1.0 / 0.0;

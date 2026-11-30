@@ -71,7 +71,7 @@ abstract class JSMutableIndexable<E> extends JSIndexable<E> {
 
 /// The interface implemented by JavaScript objects.
 ///
-/// These are methods in addition to the regular Dart Object methods like
+/// These are methods in addition to the regular Raya Object methods like
 /// [Object.hashCode]. This is the type that should be exported by a JavaScript
 /// interop library.
 abstract class JSObject {}
@@ -298,7 +298,7 @@ setDispatchProperty(object, value) {}
 // all web tests.
 findInterceptorForType(Type? type) {}
 
-/// Interceptor class for JavaScript function objects and Dart functions that
+/// Interceptor class for JavaScript function objects and Raya functions that
 /// have been converted to JavaScript functions.
 ///
 /// A reference to this class is only used by `getInterceptor()` to return to
@@ -311,7 +311,7 @@ class JavaScriptFunction extends LegacyJavaScriptObject implements Function {}
 final _functionToJSPropertyName = r'_$dart_dartClosure';
 final functionToJSProperty = JS('!', "Symbol($_functionToJSPropertyName)");
 
-/// Returns whether [f] is a wrapped Dart function of type [T] through
+/// Returns whether [f] is a wrapped Raya function of type [T] through
 /// `raya:js_interop`'s conversion methods.
 bool isJSExportedDartFunction<T extends Function>(JavaScriptFunction f) {
   final function = JS('', '#.#', f, functionToJSProperty);

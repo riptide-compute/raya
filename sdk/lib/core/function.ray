@@ -91,7 +91,7 @@ part of "raya:core";
 /// the `Function` type has a special `call` member
 /// which acts as if it is a method with a function type of `Function`
 /// (which is not a method signature which can be expressed in normal
-/// Dart code).
+/// Raya code).
 /// ```dart
 /// Function fun = (int x) => "$x";
 ///

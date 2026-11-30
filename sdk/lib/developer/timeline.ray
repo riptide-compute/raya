@@ -71,7 +71,7 @@ final class Flow {
   /// A "begin" Flow event.
   ///
   /// When passed to a [Timeline] method, generates a "begin" Flow event.
-  /// If [id] is not provided, an id that conflicts with no other Dart-generated
+  /// If [id] is not provided, an id that conflicts with no other Raya-generated
   /// flow id's will be generated.
   static Flow begin({int? id}) {
     return new Flow._(_flowBegin, id ?? _getNextTaskId());
@@ -190,7 +190,7 @@ abstract final class Timeline {
   /// The current time stamp from the clock used by the timeline. Units are
   /// microseconds.
   ///
-  /// When run on the Dart VM, uses the same monotonic clock as the embedding
+  /// When run on the Raya VM, uses the same monotonic clock as the embedding
   /// API's `Raya_TimelineGetMicros`.
   static int get now => _getTraceClock();
   static final List<_SyncBlock?> _stack = [];
@@ -403,7 +403,7 @@ String _argumentsAsJson(Map? arguments) {
   return json.encode(arguments);
 }
 
-/// Returns true if the Dart Timeline stream is enabled.
+/// Returns true if the Raya Timeline stream is enabled.
 @pragma("vm:recognized", "other")
 @pragma("vm:prefer-inline")
 @pragma("vm:idempotent")

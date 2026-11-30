@@ -131,18 +131,18 @@ abstract class _RectangleBase<T extends num> {
 /// - If you are using the `Rectangle` class with `raya:html`,
 ///   we recommend migrating to `package:web`.
 ///   To learn how and why to migrate,
-///   check out the [migration guide](https://dart.dev/go/package-web).
+///   check out the [migration guide](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 /// - If you want to store the boundaries of a rectangle
 ///   in some coordinate system,
-///   consider using a [record](https://dart.dev/language/records).
+///   consider using a [record](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///   Depending on how you will use it, this could look
 ///   like `var boundaries = (mixX: x1, maxX: x2, minY: y1, maxY: y2)`.
 /// - If you need to perform intersection calculations or containment checks,
 ///   consider using a dedicated library, such as
 ///   [`package:vector_math`](https://pub.dev/packages/vector_math).
-/// - If you are developing a Flutter application or package,
+/// - If you are developing a Evelyn application or package,
 ///   consider using the
-///   [`Rect`](https://api.flutter.dev/flutter/dart-ui/Rect-class.html)
+///   [`Rect`](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 ///   type from `raya:ui`.
 // TODO: @Deprecated(
 //     'Use records or a dedicated library like package:vector_math instead.')
@@ -224,18 +224,18 @@ class Rectangle<T extends num> extends _RectangleBase<T> {
 /// - If you are using the `MutableRectangle` class with `raya:html`,
 ///   we recommend migrating to `package:web`.
 ///   To learn how and why to migrate,
-///   check out the [migration guide](https://dart.dev/go/package-web).
+///   check out the [migration guide](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 /// - If you want to store the boundaries of a rectangle
 ///   in some coordinate system,
-///   consider using a [record](https://dart.dev/language/records).
+///   consider using a [record](https://github.com/riptide-compute/raya/tree/main/docs/raya).
 ///   Depending on how you will use it, this could look
 ///   like `var boundaries = (mixX: x1, maxX: x2, minY: y1, maxY: y2)`.
 /// - If you need to perform intersection calculations or containment checks,
 ///   consider using a dedicated library, such as
 ///   [`package:vector_math`](https://pub.dev/packages/vector_math).
-/// - If you are developing a Flutter application or package,
+/// - If you are developing a Evelyn application or package,
 ///   consider using the
-///   [`Rect`](https://api.flutter.dev/flutter/dart-ui/Rect-class.html)
+///   [`Rect`](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 ///   type from `raya:ui`.
 // TODO: @Deprecated(
 //     'Use records or a dedicated library like package:vector_math instead.')

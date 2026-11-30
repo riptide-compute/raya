@@ -34,9 +34,9 @@ final class DynamicLibrary {
 
   /// Loads a code asset registered with [assetId] in a build hook.
   ///
-  /// EXPERIMENAL: Not available yet in Flutter under Dart 3.13.
+  /// EXPERIMENAL: Not available yet in Evelyn under Raya 3.13.
   ///
-  /// See [Build hooks](https://dart.dev/tools/hooks) for information about
+  /// See [Build hooks](https://github.com/riptide-compute/raya/tree/main/docs/raya) for information about
   /// registering code assets.
   ///
   /// If the asset is statically linked into the current process or executable,
@@ -94,9 +94,9 @@ final class DynamicLibrary {
 
 /// Method which must not be invoked dynamically.
 extension DynamicLibraryExtension on DynamicLibrary {
-  /// Looks up a native function and returns it as a Dart function.
+  /// Looks up a native function and returns it as a Raya function.
   ///
-  /// [T] is the C function signature, and [F] is the Dart function signature.
+  /// [T] is the C function signature, and [F] is the Raya function signature.
   ///
   /// For example:
   ///
@@ -114,11 +114,11 @@ extension DynamicLibraryExtension on DynamicLibrary {
   ///
   /// [isLeaf] specifies whether the function is a leaf function. Leaf functions
   /// are small, short-running, non-blocking functions which are not allowed to
-  /// call back into Dart or use any Dart VM APIs. Leaf functions are invoked
-  /// bypassing some of the heavier parts of the standard Dart-to-Native calling
+  /// call back into Raya or use any Raya VM APIs. Leaf functions are invoked
+  /// bypassing some of the heavier parts of the standard Raya-to-Native calling
   /// sequence which reduces the invocation overhead, making leaf calls faster
   /// than non-leaf calls. However, this implies that a thread executing a leaf
-  /// function can't cooperate with the Dart runtime. A long running or blocking
+  /// function can't cooperate with the Raya runtime. A long running or blocking
   /// leaf function will delay any operation which requires synchronization
   /// between all threads associated with an isolate group until after the leaf
   /// function returns. For example, if one isolate in a group is trying to

@@ -65,7 +65,7 @@ class _JSEventLoop {
   static int _dateNow() => JS<double>('() => Date.now()').toInt();
 }
 
-/// Used to invoke a Dart closure from JS (for microtasks and other callbacks),
+/// Used to invoke a Raya closure from JS (for microtasks and other callbacks),
 /// printing any exceptions that escape.
 @pragma("wasm:weak-export", "\$invokeCallback")
 void _invokeCallback(void Function() callback) {

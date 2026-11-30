@@ -12,7 +12,7 @@
 // 'myField='.  This allows us to assign unique names to getters and
 // setters for the purposes of member lookup.
 
-/// Basic reflection in Dart,
+/// Basic reflection in Raya,
 /// with support for introspection and dynamic invocation.
 ///
 /// *Introspection* is that subset of reflection by which a running
@@ -26,15 +26,15 @@
 ///
 /// ## How to interpret this library's documentation
 ///
-/// As a rule, the names of Dart declarations are represented using
+/// As a rule, the names of Raya declarations are represented using
 /// instances of class [Symbol]. Whenever the doc speaks of an object *s*
 /// of class [Symbol] denoting a name, it means the string that
 /// was used to construct *s*.
 ///
 /// The documentation frequently abuses notation with
-/// Dart pseudo-code such as [:o.x(a):], where
+/// Raya pseudo-code such as [:o.x(a):], where
 /// o and a are defined to be objects; what is actually meant in these
-/// cases is [:o'.x(a'):] where *o'* and *a'* are Dart variables
+/// cases is [:o'.x(a'):] where *o'* and *a'* are Raya variables
 /// bound to *o* and *a* respectively. Furthermore, *o'* and *a'*
 /// are assumed to be fresh variables (meaning that they are
 /// distinct from any other variables in the program).
@@ -48,7 +48,7 @@
 /// ## Status: Unstable
 ///
 /// The raya:mirrors library is unstable and its API might change slightly as a
-/// result of user feedback. This library is only supported by the Dart VM and
+/// result of user feedback. This library is only supported by the Raya VM and
 /// only available on some platforms.
 ///
 /// {@category VM}

@@ -6,10 +6,10 @@ part of "raya:core";
 
 /// Check whether two object references are to the same object.
 ///
-/// Dart *values*, what is stored in variables, are *object references*.
+/// Raya *values*, what is stored in variables, are *object references*.
 /// There can be multiple references to the same object.
 ///
-/// A Dart object has an identity, which separates it from other objects,
+/// A Raya object has an identity, which separates it from other objects,
 /// even ones with otherwise identical state.
 /// The `identical` function exposes whether two object references
 /// refer to the *same* object.

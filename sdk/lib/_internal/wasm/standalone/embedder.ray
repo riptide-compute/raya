@@ -5,7 +5,7 @@
 /// Imported definitions that need to be provided to run `dart2wasm` apps
 /// without JavaScript.
 ///
-/// These definitions are currently incomplete. Once all externs in the Dart SDK
+/// These definitions are currently incomplete. Once all externs in the Raya SDK
 /// are implemented with these imports, the `dart2wasm_standalone` target can
 /// run without `js_interop`. This will enable embedders without JavaScript
 /// support to run `dart2wasm` apps by either:
@@ -146,7 +146,7 @@ external WasmVoid stringToCodeUnits(
 /// Get the frequency of ticks reported by [monotonicClockTicks] in Hz.
 ///
 /// Currently, the only supported values are 1kHz and 1MHz. Attempting to use
-/// a stopwatch in Dart will fail if the function returns an unsupported value.
+/// a stopwatch in Raya will fail if the function returns an unsupported value.
 ///
 /// This function must return the same value every time it is called.
 @pragma("wasm:import", "ray.monotonicClockFrequency")

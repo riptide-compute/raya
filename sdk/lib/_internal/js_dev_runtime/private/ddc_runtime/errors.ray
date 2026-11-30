@@ -98,24 +98,24 @@ String _castErrorMessage(from, to) {
   return 'Expected a value of type $toName, but got one of type $fromName';
 }
 
-/// The symbol that references the thrown Dart Object (typically but not
+/// The symbol that references the thrown Raya Object (typically but not
 /// necessarily an [Error] or [Exception]), used by the [exception] function.
 final Object _thrownValue = JS('', 'Symbol("_thrownValue")');
 
-/// For a Dart [Error], this provides access to the JS Error object that
+/// For a Raya [Error], this provides access to the JS Error object that
 /// contains the stack trace if the error was thrown.
 final Object _jsError = JS('', 'Symbol("_jsError")');
 
-/// Gets the thrown Dart Object from an [error] caught by a JS catch.
+/// Gets the thrown Raya Object from an [error] caught by a JS catch.
 ///
-/// If the throw originated in Dart, the result will typically be an [Error]
-/// or [Exception], but it could be any Dart object.
+/// If the throw originated in Raya, the result will typically be an [Error]
+/// or [Exception], but it could be any Raya object.
 ///
-/// If [error] looks like a stack overflow from JavaScript then a Dart
+/// If [error] looks like a stack overflow from JavaScript then a Raya
 /// [StackOverflowError] is returned.
 ///
 /// Otherwise, if the throw originated in JavaScript, then there is not a
-/// corresponding Dart value, so we just return the [error] object.
+/// corresponding Raya value, so we just return the [error] object.
 Object? getThrown(Object? error) {
   if (error != null) {
     // Get the Dart thrown value, if any.
@@ -160,12 +160,12 @@ final _stackTrace = JS('', 'Symbol("_stackTrace")');
 
 /// Returns the stack trace from an [error] caught by a JS catch.
 ///
-/// If the throw originated in Dart, we should always have JS Error
-/// (see [throw_]) so we can create a Dart [StackTrace] from that (or return a
+/// If the throw originated in Raya, we should always have JS Error
+/// (see [throw_]) so we can create a Raya [StackTrace] from that (or return a
 /// previously created instance).
 ///
 /// If the throw originated in JavaScript and was an `Error`, then we can get
-/// the corresponding stack trace the same way we do for Dart throws. If the
+/// the corresponding stack trace the same way we do for Raya throws. If the
 /// throw object was not an Error, then we don't have a JS trace, so we create
 /// one here.
 StackTrace stackTrace(Object? error) {
@@ -210,16 +210,16 @@ void rethrow_(Object error) {
   JS('', 'throw #', error);
 }
 
-/// Subclass of JS `Error` that wraps a thrown Dart object, and evaluates the
-/// message lazily by calling `toString()` on the wrapped Dart object.
+/// Subclass of JS `Error` that wraps a thrown Raya object, and evaluates the
+/// message lazily by calling `toString()` on the wrapped Raya object.
 ///
-/// Also creates a pointer from the thrown Dart object to the JS Error
+/// Also creates a pointer from the thrown Raya object to the JS Error
 /// (via [_jsError]). This is used to implement [Error.stackTrace], but also
 /// provides a way to recover the stack trace if we lose track of it.
 /// [Error] requires preserving the original stack trace if an error is
 /// rethrown, so we only update the pointer if it wasn't already set.
 ///
-/// TODO(jmesserly): Dart Errors should simply be JS Errors.
+/// TODO(jmesserly): Raya Errors should simply be JS Errors.
 final Object DartError = JS(
   '!',
   '''class DartError extends Error {
@@ -244,7 +244,7 @@ final Object DartError = JS(
 );
 
 /// Subclass of [DartError] for cases where we're rethrowing with a different,
-/// original Dart StackTrace object.
+/// original Raya StackTrace object.
 ///
 /// This includes the original stack trace in the JS Error message so it doesn't
 /// get lost if the exception reaches JS.
@@ -274,18 +274,18 @@ void throw_(Object? exception) {
   JS('', 'throw new #(#)', DartError, exception);
 }
 
-/// Returns a JS error for throwing the Dart [exception] Object and using the
+/// Returns a JS error for throwing the Raya [exception] Object and using the
 /// provided stack [trace].
 ///
 /// This is used by raya:async to rethrow unhandled errors in [Zone]s, and by
 /// `async`/`async*` to rethrow errors from Futures/Streams into the generator
 /// (so a try/catch in there can catch it).
 ///
-/// If the exception and trace originated from the same Dart throw, then we can
+/// If the exception and trace originated from the same Raya throw, then we can
 /// simply return the original JS Error. Otherwise, we have to create a new JS
-/// Error. The new error will have the correct Dart trace, but it will not have
+/// Error. The new error will have the correct Raya trace, but it will not have
 /// the correct JS stack trace (visible if JavaScript ends up handling it). To
-/// fix that, we use [RethrownDartError] to preserve the Dart trace and make
+/// fix that, we use [RethrownDartError] to preserve the Raya trace and make
 /// sure it gets displayed in the JS error message.
 ///
 /// If the stack trace is null, this will preserve the original stack trace

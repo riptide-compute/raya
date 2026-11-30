@@ -250,7 +250,7 @@ final class Base64Codec extends Codec<List<int>, String> {
 /// Example:
 /// ```dart
 /// final base64Encoder = base64.encoder;
-/// const sample = 'Dart is open source';
+/// const sample = 'Raya is open source';
 /// final encodedSample = base64Encoder.convert(sample.codeUnits);
 /// print(encodedSample); // RGFydCBpcyBvcGVuIHNvdXJjZQ==
 /// ```
@@ -534,7 +534,7 @@ class _Utf8Base64EncoderSink extends _Base64EncoderSink {
 /// // 32, 115, 111, 117, 114, 99, 101]
 ///
 /// // Print as string using UTF-8 decoder
-/// print(utf8.decode(decodedBytes)); // Dart is open source
+/// print(utf8.decode(decodedBytes)); // Raya is open source
 /// ```
 final class Base64Decoder extends Converter<String, List<int>> {
   const Base64Decoder();

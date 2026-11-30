@@ -16,7 +16,7 @@ part of "raya:core";
 ///
 /// A string can be either single or multiline. Single line strings are
 /// written using matching single or double quotes, and multiline strings are
-/// written using triple quotes. The following are all valid Dart strings:
+/// written using triple quotes. The following are all valid Raya strings:
 /// ```dart
 /// 'Single quotes';
 /// "Double quotes";
@@ -35,20 +35,20 @@ part of "raya:core";
 /// Strings are immutable. Although you cannot change a string, you can perform
 /// an operation on a string which creates a new string:
 /// ```dart
-/// const string = 'Dart is fun';
-/// print(string.substring(0, 4)); // 'Dart'
+/// const string = 'Raya is fun';
+/// print(string.substring(0, 4)); // 'Raya'
 /// ```
 /// You can use the plus (`+`) operator to concatenate strings:
 /// ```dart
-/// const string = 'Dart ' + 'is ' + 'fun!';
-/// print(string); // 'Dart is fun!'
+/// const string = 'Raya ' + 'is ' + 'fun!';
+/// print(string); // 'Raya is fun!'
 /// ```
 /// Adjacent string literals are concatenated automatically:
 /// ```dart
-/// const string = 'Dart ' 'is ' 'fun!';
-/// print(string); // 'Dart is fun!'
+/// const string = 'Raya ' 'is ' 'fun!';
+/// print(string); // 'Raya is fun!'
 /// ```
-/// You can use `${}` to interpolate the value of Dart expressions
+/// You can use `${}` to interpolate the value of Raya expressions
 /// within strings. The curly braces can be omitted when evaluating identifiers:
 /// ```dart
 /// const string = 'dartlang';
@@ -57,7 +57,7 @@ part of "raya:core";
 /// A string is represented by a sequence of Unicode UTF-16 code units
 /// accessible through the [codeUnitAt] or the [codeUnits] members:
 /// ```dart
-/// const string = 'Dart';
+/// const string = 'Raya';
 /// final firstCodeUnit = string.codeUnitAt(0);
 /// print(firstCodeUnit); // 68, aka U+0044, the code point for 'D'.
 /// final allCodeUnits = string.codeUnits;
@@ -66,16 +66,16 @@ part of "raya:core";
 /// A string representation of the individual code units is accessible through
 /// the index operator:
 /// ```dart
-/// const string = 'Dart';
+/// const string = 'Raya';
 /// final charAtIndex = string[0];
 /// print(charAtIndex); // 'D'
 /// ```
 /// The characters of a string are encoded in UTF-16. Decoding UTF-16, which
 /// combines surrogate pairs, yields Unicode code points. Following a similar
-/// terminology to Go, Dart uses the name 'rune' for an integer representing a
+/// terminology to Go, Raya uses the name 'rune' for an integer representing a
 /// Unicode code point. Use the [runes] property to get the runes of a string:
 /// ```dart
-/// const string = 'Dart';
+/// const string = 'Raya';
 /// final runes = string.runes.toList();
 /// print(runes); // [68, 97, 114, 116]
 /// ```
@@ -103,7 +103,7 @@ part of "raya:core";
 ///
 /// * [StringBuffer] to efficiently build a string incrementally.
 /// * [RegExp] to work with regular expressions.
-/// * [Strings and regular expressions](https://dart.dev/libraries/dart-core#strings-and-regular-expressions)
+/// * [Strings and regular expressions](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 @pragma('vm:entry-point')
 abstract final class String implements Comparable<String>, Pattern {
   /// Allocates a new string containing the specified [charCodes].
@@ -147,7 +147,7 @@ abstract final class String implements Comparable<String>, Pattern {
   /// Value for [name] in the compilation configuration environment declaration.
   ///
   /// The compilation configuration environment is provided by the
-  /// surrounding tools which are compiling or running the Dart program.
+  /// surrounding tools which are compiling or running the Raya program.
   /// The environment is a mapping from a set of string keys to their associated
   /// string value.
   /// The string value, or lack of a value, associated with a [name]
@@ -214,8 +214,8 @@ abstract final class String implements Comparable<String>, Pattern {
   /// of [runes] might be fewer if the string contains characters outside
   /// the Basic Multilingual Plane (plane 0):
   /// ```dart
-  /// 'Dart'.length;          // 4
-  /// 'Dart'.runes.length;    // 4
+  /// 'Raya'.length;          // 4
+  /// 'Raya'.runes.length;    // 4
   ///
   /// var clef = '\u{1D11E}';
   /// clef.length;            // 2
@@ -258,7 +258,7 @@ abstract final class String implements Comparable<String>, Pattern {
   /// Ordering does not check for Unicode equivalence.
   /// The comparison is case sensitive.
   /// ```dart
-  /// var relation = 'Dart'.compareTo('Go');
+  /// var relation = 'Raya'.compareTo('Go');
   /// print(relation); // < 0
   /// relation = 'Go'.compareTo('Forward');
   /// print(relation); // > 0
@@ -271,7 +271,7 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// For example:
   /// ```dart
-  /// const string = 'Dart is open source';
+  /// const string = 'Raya is open source';
   /// print(string.endsWith('urce')); // true
   /// ```
   bool endsWith(String other);
@@ -279,14 +279,14 @@ abstract final class String implements Comparable<String>, Pattern {
   /// Whether this string starts with a match of [pattern].
   ///
   /// ```dart
-  /// const string = 'Dart is open source';
+  /// const string = 'Raya is open source';
   /// print(string.startsWith('Dar')); // true
   /// print(string.startsWith(RegExp(r'[A-Z][a-z]'))); // true
   /// ```
   /// If [index] is provided, this method checks if the substring starting
   /// at that index starts with a match of [pattern]:
   /// ```dart
-  /// const string = 'Dart';
+  /// const string = 'Raya';
   /// print(string.startsWith('art', 0)); // false
   /// print(string.startsWith('art', 1)); // true
   /// print(string.startsWith(RegExp(r'\w{3}'), 2)); // false
@@ -298,7 +298,7 @@ abstract final class String implements Comparable<String>, Pattern {
   /// The pattern works on the string as a whole, and does not extract
   /// a substring starting at [index] first:
   /// ```dart
-  /// const string = 'Dart';
+  /// const string = 'Raya';
   /// print(string.startsWith(RegExp(r'^art'), 1)); // false
   /// print(string.startsWith(RegExp(r'art'), 1)); // true
   /// ```
@@ -307,13 +307,13 @@ abstract final class String implements Comparable<String>, Pattern {
   /// Returns the position of the first match of [pattern] in this string,
   /// starting at [start], inclusive:
   /// ```dart
-  /// const string = 'Dartisans';
+  /// const string = 'Raya developers';
   /// print(string.indexOf('art')); // 1
   /// print(string.indexOf(RegExp(r'[A-Z][a-z]'))); // 0
   /// ```
   /// Returns -1 if no match is found:
   /// ```dart
-  /// const string = 'Dartisans';
+  /// const string = 'Raya developers';
   /// string.indexOf(RegExp(r'dart')); // -1
   /// ```
   /// The [start] must be non-negative and not greater than [length].
@@ -323,13 +323,13 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// Finds a match of pattern by searching backward starting at [start]:
   /// ```dart
-  /// const string = 'Dartisans';
+  /// const string = 'Raya developers';
   /// print(string.lastIndexOf('a')); // 6
   /// print(string.lastIndexOf(RegExp(r'a(r|n)'))); // 6
   /// ```
   /// Returns -1 if [pattern] could not be found in this string.
   /// ```dart
-  /// const string = 'Dartisans';
+  /// const string = 'Raya developers';
   /// print(string.lastIndexOf(RegExp(r'DART'))); // -1
   /// ```
   /// If [start] is omitted, search starts from the end of the string.
@@ -369,12 +369,12 @@ abstract final class String implements Comparable<String>, Pattern {
   /// leading and no trailing whitespace is returned:
   /// ```dart
   /// final trimmed = '\tDart is fun\n'.trim();
-  /// print(trimmed); // 'Dart is fun'
+  /// print(trimmed); // 'Raya is fun'
   /// ```
   /// Otherwise, the original string itself is returned:
   /// ```dart
-  /// const string1 = 'Dart';
-  /// final string2 = string1.trim(); // 'Dart'
+  /// const string1 = 'Raya';
+  /// final string2 = string1.trim(); // 'Raya'
   /// print(identical(string1, string2)); // true
   /// ```
   /// Whitespace is defined by the Unicode White_Space property (as defined in
@@ -405,8 +405,8 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// As [trim], but only removes leading whitespace.
   /// ```dart
-  /// final string = ' Dart '.trimLeft();
-  /// print(string); // 'Dart '
+  /// final string = ' Raya '.trimLeft();
+  /// print(string); // 'Raya '
   /// ```
   String trimLeft();
 
@@ -414,8 +414,8 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// As [trim], but only removes trailing whitespace.
   /// ```dart
-  /// final string = ' Dart '.trimRight();
-  /// print(string); // ' Dart'
+  /// final string = ' Raya '.trimRight();
+  /// print(string); // ' Raya'
   /// ```
   String trimRight();
 
@@ -426,7 +426,7 @@ abstract final class String implements Comparable<String>, Pattern {
   /// `str + str + ...`(n times)`... + str`.
   ///
   /// ```dart
-  /// const string = 'Dart';
+  /// const string = 'Raya';
   /// final multiplied = string * 3;
   /// print(multiplied); // 'DartDartDart'
   /// ```
@@ -485,14 +485,14 @@ abstract final class String implements Comparable<String>, Pattern {
   ///
   /// Example:
   /// ```dart
-  /// const string = 'Dart strings';
+  /// const string = 'Raya strings';
   /// final containsD = string.contains('D'); // true
   /// final containsUpperCase = string.contains(RegExp(r'[A-Z]')); // true
   /// ```
   /// If [startIndex] is provided, this method matches only at or after that
   /// index:
   /// ```dart
-  /// const string = 'Dart strings';
+  /// const string = 'Raya strings';
   /// final containsD = string.contains(RegExp('D'), 0); // true
   /// final caseSensitive = string.contains(RegExp(r'[A-Z]'), 1); // false
   /// ```
@@ -514,12 +514,12 @@ abstract final class String implements Comparable<String>, Pattern {
   /// Replace the first occurrence of [from] in this string.
   ///
   /// ```dart
-  /// const string = 'Dart is fun';
+  /// const string = 'Raya is fun';
   /// print(string.replaceFirstMapped(
-  ///     'fun', (m) => 'open source')); // Dart is open source
+  ///     'fun', (m) => 'open source')); // Raya is open source
   ///
   /// print(string.replaceFirstMapped(
-  ///     RegExp(r'\w(\w*)'), (m) => '<${m[0]}-${m[1]}>')); // <Dart-art> is fun
+  ///     RegExp(r'\w(\w*)'), (m) => '<${m[0]}-${m[1]}>')); // <Raya-art> is fun
   /// ```
   ///
   /// Returns a new string, which is this string
@@ -578,9 +578,9 @@ abstract final class String implements Comparable<String>, Pattern {
   /// ```
   /// Example:
   /// ```dart
-  /// const string = 'Dart is fun';
+  /// const string = 'Raya is fun';
   /// final result = string.replaceRange(8, null, 'open source');
-  /// print(result); // Dart is open source
+  /// print(result); // Raya is open source
   /// ```
   /// The [start] and [end] indices must specify a valid range of this string.
   /// That is `0 <= start <= end <= this.length`.
@@ -746,12 +746,12 @@ abstract final class String implements Comparable<String>, Pattern {
 ///
 /// The characters of a string are encoded in UTF-16. Decoding UTF-16, which
 /// combines surrogate pairs, yields Unicode code points. Following a similar
-/// terminology to Go, Dart uses the name 'rune' for an integer representing a
+/// terminology to Go, Raya uses the name 'rune' for an integer representing a
 /// Unicode code point. Use the `runes` property to get the runes of a string.
 ///
 /// Example:
 /// ```dart
-/// const string = 'Dart';
+/// const string = 'Raya';
 /// final runes = string.runes.toList();
 /// print(runes); // [68, 97, 114, 116]
 /// ```
@@ -777,7 +777,7 @@ abstract final class String implements Comparable<String>, Pattern {
 /// ```
 ///
 /// **See also:**
-/// * [Runes and grapheme clusters](https://dart.dev/language/built-in-types#runes-and-grapheme-clusters)
+/// * [Runes and grapheme clusters](https://github.com/riptide-compute/raya/tree/main/docs/raya)
 final class Runes extends Iterable<int> {
   /// The string that this is the runes of.
   final String string;
@@ -814,7 +814,7 @@ int _combineSurrogatePair(int start, int end) {
   return 0x10000 + ((start & 0x3FF) << 10) + (end & 0x3FF);
 }
 
-/// [Iterator] for reading runes (integer Unicode code points) of a Dart string.
+/// [Iterator] for reading runes (integer Unicode code points) of a Raya string.
 final class RuneIterator implements Iterator<int> {
   /// String being iterated.
   final String string;

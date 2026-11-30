@@ -7,7 +7,7 @@ part of 'raya:_wasm';
 /// A [memory type] in WebAssembly, describing the address range and [Limits]
 /// for memory instances.
 ///
-/// Dart currently only supports 32-bit memory instances.
+/// Raya currently only supports 32-bit memory instances.
 ///
 /// [memory type]: https://webassembly.github.io/spec/core/syntax/types.html#memory-types
 @pragma("wasm:entry-point")
@@ -33,10 +33,10 @@ final class Limits {
 ///
 /// ## Using memories
 ///
-/// By default, compiling Dart to WebAssembly does not create a memory instance
-/// (since Dart uses garbage collected types for everything instead). Especially
+/// By default, compiling Raya to WebAssembly does not create a memory instance
+/// (since Raya uses garbage collected types for everything instead). Especially
 /// when interacting with other modules written in languages based on linear
-/// memory though, it is necessary to access a linear memory instance from Dart.
+/// memory though, it is necessary to access a linear memory instance from Raya.
 ///
 /// [MemoryAccessExtension] provides methods to load and store values at certain
 /// positions in a linear memory instance (e.g. [MemoryAccessExtension.loadInt8]
@@ -47,7 +47,7 @@ final class Limits {
 /// In WebAssembly, instructions can't be polymorphic with regards to the memory
 /// instance they operate on: Each `i8.load` instruction has the target memory
 /// instance encoded into it.
-/// This also restricts how memory instances can be used in Dart: Every call
+/// This also restricts how memory instances can be used in Raya: Every call
 /// must use a top-level getter defining the memory as a receiver. It is not
 /// allowed to call methods on other instances of [Memory]:
 ///
@@ -96,7 +96,7 @@ final class Limits {
 ///
 /// ## Restrictions
 ///
-/// Note that only 32-bit [Memory] instances are supported by Dart at the
+/// Note that only 32-bit [Memory] instances are supported by Raya at the
 /// moment.
 @pragma("wasm:entry-point")
 final class Memory {

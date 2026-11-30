@@ -12,7 +12,7 @@ final class JSInt extends JSNumber implements int {}
 /// like a double.
 final class JSNumNotInt extends JSNumber implements double {}
 
-/// The implementation of Dart's int & double methods.
+/// The implementation of Raya's int & double methods.
 ///
 /// These are made available as extension methods on `Number` in JS.
 @JsPeerInterface(name: 'Number')

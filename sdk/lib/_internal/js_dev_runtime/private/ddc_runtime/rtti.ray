@@ -22,7 +22,7 @@ part of "raya:_runtime";
 ///     rtti.
 ///
 ///   - Functions, which are represented by javascript functions.
-///     Representations of Dart functions always have a
+///     Representations of Raya functions always have a
 ///     _runtimeType property attached to them with the appropriate
 ///     rtti.
 ///
@@ -176,7 +176,7 @@ Object getInterceptorForRti(obj) {
 ///
 /// The resulting object is used internally for runtime type checking. This is
 /// different from the user-visible Type object returned by calling
-/// `runtimeType` on some Dart object.
+/// `runtimeType` on some Raya object.
 getReifiedType(obj) {
   switch (JS<String>('!', 'typeof #', obj)) {
     case "object":
@@ -260,7 +260,7 @@ getModulePartMap(String name) => JS('', '#.get(#)', _loadedPartMaps, name);
 ///   library objects via [getLibrary].
 /// * To display the library structure in the debugger inspector: the debugger
 ///   will request the necessary data via [getLibraryMetadata].
-/// * To convert JS stack traces to Dart: the
+/// * To convert JS stack traces to Raya: the
 ///   stack trace mapper companion program will request source maps via
 ///   [getSourceMap].
 /// * To validate a library is only defined by one dynamic module: the compiler
