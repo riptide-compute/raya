@@ -203,6 +203,9 @@ void SSLCertContext::TrustBuiltinRoots() {
     }
     X509_STORE* store = SSL_CTX_get_cert_store(context());
     if (AddCertificatesFromRootStore(store)) {
+      // Windows' roots, including the ones it hasn't downloaded yet
+      // (CertificateVerificationCallbackWin).
+      set_trust_builtin(true);
       return;
     }
   }
@@ -307,11 +310,23 @@ static bool TrustRootFromWindows(X509_STORE_CTX* store_ctx) {
   return trusted;
 }
 
+// Whether the connection's SecurityContext trusts the Windows roots: a context
+// made with withTrustedRoots: false, or one using a root file or cache, must
+// not have Windows complete its chains.
+static bool ContextTrustsWindowsRoots(X509_STORE_CTX* store_ctx) {
+  SSL* ssl = static_cast<SSL*>(
+      X509_STORE_CTX_get_ex_data(store_ctx, SSL_get_ex_data_X509_STORE_CTX_idx()));
+  if (ssl == nullptr) return false;
+  SSLCertContext* context = static_cast<SSLCertContext*>(
+      SSL_get_ex_data(ssl, SSLFilter::ssl_cert_context_index));
+  return context != nullptr && context->trust_builtin();
+}
+
 static int CertificateVerificationCallbackWin(int preverify_ok,
                                               X509_STORE_CTX* store_ctx) {
   if (preverify_ok == 0 &&
       IsMissingIssuerError(X509_STORE_CTX_get_error(store_ctx)) &&
-      !SSLCertContext::bypass_trusting_system_roots() &&
+      ContextTrustsWindowsRoots(store_ctx) &&
       TrustRootFromWindows(store_ctx)) {
     X509_STORE_CTX_set_error(store_ctx, X509_V_OK);
     return 1;

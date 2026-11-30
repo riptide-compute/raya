@@ -7,25 +7,35 @@ import "raya:io";
 
 import "package:expect/expect.ray";
 
-Future testCustomPortIPv4() {
+// Raya: a source port that is free now. A fixed one (the test used 50988-50991)
+// lies in the OS's ephemeral range, where a test running beside this one can
+// hold it (Windows: "Only one usage of each socket address", errno 10048).
+Future<int> _freePort(String host) async {
+  final probe = await ServerSocket.bind(host, 0);
+  final port = probe.port;
+  await probe.close();
+  return port;
+}
+
+Future testCustomPortIPv4() async {
   String host = "127.0.0.1";
-  int customLocalPort = 50988;
+  int customLocalPort = await _freePort(host);
   String customAddress = host;
 
   return testCustomPort(host, customAddress, customLocalPort);
 }
 
-Future testCustomPortIPv6() {
+Future testCustomPortIPv6() async {
   String host = "::1";
-  int customLocalPort = 50989;
+  int customLocalPort = await _freePort(host);
   String customAddress = host;
 
   return testCustomPort(host, customAddress, customLocalPort);
 }
 
-Future testCustomPortIPv4NoSourceAddress() {
+Future testCustomPortIPv4NoSourceAddress() async {
   String host = "127.0.0.1";
-  int customLocalPort = 50990;
+  int customLocalPort = await _freePort(host);
   String expectedClientAddress = host;
 
   return testCustomPortNoSourceAddress(
@@ -35,9 +45,9 @@ Future testCustomPortIPv4NoSourceAddress() {
   );
 }
 
-Future testCustomPortIPv6NoSourceAddress() {
+Future testCustomPortIPv6NoSourceAddress() async {
   String host = "::1";
-  int customLocalPort = 50991;
+  int customLocalPort = await _freePort(host);
   String expectedClientAddress = host;
 
   return testCustomPortNoSourceAddress(
