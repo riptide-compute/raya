@@ -139,7 +139,7 @@ features:
     help: "Sound variance"
 
   const-functions:
-    help: "Allow more of the Dart language to be executed in const expressions."
+    help: "Allow more of the Raya language to be executed in const expressions."
 
   macros:
     experimentalReleaseVersion: '3.3.0'

@@ -113,7 +113,7 @@ void run() {
     expect(
       result.stdout,
       contains(
-        'Usage: raya run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
+        'Usage: raya run [vm-options] <raya-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
       ),
     );
     expect(result.stderr, isEmpty);
@@ -132,7 +132,7 @@ void run() {
     expect(
       result.stdout,
       contains(
-        'raya run [vm-options] <dart-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
+        'raya run [vm-options] <raya-file>|<local-pkg>|<remote-pkg>@<descriptor> <program-args...>',
       ),
     );
     expect(result.stderr, isEmpty);

@@ -338,7 +338,7 @@ class ExperimentalFeatures {
     isEnabledByDefault: IsEnabledByDefault.const_functions,
     isExpired: IsExpired.const_functions,
     documentation:
-        'Allow more of the Dart language to be executed in const expressions.',
+        'Allow more of the Raya language to be executed in const expressions.',
     experimentalReleaseVersion: null,
     releaseVersion: null,
     channels: ["stable", "beta", "dev", "main"],
