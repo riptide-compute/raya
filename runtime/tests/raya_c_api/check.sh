@@ -47,29 +47,34 @@ $cc -x c -std=c11 -fsyntax-only -Wall -Werror -Wno-unused-parameter -I"$tmp/incl
 $cc -x c -std=c11 -fsyntax-only -Wall -Werror -Wno-unused-parameter -DRAYA_SHARED_LIB -I"$tmp/include" "$tmp/include/raya_api_dl.c"
 echo "ok raya_api_dl.c (C, with and without RAYA_SHARED_LIB)"
 
-# The VM's internal headers and Raya's can share a translation unit (an embedder moving over file by file).
-printf '#include "dart_api_dl.h"\n#include "dart_tools_api.h"\n#include "raya_api_dl.h"\n#include "raya_tools_api.h"\n' |
-  $cc -x c++ -std=c++17 $flags -I"$inc" -
-echo "ok raya_*.h and the internal dart_*.h together"
-
-# Same ABI: every struct and enum type has the size of its internal counterpart (only the names differ).
-python3 - "$inc" > "$tmp/abi.cc" <<'PY'
+# Same ABI: every struct, union and enum type has the size and alignment of its internal counterpart (only the names
+# differ). Two programs, one per header set (they can't share a translation unit: a few names have no prefix).
+python3 - "$inc" "$tmp" > /dev/null <<'PY'
 import re, sys
-inc = sys.argv[1]
-print('#include "dart_api_dl.h"\n#include "dart_tools_api.h"\n#include "raya_api_dl.h"\n#include "raya_tools_api.h"')
-seen = set()
+inc, tmp = sys.argv[1], sys.argv[2]
+names = []
 for h in ('raya_api.h', 'raya_native_api.h', 'raya_tools_api.h'):
-    code = open('%s/%s' % (inc, h)).read()
-    for name in re.findall(r'\}\s*(Raya_\w+)\s*;', code):
-        if name not in seen:
-            seen.add(name)
-            print('static_assert(sizeof(%s) == sizeof(%s), "%s");' % (name, 'Dart_' + name[5:].replace('Raya', 'Dart'), name))
-print('/* %d types */' % len(seen))
+    for name in re.findall(r'\}\s*(Raya_\w+)\s*;', open('%s/%s' % (inc, h)).read()):
+        if name not in names:
+            names.append(name)
+for side, prefix, headers in (('raya', 'Raya', 'raya'), ('dart', 'Dart', 'dart')):
+    with open('%s/abi_%s.c' % (tmp, side), 'w') as f:
+        f.write('#include <stdio.h>\n#include <stdalign.h>\n')
+        f.write('#include "%s_api_dl.h"\n#include "%s_tools_api.h"\nint main(void) {\n' % (headers, headers))
+        for n in names:
+            t = prefix + '_' + n[5:].replace('Raya', prefix)
+            f.write('  printf("%s %%zu %%zu\\n", sizeof(%s), alignof(%s));\n' % (n, t, t))
+        f.write('  return 0;\n}\n')
+print(len(names))
 PY
-$cc -x c++ -std=c++17 $flags -I"$inc" "$tmp/abi.cc"
-echo "ok same sizes as the internal types ($(tail -1 "$tmp/abi.cc"))"
+for side in raya dart; do
+  $cc -x c -std=c11 -w -I"$inc" -o "$tmp/abi_$side" "$tmp/abi_$side.c"
+  "$tmp/abi_$side" > "$tmp/abi_$side.txt"
+done
+if ! diff "$tmp/abi_dart.txt" "$tmp/abi_raya.txt"; then echo "FAIL type sizes differ (above)"; exit 1; fi
+echo "ok every type has its internal counterpart's size and alignment ($(wc -l < "$tmp/abi_raya.txt" | tr -d ' ') types)"
 
-# Every function and macro --list reports resolves.
+# Every macro --list reports is defined.
 python3 "$root/tool/raya_gen_c_api.py" --list | awk -F'\t' '
   BEGIN { print "#include \"raya_api_dl.h\"\n#include \"raya_tools_api.h\"" }
   $2 == "macro" { print "#ifndef " $3 "\n#error " $3 "\n#endif"; n++ }

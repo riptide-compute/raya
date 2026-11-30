@@ -13,6 +13,7 @@
 #include <stdint.h>
 
 #include "raya_api_dl.h"
+#include "raya_version.h"
 
 /* RAYA_API_DL_MINOR_VERSION when Raya_InitializeApiDL accepted the runtime's
  * table, -1 when it did not. */

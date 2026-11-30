@@ -16,6 +16,7 @@
 #include <stdint.h>
 
 #include "raya_api_dl.h"
+#include "raya_version.h"
 
 RAYA_EXPORT intptr_t initRaya(void* data) {
   if (Raya_InitializeApiDL(data) != 0) {
