@@ -98,8 +98,7 @@ DEFINE_FLAG(bool,
             enable_deprecated_wait_for,
             false,
             "Enable deprecated raya:cli waitFor. "
-            "This feature will be fully removed in Dart 3.4 release. "
-            "See https://dartbug.com/52121.");
+            "This feature is deprecated and will be removed.");
 
 #define CHECK_ERROR_HANDLE(error)                                              \
   {                                                                            \

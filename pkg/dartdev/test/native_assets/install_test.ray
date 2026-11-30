@@ -85,7 +85,7 @@ void main([List<String> args = const []]) async {
 Install or upgrade a Raya CLI tool for global use.
 
 Install all executables specified in a package's pubspec.yaml executables
-section (https://dart.dev/tools/pub/pubspec#executables) on the PATH. If the
+section (https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md#pubspecyaml) on the PATH. If the
 executables section doesn't exist, installs all `bin/*.ray` entry points as
 executables.
 
@@ -104,7 +104,7 @@ Examples:
   raya install '<pkg>@{git: {url: https://github.com/<owner>/<repo>, path: <path>}}'
   raya install '<pkg>@{path: /path/to/<pkg>}'
 
-See https://dart.dev/to/package-descriptors for more details.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md#where-packages-come-from for more details.
 
 Usage: raya install <package>[@<descriptor>]
 -h, --help         Print this usage information.

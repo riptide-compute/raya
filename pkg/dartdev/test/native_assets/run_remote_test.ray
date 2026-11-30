@@ -55,12 +55,12 @@ Run a Raya program from a file or a local or remote package.
 Usage:
 
 Running a local script or package executable:
-  raya run [vm-options] <dart-file>|<local-package>[:<executable>] args
+  raya run [vm-options] <raya-file>|<local-package>[:<executable>] args
 Running a remote package executable:
   raya run <remote-package>[:<executable?]@[<descriptor>]> [args]
 
-<dart-file>
-  A path to a Dart script (e.g., `bin/main.ray`).
+<raya-file>
+  A path to a Raya program (e.g., `bin/main.ray`).
 
 <local-package>
   The name of a package in the local package resolution.
@@ -84,7 +84,7 @@ Running a remote package executable:
   To run from a git package:
     raya run 'pubviz@{git: https://github.com/kevmoo/pubviz}'
 
-See https://dart.dev/to/package-descriptors for more details.'''),
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md#where-packages-come-from for more details.'''),
     );
   });
 

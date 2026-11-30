@@ -106,7 +106,7 @@ class DevToolsServer {
       ..addOption(
         argDtdUri,
         valueHelp: 'uri',
-        help: 'A URI pointing to a Dart Tooling Daemon that DevTools should '
+        help: 'A URI pointing to a Tooling Daemon (DTD) that DevTools should '
             'interface with.',
       )
       ..addOption(

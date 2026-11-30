@@ -63,7 +63,7 @@ DEFINE_FLAG(bool, profile_vm, false, "Always collect native stack traces.");
 DEFINE_FLAG(bool,
             profile_vm_allocation,
             false,
-            "Collect native stack traces when tracing Dart allocations.");
+            "Collect native stack traces when tracing Raya allocations.");
 
 DEFINE_FLAG(
     int,
