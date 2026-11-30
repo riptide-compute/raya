@@ -1,101 +1,56 @@
-> [!IMPORTANT]
-> This page was copied from https://github.com/dart-lang/sdk/wiki and needs review.
-> Please [contribute](../CONTRIBUTING.md) changes to bring it up-to-date -
-> removing this header - or send a CL to delete the file.
+# Testing Raya to JS
 
----
+Raya to JS (`raya compile js`) has a lot of configurations. This page lists what to run locally before you send
+a change to the JavaScript compiler (`pkg/compiler`). [Testing](Testing.md) explains the test runner, selectors
+and configurations in general.
 
-# Testing the dart2js Compiler
+## What gets tested
 
-Testing dart2js is complicated. There are a lot of configurations that are tested on the build bots. In this document we describe the build bots, and what they test. We also recommend a minimum set of tests that will increase your chances of submitting without a hitch.
+- **The compiler running on the VM.** The compiler is a Raya program. Its own unit tests run on the VM with
+  assertions on (`--enable-asserts`) so the compiler's assertions and types are checked.
+- **The compiled output.** Test programs are compiled to JavaScript and run on a JavaScript engine: `d8` from
+  the command line, or a browser (`chrome`, `firefox`, `safari`).
+- **Host assertions.** `--host-asserts` runs the compiler itself with assertions on while it compiles the test
+  programs.
 
-## Test Configurations
+Raya to JS is the default compiler for the JavaScript runtimes, so `-r d8` or `-r chrome` selects it without a
+`-c`.
 
-  * **VM Release/Debug:** the release version of the Dart VM is the version you will normally use as a Dart developer. The debug version of the Dart VM is much slower and only intended to be used by VM compiler engineers. It includes debug symbols and a lot of assertions which makes this VM slow.
+## Build
 
-  * **VM Production/Developer mode:** this is the mode that Dart developers use to enable assertions and type checks while developing a Dart program. Since dart2js is a Dart program, the dart2js compiler engineers want to make sure that their assertions and type annotations are checked.
+Build the SDK, which includes the compiler snapshot:
 
-  * **dart2js Production/Developer mode:** dart2js is an implementation of the Dart programming language. And just like the VM, dart2js should also support developer mode where assertions and type annotations are checked. So both production mode and developer mode of dart2js should be tested. Ideally, both in production mode and developer mode on the VM.
-
-Ideally, we would want to test all the entries in this matrix:
-
-|               | dart2js Production  | dart2js Developer |
-| :------------ |:-------------------:|:-----------------:|
-| VM Production | X | X |
-| VM Developer  | X | X |
-
-## Build Bot Configurations
-
-[dart2js-linux-release-N-4](http://build.chromium.org/p/client.dart/waterfall?builder=dart2js-linux-release-1-4&builder=dart2js-linux-release-2-4&builder=dart2js-linux-release-3-4&builder=dart2js-linux-release-4-4) (where 0 < N < 5), runs:
-
-```
-./tools/build.py -mrelease dart2js_bot
-./tools/test.py -mrelease -cnone -rvm --use-sdk -v --shards=4 --shard=N dart2js
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N dart2js_extra dart2js_native
-./tools/test.py -mrelease -cnone -rvm --use-sdk --shards=4 --shard=N --enable-asserts dart2js
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N --enable-asserts
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N --enable-asserts dart2js_extra dart2js_native
+```bash
+tools/sdks/*-sdk/bin/raya tools/build.ray -m release create_sdk
 ```
 
-Let's break down the name, dart2js-linux-release-N-4:
+`--use-sdk` in the commands below runs the compiler from that built SDK. Changes to the compiler's `.ray`
+files are only tested after you rebuild.
 
-  * **dart2js** means that we're _testing_ dart2js.
+## Recommended tests
 
-  * **linux** means the tests are _running_ on Linux.
+```bash
+# The compiler's unit tests, on the VM with assertions on.
+python3 tools/test.py -n web-unittest-asserts-linux --time -pcolor pkg//compiler/
 
-  * **release** means that we use the release version of the Dart VM for _running_ unit tests or dart2js.
+# The main suites compiled to JavaScript and run on d8, with the compiler's assertions on.
+python3 tools/test.py -m release -r d8 --use-sdk --host-asserts --time -pcolor \
+  co19 corelib language lib web
 
-  * **N-4** means that we have distributed the test across four build bots. N is a number that identifies one of these four build bots.
-
-[dart2js-linux-release-checked-N-4](http://build.chromium.org/p/client.dart/waterfall?builder=dart2js-linux-release-checked-1-4&builder=dart2js-linux-release-checked-2-4&builder=dart2js-linux-release-checked-3-4&builder=dart2js-linux-release-checked-4-4) (where 0 < N < 5), runs:
-
-```
-./tools/build.py -mrelease dart2js_bot
-./tools/test.py -mrelease -cnone -rvm --use-sdk --shards=4 --shard=N --host-checked dart2js
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N --host-checked
-./tools/test.py -mrelease -cdart2js -rd8 --use-sdk --shards=4 --shard=N --host-checked dart2js_extra dart2js_native
+# Browser tests.
+python3 tools/test.py -m release -r chrome --use-sdk --time -pcolor language web
 ```
 
-[web-chrome-OS](http://build.chromium.org/p/client.dart/waterfall?builder=web-chrome-linux&builder=web-chrome-mac&builder=web-chrome-win7) (where OS is one of linux, mac, or win7).
+Use the `-mac` or `-win` variant of the `web-unittest-asserts-*` configuration on those hosts. To split a long
+run across machines or terminals, add `--shards=<n> --shard=<i>`.
 
-[web-ff-OS](http://build.chromium.org/p/client.dart/waterfall?builder=web-ff-linux&builder=web-ff-win7) (where OS is one of linux, or win7).
+`python3 tools/test.py --find-configurations -r d8` lists the named configurations for d8, and
+[`tools/bots/test_matrix.json`](../tools/bots/test_matrix.json) shows which suites each one runs.
 
-[web-opera-linux](http://build.chromium.org/p/client.dart/waterfall?builder=web-opera-linux)
+## Modular tests
 
-[web-safari-mac](http://build.chromium.org/p/client.dart/waterfall?builder=web-safari-mac)
+The compiler's modular test suite is a Raya program run with the built SDK:
 
-## Basic test recommendation
-
-The full test matrix is so huge that we recommend you use minimal local testing and rely on the build bot for full coverage (but keep an eye on the build bot and be ready to revert).
-
+```bash
+out/ReleaseX64/raya-sdk/bin/raya pkg/compiler/tool/modular_test_suite.ray -nweb-unittest-asserts-linux --verbose --use-sdk
 ```
-./tools/build.py -m release dart2js_bot
-./tools/test.py -mrelease --use-sdk --time -pcolor --report --enable-asserts dart2js utils
-./tools/test.py -mrelease -cdart2js -rd8 --time -pcolor --report --host-checked dart2js_extra dart2js_native
-./tools/test.py -mrelease -cdart2js -rd8,drt --use-sdk --time -pcolor --report
-```
-
-(The version above uses --use-sdk which means it starts from the dart2js snapshot.  This means that changes to .ray files in dart2js won't be tested unless you remember to run the build.py command first.)
-
-The bare minimum follows (but you risk breaking the build):
-
-Mac:
-
-```
-./tools/build.py -mrelease dart2js
-./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray
-```
-
-Linux:
-
-```
-./tools/build.py -mrelease dart2js
-./sdk/bin/dart2js_developer -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray
-```
-
-Windows:
-
-```
-python ./tools/build.py -mrelease dart2js
-sdk\bin\dart2js_developer.bat -v --categories=all --package-root=out/ReleaseIA32/packages/ tests/utils/dummy_compiler_test.ray

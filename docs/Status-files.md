@@ -1,34 +1,26 @@
-> [!IMPORTANT]
-> This page was copied from https://github.com/dart-lang/sdk/wiki and needs review.
-> Please [contribute](../CONTRIBUTING.md) changes to bring it up-to-date -
-> removing this header - or send a CL to delete the file.
+# Status files
 
----
+Raya has tens of thousands of tests, and a single test may run across many configurations. Does the analyzer
+report errors on it? Does it run on the standalone VM, JIT and AOT? Can Raya to JS compile it? Does the result
+run in Chrome? Firefox? With minification on?
 
-Stability is important for a programming language used to implement applications
-that [manage billions of dollars](http://news.dartlang.org/2016/03/the-new-adwords-ui-uses-dart-we-asked.html). To that end, the Dart repository contains a
-comprehensive test suite to cover the various configurations, compilers, tools,
-and runtimes we maintain and support.
+Many tests are only meaningful for some configurations. A test that uses `raya:io` is, by design, not going to
+run in a browser, which has no access to the local file system. Some web features aren't supported by every
+browser.
 
-We have tens of thousands of tests and a single test may be run across a
-combinatorial explosion of configurations. Does the static analyzer report any
-errors on it? In strong mode? Does it run on the standalone VM? Can dart2js
-compile it? Does the resulting code run in Chrome? Firefox? In checked mode?
-With minification on? You get the idea.
+So for each test we track not just the test but its *status*: the expected outcome of the test on each
+configuration. This status lives (mostly) outside the tests, in separate "status files" with a `.status`
+extension.
 
-Many tests are only meaningful for certain combinations of configurations. A
-test that uses "raya:io" is, by design, not going to run in a browser which
-doesn't have access to the local file system. Some bleeding edge web features
-aren't fully supported across all browsers. As we ramp up new tools, parts of
-our own stack may not be passing all tests.
+This page explains the format of those files and how the test runner reads them.
 
-So, for all of these tests, we need to track not just the test itself, but it's
-*status* -- what the expected outcome of the test is on various configurations.
-This status information lives (mostly) outside of the tests in separate "status
-files" with a ".status" extension.
+**Raya keeps no known-failures list.** `tool/raya_gate.sh` stops on any failing test, so status files in Raya
+are for tests that don't apply to a configuration (`SkipByDesign`), slow tests and similar hand-written facts,
+not for tracking bugs. A test that should pass but doesn't is a bug to fix (or an issue to file at
+https://github.com/riptide-compute/raya/issues), not a status entry.
 
-This document explains the format of those files and how the test runner
-interprets them.
+The examples below write compiler names by role: `<JS>` for Raya to JS, `<JIT>` and `<AOT>` for the VM's JIT
+and AOT configurations. See [Testing](Testing.md#configurations) for the values `tools/test.py --help` prints.
 
 ## Outcomes and expectations
 
@@ -45,10 +37,10 @@ Each of these outcomes has a canonical name. Things like:
 
 There are other, more exotic outcomes. For the full list of them, see the code:
 
-[`pkg/status_file/lib/expectation.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.ray)
+[`pkg/status_file/lib/expectation.ray`](../pkg/status_file/lib/expectation.ray)
 
 In a perfect world, every test would pass in every configuration and the test
-runner could simplify verify that every test's outcome was "Pass". Alas, life is
+runner could simply verify that every test's outcome was "Pass". Alas, life is
 complicated. The status files keep track of what the *expected* outcome of each
 test is, which is why these outcomes are usually referred to as "expectations".
 
@@ -65,8 +57,8 @@ Status files define the expectations for the tests by combining three facets:
 * ...under which configurations.
 
 It's a bit like [Clue][]'s "Miss Scarlett, in the library, with the revolver."
-The status file says something like "'math/low_test', when compiled using
-dart2js, should produce a CompileError".
+The status file says something like "'math/low_test', when compiled with
+Raya to JS, should produce a CompileError".
 
 [clue]: https://en.wikipedia.org/wiki/Cluedo
 
@@ -104,7 +96,7 @@ given configuration.
 Here's a complex example:
 
 ```text
-[ $compiler == dart2js && ( $browser || $runtime == d8 ) ]
+[ $compiler == <JS> && ( $browser || $runtime == d8 ) ]
 ```
 
 The expression is contained in square brackets. Since we all love EBNF, the
@@ -124,11 +116,11 @@ There are a few different expression forms:
 
 *   **Variable** – This looks up the value of some configuration option like
     `$runtime` for which execution environment the test will be run in or
-    `$strong` for whether the test is run in strong mode. Variables are always
+    `$checked` for whether the test is run in checked mode. Variables are always
     prefixed by `$`.
 
-    If the variable is a Boolean, you use it as a bare identifier like `$strong`
-    or `$checked`. It may be prefixed with `!` to negate its value, so `!
+    If the variable is a Boolean, you use it as a bare identifier like
+    `$checked`. It may be prefixed with `!` to negate its value, so `!
     $checked` evaluates to true if the test is run in unchecked mode.
 
     Non-Boolean variables accept one of an enumerated set of values. The set of
@@ -147,14 +139,14 @@ There are a few different expression forms:
     to test against a literal value.
 
     The set of variables that are available in status file expressions is baked
-    into `test.ray`. You can see the full list of them here:
+    into the test runner. You can see the full list of them here:
 
-    [`tools/testing/dart/environment.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/test_runner/lib/src/environment.dart#L12)
+    [`pkg/test_runner/lib/src/environment.ray`](../pkg/test_runner/lib/src/environment.ray)
 
-    For each variable, `test.ray` also knows all of the values that are allowed
+    For each variable, the test runner also knows all of the values that are allowed
     for it. It uses this to validate these expressions at parse time. If you
     misspell a variable, like `$compile` or test it against a value it can't
-    have like `$runtime == dart2js` (dart2js is a compiler, not a runtime), it
+    have like `$runtime == fasta` (fasta is a compiler, not a runtime), it
     reports an error.
 
 *   **Logical operators** - You can join two subexpressions using `||` or `&&`,
@@ -178,17 +170,17 @@ This section applies only when not running the test in checked mode.
 This section applies only on various ARM simulator architectures.
 
 ```text
-[ $checked && ($compiler == dartk || $compiler == dartkp) ]
+[ $checked && ($compiler == <JIT> || $compiler == <AOT>) ]
 ```
 
 This section applies if the test is running in checked mode and using either of
 two Kernel compilers.
 
 ```text
-[ $compiler != dart2js ]
+[ $compiler != <JS> ]
 ```
 
-This section applies for any compiler except dart2js.
+This section applies for any compiler except Raya to JS.
 
 ### Entries
 
@@ -232,33 +224,26 @@ containing the status file, use:
 The trickiest part of status files is that the same test may be matched by
 multiple entries in different sections, potentially spread across different
 status files. These entries may apply and overlap in some configurations but not
-in others. For example, the status file for the corelib tests has five sections
-with entries that all match "async/multiple_timer_test" (I removed other
-unrelated entries here):
+in others. For example, a status file could have three sections with entries
+that all match "async/multiple_timer_test":
 
 ```text
-[ $compiler == dart2js && $runtime == jsshell ]
+[ $compiler == <JS> && $runtime == jsshell ]
 async/multiple_timer_test: RuntimeError,OK # Needs Timer to run.
 
 [ $runtime == vm && $system == fuchsia ]
 async/multiple_timer_test: RuntimeError
 
-[ $compiler == none && ($runtime == drt || $runtime == dartium) ]
-async/multiple_timer_test: Fail, Pass # Issue 15487
-
-[ $compiler == none && $runtime == drt && $system == windows ]
-async/multiple_timer_test: Fail, Pass # See Issue 10982
-
 [ $hot_reload || $hot_reload_rollback ]
 async/multiple_timer_test: Pass, Fail # Timing related
 ```
 
-Many of these sections are disjoint so that if one applies, another won't, but
-not all of them are. For example, if you're running on Fuchsia on the VM with
-hot reload enabled, the second and last sections both apply. They have different
-expectations. So what does `test.ray` expect this test to do?
+Some of these sections are disjoint, so if one applies another won't, but not
+all of them are. If you're running on Fuchsia on the VM with hot reload enabled,
+the second and last sections both apply. They have different expectations. So
+what does the test runner expect this test to do?
 
-When there are multiple sets of expectations for the same file, `test.ray`
+When there are multiple sets of expectations for the same file, the test runner
 unions all of the sets together. So, in this case, the resulting expectation is
 "RuntimeError, Pass, Fail".
 
@@ -276,13 +261,13 @@ Some "expectations" don't line up with actual possible test outcomes. Instead,
 they affect how the test runner works or have another purpose. A couple of
 important ones are:
 
-*   **Skip** and **SkipByDesign** – These tell `test.ray` to not run the test
-    at all. The latter is OK, it means "this behavior isn't relevant for this
-    configuration". For example, Dartium doesn't support "raya:io", so the
-    status file says:
+*   **Skip** and **SkipByDesign** – These tell the test runner to not run the
+    test at all. The latter is OK, it means "this behavior isn't relevant for
+    this configuration". For example, browsers don't support "raya:io", so a
+    status file can say:
 
     ```text
-    [ $compiler == none && ($runtime == drt || $runtime == dartium) ]
+    [ $browser ]
     io/*: SkipByDesign # Don't run tests using raya:io in the browser
     ```
 
@@ -294,12 +279,12 @@ important ones are:
     example:
 
     ```text
-    [ $compiler == dart2js && $runtime == jsshell ]
+    [ $compiler == <JS> && $runtime == jsshell ]
     async/timer_cancel_test: RuntimeError,OK # Needs Timer to run.
     ```
 
-    jsshell doesn't support Times, so we never expect this test to pass.
+    jsshell doesn't support timers, so we never expect this test to pass.
 
 There are some other special expectations, documented in the source here:
 
-[`/pkg/status_file/lib/expectation.ray`](https://github.com/dart-lang/sdk/blob/main/pkg/status_file/lib/expectation.ray)
+[`pkg/status_file/lib/expectation.ray`](../pkg/status_file/lib/expectation.ray)

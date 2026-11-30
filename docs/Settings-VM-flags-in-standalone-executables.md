@@ -1,9 +1,12 @@
 # Setting VM flags in standalone executables
 
-Dart VM flags and options can be provided to any executable generated using `raya compile exe` via the `DART_VM_OPTIONS` environment variable.
+VM flags and options can be given to any executable built with `raya compile exe` through an environment
+variable: the one named `*_VM_OPTIONS` that `Options::GetEnvArguments` in `runtime/bin/main_options.cc` reads.
+The variable still has its upstream name; there is no `RAYA_`-prefixed spelling yet.
 
-`DART_VM_OPTIONS` should be set to a list of comma-separated flags and options with no whitespace. Options that allow for multiple values to be provided as comma-separated values are not supported (e.g., `--timeline-streams=Dart,GC,Compiler`).
+Set it to a comma-separated list of flags and options with no whitespace. Options that take several
+comma-separated values are not supported (for example `--timeline-streams=GC,Compiler`).
 
-Example of a valid `DART_VM_OPTIONS` environment variable:
+An example value:
 
-    DART_VM_OPTIONS=--random_seed=42,--verbose_gc
+    --random_seed=42,--verbose_gc
