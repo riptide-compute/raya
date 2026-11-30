@@ -14,7 +14,7 @@
 set -euo pipefail
 sdk="${1:?usage: $0 <dart-sdk>}"
 # the CLI: bin/dart in a build tree, bin/raya (native) in a release SDK
-cli="$cli"; [[ -e "$cli" || -e "$cli.exe" ]] || cli="$sdk/bin/raya"
+cli="$sdk/bin/dart"; [[ -e "$cli" || -e "$cli.exe" ]] || cli="$sdk/bin/raya"
 here="$(cd "$(dirname "$0")/.." && pwd)"
 # package_config.json needs a file URI for rootUri; under Git Bash on Windows "$here" is /c/..., not one.
 here_uri="$here"
