@@ -485,9 +485,12 @@ if (is_mac) {
       "$_out/libraya_aot_runtime.a",
       "$_out/link.txt",
     ]
+    # The runtime target's own out dir: obj/runtime/bin in a Raya build,
+    # obj/flutter/third_party/dart/runtime/bin when Evelyn embeds Raya.
+    _runtime_obj = get_label_info("../runtime/bin:dartaotruntime_product",
+                                  "target_out_dir")
     args = [
-      rebase_path("$root_out_dir/obj/runtime/bin/dartaotruntime_product.ninja",
-                  root_build_dir),
+      rebase_path("$_runtime_obj/dartaotruntime_product.ninja", root_build_dir),
       ".",
       rebase_path(_out, root_build_dir),
     ]
