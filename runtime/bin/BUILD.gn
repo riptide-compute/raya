@@ -79,30 +79,32 @@ config("export_api_symbols") {
   } else if (is_mac || is_ios) {
     # Raya (SP-019): raya_* too (raya_matmul_* in vm/raya_matrix.cc, bound by
     # Raya code through leaf @Native calls).
-    ldflags = [
-      "-Wl,-exported_symbol",
-      "-Wl,_Dart_*",
-      "-Wl,-exported_symbol",
-      "-Wl,_raya_*",
-      "-Wl,-exported_symbol",
-      "-Wl,_Raya_*",
-    ]
     if (is_asan || is_hwasan || is_lsan || is_msan || is_tsan || is_ubsan) {
       # Export everything so the sanitizers can intercept whatever they want.
       ldflags = [ "-rdynamic" ]
+    } else {
+      ldflags = [
+        "-Wl,-exported_symbol",
+        "-Wl,_Dart_*",
+        "-Wl,-exported_symbol",
+        "-Wl,_raya_*",
+        "-Wl,-exported_symbol",
+        "-Wl,_Raya_*",
+      ]
     }
     foreach(alias, raya_api_symbol_aliases) {
       ldflags += [ "-Wl,-alias,_${alias[1]},_${alias[0]}" ]
     }
   } else {
-    ldflags = [
-      "-Wl,--export-dynamic-symbol=Dart_*",
-      "-Wl,--export-dynamic-symbol=raya_*",
-      "-Wl,--export-dynamic-symbol=Raya_*",
-    ]
     if (is_asan || is_hwasan || is_lsan || is_msan || is_tsan || is_ubsan) {
       # Export everything so the sanitizers can intercept whatever they want.
       ldflags = [ "-rdynamic" ]
+    } else {
+      ldflags = [
+        "-Wl,--export-dynamic-symbol=Dart_*",
+        "-Wl,--export-dynamic-symbol=raya_*",
+        "-Wl,--export-dynamic-symbol=Raya_*",
+      ]
     }
     foreach(alias, raya_api_symbol_aliases) {
       ldflags += [ "-Wl,--defsym=${alias[0]}=${alias[1]}" ]
