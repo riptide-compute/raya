@@ -45,22 +45,22 @@ int main(int argc, char **argv) {
   int count = argc > 1 ? std::atoi(argv[1]) : 200000;
   size_t len; char *doc = make_doc(count, &len);
   auto t0 = now_ns();
-  long ids = 0, tags = 0, names = 0, oks = 0, metaA = 0, nulls = 0; double price = 0;
+  long long ids = 0, tags = 0, names = 0, oks = 0, metaA = 0, nulls = 0; double price = 0;
   {
     Parser ps{std::string_view(doc, len)};
     Value root = ps.parse();
     for (const Value &e : *std::get<std::unique_ptr<Array>>(root.v)) {
       const Object &o = *std::get<std::unique_ptr<Object>>(e.v);
-      ids += (long)std::get<double>(o.at("id").v);
-      names += (long)std::get<std::string>(o.at("name").v).size();
-      tags += (long)std::get<std::unique_ptr<Array>>(o.at("tags").v)->size();
+      ids += (long long)std::get<double>(o.at("id").v);
+      names += (long long)std::get<std::string>(o.at("name").v).size();
+      tags += (long long)std::get<std::unique_ptr<Array>>(o.at("tags").v)->size();
       price += std::get<double>(o.at("price").v);
       oks += std::get<bool>(o.at("ok").v);
       const Object &m = *std::get<std::unique_ptr<Object>>(o.at("meta").v);
-      metaA += (long)std::get<double>(m.at("a").v);
+      metaA += (long long)std::get<double>(m.at("a").v);
       nulls += std::holds_alternative<std::nullptr_t>(m.at("b").v);
     }
   }  // DOM freed inside the timed region, like the C version
   auto t1 = now_ns();
-  std::printf("CHECK %ld %ld %ld %ld %ld %ld %.2f %zu\nNS %llu\n", ids, names, tags, oks, metaA, nulls, price, len, (unsigned long long)(t1 - t0));
+  std::printf("CHECK %lld %lld %lld %lld %lld %lld %.2f %zu\nNS %llu\n", ids, names, tags, oks, metaA, nulls, price, len, (unsigned long long)(t1 - t0));
 }

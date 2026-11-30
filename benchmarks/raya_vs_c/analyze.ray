@@ -152,7 +152,8 @@ void main(List<String> args) {
         '${r['status']} | ${(r['load_max'] as double).toStringAsFixed(1)} |');
   }
   // Binary sizes (bytes) of the hello-world executables.
-  final sizes = {for (final l in ['raya', 'c', 'cpp']) l: File('bin/hello_$l').lengthSync()};
+  final exe = Platform.isWindows ? '.exe' : '';
+  final sizes = {for (final l in ['raya', 'c', 'cpp']) l: File('bin/hello_$l$exe').lengthSync()};
   md
     ..writeln()
     ..writeln('### Hello-world executable size')

@@ -2,6 +2,7 @@
 // impl "trig": the classic way: lengths with sqrt, angle = acos(dot / (|a| |b|)), compare with pi/4.
 // impl "rational": the same question as an exact integer test: dot >= 0 and 2 dot^2 >= Q(a) Q(b)
 //   (sin^2 of the angle = 1 - dot^2 / (Q(a) Q(b)) <= 1/2; Q = squared length). One thread.
+#define _USE_MATH_DEFINES  // M_PI from the Windows CRT
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>

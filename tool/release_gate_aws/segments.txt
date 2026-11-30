@@ -28,6 +28,6 @@ gates 2/3	mlw
 docs-build	mlw
 # extras (EXTRAS=1): on the zip under test (the candidate packaged from the build)
 docs-release	mlw
-bench	ml
+bench	mlw
 # release smoke on the candidate zip (RG_EXPECT_VERSION: the version it must print)
 smoke	mlw

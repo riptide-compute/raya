@@ -6,8 +6,8 @@
 #include <cstring>
 #include <vector>
 #include "bench.h"
-static int va(long i) { return (int)((i * 7919) % 255) - 127; }
-static int vb(long i) { return (int)((i * 104729 + 13) % 255) - 127; }
+static int va(long long i) { return (int)((i * 7919) % 255) - 127; }
+static int vb(long long i) { return (int)((i * 104729 + 13) % 255) - 127; }
 template <class T, class Acc> static uint64_t run(long n, std::vector<Acc> &c, T scale_div) {
   std::vector<T> a(n * n), b(n * n);
   for (long i = 0; i < n * n; i++) { a[i] = (T)(va(i) / scale_div); b[i] = (T)(vb(i) / scale_div); }
