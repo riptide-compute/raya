@@ -98,7 +98,8 @@ The names hold all the way down to the symbols:
 - **Functions**: `bin/rayavm` and `bin/rayaaotruntime` (and executables built by `raya compile exe`) export every
   function of `raya_api.h`, `raya_native_api.h` and `raya_tools_api.h` under its `Raya_` name, so a library may
   also call them directly (on Linux the names resolve when the library loads; on macOS link with
-  `-undefined dynamic_lookup`; on Windows link against `bin/rayavm.lib`, which works in programs run by `rayavm`).
+  `-undefined dynamic_lookup`; on Windows `bin/rayavm.lib` imports them from `rayavm.exe`, so prefer the `_DL`
+  calls for a DLL that must also load into a `raya compile exe` program).
 - **The `_DL` table**: `NativeApi.initializeApiDLData` lists each function under its `Raya_` name, and
   `Raya_InitializeApiDL` (in `raya_api_dl.c`) looks those entries up. It returns -1 if the runtime has none.
 
