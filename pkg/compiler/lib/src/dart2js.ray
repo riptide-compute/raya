@@ -637,7 +637,7 @@ Future<api.CompilationResult> compile(
 
   if (invoker == null) {
     final message =
-        "The 'dart2js' entrypoint script is deprecated, "
+        "The Raya to JS compiler's entrypoint script is deprecated, "
         "please use 'raya compile js' instead.";
     // Aside from asking for `-h`, dart2js fails when it is invoked from its
     // snapshot directly and not using the supported workflows.  However, we
@@ -1051,9 +1051,9 @@ void help() {
   // used to print an error message.
   print(
     '''
-Compile Dart to JavaScript.
+Compile Raya to JavaScript (Raya to JS).
 
-Usage: raya compile js [arguments] <dart entry point>
+Usage: raya compile js [arguments] <raya entry point>
   -h, --help      Print this usage information.
   -h -v           Show detailed information about all options.
   -o, --output    Write the output to <file name>.
@@ -1071,9 +1071,9 @@ Usage: raya compile js [arguments] <dart entry point>
 void verboseHelp() {
   print(
     r'''
-Compile Dart to JavaScript.
+Compile Raya to JavaScript (Raya to JS).
 
-Usage: raya compile js [arguments] <dart entry point>
+Usage: raya compile js [arguments] <raya entry point>
   -h, /h, /?, --help
     Print this usage information (add -v for information about all options).
 
@@ -1156,7 +1156,7 @@ Usage: raya compile js [arguments] <dart entry point>
     -O2
        Enables optimizations that respect the language semantics and are safe
        for all programs. It however changes the string representation of types,
-       which will no longer be consistent with the Dart VM or DDC.
+       which will no longer be consistent with the Raya VM or DDC.
 
        Equivalent to calling the compiler with these extra flags:
         --minify
@@ -1200,7 +1200,7 @@ these flags if you have enough test coverage to ensure they are safe to use:
 
   --omit-implicit-checks
     Omit implicit runtime checks, such as parameter checks and implicit
-    downcasts. These checks are included by default in Dart 2.0. By
+    downcasts. These checks are included by default. By
     using this flag the checks are removed, however the compiler will assume
     that all such checks were valid and may use this information for
     optimizations. Use this option only if you have enough testing to ensure
@@ -1264,7 +1264,7 @@ be removed in a future version:
 void helpAndExit(bool wantHelp, bool wantVersion, bool verbose) {
   if (wantVersion) {
     var version = (buildID == null) ? '<non-SDK build>' : buildID;
-    print('Dart-to-JavaScript compiler (dart2js) version: $version');
+    print('Raya to JS compiler version: $version');
   }
   if (wantHelp) {
     if (verbose) {
