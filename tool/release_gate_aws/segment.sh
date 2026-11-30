@@ -153,13 +153,19 @@ smoke)
   # the snapshot runs on the SDK's AOT runtime (macOS 27 killed it when the runtime mapped an ELF snapshot's code)
   x() { local b="$1"; shift; env -i PATH="$s/bin:/usr/bin:/bin:/usr/sbin:/sbin${SYSTEMROOT:+:$PATH}" HOME="$t/home" USERPROFILE="$t/home" \
           SYSTEMROOT="${SYSTEMROOT:-}" TEMP="$t" TMP="$t" "$s/bin/$b$exe" "$@"; }
-  export -f x
-  chk "run aot-snapshot" bash -c 'cd "$1" && x dartaotruntime hello.aot | grep -x "Hello, Raya!"' _ "$t/w"
+  # the SDK's AOT runtime, gen_snapshot, AOT front end and platform, whatever this SDK names them
+  aotrt=""; for b in rayaaotruntime raya_aot_runtime raya-aot-runtime dartaotruntime; do
+    [[ -x "$s/bin/$b$exe" ]] && { aotrt="$b"; break; }; done
+  gsnap="$(cd "$s/bin" && ls utils/*gen_snapshot*$exe 2>/dev/null | head -1)"; gsnap="${gsnap%$exe}"
+  gkaot="$(ls "$s"/bin/snapshots/gen_kernel_aot*.snapshot 2>/dev/null | head -1)"
+  vmplat="$(ls "$s"/lib/_internal/vm_platform_strong.dill "$s"/lib/_internal/vm_platform.dill 2>/dev/null | head -1)"
+  export -f x; export aotrt gsnap gkaot vmplat
+  chk "run aot-snapshot" bash -c 'cd "$1" && x "$aotrt" hello.aot | grep -x "Hello, Raya!"' _ "$t/w"
   # an ELF snapshot (gen_snapshot's portable format, what --target-os=linux|android emit) on every host's runtime
-  chk "run ELF aot-snapshot" bash -c 'cd "$1" && x dartaotruntime "$s/bin/snapshots/gen_kernel_aot.dart.snapshot" --aot \
-      --platform="$s/lib/_internal/vm_platform_strong.dill" -o hello_aot.dill hello.ray >/dev/null \
-    && x utils/gen_snapshot --snapshot-kind=app-aot-elf --elf=hello.elf hello_aot.dill >/dev/null \
-    && x dartaotruntime hello.elf | grep -x "Hello, Raya!"' _ "$t/w"
+  chk "run ELF aot-snapshot" bash -c 'cd "$1" && x "$aotrt" "$gkaot" --aot \
+      --platform="$vmplat" -o hello_aot.dill hello.ray >/dev/null \
+    && x "$gsnap" --snapshot-kind=app-aot-elf --elf=hello.elf hello_aot.dill >/dev/null \
+    && x "$aotrt" hello.elf | grep -x "Hello, Raya!"' _ "$t/w"
   rm -rf "$t" ;;
 gates)
   k=1; n=1; [[ -n "${2:-}" ]] && { k=${2%/*}; n=${2#*/}; }
