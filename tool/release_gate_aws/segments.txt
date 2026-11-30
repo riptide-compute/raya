@@ -1,0 +1,33 @@
+# The release gate's segments, in the order a host runs them (longest first). Same names as the GitHub workflow's
+# matrix (.github/workflows/release-gate.yml on ci/release-gate); segment.sh runs each one.
+# <segment>	<platforms: m = macos-arm64 + macos-x64, l = linux-x64 + linux-arm64, w = windows-x64>
+guards	mlw
+guards-release	mlw
+san asan	ml
+san tsan	ml
+suite dartkp dart_precompiled vm-suite 2/3	mlw
+suite dartkp dart_precompiled vm-suite 3/3	mlw
+suite dartkp dart_precompiled language 7/8	mlw
+dm	ml
+suite dartkp dart_precompiled language 1/8	mlw
+suite dartkp dart_precompiled language 2/8	mlw
+suite dartkp dart_precompiled language 4/8	mlw
+suite dartkp dart_precompiled language 5/8	mlw
+suite dartkp dart_precompiled language 8/8	mlw
+suite dartkp dart_precompiled standalone 1/2	mlw
+suite dartkp dart_precompiled vm-suite 1/3	mlw
+suite dartkp dart_precompiled language 3/8	mlw
+suite dartkp dart_precompiled language 6/8	mlw
+suite dartkp dart_precompiled standalone 2/2	mlw
+suite dartk vm vm-suite 1/2	mlw
+gates 1/3	mlw
+suite dartk vm standalone	mlw
+suite dartk vm vm-suite 2/2	mlw
+gates 3/3	mlw
+gates 2/3	mlw
+docs-build	mlw
+# extras (EXTRAS=1): on the zip under test (the candidate packaged from the build)
+docs-release	mlw
+bench	ml
+# release smoke on the candidate zip (RG_EXPECT_VERSION: the version it must print)
+smoke	mlw
