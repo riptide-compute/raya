@@ -149,7 +149,8 @@ void main() {
       '{"version": 1, "packages": {"foo": [1]}}',
     ]) {
       _writeIndex(bad);
-      await pubGet(warning: contains('raya_generated/index.json'));
+      // The warning names the index with the platform's separators.
+      await pubGet(warning: contains(p.join('raya_generated', 'index.json')));
       expect(_config(), before, reason: bad);
     }
   });

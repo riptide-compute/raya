@@ -1062,7 +1062,9 @@ class NativeAssetsBuildRunner {
       final modifiedDuringBuild = await dependenciesHashes.updateHashes(
         [
           ...dartSources.where(
-            (e) => e != packageLayout.packageConfigUri && !_isImmutable(e),
+            (e) =>
+                !_sameFile(e, packageLayout.packageConfigUri) &&
+                !_isImmutable(e),
           ),
           // Raya (SP-026): the package config without the `rayaGenerated`
           // entries, which a sources pass rewrites: a change there must not
@@ -1084,6 +1086,13 @@ class NativeAssetsBuildRunner {
 
   // TODO(https://github.com/dart-lang/pub/issues/4577): Use immutability bit
   // when available.
+  /// Whether [a] and [b] name the same file. Raya: Windows paths are
+  /// case-insensitive, and a compile's depfile spells the drive letter in lower
+  /// case (`c:\...`) where the package layout has `C:\...`.
+  static bool _sameFile(Uri a, Uri b) => Platform.isWindows
+      ? a.toFilePath().toLowerCase() == b.toFilePath().toLowerCase()
+      : a == b;
+
   static bool _isImmutable(Uri e) =>
       e.toFilePath(windows: false).contains('/hosted/pub.dev/');
 

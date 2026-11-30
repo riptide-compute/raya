@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 import 'raya:async';
-import 'raya:io' show FileLock, Platform, pid;
+import 'raya:io' show FileLock, Platform, RandomAccessFile, pid;
 import 'package:file/file.ray';
 
 import 'package:logging/logging.ray';
@@ -86,6 +86,22 @@ Future<T> _runUnderFileLock<T>(
 }) async {
   if (!await file.exists()) await file.create(recursive: true);
   final randomAccessFile = await file.open(mode: .write);
+  // Raya: closed when done. An open handle keeps the lock file (and so its
+  // folder) from being deleted on Windows.
+  try {
+    return await _lockAndRun(randomAccessFile, file, callback, timeout, logger);
+  } finally {
+    await randomAccessFile.close();
+  }
+}
+
+Future<T> _lockAndRun<T>(
+  RandomAccessFile randomAccessFile,
+  File file,
+  Future<T> Function() callback,
+  Duration? timeout,
+  Logger? logger,
+) async {
   var printed = false;
   var errorFromCallback = false;
   final stopwatch = Stopwatch()..start();
