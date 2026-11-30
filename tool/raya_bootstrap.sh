@@ -22,7 +22,11 @@ if [[ "${1:-}" == "--download" ]]; then
   [[ -n "$tag" ]] || { echo "no Raya release ${2:-} found" >&2; exit 1; }
   asset="raya-$ver-$os-$arch.zip"; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   curl -fSL "https://github.com/riptide-compute/raya/releases/download/$tag/$asset" -o "$tmp/$asset"
-  rm -rf "$root/tools/sdks/dart-sdk" && mkdir -p "$root/tools/sdks" && (cd "$tmp" && unzip -q "$asset") && mv "$tmp/dart-sdk" "$root/tools/sdks/dart-sdk"
+  # release zips hold raya-sdk/ (0.4.0 on; dart-sdk/ before); the build keeps its bootstrap at tools/sdks/dart-sdk
+  rm -rf "$root/tools/sdks/dart-sdk" && mkdir -p "$root/tools/sdks" && (cd "$tmp" && unzip -q "$asset")
+  zsdk="$tmp/raya-sdk"; [[ -d "$zsdk" ]] || zsdk="$tmp/dart-sdk"
+  mv "$zsdk" "$root/tools/sdks/dart-sdk"
+  python3 "$root/tool/raya_package_sdk.py" --restore-build-names "$root/tools/sdks/dart-sdk"
   echo "bootstrap: $("$root/tools/sdks/dart-sdk/bin/raya" --version)"
   exit 0
 fi
@@ -37,4 +41,5 @@ fi
 [[ -d "$store/current" ]] || { echo "no bootstrap at $store/current (is the Riptide SSD mounted?)" >&2; exit 1; }
 rm -rf "$root/tools/sdks/dart-sdk"
 cp -R "$store/current" "$root/tools/sdks/dart-sdk"
+python3 "$root/tool/raya_package_sdk.py" --restore-build-names "$root/tools/sdks/dart-sdk"
 echo "bootstrap: $("$root/tools/sdks/dart-sdk/bin/raya" --version)"
