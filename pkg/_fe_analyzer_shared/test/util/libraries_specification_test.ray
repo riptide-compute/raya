@@ -805,6 +805,62 @@ void main() {
       );
     });
 
+    // Raya (SP-033): the SDK's libraries file names its JavaScript targets
+    // raya2js and raya2js_server; dart2js and dart2js_server find them, and
+    // the other way round (an embedder's file that keeps the upstream names).
+    test('raya2js and dart2js name the same target', () async {
+      var thisFile = 'f.json';
+      var thisUri = specUri.resolve(thisFile);
+      var sdkFile = 'sdk/libraries.json';
+      var sdkUri = thisUri.resolve(sdkFile);
+      var thisJsonString =
+          '''
+      {
+        "dart2js": {
+          "include": [{"path": "$sdkFile", "target": "dart2js"}],
+          "libraries": {"ui": {"uri": "ui.ray"}}
+        },
+        "web": {
+          "include": [{"target": "raya2js"}],
+          "libraries": {}
+        }
+      }
+      ''';
+      var sdkJsonString = '''
+      {
+        "raya2js": {
+          "include": [{"target": "_raya2js_common"}],
+          "libraries": {}
+        },
+        "raya2js_server": {
+          "include": [{"target": "_raya2js_common"}],
+          "libraries": {}
+        },
+        "_raya2js_common": {
+          "libraries": {"html": {"uri": "html/raya2js/html_raya2js.ray"}}
+        }
+      }''';
+      var spec = await LibrariesSpecification.load(
+        thisUri,
+        read({thisUri: thisJsonString, sdkUri: sdkJsonString}),
+      );
+      var html = sdkUri.resolve('html/raya2js/html_raya2js.ray');
+      expect(spec.specificationFor('dart2js').libraryInfoFor('html')!.uri, html);
+      expect(spec.specificationFor('raya2js').libraryInfoFor('html')!.uri, html);
+      expect(
+        spec.specificationFor('raya2js').libraryInfoFor('ui')!.uri,
+        thisUri.resolve('ui.ray'),
+      );
+      expect(spec.specificationFor('web').libraryInfoFor('html')!.uri, html);
+      var sdk = await LibrariesSpecification.load(
+        sdkUri,
+        read({sdkUri: sdkJsonString}),
+      );
+      for (var name in ['dart2js', 'dart2js_server', 'raya2js', 'raya2js_server']) {
+        expect(sdk.specificationFor(name).libraryInfoFor('html')!.uri, html);
+      }
+    });
+
     test('internal include works transitively', () async {
       var jsonString = '''
       {
