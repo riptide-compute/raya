@@ -34,9 +34,9 @@ HOST_ARCH="$(get_host_arch | tr '[:lower:]' '[:upper:]')"
 DART_CONFIGURATION=${DART_CONFIGURATION:-Release$HOST_ARCH}
 BIN_DIR="$OUT_DIR/$DART_CONFIGURATION"
 
-BINARYEN="$BIN_DIR/wasm-opt"
-DART="$BIN_DIR/dart"
-DART_AOT_RUNTIME="$BIN_DIR/dartaotruntime"
+BINARYEN="$BIN_DIR/wasm-opt$EXE_SUFFIX"
+DART="$BIN_DIR/dart$EXE_SUFFIX"
+DART_AOT_RUNTIME="$BIN_DIR/dartaotruntime$EXE_SUFFIX"
 LIBRARIES_JSON_ARG="--libraries-spec=$SDK_DIR/sdk/lib/libraries.json"
 
 RUN_BINARYEN=1

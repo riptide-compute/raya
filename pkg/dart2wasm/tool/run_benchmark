@@ -32,12 +32,14 @@ RUN_WASM="$SDK_DIR/pkg/dart2wasm/bin/run_wasm.js"
 function host_os() {
   if [[ `uname` == 'Darwin' ]]; then
     echo 'macos'
+  elif [[ -n "$EXE_SUFFIX" ]]; then
+    echo 'windows'
   else
     echo 'linux'
   fi
 }
 
-D8_BIN="$SDK_DIR/third_party/d8/$(host_os)/$(get_host_arch)/d8"
+D8_BIN="$SDK_DIR/third_party/d8/$(host_os)/$(get_host_arch)/d8$EXE_SUFFIX"
 JSSHELL_BIN="$SDK_DIR/third_party/firefox_jsshell/js"
 JSC_BIN="$SDK_DIR/third_party/jsc/jsc"
 
