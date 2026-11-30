@@ -42,7 +42,9 @@ Future<void> main(List<String> args) async {
   final out = outDir.absolute.path;
 
   final link = ninja.firstWhere(
-    (l) => l.startsWith('build ./dartaotruntime_product ') || l.startsWith('build dartaotruntime_product '),
+    // `build ./dartaotruntime_product exe.unstripped/...: link` in a Raya build; `build ./dartaotruntime_product: link`
+    // when Evelyn embeds Raya (no unstripped output).
+    (l) => RegExp(r'^build (\./)?dartaotruntime_product[ :]').hasMatch(l),
     orElse: () => throw 'no dartaotruntime_product link step in ${args[0]}',
   );
   final inputs = words(link.substring(link.indexOf(': link ') + ': link '.length)).takeWhile((w) => !w.startsWith('|'));
