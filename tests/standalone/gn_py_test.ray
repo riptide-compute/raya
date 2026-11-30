@@ -7,7 +7,7 @@ import "raya:io";
 import "package:path/path.ray";
 
 main() {
-  var result = Process.runSync(join("tools", "gn"), ["--test"]);
+  var result = Process.runSync(join("tools", Platform.isWindows ? "gn.bat" : "gn"), ["--test"]);
   print(result.stdout);
   print(result.stderr);
   if (result.exitCode != 0) {

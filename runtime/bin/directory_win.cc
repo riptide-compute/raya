@@ -313,10 +313,7 @@ class RecursiveDeleter {
     // All content deleted successfully, try to delete directory.
     // Drop the "\" from the end of the path.
     path_.Reset(path_length - 1);
-    if (RemoveDirectoryW(path()) != 0) {
-      return true;
-    }
-    return !fail_on_missing && IsDoesNotExistError(GetLastError());
+    return RemoveEmptiedDirectory(fail_on_missing);
   }
 
   bool DeleteEntry(LPWIN32_FIND_DATAW find_file_data) {
@@ -350,10 +347,16 @@ class RecursiveDeleter {
     // If we failed because the file is read-only, make it writeable and try
     // again. This mirrors Linux/Mac where a directory containing read-only
     // files can still be recursively deleted.
-    if (error == ERROR_ACCESS_DENIED) {
+    //
+    // ERROR_ACCESS_DENIED is also what a file that another handle is deleting
+    // at the same time gives (delete pending): it goes away as soon as that
+    // handle closes. Raya: wait for that briefly instead of failing the whole
+    // recursive delete (standalone/io/directory_delete_race_test).
+    for (int attempt = 0; error == ERROR_ACCESS_DENIED && attempt < kRetries;
+         attempt++) {
       DWORD attributes = GetFileAttributesW(path());
       if (attributes == INVALID_FILE_ATTRIBUTES) {
-        return false;
+        return IsDoesNotExistError(GetLastError()) && !fail_on_missing;
       }
 
       if ((attributes & FILE_ATTRIBUTE_READONLY) == FILE_ATTRIBUTE_READONLY) {
@@ -362,17 +365,42 @@ class RecursiveDeleter {
         if (SetFileAttributesW(path(), attributes) == 0) {
           return false;
         }
+      } else {
+        Sleep(attempt < 4 ? 0 : 1);
+      }
 
-        if (DeleteFileW(path()) != 0) {
-          return true;
-        }
-        if (IsDoesNotExistError(GetLastError())) {
-          return !fail_on_missing;
-        }
+      if (DeleteFileW(path()) != 0) {
+        return true;
+      }
+      error = GetLastError();
+      if (IsDoesNotExistError(error)) {
+        return !fail_on_missing;
       }
     }
+    SetLastError(error);
     return false;
   }
+
+  // RemoveDirectoryW of a directory whose last entries are still pending
+  // deletion by other handles fails with ERROR_DIR_NOT_EMPTY until they close.
+  bool RemoveEmptiedDirectory(bool fail_on_missing) {
+    for (int attempt = 0;; attempt++) {
+      if (RemoveDirectoryW(path()) != 0) {
+        return true;
+      }
+      DWORD error = GetLastError();
+      if (IsDoesNotExistError(error)) {
+        return !fail_on_missing;
+      }
+      if (error != ERROR_DIR_NOT_EMPTY || attempt == kRetries) {
+        SetLastError(error);
+        return false;
+      }
+      Sleep(attempt < 4 ? 0 : 1);
+    }
+  }
+
+  static constexpr int kRetries = 100;
 
   PathBuffer path_;
 };

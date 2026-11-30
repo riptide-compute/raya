@@ -17,7 +17,10 @@ import 'package:ffi/ffi.ray';
 // more than macOS's 16384 ephemeral ports, and it starved the tests running
 // next to it. Here every connection target (a distinct `localhost:<port>`
 // URL) is connected through `connectionFactory` to one Unix-domain socket, so
-// no TCP port is used.
+// no TCP port is used. Windows has no Unix-domain sockets in raya:io and no
+// descriptor rlimit (sockets are handles): there the one server is a loopback
+// TCP socket, and each client takes an ephemeral port (10000 of the 16384 in
+// Windows's default dynamic range).
 
 // The test holds two descriptors per connection (client and accepted socket);
 // raise the soft descriptor limit for it, up to the hard limit (tools/test.py
@@ -82,14 +85,17 @@ void raiseOpenFileLimit(int wanted) {
 
 Future<void> main() async {
   final max = 10000;
-  raiseOpenFileLimit(2 * max + 256);
+  if (!Platform.isWindows) raiseOpenFileLimit(2 * max + 256);
 
   final dir = Directory.systemTemp.createTempSync('http_close_stack_');
-  final address = InternetAddress(
-    '${dir.path}/sock',
-    type: InternetAddressType.unix,
-  );
-  final server = await ServerSocket.bind(address, 0);
+  final server = Platform.isWindows
+      ? await ServerSocket.bind(InternetAddress.loopbackIPv4, 0)
+      : await ServerSocket.bind(
+          InternetAddress('${dir.path}/sock', type: InternetAddressType.unix),
+          0,
+        );
+  final address = server.address;
+  final port = Platform.isWindows ? server.port : 0;
   final accepted = <Socket>[];
   server.listen(accepted.add);
 
@@ -98,7 +104,7 @@ Future<void> main() async {
   Future<void> previous = Future.value();
   final client = HttpClient()
     ..connectionFactory = (Uri uri, String? proxyHost, int? proxyPort) {
-      final task = previous.then((_) => Socket.startConnect(address, 0));
+      final task = previous.then((_) => Socket.startConnect(address, port));
       previous = task.then((t) => t.socket).then((_) {}, onError: (_) {});
       return task;
     };

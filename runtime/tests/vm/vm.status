@@ -199,6 +199,8 @@ dart/spawn_shutdown_test: Skip # OOM crash can bring down the OS.
 [ $system == windows ]
 cc/CorelibCompilerStats: Skip
 dart/disassemble_determinism_test: Slow, Pass # Times out on slower bots.
+dart/entrypoints_verification_test: SkipByDesign # Its helper DLL calls Dart_* from a shared library, which on Windows needs an import library of the executable; //BUILD.gn doesn't build it there.
+dart/thread_priority_linux_test: SkipByDesign # Linux nice values (--worker-thread-priority=12); Windows priorities are the THREAD_PRIORITY_* levels, which 12 isn't.
 
 [ $qemu ]
 cc/ManyClasses: SkipSlow # Generates 100k classes, slow on emulated architectures.
