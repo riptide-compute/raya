@@ -3493,7 +3493,7 @@ LinterLintCode:
   avoidWebLibrariesInFlutter:
     type: lint
     parameters: none
-    problemMessage: "Don't use web-only libraries outside Flutter web plugins."
+    problemMessage: "Don't use web-only libraries outside Evelyn web plugins."
     correctionMessage: "Try finding a different library for your needs."
     state:
       experimental: "2.6"
@@ -5635,8 +5635,8 @@ LinterLintCode:
   flutterStyleTodos:
     type: lint
     parameters: none
-    problemMessage: "To-do comment doesn't follow the Flutter style."
-    correctionMessage: "Try following the Flutter style for to-do comments."
+    problemMessage: "To-do comment doesn't follow the Evelyn style."
+    correctionMessage: "Try following the Evelyn style for to-do comments."
     state:
       stable: "2.1"
     categories: [style]
@@ -6003,7 +6003,7 @@ LinterLintCode:
   invalidCasePatterns:
     type: lint
     parameters: none
-    problemMessage: "This expression is not valid in a 'case' clause in Dart 3.0."
+    problemMessage: "This expression is not valid in a 'case' clause in language version 3.0."
     correctionMessage: "Try refactoring the expression to be valid in 3.0."
     state:
       experimental: "3.0"
@@ -6246,8 +6246,8 @@ LinterLintCode:
       Object p0: undocumented
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
-    problemMessage: "Cast from '#p0' to '#p1' casts a Dart value to a JS interop type, which might not be platform-consistent."
-    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between Dart types and JS interop types."
+    problemMessage: "Cast from '#p0' to '#p1' casts a Raya value to a JS interop type, which might not be platform-consistent."
+    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between Raya types and JS interop types."
     state:
       stable: "3.5"
     categories: [errorProne, web]
@@ -6467,8 +6467,8 @@ LinterLintCode:
       Object p0: undocumented
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
-    problemMessage: "Runtime check between '#p0' and '#p1' checks whether a Dart value is a JS interop type, which might not be platform-consistent."
-    correctionMessage: "Try using 'isA' from 'raya:js_interop' to check if the Dart value is a JS interop type."
+    problemMessage: "Runtime check between '#p0' and '#p1' checks whether a Raya value is a JS interop type, which might not be platform-consistent."
+    correctionMessage: "Try using 'isA' from 'raya:js_interop' to check if the Raya value is a JS interop type."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsAsDart:
     type: lint
@@ -6476,8 +6476,8 @@ LinterLintCode:
       Object p0: undocumented
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
-    problemMessage: "Cast from '#p0' to '#p1' casts a JS interop value to a Dart type, which might not be platform-consistent."
-    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between JS interop types and Dart types."
+    problemMessage: "Cast from '#p0' to '#p1' casts a JS interop value to a Raya type, which might not be platform-consistent."
+    correctionMessage: "Try using conversion methods from 'raya:js_interop' to convert between JS interop types and Raya types."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsAsIncompatibleJs:
     type: lint
@@ -6493,7 +6493,7 @@ LinterLintCode:
       Object p0: undocumented
       Object p1: undocumented
     sharedName: invalidRuntimeCheckWithJsInteropTypes
-    problemMessage: "Runtime check between '#p0' and '#p1' checks whether a JS interop value is a Dart type, which might not be platform-consistent."
+    problemMessage: "Runtime check between '#p0' and '#p1' checks whether a JS interop value is a Raya type, which might not be platform-consistent."
     hasPublishedDocs: false
   invalidRuntimeCheckWithJsInteropTypesJsIsInconsistentJs:
     type: lint

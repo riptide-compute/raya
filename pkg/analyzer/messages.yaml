@@ -206,8 +206,8 @@ AnalysisOptionsWarningCode:
   analysisOptionsDeprecatedPlugins:
     type: staticWarning
     parameters: none
-    problemMessage: Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
-    correctionMessage: See https://dart.dev/tools/analyzer-plugins for documentation regarding the new analyzer plugin system.
+    problemMessage: Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
+    correctionMessage: See https://github.com/riptide-compute/raya/tree/main/docs/raya for documentation regarding the new analyzer plugin system.
     hasPublishedDocs: false
     comment: |-
       A warning code indicating that legacy plugins are deprecated.
@@ -645,7 +645,7 @@ AnalysisOptionsWarningCode:
     parameters:
       String ruleName: the rule name
       String sdkVersion: the SDK version in which the lint was removed
-    problemMessage: "'#ruleName' was removed in Dart '#sdkVersion'"
+    problemMessage: "'#ruleName' was removed in SDK version '#sdkVersion'"
     correctionMessage: "Try removing the reference to '#ruleName'."
     hasPublishedDocs: true
     documentation: |-
@@ -685,7 +685,7 @@ AnalysisOptionsWarningCode:
       String ruleName: the rule name
       String sdkVersion: the SDK version in which the lint was removed
       String replacingLintName: the name of a replacing lint
-    problemMessage: "'#ruleName' was replaced by '#replacingLintName' in Dart '#sdkVersion'."
+    problemMessage: "'#ruleName' was replaced by '#replacingLintName' in SDK version '#sdkVersion'."
     correctionMessage: "Replace '#ruleName' with '#replacingLintName'."
     hasPublishedDocs: false
     comment: |-
@@ -11279,7 +11279,7 @@ CompileTimeErrorCode:
       String p0: the name of the library
     removedIn: "3.10"
     problemMessage: "Required library '#p0' is missing."
-    correctionMessage: Re-install the Dart or Flutter SDK.
+    correctionMessage: Re-install the Raya SDK.
     hasPublishedDocs: true
     documentation: |-
       #### Description
@@ -19658,7 +19658,7 @@ CompileTimeErrorCode:
   useOfNativeExtension:
     type: compileTimeError
     parameters: none
-    problemMessage: Dart native extensions are deprecated and aren't available in Dart 2.15.
+    problemMessage: Native extensions are deprecated and aren't available in Raya.
     correctionMessage: "Try using raya:ffi for C interop."
     hasPublishedDocs: true
     documentation: |-
@@ -24914,7 +24914,7 @@ ScannerErrorCode:
     parameters: none
     problemMessage: Unterminated multi-line comment.
     hasPublishedDocs: false
-    correctionMessage: Try terminating the comment with '*/', or removing any unbalanced occurrences of '/*' (because comments nest in Dart).
+    correctionMessage: Try terminating the comment with '*/', or removing any unbalanced occurrences of '/*' (because comments nest in Raya).
   unterminatedStringLiteral:
     type: syntacticError
     parameters: none
@@ -27589,8 +27589,8 @@ WarningCode:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override number must begin with '@dart'."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override number must begin with '@dart'."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
     documentation: |-
       #### Description
@@ -27629,43 +27629,43 @@ WarningCode:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override comment must be specified with the word 'dart' in all lower case."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override comment must be specified with the word 'dart' in all lower case."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLanguageVersionOverrideNumber:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override comment must be specified with a version number, like '2.0', after the '=' character."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override comment must be specified with a version number, like '2.0', after the '=' character."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLanguageVersionOverridePrefix:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override number can't be prefixed with a letter."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override number can't be prefixed with a letter."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLanguageVersionOverrideTrailingCharacters:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override comment can't be followed by any non-whitespace characters."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override comment can't be followed by any non-whitespace characters."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLanguageVersionOverrideTwoSlashes:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: The Dart language version override comment must be specified with exactly two slashes.
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: The Raya language version override comment must be specified with exactly two slashes.
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLanguageVersionOverrideEquals:
     type: staticWarning
     parameters: none
     sharedName: invalidLanguageVersionOverride
-    problemMessage: "The Dart language version override comment must be specified with an '=' character."
-    correctionMessage: "Specify a Dart language version override with a comment like '// @dart = 2.0'."
+    problemMessage: "The Raya language version override comment must be specified with an '=' character."
+    correctionMessage: "Specify a Raya language version override with a comment like '// @dart = 2.0'."
     hasPublishedDocs: true
   invalidLiteralAnnotation:
     type: staticWarning
@@ -29439,7 +29439,7 @@ WarningCode:
     parameters:
       String ruleName: the rule name
       String since: the SDK version in which the lint was removed
-    problemMessage: "'#ruleName' was removed in Dart '#since'"
+    problemMessage: "'#ruleName' was removed in SDK version '#since'"
     correctionMessage: "Remove the reference to '#ruleName'."
     hasPublishedDocs: true
     comment: |-
@@ -29480,7 +29480,7 @@ WarningCode:
       String ruleName: the rule name
       String since: the SDK version in which the lint was removed
       String replacement: the name of a replacing lint
-    problemMessage: "'#ruleName' was replaced by '#replacement' in Dart '#since'."
+    problemMessage: "'#ruleName' was replaced by '#replacement' in SDK version '#since'."
     correctionMessage: "Replace '#ruleName' with '#replacement'."
     hasPublishedDocs: false
     comment: |-
