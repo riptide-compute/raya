@@ -239,7 +239,7 @@ environment:
         if (name is! String) {
           _error('SDK names must be strings.', nameNode.span);
         } else if (name == 'dart') {
-          _error('Use "sdk" to for Dart SDK constraints.', nameNode.span);
+          _error('Use "sdk" for Raya SDK constraints.', nameNode.span);
         }
         if (name == 'sdk') return;
 

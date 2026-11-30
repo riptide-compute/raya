@@ -120,7 +120,7 @@ Only packages currently missing that PROPERTY will be included unless
   Future<void> runProtected() async {
     if (argResults.option('mode') == 'null-safety') {
       dataError('''The `--mode=null-safety` option is no longer supported.
-Consider using the Dart 2.19 sdk to migrate to null safety.''');
+Consider using an SDK from before null safety became required to migrate.''');
     }
     final mode = _OutdatedMode();
 
@@ -757,13 +757,13 @@ Future<void> _outputHuman(
                 : '.';
         log.message(
           '    Package ${package.name} has been discontinued$replacedByText '
-          'See https://dart.dev/go/package-discontinue',
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
         );
       }
       if (package.isCurrentRetracted) {
         log.message(
           '    Version ${package.current!._id.version} is retracted. '
-          'See https://dart.dev/go/package-retraction',
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
         );
       }
       final displayedAdvisories = advisoriesToDisplay[package.name]!;
@@ -774,7 +774,7 @@ Future<void> _outputHuman(
                 : 'a security advisory';
         log.message(
           '    Package ${package.name} is affected by $advisoriesText. '
-          'See https://dart.dev//go/pub-security-advisories',
+          'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
         );
         log.message('\n');
 

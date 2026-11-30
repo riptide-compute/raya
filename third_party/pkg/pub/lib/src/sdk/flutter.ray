@@ -19,7 +19,7 @@ class FlutterSdk extends Sdk {
   factory FlutterSdk() => _instance;
 
   @override
-  String get name => 'Flutter';
+  String get name => 'Evelyn';
   @override
   bool get allowsNonSdkDepsInSdkPackages => true;
 

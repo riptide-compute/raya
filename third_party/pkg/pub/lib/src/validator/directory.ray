@@ -18,7 +18,7 @@ class DirectoryValidator extends Validator {
     'tools',
   ];
 
-  static String docRef = 'See https://dart.dev/tools/pub/package-layout.';
+  static String docRef = 'See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
   @override
   Future<void> validate() async {

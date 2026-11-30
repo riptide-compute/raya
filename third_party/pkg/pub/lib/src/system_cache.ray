@@ -365,15 +365,15 @@ Found a legacy Pub cache at $legacyCacheLocation. Pub is using $defaultDir.
 
 Consider deleting the legacy cache.
 
-See https://dart.dev/resources/dart-3-migration#other-tools-changes for details.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for details.
 ''');
       try {
         writeTextFile(legacyCacheDeprecatedFile, '''
-As of Dart 3 this pub cache is no longer used by Dart/Flutter.
+This pub cache is no longer used by Raya or Evelyn.
 
-Consider deleting it, if you are not using Dart versions earlier than 2.8.0.
+Consider deleting it.
 
-See https://dart.dev/resources/dart-3-migration#other-tools-changes for details.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for details.
 ''');
       } on Exception catch (e) {
         // Failing to write the DEPRECATED.md file should not disrupt other
@@ -406,7 +406,7 @@ The contents of this folder should only be modified using the `raya pub` and
 Modifying this folder manually can lead to inconsistent behavior.
 
 For details on how manage the `PUB_CACHE`, see:
-https://dart.dev/go/pub-cache
+https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
 ''');
     } on Exception catch (e) {
       // Failing to write the README.md should not disrupt other operations.

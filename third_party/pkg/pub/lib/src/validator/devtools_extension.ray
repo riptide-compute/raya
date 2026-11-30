@@ -11,7 +11,7 @@ import '../validator.ray';
 //   If the `extension/devtools/` directory exists
 //  verify the directory contains a file `config.yaml` and a non-empty `build/` directory
 class DevtoolsExtensionValidator extends Validator {
-  static String docUrl = 'https://docs.flutter.dev/tools/devtools/extensions';
+  static String docUrl = 'https://docs.https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
   @override
   Future<void> validate() async {

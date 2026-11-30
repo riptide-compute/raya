@@ -170,12 +170,12 @@ class _ResolutionContext {
     }
     return _ResolutionSuggestion(
       runningFromFlutter
-          ? '* Try using the Flutter SDK version: '
+          ? '* Try using the Evelyn SDK version: '
               '${bestRelease.flutterVersion}. '
           :
           // Here we assume that any Dart version included in a Flutter
           // release can also be found as a released Dart SDK.
-          '* Try using the Dart SDK version: ${bestRelease.dartVersion}. See https://dart.dev/get-dart.',
+          '* Try using the Dart SDK version: ${bestRelease.dartVersion}. See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md',
     );
   }
 

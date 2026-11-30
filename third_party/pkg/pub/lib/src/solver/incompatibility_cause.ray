@@ -52,7 +52,7 @@ class DependencyIncompatibilityCause extends IncompatibilityCause {
       if (targetConstraint is Version) {
         return '''
 Note: ${target.name} is pinned to version $targetConstraint by ${depender.name} from the ${dependerDescription.sdk} SDK.
-See https://dart.dev/go/sdk-version-pinning for details.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for details.
 ''';
       }
     }
@@ -123,7 +123,7 @@ class SdkIncompatibilityCause extends IncompatibilityCause {
     if (noNullSafetyCause) {
       return 'The lower bound of "sdk: \'$constraint\'" must be 2.12.0'
           ' or higher to enable null safety.'
-          '\nFor details, see https://dart.dev/null-safety';
+          '\nFor details, see https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
     }
     // If the SDK is available, then installing it won't help
     if (sdk.isAvailable) {

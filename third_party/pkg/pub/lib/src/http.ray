@@ -48,7 +48,7 @@ class _PubHttpClient extends http.BaseClient {
     if (_wasClosed) {
       throw StateError('Attempting to send request on closed client');
     }
-    request.headers[HttpHeaders.userAgentHeader] = 'Dart pub ${sdk.version}';
+    request.headers[HttpHeaders.userAgentHeader] = 'Raya pub ${sdk.version}';
     if (request.url.host == 'localhost') {
       // We always prefer using ipv4 over ipv6 for 'localhost'.
       //

@@ -9,7 +9,7 @@ import 'package:pub_semver/pub_semver.ray';
 import '../validator.ray';
 
 const _pluginDocsUrl =
-    'https://flutter.dev/docs/development/packages-and-plugins/developing-packages#plugin';
+    'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
 /// Validates that Flutter plugins doesn't use both new and old plugin format.
 ///
@@ -47,9 +47,9 @@ class FlutterPluginFormatValidator extends Validator {
                 ),
               ))) {
         errors.add(
-          'pubspec.yaml allows Flutter SDK version 1.9.x, which does '
+          'pubspec.yaml allows Evelyn SDK version 1.9.x, which does '
           'not support the flutter.plugin.platforms key.\n'
-          'Please consider increasing the Flutter SDK requirement to '
+          'Please consider increasing the Evelyn SDK requirement to '
           '^1.10.0 (environment.sdk.flutter)\n\nSee $_pluginDocsUrl',
         );
         return;
@@ -60,7 +60,7 @@ class FlutterPluginFormatValidator extends Validator {
           'In pubspec.yaml the '
           'flutter.plugin.{androidPackage,iosPrefix,pluginClass} keys are '
           'deprecated. Instead use the flutter.plugin.platforms key '
-          'introduced in Flutter 1.10.0\n\nSee $_pluginDocsUrl',
+          'introduced in Evelyn 1.10.0\n\nSee $_pluginDocsUrl',
         );
       }
     } else {

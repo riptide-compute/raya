@@ -576,7 +576,7 @@ This blocks the resolution of the package at `${package.dir}`.
 
 Consider removing it.
 
-See https://dart.dev/go/workspaces-stray-files for details.
+See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md for details.
 ''');
       }
     }

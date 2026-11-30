@@ -106,7 +106,7 @@ const reservedWords = <String>{
   'yield',
 };
 
-const workspacesDocUrl = 'https://dart.dev/go/pub-workspaces';
+const workspacesDocUrl = 'https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md';
 
 /// An cryptographically secure instance of [math.Random].
 final random = math.Random.secure();
@@ -796,12 +796,12 @@ extension ExpectField on YamlMap {
     final name = expectField<String>('name');
     if (!packageNameRegExp.hasMatch(name)) {
       throw SourceSpanApplicationException(
-        '"name" field must be a valid Dart identifier.',
+        '"name" field must be a valid Raya identifier.',
         nodes['name']?.span,
       );
     } else if (reservedWords.contains(name.toLowerCase())) {
       throw SourceSpanApplicationException(
-        '"name" field may not be a Dart reserved word.',
+        '"name" field may not be a Raya reserved word.',
         nodes['name']?.span,
       );
     }

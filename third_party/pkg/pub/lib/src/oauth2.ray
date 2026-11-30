@@ -285,7 +285,7 @@ Future<_Client> _authorize() async {
 /// See https://developers.google.com/identity/openid-connect/openid-connect#discovery
 Future<Map> fetchOidcDiscoveryDocument() async {
   final discoveryResponse = await retryForHttp(
-    'fetching Google\'s OpenID Connect Discovery document',
+    'fetching the OpenID Connect discovery document',
     () async {
       final request = http.Request('GET', _oidcDiscoveryDocumentEndpoint);
       return await globalHttpClient.fetch(request);
