@@ -14,17 +14,19 @@ and every output below was run on a real Raya SDK.
 
 ## Install
 
-Pick one. All three install the same SDK, which gives you one command: `raya`.
+Pick one. They all install the same SDK, which gives you one command: `raya`.
 
 | Method | Command |
 |---|---|
-| Homebrew | `brew install riptide-compute/tap/raya` |
-| Install script | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
+| Install script (macOS, Linux) | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
+| Install script (Windows PowerShell) | `irm https://riptidecompute.com/raya/install.ps1 \| iex` |
+| Homebrew (macOS, Linux) | `brew install riptide-compute/tap/raya` |
 | mise | `mise use -g github:riptide-compute/raya` |
+| Download | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases) |
 
-> **Platforms today:** builds exist for **macOS on Apple silicon** only. Linux (x64, arm64) and Windows
-> (x64) builds will come from the release workflow; until then the install script and mise have nothing to
-> install on those systems.
+> **Platforms:** macOS on Apple silicon (`macos-arm64`) and Intel (`macos-x64`), Linux x64 (`linux-x64`) and
+> arm64 (`linux-arm64`), and Windows x64 (`windows-x64`). A zip holds one folder, `dart-sdk/`; put its `bin`
+> on your PATH. Each release lists the zips' checksums in `SHA256SUMS`.
 
 Check that it worked:
 
@@ -33,7 +35,7 @@ raya --version
 ```
 
 ```text
-Raya SDK version: 0.0.1 (Unknown timestamp) on "macos_arm64"
+Raya 0.4.0 (Riptide SDK 0.4.0) (...) on "macos_arm64"
 ```
 
 ## Your first program
