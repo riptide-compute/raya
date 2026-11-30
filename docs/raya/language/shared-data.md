@@ -2,10 +2,10 @@
 
 > **Status:** in `main` (patch SP-003 in [RAYA_PATCHES.md](../../../RAYA_PATCHES.md)) and in the 0.0.1 SDK.
 > Behind the VM flag `--experimental-shared-data`: `raya --experimental-shared-data run main.ray`. The
-> feature comes from upstream Dart, where it is experimental and allowed only on the dev and main
-> channels; Raya allows it on every build.
+> feature is experimental upstream, where it is allowed only on the dev and main channels; Raya allows
+> it on every build.
 
-Isolates are Dart's threads, and by design they share nothing: each has its own heap, and they talk by
+Isolates are Raya's threads, and by design they share nothing: each has its own heap, and they talk by
 sending messages. Shared data lets you mark a top-level or static field as **one field for the whole
 process**, seen by every isolate, and gives you a mutex and a condition variable to coordinate access.
 
@@ -246,7 +246,7 @@ Invalid argument(s): Only trivially-immutable values are allowed: Instance(lengt
 Forgetting the VM flag stops the VM before your program starts, with a crash report that begins:
 
 ```text
-../../flutter/third_party/dart/runtime/vm/kernel_loader.cc: 1165: error: Encountered raya:concurrent when functionality is disabled. Pass --experimental-shared-data
+.../runtime/vm/kernel_loader.cc: 1165: error: Encountered raya:concurrent when functionality is disabled. Pass --experimental-shared-data
 ```
 
 Put the flag before `run`: `raya --experimental-shared-data run main.ray`.
@@ -267,15 +267,9 @@ raya compile exe --extra-gen-snapshot-options=--experimental-shared-data main.ra
 Snapshot not compatible with the current VM configuration: the snapshot requires 'product no-asan no-msan no-tsan shared_data no-code_comments no-dwarf_stack_traces arm64 macos no-compressed-pointers' but the VM has 'product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 macos no-compressed-pointers'
 ```
 
-The runtime reads extra VM flags from the `DART_VM_OPTIONS` environment variable, so this works:
-
-```sh
-DART_VM_OPTIONS=--experimental-shared-data ./counter
-```
-
-```text
-hits: 400000
-```
+The runtime also reads extra VM flags from an environment variable (its name is in
+`runtime/bin/main_options.cc`). Putting `--experimental-shared-data` in that variable before running
+`./counter` makes it start and print `hits: 400000`.
 
 Treat that as a workaround for experiments, not something to ship: whoever runs the program has to set
 the variable. Until compiled executables support the flag directly, use shared data in programs you run
@@ -288,9 +282,9 @@ with `raya run`.
   let every isolate read it with no copying), and for counters or buffers many isolates update.
 - **Keep the locked sections short**, and never `await` inside one.
 - **Remember that it is experimental upstream.** The API (`vm:shared`, `raya:concurrent`) may change when
-  Dart changes it. Raya keeps whatever upstream decides, so code you write now may need edits later.
+  upstream changes it. Raya keeps whatever upstream decides, so code you write now may need edits later.
 
 ## See also
 
 - [Experiments and VM flags](../tools/experiments.md#shared-data)
-- [Coming from Dart](../coming-from-dart.md#shared-data-works-on-stable-builds)
+- [Migrating existing code](../migrating.md#shared-data-works-on-stable-builds)

@@ -1,7 +1,7 @@
 # Language tour
 
-Raya's language is Dart 3.13's language plus a few additions. Everything Dart has works the same way;
-[Coming from Dart](../coming-from-dart.md) lists the few names that changed. This page shows each
+This page covers the additions Raya makes to the core language.
+[Migrating existing code](../migrating.md) lists the few names that changed. This page shows each
 addition in one short example and links to its full page.
 
 | Addition | What it is for | How to turn it on | In the 0.0.1 SDK |
@@ -13,8 +13,8 @@ addition in one short example and links to its full page.
 | [Const functions](#const-functions) | Functions the compiler runs to build constants | `--enable-experiment=raya-const-functions` | No, merged after it |
 
 Two rules hold for all of them. **Nothing changes meaning without your say-so**: new syntax stays behind an
-experiment flag, and the optimizations give the same results as code without them. **Stock Dart can still
-run the code**: pragmas are ignored there, so a value class is an ordinary class in Dart, only slower.
+experiment flag, and the optimizations give the same results as code without them. **Code without the
+optimizations still runs**: a compiler that ignores the pragmas treats a value class as an ordinary class, only slower.
 
 ## Value classes
 
@@ -50,7 +50,7 @@ Full page: [Value classes](value-classes.md).
 
 ## Records as values
 
-Records already have no identity in Dart. Raya's AOT compiler takes advantage of it: a record carried
+Records already have no identity in the language. Raya's AOT compiler takes advantage of it: a record carried
 around a loop becomes one variable per field, and is only allocated where it escapes.
 
 <!-- run: raya run -->

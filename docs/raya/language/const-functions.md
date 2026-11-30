@@ -24,11 +24,11 @@ compute.
 ## Why
 
 Programs are full of values that never change but are tedious to write by hand: a CRC table, a table of
-sines in fixed point, the bit patterns for an instruction set, a lookup from names to codes. In Dart you
-have three choices, and each costs something:
+sines in fixed point, the bit patterns for an instruction set, a lookup from names to codes. Without const
+functions you have three choices, and each costs something:
 
-- **Compute at startup** in a `final` field. Every run pays for it, and the value can't be used where Dart
-  needs a constant (a `switch` case, a default parameter value, an annotation, a `const` constructor).
+- **Compute at startup** in a `final` field. Every run pays for it, and the value can't be used where the
+  language needs a constant (a `switch` case, a default parameter value, an annotation, a `const` constructor).
 - **Paste the numbers** into the source. Correct only as long as nobody changes the formula.
 - **Generate a file** with a script or `build_runner`. Another tool, another file to keep in step.
 
@@ -77,7 +77,7 @@ runs at run time like any other and returns the same values.
 
 ## Where you can call it
 
-A call is a constant wherever Dart needs a constant, as long as its arguments are constants:
+A call is a constant wherever the language needs a constant, as long as its arguments are constants:
 
 ```raya-fragment
 const int square(int x) => x * x;
@@ -204,8 +204,8 @@ analyzer:
     - raya-const-functions
 ```
 
-Upstream Dart has an unfinished experiment called `const-functions`. Raya's is separate and that one stays
-off.
+An older, unfinished experiment called `const-functions` also exists in the compiler. Raya's is separate and
+that one stays off.
 
 ## How it compares
 

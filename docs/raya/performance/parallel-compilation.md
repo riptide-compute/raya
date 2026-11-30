@@ -3,7 +3,7 @@
 > **Status:** in `main` and in the 0.0.1 SDK (patch SP-015 in [RAYA_PATCHES.md](../../../RAYA_PATCHES.md)).
 > On by default (up to 4 workers) in `raya compile exe` and `raya compile aot-snapshot`.
 
-`raya compile exe` spends most of its time in the AOT compiler, which in upstream Dart compiles one
+`raya compile exe` spends most of its time in the AOT compiler, which upstream compiles one
 function at a time on one core. Raya's AOT compiler can use several threads. This page explains what runs
 in parallel, how to choose the number of threads, and what to expect, which on a busy machine may be
 nothing.
@@ -54,7 +54,7 @@ patch records, on an 18-core Apple M5 Pro that was also running other work (medi
 |---|---|---|---|---|
 | The Raya to JS compiler, wall time | 8.7 s | 8.36 s | 9.00 s | 8.31 s |
 | The Raya to JS compiler, CPU time | 8.9 s | 11.7 s | 13.3 s | 15.0 s |
-| A large Flutter app's release build, wall time | 5.25 s | 4.89 s | 5.24 s | 4.92 s |
+| A large app's release build, wall time | 5.25 s | 4.89 s | 5.24 s | 4.92 s |
 | `pkg/kernel/bin/dump`, wall time | 0.95 s | 0.92 s | 0.91 s | 0.96 s |
 
 At best about 7% faster. With 18 workers on the Raya to JS compiler the main thread still compiled about a quarter of the
