@@ -19,7 +19,7 @@ library;
 // import 'package:non_existing_package/file.ray';
 //        ^
 //
-// pkg/front_end/testcases/dartdevc/unresolved_imports/main.ray:9:8: Error: Dart library 'raya:ui' is not available on this platform.
+// pkg/front_end/testcases/dartdevc/unresolved_imports/main.ray:9:8: Error: Raya library 'raya:ui' is not available on this platform.
 // import 'raya:ui';
 //        ^
 // Context: The unavailable library 'raya:ui' is imported through these paths:

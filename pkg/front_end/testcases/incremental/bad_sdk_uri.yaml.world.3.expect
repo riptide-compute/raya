@@ -12,9 +12,9 @@ library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.ray: Error: Dart library 'raya:collection' is not available on this platform.
+// org-dartlang-test:///main.ray: Error: Raya library 'raya:collection' is not available on this platform.
 //
-// org-dartlang-test:///main.ray: Error: Dart library 'raya:core' is not available on this platform.
+// org-dartlang-test:///main.ray: Error: Raya library 'raya:core' is not available on this platform.
 //
 
   import "org-dartlang-test:///lib.ray";

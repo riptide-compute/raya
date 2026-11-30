@@ -2,7 +2,7 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/rasta/unsupported_platform_library.ray:5:8: Error: Dart library 'raya:html' is not available on this platform.
+// pkg/front_end/testcases/rasta/unsupported_platform_library.ray:5:8: Error: Raya library 'raya:html' is not available on this platform.
 // import 'raya:html';
 //        ^
 // Context: The unavailable library 'raya:html' is imported through these paths:

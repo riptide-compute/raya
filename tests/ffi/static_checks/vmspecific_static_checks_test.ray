@@ -228,7 +228,7 @@ void testAsFunctionGeneric() {
     T f = defaultFunction;
     f = p.asFunction<T>();
     //    ^
-    // [cfe] Expected type 'T' to be 'int Function(int)', which is the Dart type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
+    // [cfe] Expected type 'T' to be 'int Function(int)', which is the Raya type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
     //               ^
     // [analyzer] COMPILE_TIME_ERROR.NON_CONSTANT_TYPE_ARGUMENT
     return f;
@@ -272,7 +272,7 @@ void testAsFunctionTypeMismatch() {
   //           ^^^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   //             ^
-  // [cfe] Expected type 'int Function(int, int)' to be 'int Function(int)', which is the Dart type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
+  // [cfe] Expected type 'int Function(int, int)' to be 'int Function(int)', which is the Raya type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
 }
 
 void testFunctionNotFunctionType() {
@@ -281,7 +281,7 @@ void testFunctionNotFunctionType() {
   //           ^^^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   //             ^
-  // [cfe] Expected type 'Function' to be 'int Function(int)', which is the Dart type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
+  // [cfe] Expected type 'Function' to be 'int Function(int)', which is the Raya type corresponding to 'NativeFunction<Int8 Function(Int8)>'.
 }
 
 typedef NativeDoubleUnOp = Double Function(Double);
@@ -297,7 +297,7 @@ void testFromFunctionGeneric() {
     result = Pointer.fromFunction(f);
     //                            ^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-    // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+    // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context.
     return result;
   }
 
@@ -329,7 +329,7 @@ void testFromFunctionTypeMismatch() {
   Pointer<NativeFunction<NativeDoubleUnOp>> p;
   p = Pointer.fromFunction(myTimesFour);
   //          ^
-  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Dart type corresponding to 'NativeFunction<Double Function(Double)>'.
+  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Raya type corresponding to 'NativeFunction<Double Function(Double)>'.
   //                       ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }
@@ -341,7 +341,7 @@ void testFromFunctionClosure() {
   //          ^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_EXCEPTION_VALUE
   //                       ^
-  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context.
 }
 
 class X {
@@ -355,7 +355,7 @@ void testFromFunctionTearOff() {
   //          ^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_EXCEPTION_VALUE
   //                       ^
-  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+  // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context.
 }
 
 void testFromFunctionAbstract() {
@@ -392,7 +392,7 @@ void testNativeCallableListenerGeneric() {
     NativeCallable<NativeVoidFunc>? result;
     result = NativeCallable.listener(f);
     //                      ^
-    // [cfe] Expected type 'T' to be 'void Function()', which is the Dart type corresponding to 'NativeFunction<Void Function()>'.
+    // [cfe] Expected type 'T' to be 'void Function()', which is the Raya type corresponding to 'NativeFunction<Void Function()>'.
     //                               ^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
     return result;
@@ -420,7 +420,7 @@ void testNativeCallableListenerGeneric2() {
 void testNativeCallableListenerWrongNativeFunctionSignature() {
   /**/ NativeCallable<NativeVoidFunc>.listener(myVoidFunc2);
   //   ^
-  // [cfe] Expected type 'void Function(int)' to be 'void Function()', which is the Dart type corresponding to 'NativeFunction<Void Function()>'.
+  // [cfe] Expected type 'void Function(int)' to be 'void Function()', which is the Raya type corresponding to 'NativeFunction<Void Function()>'.
   //                                           ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }
@@ -429,7 +429,7 @@ void testNativeCallableListenerTypeMismatch() {
   NativeCallable<NativeVoidFunc> p;
   p = NativeCallable.listener(myVoidFunc2);
   //                 ^
-  // [cfe] Expected type 'void Function(int)' to be 'void Function()', which is the Dart type corresponding to 'NativeFunction<Void Function()>'.
+  // [cfe] Expected type 'void Function(int)' to be 'void Function()', which is the Raya type corresponding to 'NativeFunction<Void Function()>'.
   //                          ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }
@@ -454,7 +454,7 @@ void testNativeCallableIsolateLocalGeneric() {
     late NativeCallable<NativeDoubleUnOp> result;
     result = NativeCallable.isolateLocal(f);
     //                      ^
-    // [cfe] Expected type 'T' to be 'double Function(double)', which is the Dart type corresponding to 'NativeFunction<Double Function(Double)>'.
+    // [cfe] Expected type 'T' to be 'double Function(double)', which is the Raya type corresponding to 'NativeFunction<Double Function(Double)>'.
     //                                   ^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
     return result;
@@ -488,7 +488,7 @@ void testNativeCallableIsolateLocalTypeMismatch() {
   NativeCallable<NativeDoubleUnOp> p;
   p = NativeCallable.isolateLocal(myTimesFour);
   //                 ^
-  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Dart type corresponding to 'NativeFunction<Double Function(Double)>'.
+  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Raya type corresponding to 'NativeFunction<Double Function(Double)>'.
   //                              ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }
@@ -541,7 +541,7 @@ void testLookupFunctionGeneric2() {
     Function result = () => "dummy";
     result = l.lookupFunction<NativeDoubleUnOp, T>("cos");
     //         ^
-    // [cfe] Expected type 'T' to be 'double Function(double)', which is the Dart type corresponding to 'NativeFunction<Double Function(Double)>'.
+    // [cfe] Expected type 'T' to be 'double Function(double)', which is the Raya type corresponding to 'NativeFunction<Double Function(Double)>'.
     //                                          ^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
     return result;
@@ -563,7 +563,7 @@ void testLookupFunctionTypeMismatch() {
   DynamicLibrary l = DynamicLibrary.process();
   l.lookupFunction<NativeDoubleUnOp, IntUnOp>("cos");
   //^
-  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Dart type corresponding to 'NativeFunction<Double Function(Double)>'.
+  // [cfe] Expected type 'int Function(int)' to be 'double Function(double)', which is the Raya type corresponding to 'NativeFunction<Double Function(Double)>'.
   //                                 ^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }
@@ -595,7 +595,7 @@ final class TestStruct extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_ANNOTATION_ON_STRUCT_FIELD
   //              ^
-  // [cfe] Field 'y' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'y' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 }
 
 // Cannot extend structs.
@@ -617,7 +617,7 @@ final class TestStruct4 extends Struct {
   // [analyzer] COMPILE_TIME_ERROR.EXTRA_ANNOTATION_ON_STRUCT_FIELD
   external double z;
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 }
 
 // error on annotation not matching up
@@ -627,7 +627,7 @@ final class TestStruct5 extends Struct {
   // [analyzer] COMPILE_TIME_ERROR.MISMATCHED_ANNOTATION_ON_STRUCT_FIELD
   external double z;
   //              ^
-  // [cfe] Expected type 'double' to be 'int', which is the Dart type corresponding to 'Int64'.
+  // [cfe] Expected type 'double' to be 'int', which is the Raya type corresponding to 'Int64'.
 
   external Pointer notEmpty;
 }
@@ -642,7 +642,7 @@ final class TestStruct6 extends Struct {
   // [cfe] The class 'Void' is abstract and can't be instantiated.
   external double z;
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 
   external Pointer notEmpty;
 }
@@ -654,13 +654,13 @@ final class TestStruct7 extends Struct {
   // [analyzer] COMPILE_TIME_ERROR.MISMATCHED_ANNOTATION_ON_STRUCT_FIELD
   external double y;
   //              ^
-  // [cfe] Expected type 'double' to be 'int', which is the Dart type corresponding to 'Int8'.
+  // [cfe] Expected type 'double' to be 'int', which is the Raya type corresponding to 'Int8'.
 
   external double z;
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MISSING_ANNOTATION_ON_STRUCT_FIELD
   //              ^
-  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'z' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 
   external Pointer notEmpty;
 }
@@ -939,7 +939,7 @@ final class TestStruct1001 extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.INVALID_FIELD_TYPE_IN_STRUCT
   //              ^
-  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 
   external Pointer notEmpty;
 }
@@ -954,7 +954,7 @@ final class TestStruct1002 extends Struct {
   //       ^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.INVALID_FIELD_TYPE_IN_STRUCT
   //              ^
-  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+  // [cfe] Field 'handle' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 
   external Pointer notEmpty;
 }
@@ -1447,7 +1447,7 @@ void testReturnVoidNotVoid() {
   // Taking a more specific argument is okay.
   testLibrary.lookupFunction<Handle Function(), void Function()>("unused");
   //          ^
-  // [cfe] Expected type 'void Function()' to be 'Never Function()', which is the Dart type corresponding to 'NativeFunction<Handle Function()>'.
+  // [cfe] Expected type 'void Function()' to be 'Never Function()', which is the Raya type corresponding to 'NativeFunction<Handle Function()>'.
   //                                            ^^^^^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 }

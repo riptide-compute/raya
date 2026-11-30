@@ -1256,11 +1256,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_two
 //    ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1282,11 +1282,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     plugin_two:
 //  ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1309,11 +1309,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins: plugin_two
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 //         ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
 ''');
@@ -1337,11 +1337,11 @@ include: more_options.yaml
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_two
 //    ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1369,8 +1369,8 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
-// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
+// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 // [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(54..63): Multiple plugins can't be enabled.
 ''');
 
@@ -1386,7 +1386,7 @@ AnalysisOptionsImpl
       analysisOptionsFile: r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 ''',
       getFile('$testPackageRootPath/other_options.yaml'): '''
 analyzer:
@@ -1408,8 +1408,8 @@ AnalysisOptionsImpl
       analysisOptionsFile: r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
-// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
+// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 // [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(44..53): Multiple plugins can't be enabled.
 // [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(61..70): Multiple plugins can't be enabled.
 // [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(54..63): Multiple plugins can't be enabled.
@@ -1418,7 +1418,7 @@ include: other_options.yaml
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_fff
 //    ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1458,7 +1458,7 @@ AnalysisOptionsImpl
       analysisOptionsFile: r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 ''',
       getFile('$testPackageRootPath/other_options.yaml'): '''
 analyzer:
@@ -1482,7 +1482,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - angular2
     - intl
 //    ^^^^
@@ -1503,7 +1503,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_one
     - plugin_one
 ''');
@@ -1520,7 +1520,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     angular2
 ''');
 
@@ -1536,7 +1536,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_one
     - 7
 ''');
@@ -1553,7 +1553,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - 7
     - plugin_one
 ''');
@@ -1570,7 +1570,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_one
     - plugin_two
 //    ^^^^^^^^^^
@@ -1592,7 +1592,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     angular2:
       enabled: true
 ''');
@@ -1609,7 +1609,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_one
     - plugin_one
 ''');
@@ -1626,7 +1626,7 @@ AnalysisOptionsImpl
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     plugin_one: yes
     plugin_two: sure
 //  ^^^^^^^^^^
@@ -1664,11 +1664,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_two
 //    ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1690,11 +1690,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     plugin_two:
 //  ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1717,11 +1717,11 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins: plugin_two
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 //         ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
 ''');
@@ -1745,11 +1745,11 @@ include: more_options.yaml
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 analyzer:
   plugins:
 //^^^^^^^
-// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.analysisOptionsDeprecatedPlugins] Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
     - plugin_two
 //    ^^^^^^^^^^
 // [diag.multiplePlugins] Multiple plugins can't be enabled.
@@ -1777,8 +1777,8 @@ analyzer:
     var analysisOptions = parseAnalysisOptionsWithDiagnostics(r'''
 include: other_options.yaml
 //       ^^^^^^^^^^^^^^^^^^
-// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
-// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Dart.
+// [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(39..45): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
+// [diag.includedFileWarning] Warning in the included options file /home/test/more_options.yaml(12..18): Support for legacy plugins is deprecated, and will be removed in an upcoming version of Raya.
 // [diag.includedFileWarning] Warning in the included options file /home/test/other_options.yaml(54..63): Multiple plugins can't be enabled.
 ''');
 
@@ -4313,7 +4313,7 @@ linter:
   rules:
     - removed_in_2_12_lint
 //    ^^^^^^^^^^^^^^^^^^^^
-// [diag.removedLint] 'removed_in_2_12_lint' was removed in Dart '2.12.0'
+// [diag.removedLint] 'removed_in_2_12_lint' was removed in SDK version '2.12.0'
 ''', sdkVersionConstraint: dart2_12);
 
     assertAnalysisOptionsText(analysisOptions, r'''
@@ -4364,7 +4364,7 @@ linter:
   rules:
     - removed_in_2_12_lint
 //    ^^^^^^^^^^^^^^^^^^^^
-// [diag.removedLint] 'removed_in_2_12_lint' was removed in Dart '2.12.0'
+// [diag.removedLint] 'removed_in_2_12_lint' was removed in SDK version '2.12.0'
 ''', sdkVersionConstraint: dart3_3);
 
     assertAnalysisOptionsText(analysisOptions, r'''
@@ -4381,7 +4381,7 @@ linter:
   rules:
     - remOved_in_2_12_lint
 //    ^^^^^^^^^^^^^^^^^^^^
-// [diag.removedLint] 'remOved_in_2_12_lint' was removed in Dart '2.12.0'
+// [diag.removedLint] 'remOved_in_2_12_lint' was removed in SDK version '2.12.0'
 ''', sdkVersionConstraint: dart3_3);
 
     assertAnalysisOptionsText(analysisOptions, r'''
@@ -4398,7 +4398,7 @@ linter:
   rules:
     - replaced_lint
 //    ^^^^^^^^^^^^^
-// [diag.replacedLint] 'replaced_lint' was replaced by 'replacing_lint' in Dart '3.0.0'.
+// [diag.replacedLint] 'replaced_lint' was replaced by 'replacing_lint' in SDK version '3.0.0'.
 ''', sdkVersionConstraint: dart3);
 
     assertAnalysisOptionsText(analysisOptions, r'''
@@ -4415,7 +4415,7 @@ linter:
   rules:
     - replaCed_lint
 //    ^^^^^^^^^^^^^
-// [diag.replacedLint] 'replaCed_lint' was replaced by 'replacing_lint' in Dart '3.0.0'.
+// [diag.replacedLint] 'replaCed_lint' was replaced by 'replacing_lint' in SDK version '3.0.0'.
 ''', sdkVersionConstraint: dart3);
 
     assertAnalysisOptionsText(analysisOptions, r'''

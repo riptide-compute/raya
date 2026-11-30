@@ -17,7 +17,7 @@ library;
 //      ^^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:30:6: Error: Can't inject public 'existingOriginMethod' into 'raya:test'.
-// Make 'existingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'existingOriginMethod' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // void existingOriginMethod() {} /* Error: conflict with origin method */
 //      ^^^^^^^^^^^^^^^^^^^^
 //
@@ -29,7 +29,7 @@ library;
 //      ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:32:7: Error: Can't inject public 'existingOriginDeclaration' into 'raya:test'.
-// Make 'existingOriginDeclaration' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'existingOriginDeclaration' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // class existingOriginDeclaration {} /* Error: conflict with origin declaration */
 //       ^^^^^^^^^^^^^^^^^^^^^^^^^
 //
@@ -41,7 +41,7 @@ library;
 //       ^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:34:7: Error: Can't inject public 'ExistingOriginClass' into 'raya:test'.
-// Make 'ExistingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'ExistingOriginClass' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // class ExistingOriginClass {} /* Error: conflict with origin class */
 //       ^^^^^^^^^^^^^^^^^^^
 //
@@ -51,7 +51,7 @@ library;
 //      ^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:22:6: Error: Can't inject public 'missingOriginMethod' into 'raya:test'.
-// Make 'missingOriginMethod' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'missingOriginMethod' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // void missingOriginMethod() {} /* Error: missing origin method */
 //      ^^^^^^^^^^^^^^^^^^^
 //
@@ -61,7 +61,7 @@ library;
 //       ^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:25:7: Error: Can't inject public 'MissingOriginClass' into 'raya:test'.
-// Make 'MissingOriginClass' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'MissingOriginClass' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // class MissingOriginClass {} /* Error: missing origin class */
 //       ^^^^^^^^^^^^^^^^^^
 //
@@ -71,7 +71,7 @@ library;
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //
 // pkg/front_end/testcases/general/patch_conflict/patch_lib.ray:28:11: Error: Can't inject public 'MissingOriginExtension' into 'raya:test'.
-// Make 'MissingOriginExtension' private, or make sure injected library has "dart" scheme and is private (e.g. "raya:_internal").
+// Make 'MissingOriginExtension' private, or make sure injected library has "raya" scheme and is private (e.g. "raya:_internal").
 // extension MissingOriginExtension on int {} /* Error: missing origin extension */
 //           ^^^^^^^^^^^^^^^^^^^^^^
 //

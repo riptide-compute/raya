@@ -21,7 +21,7 @@ extension on dynamic {
   external void z();
   //            ^
   // [analyzer] COMPILE_TIME_ERROR.FFI_NATIVE_ONLY_CLASSES_EXTENDING_NATIVEFIELDWRAPPERCLASS1_CAN_BE_POINTER
-  // [cfe] Expected type 'void Function(dynamic)' to be 'void Function(Pointer<Void>)', which is the Dart type corresponding to 'NativeFunction<Void Function(Pointer<Void>)>'.
+  // [cfe] Expected type 'void Function(dynamic)' to be 'void Function(Pointer<Void>)', which is the Raya type corresponding to 'NativeFunction<Void Function(Pointer<Void>)>'.
 }
 
 extension on void Function() {
@@ -29,7 +29,7 @@ extension on void Function() {
   external void f();
   //            ^
   // [analyzer] COMPILE_TIME_ERROR.FFI_NATIVE_ONLY_CLASSES_EXTENDING_NATIVEFIELDWRAPPERCLASS1_CAN_BE_POINTER
-  // [cfe] Expected type 'void Function(void Function())' to be 'void Function(Pointer<Void>)', which is the Dart type corresponding to 'NativeFunction<Void Function(Pointer<Void>)>'.
+  // [cfe] Expected type 'void Function(void Function())' to be 'void Function(Pointer<Void>)', which is the Raya type corresponding to 'NativeFunction<Void Function(Pointer<Void>)>'.
 
   @Native<Void Function(Handle)>(symbol: 'f2')
   external void f2();

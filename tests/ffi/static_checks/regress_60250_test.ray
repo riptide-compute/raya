@@ -11,7 +11,7 @@ extension type NativeSendPort(int id) {
   external bool postInteger(int message);
   //            ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-  // [cfe] Expected type 'bool Function(NativeSendPort, int)' to be 'bool Function(int, int)', which is the Dart type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
+  // [cfe] Expected type 'bool Function(NativeSendPort, int)' to be 'bool Function(int, int)', which is the Raya type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
 }
 
 extension on int {
@@ -24,7 +24,7 @@ extension type InvalidNativeSendPort._(double id) {
   external bool postInteger(int message);
   //            ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-  // [cfe] Expected type 'bool Function(InvalidNativeSendPort, int)' to be 'bool Function(int, int)', which is the Dart type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
+  // [cfe] Expected type 'bool Function(InvalidNativeSendPort, int)' to be 'bool Function(int, int)', which is the Raya type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
 }
 
 extension on double {
@@ -32,7 +32,7 @@ extension on double {
   external bool postInteger(int message);
   //            ^^^^^^^^^^^
   // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-  // [cfe] Expected type 'bool Function(double, int)' to be 'bool Function(int, int)', which is the Dart type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
+  // [cfe] Expected type 'bool Function(double, int)' to be 'bool Function(int, int)', which is the Raya type corresponding to 'NativeFunction<Bool Function(Int64, Int64)>'.
 }
 
 extension on int {

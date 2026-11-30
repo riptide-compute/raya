@@ -136,7 +136,7 @@ external MyStruct myStruct1;
 external MyStruct myStructInvalid;
 //                ^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-// [cfe] Expected type 'MyStruct' to be 'Pointer<MyStruct>', which is the Dart type corresponding to 'Pointer<MyStruct>'.
+// [cfe] Expected type 'MyStruct' to be 'Pointer<MyStruct>', which is the Raya type corresponding to 'Pointer<MyStruct>'.
 
 @Native()
 external Pointer<MyStruct> myStructPtr0;
@@ -148,7 +148,7 @@ external final Pointer<MyStruct> myStructPtr1;
 external Pointer<MyStruct> myStructPtrInvalid;
 //                         ^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-// [cfe] Expected type 'Pointer<MyStruct>' to be 'MyStruct', which is the Dart type corresponding to 'MyStruct'.
+// [cfe] Expected type 'Pointer<MyStruct>' to be 'MyStruct', which is the Raya type corresponding to 'MyStruct'.
 
 @Native()
 external int invalidNoInference5;
@@ -211,7 +211,7 @@ external int Function() invalidUnsupportedType;
 external int Function() invalidUnsupportedAndMismatchingType;
 //                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
-// [cfe] Expected type 'int Function()' to be 'int Function(Pointer<Void>)', which is the Dart type corresponding to 'NativeFunction<Int Function(Pointer<Void>)>'.
+// [cfe] Expected type 'int Function()' to be 'int Function(Pointer<Void>)', which is the Raya type corresponding to 'NativeFunction<Int Function(Pointer<Void>)>'.
 
 class MyClass {
   @Native<Double>()
@@ -276,7 +276,7 @@ void addressOf() {
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   //     ^
-  // [cfe] Expected type 'void Function()' to be 'void Function(int)', which is the Dart type corresponding to 'NativeFunction<Void Function(Int)>'.
+  // [cfe] Expected type 'void Function()' to be 'void Function(int)', which is the Raya type corresponding to 'NativeFunction<Void Function(Int)>'.
 
   Native.addressOf<NativeFunction<Void Function()>>(validInference);
   Native.addressOf<NativeFunction<Void Function(Pointer)>>(validInference2);
@@ -300,7 +300,7 @@ void addressOf() {
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   //     ^
-  // [cfe] Expected type 'MyStruct' to be 'int', which is the Dart type corresponding to 'Int'.
+  // [cfe] Expected type 'MyStruct' to be 'int', which is the Raya type corresponding to 'Int'.
 
   Native.addressOf<Array<IntPtr>>(validArray);
 
@@ -308,5 +308,5 @@ void addressOf() {
 //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
   //     ^
-  // [cfe] Expected type 'Array<Array<IntPtr>>' to be 'Array<IntPtr>', which is the Dart type corresponding to 'Array<IntPtr>'.
+  // [cfe] Expected type 'Array<Array<IntPtr>>' to be 'Array<IntPtr>', which is the Raya type corresponding to 'Array<IntPtr>'.
 }

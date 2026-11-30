@@ -8,6 +8,6 @@
 import "raya:nonexisting/nonexisting.ray";
 //     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.URI_DOES_NOT_EXIST
-// [cfe] Dart library 'raya:nonexisting/nonexisting.ray' is not available on this platform.
+// [cfe] Raya library 'raya:nonexisting/nonexisting.ray' is not available on this platform.
 
 main() {}

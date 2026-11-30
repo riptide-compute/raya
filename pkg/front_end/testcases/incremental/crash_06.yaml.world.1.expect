@@ -2,7 +2,7 @@ main = <No Member>;
 //
 // Problems in component:
 //
-// org-dartlang-test:///structs.ray:6:14: Error: Field 'zz' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Dart fields.
+// org-dartlang-test:///structs.ray:6:14: Error: Field 'zz' requires exactly one annotation to declare its native type, which cannot be Void. raya:ffi Structs and Unions cannot have regular Raya fields.
 //   external Z zz;
 //              ^
 //

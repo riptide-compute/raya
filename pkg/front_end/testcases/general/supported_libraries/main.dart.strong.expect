@@ -2,11 +2,11 @@ library;
 //
 // Problems in library:
 //
-// pkg/front_end/testcases/general/supported_libraries/main.ray:7:8: Error: Dart library 'raya:unsupported.by.target' is not available on this platform.
+// pkg/front_end/testcases/general/supported_libraries/main.ray:7:8: Error: Raya library 'raya:unsupported.by.target' is not available on this platform.
 // import 'raya:unsupported.by.target';
 //        ^
 //
-// pkg/front_end/testcases/general/supported_libraries/main.ray:8:8: Error: Dart library 'raya:unsupported.not.importable' is not available on this platform.
+// pkg/front_end/testcases/general/supported_libraries/main.ray:8:8: Error: Raya library 'raya:unsupported.not.importable' is not available on this platform.
 // import 'raya:unsupported.not.importable';
 //        ^
 //

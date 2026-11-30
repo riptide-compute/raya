@@ -32,7 +32,7 @@ final nonInvariantBinding1 =
 //  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 //     ^
-// [cfe] Expected type 'invalid-type' to be 'void Function(Pointer<Int64>)', which is the Dart type corresponding to 'NativeFunction<Void Function(Pointer<Int64>)>'.
+// [cfe] Expected type 'invalid-type' to be 'void Function(Pointer<Int64>)', which is the Raya type corresponding to 'NativeFunction<Void Function(Pointer<Int64>)>'.
 //                ^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.NON_TYPE_AS_TYPE_ARGUMENT
 // [cfe] 'NaTyPointerParamOpDart' isn't a type.
@@ -44,7 +44,7 @@ final nonInvariantBinding2 =
 //  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 //     ^
-// [cfe] Expected type 'Pointer<Int64> Function()' to be 'Pointer<NativeType> Function()', which is the Dart type corresponding to 'NativeFunction<Pointer<NativeType> Function()>'.
+// [cfe] Expected type 'Pointer<Int64> Function()' to be 'Pointer<NativeType> Function()', which is the Raya type corresponding to 'NativeFunction<Pointer<NativeType> Function()>'.
 
 final p3 = Pointer<
     NativeFunction<
@@ -54,7 +54,7 @@ final f3 = p3.asFunction< Pointer< NativeFunction< Pointer<Int8> Function()>> Fu
 //         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
 //            ^
-// [cfe] Expected type 'Pointer<NativeFunction<Pointer<Int8> Function()>> Function()' to be 'Pointer<NativeFunction<Pointer<NativeType> Function()>> Function()', which is the Dart type corresponding to 'NativeFunction<Pointer<NativeFunction<Pointer<NativeType> Function()>> Function()>'.
+// [cfe] Expected type 'Pointer<NativeFunction<Pointer<Int8> Function()>> Function()' to be 'Pointer<NativeFunction<Pointer<NativeType> Function()>> Function()', which is the Raya type corresponding to 'NativeFunction<Pointer<NativeFunction<Pointer<NativeType> Function()>> Function()>'.
 
 // ===========================================================
 // Test check on callbacks from native to Dart (fromFunction).
@@ -75,11 +75,11 @@ final implicitDowncast1 =
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE
     // [analyzer] COMPILE_TIME_ERROR.UNDEFINED_IDENTIFIER
     // [cfe] Undefined name 'naTyPointerParamOp'.
-    // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Dart functions from native code. Closures and tear-offs are not supported because they can capture context.
+    // [cfe] fromFunction expects a static function as parameter. raya:ffi only supports calling static Raya functions from native code. Closures and tear-offs are not supported because they can capture context.
 final implicitDowncast2 =
     Pointer.fromFunction<Int64PointerReturnOp>(
     //      ^
-    // [cfe] Expected type 'Pointer<NativeType> Function()' to be 'Pointer<Int64> Function()', which is the Dart type corresponding to 'NativeFunction<Pointer<Int64> Function()>'.
+    // [cfe] Expected type 'Pointer<NativeType> Function()' to be 'Pointer<Int64> Function()', which is the Raya type corresponding to 'NativeFunction<Pointer<Int64> Function()>'.
         naTyPointerReturnOp);
     //  ^^^^^^^^^^^^^^^^^^^
     // [analyzer] COMPILE_TIME_ERROR.MUST_BE_A_SUBTYPE

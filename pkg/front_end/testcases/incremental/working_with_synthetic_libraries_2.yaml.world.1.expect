@@ -3,7 +3,7 @@ library from "org-dartlang-test:///main.ray" as main {
 //
 // Problems in library:
 //
-// org-dartlang-test:///main.ray:1:8: Error: Dart library 'raya:foo/nonexisting.ray' is not available on this platform.
+// org-dartlang-test:///main.ray:1:8: Error: Raya library 'raya:foo/nonexisting.ray' is not available on this platform.
 // import "raya:foo/nonexisting.ray";
 //        ^
 // Context: The unavailable library 'raya:foo/nonexisting.ray' is imported through these paths:

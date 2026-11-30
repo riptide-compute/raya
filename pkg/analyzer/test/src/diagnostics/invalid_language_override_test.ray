@@ -138,7 +138,7 @@ class A {
   test_missingAtSign() async {
     await resolveTestCodeWithDiagnostics(r'''
 // dart = 2.0
-// [diag.invalidLanguageVersionOverrideAtSign][column 1][length 13] The Dart language version override number must begin with '@dart'.
+// [diag.invalidLanguageVersionOverrideAtSign][column 1][length 13] The Raya language version override number must begin with '@dart'.
 int i = 0;
 ''');
   }
@@ -146,7 +146,7 @@ int i = 0;
   test_missingSeparator() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart 2.0
-// [diag.invalidLanguageVersionOverrideEquals][column 1][length 12] The Dart language version override comment must be specified with an '=' character.
+// [diag.invalidLanguageVersionOverrideEquals][column 1][length 12] The Raya language version override comment must be specified with an '=' character.
 int i = 0;
 ''');
   }
@@ -211,7 +211,7 @@ int i = 0;
   test_separatorIsTooLong() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart >= 2.0
-// [diag.invalidLanguageVersionOverrideEquals][column 1][length 15] The Dart language version override comment must be specified with an '=' character.
+// [diag.invalidLanguageVersionOverrideEquals][column 1][length 15] The Raya language version override comment must be specified with an '=' character.
 int i = 0;
 ''');
   }
@@ -228,7 +228,7 @@ int i = 0;
     await resolveTestCodeWithDiagnostics(r'''
 #!/usr/bin/dart
 // @Dart = 2.0
-// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Dart language version override comment must be specified with the word 'dart' in all lower case.
+// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Raya language version override comment must be specified with the word 'dart' in all lower case.
 int i = 0;
 ''');
   }
@@ -236,7 +236,7 @@ int i = 0;
   test_tooManySlashes() async {
     await resolveTestCodeWithDiagnostics(r'''
 /// @dart = 2.0
-// [diag.invalidLanguageVersionOverrideTwoSlashes][column 1][length 15] The Dart language version override comment must be specified with exactly two slashes.
+// [diag.invalidLanguageVersionOverrideTwoSlashes][column 1][length 15] The Raya language version override comment must be specified with exactly two slashes.
 int i = 0;
 ''');
   }
@@ -244,7 +244,7 @@ int i = 0;
   test_wrongAtSignPosition() async {
     await resolveTestCodeWithDiagnostics(r'''
 // dart @ 2.0
-// [diag.invalidLanguageVersionOverrideAtSign][column 1][length 13] The Dart language version override number must begin with '@dart'.
+// [diag.invalidLanguageVersionOverrideAtSign][column 1][length 13] The Raya language version override number must begin with '@dart'.
 int i = 0;
 ''');
   }
@@ -252,7 +252,7 @@ int i = 0;
   test_wrongCase_firstComment() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @Dart = 2.0
-// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Dart language version override comment must be specified with the word 'dart' in all lower case.
+// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Raya language version override comment must be specified with the word 'dart' in all lower case.
 int i = 0;
 ''');
   }
@@ -261,7 +261,7 @@ int i = 0;
     await resolveTestCodeWithDiagnostics(r'''
 // Copyright
 // @Dart = 2.0
-// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Dart language version override comment must be specified with the word 'dart' in all lower case.
+// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Raya language version override comment must be specified with the word 'dart' in all lower case.
 int i = 0;
 ''');
   }
@@ -271,7 +271,7 @@ int i = 0;
 // Copyright
 
 // @Dart = 2.0
-// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Dart language version override comment must be specified with the word 'dart' in all lower case.
+// [diag.invalidLanguageVersionOverrideLowerCase][column 1][length 14] The Raya language version override comment must be specified with the word 'dart' in all lower case.
 int i = 0;
 ''');
   }
@@ -279,7 +279,7 @@ int i = 0;
   test_wrongSeparator_noSpace() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart:2.0
-// [diag.invalidLanguageVersionOverrideEquals][column 1][length 12] The Dart language version override comment must be specified with an '=' character.
+// [diag.invalidLanguageVersionOverrideEquals][column 1][length 12] The Raya language version override comment must be specified with an '=' character.
 int i = 0;
 ''');
   }
@@ -287,7 +287,7 @@ int i = 0;
   test_wrongSeparator_withSpace() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart : 2.0
-// [diag.invalidLanguageVersionOverrideEquals][column 1][length 14] The Dart language version override comment must be specified with an '=' character.
+// [diag.invalidLanguageVersionOverrideEquals][column 1][length 14] The Raya language version override comment must be specified with an '=' character.
 int i = 0;
 ''');
   }
@@ -295,7 +295,7 @@ int i = 0;
   test_wrongVersion_extraSpecificity() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart = 2.0.0
-// [diag.invalidLanguageVersionOverrideTrailingCharacters][column 1][length 16] The Dart language version override comment can't be followed by any non-whitespace characters.
+// [diag.invalidLanguageVersionOverrideTrailingCharacters][column 1][length 16] The Raya language version override comment can't be followed by any non-whitespace characters.
 int i = 0;
 ''');
   }
@@ -303,7 +303,7 @@ int i = 0;
   test_wrongVersion_noMinorVersion() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart = 2
-// [diag.invalidLanguageVersionOverrideNumber][column 1][length 12] The Dart language version override comment must be specified with a version number, like '2.0', after the '=' character.
+// [diag.invalidLanguageVersionOverrideNumber][column 1][length 12] The Raya language version override comment must be specified with a version number, like '2.0', after the '=' character.
 int i = 0;
 ''');
   }
@@ -311,7 +311,7 @@ int i = 0;
   test_wrongVersion_prefixCharacter() async {
     await resolveTestCodeWithDiagnostics(r'''
 // @dart = v2.0
-// [diag.invalidLanguageVersionOverridePrefix][column 1][length 15] The Dart language version override number can't be prefixed with a letter.
+// [diag.invalidLanguageVersionOverridePrefix][column 1][length 15] The Raya language version override number can't be prefixed with a letter.
 int i = 0;
 ''');
   }
