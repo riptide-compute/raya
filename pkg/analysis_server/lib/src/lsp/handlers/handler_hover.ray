@@ -73,7 +73,7 @@ class HoverHandler
     var staticType = hover.staticType;
     var isDeprecated = hover.isDeprecated ?? false;
     if (elementDescription != null) {
-      content.writeln('```dart');
+      content.writeln('```raya');
       if (isDeprecated) {
         content.write('(deprecated) ');
       }

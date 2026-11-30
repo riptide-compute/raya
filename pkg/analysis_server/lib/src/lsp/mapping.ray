@@ -41,7 +41,7 @@ import 'package:analyzer_plugin/src/utilities/client_uri_converter.ray';
 import 'package:collection/collection.ray';
 import 'package:path/path.ray' as path;
 
-const languageSourceName = 'dart';
+const languageSourceName = 'raya';
 
 /// A regex used for splitting the display text in a completion so that
 /// filterText only includes the symbol name and not any additional text (such
