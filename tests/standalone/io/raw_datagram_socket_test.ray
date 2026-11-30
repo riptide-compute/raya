@@ -262,7 +262,11 @@ testBroadcast() {
       for (final address in interface.addresses) {
         final directed = (address as InterfaceAddress).broadcast;
         if (directed == null) continue;
-        test(InternetAddress.anyIPv4, directed, false);
+        // Windows enforces SO_BROADCAST only for limited broadcast
+        // (255.255.255.255, checked above): a directed broadcast is sent and
+        // delivered without it, so there the disabled case has nothing to
+        // check.
+        if (!Platform.isWindows) test(InternetAddress.anyIPv4, directed, false);
         test(InternetAddress.anyIPv4, directed, true);
       }
     }

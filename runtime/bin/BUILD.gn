@@ -57,7 +57,15 @@ config("raya_runtime_symbols") {
 
 config("export_api_symbols") {
   if (is_win) {
-    ldflags = [ "/EXPORT:Dart_True" ]
+    # Raya (SP-019): the raya_* matrix entry points too (vm/raya_matrix.cc,
+    # bound by Raya code through leaf @Native calls, resolved in the process).
+    ldflags = [
+      "/EXPORT:Dart_True",
+      "/EXPORT:raya_matrix_features",
+      "/EXPORT:raya_matmul_f32",
+      "/EXPORT:raya_matmul_i8",
+      "/EXPORT:raya_matmul_i16",
+    ]
   } else if (is_asan || is_hwasan || is_lsan || is_msan || is_tsan ||
              is_ubsan) {
     # Export everything so the sanitizers can intercept whatever they want.
@@ -345,6 +353,12 @@ template("build_gen_snapshot") {
     }
 
     if (is_win) {
+      # Raya: gen_snapshot compiles on its main thread. Give it the 8 MB stack
+      # that thread has on Linux and macOS (Windows' default is 1 MB): the
+      # compiler's recursive passes (e.g. SSA renaming down a dominator tree
+      # thousands of blocks deep, vm/dart/generated/regress_flutter_176619)
+      # overflowed it.
+      ldflags = [ "/STACK:8388608" ]
       libs = [
         "iphlpapi.lib",
         "ws2_32.lib",

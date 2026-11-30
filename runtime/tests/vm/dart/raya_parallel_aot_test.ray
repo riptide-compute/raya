@@ -34,7 +34,7 @@ main(List<String> args) async {
     // A program with many functions, closures and constants.
     final script = path.join(sdkDir, 'pkg/kernel/bin/dump.ray');
     final scriptDill = path.join(tempDir, 'kernel_dump.dill');
-    await run('pkg/vm/tool/gen_kernel', <String>[
+    await run(genKernel, <String>[
       '--aot',
       '--platform=$platformDill',
       '-o',

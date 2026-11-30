@@ -28,7 +28,7 @@ main(List<String> args) async {
     final appSizesJson = path.join(tempDir, 'app-sizes.json');
 
     // Compile script to Kernel IR.
-    await run('pkg/vm/tool/gen_kernel', <String>[
+    await run(genKernel, <String>[
       '--aot',
       '--platform=$platformDill',
       '-o',

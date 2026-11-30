@@ -47,8 +47,16 @@
 #include <arm_sme.h>
 #endif
 
+// Exported from the executable: Raya code binds these through leaf @Native
+// calls, which resolve them in the process. On Windows that takes
+// __declspec(dllexport) (and /EXPORT in runtime/bin/BUILD.gn, which also
+// links this object into the executable).
+#if defined(_WIN32)
+#define RAYA_MATRIX_EXPORT extern "C" __declspec(dllexport)
+#else
 #define RAYA_MATRIX_EXPORT                                                     \
   extern "C" __attribute__((visibility("default"))) __attribute__((used))
+#endif
 
 namespace {
 

@@ -134,7 +134,7 @@ Future<void> main() async {
     String compileErr;
     ProcessResult result;
     if (isVmAotConfiguration) {
-      await run('pkg/vm/tool/gen_kernel', ['--aot', '--platform=$platformDill', '-o', dill, source]);
+      await run(genKernel, ['--aot', '--platform=$platformDill', '-o', dill, source]);
       final snapshot = path.join(dir, 'program.snapshot');
       final compiled = await runHelper(genSnapshot, [
         ...forced,
@@ -149,7 +149,7 @@ Future<void> main() async {
       compileErr = compiled.stderr as String;
       result = await runHelper(dartPrecompiledRuntime, [snapshot]);
     } else {
-      await run('pkg/vm/tool/gen_kernel', ['--platform=$platformDill', '-o', dill, source]);
+      await run(genKernel, ['--platform=$platformDill', '-o', dill, source]);
       // A low threshold: check() is optimized (where the intrinsics are chosen) early.
       result = await runHelper(Platform.executable, [...forced, '--optimization-counter-threshold=100', dill]);
       compileErr = result.stderr as String;

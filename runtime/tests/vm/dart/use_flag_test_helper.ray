@@ -142,6 +142,13 @@ Future<void> assembleSnapshot(
     } else if (buildDir.endsWith('RISCV64')) {
       ccFlags.add('--target=riscv64-linux-gnu');
     }
+  } else if (Platform.isWindows) {
+    // A DLL of data and code only, as tools/test.py assembles it: no CRT, so
+    // no DllMain entry point either.
+    ccFlags.add(buildDir.endsWith('ARM64')
+        ? '--target=aarch64-windows'
+        : '--target=x86_64-windows');
+    ldFlags.add('-Wl,/NOENTRY');
   }
 
   if (debug) {
