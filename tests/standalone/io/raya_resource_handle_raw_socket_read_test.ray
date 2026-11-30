@@ -1,0 +1,116 @@
+// Copyright (c) 2026, Riptide. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// A raw socket rebuilt with ResourceHandle.toRawSocket after it was received
+// over a Unix domain socket (SCM_RIGHTS) receives read events, with the data
+// arriving before or after it is rebuilt, and whether or not the socket it was
+// sent from is listened to.
+
+import 'raya:async';
+import 'raya:io';
+
+import 'package:expect/async_helper.ray';
+import 'package:expect/expect.ray';
+import 'package:path/path.ray' as p;
+
+import 'test_utils.ray' show withTempDir;
+
+/// A loopback server that writes [message] to each client after [delay],
+/// then closes the connection.
+Future<RawServerSocket> greeter(String message, Duration delay) async {
+  final server = await RawServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  server.listen((client) {
+    Timer(delay, () {
+      client.write(message.codeUnits);
+      client.close();
+    });
+  });
+  return server;
+}
+
+/// Reads [socket] until [length] bytes arrived.
+Future<String> readAll(RawSocket socket, int length) {
+  final received = StringBuffer();
+  final done = Completer<String>();
+  socket.listen((event) {
+    if (event != RawSocketEvent.read) return;
+    final data = socket.read();
+    if (data == null) return;
+    received.write(String.fromCharCodes(data));
+    if (received.length >= length && !done.isCompleted) {
+      done.complete(received.toString());
+    }
+  });
+  return done.future.timeout(
+    const Duration(seconds: 10),
+    onTimeout: () => 'no read event (got "$received")',
+  );
+}
+
+Future<void> testReceivedOverUnixSocket(
+  String dir,
+  Duration delay, {
+  required bool listenToOriginal,
+}) async {
+  const message = 'hello from the server';
+  final server = await greeter(message, delay);
+  final tcp = await RawSocket.connect(
+    InternetAddress.loopbackIPv4,
+    server.port,
+  );
+  if (listenToOriginal) {
+    tcp.readEventsEnabled = false;
+    tcp.listen((_) {});
+  }
+
+  final address = InternetAddress(
+    p.join(dir, 'sock${delay.inMilliseconds}$listenToOriginal'),
+    type: InternetAddressType.unix,
+  );
+  final unixServer = await RawServerSocket.bind(address, 0);
+  final rebuilt = Completer<RawSocket>();
+  unixServer.listen((RawSocket s) {
+    s.listen((event) {
+      if (event != RawSocketEvent.read) return;
+      final received = s.readMessage();
+      if (received == null) return;
+      final handles = received.controlMessages[0].extractHandles();
+      rebuilt.complete(handles[0].toRawSocket());
+      s.close();
+    });
+  });
+  final client = await RawSocket.connect(address, 0);
+  client.sendMessage(<SocketControlMessage>[
+    SocketControlMessage.fromHandles(<ResourceHandle>[
+      ResourceHandle.fromRawSocket(tcp),
+    ]),
+  ], 'socket'.codeUnits);
+
+  final socket = await rebuilt.future;
+  Expect.equals(message, await readAll(socket, message.length));
+  await socket.close();
+  await tcp.close();
+  await client.close();
+  await unixServer.close();
+  await server.close();
+}
+
+void main() {
+  if (!Platform.isMacOS && !Platform.isLinux && !Platform.isAndroid) return;
+  asyncTest(() async {
+    await withTempDir('raya_resource_handle_raw_socket_read', (dir) async {
+      for (final listenToOriginal in <bool>[false, true]) {
+        await testReceivedOverUnixSocket(
+          dir.path,
+          Duration.zero,
+          listenToOriginal: listenToOriginal,
+        );
+        await testReceivedOverUnixSocket(
+          dir.path,
+          const Duration(milliseconds: 300),
+          listenToOriginal: listenToOriginal,
+        );
+      }
+    });
+  });
+}
