@@ -178,6 +178,44 @@ String convertFileRefs(String path, String text) {
   return convertFileRefsInSource(text);
 }
 
+/// The SDK's files in `bin/` under their upstream names, as a downloaded package names them in a string
+/// (`'frontend_server_aot.dart.snapshot'`, `'dartaotruntime.exe'`): the upstream snapshots of sdk/BUILD.gn and the
+/// two runtimes. A released Raya SDK ships them under [sdkReleaseName]s (tool/raya_package_sdk.py), so a package
+/// that looks one up (frontend_server_client, which `raya test` runs) must look for that name.
+final RegExp sdkFileName = RegExp(
+  r'(?<![A-Za-z0-9_\-.])(?:(?:analysis_server(?:_aot)?|dart2bytecode|dart2js_aot(?:_product)?|'
+  r'dart_tooling_daemon(?:_aot)?|dartdev(?:_aot)?|dartdevc(?:_aot(?:_product)?)?|dds(?:_aot)?|'
+  r'frontend_server(?:_aot(?:_product)?)?|gen_kernel_aot|kernel-service|kernel_worker_aot|mcp_server)'
+  r'\.dart\.snapshot|(?:dartaotruntime|dartvm)(?![A-Za-z0-9]))',
+);
+
+/// The release name of an SDK file (keep in sync with rayaReleaseName in pkg/dart2native/lib/sdk.ray and
+/// tool/raya_package_sdk.py): no `.dart` in a snapshot name, `raya` in place of `dart` in the prefixes below.
+String sdkReleaseName(String name) {
+  var n = name;
+  if (n.endsWith('.dart.snapshot')) n = '${n.substring(0, n.length - '.dart.snapshot'.length)}.snapshot';
+  const prefixes = [
+    ('dart_tooling_daemon', 'tooling_daemon'),
+    ('dart2js', 'raya_to_js'),
+    ('dart2wasm_product', 'raya_to_wasm'),
+    ('dart2bytecode', 'raya_to_bytecode'),
+    ('dartdevc', 'raya_devc'),
+    ('dartdev_aot', 'raya_cli_aot'),
+    ('dartaotruntime', 'rayaaotruntime'),
+    ('dartvm', 'rayavm'),
+  ];
+  for (final (from, to) in prefixes) {
+    if (n.startsWith(from)) return '$to${n.substring(from.length)}';
+  }
+  return n;
+}
+
+/// In the strings of Raya source, the SDK's upstream file names become the release names.
+String convertSdkFileNames(String text) => transformSource(
+  text,
+  (part, run) => part == Part.string ? run.replaceAllMapped(sdkFileName, (m) => sdkReleaseName(m[0]!)) : run,
+);
+
 /// Converts the files [relativePaths] under [root] in place. Returns (rewritten, renamed).
 (int, int) convertFiles(
   String root,
@@ -186,6 +224,7 @@ String convertFileRefs(String path, String text) {
   bool files = true,
   bool identifiers = true,
   bool commands = false,
+  bool sdkFiles = false,
 }) {
   var renamed = 0;
   var rewritten = 0;
@@ -204,6 +243,7 @@ String convertFileRefs(String path, String text) {
       if (identifiers && isCode(rel)) updated = updated.replaceAll(libraryNameString, 'ray.');
       if (files) updated = convertFileRefs(rel, updated);
       if (commands) updated = convertCommands(updated);
+      if (sdkFiles && isCode(rel)) updated = convertSdkFileNames(updated);
       if (updated != text) {
         file.writeAsBytesSync(latin1.encode(updated));
         rewritten++;
@@ -217,13 +257,13 @@ String convertFileRefs(String path, String text) {
   return (rewritten, renamed);
 }
 
-/// Converts every file under [directory] (a downloaded package).
+/// Converts every file under [directory] (a downloaded package), including the SDK file names it looks up.
 void convertDirectory(String directory) {
   final root = Directory(directory).absolute.path;
   convertFiles(root, [
     for (final e in Directory(root).listSync(recursive: true, followLinks: false))
       if (e is File) e.path.substring(root.length + 1),
-  ], commands: true);
+  ], commands: true, sdkFiles: true);
 }
 
 /// The old command in front of one of its subcommands: `dart run ...`, `dart test`, `dart pub get` -> `raya ...`.
