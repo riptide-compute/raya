@@ -263,9 +263,16 @@ bool LoadedElf::LoadSegments() {
   }
   total_memory = Utils::RoundUp(total_memory, PageSize());
 
+#if defined(DART_HOST_OS_MACOS) && !defined(DART_HOST_OS_IOS)
+  // The text segment is copied into this reservation and made executable
+  // (File::Map on macOS), which macOS 27 allows only in a MAP_JIT mapping.
+  base_.reset(
+      VirtualMemory::AllocateCodeImage(total_memory, "dart-compiled-image"));
+#else
   base_.reset(VirtualMemory::Allocate(total_memory,
                                       /*is_executable=*/false,
                                       "dart-compiled-image"));
+#endif
   CHECK_ERROR(base_ != nullptr, "Could not reserve virtual memory.");
 
   for (uword i = 0; i < header_.num_program_headers; ++i) {

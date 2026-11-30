@@ -44,6 +44,16 @@ class VirtualMemory {
                                  bool is_executable,
                                  const char* name);
 
+#if defined(DART_HOST_OS_MACOS) && !defined(DART_HOST_OS_IOS)
+  // Reserves and commits a read-write segment that parts of may later become
+  // executable (mprotect to read-execute after code is copied in): a MAP_JIT
+  // mapping. Since macOS 27 the kernel kills a process that executes a page of
+  // a plain anonymous mapping that was writable before, so the ELF loader
+  // reserves the image with this. (MAP_JIT can't be combined with MAP_FIXED,
+  // so the code pages can't be re-mapped later inside a plain reservation.)
+  static VirtualMemory* AllocateCodeImage(intptr_t size, const char* name);
+#endif
+
   static void Init() { page_size_ = CalculatePageSize(); }
 
   // Returns the cached page size. Use only if Init() has been called.

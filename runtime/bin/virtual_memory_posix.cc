@@ -87,6 +87,24 @@ VirtualMemory* VirtualMemory::Allocate(intptr_t size,
   return new VirtualMemory(address, size);
 }
 
+#if defined(DART_HOST_OS_MACOS) && !defined(DART_HOST_OS_IOS)
+VirtualMemory* VirtualMemory::AllocateCodeImage(intptr_t size,
+                                                const char* name) {
+  ASSERT(Utils::IsAligned(size, PageSize()));
+  int map_flags = MAP_PRIVATE | MAP_ANONYMOUS;
+  if (IsAtLeastMacOSX10_14()) {
+    map_flags |= MAP_JIT;
+  }
+  // Near the VM binary, as Allocate does for executable memory.
+  void* hint = reinterpret_cast<void*>(&AllocateCodeImage);
+  void* address = mmap(hint, size, PROT_READ | PROT_WRITE, map_flags, -1, 0);
+  if (address == MAP_FAILED) {
+    return nullptr;
+  }
+  return new VirtualMemory(address, size);
+}
+#endif
+
 VirtualMemory::~VirtualMemory() {
   if (address_ != nullptr) {
     if (munmap(address_, size_) != 0) {
