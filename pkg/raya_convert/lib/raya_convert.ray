@@ -196,8 +196,9 @@ String sdkReleaseName(String name) {
   if (n.endsWith('.dart.snapshot')) n = '${n.substring(0, n.length - '.dart.snapshot'.length)}.snapshot';
   const prefixes = [
     ('dart_tooling_daemon', 'tooling_daemon'),
-    ('dart2js', 'raya_to_js'),
+    ('dart2js', 'raya2js'),
     ('dart2wasm_product', 'raya_to_wasm'),
+    ('dart2wasm', 'raya2wasm'),
     ('dart2bytecode', 'raya_to_bytecode'),
     ('dartdevc', 'raya_devc'),
     ('dartdev_aot', 'raya_cli_aot'),
@@ -225,6 +226,7 @@ String convertSdkFileNames(String text) => transformSource(
   bool identifiers = true,
   bool commands = false,
   bool sdkFiles = false,
+  bool jsCompiler = false,
 }) {
   var renamed = 0;
   var rewritten = 0;
@@ -244,6 +246,9 @@ String convertSdkFileNames(String text) => transformSource(
       if (files) updated = convertFileRefs(rel, updated);
       if (commands) updated = convertCommands(updated);
       if (sdkFiles && isCode(rel)) updated = convertSdkFileNames(updated);
+      if (jsCompiler) {
+        updated = isCode(rel) ? convertJsCompilerName(updated) : updated.replaceAll(jsCompilerWord, 'raya2js');
+      }
       if (updated != text) {
         file.writeAsBytesSync(latin1.encode(updated));
         rewritten++;
@@ -256,6 +261,18 @@ String convertSdkFileNames(String text) => transformSource(
   }
   return (rewritten, renamed);
 }
+
+/// The upstream JavaScript compiler's name as a word in prose: `dart2js`, `Dart2js`, `Dart2JS`. Not a path
+/// (`html/dart2js/`), an identifier part (`dart2js_only`, `isDart2js`), a pragma (`dart2js:noInline`) or a
+/// package (`package:dart2js_info`).
+final RegExp jsCompilerWord = RegExp(r'(?<![A-Za-z0-9_$./:\-])[Dd]art2(?:js|JS)(?![A-Za-z0-9_$:/\-]|\.[A-Za-z])');
+
+/// In comments only, the upstream JavaScript compiler's name becomes Raya's, `raya2js` (doc comments are what
+/// editors show on hover). Code and strings are left alone: library names, pragmas and environment names keep
+/// their upstream spelling where other tools depend on it. In other files (README, .md, .js, .yaml) every such
+/// word changes.
+String convertJsCompilerName(String text) =>
+    transformSource(text, (part, run) => part == Part.comment ? run.replaceAll(jsCompilerWord, 'raya2js') : run);
 
 /// Converts every file under [directory] (a downloaded package), including the SDK file names it looks up.
 void convertDirectory(String directory) {

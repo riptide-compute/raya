@@ -19,7 +19,7 @@ main() {
 }
 
 @pragma('dart2js:unknown')
-/*error: [Unknown dart2js pragma @pragma('dart2js:unknown')]*/
+/*error: [Unknown raya2js pragma @pragma('dart2js:unknown')]*/
 unknown() {}
 
 @pragma('dart2js:noInline')

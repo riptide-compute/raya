@@ -11,7 +11,7 @@ main() {
 ```
 
 On the web, all numbers are JavaScript numbers, which don't distinguish an integer from a floating-point
-number with the same value. So with Raya to JS and the development JS compiler this test "fails", but that is
+number with the same value. So with raya2js and the development JS compiler this test "fails", but that is
 the intended behavior, not a bug in the tool.
 
 Behavior can also differ between configurations of one tool. A test of `assert()` has a different outcome in

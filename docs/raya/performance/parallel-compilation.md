@@ -52,15 +52,15 @@ patch records, on an 18-core Apple M5 Pro that was also running other work (medi
 
 | Program | 1 worker | 4 workers | 8 workers | 18 workers |
 |---|---|---|---|---|
-| The Raya to JS compiler, wall time | 8.7 s | 8.36 s | 9.00 s | 8.31 s |
-| The Raya to JS compiler, CPU time | 8.9 s | 11.7 s | 13.3 s | 15.0 s |
+| The raya2js compiler, wall time | 8.7 s | 8.36 s | 9.00 s | 8.31 s |
+| The raya2js compiler, CPU time | 8.9 s | 11.7 s | 13.3 s | 15.0 s |
 | A large app's release build, wall time | 5.25 s | 4.89 s | 5.24 s | 4.92 s |
 | `pkg/kernel/bin/dump`, wall time | 0.95 s | 0.92 s | 0.91 s | 0.96 s |
 
-At best about 7% faster. With 18 workers on the Raya to JS compiler the main thread still compiled about a quarter of the
+At best about 7% faster. With 18 workers on the raya2js compiler the main thread still compiled about a quarter of the
 35,510 functions itself, because no worker had started them. That is why the default stops at 4.
 
-Checked again for this page with the 0.0.1 SDK, compiling the Raya to JS compiler (`raya compile js`'s own source) with `raya compile exe` on a 10-core
+Checked again for this page with the 0.0.1 SDK, compiling the raya2js compiler (`raya compile js`'s own source) with `raya compile exe` on a 10-core
 Apple M1 Pro that was heavily loaded (load average 18 to 36):
 
 | Run | 1 worker | 4 workers | 8 workers | default |

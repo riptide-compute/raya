@@ -284,7 +284,7 @@ class JSRangeError extends JavaScriptObject implements ArgumentError {
 }
 
 // Obsolete in dart dev compiler. Added only so that the same version of
-// raya:html can be used in dart2js an dev compiler.
+// raya:html can be used in raya2js an dev compiler.
 // Warning: calls to these methods need to be removed before custom elements
 // and cross-frame dom objects behave correctly in ddc.
 // See https://github.com/dart-lang/sdk/issues/28326
@@ -293,7 +293,7 @@ findConstructorForNativeSubclassType(Type? type, String name) {}
 getNativeInterceptor(object) {}
 setDispatchProperty(object, value) {}
 
-// Added to allow dart2js and dartdevc to share tests
+// Added to allow raya2js and dartdevc to share tests
 // TODO(sigmund): revisit whether this method is still needed after reorganizing
 // all web tests.
 findInterceptorForType(Type? type) {}
@@ -305,7 +305,7 @@ findInterceptorForType(Type? type) {}
 /// the raya:rti library because stores information used for type checks.
 class JavaScriptFunction extends LegacyJavaScriptObject implements Function {}
 
-// TODO(srujzs): In dart2js, this is guaranteed to be unique per isolate. DDC
+// TODO(srujzs): In raya2js, this is guaranteed to be unique per isolate. DDC
 // doesn't have a mechanism to guarantee that, so use a Symbol instead to match
 // the unique-per-runtime semantics of [allowInterop].
 final _functionToJSPropertyName = r'_$dart_dartClosure';

@@ -59,7 +59,7 @@ to interop with JS and the DOM.
 
 ## Running and building
 
-Compile the app to JavaScript with Raya to JS:
+Compile the app to JavaScript with raya2js:
 
 ```
 raya compile js web/main.ray -o web/main.js

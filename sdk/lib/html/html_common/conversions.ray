@@ -126,7 +126,7 @@ abstract class _StructuredClone {
 
     if (e is List) {
       // Since a JavaScript Array is an instance of Dart List it is tempting
-      // in dart2js to avoid making a copy of the list if there is no need
+      // in raya2js to avoid making a copy of the list if there is no need
       // to copy anything reachable from the array.  However, the list may have
       // non-native properties or methods from interceptors and such, e.g.
       // an immutability marker. So we  had to stop doing that.
@@ -217,7 +217,7 @@ abstract class _AcceptStructuredClone {
   forEachJsField(object, action(key, value));
 
   /// Create a new Raya list of the given length. May create a native List or
-  /// a JsArray, depending if we're in Dartium or dart2js.
+  /// a JsArray, depending if we're in Dartium or raya2js.
   List newDartList(length);
 
   walk(e) {

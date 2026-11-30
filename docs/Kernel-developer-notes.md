@@ -30,5 +30,5 @@ tools/sdks/*-sdk/bin/raya tools/build.ray -m release runtime_precompiled
 python3 tools/test.py -m release -c <AOT> -r <AOT-runtime> language co19
 ```
 
-For changes that can affect the web compilers, compare what Raya to JS produces for the same program before
+For changes that can affect the web compilers, compare what raya2js produces for the same program before
 and after the change.

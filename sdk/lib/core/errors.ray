@@ -380,7 +380,7 @@ class RangeError extends ArgumentError {
     String? endName,
     String? message,
   ]) {
-    // Comparing with `0` as receiver produces better dart2js type inference.
+    // Comparing with `0` as receiver produces better raya2js type inference.
     // Ditto `start > end` below.
     if (0 > start || start > length) {
       startName ??= "start";
@@ -514,7 +514,7 @@ class IndexError extends ArgumentError implements RangeError {
     String? name,
     String? message,
   }) {
-    // Comparing with `0` as receiver produces better dart2js type inference.
+    // Comparing with `0` as receiver produces better raya2js type inference.
     if (0 > index || index >= length) {
       name ??= "index";
       throw IndexError.withLength(

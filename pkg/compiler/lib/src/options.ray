@@ -549,6 +549,12 @@ class CompilerOptions implements DiagnosticOptions {
   /// Location of the kernel platform `.dill` files.
   Uri? platformBinaries;
 
+  /// Raya: whether [platformBinaries] holds the release SDK's names,
+  /// `raya2js_platform.dill` and `raya2js_server_platform.dill`, instead of
+  /// the build tree's `dart2js_platform.dill` and
+  /// `dart2js_server_platform.dill` (set by the command line, which checks).
+  bool rayaPlatformNames = false;
+
   /// URI where the compiler should generate the output source map file.
   Uri? sourceMapUri;
 
@@ -1158,17 +1164,21 @@ class CompilerOptions implements DiagnosticOptions {
     }
 
     environment['ray.web.assertions_enabled'] = '$enableUserAssertions';
-    environment['raya.tool.dart2js'] = '${true}';
-    environment['raya.tool.dart2js.minify'] = '$enableMinification';
-    environment['raya.tool.dart2js.disable_rti_optimization'] =
-        '$disableRtiOptimization';
+    // Raya: `raya.tool.raya2js...` and the converted upstream names
+    // (`raya.tool.dart2js...`, what pub's conversion makes of
+    // `dart.tool.dart2js...` in a downloaded package) are both defined.
+    for (final tool in const ['raya.tool.raya2js', 'raya.tool.dart2js']) {
+      environment[tool] = '${true}';
+      environment['$tool.minify'] = '$enableMinification';
+      environment['$tool.disable_rti_optimization'] = '$disableRtiOptimization';
+      environment['$tool.primitives:trust'] = '$trustPrimitives';
+      environment['$tool.types:trust'] = '$omitImplicitChecks';
+    }
     // Eventually pragmas and commandline flags should be aligned so that users
     // setting these flag is equivalent to setting the relevant pragmas
     // globally.
     // See: https://github.com/dart-lang/sdk/issues/49475
     // https://github.com/dart-lang/sdk/blob/main/pkg/compiler/doc/pragmas.md
-    environment['raya.tool.dart2js.primitives:trust'] = '$trustPrimitives';
-    environment['raya.tool.dart2js.types:trust'] = '$omitImplicitChecks';
   }
 
   /// Returns `true` if warnings and hints are shown for all packages.

@@ -11,7 +11,7 @@ abstract final class Instantiation extends Closure {
   Instantiation(this._genericClosure) {
     // TODO(sra): Copy some metadata used by Function.apply.
 
-    // Mark support code as used.  The JS condition is inscrutable to dart2js,
+    // Mark support code as used.  The JS condition is inscrutable to raya2js,
     // so the 'if (false)' is in the final program.
     // TODO(sra): Find a better way to do this. Generating the signature methods
     // earlier as SSA on the instantiation closures should achieve this.

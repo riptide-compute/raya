@@ -13,11 +13,15 @@ embedders (Evelyn's engine) build Raya from source and expect them. This step gi
       bin/raya[.exe]               the raya CLI (native; replaces the shell alias and bin/dart)
       bin/rayavm[.exe]             the JIT VM (was dartvm)
       bin/rayaaotruntime[.exe]     the AOT runtime (was dartaotruntime)
-      bin/snapshots/*.snapshot     no ".dart" in any name (rayaReleaseName below)
+      bin/snapshots/*.snapshot     no ".dart" in any name (rayaReleaseName below); raya2js_aot.snapshot is the
+                                   JavaScript compiler
+      lib/_internal/raya2js_*.dill, raya2wasm_*.dill   the web compilers' platforms (were dart2js_*, dart2wasm_*)
+      lib/dev_compiler/web/raya_stack_trace_mapper.js  (was dart_stack_trace_mapper.js)
 
 The SDK's own lookups (pkg/dart2native/lib/sdk.ray rayaReleaseName, runtime/bin/dartdev.cc, runtime/bin/dfe.cc,
-pkg/dds, sdk/lib/_internal/vm/bin/vmservice_server.ray) try these names first and the upstream names second, so both
-layouts work. DevTools (a prebuilt web app under bin/resources/devtools) is left out of the release.
+pkg/dds, sdk/lib/_internal/vm/bin/vmservice_server.ray, pkg/compiler's platform dill) try these names first and the
+upstream names second, so both layouts work. The JavaScript libraries' own folders (lib/html/raya2js/, ...) carry
+Raya names in the source tree itself (sdk/lib). DevTools (a prebuilt web app under bin/resources/devtools) is left out of the release.
 """
 import argparse
 import os
@@ -29,8 +33,9 @@ STAGE_NAME = 'raya-sdk'
 # Keep in sync with rayaReleaseName in pkg/dart2native/lib/sdk.ray.
 _PREFIXES = [
     ('dart_tooling_daemon', 'tooling_daemon'),
-    ('dart2js', 'raya_to_js'),
+    ('dart2js', 'raya2js'),
     ('dart2wasm_product', 'raya_to_wasm'),
+    ('dart2wasm', 'raya2wasm'),
     ('dart2bytecode', 'raya_to_bytecode'),
     ('dartdevc', 'raya_devc'),
     ('dartdev_aot', 'raya_cli_aot'),
@@ -70,12 +75,47 @@ def restore_build_names(sdk):
         link(raya_release_name(old) + exe, old + exe)
     snaps = os.path.join(b, 'snapshots')
     if os.path.isdir(snaps):
-        # every upstream name whose release name is present
+        # every upstream name whose release name is present (or the 0.4.0 name of the JavaScript compiler)
         names = set(os.listdir(snaps))
         for up in _UPSTREAM_SNAPSHOTS:
+            for r in (raya_release_name(up), _legacy_release_name(up)):
+                if r in names and up not in names:
+                    link(os.path.join('snapshots', r), os.path.join('snapshots', up))
+                    names.add(up)
+    internal = os.path.join(sdk, 'lib', '_internal')
+    if os.path.isdir(internal):
+        names = set(os.listdir(internal))
+        for up in _UPSTREAM_INTERNAL:
             r = raya_release_name(up)
+            n, o = os.path.join(internal, r), os.path.join(internal, up)
             if r in names and up not in names:
-                link(os.path.join('snapshots', r), os.path.join('snapshots', up))
+                if win:
+                    shutil.copy2(n, o)
+                else:
+                    os.symlink(r, o)
+    mapper = os.path.join(sdk, 'lib', 'dev_compiler', 'web')
+    if os.path.exists(os.path.join(mapper, _MAPPER[1])) and not os.path.lexists(os.path.join(mapper, _MAPPER[0])):
+        if win:
+            shutil.copy2(os.path.join(mapper, _MAPPER[1]), os.path.join(mapper, _MAPPER[0]))
+        else:
+            os.symlink(_MAPPER[1], os.path.join(mapper, _MAPPER[0]))
+
+
+def _legacy_release_name(name):
+    """The JavaScript compiler's snapshot name in Raya 0.4.0 and earlier (raya_to_js_aot.snapshot)."""
+    r = raya_release_name(name)
+    return 'raya_to_js' + r[len('raya2js'):] if r.startswith('raya2js') else r
+
+
+# Upstream names in lib/_internal (sdk/BUILD.gn) that the release renames (raya_release_name).
+_UPSTREAM_INTERNAL = [
+    'dart2js_platform.dill', 'dart2js_server_platform.dill', 'dart2wasm_platform.dill', 'dart2wasm_outline.dill',
+    'dart2wasm_js_compatibility_platform.dill', 'dart2wasm_js_compatibility_outline.dill',
+    'dart2wasm_standalone_platform.dill', 'dart2wasm_standalone_outline.dill',
+]
+
+# The DDC stack trace mapper in lib/dev_compiler/web: (upstream name, release name).
+_MAPPER = ('dart_stack_trace_mapper.js', 'raya_stack_trace_mapper.js')
 
 
 # Upstream snapshot names in bin/snapshots (sdk/BUILD.gn), for restore_build_names.
@@ -159,6 +199,16 @@ def main():
             n = raya_release_name(f)
             if n != f:
                 os.rename(os.path.join(snaps, f), os.path.join(snaps, n))
+    # lib/_internal: the web compilers' platform files (dart2js_platform.dill -> raya2js_platform.dill, ...)
+    internal = os.path.join(dst, 'lib', '_internal')
+    if os.path.isdir(internal):
+        for f in sorted(os.listdir(internal)):
+            n = raya_release_name(f)
+            if n != f and f in _UPSTREAM_INTERNAL:
+                os.rename(os.path.join(internal, f), os.path.join(internal, n))
+    mapper = os.path.join(dst, 'lib', 'dev_compiler', 'web')
+    if os.path.exists(os.path.join(mapper, _MAPPER[0])):
+        os.rename(os.path.join(mapper, _MAPPER[0]), os.path.join(mapper, _MAPPER[1]))
     rm('bin/resources/devtools')
     res = os.path.join(b, 'resources')
     if os.path.isdir(res) and not os.listdir(res):
@@ -167,10 +217,10 @@ def main():
     if a.runtime_lib:
         shutil.copy2(a.runtime_lib, os.path.join(dst, 'lib', '_internal'))
 
-    # What a user sees: the folder, bin/, include/ (the C API: raya_*.h only) and the root files. Nothing there may
-    # carry the upstream names.
+    # What a user sees: the folder, bin/, include/ (the C API: raya_*.h only), lib/ and the root files. Nothing there
+    # may carry the upstream names.
     seen = [STAGE_NAME] + sorted(os.listdir(dst))
-    for top in (b, os.path.join(dst, 'include')):
+    for top in (b, os.path.join(dst, 'include'), os.path.join(dst, 'lib')):
         for root, dirs, files in os.walk(top):
             seen += [os.path.relpath(os.path.join(root, x), dst) for x in dirs + files]
     bad = [x for x in seen if any(w in x.lower() for w in ('dart', 'flutter', 'google'))]

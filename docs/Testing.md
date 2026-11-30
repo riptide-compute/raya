@@ -25,7 +25,7 @@ Raya keeps no known-failures list.
   implementation, and whose behavior it then checks. Most test files end in `_test.ray`.
 
 - **Configuration** - A combination of tools and options used to run a test: "run on the VM on Linux in
-  debug mode", "compile with Raya to JS and run in Chrome", or "analyze with the Raya analyzer with its asserts
+  debug mode", "compile with raya2js and run in Chrome", or "analyze with the Raya analyzer with its asserts
   on". Each configuration combines architecture, mode, operating system, compiler, runtime and other options.
 
 <a id="configurations"></a>
@@ -42,7 +42,7 @@ role:
 | `<JIT>` | Compile to Kernel, run on the VM's JIT | "Compile ... into Kernel before running test" |
 | `<AOT>` | Compile to Kernel, then to an AOT snapshot | "... Kernel into AOT snapshot before running the test" |
 | `<AOT-runtime>` | Run an AOT snapshot without a JIT (`-r`) | "Run a precompiled snapshot on the VM without a JIT" |
-| `<JS>` | Raya to JS | "Compile to JavaScript using ..." |
+| `<JS>` | raya2js | "Compile to JavaScript using ..." |
 | `<analyzer>` | Static analysis with the Raya analyzer | "Perform static analysis ... using the analyzer" |
 
 Values that don't need a placeholder: `-c fasta` (the front end's errors, no run), `-c ddc` (the development JS
@@ -50,7 +50,7 @@ compiler), `-c app_jitk` (app-JIT snapshots), `-c none`; runtimes `-r vm`, `-r d
 `-r firefox`, `-r safari` and `-r none`.
 
 Often you don't need `-c` at all: each runtime has a default compiler. `-r vm` runs the JIT configuration,
-`-r <AOT-runtime>` the AOT configuration, `-r d8` and the browsers Raya to JS, and `-r jsc` Raya to wasm.
+`-r <AOT-runtime>` the AOT configuration, `-r d8` and the browsers raya2js, and `-r jsc` Raya to wasm.
 
 ## Expectations, outcomes and status
 
@@ -168,7 +168,7 @@ python3 tools/test.py -m release -r vm corelib                       # a whole s
 python3 tools/test.py -m release -r vm vm/raya_                      # the VM's Raya tests
 python3 tools/test.py -m release -c <AOT> -r <AOT-runtime> language  # AOT
 python3 tools/test.py -m release -c fasta -r none language           # the front end's static errors
-python3 tools/test.py -m release -r d8 web                           # Raya to JS on d8
+python3 tools/test.py -m release -r d8 web                           # raya2js on d8
 ```
 
 `python3 tools/test.py --help` lists every option. `-j <n>` sets parallelism and `--progress line` (or
@@ -389,7 +389,7 @@ from errors, which users expect anyway, and is much faster than a multitest.
 
 #### Web static errors
 
-Most static errors come from the analyzer or the CFE. The web compilers (Raya to JS and the development JS
+Most static errors come from the analyzer or the CFE. The web compilers (raya2js and the development JS
 compiler) add a few restrictions of their own. Tests for those use a `[web]` marker and run on the web
 compilers.
 

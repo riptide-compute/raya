@@ -13,13 +13,13 @@ CollectionSieves-SplayTreeSet-removeLoop(RunTime): 4307.52688172043 us.
 CollectionSieves-SoundSplayTreeSet-removeLoop(RunTime): 4344.902386117137 us.
 ```
 
-**Raya to JS**
+**raya2js**
 ```
 $ raya compile js --enable-experiment=variance -o soundsplay_js.js benchmarks/SoundSplayTreeSieve/*/SoundSplayTreeSieve.ray
 $ third_party/d8/linux/d8 soundsplay_js.js
 ```
 
-**Raya to JS (omit implicit checks)**
+**raya2js (omit implicit checks)**
 ```
 $ raya compile js --enable-experiment=variance --omit-implicit-checks --lax-runtime-type-to-string -o soundsplay_js_omit.js benchmarks/SoundSplayTreeSieve/*/SoundSplayTreeSieve.ray
 $ third_party/d8/linux/d8 soundsplay_js_omit.js

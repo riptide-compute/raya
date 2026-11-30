@@ -3,5 +3,5 @@
 # BSD-style license that can be found in the LICENSE file.
 
 svg_sdk_sources = [
-    "dart2js/svg_dart2js.ray",
+    "raya2js/svg_raya2js.ray",
 ]

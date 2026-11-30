@@ -646,13 +646,13 @@ class _Base64Decoder {
   static int _encodePaddingState(int expectedPadding) {
     assert(expectedPadding >= 0);
     assert(expectedPadding <= 5);
-    return -expectedPadding - 1; // ~expectedPadding adapted to dart2js.
+    return -expectedPadding - 1; // ~expectedPadding adapted to raya2js.
   }
 
   /// Extracts expected padding character count from a [_state] value.
   static int _statePadding(int state) {
     assert(state < 0);
-    return -state - 1; // ~state adapted to dart2js.
+    return -state - 1; // ~state adapted to raya2js.
   }
 
   static bool _hasSeenPadding(int state) => state < 0;

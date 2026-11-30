@@ -140,6 +140,17 @@ import 'raya:convert' show jsonDecode, jsonEncode;
 
 import 'relativize.ray' show relativizeUri, isWindows;
 
+/// Raya: the SDK's libraries.json names its JavaScript targets `raya2js` and
+/// `raya2js_server`; the compilers' kernel targets (and libraries files of
+/// embedders that build on an upstream layout) keep `dart2js` and
+/// `dart2js_server`. A lookup by either name finds the other.
+const Map<String, String> rayaTargetAliases = {
+  'raya2js': 'dart2js',
+  'raya2js_server': 'dart2js_server',
+  'dart2js': 'raya2js',
+  'dart2js_server': 'raya2js_server',
+};
+
 /// Contents from a single library specification file.
 ///
 /// Contains information about all libraries on all target platforms defined in
@@ -156,7 +167,8 @@ class LibrariesSpecification {
   /// The library specification for a given [target], or throws if none is
   /// available.
   TargetLibrariesSpecification specificationFor(String target) {
-    TargetLibrariesSpecification? targetSpec = _targets[target];
+    TargetLibrariesSpecification? targetSpec =
+        _targets[target] ?? _targets[rayaTargetAliases[target]];
     if (targetSpec == null) {
       throw new LibrariesSpecificationException(
         messageMissingTarget(target, specUri),
@@ -258,6 +270,10 @@ class LibrariesSpecification {
             _reportError(messageIncludeTargetIsNotAString(targetName, specUri));
           }
           if (!map.containsKey("path")) {
+            if (!jsonData.containsKey(target) &&
+                jsonData.containsKey(rayaTargetAliases[target])) {
+              target = rayaTargetAliases[target]!;
+            }
             if (!jsonData.containsKey(target)) {
               _reportError(messageMissingTarget(target, specUri));
             }

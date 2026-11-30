@@ -121,7 +121,7 @@ python3 tools/test.py -m release -r vm corelib/list_test
 ```
 
 Run tests with the same mode and architecture you built. [Testing](Testing.md) explains configurations, the
-selector syntax and the test formats; [testing Raya to JS](Testing-Raya-to-JS.md) covers the JavaScript
+selector syntax and the test formats; [testing raya2js](Testing-raya2js.md) covers the JavaScript
 compiler.
 
 Before a change lands, `tool/raya_gate.sh` builds the SDK and runs every guarding test (see
@@ -137,7 +137,7 @@ The VM (the JIT configuration is the default for `-r vm`):
 python3 tools/test.py --runtime vm --progress color --arch x64 --mode release --time --tasks 6 language
 ```
 
-Raya to JS, run in Chrome (Raya to JS is the default compiler for browser runtimes):
+raya2js, run in Chrome (raya2js is the default compiler for browser runtimes):
 
 ```bash
 python3 tools/test.py --runtime chrome --progress color --arch x64 --mode release --time --tasks 6 language

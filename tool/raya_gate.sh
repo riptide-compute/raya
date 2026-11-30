@@ -40,6 +40,7 @@ tool/raya_check_struct_list_web.sh "$sdk" > "$log_dir/guard-SP-005-web.log" 2>&1
 # SP-022 const functions (C1 parser and front end, C2 evaluator: the language corpus under dartk, dartkp, dart2js
 # and fasta). tests/language/raya_const_functions joins tool/raya_gates.txt with C5 (dart2analyzer).
 tool/raya_check_const_functions.sh "$sdk" > "$log_dir/guard-SP-022.log" 2>&1 || fail "SP-022 guard (see $log_dir/guard-SP-022.log)"
+tool/raya_check_raya2js.sh "$sdk" > "$log_dir/guard-SP-033.log" 2>&1 || fail "SP-033 guard (see $log_dir/guard-SP-033.log)"
 while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # A line with its own tools/test.py options (#1099 VL2: web configurations) runs with those only.

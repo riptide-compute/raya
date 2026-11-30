@@ -39,7 +39,7 @@ const constructorRtiCachePropertyName = r'$ccache';
 /// The name of a property on the constructor function of Raya interface types
 /// in DDC compiled code that stores the base recipe for the interface class.
 ///
-/// This property is not created or used in dart2js.
+/// This property is not created or used in raya2js.
 ///
 /// This named differs from the `constructor.name` property because in DDC the
 /// constructor names are not unique across the entire application. The
@@ -187,7 +187,7 @@ class Rti {
   ///
   /// We don't use an enum since we need to create Rti objects very early.
   ///
-  /// The zero initializer ensures dart2js type analysis considers [_kind] is
+  /// The zero initializer ensures raya2js type analysis considers [_kind] is
   /// non-nullable.
   Object? /*int*/ _kind = 0;
 
@@ -1441,7 +1441,7 @@ bool _isJSObject(Object? object) {
   if (object == null) return false;
   if (JS('bool', 'typeof # == "object"', object)) {
     if (_isDartObject(object)) {
-      // This path includes dart2js functions which are objects that extend
+      // This path includes raya2js functions which are objects that extend
       // `Closure`.
       //
       // Some Dart objects implement a subtype of JSObject, e.g. a Mock that

@@ -31,7 +31,7 @@
 //
 // sdk/lib/_internal/vm/bin/builtin.ray: Error: Loaded library is compiled with sound null safety and cannot be used in compilation for unsound null safety.
 //
-// sdk/lib/html/dartium/nativewrappers.ray: Error: Loaded library is compiled with sound null safety and cannot be used in compilation for unsound null safety.
+// sdk/lib/html/nativewrappers/nativewrappers.ray: Error: Loaded library is compiled with sound null safety and cannot be used in compilation for unsound null safety.
 //
 // sdk/lib/io/io.ray: Error: Loaded library is compiled with sound null safety and cannot be used in compilation for unsound null safety.
 //

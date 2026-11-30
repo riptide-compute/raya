@@ -5,7 +5,7 @@
 part of "raya:_js_helper";
 
 // Obsolete in dart dev compiler. Added only so that the same version of
-// raya:html can be used in dart2js an dev compiler.
+// raya:html can be used in raya2js an dev compiler.
 F convertDartClosureToJS<F>(F closure, int arity) {
   return closure;
 }

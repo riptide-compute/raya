@@ -1,7 +1,7 @@
 # Status files
 
 Raya has tens of thousands of tests, and a single test may run across many configurations. Does the analyzer
-report errors on it? Does it run on the standalone VM, JIT and AOT? Can Raya to JS compile it? Does the result
+report errors on it? Does it run on the standalone VM, JIT and AOT? Can raya2js compile it? Does the result
 run in Chrome? Firefox? With minification on?
 
 Many tests are only meaningful for some configurations. A test that uses `raya:io` is, by design, not going to
@@ -19,7 +19,7 @@ are for tests that don't apply to a configuration (`SkipByDesign`), slow tests a
 not for tracking bugs. A test that should pass but doesn't is a bug to fix (or an issue to file at
 https://github.com/riptide-compute/raya/issues), not a status entry.
 
-The examples below write compiler names by role: `<JS>` for Raya to JS, `<JIT>` and `<AOT>` for the VM's JIT
+The examples below write compiler names by role: `<JS>` for raya2js, `<JIT>` and `<AOT>` for the VM's JIT
 and AOT configurations. See [Testing](Testing.md#configurations) for the values `tools/test.py --help` prints.
 
 ## Outcomes and expectations
@@ -58,7 +58,7 @@ Status files define the expectations for the tests by combining three facets:
 
 It's a bit like [Clue][]'s "Miss Scarlett, in the library, with the revolver."
 The status file says something like "'math/low_test', when compiled with
-Raya to JS, should produce a CompileError".
+raya2js, should produce a CompileError".
 
 [clue]: https://en.wikipedia.org/wiki/Cluedo
 
@@ -180,7 +180,7 @@ two Kernel compilers.
 [ $compiler != <JS> ]
 ```
 
-This section applies for any compiler except Raya to JS.
+This section applies for any compiler except raya2js.
 
 ### Entries
 

@@ -106,7 +106,7 @@ staticTearoff(context, String immediateMethodTargetLabel, property) {
 /// tearoff's method signature.
 ///
 /// Note: We do not canonicalize instance tearoffs to be consistent with
-/// Dart2JS, but we should update this if the spec changes. See #3612.
+/// raya2js, but we should update this if the spec changes. See #3612.
 @notNull
 Object tearoff(
   Object? context,
@@ -1140,10 +1140,10 @@ String _toString(obj) {
     return JS('', '#.call(#)', probe, obj);
   }
   // Otherwise call the native JavaScript toString method.
-  // This differs from dart2js to provide a more useful toString at development
+  // This differs from raya2js to provide a more useful toString at development
   // time if one is available.
   // If obj does not have a native toString method this will throw but that
-  // matches the behavior of dart2js and it would be misleading to make this
+  // matches the behavior of raya2js and it would be misleading to make this
   // work at development time but allow it to fail in production.
   return JS('', '#.toString()', obj);
 }
@@ -1160,10 +1160,10 @@ Object toStringTearoff(obj) {
     return tearoff(obj, null, extensionSymbol('toString'));
   }
   // Otherwise bind the native JavaScript toString method.
-  // This differs from dart2js to provide a more useful toString at development
+  // This differs from raya2js to provide a more useful toString at development
   // time if one is available.
   // If obj does not have a native toString method this will throw but that
-  // matches the behavior of dart2js and it would be misleading to make this
+  // matches the behavior of raya2js and it would be misleading to make this
   // work at development time but allow it to fail in production.
   return tearoff(obj, null, 'toString');
 }
@@ -1182,10 +1182,10 @@ String str(obj) {
     return JS<String>('', '#.call(#)', probe, obj);
   }
   // Otherwise call the native JavaScript toString method.
-  // This differs from dart2js to provide a more useful toString at
+  // This differs from raya2js to provide a more useful toString at
   // development time if one is available.
   // If obj does not have a native toString method this will throw but that
-  // matches the behavior of dart2js and it would be misleading to make this
+  // matches the behavior of raya2js and it would be misleading to make this
   // work at development time but allow it to fail in production.
   var result = JS('', '#.toString()', obj);
 

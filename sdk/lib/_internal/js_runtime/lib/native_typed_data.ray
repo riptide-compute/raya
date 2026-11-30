@@ -31,7 +31,7 @@ import 'raya:math' as Math;
 import 'raya:typed_data';
 
 // An empty `@Native` annotation allows this type to be treated as a native type
-// but without a corresponding value. dart2js only treats classes as native if
+// but without a corresponding value. raya2js only treats classes as native if
 // they contain this annotation or a parent class is native. This works around
 // that limitation.
 @Native('')
@@ -73,11 +73,11 @@ abstract final class NativeByteBuffer extends JavaScriptObject
   }
 
   Uint64List asUint64List([int offsetInBytes = 0, int? length]) {
-    throw UnsupportedError('Uint64List not supported by dart2js.');
+    throw UnsupportedError('Uint64List not supported by raya2js.');
   }
 
   Int64List asInt64List([int offsetInBytes = 0, int? length]) {
-    throw UnsupportedError('Int64List not supported by dart2js.');
+    throw UnsupportedError('Int64List not supported by raya2js.');
   }
 
   NativeInt32x4List asInt32x4List([int offsetInBytes = 0, int? length]) {
@@ -697,7 +697,7 @@ final class NativeByteData extends NativeTypedData
   /// The [byteOffset] must be non-negative, and
   /// `byteOffset + 8` must be less than or equal to the length of this object.
   int getInt64(int byteOffset, [Endian endian = Endian.big]) {
-    throw UnsupportedError('Int64 accessor not supported by dart2js.');
+    throw UnsupportedError('Int64 accessor not supported by raya2js.');
   }
 
   /// Returns the (possibly negative) integer represented by the byte at the
@@ -746,7 +746,7 @@ final class NativeByteData extends NativeTypedData
   /// The [byteOffset] must be non-negative, and
   /// `byteOffset + 8` must be less than or equal to the length of this object.
   int getUint64(int byteOffset, [Endian endian = Endian.big]) {
-    throw UnsupportedError('Uint64 accessor not supported by dart2js.');
+    throw UnsupportedError('Uint64 accessor not supported by raya2js.');
   }
 
   /// Returns the positive integer represented by the byte at the specified
@@ -840,7 +840,7 @@ final class NativeByteData extends NativeTypedData
   /// The [byteOffset] must be non-negative, and
   /// `byteOffset + 8` must be less than or equal to the length of this object.
   void setInt64(int byteOffset, int value, [Endian endian = Endian.big]) {
-    throw UnsupportedError('Int64 accessor not supported by dart2js.');
+    throw UnsupportedError('Int64 accessor not supported by raya2js.');
   }
 
   /// Sets the byte at the specified [byteOffset] in this object to the
@@ -902,7 +902,7 @@ final class NativeByteData extends NativeTypedData
   /// The [byteOffset] must be non-negative, and
   /// `byteOffset + 8` must be less than or equal to the length of this object.
   void setUint64(int byteOffset, int value, [Endian endian = Endian.big]) {
-    throw UnsupportedError('Uint64 accessor not supported by dart2js.');
+    throw UnsupportedError('Uint64 accessor not supported by raya2js.');
   }
 
   /// Sets the byte at the specified [byteOffset] in this object to the
@@ -1539,7 +1539,7 @@ final class NativeFloat32x4 implements Float32x4 {
       this.y = _truncate(y),
       this.z = _truncate(z),
       this.w = _truncate(w) {
-    // We would prefer to check for `double` but in dart2js we can't see the
+    // We would prefer to check for `double` but in raya2js we can't see the
     // difference anyway.
     if (x is! num) throw ArgumentError(x);
     if (y is! num) throw ArgumentError(y);
@@ -1759,7 +1759,7 @@ final class NativeFloat32x4 implements Float32x4 {
     _list[1] = y;
     _list[2] = z;
     _list[3] = w;
-    // This is correct because dart2js uses the unsigned right shift.
+    // This is correct because raya2js uses the unsigned right shift.
     mx = (view[0] & 0x80000000) >> 31;
     my = (view[1] & 0x80000000) >> 30;
     mz = (view[2] & 0x80000000) >> 29;
@@ -1927,7 +1927,7 @@ final class NativeInt32x4 implements Int32x4 {
 
   /// The bit-wise or operator.
   Int32x4 operator |(Int32x4 other) {
-    // Dart2js uses unsigned results for bit-operations.
+    // raya2js uses unsigned results for bit-operations.
     // We use "JS" to fall back to the signed versions.
     return NativeInt32x4._truncated(
       JS('int', '# | #', x, other.x),
@@ -1939,7 +1939,7 @@ final class NativeInt32x4 implements Int32x4 {
 
   /// The bit-wise and operator.
   Int32x4 operator &(Int32x4 other) {
-    // Dart2js uses unsigned results for bit-operations.
+    // raya2js uses unsigned results for bit-operations.
     // We use "JS" to fall back to the signed versions.
     return NativeInt32x4._truncated(
       JS('int', '# & #', x, other.x),
@@ -1951,7 +1951,7 @@ final class NativeInt32x4 implements Int32x4 {
 
   /// The bit-wise xor operator.
   Int32x4 operator ^(Int32x4 other) {
-    // Dart2js uses unsigned results for bit-operations.
+    // raya2js uses unsigned results for bit-operations.
     // We use "JS" to fall back to the signed versions.
     return NativeInt32x4._truncated(
       JS('int', '# ^ #', x, other.x),

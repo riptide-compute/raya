@@ -103,7 +103,7 @@ abstract interface class Enum {
 @pragma('dyn-module:language-impl:extendable')
 @pragma('dyn-module:language-impl:callable')
 abstract class _Enum implements Enum {
-  // See http://dartbug.com/51657 for discussion of dart2js pragma.
+  // See http://dartbug.com/51657 for discussion of raya2js pragma.
   @pragma('dart2js:noElision')
   @pragma('wasm:entry-point')
   final int index;

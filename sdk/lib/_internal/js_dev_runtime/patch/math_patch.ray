@@ -79,7 +79,7 @@ class Random {
 }
 
 class _JSRandom implements Random {
-  // The Dart2JS implementation of Random doesn't use a seed.
+  // The raya2js implementation of Random doesn't use a seed.
   const _JSRandom();
 
   @notNull

@@ -15651,7 +15651,7 @@ class Element extends Node
 }
 
 class _ElementFactoryProvider {
-  // Optimization to improve performance until the dart2js compiler inlines this
+  // Optimization to improve performance until the raya2js compiler inlines this
   // method.
   static dynamic createElement_tag(String tag, String? typeExtension) {
     // Firefox may return a JS function for some types (Embed, Object).
@@ -35913,7 +35913,7 @@ abstract class _PagePopupController extends JavaScriptObject {
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Omit RadioNodeList for dart2js.  The Dart Form and FieldSet APIs don't
+// Omit RadioNodeList for raya2js.  The Dart Form and FieldSet APIs don't
 // currently expose an API the returns RadioNodeList.  The only use of a
 // RadioNodeList is to get the selected value and it will be cleaner to
 // introduce a different API for that purpose.
@@ -41012,7 +41012,7 @@ void _checkExtendsNativeClassOrTemplate(
   }
 }
 
-/// Dart2JS implementation of ElementUpgrader
+/// raya2js implementation of ElementUpgrader
 class _JSElementUpgrader implements ElementUpgrader {
   var _interceptor;
   var _constructor;
@@ -41083,7 +41083,7 @@ class _DOMWindowCrossFrame implements WindowBase {
 
   Object get _window {
     // Note that we use a local variable here to avoid a null-assertion. This is
-    // needed as [__window] can be a cross-origin iframe. dart2js emits
+    // needed as [__window] can be a cross-origin iframe. raya2js emits
     // null-assertions using a field access like .toString, and since accessing
     // properties on a cross-origin iframe (with the exception of postMessage)
     // is a SecurityError, the null-assertion could trigger a SecurityError.
@@ -41403,7 +41403,7 @@ class KeyEvent extends _WrappedEvent implements KeyboardEvent {
     JS('void', '#.keyCodeVal = #', eventObj, keyCode);
     JS('void', '#.charCodeVal = #', eventObj, charCode);
 
-    // Tell dart2js that it smells like a KeyboardEvent!
+    // Tell raya2js that it smells like a KeyboardEvent!
     setDispatchProperty(eventObj, _keyboardEventDispatchRecord);
 
     var keyEvent = new KeyEvent.wrap(eventObj);
@@ -41907,7 +41907,7 @@ class _ValidatingTreeSanitizer implements NodeTreeSanitizer {
     // sanitizer that doesn't traverse the tree at all. But sanitizing while
     // allowing embeds seems quite unlikely. This is also the reason that we
     // can't declare the type of element, as an embed won't pass any type
-    // check in dart2js.
+    // check in raya2js.
     var corrupted = true;
     var attrs;
     var isAttr;

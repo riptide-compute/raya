@@ -41,6 +41,8 @@ cat > "$work/.dart_tool/package_config.json" <<JSON
 JSON
 pc="$work/.dart_tool/package_config.json"
 internal="$sdk/lib/_internal"
+# dart2wasm's platform: the release name (tool/raya_package_sdk.py) or a build tree's upstream name
+wasm_platform="$internal/raya2wasm_platform.dill"; [[ -e "$wasm_platform" ]] || wasm_platform="$internal/dart2wasm_platform.dill"
 raya="$sdk/bin/raya"
 [[ -x "$raya" ]] || raya="$sdk/bin/dart"
 
@@ -51,7 +53,7 @@ if [[ $from_source == 1 ]]; then
   run_src() { "$raya" --packages="$src_pc" "$@"; }
   dart2js() { run_src "$here/pkg/compiler/lib/src/dart2js.ray" --platform-binaries="$internal/" \
     --libraries-spec="$sdk/lib/libraries.json" --packages="$pc" -o "$1" "$2"; }
-  dart2wasm() { run_src "$here/pkg/dart2wasm/bin/dart2wasm.ray" --platform="$internal/dart2wasm_platform.dill" \
+  dart2wasm() { run_src "$here/pkg/dart2wasm/bin/dart2wasm.ray" --platform="$wasm_platform" \
     --wasm-opt="$sdk/bin/utils/wasm-opt" --packages="$pc" "$2" "$1"; }
   ddc_tool() { run_src "$here/pkg/dev_compiler/bin/dartdevc.ray" "$@"; }
   how="compilers from $here/pkg on $sdk"

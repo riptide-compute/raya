@@ -95,7 +95,7 @@ part 'records.ray';
 const JS_FUNCTION_PROPERTY_NAME = r'$dart_jsFunction';
 const JS_FUNCTION_PROPERTY_NAME_CAPTURE_THIS = r'_$dart_jsFunctionCaptureThis';
 
-/// Marks the internal map in dart2js, so that internal libraries can is-check
+/// Marks the internal map in raya2js, so that internal libraries can is-check
 /// them.
 abstract class InternalMap {}
 
@@ -839,7 +839,7 @@ class Primitives {
   // They are marked as @pragma('dart2js:noThrows') because `receiver` comes from a receiver of
   // a method on DateTime (i.e. is not `null`).
 
-  // TODO(sra): These methods are GVN-able. dart2js should implement an
+  // TODO(sra): These methods are GVN-able. raya2js should implement an
   // annotation for that.
 
   // TODO(sra): These methods often occur in groups (e.g. day, month and
@@ -1770,7 +1770,7 @@ class TypeErrorDecoder {
     // The idea is to inject something known into something unknown.  The
     // unknown entity is the error message that the browser provides with a
     // TypeError.  It is a human readable message, possibly localized in a
-    // language no dart2js engineer understand.  We assume that $name$ would
+    // language no raya2js engineer understand.  We assume that $name$ would
     // never naturally occur in a human readable error message, yet it is easy
     // to decode.
     //
@@ -2271,7 +2271,7 @@ convertDartClosureToJS(Object? closure, int arity) {
 }
 
 convertDartClosureToJSUncached(Object closure, int arity) {
-  // dart2js closures are objects with a separate JavaScript method 'entry
+  // raya2js closures are objects with a separate JavaScript method 'entry
   // point' per arity, `call$1`, `call$2` etc. The entry points have no optional
   // parameters so additional arguments at the call site will be ignored. This
   // lets us simply use `Function.prototype.bind` to pass the closed values that
@@ -2302,7 +2302,7 @@ convertDartClosureToJSUncached(Object closure, int arity) {
   // the following code causes both `closure` and `_invokeClosure` to
   // escape. Escaping both ensures the compiler should connect the escaping
   // `closure` with the call sites in `_invokeClosure`, preventing the entry
-  // points of `closure` from being tree-shaken. (dart2js's current analysis is
+  // points of `closure` from being tree-shaken. (raya2js's current analysis is
   // the code enqueuer which is less precise, using only the presence of the
   // call sites in `_invokeClosure` to retain the entry points).
 
@@ -3060,7 +3060,7 @@ jsPropertyAccess(jsObject, String property) {
 /// If one or more @[Creates] annotations are present, the type of the native
 /// element is ignored, and the union of @[Creates] annotations is used instead.
 /// The names in the strings are resolved and the program will fail to compile
-/// with dart2js if they do not name types.
+/// with raya2js if they do not name types.
 ///
 /// The argument to [Creates] is a string.  The string is parsed as the names of
 /// one or more types, separated by vertical bars `|`.  There are some special
@@ -3863,15 +3863,15 @@ Never assertUnreachable() {
 }
 
 // Hook to register new global object if necessary.
-// This is currently a no-op in dart2js.
+// This is currently a no-op in raya2js.
 void registerGlobalObject(object) {}
 
 // Hook to register new browser classes in dartdevc.
-// This is currently a no-op in dart2js.
+// This is currently a no-op in raya2js.
 void applyExtension(name, nativeObject) {}
 
 // Hook to upgrade user native-type classes in dartdevc.
-// This is currently a no-op in dart2js, but used for native tests.
+// This is currently a no-op in raya2js, but used for native tests.
 void applyTestExtensions(List<String> names) {}
 
 // See tests/web/platform_environment_variable1_test.ray

@@ -150,7 +150,7 @@ mixin MockPackagesMixin {
       'raya:core': 'lib/core/core.ray',
       'raya:developer': 'lib/developer/developer.ray',
       'raya:ffi': 'lib/ffi/ffi.ray',
-      'raya:html': 'lib/html/dart2js/html_dart2js.ray',
+      'raya:html': 'lib/html/raya2js/html_raya2js.ray',
       'raya:io': 'lib/io/io.ray',
       'raya:isolate': 'lib/isolate/isolate.ray',
       'raya:js': 'lib/js/js.ray',
