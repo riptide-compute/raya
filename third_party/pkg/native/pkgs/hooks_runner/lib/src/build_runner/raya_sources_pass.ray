@@ -269,15 +269,18 @@ Future<void> writeRayaSourcesStamp(
       if (path is String) paths.add(path);
     }
   }
+  // canonicalize: on Windows paths compare case-insensitively (a depfile
+  // spells the drive letter `c:`, the package layout `C:`).
   final exempt = {
-    fileSystem.path.normalize(fileSystem.file(packageConfigUri).path),
-    for (final uri in outputs) fileSystem.path.normalize(fileSystem.file(uri).path),
+    fileSystem.path.canonicalize(fileSystem.file(packageConfigUri).path),
+    for (final uri in outputs)
+      fileSystem.path.canonicalize(fileSystem.file(uri).path),
   };
   final files = <String, Object?>{};
   for (final path in paths.toList()..sort()) {
     final stat = _statOf(fileSystem, path);
     if (stat != null &&
-        !exempt.contains(fileSystem.path.normalize(path)) &&
+        !exempt.contains(fileSystem.path.canonicalize(path)) &&
         stat[0] > notAfter.microsecondsSinceEpoch) {
       if (await stampFile.exists()) await stampFile.delete();
       return;
