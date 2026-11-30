@@ -236,10 +236,9 @@ void defineCreateTests() {
           .map((e) => e.trim())
           .toList();
       if (generator.categories.contains('web')) {
-        expect(lines.length, 3);
+        expect(lines.length, 2);
         expect(lines[0], 'cd $dir');
-        expect(lines[1], 'raya pub global activate webdev');
-        expect(lines[2], 'webdev serve');
+        expect(lines[1], 'raya compile js web/main.ray -o web/main.js');
       } else if (generator.categories.contains('console')) {
         expect(lines.length, 2);
         expect(lines[0], 'cd $dir');

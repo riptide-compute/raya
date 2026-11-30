@@ -82,7 +82,9 @@ void defineCreateTests() {
       }
 
       final isServerTemplate = templateGenerator.categories.contains('server');
-      final isWebTemplate = templateGenerator.categories.contains('web');
+      // The web template's last instruction is `raya compile js`, which exits
+      // on its own like the console templates' `raya run`.
+      const isWebTemplate = false;
       final workingDir = path.join(p.dirPath, projectName);
 
       // Execute the templates run instructions.

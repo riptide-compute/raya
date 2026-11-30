@@ -38,7 +38,6 @@ final String _gitignore = '''
 # https://riptidecompute.com/raya
 # Created by `raya pub`
 .raya_tool/
-.dart_tool/
 
 # Avoid committing pubspec.lock for library packages; see
 # https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md
@@ -73,9 +72,7 @@ For information about how to write a good package README, see the guide for
 [packages](https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md).
 
 For general information about developing packages, see the Raya guide for
-[packages](https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
+[packages](https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/packages.md).
 -->
 
 TODO: Put a short description of the package here that helps potential users
@@ -118,7 +115,7 @@ void main() {
 final String _libDart = '''
 /// Support for doing something awesome.
 ///
-/// More dartdocs go here.
+/// More documentation comments go here.
 library;
 
 export 'src/__projectName___base.ray';

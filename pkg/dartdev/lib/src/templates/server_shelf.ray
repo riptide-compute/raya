@@ -168,7 +168,6 @@ final String _dockerignore = r'''
 Dockerfile
 build/
 .raya_tool/
-.dart_tool/
 .git/
 .github/
 .gitignore
@@ -189,7 +188,7 @@ void main() {
 
   setUp(() async {
     p = await Process.start(
-      'dart',
+      'raya',
       ['run', 'bin/server.ray'],
       environment: {'PORT': port},
     );
