@@ -7,6 +7,7 @@
 #                                                        watch it to the end; Linux and Windows hosts are terminated
 #   tool/release_gate_aws/gate.sh watch <run>            reattach to a run
 #   tool/release_gate_aws/gate.sh summary <run>          rebuild the summary page
+#   tool/release_gate_aws/gate.sh add-windows <run> <k>...   launch Windows shard(s) k that no region could launch
 #   tool/release_gate_aws/gate.sh down <run>             terminate the run's Linux and Windows instances
 #
 # Environment:
@@ -145,10 +146,12 @@ launch_platforms() {
         # RG_WINDOWS_HOSTS hosts, each building the tree itself and running every N-th segment (longest first)
         local n="${RG_WINDOWS_HOSTS:-1}" k
         for ((k = 1; k <= n; k++)); do
+          [[ -n "${RG_WINDOWS_SHARDS:-}" && " $RG_WINDOWS_SHARDS " != *" $k "* ]] && continue
           local h="raya-gate-$plat"; ((n > 1)) && h="raya-gate-$plat-$k"
-          local li; li=$(launch "$plat" "$run" "$h") || { echo "$h: no region could launch it" >&2; continue; }
-          ledger "${li%% *} $h launched for gate run $run (${li#* })"
+          # the assignment first: a shard no region could launch still shows as pending (gate.sh add-windows reruns it)
           segments_for "$plat" | awk -v k="$k" -v n="$n" '(NR - k) % n == 0' | aws s3 cp - "s3://$BUCKET/runs/$run/$plat/assign/$h" --only-show-errors
+          local li; li=$(launch "$plat" "$run" "$h") || { echo "$h: no region could launch it (gate.sh add-windows $run $k)" >&2; continue; }
+          ledger "${li%% *} $h launched for gate run $run (${li#* })"
           s3put "runs/$run/$plat/instance-$h" "$li"
         done ;;
       *)
@@ -162,7 +165,9 @@ launch_platforms() {
     case "$plat" in macos-*) continue ;; esac
     local key
     for key in $(aws s3 ls "s3://$BUCKET/runs/$run/$plat/" | awk '$NF ~ /^instance-/ {print $NF}'); do
-      local li id reg h="${key#instance-}"; li=$(s3get "runs/$run/$plat/$key") || continue
+      local li id reg h="${key#instance-}"
+      [[ -n "${RG_WINDOWS_SHARDS:-}" && " $RG_WINDOWS_SHARDS " != *" ${h##*-} "* ]] && continue
+      li=$(s3get "runs/$run/$plat/$key") || continue
       read -r id reg _ <<<"$li"
       ( wait_ssm_online "$reg" "$id" >/dev/null
         if [[ $plat == windows-* ]]; then dispatch_windows "$id" "$run" "$sha" "$reg" "$h"
@@ -240,6 +245,9 @@ case "${1:-}" in
          macos-*) s3put "runs/$run/bootstrap-$p" "$BOOT_MAC" ;; linux-x64) s3put "runs/$run/bootstrap-$p" "$BOOT_LINUX_X64" ;;
          linux-arm64) s3put "runs/$run/bootstrap-$p" "$BOOT_LINUX_ARM64" ;; windows-x64) s3put "runs/$run/bootstrap-$p" "$BOOT_WINDOWS" ;; esac; done
        launch_platforms "$run" "$sha" ;;
+  add-windows)  # add-windows <run> <shard>...: launch Windows shards that couldn't launch (same RG_WINDOWS_HOSTS)
+       run="${2:?run}"; shift 2; sha=$(s3get "runs/$run/plan.txt" | sed -n 's/^SHA=//p')
+       RG_WINDOWS_SHARDS="$*" PLATFORMS=windows-x64 launch_platforms "$run" "$sha" ;;
   summary) summary "${2:?run}" ;;
   down) down "${2:?run}" ;;
   state) state "${2:?run}" ;;
