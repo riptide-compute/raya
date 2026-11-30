@@ -18,6 +18,7 @@ Evelyn, Riptorch and the Riptide SDK 0.4.0.
 - **Intel Mac**: the macOS x64 runtime and AOT tools, cross-built from an Apple silicon Mac.
 - **`raya compile shared` on Linux**: `libraya_runtime.so` with a soname and `$ORIGIN` rpath, binding its own
   symbols; a shared library loaded by a `raya compile exe` program starts correctly.
+- **C API with Raya names**: `raya_api.h`, `raya_api_dl.h`, `raya_native_api.h`, `raya_tools_api.h` and `raya_version.h` in the SDK's `include/` name every function, type and macro `Raya_*`/`RAYA_*`; the old headers stay as deprecated aliases ([The C API](docs/raya/tools/c-api.md)).
 - **Installer**: `install.sh` finds releases tagged either way and picks the zip for your OS and CPU (SP-032).
 
 **Fixes**

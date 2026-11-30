@@ -182,6 +182,7 @@ We write everything we can in Raya, and these are real, measured programs:
 | [The `raya` command](tools/cli.md) | Every subcommand, with an example and its pitfalls |
 | [Packages](tools/packages.md) | `raya add`, `raya get`, `raya pkg` (and `raya pub`); `pubspec.yaml`, sources, lockfiles, the cache |
 | [Experiments and VM flags](tools/experiments.md) | Every experiment and Raya VM flag, where it goes, and its status |
+| [The C API](tools/c-api.md) | The `raya_*.h` headers in the SDK's `include/`, the `Raya_*` names, calling the runtime from an FFI library |
 
 ### Reference
 
