@@ -10,7 +10,7 @@
 #        segment.sh dm                                            dynamic-modules build and the Splorbird guards
 #        segment.sh suite <compiler> <runtime> <selector> [K/N]   one tools/test.py run (sharded)
 #        segment.sh san <asan|tsan>                               sanitizer build and its JIT + AOT tests
-# Environment: RAYA_CANDIDATE_SDK (guards-release, docs-release, bench: the unzipped candidate's dart-sdk),
+# Environment: RAYA_CANDIDATE_SDK (guards-release, docs-release, bench: the unzipped candidate's SDK folder),
 #   RAYA_CI_LOGS, RAYA_CI_RESULTS, RAYA_JOBS, RAYA_TEST_TIMEOUT (seconds per test, default 180).
 set -uo pipefail
 root="$(pwd)"
@@ -24,7 +24,10 @@ case "$(uname -s)" in
 esac
 exe=""; [[ $os == windows ]] && exe=.exe
 py=python3; [[ $os == windows ]] && py=python
-out="$outbase/Release$AU"; sdk="$out/dart-sdk"
+out="$outbase/Release$AU"
+# The SDK folder's name (raya-sdk, or dart-sdk in older builds), in a build output or an unzipped release.
+sdk_in() { local n; for n in raya-sdk dart-sdk; do [[ -d "$1/$n" ]] && { echo "$1/$n"; return; }; done; echo "$1/raya-sdk"; }
+sdk="$(sdk_in "$out")"
 log_dir="${RAYA_CI_LOGS:-$root/../raya-gate-logs}"; mkdir -p "$log_dir"
 results="${RAYA_CI_RESULTS:-$log_dir/results.tsv}"
 ncpu="$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo "${NUMBER_OF_PROCESSORS:-8}")"
@@ -63,7 +66,7 @@ guards() {  # guards <sdk>
            "SP-002-web raya_check_value_web" "SP-005-web raya_check_struct_list_web" "SP-022 raya_check_const_functions"; do
     set -- $g
     # SP-022 runs the front end's test suites from source; they load the platform from the SDK's parent folder. A
-    # release zip has it only in dart-sdk/lib/_internal, so for that guard the zip's own dills are staged next to it.
+    # release zip has it only in <sdk>/lib/_internal, so for that guard the zip's own dills are staged next to it.
     local staged=()
     if [[ "$1" == SP-022 ]]; then
       for d in vm_platform.dill vm_platform_strong.dill; do

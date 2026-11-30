@@ -15,6 +15,8 @@ function Log([string]$m) { $l = "$(Get-Date -Format u) $m"; Add-Content $HostLog
 function Put([string]$key, [string]$text) { Write-S3Object -BucketName $B -Key $key -Content $text -Region $Rg | Out-Null }
 function PutFile([string]$key, [string]$file) { Write-S3Object -BucketName $B -Key $key -File $file -Region $Rg | Out-Null }
 function SyncLog { try { PutFile "$R/host/$HostName.log" $HostLog } catch {} }
+# The SDK folder in a build output or an unzipped release: raya-sdk (dart-sdk in older builds)
+function SdkIn([string]$dir) { foreach ($n in 'raya-sdk', 'dart-sdk') { if (Test-Path "$dir\$n") { return "$dir\$n" } }; return "$dir\raya-sdk" }
 function RefreshPath { $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User') }
 
 # 1. toolchain (once per host)
@@ -83,9 +85,12 @@ $bz = (Get-Content "$W\bootname.txt" | Select-Object -First 1).Trim()
 Read-S3Object -BucketName $B -Key "inputs/$bz" -File "$W\dl\boot.zip" -Region $Rg | Out-Null
 Remove-Item -Recurse -Force "$W\boot" -ErrorAction SilentlyContinue
 Expand-Archive "$W\dl\boot.zip" -DestinationPath "$W\boot" -Force
-Remove-Item -Recurse -Force "$sdkRoot\tools\sdks\dart-sdk" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$sdkRoot\tools\sdks" | Out-Null
-Copy-Item -Recurse "$W\boot\dart-sdk" "$sdkRoot\tools\sdks\dart-sdk"
+# the build's bootstrap location, under either name
+foreach ($n in 'dart-sdk', 'raya-sdk') {
+  Remove-Item -Recurse -Force "$sdkRoot\tools\sdks\$n" -ErrorAction SilentlyContinue
+  Copy-Item -Recurse (SdkIn "$W\boot") "$sdkRoot\tools\sdks\$n"
+}
 Log "checkout: $(git -C $sdkRoot log --oneline -1); bootstrap $bz"
 
 # 3. native build
@@ -97,15 +102,16 @@ Log "build exit $rc in $([int]((Get-Date) - $tb).TotalMinutes) min"
 PutFile "$R/build/build.log" "$W\build.log"
 if ($rc -ne 0) { Put "$R/build/status" "FAIL build rc=$rc $(Get-Date -Format u)"; SyncLog; exit 1 }
 $out = "$sdkRoot\out\ReleaseX64"
-$verLine = (& "$out\dart-sdk\bin\raya.exe" --version 2>&1 | Select-Object -First 1)
+$outSdk = SdkIn $out; $sdkName = Split-Path $outSdk -Leaf
+$verLine = (& "$outSdk\bin\raya.exe" --version 2>&1 | Select-Object -First 1)
 $ver = if ("$verLine" -match '^Raya (\S+) ') { $Matches[1] } else { 'unknown' }
 $zip = "raya-$ver-windows-x64.zip"
 Remove-Item -Recurse -Force "$W\stage", "$W\candidate" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$W\stage", "$W\candidate" | Out-Null
-Copy-Item -Recurse "$out\dart-sdk" "$W\stage\dart-sdk"
+Copy-Item -Recurse $outSdk "$W\stage\$sdkName"
 $dll = Get-ChildItem $out -Filter raya_runtime.dll -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($dll) { Copy-Item $dll.FullName "$W\stage\dart-sdk\lib\_internal\" }
-Compress-Archive -Path "$W\stage\dart-sdk" -DestinationPath "$W\candidate\$zip" -Force
+if ($dll) { Copy-Item $dll.FullName "$W\stage\$sdkName\lib\_internal\" }
+Compress-Archive -Path "$W\stage\$sdkName" -DestinationPath "$W\candidate\$zip" -Force
 $h = (Get-FileHash "$W\candidate\$zip").Hash.ToLower()
 Set-Content "$W\candidate\SHA256SUMS" "$h  $zip"
 Set-Content "$W\candidate\MANIFEST.txt" @("zip: $zip", "version: $verLine", "source: riptide-compute/raya $Sha",
@@ -130,7 +136,7 @@ foreach ($seg in Get-Content "$W\assign.txt") {
   New-Item -ItemType Directory -Force $L | Out-Null
   Put "$R/seg/$n/status" "RUNNING $(Get-Date -Format u) $HostName"
   $ts = Get-Date
-  $env:RAYA_CI_LOGS = ($L -replace '\\', '/'); $env:RAYA_CANDIDATE_SDK = ("$W\candsdk\dart-sdk" -replace '\\', '/')
+  $env:RAYA_CI_LOGS = ($L -replace '\\', '/'); $env:RAYA_CANDIDATE_SDK = ((SdkIn "$W\candsdk") -replace '\\', '/')
   $env:RAYA_CI_RESULTS = "$($env:RAYA_CI_LOGS)/results.tsv"
   Push-Location $sdkRoot
   & $bash -lc "cd '$($sdkRoot -replace '\\', '/')' && bash '$segScript' $seg" *> "$L\segment.out"
