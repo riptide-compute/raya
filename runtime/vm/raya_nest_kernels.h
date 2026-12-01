@@ -88,6 +88,9 @@ Isa CpuIsa();     // what this CPU (and OS) supports
 Isa ActiveIsa();  // CpuIsa() capped by SetIsaCap
 void SetIsaCap(int32_t cap);  // < 0: no cap
 const char* IsaName(Isa isa);
+// Tests: use the widest kernel of the family at every size (normally small
+// nests on Graviton3 take NEON, large ones SVE).
+void SetWidest(bool widest);
 
 // Runs the nest with a tuned kernel and returns true, or returns false having
 // written nothing. *what (if not null) is the kernel's name, or why not.

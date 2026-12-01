@@ -46,6 +46,10 @@
 #include <arm_neon.h>
 #if defined(__linux__) || defined(__ANDROID__)
 #include <sys/auxv.h>
+#include <sys/prctl.h>
+// SVE kernels: Linux on 256-bit SVE (Graviton3).
+#define RAYA_NEST_SVE 1
+#include <arm_sve.h>
 #endif
 #if defined(__APPLE__)
 #include <sys/sysctl.h>
@@ -844,6 +848,224 @@ RN_DOT uint64_t DotNeon(const uint8_t* a, const uint8_t* b, int64_t n) {
   return s;
 }
 
+#if defined(RAYA_NEST_SVE)
+// SVE, 256-bit vectors (Graviton3): the NEON layouts at twice the width.
+// Register r of block s holds outputs 32 s + r + 4 m (m < 8); ST4W
+// interleaves them back. Indexed dot products pick the tap group inside
+// each 128-bit segment, so the taps are loaded replicated (LD1RQB).
+#define RN_SVE __attribute__((target("sve")))
+#define RN_SVE_I8MM __attribute__((target("sve,i8mm")))
+
+RN_SVE void CorrSveU8(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                      const CorrArgs& g) {
+  constexpr int64_t kBlock = 64;
+  const svbool_t pt = svptrue_b8();
+  const svbool_t pw = svptrue_b32();
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    svuint32_t a0 = svdup_u32(0), a1 = svdup_u32(0), a2 = svdup_u32(0), a3 = svdup_u32(0);
+    svuint32_t b0 = svdup_u32(0), b1 = svdup_u32(0), b2 = svdup_u32(0), b3 = svdup_u32(0);
+    for (int64_t ty = 0; ty < g.kh; ty++) {
+      const uint8_t* xr = g.xrows[ty] + o0;
+      const uint8_t* wr = static_cast<const uint8_t*>(g.w) + ty * g.txp;
+      int64_t u = ulo;
+      for (; u + 16 <= uhi; u += 16) {
+        const svuint8_t w = svld1rq_u8(pt, wr + u);
+#define RN_GROUP(G)                                              \
+  {                                                              \
+    const uint8_t* xs = xr + u + 4 * (G);                        \
+    a0 = svdot_lane_u32(a0, svld1_u8(pt, xs + 0), w, G);         \
+    a1 = svdot_lane_u32(a1, svld1_u8(pt, xs + 1), w, G);         \
+    a2 = svdot_lane_u32(a2, svld1_u8(pt, xs + 2), w, G);         \
+    a3 = svdot_lane_u32(a3, svld1_u8(pt, xs + 3), w, G);         \
+    b0 = svdot_lane_u32(b0, svld1_u8(pt, xs + 32), w, G);        \
+    b1 = svdot_lane_u32(b1, svld1_u8(pt, xs + 33), w, G);        \
+    b2 = svdot_lane_u32(b2, svld1_u8(pt, xs + 34), w, G);        \
+    b3 = svdot_lane_u32(b3, svld1_u8(pt, xs + 35), w, G);        \
+  }
+        RN_GROUP(0)
+        RN_GROUP(1)
+        RN_GROUP(2)
+        RN_GROUP(3)
+#undef RN_GROUP
+      }
+      for (; u < uhi; u += 4) {
+        const svuint8_t w = svreinterpret_u8_u32(svdup_u32(Load32(wr + u)));
+        const uint8_t* xs = xr + u;
+        a0 = svdot_u32(a0, svld1_u8(pt, xs + 0), w);
+        a1 = svdot_u32(a1, svld1_u8(pt, xs + 1), w);
+        a2 = svdot_u32(a2, svld1_u8(pt, xs + 2), w);
+        a3 = svdot_u32(a3, svld1_u8(pt, xs + 3), w);
+        b0 = svdot_u32(b0, svld1_u8(pt, xs + 32), w);
+        b1 = svdot_u32(b1, svld1_u8(pt, xs + 33), w);
+        b2 = svdot_u32(b2, svld1_u8(pt, xs + 34), w);
+        b3 = svdot_u32(b3, svld1_u8(pt, xs + 35), w);
+      }
+    }
+    uint32_t* out = reinterpret_cast<uint32_t*>(acc + (o0 - o_begin));
+    svst4_u32(pw, out, svcreate4_u32(a0, a1, a2, a3));
+    svst4_u32(pw, out + 32, svcreate4_u32(b0, b1, b2, b3));
+  }
+}
+
+RN_SVE_I8MM void CorrSveSplit(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                              const CorrArgs& g) {
+  constexpr int64_t kBlock = 64;
+  const svbool_t pt = svptrue_b8();
+  const svbool_t pw = svptrue_b32();
+  const uint8_t* wlo = static_cast<const uint8_t*>(g.w);
+  const int8_t* whi = reinterpret_cast<const int8_t*>(wlo + g.kh * g.txp);
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    svuint32_t l0 = svdup_u32(0), l1 = svdup_u32(0), l2 = svdup_u32(0), l3 = svdup_u32(0);
+    svuint32_t m0 = svdup_u32(0), m1 = svdup_u32(0), m2 = svdup_u32(0), m3 = svdup_u32(0);
+    svint32_t h0 = svdup_s32(0), h1 = svdup_s32(0), h2 = svdup_s32(0), h3 = svdup_s32(0);
+    svint32_t k0 = svdup_s32(0), k1 = svdup_s32(0), k2 = svdup_s32(0), k3 = svdup_s32(0);
+    for (int64_t ty = 0; ty < g.kh; ty++) {
+      const uint8_t* xr = g.xrows[ty] + o0;
+      const uint8_t* wl = wlo + ty * g.txp;
+      const int8_t* wh = whi + ty * g.txp;
+      int64_t u = ulo;
+      for (; u + 16 <= uhi; u += 16) {
+        const svuint8_t vl = svld1rq_u8(pt, wl + u);
+        const svint8_t vh = svld1rq_s8(pt, wh + u);
+#define RN_GROUP(G)                                                      \
+  {                                                                      \
+    const uint8_t* xs = xr + u + 4 * (G);                                \
+    svuint8_t x;                                                         \
+    x = svld1_u8(pt, xs + 0);                                            \
+    l0 = svdot_lane_u32(l0, x, vl, G);                                   \
+    h0 = svusdot_lane_s32(h0, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 1);                                            \
+    l1 = svdot_lane_u32(l1, x, vl, G);                                   \
+    h1 = svusdot_lane_s32(h1, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 2);                                            \
+    l2 = svdot_lane_u32(l2, x, vl, G);                                   \
+    h2 = svusdot_lane_s32(h2, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 3);                                            \
+    l3 = svdot_lane_u32(l3, x, vl, G);                                   \
+    h3 = svusdot_lane_s32(h3, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 32);                                           \
+    m0 = svdot_lane_u32(m0, x, vl, G);                                   \
+    k0 = svusdot_lane_s32(k0, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 33);                                           \
+    m1 = svdot_lane_u32(m1, x, vl, G);                                   \
+    k1 = svusdot_lane_s32(k1, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 34);                                           \
+    m2 = svdot_lane_u32(m2, x, vl, G);                                   \
+    k2 = svusdot_lane_s32(k2, x, vh, G);                                 \
+    x = svld1_u8(pt, xs + 35);                                           \
+    m3 = svdot_lane_u32(m3, x, vl, G);                                   \
+    k3 = svusdot_lane_s32(k3, x, vh, G);                                 \
+  }
+        RN_GROUP(0)
+        RN_GROUP(1)
+        RN_GROUP(2)
+        RN_GROUP(3)
+#undef RN_GROUP
+      }
+      for (; u < uhi; u += 4) {
+        const svuint8_t vl = svreinterpret_u8_u32(svdup_u32(Load32(wl + u)));
+        const svint8_t vh = svreinterpret_s8_u32(svdup_u32(Load32(wh + u)));
+        const uint8_t* xs = xr + u;
+        svuint8_t x;
+        x = svld1_u8(pt, xs + 0);
+        l0 = svdot_u32(l0, x, vl);
+        h0 = svusdot_s32(h0, x, vh);
+        x = svld1_u8(pt, xs + 1);
+        l1 = svdot_u32(l1, x, vl);
+        h1 = svusdot_s32(h1, x, vh);
+        x = svld1_u8(pt, xs + 2);
+        l2 = svdot_u32(l2, x, vl);
+        h2 = svusdot_s32(h2, x, vh);
+        x = svld1_u8(pt, xs + 3);
+        l3 = svdot_u32(l3, x, vl);
+        h3 = svusdot_s32(h3, x, vh);
+        x = svld1_u8(pt, xs + 32);
+        m0 = svdot_u32(m0, x, vl);
+        k0 = svusdot_s32(k0, x, vh);
+        x = svld1_u8(pt, xs + 33);
+        m1 = svdot_u32(m1, x, vl);
+        k1 = svusdot_s32(k1, x, vh);
+        x = svld1_u8(pt, xs + 34);
+        m2 = svdot_u32(m2, x, vl);
+        k2 = svusdot_s32(k2, x, vh);
+        x = svld1_u8(pt, xs + 35);
+        m3 = svdot_u32(m3, x, vl);
+        k3 = svusdot_s32(k3, x, vh);
+      }
+    }
+#define RN_JOIN(L, H) svadd_s32_x(pw, svreinterpret_s32_u32(L), svlsl_n_s32_x(pw, H, 8))
+    int32_t* out = acc + (o0 - o_begin);
+    svst4_s32(pw, out, svcreate4_s32(RN_JOIN(l0, h0), RN_JOIN(l1, h1), RN_JOIN(l2, h2), RN_JOIN(l3, h3)));
+    svst4_s32(pw, out + 32, svcreate4_s32(RN_JOIN(m0, k0), RN_JOIN(m1, k1), RN_JOIN(m2, k2), RN_JOIN(m3, k3)));
+#undef RN_JOIN
+  }
+}
+
+// Byte dot product with SVE dot products, any vector length; a predicated
+// tail. Widened every 8192 steps like the NEON one.
+template <bool kSigned>
+RN_SVE uint64_t DotSve(const uint8_t* a, const uint8_t* b, int64_t n) {
+  const svbool_t pt = svptrue_b8();
+  const svbool_t pd = svptrue_b64();
+  const int64_t vl = static_cast<int64_t>(svcntb());
+  svuint64_t tu = svdup_u64(0);
+  svint64_t ts = svdup_s64(0);
+  int64_t i = 0;
+  while (i < n) {
+    svuint32_t u0 = svdup_u32(0), u1 = svdup_u32(0), u2 = svdup_u32(0), u3 = svdup_u32(0);
+    svint32_t v0 = svdup_s32(0), v1 = svdup_s32(0), v2 = svdup_s32(0), v3 = svdup_s32(0);
+    int64_t steps = (n - i) / (4 * vl);
+    if (steps > 8192) steps = 8192;
+    const int64_t lim = i + steps * 4 * vl;
+    for (; i < lim; i += 4 * vl) {
+      if (kSigned) {
+        const int8_t* p = reinterpret_cast<const int8_t*>(a + i);
+        const int8_t* q = reinterpret_cast<const int8_t*>(b + i);
+        v0 = svdot_s32(v0, svld1_s8(pt, p), svld1_s8(pt, q));
+        v1 = svdot_s32(v1, svld1_s8(pt, p + vl), svld1_s8(pt, q + vl));
+        v2 = svdot_s32(v2, svld1_s8(pt, p + 2 * vl), svld1_s8(pt, q + 2 * vl));
+        v3 = svdot_s32(v3, svld1_s8(pt, p + 3 * vl), svld1_s8(pt, q + 3 * vl));
+      } else {
+        u0 = svdot_u32(u0, svld1_u8(pt, a + i), svld1_u8(pt, b + i));
+        u1 = svdot_u32(u1, svld1_u8(pt, a + i + vl), svld1_u8(pt, b + i + vl));
+        u2 = svdot_u32(u2, svld1_u8(pt, a + i + 2 * vl), svld1_u8(pt, b + i + 2 * vl));
+        u3 = svdot_u32(u3, svld1_u8(pt, a + i + 3 * vl), svld1_u8(pt, b + i + 3 * vl));
+      }
+    }
+    if (steps == 0) {
+      // The rest, under a predicate (inactive lanes load as zero).
+      for (; i < n; i += vl) {
+        const svbool_t pg = svwhilelt_b8_s64(i, n);
+        if (kSigned) {
+          v0 = svdot_s32(v0, svld1_s8(pg, reinterpret_cast<const int8_t*>(a + i)),
+                         svld1_s8(pg, reinterpret_cast<const int8_t*>(b + i)));
+        } else {
+          u0 = svdot_u32(u0, svld1_u8(pg, a + i), svld1_u8(pg, b + i));
+        }
+      }
+    }
+    if (kSigned) {
+      ts = svadd_s64_x(pd, ts, svadd_s64_x(pd, svunpklo_s64(v0), svunpkhi_s64(v0)));
+      ts = svadd_s64_x(pd, ts, svadd_s64_x(pd, svunpklo_s64(v1), svunpkhi_s64(v1)));
+      ts = svadd_s64_x(pd, ts, svadd_s64_x(pd, svunpklo_s64(v2), svunpkhi_s64(v2)));
+      ts = svadd_s64_x(pd, ts, svadd_s64_x(pd, svunpklo_s64(v3), svunpkhi_s64(v3)));
+    } else {
+      tu = svadd_u64_x(pd, tu, svadd_u64_x(pd, svunpklo_u64(u0), svunpkhi_u64(u0)));
+      tu = svadd_u64_x(pd, tu, svadd_u64_x(pd, svunpklo_u64(u1), svunpkhi_u64(u1)));
+      tu = svadd_u64_x(pd, tu, svadd_u64_x(pd, svunpklo_u64(u2), svunpkhi_u64(u2)));
+      tu = svadd_u64_x(pd, tu, svadd_u64_x(pd, svunpklo_u64(u3), svunpkhi_u64(u3)));
+    }
+  }
+  return kSigned ? static_cast<uint64_t>(svaddv_s64(pd, ts)) : svaddv_u64(pd, tu);
+}
+#endif  // RAYA_NEST_SVE
+
 // GEMM with UMMLA: 8 x 8 outputs per step, 16 accumulators of 2 x 2.
 // A panel [k/8][4 row pairs][row 2p: 8 bytes, row 2p+1: 8 bytes];
 // B pack [n/8][k/8][4 column pairs][col 2q: 8 bytes, col 2q+1: 8 bytes].
@@ -1111,6 +1333,7 @@ void PackAAmx(uint8_t* out, const Array& a, int64_t i0, int64_t rows,
 // CPU features.
 
 int32_t g_isa_cap = -1;
+bool g_widest = false;  // tests: the widest kernel at every size
 
 Isa DetectIsa() {
 #if defined(RAYA_NEST_X64)
@@ -1144,8 +1367,14 @@ Isa DetectIsa() {
   const unsigned long hw2 = getauxval(AT_HWCAP2);
   const bool dot = (hw & (1ul << 20)) != 0;    // HWCAP_ASIMDDP
   const bool i8mm = (hw2 & (1ul << 13)) != 0;  // HWCAP2_I8MM
+  const bool sve = (hw & (1ul << 22)) != 0;    // HWCAP_SVE
+  const bool svei8mm = (hw2 & (1ul << 9)) != 0;  // HWCAP2_SVEI8MM
   if (!dot) return kIsaNone;
-  return i8mm ? kIsaArmI8mm : kIsaArmDot;
+  if (!i8mm) return kIsaArmDot;
+  // The SVE kernels are laid out for 256-bit vectors (PR_SVE_GET_VL: the
+  // vector length in bytes in the low 16 bits).
+  if (sve && svei8mm && (prctl(51, 0, 0, 0, 0) & 0xFFFF) == 32) return kIsaArmSve;
+  return kIsaArmI8mm;
 #elif defined(__APPLE__)
   int v = 0;
   size_t len = sizeof(v);
@@ -1171,7 +1400,9 @@ Isa DetectIsa() {
 // ===========================================================================
 // Shapes.
 
-const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly) {
+// outputs: how many the nest computes. On Graviton3 the 256-bit SVE kernels
+// win from a few thousand outputs; below that NEON's smaller blocks do.
+const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly, int64_t outputs) {
 #if defined(RAYA_NEST_X64)
   static const CorrKernel kWssd = {CorrX64Wssd<4>, "x64-vnni-corr-vpdpwssd",
                                    128, 128, kPackI16, false};
@@ -1187,12 +1418,20 @@ const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly) {
                                     kPackU8, false};
   static const CorrKernel kSplit = {CorrNeonSplit<2>, "arm64-udot-usdot-corr",
                                     32, 32, kPackSplit, false};
+#if defined(RAYA_NEST_SVE)
+  static const CorrKernel kSveU8 = {CorrSveU8, "arm64-sve256-udot-corr", 64, 64,
+                                    kPackU8, false};
+  static const CorrKernel kSveSplit = {CorrSveSplit, "arm64-sve256-udot-usdot-corr",
+                                       64, 64, kPackSplit, false};
+  if (isa == kIsaArmSve && (outputs >= 2048 || g_widest)) return welem == kU8 ? &kSveU8 : &kSveSplit;
+#endif
   if (welem == kU8 && isa >= kIsaArmDot && isa < kIsaX64Vnni) return &kU8Dot;
   if (welem != kU8 && isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return &kSplit;
 #endif
   (void)isa;
   (void)welem;
   (void)poly;
+  (void)outputs;
   return nullptr;
 }
 
@@ -1259,7 +1498,8 @@ bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
     *what = "corr: element types";
     return false;
   }
-  const CorrKernel* k = PickCorr(isa, welem, false);
+  const int64_t outputs = n.trip[s.ox] * (s.oy >= 0 ? n.trip[s.oy] : 1);
+  const CorrKernel* k = PickCorr(isa, welem, false, outputs);
   if (k == nullptr) {
     *what = "corr: no kernel for this CPU";
     return false;
@@ -1403,7 +1643,7 @@ bool RunPoly(const Nest& n, const Array& tap, int lp, const Array& dat, int lq,
     *what = "poly: element types";
     return false;
   }
-  const CorrKernel* k = PickCorr(isa, tap.elem, true);
+  const CorrKernel* k = PickCorr(isa, tap.elem, true, n.trip[lp] + n.trip[lq] - 1);
   if (k == nullptr) {
     *what = "poly: no kernel for this CPU";
     return false;
@@ -1565,6 +1805,10 @@ void SetIsaCap(int32_t cap) {
   g_isa_cap = cap;
 }
 
+void SetWidest(bool widest) {
+  g_widest = widest;
+}
+
 const char* IsaName(Isa isa) {
   switch (isa) {
     case kIsaNone:
@@ -1620,6 +1864,14 @@ bool RunDot(const Nest& in, int64_t* sum, const char** what) {
   }
 #endif
 #if defined(RAYA_NEST_ARM64)
+#if defined(RAYA_NEST_SVE)
+  // SVE's 256-bit loads win once the data comes from beyond L1/L2.
+  if (isa == kIsaArmSve && (n >= (1 << 19) || g_widest) && a.elem == b.elem && (a.elem == kU8 || a.elem == kI8)) {
+    *sum = static_cast<int64_t>(a.elem == kU8 ? DotSve<false>(pa, pb, n) : DotSve<true>(pa, pb, n));
+    *what = a.elem == kU8 ? "arm64-sve-udot-dot" : "arm64-sve-sdot-dot";
+    return true;
+  }
+#endif
   if (isa >= kIsaArmDot && isa < kIsaX64Vnni) {
     if (a.elem == kU8 && b.elem == kU8) {
       *sum = static_cast<int64_t>(DotNeon<false>(pa, pb, n));
