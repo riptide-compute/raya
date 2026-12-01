@@ -4,7 +4,7 @@ This pragma is used for testing purposes in the test suite.
 
 Example:
 
-```dart
+```raya
 void hook(String functionName, int entryPointId) {
   // ...
 }

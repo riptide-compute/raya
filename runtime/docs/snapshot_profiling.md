@@ -11,9 +11,9 @@ Make sure to use the ".heapsnapshot" extension for the file to open it in Chrome
 ## Examining a profile in Chrome
 
 Open Chrome DevTools, navigate to the "Memory" tab, right-click on the "Profiles" panel, click Load..." and select the snapshot profile file.
-See https://developers.google.com/web/tools/chrome-devtools/memory-problems/heap-snapshots for details on how to use the tool.
+The Chrome DevTools documentation on heap snapshots explains how to use the tool.
 
 ## Examining a profile programmatically
 
-A Dart library to parse the snapshot profile format is provided in `pkg/vm/lib/v8_snapshot_profile.ray`.
+A Raya library to parse the snapshot profile format is provided in `pkg/vm_snapshot_analysis/lib/v8_profile.ray`.
 The `dart2js_info` package has some useful code for calculating retainers and other graph statistics.

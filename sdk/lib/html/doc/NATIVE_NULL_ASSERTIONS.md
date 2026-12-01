@@ -1,10 +1,11 @@
-# Native Null Assertions in Dart Dev Compiler and raya2js
+# Native Null Assertions in DDC and raya2js
 
 ## Overview
 
-In the Dart web platform libraries, e.g. `raya:html`, there are APIs that depend
+In the Raya web platform libraries, e.g. `raya:html`, there are APIs that depend
 on JS interoperability. With null-safety, the types returned from these interop
-procedures are not null-checked by default. In both DDC and raya2js, there
+procedures are not null-checked by default. In both DDC, the development
+JavaScript compiler, and raya2js, the Raya to JS compiler (`raya compile js`), there
 exists a flag to turn on checks, or native null assertions, for these instances.
 In DDC, it's called `nativeNonNullAsserts` and in raya2js, it's called
 `--native-null-assertions`.
@@ -24,12 +25,12 @@ that allows you to inline JavaScript. If the static type of the `JS()`
 invocation is non-nullable, but a `null` value is returned, there will be an
 error thrown if native null assertions are enabled.
 
-The goals with these native null assertions are to ensure the Dart web platform
+The goals with these native null assertions are to ensure the Raya web platform
 libraries are typed correctly and to help achieve sound null-safety.
 
 If you come across an error related to this flag, this may or may not be a bug
-in the Dart web platform libraries. If so, please file a bug at:
-https://github.com/dart-lang/sdk/issues/labels/web-libraries
+in the Raya web platform libraries. If so, please file a bug at the
+[issue tracker](https://github.com/riptide-compute/raya/issues).
 
 ## Disabling native null assertions
 
@@ -39,13 +40,9 @@ systems:
 
 ### raya2js
 
-Pass the `--no-native-null-assertions` flag to raya2js. Note that in raya2js,
+Pass the `--no-native-null-assertions` flag to raya2js (`raya compile js`). Note that in raya2js,
 we turn off native null assertions when `-O3` or higher is specified.
 
 ### DDC
 
 Set `nativeNonNullAsserts` to false.
-
-### build_web_compilers
-
-https://github.com/dart-lang/build/tree/master/docs/native_null_assertions.md

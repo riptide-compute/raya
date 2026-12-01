@@ -6,16 +6,12 @@ This package has been discontinued and will not receive further updates.
 
 People who need similar functionality could:
 
-- continue to use the last published version; it should continue to be able to
-  talk to the analysis server for the foreseeable future
-- fork the package and maintain that fork (we don't expect that the analysis
-  server protocol will evolve significantly)
+- continue to use the last version of this package; it should continue to be
+  able to talk to the analysis server for the foreseeable future
+- fork the package and maintain that fork (the analysis server protocol is not
+  expected to evolve significantly)
 - see if their use case could instead be satisfied by talking to the analysis
   server over the LSP protocol (`raya language-server --protocol=lsp`)
-
-We welcome feedback about this at
-[#50262](https://github.com/dart-lang/sdk/issues/50262); that would also be a
-good place to discuss alternatives.
 
 ## Overview
 
@@ -29,9 +25,9 @@ good place to discuss alternatives.
 
 The [example](example/example.ray) uses the [__Server__](lib/server.ray) to
 launch the analysis server, analyze all *.ray files in the specified directory,
-display the results, and shutdown the analysis server.
+display the results, and shut down the analysis server.
 
 ## References
 
-For more about the analysis server, see the
-[Analysis Server page](https://github.com/dart-lang/sdk/tree/master/pkg/analysis_server).
+For more about the analysis server, see
+[`pkg/analysis_server`](../analysis_server/README.md).

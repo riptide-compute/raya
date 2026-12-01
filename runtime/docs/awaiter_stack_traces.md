@@ -4,7 +4,7 @@ One of the common challenges associated with debugging asynchronous code is that
 
 Consider the following code:
 
-```dart
+```raya
 Future<int> inner() async {
   await null;  // asynchronous gap
   print(StackTrace.current); // (*)
@@ -74,15 +74,15 @@ Unwinding rules can be summarised as follows:
 * If `nextFrame` is `_FutureImpl` then we can take the first `_FutureListener` in `listeners` and then the next frame is `(listener.callback, listener.result)`.
 * If `nextFrame` is `_AsyncStarStreamController` then we get  `asyncStarStreamController.controller.subscription._onData`, which should give us an instance of `_StreamIterator`, which inside contains a `_FutureImpl` on which `await for` is waiting.
 
-Awaiter unwinding is implemented in by [`dart::StackTraceUtils::CollectFrames`] in [`runtime/vm/stack_trace.cc`].
+Awaiter unwinding is implemented by [`dart::StackTraceUtils::CollectFrames`] in [`runtime/vm/stack_trace.cc`].
 
 ### `@pragma('vm:awaiter-link')`
 
-Dart code which does not use `async`/`async*` functions and instead uses callbacks and lower-level primitives can integrate with awaiter frame unwinding by annotating variables which link to the next awaiter frame with `@pragma('vm:awaiter-link')`.
+Raya code which does not use `async`/`async*` functions and instead uses callbacks and lower-level primitives can integrate with awaiter frame unwinding by annotating variables which link to the next awaiter frame with `@pragma('vm:awaiter-link')`.
 
 Consider the following variation of the example:
 
-```dart
+```raya
 Future<int> outer() {
   final completer = Completer<int>();
 
@@ -107,7 +107,7 @@ Running this would produce the following stack trace:
 
 Runtime is unable to unwind the awaiter stack past `process`. However if `completer` is annotated with `@pragma('vm:awaiter-link')` then unwinder will know where to continue:
 
-```dart
+```raya
 Future<int> outer() {
   @pragma('vm:awaiter-link')
   final completer = Completer<int>();

@@ -1,33 +1,33 @@
-# DartPad
+# Raya playground (`package:dartpad`)
 
-`package:dartpad` is a library for building web applications that enable users
-to prototype Dart and Flutter in the browser.
+`package:dartpad` is a library for building web applications that let users
+prototype Raya code in the browser.
 
-This package provides the functionality for running a Dart or Flutter
-development environment in the browser. By enabling you launch and communicate
-with:
- * A **worker**, a dart2wasm compiled _Web Worker_ featuring:
+This package provides the functionality for running a Raya development
+environment in the browser, by letting you launch and communicate with:
+ * A **worker**, a _Web Worker_ compiled with Raya to wasm (`raya compile wasm`),
+   featuring:
    * An in-memory file system,
-   * The Dart LSP server,
-   * The Dart Development Compiler (DDC),
+   * The Raya language server (LSP),
+   * DDC, the development JavaScript compiler,
    * A subset of `raya pub` commands for dependency resolution.
- * A **Sandbox**, an isolated `iframe` containing bootstrap code necessary to:
-   * Run, hot-reload and hot-restart DDC compiled Dart code, and,
+ * A **sandbox**, an isolated `iframe` containing bootstrap code necessary to:
+   * Run, hot-reload and hot-restart DDC-compiled Raya code, and,
    * Proxy console output and _unhandled exceptions_ out of the iframe.
 
-To build a custom dartpad-like experience, you simply have to launch the worker,
-connect the _language server_ to your editor, compile code and tell the sandbox
-to run said code, while presenting console output to the user.
+To build a custom playground, you launch the worker, connect the _language
+server_ to your editor, compile code and tell the sandbox to run that code,
+while presenting console output to the user.
 
 ## Assets
 
-To launch a _Web Worker_, pre-compiled `worker.wasm` and associated assets are
+To launch a _Web Worker_, a pre-compiled `worker.wasm` and associated assets are
 available inside `web/` in `package:dartpad`. You must extract and host these
 files to provide an absolute URL for `DartPad.create`.
 
 ## Example
 
-```dart
+```raya
 import 'package:dartpad/dartpad.ray';
 
 Future<void> main() async {
@@ -46,11 +46,9 @@ Future<void> main() async {
 ```
 
 ## Limitations
-As of writing there are no support for:
+At the moment there is no support for:
 
  * Build hooks,
- * Flutter plugins,
- * Flutter assets,
  * Code generation with `build_runner`.
 
-It might be possible to support some of these features in the future.
+Some of these features may be supported in the future.

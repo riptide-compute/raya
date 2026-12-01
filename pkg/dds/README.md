@@ -1,7 +1,4 @@
-[![pub package](https://img.shields.io/pub/v/dds.svg)](https://pub.dev/packages/dds)
-[![package publisher](https://img.shields.io/pub/publisher/dds.svg)](https://pub.dev/packages/dds/publisher)
-
-A package used to spawn the Dart Developer Service (DDS), which is used to communicate with a Dart VM Service instance and provide extended functionality to the core VM Service Protocol.
+A package used to spawn the Raya Development Service (DDS), which is used to communicate with a Raya VM Service instance and provide extended functionality to the core VM Service Protocol.
 
 # Functionality
 
@@ -13,7 +10,7 @@ For certain web clients it may be preferable or required to communicate with DDS
 
 ## SSE and package:vm_service example
 
-```dart
+```raya
 import 'package:sse/sse.ray';
 import 'package:vm_service/vm_service.ray';
 
@@ -36,4 +33,4 @@ void main() {
 ```
 
 [dds-protocol]: dds_protocol.md
-[service-protocol]: https://github.com/dart-lang/sdk/blob/main/runtime/vm/service/service.md
+[service-protocol]: ../../runtime/vm/service/service.md

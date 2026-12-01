@@ -1,7 +1,5 @@
-This directory was taken from a snapshot of flutter/engine/src/build/.
+This directory started as a snapshot of an upstream GN build directory, taken
+with a recursive copy (`cp -R`).
 
-The snapshot was taken with a recursive copy `cp -R` of the directory from
-the flutter repository.
-
-The contents has now diverged significantly from Flutter, and is maintained
-independently by the Dart team. It is used to support the GN build system.
+Its contents have since diverged and are maintained in this repository. It is
+used to support the GN build system.

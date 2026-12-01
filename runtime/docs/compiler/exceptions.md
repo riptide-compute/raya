@@ -5,7 +5,7 @@ VM.
 
 ## Intermediate Language
 
-Dart VM's IL **does not** explicitly represent exceptional control flow in its
+The Raya VM's IL **does not** explicitly represent exceptional control flow in its
 flow graph, there are **no** explicit exceptional edges connecting potentially
 throwing instructions (e.g. calls) with corresponding catch blocks. Instead this
 connection is defined at the block level: all exceptions that occur in any block
@@ -33,9 +33,7 @@ How does runtime system populate stack slots corresponding to these
 available in _deoptimization environment_ attached to the instruction. This
 environment encodes the state of local variables in terms of SSA values i.e. if
 we need to reconstruct unoptimized frame which SSA value should be stored into
-the given local variable (see [Optimized
-IL](compiler-pipeline-overview.md#optimized-il) for
-an overview). However the way we use these information for exception handling is
+the given local variable. However the way we use these information for exception handling is
 slightly different in JIT and AOT modes.
 
 ### AOT mode
@@ -61,16 +59,12 @@ call site which has thrown an exception and uses it to prepare the state of the
 stack for the catch block entry. See
 `ExceptionHandlerFinder::{ReadCompressedCatchEntryMoves, ExecuteCatchEntryMoves}`.
 
-NOTE: See [this
-design/motivation](https://docs.google.com/a/google.com/document/d/1_vX8VkvHVA1Om7jjONiWLA325k_JmSZuvVClet-x-xM/edit?usp=sharing)
-document for `CatchEntryMoves` metadata
-
 ### JIT mode
 
 JIT mode heavily relies on deoptimization and all call instructions have (lazy)
 deoptimization environments associated with them. These environments are
-converted to [deoptimization
-instructions](deoptimization.md#in-optimized-code)
+converted to deoptimization
+instructions
 during code generation and stored on the `Code` object.
 
 When an exception is caught the runtime system converts deoptimization

@@ -10,7 +10,7 @@ The timeline, also called tracing, provides a way to see when manually annotated
 | `ring`    | Fixed-size buffer. Once full, new events overwrite the oldest events. |
 | `startup` | Fixed-size buffer. Once full, new events are dropped. |
 | `endless` | Infinite buffer. Eventually the process may die from hitting out of memory. |
-| `file`    | Writes events to a file in [Chrome Trace Format](https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU). This format can be visualized with `chrome://tracing`. |
+| `file`    | Writes events to a file in Chrome Trace Format. This format can be visualized with `chrome://tracing`. |
 | `systrace` (Linux/Android) | Writes events to [Systrace](https://source.android.com/docs/core/tests/debug/systrace). |
 | `systrace` (Fuchsia) | Writes events to [Fuchsia tracing](https://fuchsia.dev/fuchsia-src/development/tracing/). |
 | `systrace` (Mac/iOS) | Writes events to [Signposts](https://help.apple.com/instruments). |
@@ -26,9 +26,9 @@ Streams, also called categories, are sets of events whose recordering can be ena
 | Name      | Description |
 | --------- | ------------|
 | `API` | Calls to the `Dart_*` embedding API functions. |
-| `Compiler` | Time spent compiling Dart / RegExp to machine code. |
+| `Compiler` | Time spent compiling Raya / RegExp to machine code. |
 | `CompilerVerbose` | Events for detailed compiler phases. |
-| `Dart` | Events created by `raya:developer`'s `Timeline` etc. |
+| `Raya` | Events created by `raya:developer`'s `Timeline` etc. (`Dart` is accepted as an alias). |
 | `Debugger` | |
 | `Embedder` | Events created by `Dart_RecordTimelineEvent`. |
 | `GC` | Events related to garbage collection or heap iteration. |
@@ -36,7 +36,7 @@ Streams, also called categories, are sets of events whose recordering can be ena
 | `Microtask` | Events representing `raya:async` microtasks. This stream only contains events when the VM is started with the `--profile-microtasks` flag. |
 | `VM` | VM lifecycle events such a startup or shutdown. |
 
-The set of enabled streams can be selected with the `timeline_streams` flag. E.g., `--timeline_stream=VM,Isolate,GC,Dart` or `--timeline_streams=All`.
+The set of enabled streams can be selected with the `timeline_streams` flag. E.g., `--timeline_streams=VM,Isolate,GC,Raya` or `--timeline_streams=All`.
 
 The set of enabled streams can also be changed at runtime using the `setVMTimelineFlags` method of the [VM service](../vm/service/service.md).
 
@@ -53,8 +53,8 @@ There are also some convenience flags:
 ### Example
 
 ```
-$ dart --observe --complete-timeline hello.ray
-The Dart VM service is listening on http://127.0.0.1:8181/U9AvIH-PxG8=/
+$ raya run --observe --complete-timeline hello.ray
+The Raya VM service is listening on http://127.0.0.1:8181/U9AvIH-PxG8=/
 # Navigate to the URL, and select "view timeline".
 ```
 ![Visualization of complete timeline](timeline-complete.webp)

@@ -1,4 +1,4 @@
-This package contains Dart bytecode compiler.
+This package contains the Raya bytecode compiler.
 
 ## Status: experimental
 

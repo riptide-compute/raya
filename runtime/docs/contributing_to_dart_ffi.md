@@ -1,11 +1,11 @@
-# Contributing to Dart FFI
+# Contributing to the Raya FFI
 
-First, go through the [general contributions guide](https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md).
+First, go through the [general contributions guide](../../CONTRIBUTING.md).
 
 
-# Dart FFI architecture
+# Raya FFI architecture
 
-Dart FFI is implemented in four main locations:
+The Raya FFI is implemented in four main locations:
 
 1. the `raya:ffi` library files,
 2. the analyzer,
@@ -13,8 +13,8 @@ Dart FFI is implemented in four main locations:
 4. the VM (virtual machine).
 
 The `raya:ffi` library files contain the public API for `raya:ffi`.
-The analyzer checks Dart code using `raya:ffi` does not contain any errors when opening an IDE or using raya analyze.
-The CFE performs similar checks, but does so when running Dart code with `raya run` or compiling Dart code with `raya compile`.
+The analyzer checks that Raya code using `raya:ffi` does not contain any errors when opening an IDE or using `raya analyze`.
+The CFE performs similar checks, but does so when running Raya code with `raya run` or compiling Raya code with `raya compile`.
 If there are no errors, the CFE “transforms” or “desugars” most `raya:ffi` code into lower level concepts.
 These are encoded in the kernel file.
 The VM (or precompiler) takes the kernel file and compiles it into machine code.
@@ -23,7 +23,7 @@ The VM (or precompiler) takes the kernel file and compiles it into machine code.
      ╭─────────────╮
      │╭─────────────╮       ╔══════════╗
      ││╭─────────────╮┣━━━▶ ║ Analyzer ║ ┣━━━▶  Error messages
-     ┆││ Dart Source │      ╚══════════╝
+     ┆││ Raya Source │      ╚══════════╝
      ┆┆│             │
       ┆┆             ┆
        ┆             ┆
@@ -31,7 +31,7 @@ The VM (or precompiler) takes the kernel file and compiles it into machine code.
      ╭─────────────╮
      │╭─────────────╮       ╔═════╗
      ││╭─────────────╮┣━━━▶ ║ CFE ║ ┣━━━▶  Error messages
-     ┆││ Dart Source │      ╚═════╝
+     ┆││ Raya Source │      ╚═════╝
      ┆┆│             │
       ┆┆             ┆
        ┆             ┆
@@ -39,13 +39,13 @@ The VM (or precompiler) takes the kernel file and compiles it into machine code.
      ╭─────────────╮                       ╭────────────╮
      │╭─────────────╮       ╔═════╗        │╭────────────╮        ╔════╗
      ││╭─────────────╮┣━━━▶ ║ CFE ║ ┣━━━▶  ││╭────────────╮ ┣━━━▶ ║ VM ║
-     ┆││ Dart Source │      ╚═════╝        │││ Kernel AST │       ╚════╝
+     ┆││ Raya Source │      ╚═════╝        │││ Kernel AST │       ╚════╝
      ┆┆│             │                     ╰││ (binary)   │
       ┆┆             ┆                      ╰│            │
        ┆             ┆                       ╰────────────╯
 ```
 
-The analyzer and CFE are implemented in Dart code.
+The analyzer and CFE are implemented in Raya code.
 The VM is implemented in C++. The analyzer and CFE are relatively easy to work on.
 Working on the VM is more complicated.
 So let’s focus on the analyzer and CFE first.
@@ -54,25 +54,25 @@ Most bugs/features require contributing to various parts of the implementation i
 But some bugs might be localized to for example only the analyzer.
 
 
-# Contributing to the Dart FFI library files
+# Contributing to the Raya FFI library files
 
-The public API and some of the implementation is ordinary Dart code.
+The public API and some of the implementation is ordinary Raya code.
 
 
 ## Implementation files
 
-- `sdk/lib/ffi/(.*).dart` contains the public API, it hides implementation details.
+- `sdk/lib/ffi/(.*).ray` contains the public API, it hides implementation details.
 - `sdk/lib/_internal/vm/lib/ffi(.*)_patch.ray` contains the implementation details hidden from the public API.
 
 However, many of the functions are either marked `external` or their implementation throws.
 The real implementation of these functions is in the VM.
 
 
-# Contributing to the Dart FFI analyzer implementation
+# Contributing to the Raya FFI analyzer implementation
 
 ## Documentation
 
-Familiarize yourself with the architecture of the analyzer by reading the documentation on the [AST (abstract syntax tree)](https://github.com/dart-lang/sdk/blob/main/pkg/analyzer/doc/tutorial/ast.md) and [element model](https://github.com/dart-lang/sdk/blob/main/pkg/analyzer/doc/tutorial/element.md).
+Familiarize yourself with the architecture of the analyzer by reading the documentation on the [AST (abstract syntax tree)](../../pkg/analyzer/doc/tutorial/ast.md) and [element model](../../pkg/analyzer/doc/tutorial/element.md).
 
 
 ## Implementation files
@@ -84,21 +84,21 @@ Familiarize yourself with the architecture of the analyzer by reading the docume
 
 Unit tests
 
-- `pkg/analyzer/test/src/diagnostics/ffi_(.*)_test.ray`. Run with `$ dart pkg/analyzer/test/src/diagnostics/ffi_native_test.ray`. These unit tests don’t require rebuilding the SDK.
+- `pkg/analyzer/test/src/diagnostics/ffi_(.*)_test.ray`. Run with `$ raya pkg/analyzer/test/src/diagnostics/ffi_native_test.ray`. These unit tests don’t require rebuilding the SDK.
 - These unit tests are run against a mock SDK: `pkg/analyzer/lib/src/test_utilities/mock_sdk.ray`.
 
 Integration tests
 
-- `tests/ffi/static_checks/(.*)_test.ray`. Prefer creating new tests with the “new style” `// [analyzer] ...`. The tests can be run with `$ tools/build.py -mrelease runtime create_platform_sdk && tools/test.py -cfasta -cdart2analyzer -mrelease tests/ffi/static_checks/vmspecific_static_checks_array_test.ray`. These tests require rebuilding the SDK. These tests also can contain `// [cfe] ...` error expectations. Which makes them good for checking that the behavior is similar in the CFE and analyzer implementation. And because these test files are standalone Dart, you can easily pass them as an argument to the analyzer when running from source in the debugger.
+- `tests/ffi/static_checks/(.*)_test.ray`. Prefer creating new tests with the “new style” `// [analyzer] ...`. The tests can be run with `$ tools/build.py -mrelease runtime create_platform_sdk && tools/test.py -cfasta -c<analyzer> -mrelease tests/ffi/static_checks/vmspecific_static_checks_array_test.ray`, where `<analyzer>` is the analyzer configuration listed in [Testing](../../docs/Testing.md#configurations). These tests require rebuilding the SDK. These tests also can contain `// [cfe] ...` error expectations. Which makes them good for checking that the behavior is similar in the CFE and analyzer implementation. And because these test files are standalone Raya programs, you can easily pass them as an argument to the analyzer when running from source in the debugger.
 
 
 ## Running in the debugger
 
-If you’re using vscode, you can use the following configuration to run the analyzer from source and be able to set breakpoints.
+If you’re using VS Code, you can use the following configuration to run the analyzer from source and be able to set breakpoints. The `type` value is the debug adapter id of the language extension, so keep it as written.
 
 ```
       {
-        "name": "dart analyzer.ray",
+        "name": "raya analyzer.ray",
         "type": "dart",
         "request": "launch",
         "program": "pkg/analyzer_cli/bin/analyzer.ray",
@@ -117,7 +117,7 @@ To run the unit tests in the debugger:
 
 ```
       {
-        "name": "dart pkg/analyzer/test/...",
+        "name": "raya pkg/analyzer/test/...",
         "type": "dart",
         "request": "launch",
         "program": "pkg/analyzer/test/src/diagnostics/subtype_of_struct_class_test.ray",
@@ -131,26 +131,26 @@ Replace the test as needed.
 
 ## Gotcha’s
 
-- Methods must be alphabetically sorted. Run `$ dart pkg/analysis_server/test/verify_sorted_test.ray`.
+- Methods must be alphabetically sorted. Run `$ raya pkg/analysis_server/test/verify_sorted_test.ray`.
 
 
-## Learning from already merged PRs
+## Learning from earlier changes
 
-You can learn a lot from looking at previous PRs:
+You can learn a lot from looking at previous changes:
 
-- [Git history of the ffi_verifier.ray](https://github.com/dart-lang/sdk/commits/main/pkg/analyzer/lib/src/generated/ffi_verifier.ray).
+- The git history of the verifier: `$ git log -- pkg/analyzer/lib/src/generated/ffi_verifier.ray`.
 
 
-# Contributing to the Dart FFI CFE implementation
+# Contributing to the Raya FFI CFE implementation
 
 ## Implementation files
 
-- `pkg/vm/lib/modular/transformations/ffi/(.*).dart` contains the CFE transformations for `raya:ffi`.
+- `pkg/vm/lib/modular/transformations/ffi/(.*).ray` contains the CFE transformations for `raya:ffi`.
 
 
 ## Test files
 
-- `pkg/vm/testcases/transformations/ffi/(.*).dart` are the input files and the `.expect` files are a human readable version of kernel files. The tests can be run and their expect files updated with `$ tools/build.py -ax64 -mrelease create_platform_sdk runtime && dart -DupdateExpectations=true pkg/vm/test/transformations/ffi_test.ray`.
+- `pkg/vm/testcases/transformations/ffi/(.*).ray` are the input files and the `.expect` files are a human readable version of kernel files. The tests can be run and their expect files updated with `$ tools/build.py -ax64 -mrelease create_platform_sdk runtime && raya -DupdateExpectations=true pkg/vm/test/transformations/ffi_test.ray`.
 
 
 ## Running in the debugger
@@ -159,7 +159,7 @@ Running the transformation tests from source in the debugger can be done with th
 
 ```
       {
-        "name": "dart pkg/vm/test/transformations/ffi_test.ray",
+        "name": "raya pkg/vm/test/transformations/ffi_test.ray",
         "type": "dart",
         "request": "launch",
         "program": "pkg/vm/test/transformations/ffi_test.ray",
@@ -174,11 +174,11 @@ Running the transformation tests from source in the debugger can be done with th
       },
 ```
 
-Running the CFE on a Dart file can be done with the following configuration.
+Running the CFE on a Raya file can be done with the following configuration.
 
 ```
       {
-        "name": "dart gen_kernel.ray",
+        "name": "raya gen_kernel.ray",
         "type": "dart",
         "request": "launch",
         "program": "pkg/vm/bin/gen_kernel.ray",
@@ -192,15 +192,15 @@ Running the CFE on a Dart file can be done with the following configuration.
       },
 ```
 
-You can read more about kernel format in the [VM readme](https://github.com/dart-lang/sdk/blob/main/runtime/docs/README.md).
+You can read more about kernel format in the [VM readme](README.md).
 
 
-# Contributing to the Dart FFI implementation in the VM
+# Contributing to the Raya FFI implementation in the VM
 
-In order to be able to work on the VM implementation of Dart FFI, you first need to familiarize yourself with the Dart VM:
+In order to be able to work on the VM implementation of the Raya FFI, you first need to familiarize yourself with the Raya VM:
 
-- [The VM readme](https://github.com/dart-lang/sdk/blob/main/runtime/docs/README.md)
-- [The VM glossary](https://github.com/dart-lang/sdk/blob/main/runtime/docs/glossary.md)
+- [The VM readme](README.md)
+- [The VM glossary](glossary.md)
 
 
 ## Implementation files
@@ -218,16 +218,16 @@ Unit tests
 
 Integration tests
 
-- `tests/ffi/(.*)_test.ray` Integration tests. Run for AOT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions runtime_precompiled && tools/test.py -mdebug -cdartkp ffi`. Run for JIT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions && tools/test.py -mdebug ffi`.
+- `tests/ffi/(.*)_test.ray` Integration tests. Run for AOT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions runtime_precompiled && tools/test.py -mdebug -c<AOT> ffi`, where `<AOT>` is the AOT configuration listed in [Testing](../../docs/Testing.md#configurations). Run for JIT on host machine with `$ tools/build.py -mdebug create_platform_sdk runtime ffi_test_functions && tools/test.py -mdebug ffi`.
 
 Test generators
 
-- `tests/ffi/generator/(.*).dart` contains test generators. Writing tests for Dart FFI that need to cover a wide variety of slightly different cases is tedious and error prone. Instead, we prefer generating tests in such cases.
+- `tests/ffi/generator/(.*).ray` contains test generators. Writing tests for the Raya FFI that need to cover a wide variety of slightly different cases is tedious and error prone. Instead, we prefer generating tests in such cases.
 
 
 ## Running in the debugger
 
-If you’re using vscode on an Arm64 Mac you can use the following configuration. The first command is for running JIT. The second command is for precompiling AOT and the third command is for running AOT. You can find the specific commands to run by passing `-v` to the test.py invocations from above.
+If you’re using VS Code on an Arm64 Mac you can use the following configuration. The first command is for running JIT (the build output keeps the upstream binary names `dart` and `dartaotruntime`). The second command is for precompiling AOT and the third command is for running AOT. You can find the specific commands to run by passing `-v` to the test.py invocations from above; replace `<test>` with the generated directory name of the test it prints.
 
 For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
 
@@ -237,7 +237,7 @@ For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
     "version": "0.2.0",
     "configurations": [
       {
-        "name": "ccpdbg dart",
+        "name": "cppdbg VM (JIT)",
         "type": "cppdbg",
         "request": "launch",
         "program": "${workspaceFolder}/xcodebuild/DebugARM64/dart",
@@ -257,18 +257,18 @@ For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
         },
       },
       {
-        "name": "ccpdbg gen_snapshot",
+        "name": "cppdbg gen_snapshot",
         "type": "cppdbg",
         "request": "launch",
         "program": "${workspaceFolder}/xcodebuild/DebugARM64/gen_snapshot",
         "args": [
           "--snapshot-kind=app-aot-assembly",
-          "--assembly=/Users/dacoharkes/dart-sdk/sdk/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/tests_ffi_isolate_independent_il_based_global_var_test/out.S",
+          "--assembly=${workspaceFolder}/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/<test>/out.S",
           "--iic-impl-il",
           "-Dtest_runner.configuration=custom-configuration-4",
           "--ignore-unrecognized-flags",
-          "--packages=/Users/dacoharkes/dart-sdk/sdk/.packages",
-          "/Users/dacoharkes/dart-sdk/sdk/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/tests_ffi_isolate_independent_il_based_function_call_2_test/out.dill",
+          "--packages=${workspaceFolder}/.dart_tool/package_config.json",
+          "${workspaceFolder}/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/<test>/out.dill",
         ],
         "stopAtEntry": false,
         "cwd": "${workspaceFolder}/xcodebuild/DebugARM64/",
@@ -280,12 +280,12 @@ For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
         },
       },
       {
-        "name": "ccpdbg dartaotruntime",
+        "name": "cppdbg AOT runtime",
         "type": "cppdbg",
         "request": "launch",
         "program": "${workspaceFolder}/xcodebuild/DebugARM64/dartaotruntime",
         "args": [
-          "/Users/dacoharkes/dart-sdk/sdk/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/runtime_tests_vm_dart_memoizable_idempotent_test/out.aotsnapshot",
+          "${workspaceFolder}/xcodebuild/DebugARM64/generated_compilations/custom-configuration-4/<test>/out.aotsnapshot",
         ],
         "stopAtEntry": false,
         "cwd": "${workspaceFolder}/xcodebuild/DebugARM64/",
@@ -300,29 +300,24 @@ For Linux, use out/DebugX64 as the out directory and gdb as MIMode.
 
 ## Explore the history.
 
-You can learn a lot by exploring PRs that implement various features.
+You can learn a lot by exploring changes that implement various features, for example with `git log`:
 
-- [PRs that modify the IL generation](https://dart-review.googlesource.com/q/owner:dacoharkes@google.com+size:%3E300+kernel_to_il.cc+status:merged) for the FFI.
-- [PRs that modify the machine code generation](https://dart-review.googlesource.com/q/owner:dacoharkes@google.com+size:%3E300+il_x64.cc+status:merged) for the FFI.
+- Changes to the IL generation for the FFI: `$ git log -- runtime/vm/compiler/frontend/kernel_to_il.cc`.
+- Changes to the machine code generation for the FFI: `$ git log -- runtime/vm/compiler/backend/il_x64.cc`.
 
 
 # What to work on.
 
-You can look at [issues labeled ‘library:ffi’](https://github.com/dart-lang/sdk/issues?q=is%3Aopen+is%3Aissue+label%3Alibrary-ffi).
-More specifically you can also apply the label [’contributions-welcome’](https://github.com/dart-lang/sdk/issues?q=is%3Aopen+is%3Aissue+label%3Acontributions-welcome).
+You can look at the open [issues on riptide-compute/raya](https://github.com/riptide-compute/raya/issues) that concern the FFI.
 
 
-# Preparing  PR
+# Preparing a pull request
 
-The first line of the commit message is usually `[vm/ffi] ...`.
+Contributions go through GitHub pull requests on riptide-compute/raya; see the [Contributing guide](../../CONTRIBUTING.md) for the steps and the checks to run.
 
-If your PR modifies the running of Dart files (so not only error messages in analyzer and/or CFE), we should ensure it’s tested on all platforms.
-To add all the CI bots that cover running the FFI in different configurations, you can add a footer to the commit message with the result of `$ tools/find_builders.ray ffi/function_structs_by_value_generated_args_test`.
-(This only works for already existing tests, so if you’re adding a new test, you can get the list of bots from a pre-existing test, for example the one above.)
-
-Prefer using Gerrit directly for uploading a PR rather than using pull requests via GitHub. For more info see [the Contributing guide](https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md#uploading-the-patch-for-review).
+If your pull request changes how Raya programs run (so not only error messages in the analyzer and/or CFE), make sure it is tested on all platforms: run the FFI tests in both the JIT and AOT configurations above, on every architecture you can.
 
 ## New tests
 
-Any new tests need to be added to the root `BUILD.gn` `test_sources`.
-This adds the test sources to the `fuchsia_component` that tests FFI on Fuchsia.
+New tests under `tests/ffi/` are picked up automatically by `ffi_test_sources` in the root `BUILD.gn`, which adds them to the `fuchsia_component` that tests FFI on Fuchsia.
+A new test with compile-time errors must be added to the exclusion list there.

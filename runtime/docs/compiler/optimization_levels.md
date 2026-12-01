@@ -1,6 +1,6 @@
-# Dart MiniDesign Doc
+# Raya VM Mini Design Doc
 
-## Optimization Levels for AOT Dart Compiler
+## Optimization Levels for the AOT Raya Compiler
 
 # Introduction
 
@@ -17,7 +17,7 @@ The O2 level is used to generate code for shipping. It strikes a right balance b
 
 When either code speed or size is favored, respectively, levels O3 or Os are used. For the former, longer compilation-times are acceptable as well.
 
-The Dart compiler conceptually only supports level O0 (the un-optimized code that is used as our deopt "fallback") and level O2 (optimized code). Although the quality of optimization can heavily depend on profile feedback (JIT) and the possibility for speculative execution, both JIT and AOT strike more or less the same balance between generated code speed and size.
+The Raya compiler conceptually only supports level O0 (the un-optimized code that is used as our deopt "fallback") and level O2 (optimized code). Although the quality of optimization can heavily depend on profile feedback (JIT) and the possibility for speculative execution, both JIT and AOT strike more or less the same balance between generated code speed and size.
 
 # Proposal
 
@@ -27,7 +27,7 @@ Sometimes performing more expensive analysis, which negatively impacts compile-t
 
 Note that almost every optimization decision_ is heuristic in nature_; optimizations generally improve a certain aspect of the code, but there are no hard guarantees.
 
-Since Dart conceptually only supports O2, _all_ optimizations must always be chosen to strike a balance between compile-time and generated code speed and size. In order to give users more control over the optimization decision when using the Dart compiler, we propose adding the concept of Os and O3 as additional compilation modes. This could be implemented as an optimization level, for example as:
+Since Raya conceptually only supports O2, _all_ optimizations must always be chosen to strike a balance between compile-time and generated code speed and size. In order to give users more control over the optimization decision when using the Raya compiler, we propose adding the concept of Os and O3 as additional compilation modes. This could be implemented as an optimization level, for example as:
 
 ```
 --optimization_level=
@@ -59,5 +59,5 @@ Advantages of approach:
 
 Disadvantages of the approach:
 
-*   Two additional code paths through compiler, increases the size of all testing matrices (Dart, Flutter, performance, correctness)
+*   Two additional code paths through compiler, increases the size of all testing matrices (Raya, Evelyn, performance, correctness)
 *   Risk of misusing the flag to avoid spending time finding better heuristics

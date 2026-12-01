@@ -48,14 +48,10 @@ See https://github.com/riptide-compute/raya/blob/main/docs/raya/tools/cli.md for
 ## Contributing
 
 If you'd like to contribute to the Raya CLI tool, please start by reading the
-[contribution guidelines][contributing] for the Dart project. Then familiarize
-yourself with the [design principles][design] that guide this tool's UX.
+[contribution guidelines](../../CONTRIBUTING.md). Then familiarize yourself
+with the [design principles](doc/design.md) that guide this tool's UX.
 
 ## Features and bugs
 
-Please file feature requests and bugs in the Dart SDK [issue tracker][tracker]
-with label `area-dart-cli`.
-
-[contributing]: https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md
-[design]: https://github.com/dart-lang/sdk/blob/main/pkg/dartdev/doc/design.md
-[tracker]: https://github.com/dart-lang/sdk/labels/area-dart-cli
+Please file feature requests and bugs at the
+[issue tracker](https://github.com/riptide-compute/raya/issues).

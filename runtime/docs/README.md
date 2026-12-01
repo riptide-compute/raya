@@ -1,14 +1,10 @@
-# Introduction to Dart VM
-
-> **Warning**
->
-> This document is work in progress. Please contact [Vyacheslav Egorov](vegorov@google.com) if you have any questions, suggestions, bug reports. **Last update: Oct 6 2022**
+# Introduction to the Raya VM
 
 [TOC]
 
-This document is intended as a reference for new members of the Dart VM team, potential external contributors or just anybody interested in VM internals. It starts with a high-level overview of the Dart VM and then proceeds to describe various components of the VM in more details.
+This document is intended as a reference for contributors to the Raya VM or anybody interested in VM internals. It starts with a high-level overview of the Raya VM and then proceeds to describe various components of the VM in more details.
 
-Dart VM is a collection of components for executing Dart code natively. Notably it includes the following:
+The Raya VM is a collection of components for executing Raya code natively. Notably it includes the following:
 
 * Runtime System
     * Object Model
@@ -23,18 +19,18 @@ Dart VM is a collection of components for executing Dart code natively. Notably 
 * Interpreter
 * ARM simulators
 
-The name "Dart VM" is historical. Dart VM is a virtual machine in a sense that it provides an execution environment for a high-level programming language, however it does not imply that Dart is always interpreted or JIT-compiled, when executing on Dart VM. For example, Dart code can be compiled into machine code using Dart VM AOT pipeline and then executed within a stripped version of the Dart VM, called *precompiled runtime*, which does not contain any compiler components and is incapable of loading Dart source code dynamically.
+The Raya VM is a virtual machine in the sense that it provides an execution environment for a high-level programming language, however this does not imply that Raya is always interpreted or JIT-compiled when executing on the Raya VM. For example, Raya code can be compiled into machine code using the Raya VM AOT pipeline and then executed within a stripped version of the Raya VM, called *precompiled runtime*, which does not contain any compiler components and is incapable of loading Raya source code dynamically.
 
-## How does Dart VM run your code?
+## How does the Raya VM run your code?
 
-Dart VM has multiple ways to execute the code, for example:
+The Raya VM has multiple ways to execute the code, for example:
 
 * from source or Kernel binary using JIT;
 * from snapshots:
     * from AOT snapshot;
     * from AppJIT snapshot.
 
-However the main difference between these lies in when and how VM converts Dart source code to executable code. The runtime environment that facilitates the execution remains the same.
+However the main difference between these lies in when and how VM converts Raya source code to executable code. The runtime environment that facilitates the execution remains the same.
 
 ```
                                      pseudo isolate for
@@ -66,16 +62,16 @@ However the main difference between these lies in when and how VM converts Dart 
   └──────────────────────────────────┘            └──────────────────────────────────┘
 ```
 
-Any Dart code within the VM is running within some _isolate_, which can be best described as an isolated Dart universe with its own global state and _usually_ with its own thread of control (*mutator thread*). Isolates are grouped together into _isolate groups_. Isolate within the group share the same garbage collector managed *heap*, used as a storage for objects allocated by an isolate. Heap sharing between isolates in the same group is an implementation detail which is not observable from the Dart code. Even isolates within the same group can not share any mutable state directly and can only communicate by message passing through *ports* (not to be confused with network ports!).
+Any Raya code within the VM is running within some _isolate_, which can be best described as an isolated Raya universe with its own global state and _usually_ with its own thread of control (*mutator thread*). Isolates are grouped together into _isolate groups_. Isolate within the group share the same garbage collector managed *heap*, used as a storage for objects allocated by an isolate. Heap sharing between isolates in the same group is an implementation detail which is not observable from the Raya code. Even isolates within the same group can not share any mutable state directly and can only communicate by message passing through *ports* (not to be confused with network ports!).
 
-Isolates within a group share the same Dart program. [`Isolate.spawn`](https://api.dart.dev/dart-isolate/Isolate/spawn.html) spawns an isolate within the same group, while [`Isolate.spawnUri`](https://api.dart.dev/dart-isolate/Isolate/spawnUri.html) starts a new group.
+Isolates within a group share the same Raya program. `Isolate.spawn` (from `raya:isolate`) spawns an isolate within the same group, while `Isolate.spawnUri` starts a new group.
 
 The relationship between OS threads and isolates is a bit blurry and highly dependent on how VM is embedded into an application. Only the following is guaranteed:
 
 * an OS thread can *enter* only one isolate at a time. It has to leave current isolate if it wants to enter another isolate;
-* there can only be a single *mutator* thread associated with an isolate at a time. Mutator thread is a thread that executes Dart code and uses VM's public C API.
+* there can only be a single *mutator* thread associated with an isolate at a time. Mutator thread is a thread that executes Raya code and uses VM's public C API.
 
-However the same OS thread can first enter one isolate, execute Dart code, then leave this isolate and enter another isolate. Alternatively many different OS threads can enter an isolate and execute Dart code inside it, just not simultaneously.
+However the same OS thread can first enter one isolate, execute Raya code, then leave this isolate and enter another isolate. Alternatively many different OS threads can enter an isolate and execute Raya code inside it, just not simultaneously.
 
 In addition to a single *mutator* thread an isolate can also be associated with multiple helper threads, for example:
 
@@ -91,40 +87,40 @@ Internally VM uses a thread pool [`dart::ThreadPool`][] to manage OS threads and
 
 ### Running from source via JIT.
 
-This section tries to cover what happens when you try to execute Dart from the command line:
+This section tries to cover what happens when you try to execute Raya from the command line:
 
-```dart
+```raya
 // hello.ray
 main() => print('Hello, World!');
 ```
 
 ```console
-$ dart hello.ray
+$ raya hello.ray
 Hello, World!
 ```
 
-Since Dart 2 VM no longer has the ability to directly execute Dart from raw source, instead VM expects to be given _Kernel binaries_ (also called _dill files_) which contain serialized [Kernel ASTs][`pkg/kernel/README.md`]. The task of translating Dart source into Kernel AST is handled by the [common front-end (CFE)][`pkg/front_end`] written in Dart and shared between different Dart tools (e.g. VM, dart2js, Dart Dev Compiler).
+The VM does not have the ability to directly execute Raya from raw source, instead VM expects to be given _Kernel binaries_ (also called _dill files_) which contain serialized [Kernel ASTs][`pkg/kernel/README.md`]. The task of translating Raya source into Kernel AST is handled by the [common front-end (CFE)][`pkg/front_end`] written in Raya and shared between different Raya tools (e.g. VM, Raya to JS, and DDC, the development JavaScript compiler).
 
 ```
  ╭─────────────╮                       ╭────────────╮
  │╭─────────────╮       ╔═════╗        │╭────────────╮        ╔════╗
  ││╭─────────────╮┣━━━▶ ║ CFE ║ ┣━━━▶  ││╭────────────╮ ┣━━━▶ ║ VM ║
- ┆││ Dart Source │      ╚═════╝        │││ Kernel AST │       ╚════╝
+ ┆││ Raya Source │      ╚═════╝        │││ Kernel AST │       ╚════╝
  ┆┆│             │                     ╰││ (binary)   │
   ┆┆             ┆                      ╰│            │
    ┆             ┆                       ╰────────────╯
 ```
 
-To preserve convenience of executing Dart directly from source standalone `dart` executable hosts a helper isolate called *kernel service*, which handles compilation of Dart source into Kernel. VM then will run resulting Kernel binary.
+To preserve convenience of executing Raya directly from source, the standalone `raya` executable hosts a helper isolate called *kernel service*, which handles compilation of Raya source into Kernel. VM then will run resulting Kernel binary.
 
 ```
                     ┌───────────────────────────────────────────────────┐
-                    │ dart (cli)                                        │
+                    │ raya (cli)                                        │
                     │  ┌─────────┐                          ┌─────────┐ │
  ╭─────────────╮    │  │ kernel  │     ╭────────────╮       │ main    │ │
  │╭─────────────╮   │  │ service │     │╭────────────╮      │ isolate │ │
  ││╭─────────────╮┣━━━▶│ isolate │┣━━━▶││╭────────────╮┣━━━▶│         │ │
- ┆││ Dart Source │  │  │         │     │││ Kernel AST │     │         │ │
+ ┆││ Raya Source │  │  │         │     │││ Kernel AST │     │         │ │
  ┆┆│             │  │  │╔══════╗ │     ╰││ (binary)   │     │         │ │
   ┆┆             ┆  │  │║ CFE  ║ │      ╰│            │     │         │ │
    ┆             ┆  │  │╚══════╝ │       ╰────────────╯     │         │ │
@@ -135,16 +131,16 @@ To preserve convenience of executing Dart directly from source standalone `dart`
 ```
 
 
-However this setup is not the only way to arrange CFE and VM to run Dart code. For example, Flutter completely separates _compilation to Kernel_ and _execution from Kernel_ by putting them onto different devices: compilation happens on the developer machine (_host_) and execution is handled on the target mobile _device_, which receives Kernel binaries send to it by `flutter` tool.
+However this setup is not the only way to arrange CFE and VM to run Raya code. For example, a tool for mobile apps can completely separate _compilation to Kernel_ and _execution from Kernel_ by putting them onto different devices: compilation happens on the developer machine (_host_) and execution is handled on the target mobile _device_, which receives Kernel binaries sent to it by the tool.
 
 ```
                                              HOST ┆ DEVICE
                                                   ┆
                          ┌──────────────────────┐ ┆ ┌────────────────┐
- ╭─────────────╮         │frontend_server (CFE) │ ┆ │ Flutter Engine │
+ ╭─────────────╮         │frontend_server (CFE) │ ┆ │ App Engine     │
  │╭─────────────╮      ┌──────────────────────┐ │ ┆ │ ╔════════════╗ │
- ││╭─────────────╮┣━━━▶│flutter run --debug   │ │ ┆ │ ║     VM     ║ │
- ┆││ Dart Source │     │                      │─┘ ┆ │ ╚════════════╝ │
+ ││╭─────────────╮┣━━━▶│app tool (debug run)  │ │ ┆ │ ║     VM     ║ │
+ ┆││ Raya Source │     │                      │─┘ ┆ │ ╚════════════╝ │
  ┆┆│             │     │                      │   ┆ └────────────────┘
   ┆┆             ┆     └──────────────────────┘   ┆            ▲
    ┆             ┆               ┳                ┆            ┃
@@ -158,13 +154,13 @@ However this setup is not the only way to arrange CFE and VM to run Dart code. F
                                              ╰────────────╯
 ```
 
-Note that `flutter` tool does not handle parsing of Dart itself - instead it spawns another persistent process `frontend_server`, which is essentially a thin wrapper around CFE and some Flutter specific Kernel-to-Kernel transformations. `frontend_server` compiles Dart source into Kernel files, which `flutter` tool then sends to the device. Persistence of the `frontend_server` process comes into play when developer requests _hot reload_: in this case `frontend_server` can reuse CFE state from the previous compilation and recompile just libraries which actually changed.
+Note that such a tool does not need to handle parsing of Raya itself - instead it can spawn another persistent process, [`frontend_server`](../../pkg/frontend_server), which is essentially a thin wrapper around CFE and optional framework specific Kernel-to-Kernel transformations. `frontend_server` compiles Raya source into Kernel files, which the tool then sends to the device. Persistence of the `frontend_server` process comes into play when developer requests _hot reload_: in this case `frontend_server` can reuse CFE state from the previous compilation and recompile just libraries which actually changed.
 
 Once Kernel binary is loaded into the VM it is parsed to create objects representing various program entities. However this is done lazily: at first only basic information about libraries and classes is loaded. Each entity originating from a Kernel binary keeps a pointer back to the binary, so that later more information can be loaded as needed.
 
 > **Note**
 >
-> Definitions of internal VM objects, like those representing classes and functions, are split into two parts: class `Xyz` in the header [`runtime/vm/object.h`][] defines C++ methods, while class `UntaggedXyz` in the header [`runtime/vm/raw_object.h`][] defines memory layout. For example, [`dart::Class`][] and [`dart::UntaggedClass`][] specify a VM object describing Dart class, [`dart::Field`][] and [`dart::UntaggedField`][] specify a VM object describing a Dart field within a Dart class and so on. We will return to this in a section covering runtime system and object model. We omit `Untagged...` prefix from illustrations to make them more compact.
+> Definitions of internal VM objects, like those representing classes and functions, are split into two parts: class `Xyz` in the header [`runtime/vm/object.h`][] defines C++ methods, while class `UntaggedXyz` in the header [`runtime/vm/raw_object.h`][] defines memory layout. For example, [`dart::Class`][] and [`dart::UntaggedClass`][] specify a VM object describing a Raya class, [`dart::Field`][] and [`dart::UntaggedField`][] specify a VM object describing a Raya field within a Raya class and so on. We will return to this in a section covering runtime system and object model. We omit `Untagged...` prefix from illustrations to make them more compact.
 
 ```
              KERNEL AST BINARY    ┆ ISOLATE GROUP HEAP
@@ -216,29 +212,29 @@ At this point enough information is loaded from Kernel binary for runtime to suc
 
 > **Source to read**
 >
-> [`package:kernel/ast.ray`][] defines classes describing the Kernel AST. [`package:front_end`][] handles parsing Dart source and building Kernel AST from it. [`dart::kernel::KernelLoader::LoadEntireProgram`][] is an entry point for deserialization of Kernel AST into corresponding VM objects. [`pkg/vm/bin/kernel_service.ray`][] implements the Kernel Service isolate, [`runtime/vm/kernel_isolate.cc`][] glues Dart implementation to the rest of the VM. [`package:vm`][] hosts most of the Kernel based VM specific functionality, e.g various Kernel-to-Kernel transformations.
+> [`package:kernel/ast.ray`][] defines classes describing the Kernel AST. [`package:front_end`][] handles parsing Raya source and building Kernel AST from it. [`dart::kernel::KernelLoader::LoadEntireProgram`][] is an entry point for deserialization of Kernel AST into corresponding VM objects. [`pkg/vm/bin/kernel_service.ray`][] implements the Kernel Service isolate, [`runtime/vm/kernel_isolate.cc`][] glues the Raya implementation to the rest of the VM. [`package:vm`][] hosts most of the Kernel based VM specific functionality, e.g various Kernel-to-Kernel transformations.
 
 
 > **Trying it**
 >
-> If you are interested in Kernel format and its VM specific usage, then you can use [`pkg/vm/bin/gen_kernel.ray`][] to produce a Kernel binary file from Dart source. Resulting binary can then be dumped using [`pkg/vm/bin/dump_kernel.ray`][].
+> If you are interested in Kernel format and its VM specific usage, then you can use [`pkg/vm/bin/gen_kernel.ray`][] to produce a Kernel binary file from Raya source. Resulting binary can then be dumped using [`pkg/vm/bin/dump_kernel.ray`][].
 >
 > * Compile `hello.ray` to `hello.dill` Kernel binary using CFE
 >     ```console
->     $ dart pkg/vm/bin/gen_kernel.ray                        \
+>     $ raya pkg/vm/bin/gen_kernel.ray                        \
 >            --platform out/ReleaseX64/vm_platform.dill \
 >            -o hello.dill                                     \
 >            hello.ray
 >     ```
 > * Dump textual representation of Kernel AST.
 >     ```console
->     $ dart pkg/vm/bin/dump_kernel.ray hello.dill hello.kernel.txt
+>     $ raya pkg/vm/bin/dump_kernel.ray hello.dill hello.kernel.txt
 >     ```
 >
-> When you try using `gen_kernel.ray` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`raya:core`, `raya:async`, etc). If you have Dart SDK build configured then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.ray`][] to generate the platform:
+> When you try using `gen_kernel.ray` you will notice that it requires something called *platform*, a Kernel binary containing AST for all core libraries (`raya:core`, `raya:async`, etc). If you have a Raya SDK build configured (see [Building](../../docs/Building.md)) then you can just use platform file from the `out` directory, e.g. `out/ReleaseX64/vm_platform.dill`. Alternatively you can use [`pkg/front_end/tool/compile_platform.ray`][] to generate the platform:
 >
 > ```console
-> $ dart pkg/front_end/tool/compile_platform.ray \
+> $ raya pkg/front_end/tool/compile_platform.ray \
 >        raya:core                                       \
 >        sdk/lib/libraries.json                          \
 >        vm_outline.dill vm_platform.dill vm_outline.dill
@@ -274,7 +270,7 @@ Unoptimizing compiler produces machine code in two passes:
 
 > **Note**
 >
-> In reality not all functions have actual Dart / Kernel AST bodies, e.g. *natives* defined in C++ or artificial tear-off functions generated by Dart VM - in these cases IL is just created from the thin air, instead of being generated from Kernel AST.
+> In reality not all functions have actual Raya / Kernel AST bodies, e.g. *natives* defined in C++ or artificial tear-off functions generated by the Raya VM - in these cases IL is just created from the thin air, instead of being generated from Kernel AST.
 
 2. resulting CFG is directly compiled to machine code using one-to-many lowering of IL instructions: each IL instruction expands to multiple machine language instructions.
 
@@ -317,7 +313,7 @@ sameFace(Cat(), ...);  └─────────▶│ idx = cache.indexOf(
                                   └─────────────────────────────────────┘
 ```
 
-Unoptimizing compiler by itself is enough to execute any possible Dart code. However the code it produces is rather slow, which is why VM also implements *adaptive optimizing* compilation pipeline. The idea behind adaptive optimization is to use execution profile of a running program to drive optimization decisions.
+Unoptimizing compiler by itself is enough to execute any possible Raya code. However the code it produces is rather slow, which is why VM also implements *adaptive optimizing* compilation pipeline. The idea behind adaptive optimization is to use execution profile of a running program to drive optimization decisions.
 
 As unoptimized code is running it collects the following information:
 
@@ -327,13 +323,13 @@ callsites;
 
 When an execution counter associated with a function reaches certain threshold, this function is submitted to a *background optimizing compiler* for optimization.
 
-Optimizing compilations starts in the same way as unoptimizing compilation does: by walking serialized Kernel AST to build unoptimized IL for the function that is being optimized. However instead of directly lowering that IL into machine code, optimizing compiler proceeds to translate unoptimized IL into *static single assignment* (SSA) form based optimized IL. SSA based IL is then subjected to speculative specialization based on the collected type feedback and passed through a sequence of classical and Dart specific optimizations: e.g. inlining, range analysis, type propagation, representation selection, store-to-load and load-to-load forwarding, global value numbering, allocation sinking, etc. At the end optimized IL is lowered into machine code using linear scan register allocator and a simple one-to-many lowering of IL instructions.
+Optimizing compilations starts in the same way as unoptimizing compilation does: by walking serialized Kernel AST to build unoptimized IL for the function that is being optimized. However instead of directly lowering that IL into machine code, optimizing compiler proceeds to translate unoptimized IL into *static single assignment* (SSA) form based optimized IL. SSA based IL is then subjected to speculative specialization based on the collected type feedback and passed through a sequence of classical and Raya specific optimizations: e.g. inlining, range analysis, type propagation, representation selection, store-to-load and load-to-load forwarding, global value numbering, allocation sinking, etc. At the end optimized IL is lowered into machine code using linear scan register allocator and a simple one-to-many lowering of IL instructions.
 
 Once compilation is complete background compiler requests mutator thread to enter a *safepoint* and attaches optimized code to the function.
 
 > **Note**
 >
-> Broadly speaking a thread in a managed environment (virtual machine) is considered to be at a *safepoint* when the state associated with it (e.g. stack frames, heap, etc) is consistent and can be accessed or modified without interruption from the thread itself. Usually this implies that the thread is either paused or is executing some code outside of the managed environment e.g. running unmanaged native code. See [GC](/gc.html) page for more information.
+> Broadly speaking a thread in a managed environment (virtual machine) is considered to be at a *safepoint* when the state associated with it (e.g. stack frames, heap, etc) is consistent and can be accessed or modified without interruption from the thread itself. Usually this implies that the thread is either paused or is executing some code outside of the managed environment e.g. running unmanaged native code. See [GC](gc.md) page for more information.
 
 The next time this function is called - it will use optimized code. Some functions contain very long running loops and for those it makes sense to switch execution from unoptimized to optimized code while the function is still running. This process is called *on stack replacement* (**OSR**) owing its name to the fact that a stack frame for one version of the function is transparently replaced with a stack frame for another version of the same function.
 
@@ -392,7 +388,7 @@ The next time this function is called - it will use optimized code. Some functio
 > For example the following command will run `test.ray` and dump optimized IL and machine code for functions that contain `myFunction` in their names:
 >
 > ```console
-> $ dart --print-flow-graph-optimized         \
+> $ raya --print-flow-graph-optimized         \
 >        --disassemble-optimized              \
 >        --print-flow-graph-filter=myFunction \
 >        --no-background-compilation          \
@@ -401,7 +397,7 @@ The next time this function is called - it will use optimized code. Some functio
 
 It is important to highlight that the code generated by optimizing compiler is specialized under speculative assumptions based on the execution profile of the application. For example, a dynamic call site that only observed instances of a single class `C` as a receiver will be converted into a direct call preceded by a check verifying that receiver has an expected class `C`. However these assumptions might be violated later during execution of the program:
 
-```dart
+```raya
 void printAnimal(obj) {
   print('Animal {');
   print('  ${obj.toString()}');
@@ -469,11 +465,11 @@ VM has the ability to serialize isolate's heap or more precisely object graph re
 
 ```
 
-Snapshot's format is low level and optimized for fast startup - it is essentially a list of objects to create and instructions on how to connect them together. That was the original idea behind snapshots: instead of parsing Dart source and gradually creating internal VM data structures, VM can just spin an isolate up with all necessary data structures quickly unpacked from the snapshot.
+Snapshot's format is low level and optimized for fast startup - it is essentially a list of objects to create and instructions on how to connect them together. That was the original idea behind snapshots: instead of parsing Raya source and gradually creating internal VM data structures, VM can just spin an isolate up with all necessary data structures quickly unpacked from the snapshot.
 
 > **Note**
 >
-> The idea of a snapshots has roots in Smalltalk [images](https://en.wikipedia.org/wiki/Smalltalk#Image-based_persistence) which were in turn inspired by [Alan Kay's M.Sc thesis](https://www.mprove.de/visionreality/media/kay68.html). Dart VM is using clustered serialization format which is similar to techniques described in [Parcels: a Fast and Feature-Rich Binary Deployment Technology](http://scg.unibe.ch/archive/papers/Mira05aParcels.pdf) and [Clustered serialization with Fuel](https://rmod.inria.fr/archives/workshops/Dia11a-IWST11-Fuel.pdf) papers.
+> The idea of a snapshots has roots in Smalltalk [images](https://en.wikipedia.org/wiki/Smalltalk#Image-based_persistence) which were in turn inspired by [Alan Kay's M.Sc thesis](https://www.mprove.de/visionreality/media/kay68.html). The Raya VM is using clustered serialization format which is similar to techniques described in [Parcels: a Fast and Feature-Rich Binary Deployment Technology](http://scg.unibe.ch/archive/papers/Mira05aParcels.pdf) and [Clustered serialization with Fuel](https://rmod.inria.fr/archives/workshops/Dia11a-IWST11-Fuel.pdf) papers.
 
 Initially snapshots did not include machine code, however this capability was later added when AOT compiler was developed. Motivation for developing AOT compiler and snapshots-with-code was to allow VM to be used on the platforms where JITing is impossible due to platform level restrictions.
 
@@ -503,7 +499,7 @@ Snapshots-with-code work almost in the same way as normal snapshots with a minor
 
 ### Running from AppJIT snapshots
 
-AppJIT snapshots were introduced to reduce JIT warm up time for large Dart applications like `dartanalyzer` or `dart2js`. When these tools are used on small projects they spent as much time doing actual work as VM spends JIT compiling these apps.
+AppJIT snapshots were introduced to reduce JIT warm up time for large Raya applications like the analyzer or the Raya to JS compiler. When these tools are used on small projects they spent as much time doing actual work as VM spends JIT compiling these apps.
 
 AppJIT snapshots allow to address this problem: an application can be run on the VM using some mock training data and then all generated code and VM internal data structures are serialized into an AppJIT snapshot. This snapshot can then be distributed instead of distributing application in the source (or Kernel binary) form. VM starting from this snapshot can still JIT - if it turns out that execution profile on the real data does not match execution profile observed during training.
 
@@ -526,22 +522,22 @@ AppJIT snapshots allow to address this problem: an application can be run on the
 
 > **Trying it**
 >
-> `dart` binary will generate AppJIT snapshot after running the application if you pass `--snapshot-kind=app-jit --snapshot=path-to-snapshot` to it. Here is an example of generating and using an AppJIT snapshot for `dart2js`.
+> The `raya` binary will generate an AppJIT snapshot after running the application if you pass `--snapshot-kind=app-jit --snapshot=path-to-snapshot` to it. Here is an example of generating and using an AppJIT snapshot for the Raya to JS compiler (`pkg/compiler`).
 >
 > * Run from source in JIT mode
 >     ```console
->     $ dart pkg/compiler/lib/src/dart2js.ray -o hello.js hello.ray
->     Dart file (hello.ray) compiled to JavaScript: hello.js
+>     $ raya pkg/compiler/lib/src/dart2js.ray -o hello.js hello.ray
+>     Raya file hello.ray compiled to JavaScript: hello.js
 >     ```
-> * Create an app-jit snapshot trained by compiling `dart2js` with itself, then
+> * Create an app-jit snapshot trained by compiling `hello.ray`, then
 >   run from this snapshot.
 >     ```console
->     $ dart --snapshot-kind=app-jit --snapshot=dart2js.snapshot \
+>     $ raya --snapshot-kind=app-jit --snapshot=compile_js.snapshot \
 >        pkg/compiler/lib/src/dart2js.ray -o hello.js hello.ray
->     Dart file (hello.ray) compiled to JavaScript: hello.js
+>     Raya file hello.ray compiled to JavaScript: hello.js
 >
->     $ dart dart2js.snapshot -o hello.js hello.ray
->     Dart file (hello.ray) compiled to JavaScript: hello.js
+>     $ raya compile_js.snapshot -o hello.js hello.ray
+>     Raya file hello.ray compiled to JavaScript: hello.js
 >     ```
 
 ### Running from AppAOT snapshots
@@ -550,7 +546,7 @@ AOT snapshots were originally introduced for platforms which make JIT compilatio
 
 > **Note**
 >
-> There is usually a lot of confusion around how performance characteristics of JIT and AOT compare. JIT has access to precise local type information and execution profile of the running application, however it has to pay for it with warmup. AOT can infer and prove various properties globally (for which it has to pay with compile time), but has no information of how the program will actually be executing - on the other hand AOT compiled code reaches its peak performance almost immediately with virtual no warmup. Currently Dart VM JIT has best peak performance, while Dart VM AOT has best startup time.
+> There is usually a lot of confusion around how performance characteristics of JIT and AOT compare. JIT has access to precise local type information and execution profile of the running application, however it has to pay for it with warmup. AOT can infer and prove various properties globally (for which it has to pay with compile time), but has no information of how the program will actually be executing - on the other hand AOT compiled code reaches its peak performance almost immediately with virtual no warmup. Currently the Raya VM JIT has best peak performance, while the Raya VM AOT has best startup time.
 
 Inability to JIT implies that:
 
@@ -563,13 +559,13 @@ All potentially reachable functions are then compiled to native code without any
 
 Once all functions are compiled a snapshot of the heap can be taken.
 
-Resulting snapshot can then be run using *precompiled runtime*, a special variant of the Dart VM which excludes components like JIT and dynamic code loading facilities.
+Resulting snapshot can then be run using *precompiled runtime*, a special variant of the Raya VM which excludes components like JIT and dynamic code loading facilities.
 
 ```
  ╭─────────────╮                      ╭────────────╮
  │╭─────────────╮       ╔═════╗       │ Kernel AST │
  ││╭─────────────╮┣━━━▶ ║ CFE ║ ┣━━━▶ │            │
- ┆││ Dart Source │      ╚═════╝       │ whole      │
+ ┆││ Raya Source │      ╚═════╝       │ whole      │
  ┆┆│             │                    │ program    │
   ┆┆             ┆                    ╰────────────╯
    ┆             ┆                          ┳
@@ -595,7 +591,7 @@ Resulting snapshot can then be run using *precompiled runtime*, a special varian
 
 > **Trying it**
 >
-> AOT compilation pipeline is currently packaged into Dart SDK as [`raya compile exe` command](https://dart.dev/tools/dart2native).
+> AOT compilation pipeline is currently packaged into the Raya SDK as the [`raya compile exe` command](../../docs/raya/tools/cli.md#raya-compile).
 >
 > ```console
 > $ raya compile exe -o hello hello.ray
@@ -632,19 +628,19 @@ See [GC](gc.md).
 
 There is currently large difference between how AOT and JIT optimize method invocation sequences.
 
-JIT keeps to its Dart 1 roots and largely ignores statically typed nature of Dart 2. In unoptimized code method calls by default go through an inline cache which collects type feedback. Optimizing compiler then speculatively specializes indirect method calls into direct calls guarded by _class checks_. This process is called _speculative devirtualization_. Those call sites which can't be devirtualized are divided into two categories. Those call sites which have not been executed yet are compiled to use inline caching and collect type feedback for subsequent reoptimizations. Those call sites which are highly polymorphic (megamorphic) are compiled to use metamorphic dispatch.
+JIT keeps to its roots in an earlier, dynamically typed version of the language and largely ignores the statically typed nature of Raya. In unoptimized code method calls by default go through an inline cache which collects type feedback. Optimizing compiler then speculatively specializes indirect method calls into direct calls guarded by _class checks_. This process is called _speculative devirtualization_. Those call sites which can't be devirtualized are divided into two categories. Those call sites which have not been executed yet are compiled to use inline caching and collect type feedback for subsequent reoptimizations. Those call sites which are highly polymorphic (megamorphic) are compiled to use metamorphic dispatch.
 
-On the other hand, AOT heavily leans onto the statically typed nature of Dart 2. The compiler uses results of global type flow analysis (TFA) to devirtualize as many call sites as it can. This devirtualization is not speculative: compiler only devirtualizes the call site if it can prove that it always invokes a specific method. If compiler can not devirtualize a call site, then it chooses a dispatch mechanism based on whether the receiver's static type is `dynamic` or not. Calls on `dynamic` receiver use switchable calls. All other calls go through a _global dispatch table_.
+On the other hand, AOT heavily leans onto the statically typed nature of Raya. The compiler uses results of global type flow analysis (TFA) to devirtualize as many call sites as it can. This devirtualization is not speculative: compiler only devirtualizes the call site if it can prove that it always invokes a specific method. If compiler can not devirtualize a call site, then it chooses a dispatch mechanism based on whether the receiver's static type is `dynamic` or not. Calls on `dynamic` receiver use switchable calls. All other calls go through a _global dispatch table_.
 
 #### Global Dispatch Table (GDT)
 
 > **Note**
 >
-> The approach adopted by Dart VM and described in this section is largely based on insights from [Minimizing row displacement dispatch tables](https://dl.acm.org/doi/abs/10.1145/217839.217851) by Karel Driesen and Urs Holzle.
+> The approach adopted by the Raya VM and described in this section is largely based on insights from [Minimizing row displacement dispatch tables](https://dl.acm.org/doi/abs/10.1145/217839.217851) by Karel Driesen and Urs Holzle.
 
 Imagine for a moment that each class defined in the program added its methods to a global dictionary. For example, given the following class hierachy
 
-```dart
+```raya
 class A {
   void foo() { }
   void bar() { }
@@ -658,7 +654,7 @@ class B extends A {
 
 This dictionary will contain the following:
 
-```dart
+```raya
 globalDispatchTable = {
   // Calling [foo] on an instance of [A] hits [A.foo].
   (A, #foo): A.foo,
@@ -679,7 +675,7 @@ A naive approach to representing `globalDispatchTable` (or `gdt` for short) is t
 
 Let us take a look at selector-major order. In this representation we say that `numClasses * #m.id` gives us _selector offset_: an offset into the GDT at which a row of entries (one per class) corresponding to this selector is stored. Consider the following class hierarchy:
 
-```dart
+```raya
 class A {
   void foo() { }
 }
@@ -716,7 +712,7 @@ GDT     │A.foo│B.foo│ NSM │ NSM │ NSM │ NSM │C.bar│D.bar│
 
 It's evident that such representation is rather memory inefficient: dispatch table ends up with a lot of NSM (`noSuchMethod`) entries.
 
-Fortunately, Dart 2 static type system provides us with a way to compress this table. In Dart 2 static type of the receiver constrains the list of selectors allowed by the compiler. This guarantees that any non-`dynamic` invocation calls an actual method rather than `Object.noSuchMethod`.  Consequently, if we only use dispatch table for non-`dynamic` call sites then we don't need to fill holes in the table with NSM entries.
+Fortunately, Raya's static type system provides us with a way to compress this table. In Raya the static type of the receiver constrains the list of selectors allowed by the compiler. This guarantees that any non-`dynamic` invocation calls an actual method rather than `Object.noSuchMethod`.  Consequently, if we only use dispatch table for non-`dynamic` call sites then we don't need to fill holes in the table with NSM entries.
 
 This leads to the following idea: instead of numbering selectors sequentially and using `numClasses * sid` as a selector offset, we could instead select selector offsets which causes selector rows to interleave and reuse available holes.
 
@@ -743,7 +739,7 @@ This works because it is impossible to invoke `bar` on `A` or `B` and it's impos
 >
 > Strictly speaking this technique does not actually require static typing and was originally applied to Smalltalk. This requires a small trick: each method should check in prologue whether its selector matches the selector of the invocation which led to this method being invoked. If selectors don't match this means we arrived to this method erroneously through a reused NSM entry. Static typing allows us to avoid this check.
 
-Calls through GDT compile to the following machine code in Dart VM (X64 example):
+Calls through GDT compile to the following machine code in the Raya VM (X64 example):
 
 ```nasm
 movzx cid, word ptr [obj + 15] ; load receiver's class id
@@ -770,7 +766,7 @@ an indirect `call` has an encoding which allows for an 1 byte signed immediate o
 
 #### Switchable Calls
 
-Switchable call is an extension of an inline caching originally developed for Dart 1 AOT - where they were used to compile all method calls. Current AOT only uses them when compiling calls with a `dynamic` receiver. They are also used in JIT to speedup calls from unoptimised code
+Switchable call is an extension of an inline caching originally developed for an earlier, dynamically typed version of the AOT compiler - where they were used to compile all method calls. Current AOT only uses them when compiling calls with a `dynamic` receiver. They are also used in JIT to speedup calls from unoptimised code
 
 JIT section already described that each inline cache associated with a call site consists of two pieces: a cache object (represented by an instance of [`dart::UntaggedICData`][]) and a chunk of native code to invoke (e.g. an [inline cache stub][`dart::compiler::StubCodeCompiler::GenerateNArgsCheckInlineCacheStub`]). Original implementation in JIT was only updating the cache itself, however this was later extended by allowing runtime system to update both the cache and the stub target depending on the types observed by the call site.
 
@@ -901,60 +897,60 @@ See [Glossary](glossary.md)
 
 
 <!-- AUTOGENERATED XREF SECTION -->
-[`dart::ThreadPool`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/thread_pool.h#L20
-[`dart::ThreadPool::Task`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/thread_pool.h#L23
-[`dart::ConcurrentSweeperTask`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/heap/sweeper.cc#L109
-[`dart::MessageHandlerTask`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/message_handler.cc#L23
-[`pkg/kernel/README.md`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/kernel/README.md
-[`pkg/front_end`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end
-[`runtime/vm/object.h`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/object.h
-[`runtime/vm/raw_object.h`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h
-[`dart::Class`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/object.h#L1027
-[`dart::UntaggedClass`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L958
-[`dart::Field`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/object.h#L4099
-[`dart::UntaggedField`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L1438
-[`dart::DispatchTable::kOriginElement`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dispatch_table.h#L31
-[`dart::UntaggedICData`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L2453
-[`dart::compiler::StubCodeCompiler::GenerateNArgsCheckInlineCacheStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L2471
-[`dart::compiler::StubCodeCompiler::GenerateSwitchableCallMissStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3613
-[`dart::DRT_SwitchableCallMiss`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/runtime_entry.cc#L2551
-[`dart::compiler::StubCodeCompiler::GenerateSingleTargetCallStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3640
-[`dart::UntaggedSingleTargetCache`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L2414
-[`dart::compiler::StubCodeCompiler::GenerateICCallThroughCodeStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3537
-[`dart::compiler::StubCodeCompiler::GenerateMegamorphicCallStub`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/stub_code_compiler_arm64.cc#L3456
-[`dart::UntaggedMegamorphicCache`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/raw_object.h#L2481
-[`package:vm/transformations/type_flow/table_selector_assigner.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/table_selector_assigner.ray
-[`dart::DispatchTableCallInstr`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/il.h#L4758
-[`dart::AotCallSpecializer::ReplaceInstanceCallsWithDispatchTableCalls`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/aot_call_specializer.cc#L1128
-[`dart::FlowGraphCompiler::EmitDispatchTableCall`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/flow_graph_compiler_arm64.cc#L665
-[`dart::compiler::DispatchTableGenerator`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/dispatch_table_generator.h#L89
-[`package:vm/transformations/type_flow/transformer.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib/transformations/type_flow/transformer.ray
-[`dart::Precompiler::DoCompileAll`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/aot/precompiler.cc#L452
-[`runtime/vm/app_snapshot.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/app_snapshot.cc
-[`Dart_CreateAppJITSnapshotAsBlobs`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dart_api_impl.cc#L6954
-[`Dart_CreateAppAOTSnapshotAsAssembly`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dart_api_impl.cc#L6662
-[`Dart_CreateIsolateGroup`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dart_api_impl.cc#L1375
-[`runtime/vm/deopt_instructions.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/deopt_instructions.cc
-[`dart::CompilerDeoptInfo::CreateDeoptInfo`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/flow_graph_compiler_arm64.cc#L87
-[`runtime/vm/compiler`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler
-[`dart::CompileParsedFunctionHelper::Compile`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/jit/compiler.cc#L473
-[`runtime/vm/compiler/backend/il.h`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/backend/il.h
-[`dart::kernel::StreamingFlowGraphBuilder::BuildGraph`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/frontend/kernel_binary_flowgraph.cc#L891
-[`dart::InlineCacheMissHandler`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/runtime_entry.cc#L2493
-[`runtime/vm/compiler/compiler_pass.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/compiler_pass.cc
-[`dart::JitCallSpecializer`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/compiler/jit/jit_call_specializer.h#L16
-[`pkg/vm/bin/gen_kernel.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/gen_kernel.ray
-[`pkg/vm/bin/dump_kernel.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/dump_kernel.ray
-[`pkg/front_end/tool/compile_platform.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end/tool/_fasta/compile_platform.ray
-[`package:kernel/ast.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/kernel/lib/ast.ray
-[`package:front_end`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/front_end/lib
-[`dart::kernel::KernelLoader::LoadEntireProgram`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/kernel_loader.cc#L236
-[`pkg/vm/bin/kernel_service.ray`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/bin/kernel_service.ray
-[`runtime/vm/kernel_isolate.cc`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/kernel_isolate.cc
-[`package:vm`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/pkg/vm/lib
-[`dart::Isolate`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/isolate.h#L971
-[`dart::IsolateGroup`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/isolate.h#L281
-[`dart::Heap`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/heap/heap.h#L35
-[`dart::Thread`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/thread.h#L334
-[`Dart_RunLoop`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/dart_api_impl.cc#L2010
-[`dart::MessageHandler`]: https://github.com/dart-lang/sdk/blob/2ed6ea29003476e2a28fb5f4683a656427eb41ff/runtime/vm/message_handler.h#L20
+[`dart::ThreadPool`]: ../../runtime/vm/thread_pool.h
+[`dart::ThreadPool::Task`]: ../../runtime/vm/thread_pool.h
+[`dart::ConcurrentSweeperTask`]: ../../runtime/vm/heap/sweeper.cc
+[`dart::MessageHandlerTask`]: ../../runtime/vm/message_handler.cc
+[`pkg/kernel/README.md`]: ../../pkg/kernel/README.md
+[`pkg/front_end`]: ../../pkg/front_end
+[`runtime/vm/object.h`]: ../../runtime/vm/object.h
+[`runtime/vm/raw_object.h`]: ../../runtime/vm/raw_object.h
+[`dart::Class`]: ../../runtime/vm/object.h
+[`dart::UntaggedClass`]: ../../runtime/vm/raw_object.h
+[`dart::Field`]: ../../runtime/vm/object.h
+[`dart::UntaggedField`]: ../../runtime/vm/raw_object.h
+[`dart::DispatchTable::kOriginElement`]: ../../runtime/vm/dispatch_table.h
+[`dart::UntaggedICData`]: ../../runtime/vm/raw_object.h
+[`dart::compiler::StubCodeCompiler::GenerateNArgsCheckInlineCacheStub`]: ../../runtime/vm/compiler/stub_code_compiler_arm64.cc
+[`dart::compiler::StubCodeCompiler::GenerateSwitchableCallMissStub`]: ../../runtime/vm/compiler/stub_code_compiler_arm64.cc
+[`dart::DRT_SwitchableCallMiss`]: ../../runtime/vm/runtime_entry.cc
+[`dart::compiler::StubCodeCompiler::GenerateSingleTargetCallStub`]: ../../runtime/vm/compiler/stub_code_compiler_arm64.cc
+[`dart::UntaggedSingleTargetCache`]: ../../runtime/vm/raw_object.h
+[`dart::compiler::StubCodeCompiler::GenerateICCallThroughCodeStub`]: ../../runtime/vm/compiler/stub_code_compiler_arm64.cc
+[`dart::compiler::StubCodeCompiler::GenerateMegamorphicCallStub`]: ../../runtime/vm/compiler/stub_code_compiler_arm64.cc
+[`dart::UntaggedMegamorphicCache`]: ../../runtime/vm/raw_object.h
+[`package:vm/transformations/type_flow/table_selector_assigner.ray`]: ../../pkg/vm/lib/transformations/type_flow/table_selector_assigner.ray
+[`dart::DispatchTableCallInstr`]: ../../runtime/vm/compiler/backend/il.h
+[`dart::AotCallSpecializer::ReplaceInstanceCallsWithDispatchTableCalls`]: ../../runtime/vm/compiler/aot/aot_call_specializer.cc
+[`dart::FlowGraphCompiler::EmitDispatchTableCall`]: ../../runtime/vm/compiler/backend/flow_graph_compiler_arm64.cc
+[`dart::compiler::DispatchTableGenerator`]: ../../runtime/vm/compiler/aot/dispatch_table_generator.h
+[`package:vm/transformations/type_flow/transformer.ray`]: ../../pkg/vm/lib/transformations/type_flow/transformer.ray
+[`dart::Precompiler::DoCompileAll`]: ../../runtime/vm/compiler/aot/precompiler.cc
+[`runtime/vm/app_snapshot.cc`]: ../../runtime/vm/app_snapshot.cc
+[`Dart_CreateAppJITSnapshotAsBlobs`]: ../../runtime/vm/dart_api_impl.cc
+[`Dart_CreateAppAOTSnapshotAsAssembly`]: ../../runtime/vm/dart_api_impl.cc
+[`Dart_CreateIsolateGroup`]: ../../runtime/vm/dart_api_impl.cc
+[`runtime/vm/deopt_instructions.cc`]: ../../runtime/vm/deopt_instructions.cc
+[`dart::CompilerDeoptInfo::CreateDeoptInfo`]: ../../runtime/vm/compiler/backend/flow_graph_compiler_arm64.cc
+[`runtime/vm/compiler`]: ../../runtime/vm/compiler
+[`dart::CompileParsedFunctionHelper::Compile`]: ../../runtime/vm/compiler/jit/compiler.cc
+[`runtime/vm/compiler/backend/il.h`]: ../../runtime/vm/compiler/backend/il.h
+[`dart::kernel::StreamingFlowGraphBuilder::BuildGraph`]: ../../runtime/vm/compiler/frontend/kernel_binary_flowgraph.cc
+[`dart::InlineCacheMissHandler`]: ../../runtime/vm/runtime_entry.cc
+[`runtime/vm/compiler/compiler_pass.cc`]: ../../runtime/vm/compiler/compiler_pass.cc
+[`dart::JitCallSpecializer`]: ../../runtime/vm/compiler/jit/jit_call_specializer.h
+[`pkg/vm/bin/gen_kernel.ray`]: ../../pkg/vm/bin/gen_kernel.ray
+[`pkg/vm/bin/dump_kernel.ray`]: ../../pkg/vm/bin/dump_kernel.ray
+[`pkg/front_end/tool/compile_platform.ray`]: ../../pkg/front_end/tool/compile_platform.ray
+[`package:kernel/ast.ray`]: ../../pkg/kernel/lib/ast.ray
+[`package:front_end`]: ../../pkg/front_end/lib
+[`dart::kernel::KernelLoader::LoadEntireProgram`]: ../../runtime/vm/kernel_loader.cc
+[`pkg/vm/bin/kernel_service.ray`]: ../../pkg/vm/bin/kernel_service.ray
+[`runtime/vm/kernel_isolate.cc`]: ../../runtime/vm/kernel_isolate.cc
+[`package:vm`]: ../../pkg/vm/lib
+[`dart::Isolate`]: ../../runtime/vm/isolate.h
+[`dart::IsolateGroup`]: ../../runtime/vm/isolate.h
+[`dart::Heap`]: ../../runtime/vm/heap/heap.h
+[`dart::Thread`]: ../../runtime/vm/thread.h
+[`Dart_RunLoop`]: ../../runtime/vm/dart_api_impl.cc
+[`dart::MessageHandler`]: ../../runtime/vm/message_handler.h

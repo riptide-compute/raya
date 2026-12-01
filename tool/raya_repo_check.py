@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Fast repository checks that need no SDK build. Run it before every push and pull request.
 
-  1. Relative links and images in the public docs point at files that exist.
+  1. Relative links and images in the public docs (and the package and VM docs) point at files that exist.
   2. AI-assistant files (.claude/, .agents/, AGENTS.md, CLAUDE.md, .cursor/ ...) are not committed.
   3. The public front page (root docs, .github/, README.sdk) names Raya, not the upstream project.
 
 Usage: python3 tool/raya_repo_check.py   (exit code 0 = clean)
 """
+import glob
 import os
 import re
 import subprocess
@@ -18,9 +19,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LINK_CHECKED = [
     "README.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md",
     "RAYA_PATCHES.md", "licenses/README.md", "docs/README.md", "docs/benchmarks.md",
-    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/PULL_REQUEST_TEMPLATE.md", "build/README.dart.md", "tools/bots/README.md",
+    "sdk/lib/html/doc/WORKAROUNDS.md", "sdk/lib/html/doc/NATIVE_NULL_ASSERTIONS.md",
 ]
-LINK_CHECKED_DIRS = ["docs/raya"]
+LINK_CHECKED_DIRS = ["docs/raya", "runtime/docs"]
+LINK_CHECKED_GLOBS = ["pkg/*/README.md"]
 
 # Files on the public front page that must not name the upstream project.
 BRANDED = [
@@ -62,7 +65,10 @@ def strip_code(text):
 
 
 def check_links(errors):
-    for page in expand(LINK_CHECKED, LINK_CHECKED_DIRS, (".md",)):
+    pages = expand(LINK_CHECKED, LINK_CHECKED_DIRS, (".md",))
+    for g in LINK_CHECKED_GLOBS:
+        pages += sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, g)))
+    for page in pages:
         with open(os.path.join(ROOT, page), encoding="utf-8") as f:
             text = strip_code(f.read())
         for m in LINK.finditer(text):

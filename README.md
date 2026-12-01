@@ -70,7 +70,7 @@ Raya 0.4.0 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Wi
 | **Homebrew (macOS, Linux)** | `brew install riptide-compute/tap/raya` |
 | **APT (Ubuntu, Debian)** | `sudo apt install raya` from Riptide's signed APT repository: setup on [riptidecompute.com/install](https://riptidecompute.com/install) |
 | **Scoop (Windows)** | `scoop bucket add riptide https://github.com/riptide-compute/scoop-bucket` then `scoop install riptide/raya` |
-| **mise** | `mise use -g github:riptide-compute/raya` |
+| **mise** | `mise use -g github:riptide-compute/raya@0.4.0` |
 | **Download** | from [Releases](https://github.com/riptide-compute/raya/releases): `raya-0.4.0-<os>-<arch>.zip` for `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64` and `windows-x64` (each zip holds one `raya-sdk/` folder), the macOS disk images `Raya-0.4.0-macos-arm64.dmg` / `Raya-0.4.0-macos-x64.dmg`, and the Windows installer `RayaSetup-0.4.0.exe`; checksums in `SHA256SUMS` |
 | **From source** | see [Build from source](#build-from-source) |
 

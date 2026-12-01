@@ -1,17 +1,18 @@
-# Front end for Dart
+# Front end for Raya
 
 This package provides a low-level API for use by compiler back ends that wish to
-implement the Dart language.  It is intended for eventual use by dev_compiler,
-dart2js, and the Dart VM.  In addition, it will share implementation details
-with the analyzer package--this will be accomplished by having the analyzer
-package import (and re-export) parts of this package's private implementation.
+implement the Raya language. It is used by DDC (the development JavaScript
+compiler), the Raya to JS compiler and the Raya VM. In addition, it shares
+implementation details with the analyzer package; this is done by having the
+analyzer package import (and re-export) parts of this package's private
+implementation.
 
-End-users should use the [`raya analyze`](https://dart.dev/tools/dart-tool)
-command-line tool to analyze their Dart code.
+End users should use the `raya analyze` command-line tool (see
+[the CLI reference](../../docs/raya/tools/cli.md#raya-analyze)) to analyze their
+Raya code.
 
-Integrators that want to write tools that analyze Dart code should use the
-[analyzer](https://pub.dev/packages/analyzer) package.
+Integrators that want to write tools that analyze Raya code should use the
+[analyzer](../analyzer/README.md) package.
 
-_Note:_ A previous version of this package was published on pub.dev. It has now
-been marked DISCONTINUED as it is not intended for direct consumption, as per
-the notes above.
+_Note:_ This package is not published and is not intended for direct
+consumption.

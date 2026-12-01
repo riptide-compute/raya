@@ -10,19 +10,19 @@ debugging uses via the VM service.
 
 ## Background
 
-Dart VM precompiler (AOT compiler) performs whole-program optimizations such as
+The Raya VM precompiler (AOT compiler) performs whole-program optimizations such as
 tree shaking and type flow analysis (TFA) in order to decrease size of the
 resulting compiled apps and improve their performance. Such optimizations
-assume that compiler can see the whole Dart program, and is able to discover
-and analyse all Dart functions and members which can be potentially executed at
-run time. While the Dart code is fully available for precompiler, native code
+assume that compiler can see the whole Raya program, and is able to discover
+and analyse all Raya functions and members which can be potentially executed at
+run time. While the Raya code is fully available for precompiler, native code
 of the embedder and native methods are out of reach of the compiler. Such
-native code can call back to Dart via native Dart API.
+native code can call back to Raya via the native embedding API (`Dart_*` functions).
 
 In order to guide precompiler, programmer **must** explicitly list entry points
-(roots) - Dart classes and members which are accessed from native code. Note
+(roots) - Raya classes and members which are accessed from native code. Note
 that listing entry points is not optional: as long as program defines native
-methods which call into Dart, the entry points are required for the correctness
+methods which call into Raya, the entry points are required for the correctness
 of compilation.
 
 In addition, when obfuscation is enabled, the precompiler needs to know which
@@ -36,7 +36,7 @@ The allowed uses of the annotation are as follows.
 
 Any one of the following forms may be attached to a class:
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", true/false)
 @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
@@ -54,7 +54,7 @@ allocation stubs.
 
 Any one of the following forms may be attached to getters:
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", true/false)
 @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
@@ -77,7 +77,7 @@ Getters cannot be closurized.
 
 Any one of the following forms may be attached to setters:
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", true/false)
 @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
@@ -96,7 +96,7 @@ Setters cannot be closurized.
 
 Any one of the following forms may be attached to constructors:
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", true/false)
 @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
@@ -119,7 +119,7 @@ Constructors cannot be closurized.
 
 Any one of the following forms may be attached to other types of procedures:
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", true/false)
 @pragma("vm:entry-point", !const bool.fromEnvironment("raya.vm.product"))
@@ -142,7 +142,7 @@ for both closurization and invocation.
 Any one of the following forms may be attached to a non-static field. The first
 three forms may be attached to static fields.
 
-```dart
+```raya
 @pragma("vm:entry-point")
 @pragma("vm:entry-point", null)
 @pragma("vm:entry-point", true/false)

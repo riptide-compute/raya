@@ -1,15 +1,15 @@
 # Observatory Developer Tooling
 
-_**WARNING: This tooling is deprecated and maintained on a best-effort basis by members of the Dart VM team.**_
+_**WARNING: This tooling is deprecated and maintained on a best-effort basis.**_
 
 ## Activating Observatory
 
 To easily serve Observatory without having to manually run `webdev serve` in this project, Observatory can be activated as a
-global `pub` package and run via the `observatory` tool.
+global package and run via the `observatory` tool.
 
-To do this, run `dart bin/activate.ray`, which will create the `observatory` script at `$PUB_CACHE/bin`.
+To do this, run `raya bin/activate.ray`, which will create the `observatory` script at `$PUB_CACHE/bin`.
 
-**Note:** If any changes are made to `bin/observatory.ray`, `dart bin/activate.ray` must be re-run to pick up the changes.
+**Note:** If any changes are made to `bin/observatory.ray`, `raya bin/activate.ray` must be re-run to pick up the changes.
 
 ## Serving Observatory
 
@@ -18,19 +18,10 @@ flag.
 
 ## Developing Observatory
 
-When making changes to Observatory, run `observatory --debug` to run Observatory with DDC. This will allow for a more typical
-web development workflow as changes to the Observatory sources will be picked up automatically on a page refresh.
+When making changes to Observatory, run `observatory --debug` to run Observatory with DDC, the development JavaScript
+compiler. This allows a more typical web development workflow, as changes to the Observatory sources are picked up
+automatically on a page refresh.
 
-## Code Reviews
+## Contributing
 
-The development workflow of Dart (and Observatory) is based on code reviews.
-
-Follow the code review [instructions][code_review] to be able to successfully
-submit your code.
-
-The main reviewers for Observatory related CLs are:
-
-- aam
-- rmacnak
-
-[code_review]: https://github.com/dart-lang/sdk/blob/main/docs/Code-review-workflow-with-GitHub-and-Gerrit.md "Code Review"
+Changes go through GitHub pull requests on riptide-compute/raya; see [CONTRIBUTING.md](../../CONTRIBUTING.md).

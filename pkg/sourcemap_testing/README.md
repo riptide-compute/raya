@@ -4,7 +4,8 @@ Currently this package consists of two "frameworks":
 1) stacktrace_helper.ray
 2) stepping_helper.ray
 
-It is intended to be a shared resource between DDC and dart2js.
+It is intended to be a shared resource between DDC, the development JavaScript compiler, and the
+Raya to JS compiler (`raya compile js`).
 
 ## Stacktraces ("stacktrace_helper.ray")
 
@@ -15,11 +16,11 @@ TODO
 This is supposed to work in a few steps:
 1) Create the JS
 2) Run the JS with D8, setting instructed breakpoints etc.
-3) Translating JS positions to Dart positions
+3) Translating JS positions to Raya positions
 4) Validating the stepped positions.
 
 In the above, the helper assumes
-1) The dart file is called "test.ray" and is placed in the output directory before compiling to
+1) The Raya file is called "test.ray" and is placed in the output directory before compiling to
 "js.js" in the output dir.
 
 And then performs via
@@ -63,7 +64,7 @@ should generally be enough. Because of the current behavior of d8 though, for in
 baz(foo(), bar())
 ```
 will stop at `baz`, go into `foo`, stop at `bar`, go into `bar` and stop at `baz`.
-From a Dart perspective we would instead expect it to stop at `foo`, go into `foo`, stop at `bar`,
+From a Raya perspective we would instead expect it to stop at `foo`, go into `foo`, stop at `bar`,
 go into `bar` and stop a `baz`.
 Having **bc:{i}** allows us to force this behavior as d8 can actually stop at `foo` too.
 
@@ -114,10 +115,10 @@ places where the debugger stopped.
 Some of the logic comes from https://github.com/ChromeDevTools/devtools-frontend/, for instance see
 https://github.com/ChromeDevTools/devtools-frontend/blob/fa18d70a995f06cb73365b2e5b8ae974cf60bd3a/front_end/sources/JavaScriptSourceFrame.js#L1520-L1523
 for how a line breakpoint is resolved:
-Basically the line asked to break on in user code (e.g. in dart code) is asked for first and last
+Basically the line asked to break on in user code (e.g. in Raya code) is asked for first and last
 javascript positions; these are then used to get possible breakpoints in that part. If there are
 none it tries the next line (etc for a number of lines). Once it finds something (in javascript
-positions) it converts that to user code position (e.g. in dart code), normalizes it by converting
+positions) it converts that to user code position (e.g. in Raya code), normalizes it by converting
 to javascript position and back to user code position again, then converts to javascript position
 and sets the breakpoint.
 This is to some extend mimicked here when setting a line break (though not a "column break").

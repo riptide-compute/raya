@@ -1,36 +1,28 @@
-[![pub package](https://img.shields.io/pub/v/js.svg)](https://pub.dev/packages/js)
-[![package publisher](https://img.shields.io/pub/publisher/js.svg)](https://pub.dev/packages/js/publisher)
-
 > [!CAUTION]
-> This package is discontinued. Prefer using
-> [`raya:js_interop`](https://api.dart.dev/dart-js_interop/dart-js_interop-library.html)
-> for JS interop. See the
-> [JS interop documentation](https://dart.dev/interop/js-interop) for more
-> details.
+> This package is discontinued. Prefer using `raya:js_interop` (in
+> [`sdk/lib/js_interop`](../../sdk/lib/js_interop)) for JS interop.
 
-Use this package when you want to call JavaScript APIs from Dart code, or vice
+Use this package when you want to call JavaScript APIs from Raya code, or vice
 versa.
 
 This package's main library, `js`, provides annotations and functions that let
-you specify how your Dart code interoperates with JavaScript code. The
-Dart-to-JavaScript compilers — dartdevc and dart2js — recognize these
-annotations, using them to connect your Dart code with JavaScript.
+you specify how your Raya code interoperates with JavaScript code. The
+Raya-to-JavaScript compilers — DDC, the development JavaScript compiler, and
+Raya to JS (`raya compile js`) — recognize these annotations, using them to
+connect your Raya code with JavaScript.
 
 A second library in this package, `js_util`, provides low-level utilities that
 you can use when it isn't possible to wrap JavaScript with a static, annotated
 API.
 
-[JS interop documentation]: https://dart.dev/interop/js-interop
-
 ## Static Interop
 
-**Important:** Static interop is now supported with extension types in Dart 3.3.
+**Important:** Static interop is now supported with extension types.
 Prefer using `raya:js_interop` with extension types instead of `@staticInterop`.
-See the [JS interop documentation] for more details.
 
 In the past, `package:js` has allowed users to use JavaScript interoperability
 in more dynamic, class-based ways. While we will continue to allow users to use
-that functionality in the foreseeable future, Dart is transitioning to a more
+that functionality in the foreseeable future, Raya is transitioning to a more
 static, inline class-based interop. What this largely means is that we're moving
 away from dynamic invocations and instead requiring static typing to use
 interop. We're calling this model "static interop".
@@ -47,7 +39,7 @@ To test these classes, see the sections below on `@JSExport` and
 `js_util.createStaticInteropMock`.
 
 As this is an ongoing effort, we are also working on interop with inline
-classes. [Inline classes][] will be a new language feature that enables
+classes. Inline classes will be a new language feature that enables
 zero-cost wrapping. In the future, users should opt-in to the semantics of
 static interop using inline classes instead of `@staticInterop`. It will be
 easier to use, more idiomatic, and better supported going forward.
@@ -56,15 +48,13 @@ For now, static interop remains experimental and in development. We may make
 breaking changes in the future. We'll update this text when the new interop
 model matures and is considered stable.
 
-[Inline classes]: https://github.com/dart-lang/language/issues/2727
-
 ## Usage
 
 The following examples show how to handle common interoperability tasks.
 
 ### Calling JavaScript functions
 
-```dart
+```raya
 @JS()
 library stringify;
 
@@ -77,26 +67,26 @@ external String stringify(Object obj);
 
 ### Using JavaScript namespaces and classes
 
-```dart
-@JS('google.maps')
+```raya
+@JS('acme.maps')
 library maps;
 
 import 'package:js/js.ray';
 
-// Invokes the JavaScript getter `google.maps.map`.
+// Invokes the JavaScript getter `acme.maps.map`.
 external Map get map;
 
-// The `Map` constructor invokes JavaScript `new google.maps.Map(location)`
+// The `Map` constructor invokes JavaScript `new acme.maps.Map(location)`
 @JS()
 class Map {
   external Map(Location location);
   external Location getLocation();
 }
 
-// The `Location` constructor invokes JavaScript `new google.maps.LatLng(...)`
+// The `Location` constructor invokes JavaScript `new acme.maps.LatLng(...)`
 //
 // We recommend against using custom JavaScript names whenever
-// possible. It is easier for users if the JavaScript names and Dart names
+// possible. It is easier for users if the JavaScript names and Raya names
 // are consistent.
 @JS('LatLng')
 class Location {
@@ -113,12 +103,12 @@ Many JavaScript APIs take an object literal as an argument. For example:
 printOptions({ responsive: true });
 ```
 
-If you want to use `printOptions` from Dart a `Map<String, dynamic>` would be
+If you want to use `printOptions` from Raya a `Map<String, dynamic>` would be
 "opaque" in JavaScript.
 
-Instead, create a Dart class with both the `@JS()` and `@anonymous` annotations.
+Instead, create a Raya class with both the `@JS()` and `@anonymous` annotations.
 
-```dart
+```raya
 @JS()
 library print_options;
 
@@ -141,15 +131,15 @@ class Options {
 }
 ```
 
-### Making a Dart function callable from JavaScript
+### Making a Raya function callable from JavaScript
 
-If you pass a Dart function to a JavaScript API as an argument, wrap the Dart
+If you pass a Raya function to a JavaScript API as an argument, wrap the Raya
 function using `allowInterop()` or `allowInteropCaptureThis()`.
 
-To make a Dart function callable from JavaScript _by name_, use a setter
+To make a Raya function callable from JavaScript _by name_, use a setter
 annotated with `@JS()`.
 
-```dart
+```raya
 @JS()
 library callable_function;
 
@@ -159,16 +149,16 @@ import 'package:js/js.ray';
 @JS('functionName')
 external set _functionName(void Function() f);
 
-/// Allows calling the assigned function from Dart as well.
+/// Allows calling the assigned function from Raya as well.
 @JS()
 external void functionName();
 
-void _someDartFunction() {
-  print('Hello from Dart!');
+void _someRayaFunction() {
+  print('Hello from Raya!');
 }
 
 void main() {
-  _functionName = allowInterop(_someDartFunction);
+  _functionName = allowInterop(_someRayaFunction);
   // JavaScript code may now call `functionName()` or `window.functionName()`.
 }
 ```
@@ -183,7 +173,7 @@ These classes are different in that they do not allow instance members within
 the class itself. All such members need to go into an extension (hence
 “static”). Let’s look at an example:
 
-```dart
+```raya
 @JS()
 library static_interop;
 
@@ -232,7 +222,7 @@ represent DOM objects as well as other JS objects, which you can’t with previo
 with the DOM e.g. `DivElement`. Now, you can create your own abstraction for
 these objects instead of using the ones we provide in `raya:html`:
 
-```dart
+```raya
 @JS()
 library static_interop;
 
@@ -276,21 +266,21 @@ interop will only target static dispatch.
 ### @JSExport and js_util.createDartExport
 
 One of the difficulties with JS interop is that most of it is exclusively
-focused on importing JS code to Dart, not the other way around. We have some
-functionality like `allowInterop`, which allows you to call Dart functions in
-JS, but this becomes cumbersome when you want to use a Dart object. You need to
+focused on importing JS code to Raya, not the other way around. We have some
+functionality like `allowInterop`, which allows you to call Raya functions in
+JS, but this becomes cumbersome when you want to use a Raya object. You need to
 essentially `allowInterop` all members manually.
 
 `createDartExport` instead lets you do this automatically. Let’s see how with an
 example:
 
-```dart
+```raya
 import 'raya:js_util';
 
 import 'package:expect/expect.ray';
 import 'package:js/js.ray';
 
-// The Dart class must have `@JSExport` on it or one of its instance members.
+// The Raya class must have `@JSExport` on it or one of its instance members.
 @JSExport()
 class Counter {
   int value = 0;
@@ -310,24 +300,24 @@ extension on JSCounter {
 }
 
 void main() {
-  var dartCounter = Counter();
-  var counter = createDartExport<Counter>(dartCounter) as JSCounter;
+  var rayaCounter = Counter();
+  var counter = createDartExport<Counter>(rayaCounter) as JSCounter;
   Expect.equals(0, counter.value);
   counter.increment();
   Expect.equals(1, counter.value);
-  Expect.equals(1, dartCounter.value); // Dart object gets modified
-  dartCounter.value = 0;
-  Expect.equals(0, counter.value); // Changes in Dart object affect the exported object
+  Expect.equals(1, rayaCounter.value); // Raya object gets modified
+  rayaCounter.value = 0;
+  Expect.equals(0, counter.value); // Changes in Raya object affect the exported object
 }
 ```
 
 There are a number of things happening here. At a high level, you pass
-`createDartExport` an instance of some Dart object that has `@JSExport` either
+`createDartExport` an instance of some Raya object that has `@JSExport` either
 on it or one of its instance members and the object’s static type if needed.
 Using the static type, we transform the `createDartExport` call into a JS object
-literal that is a mapping from each member’s Dart name (accounting for renames
+literal that is a mapping from each member’s Raya name (accounting for renames
 using the `@JSExport` annotation) to the member. The JS object essentially wraps
-and acts as a proxy to the exported Dart object.
+and acts as a proxy to the exported Raya object.
 
 Now, when we use it as a JS object (in this case, using `@staticInterop`), we
 can use the same names to access these members. We can also use the same syntax
@@ -356,9 +346,9 @@ Lastly, different members can’t have the same export name, unless they are a
 getter and setter pair. So, for example, if you have a field and a method and
 one of them is renamed to the other’s name, that’s a conflict:
 
-```dart
+```raya
 @JSExport()
-class DartClass {
+class RayaClass {
   int member = 0;
   @JSExport('member') // Two incompatible members have the same export name.
   void method() {}
@@ -371,11 +361,11 @@ This holds true with inheritance as well, unless the member is overridden.
 
 One of the neat things about the above example with `Counter` is we’ve
 essentially created a mock for `JSCounter`. In the past, to mock a plain `@JS`
-or `@anonymous` class, you could create a Dart class that `implements` that
-interop class, and due to Dart's virtual dispatch, this would call the Dart
+or `@anonymous` class, you could create a Raya class that `implements` that
+interop class, and due to Raya's virtual dispatch, this would call the Raya
 class' members instead. Now that we're using `external` extension members, this
 no longer works. We now have to mock at the _JS level_ instead. With
-`createDartExport`, you’re essentially using a Dart object to replace a JS
+`createDartExport`, you’re essentially using a Raya object to replace a JS
 object. This functionality is equivalent to mocking at the JS level, and you can
 also use it to mock the old non-`@staticInterop` `package:js` classes!
 
@@ -383,7 +373,7 @@ One useful feature of the old style of mocking using `implements` is it lets you
 know if you've implemented the needed members. We can't do that with
 `createDartExport`. For example:
 
-```dart
+```raya
 @JSExport()
 class Counter {
   // Where is `value` and `increment`?
@@ -400,7 +390,7 @@ determine whether mocking _conformance_ is satisfied. This type argument must be
 a `@staticInterop` class. With this, you’ll see an error saying that you haven’t
 implemented all the needed members. If the mock class implements all the needed
 members, the function does the same thing as `createDartExport`, and returns an
-object literal that wraps the Dart object.
+object literal that wraps the Raya object.
 
 You can also use `package:mockito` to do the mocking with this API, by providing
 a generated mocking object from `package:mockito` to `createStaticInteropMock`.
@@ -410,7 +400,7 @@ There are some corner cases here that are worth noting.
 It is possible, through the expressiveness of extension methods, to have name
 conflicts like this:
 
-```dart
+```raya
 @JS()
 @staticInterop
 class StaticInterop {}
@@ -424,7 +414,7 @@ extension B on StaticInterop {
 }
 ```
 
-This present an issue as a single Dart class cannot implement `member` as both a
+This present an issue as a single Raya class cannot implement `member` as both a
 field and a function. So, what to do? We require that you only implement _one_
 of these members. So, either a Function field or a function are satisfactory.
 
@@ -442,38 +432,37 @@ extending the `@staticInterop` type break your usage of
 `createStaticInteropMock`, you should try to only use this API in tests.
 `createStaticInteropMock` is meant to detect issues earlier at compile-time, but
 if it's too restrictive, you can still use `createDartExport` to workaround that
-(and please provide us feedback on why it's restrictive!).
+(and please report why it's restrictive!).
 
 ## Reporting issues
 
-Please file bugs and feature requests on the [SDK issue tracker][issues].
-
-[issues]: https://goo.gl/j3rzs0
+Please report bugs and feature requests as issues on the riptide-compute/raya
+GitHub repository; see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Known limitations and bugs
 
 <!-- [TODO: add intro. perhaps move this to another page?] -->
 
-### Differences between dart2js and dartdevc
+### Differences between Raya to JS and DDC
 
-Dart's production and development JavaScript compilers use different calling
+Raya's production (`raya compile js`) and development (DDC) JavaScript compilers use different calling
 conventions and type representation, and therefore have different challenges in
 JavaScript interop. There are currently some known differences in behavior and
 bugs in one or both compilers.
 
-#### Dartdevc and dart2js have different representation for Maps
+#### DDC and Raya to JS have different representation for Maps
 
 Passing a `Map<String, String>` as an argument to a JavaScript function will
 have different behavior depending on the compiler. Calling something like
 `JSON.stringify()` will give different results.
 
 **Workaround:** Only pass object literals instead of Maps as arguments. For json
-specifically use `jsonEncode` in Dart rather than a JS alternative.
+specifically use `jsonEncode` in Raya rather than a JS alternative.
 
-#### Missing validation for anonymous factory constructors in dartdevc
+#### Missing validation for anonymous factory constructors in DDC
 
-When using an `@anonymous` class to create JavaScript object literals dart2js
-will enforce that only named arguments are used, while dartdevc will allow
+When using an `@anonymous` class to create JavaScript object literals Raya to JS
+will enforce that only named arguments are used, while DDC will allow
 positional arguments but may generate incorrect code.
 
 **Workaround:** Try builds in both development and release mode to get the full
@@ -481,14 +470,14 @@ scope of static validation.
 
 ### Common problems
 
-Dart and JavaScript have different semantics and common patterns, which makes it
+Raya and JavaScript have different semantics and common patterns, which makes it
 easy to make some mistakes and difficult for the tools to provide safety. These
 common problems are also known as _sharp edges_.
 
 #### Lack of runtime type checking
 
 The return types of methods annotated with `@JS()` are not validated at runtime,
-so an incorrect type may "leak" into other Dart code and violate type system
+so an incorrect type may "leak" into other Raya code and violate type system
 guarantees. This is not true for `@staticInterop` classes unless the
 `@trustTypes` annotation is used.
 

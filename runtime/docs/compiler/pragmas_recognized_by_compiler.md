@@ -9,7 +9,7 @@ with the following pragmas.
 
 #### Requesting a function be inlined
 
-```dart
+```raya
 @pragma("vm:prefer-inline")
 ```
 
@@ -18,7 +18,7 @@ factors can prevent inlining and thus this pragma may not always be respected.
 
 #### Requesting a function never be inlined
 
-```dart
+```raya
 @pragma("vm:never-inline")
 ```
 
@@ -27,15 +27,15 @@ is always respected.
 
 ####
 
-```dart
+```raya
 @pragma("vm:always-consider-inlining")
 ```
 
-VM will keep trying to inline the function in new contexts, not giving up after encountered contexts where inlining wasn't effective. With this some compile time is traded for expectation that the function has signficant type specialization, resulting in highly efficient inlined results in contexts where arguments types are known to the compiler. Example of this is `_List.of` constructor in dart core library.
+VM will keep trying to inline the function in new contexts, not giving up after encountered contexts where inlining wasn't effective. With this some compile time is traded for expectation that the function has signficant type specialization, resulting in highly efficient inlined results in contexts where arguments types are known to the compiler. Example of this is `_List.of` constructor in the `raya:core` library.
 
 ### Declaring a static weak reference intrinsic method
 
-```dart
+```raya
 @pragma('weak-tearoff-reference')
 T Function()? weakRef<T>(T Function()? x) => x;
 ```
@@ -66,14 +66,12 @@ utilizes to gain knowledge about return types:
 This return type information is mainly used in the VM's type propagator.
 
 Since those annotations side-step the normal type system, they are unsafe and we
-therefore restrict those annotations to only have an affect inside dart:
+therefore restrict those annotations to only have an effect inside `raya:`
 libraries.
-
-See also https://github.com/dart-lang/sdk/issues/35244.
 
 ### Providing an exact result type
 
-```dart
+```raya
 @pragma("vm:exact-result-type", <type>)
 ```
 
@@ -82,7 +80,7 @@ or a field load.
 
 There are two limitations on this pragma:
 
-- The Dart object returned by the method at runtime must have **exactly** the
+- The Raya object returned by the method at runtime must have **exactly** the
   type specified in the annotation (not a subtype).
 
 - The exact return type declared in the pragma must be a subtype of the
@@ -99,13 +97,13 @@ It is also possible to specify the type arguments of the result type if they are
 the same as the type arguments passed to the method itself. This is primarily
 useful for factory constructors:
 
-```dart
+```raya
 @pragma("vm:exact-result-type", [<type>, "result-type-uses-passed-type-arguments"])
 ```
 
 #### Examples for exact result types
 
-```dart
+```raya
 class A {}
 class B extends A {}
 
@@ -136,7 +134,7 @@ class D<T> {
 
 ### Marking recognized methods
 
-```dart
+```raya
 @pragma("vm:recognized", <kind>)
 ```
 
@@ -151,7 +149,7 @@ by the VM. The correspondence is checked when running in debug mode.
 
 ### Declaring an external effect method
 
-```dart
+```raya
 @pragma('external-effect')
 external void effect(Object? o);
 ```
