@@ -7,7 +7,7 @@ A library to facilitate reporting crash reports.
 To use the crash reporting functionality, import `crash_reporting.ray`, and
 create a new `CrashReportSender` instance:
 
-```dart
+```raya
 import 'package:telemetry/crash_reporting.ray';
 
 void main() {

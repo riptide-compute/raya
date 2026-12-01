@@ -1,13 +1,12 @@
-Dart web platform libraries e.g. `raya:html` is partially hand-written and
-partially generated, with the code generation using the Chrome IDL as the source
-of truth for many browser interfaces. This introduces a dependency on the
+The Raya web platform libraries, e.g. `raya:html`, are partially hand-written
+and partially generated, with the code generation using the Chrome IDL as the
+source of truth for many browser interfaces. This introduces a dependency on the
 version of the IDL and doesn’t always match up with other browser interfaces.
 
-Currently, we do not intend on updating our scripts to use a newer version of
-the IDL, so APIs and classes in these libraries may be inaccurate.
+There are currently no plans to update the generator scripts to a newer version
+of the IDL, so APIs and classes in these libraries may be inaccurate.
 
-In order to work around this, we ask users to leverage JS interop. Longer term,
-we intend to revamp our web library offerings to be more robust and reliable.
+To work around this, use JS interop.
 
 The following are workarounds to common issues you might see with using the web
 platform libraries.
@@ -23,10 +22,10 @@ In order to work around this, you can use the annotation `@staticInterop` from
 `package:js`.
 
 Let’s look at an example. `FileReader` is a `raya:html` interface that is
-missing the API `readAsBinaryString` ([#42834][]). We can work around this by
+missing the API `readAsBinaryString`. We can work around this by
 doing something like the following:
 
-```dart
+```raya
 @JS()
 library workarounds;
 
@@ -58,11 +57,11 @@ void main() async {
 Alternatively, you can directly use the `js_util` library, using the methods
 `getProperty`, `setProperty`, `callMethod`, and `callConstructor`.
 
-```dart
+```raya
 import 'raya:html';
 import 'raya:js_util' as js_util;
 
-import 'package:expect/async_minitest.ray';
+import 'package:expect/legacy/async_minitest.ray';
 import 'package:expect/expect.ray';
 
 void main() async {
@@ -82,7 +81,7 @@ In the case where the API is missing a constructor, we can define a constructor
 within a `@staticInterop` class. Note that constructors, `external` or
 otherwise, are disallowed in extensions currently. For example:
 
-```dart
+```raya
 @JS()
 library workarounds;
 
@@ -110,7 +109,7 @@ void main() {
 
 or with `js_util`'s `callConstructor`:
 
-```dart
+```raya
 import 'raya:html';
 import 'raya:js_util' as js_util;
 
@@ -130,14 +129,14 @@ void main() {
 ### Private/unimplemented native types
 
 There are several native interfaces that are suppressed e.g.
-`USBDevice` ([#42200][]) due to historical reasons. These native interfaces are
+`USBDevice` due to historical reasons. These native interfaces are
 marked with `@Native`, are private, and have no attributes associated with them.
 Therefore, unlike other `@Native` objects, we can’t access any of the APIs or
 attributes associated with this interface. We can again either use the
 `@staticInterop` annotation or use the `js_util` library to circumvent this
 issue. For example, we can abstract a `_SubtleCrypto` object:
 
-```dart
+```raya
 @JS()
 library workarounds;
 
@@ -168,7 +167,7 @@ void main() async {
 
 or with `js_util`:
 
-```dart
+```raya
 @JS()
 library workarounds;
 
@@ -197,7 +196,7 @@ void main() async {
 Avoid casting these native objects to non-`@staticInterop` `package:js` types
 e.g.
 
-```dart
+```raya
 @JS()
 library workarounds;
 
@@ -229,14 +228,14 @@ type in the compiler. `@staticInterop` classes, however, don't have this issue.
 One alternative that seems viable is to use a static extension on the `@Native`
 type in `raya:html` directly, e.g.
 
-```dart
+```raya
 extension FileReaderExtension on FileReader {
   external void readAsBinaryString(Blob blob);
 }
 ```
 
 This may work fine, as long as `FileReader` does not add `readAsBinaryString`.
-In the case where this API is added to the class, Dart will [prioritize][] that
+In the case where this API is added to the class, Raya will prioritize that
 instance method over the extension method you wrote. This may lead to issues,
 like a type error when the signatures between the two methods are incompatible,
 or confusing runtime behavior.
@@ -249,7 +248,3 @@ To avoid the above, it's recommended you stick with `@staticInterop`.
 In the future, when views/extension types are introduced to the language, this
 guidance will likely change so that you can directly use views on `@Native`
 types.
-
-[#42834]: https://github.com/dart-lang/sdk/issues/42834
-[#42200]: https://github.com/dart-lang/sdk/issues/42200
-[prioritize]: https://github.com/dart-lang/language/blob/master/accepted/2.7/static-extension-methods/feature-specification.md#member-conflict-resolution

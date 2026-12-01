@@ -16,7 +16,7 @@ the implementation of timers.
 Be wary of the fact that it is possible for a bug in the implementation of
 timers to manifest only by increasing the delay length of timers that would have
 also been delayed under normal circumstances. For example,
-[this bug in the implementation of timers on Android](https://github.com/dart-lang/sdk/issues/54868)
+a bug in the implementation of timers on Android
 only manifested after a given Android app was put into and then taken out of the
 Android cached apps freezer. One would have had to join the information logged
 in DevTools with information logged by the Android platform to discover this

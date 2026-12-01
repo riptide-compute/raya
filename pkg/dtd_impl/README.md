@@ -1,25 +1,20 @@
-# Dart Tooling Daemon
+# Raya Tooling Daemon
 
-The server implementation for the Dart Tooling Daemon. This is meant to be run
-by our internal tooling and facilitates communication between our internal
-tools.
+The server implementation of the Raya Tooling Daemon (DTD). It is run by the
+Raya SDK's own tooling and lets those tools communicate with each other.
 
-For details on the protocol used to communicate with the Dart Tooling Daemon see
-[The DTD Protocol](./dtd_protocol.md)
+For details on the protocol used to communicate with the Raya Tooling Daemon see
+[The DTD Protocol](./dtd_protocol.md).
 
-## Running the Dart Tooling Daemon
+## Running the Raya Tooling Daemon
 
 ### Compiled version
 
-To run the tooling daemon compiled with the Dart SDK:
+To run the tooling daemon compiled into the Raya SDK:
 
-1. [Build the Dart SDK](https://github.com/dart-lang/sdk/wiki/Building)
-
-- make sure to build with `create_platform_sdk`
-- e.g. `./tools/build.py create_platform_sdk`
-
-2. run `raya tooling-daemon`
-    > :info The dart binary should be the one you just built in step 1.
+1. Build the Raya SDK with `tool/raya_build.sh` (see [Building](../../docs/Building.md)).
+2. Run `raya tooling-daemon`, using the `raya` binary from the SDK you just
+   built in step 1.
 
 ### Testing changes locally
 
@@ -34,8 +29,10 @@ raya run bin/dtd.ray
 To run the tests under the `test/` directory, run `raya test test/`.
 
 However, if you are testing changes that span `pkg/dtd` and `pkg/dtd_impl`,
-you'll need to build the Dart SDK, and then use the built Dart executable to run
-the test.
+you'll need to build the Raya SDK, and then use the built `raya` executable to
+run the tests:
 
-1. Build the Dart SDK: `./tools/build.py create_platform_sdk`
-2. Run the test: `xcodebuild/ReleaseARM64/dart-sdk/bin/dart test test/`
+1. Build the Raya SDK: `tool/raya_build.sh`
+2. Run the tests with the built SDK, for example on an Apple silicon Mac:
+   `xcodebuild/ReleaseARM64/dart-sdk/bin/raya test test/` (the build script
+   prints the exact SDK path).

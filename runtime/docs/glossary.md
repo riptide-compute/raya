@@ -34,11 +34,11 @@ Automatic memory management that reclaims objects known to be unreachable via tr
 
 ## [Safepoint](gc.md#safepoints)
 
-A point at which all pointers into the Dart heap can be precisely identified.
+A point at which all pointers into the Raya heap can be precisely identified.
 
 ## [Handle](gc.md#handles)
 
-An indirect pointer to a Dart object.
+An indirect pointer to a Raya object.
 
 ## Thread-local allocation buffer, TLAB
 
@@ -50,7 +50,7 @@ Identifies which slots in a stack frame contain objects (to be visited by the GC
 
 ## [Inline cache, IC](https://en.wikipedia.org/wiki/Inline_caching)
 
-A cache of method lookup results specific to one call-site. It both speeds up method invocation by avoiding repeated lookups and records type feedback that is used by the optimizer. In the Dart VM,
+A cache of method lookup results specific to one call-site. It both speeds up method invocation by avoiding repeated lookups and records type feedback that is used by the optimizer. In the Raya VM,
 these are not literally inline in the machine code as they were in [early Smalltalk JITs](https://dl.acm.org/doi/10.1145/800017.800542), but the name has stuck.
 
 ## Monomorphic
@@ -108,23 +108,23 @@ A source position within a script, usually a file. It is a UTF-8 offset unrelate
 
 ## [Executable and Linkable Format, ELF](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format)
 
-The format of executables on Linux, Android and Fuchsia. The Dart AOT compiler can directly produce an ELF shared library as output. It can also produce assembly that the GCC or LLVM assemblers can translate into ELF.
+The format of executables on Linux, Android and Fuchsia. The Raya AOT compiler can directly produce an ELF shared library as output. It can also produce assembly that the GCC or LLVM assemblers can translate into ELF.
 
 ## [Mach-O](https://en.wikipedia.org/wiki/Mach-O)
 
-The format of executables on macOS and iOS. The Dart AOT compiler can directly produce a Mach-O shared library as output. It can also produce assembly that the GCC or LLVM assemblers can translate into Mach-O.
+The format of executables on macOS and iOS. The Raya AOT compiler can directly produce a Mach-O shared library as output. It can also produce assembly that the GCC or LLVM assemblers can translate into Mach-O.
 
 ## [Portable Executable, PE](https://en.wikipedia.org/wiki/Portable_Executable)
 
-The format of executables on Windows. The Dart AOT compiler can produce assembly that the LLVM assembler can translate into a DLL.
+The format of executables on Windows. The Raya AOT compiler can produce assembly that the LLVM assembler can translate into a DLL.
 
 ## [DWARF](https://en.wikipedia.org/wiki/DWARF)
 
-The format of debugging information included in [ELF](#elf) or [Mach-O](#mach-o) files. The Dart AOT compiler can directly produce DWARF, which contains information on how to unwind Dart frames and how to map machine code addresses back to source positions.
+The format of debugging information included in [ELF](#elf) or [Mach-O](#mach-o) files. The Raya AOT compiler can directly produce DWARF, which contains information on how to unwind Raya frames and how to map machine code addresses back to source positions.
 
 ## Isolate
 
-The unit of concurrency in Dart. Each isolate has an independent set of globals and message queue. Isolates communicate with each other via [asynchronous message passing](https://en.wikipedia.org/wiki/Actor_model) rather than shared mutable memory like threads do.
+The unit of concurrency in Raya. Each isolate has an independent set of globals and message queue. Isolates communicate with each other via [asynchronous message passing](https://en.wikipedia.org/wiki/Actor_model) rather than shared mutable memory like threads do.
 
 ## Isolate group
 
@@ -134,7 +134,7 @@ A set of isolates that are sharing the same program and the same heap. Isolates 
 
 A message that is delivered at any interrupt check, such as at function entry or the back-edge of a loop, rather than only when returning to the message loop.
 
-## [Hot reload](../../docs/Hot-reload.md)
+## [Hot reload](hot-reload.md)
 
 Changing a running program while retaining its current state: globals, frames, and objects transitively reachable from such.
 
@@ -154,19 +154,19 @@ Instrumentation to detect use of data races and other similar issues.
 
 Instrumentation to detect undefined behavior such as signed integer overflow.
 
-## [Common front end, CFE, Dart front end, DFE](../../pkg/front_end/README.md)
+## [Common front end, CFE, DFE](../../pkg/front_end/README.md)
 
-A tool that handles the early phases of compilation, shared between the Dart VM and dart2js. It takes Dart source as input and produces [kernel](#kernel-dart-intermediate-language-dil-dill).
+A tool that handles the early phases of compilation, shared between the Raya VM and Raya to JS (`raya compile js`). It takes Raya source as input and produces [kernel](#kernel-dil-dill). DFE is the VM's name for its interface to the front end (`runtime/bin/dfe.h`).
 
-## [Kernel, Dart intermediate language, DIL, DILL](../../pkg/kernel/README.md)
+## [Kernel, DIL, DILL](../../pkg/kernel/README.md)
 
-A representation of a Dart program at the level of a resolved [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree).
+A representation of a Raya program at the level of a resolved [AST](https://en.wikipedia.org/wiki/Abstract_syntax_tree).
 
 ## [Intermediate Language, IL, intermediate representation, IR](../vm/compiler/backend/il.h)
 
-A representation of a Dart function between kernel and machine code. Most optimizations happen at this level.
+A representation of a Raya function between kernel and machine code. Most optimizations happen at this level.
 
-Not to be confused with [DIL](#kernel-dart-intermediate-language-dil-dill).
+Not to be confused with [DIL](#kernel-dil-dill).
 
 ## [Control flow graph, CFG, flow graph](https://en.wikipedia.org/wiki/Control-flow_graph)
 
@@ -180,9 +180,9 @@ Not to be confused with [DIL](#kernel-dart-intermediate-language-dil-dill).
 
 ## Simulator, SIMARM, SIMARM64, SIMRISCV32, SIMRISCV64
 
-An interpreter to enable running Dart code compiled for some target architecture on hardware of a different architecture. For example, one can run Dart code compiled for ARM64 on a X64 host machine. This allows compiler developers to test changes without needing hardware for each architecture.
+An interpreter to enable running Raya code compiled for some target architecture on hardware of a different architecture. For example, one can run Raya code compiled for ARM64 on a X64 host machine. This allows compiler developers to test changes without needing hardware for each architecture.
 
-The Dart VM has simulators for ARM, ARM64, RV32GC and RV64GC, but not for IA32 or X64.
+The Raya VM has simulators for ARM, ARM64, RV32GC and RV64GC, but not for IA32 or X64.
 
 ## Stub
 
@@ -190,7 +190,7 @@ A commonly used sequence of machine code that has been factored out into a separ
 
 ## [Type arguments, type argument vector](types.md#typearguments)
 
-[debugging-asan]: https://github.com/dart-lang/sdk/tree/main/docs/Debugging-Dart-VM-with-AddressSanitizer.md
+[debugging-asan]: ../../docs/Debugging-the-VM-with-AddressSanitizer.md
 
 ## Zone
 

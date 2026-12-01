@@ -1,6 +1,6 @@
 # Deeply immutable instances and types
 
-The Dart VM has a concept of deeply immutable instances.
+The Raya VM has a concept of deeply immutable instances.
 
 Deeply immutable instances can be shared across isolates within the same group.
 
@@ -30,7 +30,7 @@ A list of immutable types:
 In addition to instances from deeply immutable types,
 instances can also be deeply immutable while their type is not deeply immutable:
 
-* `SendPort` (implemented externally `package:isolate`, so cannot be `final` https://github.com/dart-lang/sdk/issues/54885#issuecomment-1967329435)
+* `SendPort` (implemented externally in `package:isolate`, so cannot be `final`)
 * `Capability` (has `SendPort` as subtype so cannot be `final`)
 * `RegExp` (can be implemented externally, not `final`)
 * `StackTrace` (can be implemented externally, not `final`)
@@ -61,7 +61,7 @@ The `Class::is_deeply_immutable` tracks whether all instances of a class are dee
 This bit can be set in two ways:
 
 1. For recognized classes, in the VM initialization.
-2. For classes with a Dart source, with the `vm:deeply-immutable` pragma.
+2. For classes with a Raya source, with the `vm:deeply-immutable` pragma.
 
 The `vm:deeply-immutable` pragma is added to classes of which their _type_ is deeply immutable.
 
@@ -78,7 +78,7 @@ This puts the following compile-time restrictions on these classes:
 4. The super type must be deeply immutable (except for Object).
 5. Context captured by closures must be deeply-immutable.
 
-Compile-time restructions are enforced by [DeeplyImmutableValidator](../../pkg/vm/lib/transformations/ffi/deeply_immutable.ray).
+Compile-time restrictions are enforced by [DeeplyImmutableValidator](../../pkg/vm/lib/modular/transformations/deeply_immutable.ray).
 
 Run-time checks are inserted to ensure that function-type instance fields are initialized with closure that only capture deeply-immutable values.
 

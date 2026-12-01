@@ -1,92 +1,15 @@
 # Crash Dumps Archiving
 
-Testing framework and buildbot/LUCI infrastructure have support for archiving
-crash dumps and crashed binaries for unexpected crashes for postmortem
-debugging.
+The testing framework has support for archiving crash dumps and crashed
+binaries for unexpected crashes, for postmortem debugging.
 
 This feature is enabled by passing `--copy-coredumps` to `tools/test.py` and
-is supported on all three major OSes we run our tests on.
-
-Currently crash dump archiving should be enabled on the majority of the VM
-bots, including those running in CQ.
+is supported on Linux, macOS and Windows.
 
 ### Known limitations
 
 * We don't archive crash dumps produced by subprocesses (e.g. service tests);
 * We don't produce and archive crash dumps for hanged processes.
-
-### Maintainers
-
-For any questions about this infrastructure contact vegorov@, kustermann@ or
-athom@.
-
-## Downloading dumps
-
-To find if a bot managed to upload any crashdumps open its log and search for
-`Archiving coredumps for crash`. Depending on the bot configuration you
-might need to look for uploaded artifacts in two different locations.
-
-### Isolate Server
-
-Swarming bots upload dumps to the isolate server. In this case you will see
-something like this in the log:
-
-```
-INFO: Core dump archiving is activated
-Archiving coredumps for crash (if possible):
-----> Crash(language_2/call_method_implicit_tear_off_test/02: binary.release_x64_dart.exe 1556)
-+++ Copying 6e3e4b40-206e-4ae6-99e8-c2c94cc21a98.dmp.tar.gz to output_directory (C:\b\s\w\ioz_p_ei)
-+++ Copying release_x64_dart.exe.tar.gz to output_directory (C:\b\s\w\ioz_p_ei)
-```
-
-If you see `+++ Copying ... to output_directory` this means that the bot
-is using isolate storage. In this case you need to look for
-`shard #... isolated out` link under the failed step.
-
-![shard isolate out](images/isolated-out-link.png)
-
-This link would bring you to isolate server file browser where you can see the artifacts you can download.
-
-![Isolate Server Browser](images/isolated-out-browser.png)
-
-One caveat is that file browser might fail to download large files, so you might need to use `cas` tool if you need to download those.
-
-`cas` tool is installed using `cipd`:
-```
-cipd install "infra/tools/luci/cas/\${platform}" -root ~/cas_tool
-```
-
-Then you point `cas` at digest hash for the directory to be downloaded:
-
-```
-~/cas_tool/cas download -cas-instance projects/chromium-swarm/instances/default_instance -digest <digest_hash> -dir downloaded
-```
-
-where `<digest_hash>` is 'Digest' value from the isolate server browser listing.
-
-### Cloud Storage
-
-Other bots upload collected artifacts into a `dart-temp-crash-archive` Cloud Storage bucket. In this case you will see
-`+++ Uploaded gs://dart-temp-crash-archive/...` in the output log. For example:
-
-```
-Archiving coredumps for crash (if possible):
-----> Crash(language_2/mixin_interface_check_test/mixin: binary.release_ia32_dart.exe 10620)
-
---- Uploading into gs://dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/ (https://storage.cloud.google.com/dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/) ---
-Running command:  ['C:\\b\\s\\w\\ir\\cache\\vpython\\2d366b\\Scripts\\python.exe', 'C:\\b\\s\\w\\ir\\cache\\builder\\sdk\\third_party\\gsutil\\gsutil', 'cp', 'release_ia32_dart.exe.tar.gz', 'gs://dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/release_ia32_dart.exe.tar.gz']
-+++ Uploaded gs://dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/release_ia32_dart.exe.tar.gz (https://storage.cloud.google.com/dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/release_ia32_dart.exe.tar.gz)
-Running command:  ['C:\\b\\s\\w\\ir\\cache\\vpython\\2d366b\\Scripts\\python.exe', 'C:\\b\\s\\w\\ir\\cache\\builder\\sdk\\third_party\\gsutil\\gsutil', 'cp', 'a92618b1-0f99-4c87-a9fb-adb3e44ad458.dmp.tar.gz', 'gs://dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/a92618b1-0f99-4c87-a9fb-adb3e44ad458.dmp.tar.gz']
-+++ Uploaded gs://dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/a92618b1-0f99-4c87-a9fb-adb3e44ad458.dmp.tar.gz (https://storage.cloud.google.com/dart-temp-crash-archive/0da77e10-d349-4c45-a146-0ce052972b03/a92618b1-0f99-4c87-a9fb-adb3e44ad458.dmp.tar.gz)
---- Done ---
-```
-
-In this case you can use `gsutil.py` from `depot_tools` (or `gsutil` from Cloud
-SDK) to download these artifacts:
-
-```console
-$ gcloud storage cp gs://dart-temp-crash-archive/<src-path> <dst-path>
-```
 
 ## Analyzing Dumps
 
@@ -96,22 +19,21 @@ $ gcloud storage cp gs://dart-temp-crash-archive/<src-path> <dst-path>
 $ gdb <binary> <core>
 ```
 
-Because bots are running slightly different Linux versions that what is
-available on development machines `gdb` might not be able to properly
-resolve symbols and unwind the stack by itself.
+If the dump was produced on a machine running a different Linux version than
+your development machine, `gdb` might not be able to properly resolve symbols
+and unwind the stack by itself.
 
 In this case you can:
 
-* spin up a Cloud Instance with a matching OS version and debug the dump
-on that instance;
-* create a sysroot that matches operating system on the bots and tell gdb to
-use that sysroot with `set sysroot` command.
+* debug the dump on a machine with a matching OS version;
+* create a sysroot that matches the operating system that produced the dump
+and tell gdb to use that sysroot with the `set sysroot` command.
 
 #### ARM/ARM64
 
-If you have a core produced on ARM or ARM64 bot and you would like to inspect
-it on a non-ARM development machine, then you will need `gdb-multiarch` and
-sysroot that matches OS version on the bot. Then you can use `set sysroot ...`
+If you have a core produced on an ARM or ARM64 machine and you would like to
+inspect it on a non-ARM development machine, then you will need `gdb-multiarch`
+and a sysroot that matches the OS version of that machine. Then you can use `set sysroot ...`
 and `set architecture ...` to configure `gdb-multiarch` before loading `core`.
 
 ### Mac
@@ -122,7 +44,7 @@ $ lldb <binary> -c <core>
 
 ### Windows
 
-Googlers can find WinDBG and CDB in `%depot_tools%\win_toolchain\vs_files\%toolchain_version%\win_sdk\Debuggers\x64\`.
+WinDBG and CDB ship with the Debugging Tools for Windows in the Windows SDK.
 
 For quick investigation you can do
 
@@ -151,8 +73,8 @@ in `tools/utils.py`) is responsible for
     * After tests: trying to locate crashdumps written by OS or crash reporting
       library and match those to unexpected crashes reporting by testing
       framework (see classes with names ending at `CoreDumpArchiver`);
-    * Selecting a subset of crashdumps and uploading those into a persistent
-      storage (isolate server or Cloud Storage bucket).
+    * Selecting a subset of crashdumps and copying those into persistent
+      storage.
 
 ### Linux
 
@@ -184,17 +106,14 @@ See `MacOSCoreDumpArchiver` and `PosixCoreDumpEnabler` in `tools/utils.py`.
 
 ### Windows
 
-On Windows we rely on [Crashpad](https://chromium.googlesource.com/crashpad/crashpad/+/master/README.md)
+On Windows we rely on Crashpad
 library to produce minidumps of the crashed process, because configuring
 builtin crash reporting functionality requires registry changes that are global,
-impossible without Administrator privileges and are overwritten by buildbot
-fleet management software running in background.
+and impossible without Administrator privileges.
 
-Crashpad integration for `dart.exe` and `run_vm_tests.exe` binaries is
-controlled by `dart_use_crashpad` GN argument.
-
-This argument is set to `true` when `tools/gn.py` is run with `--use-crashpad`
-flag or with `DART_USE_CRASHPAD` environment variable set.
+Crashpad integration for the `dart.exe` (VM) and `run_vm_tests.exe` binaries is
+controlled by the `dart_use_crashpad` GN argument (Windows only), which defines
+`DART_USE_CRASHPAD` when compiling `runtime/bin/crashpad.cc`.
 
 If the binary is built with Crashpad integration it checks two environment
 variables on startup:
@@ -210,7 +129,7 @@ into `%DART_CRASHPAD_CRASHES_DIR%\crashes` from where it would be picked up
 by crash archiving machinery.
 
 We match crash dumps to unexpected crashes by parsing them and extracting
-process id of the crashed process (see `utils/minidump.py` library).
+process id of the crashed process (see the `tools/minidump.py` library).
 
 See `WindowsCoreDumpEnabler` and `WindowsCoreDumpArchiver` in `tools/utils.py`.
 

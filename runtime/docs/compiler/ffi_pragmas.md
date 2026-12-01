@@ -18,8 +18,8 @@ library 'vm:native-assets';
 
 Related files:
 
-* [pkg/vm/lib/native_assets/load_and_validate.ray](../../../pkg/vm/lib/native_assets/load_and_validate.ray)
-* [pkg/vm/test/native_assets_validator_test.ray](../../../pkg/vm/test/native_assets_validator_test.ray)
+* [pkg/vm/lib/native_assets/validator.ray](../../../pkg/vm/lib/native_assets/validator.ray)
+* [pkg/vm/test/native_assets/validator_test.ray](../../../pkg/vm/test/native_assets/validator_test.ray)
 * [runtime/lib/ffi_dynamic_library.cc](../../../runtime/lib/ffi_dynamic_library.cc)
 * [runtime/vm/ffi/native_assets.cc](../../../runtime/vm/ffi/native_assets.cc)
 
@@ -47,7 +47,7 @@ Related files:
 
 ## FFI Calls
 
-This pragma is used to mark Dart closures which perform FFI calls:
+This pragma is used to mark Raya closures which perform FFI calls:
 
 ```
   @pragma('vm:ffi:call-closure', _FfiCall<Int32 Function(Int32)>(isLeaf: false))

@@ -1,11 +1,10 @@
 # analysis\_server\_plugin package
 
-This package offers support for writing Dart analysis server plugins, for Dart
-3.10 (Flutter 3.38) and later.
+This package offers support for writing Raya analysis server plugins.
 
-Analysis server plugins empower developers to contribute their own Dart static
-analysis in IDEs and at the command line via `raya analyze` and `flutter
-analyze`. Analysis server plugins can offer the following static analyses:
+Analysis server plugins let developers contribute their own Raya static
+analysis in IDEs and at the command line via `raya analyze`. Analysis server
+plugins can offer the following static analyses:
 
 * analysis rules, which report diagnostics in the IDE, and at the command line
 * IDE quick fixes, which are local refactorings offered to users to correct a
@@ -16,16 +15,9 @@ analyze`. Analysis server plugins can offer the following static analyses:
 Review the following documents for how to write and how to use analysis server
 plugins:
 
-* [Writing a plugin][]
-  * [Writing rules][]
-  * [Testing rules][]
-  * [Writing fixes][]
-  * [Writing assists][]
-* [Using plugins][]
-
-[Writing a plugin]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/writing_a_plugin.md
-[Writing rules]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/writing_rules.md
-[Testing rules]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/testing_rules.md
-[Writing fixes]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/writing_fixes.md
-[Writing assists]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/writing_assists.md
-[Using plugins]: https://github.com/dart-lang/sdk/tree/main/pkg/analysis_server_plugin/doc/using_plugins.md
+* [Writing a plugin](doc/writing_a_plugin.md)
+  * [Writing rules](doc/writing_rules.md)
+  * [Testing rules](doc/testing_rules.md)
+  * [Writing fixes](doc/writing_fixes.md)
+  * [Writing assists](doc/writing_assists.md)
+* [Using plugins](doc/using_plugins.md)

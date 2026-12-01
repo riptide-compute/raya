@@ -1,6 +1,6 @@
 # AOT code size analysis
 
-The Dart VM's AOT compiler has support for emitting binary size information
+The Raya VM's AOT compiler has support for emitting binary size information
 for all the code that gets generated. This information can then be visualized.
 
 ## Telling the AOT compiler to generate binary size information
@@ -13,14 +13,8 @@ This flag can be passed to `gen_snapshot` directly, or to the various wrapper
 scripts (e.g. `pkg/vm/tool/precompiler2`):
 
 ```
-% tools/build.py -mrelease -ax64 runtime runtime_precompiled
-% pkg/vm/tool/precompiler2 --print-instructions-sizes-to=hello_sizes.json hello.ray hello.dart.aot
-```
-
-In Flutter, pass this argument to `flutter build`:
-
-```
-% flutter build aot --release --extra-gen-snapshot-options=--print-instructions-sizes-to=hello_sizes.json
+% raya tools/build.ray -mrelease -ax64 runtime runtime_precompiled
+% pkg/vm/tool/precompiler2 --print-instructions-sizes-to=hello_sizes.json hello.ray hello.aot
 ```
 
 ## Visualizing the information from the binary size json file
@@ -29,7 +23,7 @@ To visualize the information emitted by the AOT compiler one can use our binary
 size analysis tool:
 
 ```
-% dart pkg/vm/bin/snapshot_analysis.ray treemap hello_sizes.json hello_sizes
+% raya run pkg/vm_snapshot_analysis/bin/analyse.ray treemap hello_sizes.json hello_sizes
 Generated file:///.../sdk/hello_sizes/index.html
 % chrome hello_sizes/index.html
 ```
@@ -41,7 +35,7 @@ To visualize the differences between two AOT builds one can use our binary size
 comparison tool:
 
 ```
-% dart pkg/vm/bin/snapshot_analysis.ray compare app-sizes--before.json app-sizes--after.json
+% raya run pkg/vm_snapshot_analysis/bin/analyse.ray compare app-sizes--before.json app-sizes--after.json
 
 +---------+--------+--------------+
 | Library | Method | Diff (Bytes) |
@@ -59,14 +53,8 @@ This flag can be passed to `gen_snapshot` directly, or to the various wrapper
 scripts (e.g. `pkg/vm/tool/precompiler2`):
 
 ```
-% tools/build.py -mrelease -ax64 runtime runtime_precompiled
-% pkg/vm/tool/precompiler2 --write-v8-snapshot-profile-to=hello.heapsnapshot hello.ray hello.dart.aot
-```
-
-In Flutter, pass this argument to `flutter build`:
-
-```
-% flutter build aot --release --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=hello.heapsnapshot
+% raya tools/build.ray -mrelease -ax64 runtime runtime_precompiled
+% pkg/vm/tool/precompiler2 --write-v8-snapshot-profile-to=hello.heapsnapshot hello.ray hello.aot
 ```
 
 This output can be visualized by loading it in the "Memory" tab in Chrome's developer tools, or by loading it into [Graph Explorer](../tools/graphexplorer/graphexplorer.html).

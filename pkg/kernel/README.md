@@ -1,16 +1,16 @@
-Dart Kernel
+Raya Kernel
 ===========
-**Dart Kernel** is a small high-level language derived from Dart.  It is
+**Raya Kernel** is a small high-level language derived from Raya.  It is
 designed for use as an intermediate format for whole-program analysis and
 transformations, and to be consumed by codegen and execution backends.
 
-The kernel language has an in-memory representation in Dart and can be
+The kernel language has an in-memory representation in Raya and can be
 serialized as binary or text.
 
 Both the kernel language and its implementations are unstable and are under
 development.
 
-This package contains the Dart part of the implementation and contains:
+This package contains the Raya part of the implementation and contains:
 - A transformable IR for the kernel language
 - Serialization of kernel code
 

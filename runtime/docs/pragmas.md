@@ -6,7 +6,7 @@ These pragmas are part of the VM's API and are safe for use in external code.
 
 | Pragma | Meaning |
 | --- | --- |
-| `vm:entry-point` | [Defining entry-points into Dart code for an embedder or native methods](compiler/aot/entry_point_pragma.md) |
+| `vm:entry-point` | [Defining entry-points into Raya code for an embedder or native methods](compiler/aot/entry_point_pragma.md) |
 | `vm:never-inline` | [Never inline a function or method](compiler/pragmas_recognized_by_compiler.md#requesting-a-function-never-be-inlined) |
 | `vm:prefer-inline` | [Inline a function or method when possible](compiler/pragmas_recognized_by_compiler.md#requesting-a-function-be-inlined) |
 | `vm:notify-debugger-on-exception` | Marks a function that catches exceptions, making the VM treat any caught exception as if they were uncaught. This can be used to notify an attached debugger during debugging, without pausing the app during regular execution. |
@@ -70,11 +70,12 @@ Additionally, they are categorized into "safe" and "unsafe" forms: "safe" pragma
 | --- | --- |
 | `vm:testing.unsafe.trace-entrypoints-fn` | [Observing which flow-graph-level entry-point was used when a function was called](compiler/frontend/testing_trace_entrypoints_pragma.md) |
 
-## Flutter toString transformer pragmas
+## toString transformer pragmas
 
 These pragmas are useful to exclude certain toString methods from toString transformation,
 which is enabled with `--delete-tostring-package-uri` option in kernel compilers and
-used by Flutter to remove certain toString methods in release mode to reduce size.
+removes certain toString methods in release mode to reduce size. The pragma names
+keep their `flutter:` prefix because that is the string the transformer matches.
 
 | Pragma | Meaning |
 | --- | --- |

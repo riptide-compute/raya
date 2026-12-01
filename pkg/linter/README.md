@@ -1,18 +1,20 @@
-# Linter for Dart
+# Linter for Raya
 
-The Dart Linter package defines lint rules that identify and report on "lints" found in Dart code.  Linting is performed by the Dart
-analysis server and the `raya analyze` command in the [Dart command-line tool][dart_cli].
+The linter package defines lint rules that identify and report on "lints" found in Raya code.  Linting is performed by the Raya
+analysis server and the [`raya analyze`][analyze] command.
 
 ## Installing
 
-The linter is bundled with the Dart [SDK](https://dart.dev/tools/sdk); if you have an updated Dart SDK already, you're done!
+The linter is bundled with the Raya SDK (see [Getting started](../../docs/raya/getting-started.md)); if you have an
+up-to-date Raya SDK already, you're done!
 
 ## Usage
 
-The linter gives you feedback to help you catch potential errors and keep your code in line with the published
-[Dart Style Guide][style_guide]. Enforceable lint rules (or "lints") are cataloged [here][lints] and can be configured via an
-[analysis options file][options_file].  The linter is run from within the `raya analyze` [command-line tool][analyzer_cli] shipped with the
-Dart SDK.  Assuming you have lints configured in an `analysis_options.yaml` file at the root of your project with these contents:
+The linter gives you feedback to help you catch potential errors and keep your code consistent. Enforceable lint
+rules (or "lints") are defined in [`lib/src/rules/`](lib/src/rules/) and described in [`messages.yaml`](messages.yaml),
+and are configured via an `analysis_options.yaml` file. The linter is run from within the `raya analyze` command
+shipped with the Raya SDK.  Assuming you have lints configured in an `analysis_options.yaml` file at the root of your
+project with these contents:
 
 ```yaml
 linter:
@@ -26,28 +28,26 @@ you could lint your package like this:
     $ raya analyze .
 
 and see any violations of the `annotate_overrides`, `hash_and_equals`, and `prefer_is_not_empty` rules in the console.
-To help you choose the rules you want to enable for your package, we have provided a [complete list of rules][lints]
-with lints recommended by the Dart team collected in [`package:lints`][package-dart-lints]. Lints recommended for Flutter apps, packages,
-and plugins are documented in [`package:flutter_lints`][package-flutter-lints].
+A recommended set of lints is collected in `package:lints`.
 
 If a specific lint warning should be ignored, it can be flagged with a comment.  For example,
 
-```dart
+```raya
    // ignore: camel_case_types
    class whyOhWhy { }
 ```
 
-tells the Dart analyzer to ignore this instance of the `camel_case_types` warning.
+tells the Raya analyzer to ignore this instance of the `camel_case_types` warning.
 
 End-of-line comments are supported as well.  The following communicates the same thing:
 
-```dart
+```raya
    class whyOhWhy { // ignore: camel_case_types
 ```
 
 To ignore a rule for an entire file, use the `ignore_for_file` comment flag.  For example,
 
-```dart
+```raya
 // ignore_for_file: camel_case_types
 
 ...
@@ -55,7 +55,7 @@ To ignore a rule for an entire file, use the `ignore_for_file` comment flag.  Fo
 class whyOhWhy { }
 ```
 
-tells the Dart analyzer to ignore all occurrences of the `camel_case_types` warning in this file.
+tells the Raya analyzer to ignore all occurrences of the `camel_case_types` warning in this file.
 
 As lints are treated the same as errors and warnings by the analyzer, their severity can similarly be configured in an options file.  For
 example, an analysis options file that specifies
@@ -69,7 +69,8 @@ analyzer:
     camel_case_types: error
 ```
 
-tells the analyzer to treat `camel_case_types` lints as errors.  For more on configuring analysis see the analysis option file [docs][options_file].
+tells the analyzer to treat `camel_case_types` lints as errors.  For more on configuring analysis see the
+[analyzer package](../analyzer/README.md#configuring-the-analyzer).
 
 ## Contributing
 
@@ -78,14 +79,7 @@ Feedback is greatly appreciated and contributions are welcome! Please read the
 
 ## Features and bugs
 
-Please file feature requests and bugs in the [issue tracker][tracker].
+Feature requests, bug reports and fixes go through GitHub pull requests on riptide-compute/raya; see
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
-[analyzer_cli]: https://dart.dev/tools/dart-analyze
-[dart_cli]: https://dart.dev/tools/dart-tool
-[effective_dart]: https://dart.dev/effective-dart
-[lints]: https://dart.dev/lints
-[options_file]: https://dart.dev/tools/analysis#the-analysis-options-file
-[package-dart-lints]: https://github.com/dart-lang/lints
-[package-flutter-lints]: https://github.com/flutter/packages/tree/main/packages/flutter_lints
-[style_guide]: https://dart.dev/effective-dart/style
-[tracker]: https://github.com/dart-lang/linter/issues
+[analyze]: ../../docs/raya/tools/cli.md#raya-analyze

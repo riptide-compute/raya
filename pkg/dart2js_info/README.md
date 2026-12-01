@@ -1,18 +1,18 @@
-# Dart2js Info
+# Raya to JS info (`dart2js_info`)
 
 This package contains libraries and tools you can use to process info
-files produced when running dart2js with `--dump-info`.
+files produced when running Raya to JS (`raya compile js`) with `--dump-info`.
 
 The info files contain data about each element included in the output of your
 program. The data includes information such as:
 
-  * the size that each function adds to the `.dart.js` output,
+  * the size that each function adds to the `.js` output,
   * dependencies between functions,
   * how the code is clustered when using deferred libraries, and
   * the declared and inferred type of each function argument.
 
 All of this information can help you understand why some piece of code is
-included in your compiled application, and how far was dart2js able to
+included in your compiled application, and how far the compiler was able to
 understand your code. This data can help you make changes to improve the quality
 and size of your framework or app.
 
@@ -37,7 +37,7 @@ of this package and update when needed.
 
 All tools are provided as commands of a single command-line interface. To run:
 ```console
-$ dart bin/tools.ray <command> [arguments]
+$ raya bin/tools.ray <command> [arguments]
 ```
 
 There is a short help available on the tool, and more details are provided
@@ -45,7 +45,7 @@ below.
 
 ## Format
 
-Dart2js info files are produced in either a binary or JSON format.
+Info files are produced in either a binary or JSON format.
 
 ## Info API
 
@@ -54,16 +54,16 @@ the info files. If there is data that is stored in the info files but not
 exposed by one of our tools, you may be able to use the info APIs to quickly put
 together your own tool.
 
-[AllInfo][AllInfo] exposes a Dart representation of all of the collected
+[AllInfo][AllInfo] exposes a Raya representation of all of the collected
 information. There are deserialization libraries in this package to decode any
-info file produced by the `raya compile js` (before Dart 2.18, `dart2js`)
+info file produced by the `raya compile js`
 `--dump-info` option. See `lib/binary_serialization.ray` and
 `lib/json_info_codec.ray` to find the binary and JSON decoders respectively.
 For convenience, `package:dart2js_info/src/io.ray` also exposes a helper
 method that can choose, depending on the extension of the info file, whether to
 deserialize it using the binary or JSON decoder.  For example:
 
-```dart
+```raya
 import 'raya:convert';
 import 'raya:io';
 
@@ -118,7 +118,7 @@ The following tools are a available today:
     included in the program.
 
   * [`coverage_server`][coverage_server] and [`coverage_analysis`][coverage_analysis]:
-    dart2js has an experimental feature to gather coverage data of your
+    Raya to JS has an experimental feature to gather coverage data of your
     application. The `coverage_log_server` can record this data, and
     `live_code_size_analysis` can correlate that with the info file, so you
     determine why code that is not used is being included in your app.
@@ -129,7 +129,7 @@ The following tools are a available today:
     `info.proto`).
 
   * [`runtime_coverage`][runtime_coverage]:
-    dart2js has an experimental feature to gather runtime coverage data of your
+    Raya to JS has an experimental feature to gather runtime coverage data of your
     application. This tool correlates that with the info file and can output a
     package-level breakdown of which files were not used during the runtime of
     your app.
@@ -146,7 +146,7 @@ for how one function depends on another.
 
 Run this tool as follows:
 ```console
-$ dart bin/tools.ray code_deps some_path out.js.info.data main foo
+$ raya bin/tools.ray code_deps some_path out.js.info.data main foo
 ```
 
 The arguments to the query are regular expressions that can be used to
@@ -167,7 +167,7 @@ This command-line tool shows common elements between two info files. It can be
 run as follows:
 
 ```console
-$ dart bin/tools.ray common old.js.info.data new.js.info.data
+$ raya bin/tools.ray common old.js.info.data new.js.info.data
 ```
 
 The tool gives a breakdown of the common elements between the two info files,
@@ -204,7 +204,7 @@ This command-line tool shows a diff between two info files. It can be run
 as follows:
 
 ```console
-$ dart bin/tools.ray diff old.js.info.data new.js.info.data [--summary]
+$ raya bin/tools.ray diff old.js.info.data new.js.info.data [--summary]
 ```
 
 The tool gives a breakdown of the difference between the two info files.
@@ -275,7 +275,7 @@ This command-line tool shows the size distribution of generated code among
 libraries. It can be run as follows:
 
 ```console
-$ dart bin/tools.ray library_size out.js.info.data
+$ raya bin/tools.ray library_size out.js.info.data
 ```
 
 
@@ -284,7 +284,7 @@ specify what regular expressions to use by providing a `grouping.yaml` file
 with the `--grouping` flag:
 
 ```console
-$ dart bin/tools.ray library_size out.js.info.data --grouping grouping.yaml
+$ raya bin/tools.ray library_size out.js.info.data --grouping grouping.yaml
 ```
 
 The format of the `grouping.yaml` file is as follows:
@@ -346,16 +346,16 @@ Regardless of the grouping configuration, the tool will display the total code
 size attributed of all libraries, constants, and the program size.
 
 **Note**: eventually you should expect all numbers to add up to the program
-size. Currently dart2js's `--dump-info` is not complete, so numbers for
+size. Currently the `--dump-info` output of `raya compile js` is not complete, so numbers for
 bootstrapping code and lazy static initializers are missing.
 
 ### Deferred library verification
 
-This tool checks that the output from dart2js meets a given specification,
+This tool checks that the output from `raya compile js` meets a given specification,
 given in a YAML file. It can be run as follows:
 
 ```console
-$ dart bin/tools.ray deferred_check out.js.info.data manifest.yaml
+$ raya bin/tools.ray deferred_check out.js.info.data manifest.yaml
 ```
 
 The format of the YAML file is:
@@ -391,9 +391,9 @@ another part, or both. For instance, in the example YAML above the part named
 package "zardoz".
 
 The names for parts given in the specification YAML file (besides "main")
-are the same as the name given to the deferred import in the dart file. For
+are the same as the name given to the deferred import in the Raya file. For
 instance, if you have `import 'package:foo/bar.ray' deferred as baz;` in your
-dart file, then the corresponding name in the specification file is 'baz'.
+Raya file, then the corresponding name in the specification file is 'baz'.
 
 ### Deferred library size tool
 
@@ -402,7 +402,7 @@ It can show how much of the total code size is deferred. It can be run as
 follows:
 
 ```console
-$ dart bin/tools.ray deferred_size out.js.info.data
+$ raya bin/tools.ray deferred_size out.js.info.data
 ```
 
 The tool will output a table listing all of the deferred imports in the program
@@ -426,7 +426,7 @@ This tool reports which code is included in each output unit.  It can be run as
 follows:
 
 ```console
-$ dart bin/tools.ray deferred_layout out.js.info.data
+$ raya bin/tools.ray deferred_layout out.js.info.data
 ```
 
 The tool will output a table listing all of the deferred output units or chunks,
@@ -469,7 +469,7 @@ and reachability data as well.
 
 When you run:
 ```console
-$ dart bin/tools.ray function_size out.js.info.data
+$ raya bin/tools.ray function_size out.js.info.data
 ```
 
 the tool produces a table output with lots of entries. Here is an example entry
@@ -497,53 +497,51 @@ the reachable size, but how much of that we are not certain.
 Coverage information requires a bit more setup and work to get them running. The
 steps are as follows:
 
-  * Compile an app with dart2js using `--dump-info` and
+  * Compile an app with `raya compile js` using `--dump-info` and
     `--experiment-call-instrumentation`
 
 ```console
-$ raya compile js --dump-info --experiment-call-instrumentation main.ray
+$ raya compile js --dump-info --experiment-call-instrumentation main.ray -o main.js
 ```
-
-  The flag only works dart2js version 2.2.0 or newer.
 
   * Launch the coverage server tool to serve up the JS code of your app:
 
 ```console
-$ dart bin/tools.ray coverage_server main.dart.js
+$ raya bin/tools.ray coverage_server main.js
 ```
 
   * (optional) If you have a complex application setup, you may need to serve an
     html file or integrate your application server to proxy to the log server
-    any GET request for the .ray.js file and /coverage POST requests that send
+    any GET request for the .js file and /coverage POST requests that send
     coverage data.
 
   * Load your app and use it to exercise the entire code.
 
   * Shut down the coverage server (Ctrl-C). This will emit a file named
-    `mail.dart.js.coverage.json`
+    `main.js.coverage.json`
 
   * Finally, run the live code analysis tool given it both the info and
     coverage json files:
 
 ```console
-$ dart bin/tools.ray coverage_analysis main.dart.info.data main.dart.coverage.json
+$ raya bin/tools.ray coverage_analysis main.js.info.data main.js.coverage.json
 ```
 
 ### Runtime Code Analysis
 
 Runtime code analysis requires both an info file and a runtime data file. 
 
-The info file is emitted by compiling a dart2js app with `--dump-info`:
+The info file is emitted by compiling an app with `raya compile js --dump-info`:
 
 ```console
-$ raya compile js --dump-info main.ray
+$ raya compile js --dump-info main.ray -o main.js
 ```
 
-Enable the collection of runtime data by compiling a dart2js app with an
+Enable the collection of runtime data by compiling an app with an
 experimental flag:
 
 ```console
-$ raya compile js --experimental-track-allocations main.ray
+$ raya compile js --experimental-track-allocations main.ray -o main.js
 ```
 
 After using your app (manually or via integration tests), dump the top-level
@@ -556,13 +554,13 @@ JSON.stringify($__dart_deferred_initializers__.allocations)
 Finally run this tool:
 
 ```console
-$ dart bin/tools.ray runtime_coverage main.dart.info.data main.runtime.data.txt
+$ raya bin/tools.ray runtime_coverage main.js.info.data main.runtime.data.txt
 ```
 
 And with the following to view package-level information:
 
 ```console
-$ dart bin/tools.ray runtime_coverage --show-packages main.dart.info.data main.runtime.data.txt
+$ raya bin/tools.ray runtime_coverage --show-packages main.js.info.data main.runtime.data.txt
 ```
 
 Here's an example output snippet:
@@ -589,7 +587,7 @@ Runtime Coverage Breakdown (packages) (87622462 bytes)
    proportion of main unit code to package code:    8142/73275 (11.11%)
    proportion of main unit code that is unused:     3088/8142 (37.93%)
    package breakdown:
-     [-D] package:angular_components.material_datepicker/material_datepicker.raya:_ViewMaterialDatepickerComponent5: 656 bytes (0.90% of package)
+     [-D] package:angular_components.material_datepicker/material_datepicker.ray:_ViewMaterialDatepickerComponent5: 656 bytes (0.90% of package)
      [+D] package:angular_components.material_datepicker/calendar.ray:CalendarSelection: 645 bytes (0.88% of package)
      [+M] package:angular_components.material_datepicker/range.ray:MonthRange: 629 bytes (0.86% of package)
      [-M] package:angular_components.material_datepicker/range.ray:QuarterRange: 629 bytes (0.86% of package)
@@ -601,22 +599,21 @@ A `M`/`D` indicates whether or not the element was in the main or deferred outpu
 
 ## Code location, features and bugs
 
-This package is developed in [github][repo].  Please file feature requests and
-bugs at the [issue tracker][tracker].
+This package lives in [`pkg/dart2js_info`](.) of the Raya repository. Report
+feature requests and bugs as issues on riptide-compute/raya; see
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
-[AllInfo]: https://github.com/dart-lang/sdk/blob/801bbb551bd4b8c2a875f8f2c6ddb337e102e0f7/pkg/dart2js_info/lib/info.dart#L77
-[code_deps]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/code_deps.ray
-[common]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/common_command.ray
-[convert]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/convert.ray
-[coverage_server]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/coverage_log_server.ray
-[coverage_analysis]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/live_code_size_analysis.ray
-[deferred_check]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_check.ray
-[deferred_layout]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_layout.ray
-[deferred_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/deferred_library_size.ray
-[diff]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/diff.ray
-[function_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/function_size_analysis.ray
-[library_size]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/library_size_split.ray
-[repo]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/
-[runtime_coverage]: https://github.com/dart-lang/sdk/blob/main/pkg/dart2js_info/bin/src/runtime_coverage_analysis.ray
-[show]: https://github.com/dart-lang/sdk/tree/main/pkg/dart2js_info/bin/src/text_print.ray
-[tracker]: https://github.com/dart-lang/sdk/issues
+[AllInfo]: lib/info.ray
+[code_deps]: bin/src/code_deps.ray
+[common]: bin/src/common_command.ray
+[convert]: bin/src/convert.ray
+[coverage_server]: bin/src/coverage_log_server.ray
+[coverage_analysis]: bin/src/live_code_size_analysis.ray
+[deferred_check]: bin/src/deferred_library_check.ray
+[deferred_layout]: bin/src/deferred_library_layout.ray
+[deferred_size]: bin/src/deferred_library_size.ray
+[diff]: bin/src/diff.ray
+[function_size]: bin/src/function_size_analysis.ray
+[library_size]: bin/src/library_size_split.ray
+[runtime_coverage]: bin/src/runtime_coverage_analysis.ray
+[show]: bin/src/text_print.ray

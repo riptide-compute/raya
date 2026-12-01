@@ -32,7 +32,7 @@ against the expectations, which are specified programmatically using
 `package:vm/testing/il_matchers.ray` helpers. A function named `foo` has
 its IL expectations in the function called `matchIL$foo` in the same file.
 
-```dart
+```raya
 import 'package:vm/testing/il_matchers.ray';
 
 @pragma('vm:testing:print-flow-graph')
@@ -53,7 +53,7 @@ Specifying a particular phase is not supported for inner closures.
 
 ## Example
 
-```dart
+```raya
 @pragma('vm:never-inline')
 @pragma('vm:testing:print-flow-graph')
 int factorial(int value) => value == 1 ? value : value * factorial(value - 1);

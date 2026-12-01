@@ -1,17 +1,14 @@
-[![pub package](https://img.shields.io/pub/v/vm_snapshot_analysis.svg)](https://pub.dev/packages/vm_snapshot_analysis)
-[![package publisher](https://img.shields.io/pub/publisher/vm_snapshot_analysis.svg)](https://pub.dev/packages/vm_snapshot_analysis/publisher)
-
 This package provides libraries and a utility for analysing the size and
-contents of Dart VM AOT snapshots based on the output of
+contents of Raya VM AOT snapshots based on the output of
 `--print-instructions-sizes-to`, `--write-v8-snapshot-profile-to` and
 `--trace-precompiler-to` VM flags.
 
 ## AOT Snapshot Basics
 
-Dart VM AOT snapshot is simply a serialized representation of the Dart VM
+A Raya VM AOT snapshot is simply a serialized representation of the Raya VM
 heap graph. It consists of two parts: data (e.g. strings, `const` instances,
 objects representing classes, libraries, functions and runtime metadata) and
-executable code (machine code generated from Dart sources). Some nodes in this
+executable code (machine code generated from Raya sources). Some nodes in this
 graph have clean and direct relationship to  the original program (e.g. objects
 representing libraries, classes, functions), while other nodes don't. Bitwise
 equivalent objects can be deduplicated and shared (e.g. two functions with the
@@ -20,7 +17,7 @@ impossible to attribute of every single byte from the snapshot to a particular
 place in the program with a 100% accuracy.
 
 * `--print-instructions-sizes-to` attributes _executable code_ from the snapshot
-  to a particular Dart function (or internal stub) from which this code
+  to a particular Raya function (or internal stub) from which this code
   originated (ignoring deduplication). Executable code usually constitutes
   around half of the snapshot, those this varies depending on the application.
 * `--write-v8-snapshot-profile-to` is a graph representation of the snapshot,
@@ -32,18 +29,16 @@ place in the program with a 100% accuracy.
 
 ### Passing flags to the AOT compiler
 
-In both Flutter and `raya compile exe` / `raya compile aot-snapshot` you can use
+In `raya compile exe` / `raya compile aot-snapshot` you can use
 `--extra-gen-snapshot-options` to pass flags to the AOT compiler:
 
 ```console
-$ flutter build aot --release --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json
-
 $ raya compile exe --extra-gen-snapshot-options=--write-v8-snapshot-profile-to=profile.json -o binary input.ray
 ```
 
 Similarly with `--print-instructions-sizes-to`.
 
-If you are working on the Dart SDK you can use the `pkg/vm/tool/precompiler2`
+If you are working on the Raya SDK you can use the `pkg/vm/tool/precompiler2`
 script, in which case you can just pass these flags directly:
 
 ```console
@@ -60,7 +55,7 @@ presents it in different human readable ways.
 This script can be installed globally as `snapshot_analysis` using
 
 ```console
-$ pub global activate vm_snapshot_analysis
+$ raya pub global activate vm_snapshot_analysis
 ```
 
 `snapshot_analysis` supports the following subcommands:
@@ -79,7 +74,7 @@ For example, here is a output showing how many bytes from a snapshot
 can be attributed to classes in the `raya:core` library:
 
 ```console
-$ pkg/vm/bin/snapshot_analysis.ray summary -b class -w raya:core profile.json
+$ raya run pkg/vm_snapshot_analysis/bin/analyse.ray summary -b class -w raya:core profile.json
 +-----------+------------------------+--------------+---------+----------+
 | Library   | Class                  | Size (Bytes) | Percent | Of total |
 +-----------+------------------------+--------------+---------+----------+
@@ -153,7 +148,7 @@ changes to which part of the program contributed most to the change in the
 overall snapshot size.
 
 ```console
-$ pkg/vm/bin/snapshot_analysis.ray compare -b class old.json new.json
+$ raya run pkg/vm_snapshot_analysis/bin/analyse.ray compare -b class old.json new.json
 +------------------------+--------------------------+--------------+---------+
 | Library                | Class                    | Diff (Bytes) | Percent |
 +------------------------+--------------------------+--------------+---------+
@@ -171,7 +166,6 @@ In this example `11519` more bytes can be attributed to `_SimpleUri` class in
 
 ```console
 $ snapshot_analysis treemap [--format <format>] <input.json> <output-dir>
-$ google-chrome <output-dir>/index.html
 ```
 
 This command generates treemap representation of the information from the
@@ -228,7 +222,7 @@ output of `--write-v8-snapshot-profile-to=...`
 
 Both formats can be converted into a `ProgramInfo` structure which attempts
 to breakdown snapshot size into hierarchical representation of the program
-structure which can be understood by a Dart developer, attributing bytes
+structure which can be understood by a Raya developer, attributing bytes
 to packages, libraries, classes and functions.
 
 * `package:vm_snapshot_analysis/utils.ray` contains helper method
@@ -280,6 +274,6 @@ and `R1_*` is the second record and so on.
 
 ## Features and bugs
 
-Please file feature requests and bugs at the [issue tracker][tracker].
-
-[tracker]: https://github.com/dart-lang/sdk/issues
+Please file feature requests and bugs at the
+[issue tracker](https://github.com/riptide-compute/raya/issues); see
+[CONTRIBUTING.md](../../CONTRIBUTING.md).

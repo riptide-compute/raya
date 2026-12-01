@@ -23,7 +23,7 @@ Pick one. They all install the same SDK, which gives you one command: `raya`.
 | Homebrew (macOS, Linux) | `brew install riptide-compute/tap/raya` |
 | APT (Ubuntu, Debian) | `sudo apt install raya`, after adding Riptide's APT repository ([riptidecompute.com/install](https://riptidecompute.com/install)) |
 | Scoop (Windows) | `scoop bucket add riptide https://github.com/riptide-compute/scoop-bucket`, then `scoop install riptide/raya` |
-| mise | `mise use -g github:riptide-compute/raya` |
+| mise | `mise use -g github:riptide-compute/raya@0.4.0` |
 | Download | `raya-0.4.0-<os>-<arch>.zip`, the macOS `.dmg` or the Windows `RayaSetup-0.4.0.exe` from [Releases](https://github.com/riptide-compute/raya/releases) |
 
 > **Platforms:** macOS on Apple silicon (`macos-arm64`) and Intel (`macos-x64`), Linux x64 (`linux-x64`) and

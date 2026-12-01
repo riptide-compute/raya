@@ -7,7 +7,7 @@ The [VM service protocol](../vm/service/service.md) provides access to _heap sna
 
 ## Concepts
 
-```dart
+```raya
 class R {
   var field1;
   var field2;

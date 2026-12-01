@@ -1,6 +1,6 @@
-# Live program changes in the Dart VM ("Hot reload")
+# Live program changes in the Raya VM ("Hot reload")
 
-The Dart VM can apply changes to a running (live) program, which it calls _hot reload_. The semantics are very close to those of Smalltalk, which doesn't have a name for this feature since in most Smalltalk implementations program changes can only be made in a live programming environment.
+The Raya VM can apply changes to a running (live) program, which it calls _hot reload_. The semantics are very close to those of Smalltalk, which doesn't have a name for this feature since in most Smalltalk implementations program changes can only be made in a live programming environment.
 
 The main principles of reload's behavior are
 
@@ -17,7 +17,7 @@ The program behaves as if method lookup happens at every call. Any call that run
 (In the implementation, the VM aggressively attempts to avoid method lookups by using caches and inlining. To preserve the semantics of hot reload, inline caches are cleared and inlining is unfolded at the time of a reload.)
 
 Before:
-```dart
+```raya
 class C {
   foo() => "before";
 }
@@ -30,7 +30,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 class C {
   foo() => "after";
 }
@@ -55,7 +55,7 @@ The "atoms" of reload are methods. Methods are never mutated. Changes to a metho
 Closures capture their function when they are created. A closure always has the same function before and after a change, and all invocations of a given closure run the same function.
 
 Before:
-```dart
+```raya
 class C {
   deferredPrint() {
     return () => print("before");
@@ -71,7 +71,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 class C {
   deferredPrint() {
     return () => print("after");
@@ -95,7 +95,7 @@ before
 Stack frames capture their function. A stack frame will continue to run the same function until it returns.
 
 Before:
-```dart
+```raya
 main() {
   print("before");
   reload();
@@ -104,7 +104,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 main() {
   print("after");
   reload();
@@ -123,7 +123,7 @@ before
 Hot reload does not reset fields, neither the fields of instances nor those of classes or libraries. Resetting all fields would make a hot reload equivalent to a restart.
 
 Before:
-```dart
+```raya
 var foo = "before";
 main() {
   print(foo);
@@ -133,7 +133,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 var foo = "after";
 main() {
   print(foo);
@@ -148,10 +148,10 @@ before
 before
 ```
 
-Remember that statics fields in Dart are lazily initialized. If a field has not been accessed before a change, the new initializer will run if it is accessed after the change.
+Remember that static fields in Raya are lazily initialized. If a field has not been accessed before a change, the new initializer will run if it is accessed after the change.
 
 Before:
-```dart
+```raya
 var foo = "before";
 main() {
   reload();
@@ -160,7 +160,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 var foo = "after";
 main() {
   reload();
@@ -175,7 +175,7 @@ after
 
 ## Limitations
 
-The Dart VM will reject some types of changes that it cannot handle. Changes are atomic: they are never partially applied. If a change is rejected, the program continues as if no change had been attempted.
+The Raya VM will reject some types of changes that it cannot handle. Changes are atomic: they are never partially applied. If a change is rejected, the program continues as if no change had been attempted.
 
 The cases where a reload is rejected are
 
@@ -193,16 +193,16 @@ The cases where a reload is rejected are
 
 (Changing the shape of native wrappers generally requires corresponding changes to the native code.)
 
-The Dart VM also lacks a way to migrate field values during a change. In particular, there is no way to communicate the intention of a renamed field to carry the value over from the old name to the new name. The Dart VM only sees addition and removal of unrelated fields.
+The Raya VM also lacks a way to migrate field values during a change. In particular, there is no way to communicate the intention of a renamed field to carry the value over from the old name to the new name. The Raya VM only sees addition and removal of unrelated fields.
 
 ## Defects
 
-In the following cases, the VM will accept changes, but it can produce incorrect results. Note all of these cases involve code pending on the call stack. In Flutter, reload usually happens at the top of the message loop where there is an empty call stack, so one is quite unlikely to encounter these cases in Flutter.
+In the following cases, the VM will accept changes, but it can produce incorrect results. Note all of these cases involve code pending on the call stack. When reload happens at the top of the message loop, where there is an empty call stack, one is quite unlikely to encounter these cases.
 
 - A call without an explicit receiver that changes meaning from an instance call to a static call (or vice versa), that was on the stack at the time of reload.
 
 Before:
-```dart
+```raya
 bar() => "before";
 class C {
   foo() {
@@ -217,7 +217,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 class C {
   bar() => "after";
   foo() {
@@ -246,7 +246,7 @@ before
 - A super call that was on the stack at the time of reload has a new target.
 
 Before:
-```dart
+```raya
 class A { 
   bar() => "A-bar";
 }
@@ -265,7 +265,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 class A {}
 class B extends A {
   bar() => "B-bar";
@@ -298,7 +298,7 @@ A-bar
 - A static call that was on the stack at the time of reload changes between having a target and having no target.
 
 Before:
-```dart
+```raya
 foo() => "before";
 main() {
   print(foo());
@@ -308,7 +308,7 @@ main() {
 ```
 
 After:
-```dart
+```raya
 main() {
   print(foo());
   reload();

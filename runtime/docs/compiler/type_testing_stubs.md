@@ -4,8 +4,8 @@ This page describes how type testing stubs (TTS) are implemented.
 
 ### Type Tests
 
-Explicit `<obj> as <destination-type>` checks in Dart code (also generated implicitly in CFE) compile
-in the Dart VM's IL to the `AssertAssignable` instruction.
+Explicit `<obj> as <destination-type>` checks in Raya code (also generated implicitly in CFE) compile
+in the Raya VM's IL to the `AssertAssignable` instruction.
 
 ### Type Testing Stubs
 

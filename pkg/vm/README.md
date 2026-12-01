@@ -1,1 +1,1 @@
-This package hosts VM specific Dart code and helper scripts.
+This package hosts VM specific Raya code and helper scripts.
