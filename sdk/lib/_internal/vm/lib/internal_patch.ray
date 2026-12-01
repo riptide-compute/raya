@@ -74,6 +74,20 @@ external bool rayaNestRun(
   int b3,
 );
 
+/// Raya (SP-035): the sum of a[..] * b[..] over one loop (a dot product),
+/// as an int, or null if the loop must run as written.
+@pragma("vm:external-name", "Internal_rayaNestDot")
+external int? rayaNestDot(
+  Object a,
+  Object b,
+  int s0,
+  int e0,
+  int aBase,
+  int a0,
+  int bBase,
+  int b0,
+);
+
 /// Raya (SP-035): how many loop nests ran a kernel so far (tests).
 @pragma("vm:external-name", "Internal_rayaNestCount")
 external int rayaNestCount();

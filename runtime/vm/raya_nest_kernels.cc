@@ -308,10 +308,6 @@ void WriteRow(const DstRow& d, const int32_t* v, int64_t n, bool store,
   }
 }
 
-inline void WriteOne(const DstRow& d, int64_t k, int64_t v, bool store) {
-  const int64_t i = d.index + k;
-  StoreElem(d.data, d.elem, i, store ? v : WAdd(LoadElem(d.data, d.elem, i), v));
-}
 
 // ---------------------------------------------------------------------------
 // CORR kernels. A kernel computes int32 sums for `nblocks` blocks of
@@ -609,8 +605,51 @@ void PackBX64(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
   }
 }
 
-// B with unit column step (row-major K x N, the row form): pack rows 4 at a
-// time, 32 columns per group.
+// Byte dot product: VPDPBUSD with b moved to signed (b - 128), four
+// accumulators of 64 bytes; a * b = a * (b - 128) + 128 a, and VPSADBW sums
+// a. A lane gains at most 4 * 255 * 128 per step, so 8192 steps stay inside
+// int32 before they are widened.
+RN_AVX512 uint64_t DotX64U8(const uint8_t* a, const uint8_t* b, int64_t n) {
+  const __m512i bias = _mm512_set1_epi8(static_cast<char>(0x80));
+  const __m512i zero = _mm512_setzero_si512();
+  __m512i tot = zero, suma = zero;
+  int64_t i = 0;
+  while (n - i >= 64) {
+    __m512i c0 = zero, c1 = zero, c2 = zero, c3 = zero;
+    int64_t steps = (n - i) / 256;
+    if (steps > 8192) steps = 8192;
+    const int64_t lim = i + steps * 256;
+    for (; i < lim; i += 256) {
+      const __m512i a0 = _mm512_loadu_si512(a + i);
+      const __m512i a1 = _mm512_loadu_si512(a + i + 64);
+      const __m512i a2 = _mm512_loadu_si512(a + i + 128);
+      const __m512i a3 = _mm512_loadu_si512(a + i + 192);
+      c0 = _mm512_dpbusd_epi32(c0, a0, _mm512_xor_si512(_mm512_loadu_si512(b + i), bias));
+      c1 = _mm512_dpbusd_epi32(c1, a1, _mm512_xor_si512(_mm512_loadu_si512(b + i + 64), bias));
+      c2 = _mm512_dpbusd_epi32(c2, a2, _mm512_xor_si512(_mm512_loadu_si512(b + i + 128), bias));
+      c3 = _mm512_dpbusd_epi32(c3, a3, _mm512_xor_si512(_mm512_loadu_si512(b + i + 192), bias));
+      suma = _mm512_add_epi64(suma, _mm512_add_epi64(
+          _mm512_add_epi64(_mm512_sad_epu8(a0, zero), _mm512_sad_epu8(a1, zero)),
+          _mm512_add_epi64(_mm512_sad_epu8(a2, zero), _mm512_sad_epu8(a3, zero))));
+    }
+    if (steps == 0) {
+      for (; i + 64 <= n; i += 64) {
+        const __m512i a0 = _mm512_loadu_si512(a + i);
+        c0 = _mm512_dpbusd_epi32(c0, a0, _mm512_xor_si512(_mm512_loadu_si512(b + i), bias));
+        suma = _mm512_add_epi64(suma, _mm512_sad_epu8(a0, zero));
+      }
+    }
+    const __m512i cs[4] = {c0, c1, c2, c3};
+    for (int q = 0; q < 4; q++) {
+      tot = _mm512_add_epi64(tot, _mm512_cvtepi32_epi64(_mm512_castsi512_si256(cs[q])));
+      tot = _mm512_add_epi64(tot, _mm512_cvtepi32_epi64(_mm512_extracti64x4_epi64(cs[q], 1)));
+    }
+  }
+  uint64_t s = static_cast<uint64_t>(_mm512_reduce_add_epi64(tot)) +
+               (static_cast<uint64_t>(_mm512_reduce_add_epi64(suma)) << 7);
+  for (; i < n; i++) s += static_cast<uint64_t>(a[i]) * b[i];
+  return s;
+}
 #endif  // RAYA_NEST_X64
 
 // ===========================================================================
@@ -740,6 +779,64 @@ RN_I8MM void CorrNeonSplit(int32_t* acc, int64_t o_begin, int64_t nblocks,
       vst4q_s32(out + 16 * s, t);
     }
   }
+}
+
+// Byte dot products: UDOT / SDOT into eight 32-bit accumulators, widened
+// every 8192 steps (a lane gains at most 4 * 255 * 255 per step).
+template <bool kSigned>
+RN_DOT uint64_t DotNeon(const uint8_t* a, const uint8_t* b, int64_t n) {
+  uint64x2_t tu = vdupq_n_u64(0);
+  int64x2_t ts = vdupq_n_s64(0);
+  int64_t i = 0;
+  while (n - i >= 16) {
+    uint32x4_t u[8];
+    int32x4_t v[8];
+    for (int q = 0; q < 8; q++) {
+      u[q] = vdupq_n_u32(0);
+      v[q] = vdupq_n_s32(0);
+    }
+    int64_t steps = (n - i) / 128;
+    if (steps > 8192) steps = 8192;
+    const int64_t lim = i + steps * 128;
+    for (; i < lim; i += 128) {
+      for (int q = 0; q < 8; q++) {
+        if (kSigned) {
+          v[q] = vdotq_s32(v[q], vld1q_s8(reinterpret_cast<const int8_t*>(a + i + 16 * q)),
+                           vld1q_s8(reinterpret_cast<const int8_t*>(b + i + 16 * q)));
+        } else {
+          u[q] = vdotq_u32(u[q], vld1q_u8(a + i + 16 * q), vld1q_u8(b + i + 16 * q));
+        }
+      }
+    }
+    if (steps == 0) {
+      for (; i + 16 <= n; i += 16) {
+        if (kSigned) {
+          v[0] = vdotq_s32(v[0], vld1q_s8(reinterpret_cast<const int8_t*>(a + i)),
+                           vld1q_s8(reinterpret_cast<const int8_t*>(b + i)));
+        } else {
+          u[0] = vdotq_u32(u[0], vld1q_u8(a + i), vld1q_u8(b + i));
+        }
+      }
+    }
+    for (int q = 0; q < 8; q++) {
+      if (kSigned) {
+        ts = vpadalq_s32(ts, v[q]);
+      } else {
+        tu = vpadalq_u32(tu, u[q]);
+      }
+    }
+  }
+  uint64_t s = kSigned ? static_cast<uint64_t>(vgetq_lane_s64(ts, 0) + vgetq_lane_s64(ts, 1))
+                       : vgetq_lane_u64(tu, 0) + vgetq_lane_u64(tu, 1);
+  for (; i < n; i++) {
+    if (kSigned) {
+      s += static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(a[i])) *
+                                 static_cast<int8_t>(b[i]));
+    } else {
+      s += static_cast<uint64_t>(a[i]) * b[i];
+    }
+  }
+  return s;
 }
 
 // GEMM with UMMLA: 8 x 8 outputs per step, 16 accumulators of 2 x 2.
@@ -1055,15 +1152,20 @@ bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
     if (chunk > txp) chunk = txp;
   }
   ArenaScope arena;
-  // Weights: packed, and their values for the scalar tails.
-  int32_t* wv = static_cast<int32_t*>(arena.Take(KH * TX * 4));
   size_t wbytes = k->pack == kPackI16 ? KH * txp * 2 : KH * txp * (k->pack == kPackSplit ? 2 : 1);
   void* wp = arena.Take(wbytes, /*zero=*/true);
   const uint8_t** xrows =
       static_cast<const uint8_t**>(arena.Take(KH * sizeof(uint8_t*)));
+  const uint8_t** srows =
+      static_cast<const uint8_t**>(arena.Take(KH * sizeof(uint8_t*)));
+  int64_t* xoff = static_cast<int64_t*>(arena.Take(KH * 8));
+  // The last blocks of a row read a zero-padded copy of x.
+  const int64_t srow = RoundUp(k->block + txp + k->slack + 64, 64);
+  uint8_t* sx = static_cast<uint8_t*>(arena.Take(KH * srow));
   constexpr int64_t kChunk = 4096;
   int32_t* acc = static_cast<int32_t*>(arena.Take((kChunk + 256) * 4));
-  if (wv == nullptr || wp == nullptr || xrows == nullptr || acc == nullptr) {
+  if (wp == nullptr || xrows == nullptr || srows == nullptr || xoff == nullptr ||
+      sx == nullptr || acc == nullptr) {
     *what = "corr: out of memory";
     return false;
   }
@@ -1071,7 +1173,6 @@ bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
     for (int64_t tx = 0; tx < TX; tx++) {
       const int64_t ix = w.base + w_ty * ty + w_tx * tx;
       const int32_t v = static_cast<int32_t>(LoadElem(w.data, welem, ix));
-      wv[ty * TX + tx] = v;
       switch (k->pack) {
         case kPackU8:
           static_cast<uint8_t*>(wp)[ty * txp + tx] = static_cast<uint8_t>(v);
@@ -1104,6 +1205,7 @@ bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
     for (int64_t ty = 0; ty < KH; ty++) {
       const int64_t off = x.base + x_oy * oy + x_ty * ty;
       xrows[ty] = xdata + off;
+      xoff[ty] = off;
       if (off > max_off) max_off = off;
     }
     // Blocks whose reads stay inside x.
@@ -1123,15 +1225,29 @@ bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
         WriteRow(dc, acc, cn, store && u0 == 0, unsigned_sum);
       }
     }
-    // Tail outputs, exactly.
-    for (int64_t o = covered; o < OX; o++) {
-      int64_t sum = 0;
+    // The rest, a block at a time from zero-padded copies: a valid output's
+    // reads are inside x (the range check), so inside the copy.
+    for (int64_t o0 = covered; o0 < OX; o0 += k->block) {
+      const int64_t cnt = OX - o0 < k->block ? OX - o0 : k->block;
       for (int64_t ty = 0; ty < KH; ty++) {
-        const uint8_t* xr = xrows[ty] + o;
-        const int32_t* wr = wv + ty * TX;
-        for (int64_t tx = 0; tx < TX; tx++) sum += static_cast<int64_t>(wr[tx]) * xr[tx];
+        uint8_t* r = sx + ty * srow;
+        int64_t len = xlen - (xoff[ty] + o0);
+        if (len > srow) len = srow;
+        if (len < 0) len = 0;
+        memcpy(r, xrows[ty] + o0, len);
+        memset(r + len, 0, srow - len);
+        srows[ty] = r;
       }
-      WriteOne(d, o, sum, store);
+      g.xrows = srows;
+      for (int64_t u0 = 0; u0 < txp; u0 += chunk) {
+        g.u_begin = u0;
+        g.u_end = u0 + chunk < txp ? u0 + chunk : txp;
+        k->fn(acc, 0, 1, g);
+        DstRow dc = d;
+        dc.index += o0;
+        WriteRow(dc, acc, cnt, store && u0 == 0, unsigned_sum);
+      }
+      g.xrows = xrows;
     }
   }
   *what = k->name;
@@ -1324,6 +1440,63 @@ const char* IsaName(Isa isa) {
       return "x64-amx-int8";
   }
   return "?";
+}
+
+bool RunDot(const Nest& in, int64_t* sum, const char** what) {
+  const char* dummy;
+  if (what == nullptr) what = &dummy;
+  const Isa isa = ActiveIsa();
+  if (isa == kIsaNone) {
+    *what = "no kernels on this CPU";
+    return false;
+  }
+  if (in.depth != 1 || in.trip[0] <= 0) {
+    *what = "dot: shape";
+    return false;
+  }
+  if (!InRange(in.a, in) || !InRange(in.b, in)) {
+    *what = "index out of range";
+    return false;
+  }
+  Array a = in.a, b = in.b;
+  if (a.coef[0] == -1 && b.coef[0] == -1) {
+    a.base += -(in.trip[0] - 1);
+    b.base += -(in.trip[0] - 1);
+    a.coef[0] = b.coef[0] = 1;
+  }
+  if (a.coef[0] != 1 || b.coef[0] != 1) {
+    *what = "dot: strides";
+    return false;
+  }
+  const uint8_t* pa = static_cast<const uint8_t*>(a.data) + a.base;
+  const uint8_t* pb = static_cast<const uint8_t*>(b.data) + b.base;
+  const int64_t n = in.trip[0];
+#if defined(RAYA_NEST_X64)
+  if (isa >= kIsaX64Vnni && a.elem == kU8 && b.elem == kU8) {
+    *sum = static_cast<int64_t>(DotX64U8(pa, pb, n));
+    *what = "x64-vnni-dot-vpdpbusd";
+    return true;
+  }
+#endif
+#if defined(RAYA_NEST_ARM64)
+  if (isa >= kIsaArmDot && isa < kIsaX64Vnni) {
+    if (a.elem == kU8 && b.elem == kU8) {
+      *sum = static_cast<int64_t>(DotNeon<false>(pa, pb, n));
+      *what = "arm64-udot-dot";
+      return true;
+    }
+    if (a.elem == kI8 && b.elem == kI8) {
+      *sum = static_cast<int64_t>(DotNeon<true>(pa, pb, n));
+      *what = "arm64-sdot-dot";
+      return true;
+    }
+  }
+#endif
+  (void)pa;
+  (void)pb;
+  (void)n;
+  *what = "dot: element types";
+  return false;
 }
 
 void RunScalar(const Nest& n) {

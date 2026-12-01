@@ -112,6 +112,10 @@ class _RayaNests {
     'raya:_internal',
     'rayaNestRun',
   );
+  late final Procedure _dot = coreTypes.index.getTopLevelProcedure(
+    'raya:_internal',
+    'rayaNestDot',
+  );
   late final Procedure _numPlus = coreTypes.index.getProcedure('raya:core', 'num', '+');
   late final Procedure _numMinus = coreTypes.index.getProcedure('raya:core', 'num', '-');
   late final Procedure _numTimes = coreTypes.index.getProcedure('raya:core', 'num', '*');
@@ -133,7 +137,7 @@ class _RayaNests {
     final done = <ForStatement>{};
     for (final loop in loops) {
       if (_insideAny(loop, done)) continue;
-      if (_tryNest(loop)) done.add(loop);
+      if (_tryNest(loop) || _tryDot(loop)) done.add(loop);
     }
   }
 
@@ -145,15 +149,72 @@ class _RayaNests {
     return false;
   }
 
-  bool _tryNest(ForStatement root) {
+  void _reset(ForStatement root) {
     _counters.clear();
     _linearLocals.clear();
     _elementLocals.clear();
     _lets.clear();
     _assignCount.clear();
-    final setCollector = _SetCollector(_assignCount);
-    root.accept(setCollector);
+    root.accept(_SetCollector(_assignCount));
     _assigned = _assignCount.keys.toSet();
+  }
+
+  /// `for (...) s += x[e] * y[e'];` with `s` declared before the loop: the
+  /// sum comes back from one call, `s += #r`, or the loop runs as written.
+  bool _tryDot(ForStatement root) {
+    _reset(root);
+    final m = _Match();
+    final loop = _header(root);
+    if (loop == null) return false;
+    _counters.add(loop.counter);
+    m.loops.add(loop);
+    final labels = <LabeledStatement>[];
+    final body = _statements(root.body, labels);
+    if (body == null || body.length != 1) return false;
+    final st = body.single;
+    if (st is! ExpressionStatement) return false;
+    final set = st.expression;
+    if (set is! VariableSet) return false;
+    final sum = set.variable;
+    if (sum == loop.counter || !_isIntType(sum.type) || sum is LateVariable) return false;
+    if ((_assignCount[sum] ?? 0) != 1) return false;
+    final add = set.value;
+    if (add is! InstanceInvocation || add.name.text != '+' || add.arguments.positional.length != 1) return false;
+    if (add.receiver is! VariableGet || (add.receiver as VariableGet).variable != sum) return false;
+    if (!_matchProduct(add.arguments.positional.single, m)) return false;
+    final intType = coreTypes.intNonNullableRawType;
+    final args = <Expression>[
+      VariableGet(m.a!.list),
+      VariableGet(m.b!.list),
+      _clone(loop.start),
+      _clone(loop.end),
+    ];
+    for (final access in [m.a!, m.b!]) {
+      args.add(_cloneOrNull(access.index.constant) ?? IntLiteral(0));
+      args.add(_cloneOrNull(access.index.coef[loop.counter]) ?? IntLiteral(0));
+    }
+    final r = SyntheticVariable(
+      cosmeticName: ':raya-dot',
+      initializer: StaticInvocation(_dot, Arguments(args))..fileOffset = root.fileOffset,
+      type: coreTypes.intNullableRawType,
+      isFinal: true,
+    )..fileOffset = root.fileOffset;
+    final guard = IfStatement(
+      EqualsNull(VariableGet(r)),
+      EmptyStatement(),
+      ExpressionStatement(VariableSet(sum, _binary(_numPlus, VariableGet(sum), VariableGet(r, intType)))),
+    )..fileOffset = root.fileOffset;
+    final block = Block([
+      VariableStatement(VariableDeclaration(r)..fileOffset = root.fileOffset),
+      guard,
+    ])..fileOffset = root.fileOffset;
+    root.replaceWith(block);
+    guard.then = root..parent = guard;
+    return true;
+  }
+
+  bool _tryNest(ForStatement root) {
+    _reset(root);
     final m = _Match();
     if (!_matchLoop(root, m)) return false;
     if (m.loops.length < 2 || m.dst == null) return false;
@@ -209,24 +270,25 @@ class _RayaNests {
     return null;
   }
 
-  bool _matchLoop(ForStatement f, _Match m) {
-    if (m.loops.length == _maxDepth) return false;
-    if (f.variables.length != 1) return false;
+  /// `for (var i = start; i < end; i++)` with invariant start and end and
+  /// `i` set only by the update.
+  _Loop? _header(ForStatement f) {
+    if (f.variables.length != 1) return null;
     final counter = f.variables.single.variable;
-    if (!_isIntType(counter.type) || counter is LateVariable) return false;
+    if (!_isIntType(counter.type) || counter is LateVariable) return null;
     final init = counter.initializer;
-    if (init == null) return false;
+    if (init == null) return null;
     final start = _invariantExpression(init);
-    if (start == null) return false;
+    if (start == null) return null;
     final cond = f.condition;
-    if (cond is! InstanceInvocation || cond.name.text != '<' || cond.arguments.positional.length != 1) return false;
+    if (cond is! InstanceInvocation || cond.name.text != '<' || cond.arguments.positional.length != 1) return null;
     final recv = cond.receiver;
-    if (recv is! VariableGet || recv.variable != counter) return false;
+    if (recv is! VariableGet || recv.variable != counter) return null;
     final end = _invariantExpression(cond.arguments.positional.single);
-    if (end == null) return false;
-    if (f.updates.length != 1) return false;
+    if (end == null) return null;
+    if (f.updates.length != 1) return null;
     final upd = f.updates.single;
-    if (upd is! VariableSet || upd.variable != counter) return false;
+    if (upd is! VariableSet || upd.variable != counter) return null;
     final inc = upd.value;
     if (inc is! InstanceInvocation ||
         inc.name.text != '+' ||
@@ -234,11 +296,18 @@ class _RayaNests {
         (inc.receiver as VariableGet).variable != counter ||
         inc.arguments.positional.length != 1 ||
         _intValue(inc.arguments.positional.single) != 1) {
-      return false;
+      return null;
     }
-    if ((_assignCount[counter] ?? 0) != 1) return false;
-    _counters.add(counter);
-    m.loops.add(_Loop(f, counter, start, end));
+    if ((_assignCount[counter] ?? 0) != 1) return null;
+    return _Loop(f, counter, start, end);
+  }
+
+  bool _matchLoop(ForStatement f, _Match m) {
+    if (m.loops.length == _maxDepth) return false;
+    final loop = _header(f);
+    if (loop == null) return false;
+    _counters.add(loop.counter);
+    m.loops.add(loop);
     return _matchBody(f.body, m);
   }
 
@@ -360,28 +429,11 @@ class _RayaNests {
     if ((_assignCount[s] ?? 0) != 1) return false;
     // The reduction loop: header like any loop, body exactly the sum.
     if (m.loops.length == _maxDepth) return false;
-    if (loop.variables.length != 1) return false;
-    final k = loop.variables.single.variable;
-    final kInit = k.initializer;
-    if (!_isIntType(k.type) || kInit == null) return false;
-    final start = _invariantExpression(kInit);
-    final cond = loop.condition;
-    if (start == null || cond is! InstanceInvocation || cond.name.text != '<') return false;
-    if (cond.receiver is! VariableGet || (cond.receiver as VariableGet).variable != k) return false;
-    final end = _invariantExpression(cond.arguments.positional.single);
-    if (end == null || loop.updates.length != 1) return false;
-    final upd = loop.updates.single;
-    if (upd is! VariableSet || upd.variable != k || (_assignCount[k] ?? 0) != 1) return false;
-    final inc = upd.value;
-    if (inc is! InstanceInvocation ||
-        inc.name.text != '+' ||
-        inc.receiver is! VariableGet ||
-        (inc.receiver as VariableGet).variable != k ||
-        _intValue(inc.arguments.positional.single) != 1) {
-      return false;
-    }
+    final header = _header(loop);
+    if (header == null) return false;
+    final k = header.counter;
     _counters.add(k);
-    m.loops.add(_Loop(loop, k, start, end));
+    m.loops.add(header);
     final labels = <LabeledStatement>[];
     final body = _statements(loop.body, labels);
     if (body == null || body.length != 1) return false;

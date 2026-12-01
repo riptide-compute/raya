@@ -8,6 +8,8 @@
 // returns true, or returns false having written nothing, and the loops run
 // as written.
 
+#include <string.h>
+
 #include <atomic>
 
 #include "vm/bootstrap_natives.h"
@@ -158,6 +160,44 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestRun, 0, 27) {
     OS::PrintErr("raya-nest: %s %s\n", ran ? "kernel" : "as written", what);
   }
   return Bool::Get(ran).ptr();
+}
+
+// rayaNestDot(a, b, s0, e0, a base, a c0, b base, b c0): the sum of the
+// products over one loop, or null.
+DEFINE_NATIVE_ENTRY(Internal_rayaNestDot, 0, 8) {
+  if (!FLAG_raya_nest_kernels) return Object::null();
+  raya_nest::Nest n;
+  memset(&n, 0, sizeof(n));
+  n.depth = 1;
+  const Object& a = Object::Handle(zone, arguments->NativeArgAt(0));
+  const Object& b = Object::Handle(zone, arguments->NativeArgAt(1));
+  if (!RayaNestArray(a, /*writable=*/false, &n.a) ||
+      !RayaNestArray(b, /*writable=*/false, &n.b)) {
+    return Object::null();
+  }
+  const int64_t start = RayaNestInt(arguments, 2);
+  const int64_t end = RayaNestInt(arguments, 3);
+  if (__builtin_sub_overflow(end, start, &n.trip[0])) return Object::null();
+  const int64_t ac = RayaNestInt(arguments, 5);
+  const int64_t bc = RayaNestInt(arguments, 7);
+  n.a.base = WrapAdd(RayaNestInt(arguments, 4), WrapMul(ac, start));
+  n.a.coef[0] = ac;
+  n.b.base = WrapAdd(RayaNestInt(arguments, 6), WrapMul(bc, start));
+  n.b.coef[0] = bc;
+  raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+  const char* what = "";
+  int64_t sum = 0;
+  bool ran;
+  {
+    NoSafepointScope no_safepoint;
+    ran = raya_nest::RunDot(n, &sum, &what);
+  }
+  if (FLAG_trace_raya_nest) {
+    OS::PrintErr("raya-nest: %s %s\n", ran ? "kernel" : "as written", what);
+  }
+  if (!ran) return Object::null();
+  raya_nest_runs.fetch_add(1, std::memory_order_relaxed);
+  return Integer::New(sum);
 }
 
 DEFINE_NATIVE_ENTRY(Internal_rayaNestCount, 0, 0) {
