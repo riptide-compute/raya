@@ -1599,6 +1599,13 @@ void StoreIndexedInstr::PrintOperandsTo(BaseTextBuffer* f) const {
 }
 
 // Raya (SP-036).
+void RayaMulHighInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  f->AddString(is_unsigned() ? "u64, " : "s64, ");
+  left()->PrintTo(f);
+  f->AddString(", ");
+  right()->PrintTo(f);
+}
+
 void RayaNestInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   f->Printf("%s, code %" Pd, kind() == kDot ? "dot" : "poly", code());
   for (intptr_t i = 0; i < InputCount(); i++) {

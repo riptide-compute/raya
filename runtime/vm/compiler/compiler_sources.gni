@@ -90,6 +90,8 @@ compiler_sources = [
   "backend/raya_addressing.h",
   "backend/raya_checks.cc",
   "backend/raya_checks.h",
+  "backend/raya_int_wide.cc",
+  "backend/raya_int_wide.h",
   "backend/raya_nest_codegen.cc",
   "backend/raya_nest_codegen.h",
   "backend/raya_nest_codegen_arm64.cc",

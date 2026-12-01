@@ -311,6 +311,25 @@ void ConstantPropagator::VisitRayaNest(RayaNestInstr* instr) {
   SetValue(instr, non_constant_);
 }
 
+// Raya (SP-037).
+void ConstantPropagator::VisitRayaMulHigh(RayaMulHighInstr* instr) {
+  const Object& left = instr->left()->definition()->constant_value();
+  const Object& right = instr->right()->definition()->constant_value();
+  if (IsNonConstant(left) || IsNonConstant(right)) {
+    SetValue(instr, non_constant_);
+    return;
+  }
+  if (IsUnknown(left) || IsUnknown(right)) return;
+  if (left.IsInteger() && right.IsInteger()) {
+    const int64_t result = RayaMulHighInstr::Compute(
+        Integer::Cast(left).Value(), Integer::Cast(right).Value(),
+        instr->is_unsigned());
+    SetValue(instr, Integer::ZoneHandle(Z, Integer::NewCanonical(result)));
+  } else {
+    SetValue(instr, non_constant_);
+  }
+}
+
 void ConstantPropagator::VisitDeoptimize(DeoptimizeInstr* instr) {
   // TODO(vegorov) remove all code after DeoptimizeInstr as dead.
 }

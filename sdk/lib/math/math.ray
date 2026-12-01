@@ -253,3 +253,70 @@ external double exp(num x);
 /// Returns negative infinity if [x] is equal to zero.
 /// Returns NaN if [x] is NaN or less than zero.
 external double log(num x);
+
+/// The high 64 bits of the 128-bit product of [a] and [b], as signed
+/// 64-bit integers.
+///
+/// `a * b` gives the low 64 bits of the product (it wraps modulo 2^64), so
+/// `mulHigh(a, b)` and `a * b` together are the exact 128-bit product:
+/// `mulHigh(a, b) * 2^64 + (a * b as unsigned)`. Equivalently, it is
+/// `(a * b) ~/ 2^64` rounded towards negative infinity, computed exactly.
+///
+/// This is what exact arithmetic on large integers needs to add 64-bit
+/// products into 128- or 192-bit sums without overflow:
+/// ```raya
+/// var lo = 0, hi = 0; // a 128-bit sum, lo unsigned
+/// for (var i = 0; i < a.length; i++) {
+///   final pLo = a[i] * b[i], pHi = mulHigh(a[i], b[i]);
+///   final s = lo + pLo;
+///   // the carry out of the low word: s < lo as unsigned numbers
+///   hi += pHi + ((s ^ 0x8000000000000000) < (lo ^ 0x8000000000000000) ? 1 : 0);
+///   lo = s;
+/// }
+/// ```
+///
+/// In AOT and optimized code on arm64 this is one SMULH instruction, and on
+/// x64 one IMUL; elsewhere it is computed in Raya.
+///
+/// On the web, where an [int] is a JavaScript number, the result is the high
+/// 64 bits of the exact product of the two (safe-integer) values.
+@pragma('raya:intrinsic', 'mulhi.s64')
+int mulHigh(int a, int b) {
+  if (_intsAreDoubles) {
+    return ((BigInt.from(a) * BigInt.from(b)) >> 64).toInt();
+  }
+  var high = mulHighUnsigned(a, b);
+  if (a < 0) high -= b;
+  if (b < 0) high -= a;
+  return high;
+}
+
+/// The high 64 bits of the 128-bit product of [a] and [b], both read as
+/// unsigned 64-bit integers (0 to 2^64 - 1).
+///
+/// The result is the high word, also as an unsigned 64-bit value in an [int]:
+/// a negative [int] here means a value of 2^63 or more. Together with
+/// `a * b` (the low 64 bits) it is the exact 128-bit product.
+///
+/// In AOT and optimized code on arm64 this is one UMULH instruction, and on
+/// x64 one MUL; elsewhere it is computed in Raya.
+@pragma('raya:intrinsic', 'mulhi.u64')
+int mulHighUnsigned(int a, int b) {
+  if (_intsAreDoubles) {
+    return ((BigInt.from(a).toUnsigned(64) * BigInt.from(b).toUnsigned(64)) >>
+            64)
+        .toSigned(64)
+        .toInt();
+  }
+  const mask32 = 0xFFFFFFFF;
+  final a0 = a & mask32, a1 = a >>> 32;
+  final b0 = b & mask32, b1 = b >>> 32;
+  // Each partial product is below 2^64 as an unsigned number.
+  final p00 = a0 * b0, p01 = a0 * b1, p10 = a1 * b0, p11 = a1 * b1;
+  final middle = (p00 >>> 32) + (p01 & mask32) + (p10 & mask32);
+  return p11 + (p01 >>> 32) + (p10 >>> 32) + (middle >>> 32);
+}
+
+/// True where an [int] is a JavaScript number (raya2js), so 64-bit
+/// bit operations aren't available.
+const bool _intsAreDoubles = identical(1, 1.0);

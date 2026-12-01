@@ -26,6 +26,45 @@ at a fixed width, which keeps memory small and lets the hardware work on many
 of them at once (see [SIMD](performance/simd.md) and
 [matrix maths](performance/matrix.md)).
 
+## Past 64 bits without `BigInt`: `mulHigh`
+
+The product of two 64-bit integers can need 128 bits. `a * b` gives the low
+64 bits (it wraps); `raya:math` gives the high 64 bits:
+
+- `mulHigh(a, b)`: the high word of the signed 128-bit product;
+- `mulHighUnsigned(a, b)`: the same with both read as unsigned 64-bit numbers.
+
+Together, `mulHigh(a, b)` and `a * b` are the exact product. In AOT and
+optimized code each call is one instruction (SMULH or UMULH on arm64, IMUL or
+MUL on x64), so a sum of products can be kept exact in two or three machine
+words, with no `BigInt` and no allocation:
+
+```raya-fragment
+import 'raya:math';
+
+/// The exact sum of a[i] * b[i] as a signed 128-bit number (hi, lo).
+(int, int) dot128(List<int> a, List<int> b) {
+  var lo = 0, hi = 0;
+  for (var i = 0; i < a.length; i++) {
+    final pLo = a[i] * b[i], pHi = mulHigh(a[i], b[i]);
+    final s = lo + pLo;
+    // The carry out of the low word: s < lo as unsigned numbers.
+    final carry = (s ^ 0x8000000000000000) < (lo ^ 0x8000000000000000) ? 1 : 0;
+    hi += pHi + carry;
+    lo = s;
+  }
+  return (hi, lo);
+}
+```
+
+This is how exact polynomial arithmetic accumulates counts that outgrow
+64 bits in one pass (two or three words per count), instead of repeating the
+work modulo several primes. Elsewhere (the JIT before a function is
+optimized, `--no-raya-int-intrinsics`, other CPUs) the functions compute the
+same result in Raya; on the web, where an `int` is a JavaScript number, they
+use `BigInt`. The guarding tests are `raya_mul_high_test.ray`,
+`raya_mul_high_il_test.ray` and `mul_high_test.ray`.
+
 ## The 45° test, exact in quadrances and spreads
 
 Two non-zero vectors `u` and `v` are at most 45° apart when the cosine of the

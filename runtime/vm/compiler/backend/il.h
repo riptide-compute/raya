@@ -544,6 +544,7 @@ struct InstrAttrs {
   M(Deoptimize, kNoGC)                                                         \
   M(SimdOp, kNoGC)                                                             \
   M(RayaNest, kNoGC) /* Raya (SP-036) */                                       \
+  M(RayaMulHigh, kNoGC) /* Raya (SP-037) */                                    \
   M(Suspend, _)
 
 #define FOR_EACH_STEM_INSTRUCTION(M)                                           \
@@ -11488,6 +11489,60 @@ class RayaNestInstr : public VariadicDefinition {
 
  private:
   DISALLOW_COPY_AND_ASSIGN(RayaNestInstr);
+};
+
+// Raya (SP-037): the high 64 bits of the 128-bit product of two int64
+// values, signed (SMULH / IMUL) or unsigned (UMULH / MUL). It replaces a call
+// to a function carrying @pragma('raya:intrinsic', 'mulhi.s64' | 'mulhi.u64')
+// (raya:math mulHigh / mulHighUnsigned; raya_int_wide.cc). arm64 and x64.
+class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
+ public:
+  RayaMulHighInstr(Value* left,
+                   Value* right,
+                   bool is_unsigned,
+                   intptr_t deopt_id)
+      : TemplateDefinition(deopt_id), is_unsigned_(is_unsigned) {
+    SetInputAt(0, left);
+    SetInputAt(1, right);
+  }
+
+  DECLARE_INSTRUCTION(RayaMulHigh)
+
+  Value* left() const { return inputs_[0]; }
+  Value* right() const { return inputs_[1]; }
+  bool is_unsigned() const { return is_unsigned_; }
+
+  // The exact high word, as the instruction computes it.
+  static int64_t Compute(int64_t a, int64_t b, bool is_unsigned);
+
+  virtual Representation representation() const { return kUnboxedInt64; }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return kUnboxedInt64;
+  }
+  virtual CompileType ComputeType() const {
+    return CompileType::FromUnboxedRepresentation(kUnboxedInt64);
+  }
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual intptr_t DeoptimizationTarget() const {
+    // The deopt id comes from the replaced call; the unboxing of the inputs
+    // may need it (this instruction itself can't deoptimize).
+    return GetDeoptId();
+  }
+  virtual bool AttributesEqual(const Instruction& other) const {
+    return is_unsigned_ == other.AsRayaMulHigh()->is_unsigned_;
+  }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F) F(const bool, is_unsigned_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaMulHighInstr,
+                                          TemplateDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaMulHighInstr);
 };
 
 // Generic instruction to call 1-argument stubs specified using [StubId].
