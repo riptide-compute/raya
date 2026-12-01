@@ -1,0 +1,115 @@
+// Raya (SP-037) guarding test: raya:math mulHigh / mulHighUnsigned give the
+// exact high 64 bits of the 128-bit product, signed and unsigned, in every
+// mode: the instruction (SMULH / UMULH on arm64, IMUL / MUL on x64) in
+// optimized JIT and AOT code, the Raya body with the intrinsic off, and
+// constant folding. Each type's edges, every pair of a set of boundary
+// values, and random values of every bit width, against BigInt. It also
+// checks the 128-bit sums the API is for (with the carry), against BigInt.
+//
+// VMOptions=
+// VMOptions=--no-raya-int-intrinsics
+// VMOptions=--optimization-counter-threshold=10 --no-background-compilation
+
+import 'raya:math';
+
+import 'package:expect/expect.ray';
+
+final _two64 = BigInt.one << 64;
+
+int refHigh(int a, int b) =>
+    ((BigInt.from(a) * BigInt.from(b)) >> 64).toSigned(64).toInt();
+
+int refHighU(int a, int b) =>
+    ((BigInt.from(a).toUnsigned(64) * BigInt.from(b).toUnsigned(64)) >> 64)
+        .toSigned(64)
+        .toInt();
+
+@pragma('vm:never-inline')
+int high(int a, int b) => mulHigh(a, b);
+
+@pragma('vm:never-inline')
+int highU(int a, int b) => mulHighUnsigned(a, b);
+
+// Both results from one function, so CSE and register allocation of two
+// RayaMulHighs (and the same value twice) are exercised too.
+@pragma('vm:never-inline')
+int both(int a, int b) => mulHigh(a, b) ^ (mulHighUnsigned(a, b) * 3) ^ mulHigh(a, a);
+
+int refBoth(int a, int b) => refHigh(a, b) ^ (refHighU(a, b) * 3) ^ refHigh(a, a);
+
+// A 128-bit sum of products, (hi:lo), lo unsigned: the use the API is for.
+@pragma('vm:never-inline')
+List<int> sum128(List<int> a, List<int> b) {
+  var lo = 0, hi = 0;
+  for (var i = 0; i < a.length; i++) {
+    final pLo = a[i] * b[i], pHi = mulHigh(a[i], b[i]);
+    final s = lo + pLo;
+    hi += pHi + ((s ^ 0x8000000000000000) < (lo ^ 0x8000000000000000) ? 1 : 0);
+    lo = s;
+  }
+  return [lo, hi];
+}
+
+const edges = <int>[
+  0, 1, -1, 2, -2, 3, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF, 0x100000000,
+  -0x80000000, -0x100000000, 0x7FFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFE,
+  -0x8000000000000000, -0x7FFFFFFFFFFFFFFF, 0x4000000000000000,
+  0x5555555555555555, -0x5555555555555556, 0x123456789ABCDEF0,
+  0xFFFFFFFF00000000, 0xFFFFFFFFFFFFFFFF, 1 << 62, -(1 << 62),
+];
+
+void check(int a, int b) {
+  final want = refHigh(a, b), wantU = refHighU(a, b);
+  if (high(a, b) != want || mulHigh(a, b) != want) {
+    Expect.fail('mulHigh($a, $b) = ${high(a, b)}, want $want');
+  }
+  if (highU(a, b) != wantU || mulHighUnsigned(a, b) != wantU) {
+    Expect.fail('mulHighUnsigned($a, $b) = ${highU(a, b)}, want $wantU');
+  }
+  Expect.equals(refBoth(a, b), both(a, b), 'both($a, $b)');
+}
+
+void main() {
+  // Constants (folded when the intrinsic is on).
+  Expect.equals(0, mulHigh(1, 1));
+  Expect.equals(-1, mulHigh(-1, 1));
+  Expect.equals(0, mulHigh(-1, -1));
+  Expect.equals(0x4000000000000000, mulHigh(-0x8000000000000000, -0x8000000000000000));
+  Expect.equals(-2, mulHighUnsigned(-1, -1)); // (2^64 - 1)^2 >> 64 = 2^64 - 2
+  Expect.equals(0, mulHighUnsigned(-1, 1)); // (2^64 - 1) * 1 < 2^64
+  Expect.equals(0x3FFFFFFFFFFFFFFF, mulHigh(0x7FFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF));
+  Expect.equals(1, mulHigh(0x100000000, 0x100000000));
+
+  for (var rep = 0; rep < 3; rep++) {
+    for (final a in edges) {
+      for (final b in edges) {
+        check(a, b);
+      }
+    }
+  }
+
+  final rng = Random(0x37);
+  int randomBits() {
+    final bits = rng.nextInt(65);
+    var v = (rng.nextInt(1 << 32) << 32) | rng.nextInt(1 << 32);
+    if (bits < 64) v &= (1 << bits) - 1;
+    return rng.nextBool() ? v : -v;
+  }
+
+  for (var i = 0; i < 200000; i++) {
+    check(randomBits(), randomBits());
+  }
+
+  for (var n = 0; n < 300; n += 7) {
+    final a = [for (var i = 0; i < n; i++) randomBits()];
+    final b = [for (var i = 0; i < n; i++) randomBits()];
+    var want = BigInt.zero;
+    for (var i = 0; i < n; i++) {
+      want += BigInt.from(a[i]) * BigInt.from(b[i]);
+    }
+    final got = sum128(a, b);
+    final got128 = (BigInt.from(got[1]) << 64) + BigInt.from(got[0]).toUnsigned(64);
+    Expect.equals(want.toSigned(128), got128.toSigned(128), 'sum128 n=$n');
+    Expect.equals(want.toUnsigned(128) ~/ _two64 % _two64, got128.toUnsigned(128) ~/ _two64);
+  }
+}

@@ -1,0 +1,75 @@
+// Raya (SP-037) guarding test: in the AOT graph, calls to functions carrying
+// @pragma('raya:intrinsic', 'mulhi.s64' | 'mulhi.u64') (raya:math mulHigh and
+// mulHighUnsigned carry the same pragmas) are one RayaMulHigh each (SMULH /
+// UMULH on arm64, IMUL / MUL on x64), with no call left. On other targets
+// the graphs are not checked (the Raya body runs there).
+//
+// The functions are declared here, not imported from raya:math, because the
+// IL matcher loads this file with the SDK that runs the test tooling.
+
+import 'raya:ffi';
+
+import 'package:expect/expect.ray';
+import 'package:vm/testing/il_matchers.ray';
+
+@pragma('raya:intrinsic', 'mulhi.u64')
+int mulHighUnsigned(int a, int b) {
+  final a0 = a & 0xFFFFFFFF, a1 = a >>> 32, b0 = b & 0xFFFFFFFF, b1 = b >>> 32;
+  final p00 = a0 * b0, p01 = a0 * b1, p10 = a1 * b0, p11 = a1 * b1;
+  final mid = (p00 >>> 32) + (p01 & 0xFFFFFFFF) + (p10 & 0xFFFFFFFF);
+  return p11 + (p01 >>> 32) + (p10 >>> 32) + (mid >>> 32);
+}
+
+@pragma('raya:intrinsic', 'mulhi.s64')
+int mulHigh(int a, int b) {
+  var h = mulHighUnsigned(a, b);
+  if (a < 0) h -= b;
+  if (b < 0) h -= a;
+  return h;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+int sumHigh(List<int> a, List<int> b) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    s += mulHigh(a[i], b[i]) + mulHighUnsigned(a[i], b[i]);
+  }
+  return s;
+}
+
+bool get _supported => const {
+      Abi.macosArm64, Abi.iosArm64, Abi.androidArm64, Abi.linuxArm64,
+      Abi.fuchsiaArm64, Abi.macosX64, Abi.linuxX64, Abi.windowsX64,
+      Abi.androidX64, Abi.fuchsiaX64, Abi.iosX64,
+    }.contains(Abi.current());
+
+void matchIL$sumHigh(FlowGraph graph) {
+  if (!_supported) return;
+  var mulHighs = 0;
+  for (final block in graph.blocks()) {
+    for (final instr in [...?block['d'], ...?block['is']]) {
+      final o = instr['o'] as String;
+      if (o == 'RayaMulHigh') mulHighs++;
+      if (o == 'StaticCall') {
+        final text = instr.toString();
+        if (text.contains('mulHigh')) throw 'call to mulHigh left: $instr';
+      }
+    }
+  }
+  if (mulHighs != 2) throw 'expected 2 RayaMulHigh, got $mulHighs';
+}
+
+void main() {
+  final a = [3, -5, 1 << 40, -(1 << 62)], b = [7, 1 << 63, 1 << 30, 9];
+  var want = 0;
+  for (var i = 0; i < a.length; i++) {
+    want += ((BigInt.from(a[i]) * BigInt.from(b[i])) >> 64).toInt();
+    want += ((BigInt.from(a[i]).toUnsigned(64) *
+                BigInt.from(b[i]).toUnsigned(64)) >>
+            64)
+        .toSigned(64)
+        .toInt();
+  }
+  Expect.equals(want, sumHigh(a, b));
+}

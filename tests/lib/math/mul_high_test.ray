@@ -1,0 +1,41 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// mulHigh / mulHighUnsigned against BigInt, on every backend. On the web an
+// int is a JavaScript number, so only safe integers are used there.
+
+import 'raya:math';
+
+import 'package:expect/expect.ray';
+
+const bool isWeb = identical(1, 1.0);
+
+int refHigh(int a, int b) =>
+    ((BigInt.from(a) * BigInt.from(b)) >> 64).toSigned(64).toInt();
+
+int refHighU(int a, int b) =>
+    ((BigInt.from(a).toUnsigned(64) * BigInt.from(b).toUnsigned(64)) >> 64)
+        .toSigned(64)
+        .toInt();
+
+void main() {
+  final values = <int>[
+    0, 1, -1, 2, -2, 0x7FFFFFFF, 0xFFFFFFFF, 0x100000000, -0x100000000,
+    0x1FFFFFFFFFFFFF, -0x1FFFFFFFFFFFFF, 0x10000000000000, 12345678901234,
+  ];
+  final rng = Random(37);
+  for (var i = 0; i < 2000; i++) {
+    final v = rng.nextInt(1 << 26) * (1 << 26) + rng.nextInt(1 << 26);
+    values.add(rng.nextBool() ? v : -v);
+  }
+  for (final a in values) {
+    for (final b in values.take(40)) {
+      Expect.equals(refHigh(a, b), mulHigh(a, b), 'mulHigh($a, $b)');
+      if (!isWeb || (a >= 0 && b >= 0)) {
+        Expect.equals(refHighU(a, b), mulHighUnsigned(a, b),
+            'mulHighUnsigned($a, $b)');
+      }
+    }
+  }
+}
