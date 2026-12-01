@@ -1,0 +1,15 @@
+kernel-test PASS
+vectorize-test novec PASS
+nest-test novec isa=-1 PASS (raya-nest: kernel family 3, 2207 kernel runs)
+nest-test novec isa=0 PASS (raya-nest: kernel family 0, 0 kernel runs)
+nest-test novec isa=w PASS (raya-nest: kernel family 3, 2207 kernel runs)
+nest-test novec isa=1 PASS (raya-nest: kernel family 1, 1338 kernel runs)
+nest-test novec isa=2 PASS (raya-nest: kernel family 2, 2207 kernel runs)
+nest-test novec isa=3 PASS (raya-nest: kernel family 3, 2207 kernel runs)
+vectorize-test vec PASS
+nest-test vec isa=-1 PASS (raya-nest: kernel family 3, 2207 kernel runs)
+nest-test vec isa=0 PASS (raya-nest: kernel family 0, 0 kernel runs)
+nest-test vec isa=w PASS (raya-nest: kernel family 3, 2207 kernel runs)
+nest-test vec isa=1 PASS (raya-nest: kernel family 1, 1338 kernel runs)
+nest-test vec isa=2 PASS (raya-nest: kernel family 2, 2207 kernel runs)
+nest-test vec isa=3 PASS (raya-nest: kernel family 3, 2207 kernel runs)

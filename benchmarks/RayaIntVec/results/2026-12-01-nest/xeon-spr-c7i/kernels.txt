@@ -1,0 +1,5 @@
+ 222358 raya-nest: kernel x64-amx-gemm-tdpbuud
+ 430667 raya-nest: kernel x64-vnni-dot-vpdpbusd
+ 861334 raya-nest: kernel x64-vnni-poly-vpdpbusd
+  28235 raya-nest: kernel x64-vnni-corr-vpdpwssd
+  13899 raya-nest: kernel x64-vnni-corr-vpdpwssd
