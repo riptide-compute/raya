@@ -77,7 +77,10 @@ __attribute__((noinline)) static int64_t dot(const uint8_t* a, const uint8_t* b,
 static int64_t dot_body(void* v, int64_t reps) {
   ctx_t* x = v;
   int64_t s = 0;
-  for (int64_t r = 0; r < reps; r++) s += dot(x->a, x->b, x->n);
+  for (int64_t r = 0; r < reps; r++) {
+    s += dot(x->a, x->b, x->n);
+    __asm__ volatile("" ::: "memory");  // dot is pure: keep one call per rep
+  }
   return s;
 }
 
