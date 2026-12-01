@@ -436,7 +436,7 @@ SimdOpInstr::Kind Float32x4Compare(Token::Kind kind) {
   }
 }
 
-class LoopVectorizer : public ZoneObject {
+class LoopVectorizer : public RayaLoopTransform {
  public:
   LoopVectorizer(FlowGraph* flow_graph, LoopInfo* loop)
       : flow_graph_(flow_graph),
@@ -457,11 +457,13 @@ class LoopVectorizer : public ZoneObject {
   }
 
   bool Analyze();
-  void Transform();
+  void Transform() override;
   // DiscoverBlocks may reorder a join's predecessors; put each phi input back
   // on its edge.
-  void FixPhiInputs();
-  bool IsHeader(JoinEntryInstr* join) const { return join == header_; }
+  void FixPhiInputs() override;
+  bool IsHeader(JoinEntryInstr* join) const override {
+    return join == header_;
+  }
 
  private:
   bool Reject(const char* why) {
@@ -1534,73 +1536,29 @@ void LoopVectorizer::FixPhiInputs() {
 
 bool VectorizeLoops(FlowGraph* flow_graph) {
   const LoopHierarchy& loops = flow_graph->GetLoopHierarchy();
-  GrowableArray<LoopVectorizer*> todo;
+  GrowableArray<RayaLoopTransform*> todo;
   for (BlockEntryInstr* header : loops.headers()) {
     auto* v = new (flow_graph->zone())
         LoopVectorizer(flow_graph, header->loop_info());
-    if (v->Analyze()) todo.Add(v);
-  }
-  if (todo.is_empty()) return false;
-  // Predecessor order of every other join, to restore phi inputs after
-  // DiscoverBlocks (which may visit predecessors in a new order).
-  struct JoinPreds {
-    JoinEntryInstr* join;
-    GrowableArray<BlockEntryInstr*> preds;
-  };
-  GrowableArray<JoinPreds*> joins;
-  for (BlockIterator b = flow_graph->reverse_postorder_iterator(); !b.Done();
-       b.Advance()) {
-    JoinEntryInstr* join = b.Current()->AsJoinEntry();
-    if (join == nullptr || join->phis() == nullptr) continue;
-    bool header = false;
-    for (LoopVectorizer* v : todo) header = header || v->IsHeader(join);
-    if (header) continue;
-    auto* jp = new JoinPreds();
-    jp->join = join;
-    for (intptr_t i = 0; i < join->PredecessorCount(); i++) {
-      jp->preds.Add(join->PredecessorAt(i));
-    }
-    joins.Add(jp);
-  }
-  for (LoopVectorizer* v : todo) {
-    v->Transform();
-  }
-  flow_graph->DiscoverBlocks();
-  for (LoopVectorizer* v : todo) {
-    v->FixPhiInputs();
-  }
-  for (JoinPreds* jp : joins) {
-    JoinEntryInstr* join = jp->join;
-    RELEASE_ASSERT(join->PredecessorCount() == jp->preds.length());
-    bool same = true;
-    for (intptr_t i = 0; i < jp->preds.length(); i++) {
-      same = same && join->PredecessorAt(i) == jp->preds[i];
-    }
-    if (same) continue;
-    for (PhiInstr* phi : *join->phis()) {
-      GrowableArray<Definition*> old_inputs;
-      for (intptr_t i = 0; i < phi->InputCount(); i++) {
-        old_inputs.Add(phi->InputAt(i)->definition());
-      }
-      for (intptr_t i = 0; i < phi->InputCount(); i++) {
-        intptr_t k = 0;
-        while (jp->preds[k] != join->PredecessorAt(i)) k++;
-        Value* v = phi->InputAt(i);
-        v->RemoveFromUseList();
-        Value* nv = new (flow_graph->zone()) Value(old_inputs[k]);
-        phi->SetInputAt(i, nv);
-        old_inputs[k]->AddInputUse(nv);
-      }
+    if (v->Analyze()) {
+      todo.Add(v);
+    } else if (RayaLoopTransform* t =
+                   RayaAnalyzeIntLoop(flow_graph, header->loop_info())) {
+      // Raya (SP-034): an integer loop.
+      todo.Add(t);
     }
   }
-  for (JoinPreds* jp : joins) delete jp;
-  GrowableArray<BitVector*> dominance_frontier;
-  flow_graph->ComputeDominators(&dominance_frontier);
-  flow_graph->ResetLoopHierarchy();
-  return true;
+  return RayaApplyLoopTransforms(flow_graph, todo);
 }
 
 }  // namespace
+
+// Raya (SP-034).
+bool RayaSimdIntDotUsable() {
+  if (!FLAG_raya_simd_dotprod) return false;
+  static const bool usable = UsableFeature(ArmFeature::kDotProd);
+  return usable;
+}
 
 bool RayaSimd::TryReplaceStaticCall(FlowGraph* flow_graph,
                                   ForwardInstructionIterator* iterator,
@@ -1707,8 +1665,23 @@ bool RayaSimd::TryReplaceStaticCall(FlowGraph* flow_graph,
 }
 
 bool RayaSimd::Optimize(FlowGraph* flow_graph) {
+#if defined(TARGET_ARCH_X64)
+  // Raya (SP-034): the integer loop vectoriser, SSE4.1 lanes.
+  if (FLAG_raya_simd && FLAG_raya_simd_vectorize &&
+      FlowGraphCompiler::SupportsUnboxedSimd128() &&
+      CompilerState::Current().is_aot() && !flow_graph->IsCompiledForOsr()) {
+    return RayaVectorizeIntLoops(flow_graph);
+  }
+#endif
   return false;
 }
+
+#if defined(TARGET_ARCH_X64)
+// Raya (SP-034): byte dot products lower to PMADDWD (SSE2) or VNNI.
+bool RayaSimdIntDotUsable() {
+  return true;
+}
+#endif
 
 #endif  // defined(TARGET_ARCH_ARM64)
 

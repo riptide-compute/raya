@@ -11228,7 +11228,8 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
 // Raya (SP-008): SIMD ops that are not raya:typed_data methods. They come
 // from the RayaSimd pass (runtime/vm/compiler/backend/raya_simd.cc): fused
 // shuffles, @pragma('raya:simd') intrinsics and the loop vectoriser. Only arm64
-// lowers them; the pass creates them only when targeting arm64.
+// lowers them (except RAYA_SIMD_INT_OP_LIST, below); the pass creates them
+// only when targeting arm64.
 #define RAYA_SIMD_OP_LIST(OP)                                                    \
   OP(2, MASK, RayaFloat32x4MulLane, (Float32x4, Float32x4), Float32x4)           \
   OP(2, MASK, RayaFloat64x2MulLane, (Float64x2, Float64x2), Float64x2)           \
@@ -11270,7 +11271,21 @@ class LoadThreadInstr : public TemplateDefinition<0, NoThrow, Pure> {
   OP(3, _, RayaInt32x4Smmla, (Int32x4, Int32x4, Int32x4), Int32x4)             \
   OP(3, _, RayaInt32x4Ummla, (Int32x4, Int32x4, Int32x4), Int32x4)             \
   OP(3, _, RayaInt32x4Usmmla, (Int32x4, Int32x4, Int32x4), Int32x4)           \
-  OP(2, _, RayaInt32x4Tbl, (Int32x4, Int32x4), Int32x4)
+  OP(2, _, RayaInt32x4Tbl, (Int32x4, Int32x4), Int32x4)                         \
+  RAYA_SIMD_INT_OP_LIST(OP)
+
+// Raya (SP-034): the integer loop vectoriser's lane ops (raya_simd_int.cc).
+// The mask holds a RayaIntOp, its lane width and an immediate
+// (raya_simd_int_ops.h); the Accumulate kinds update their first input.
+// arm64 and x64 lower them.
+#define RAYA_SIMD_INT_OP_LIST(OP)                                              \
+  OP(0, _, RayaIntZero, (), Int32x4)                                           \
+  OP(1, MASK, RayaIntUnary, (Int32x4), Int32x4)                                \
+  OP(2, MASK, RayaIntBinary, (Int32x4, Int32x4), Int32x4)                      \
+  OP(2, MASK, RayaIntAccumulate2, (Int32x4, Int32x4), Int32x4)                 \
+  OP(3, MASK, RayaIntAccumulate3, (Int32x4, Int32x4, Int32x4), Int32x4)        \
+  OP(1, MASK, RayaIntSplat, (Int64), Int32x4)                                  \
+  OP(1, MASK, RayaIntReduce, (Int32x4), Int64)
 
 class SimdOpInstr : public Definition {
  public:

@@ -13,6 +13,7 @@
 #include "vm/compiler/backend/locations.h"
 #include "vm/compiler/backend/locations_helpers.h"
 #include "vm/compiler/backend/range_analysis.h"
+#include "vm/compiler/backend/raya_simd_int_ops.h"  // Raya (SP-034)
 #include "vm/compiler/ffi/native_calling_convention.h"
 #include "vm/compiler/jit/compiler.h"
 #include "vm/dart_entry.h"
@@ -4520,6 +4521,143 @@ DEFINE_EMIT(RayaInt8Dot,
   }
 }
 
+// Raya (SP-034): the integer vectoriser's lane ops, one NEON instruction
+// each. The encodings (with Vd = Vn = Vm = V0) were checked against clang's
+// assembler for every width; runtime/tests/vm/dart/raya_simd_int_*_test.ray
+// run them all.
+static int32_t RayaIntNeon(intptr_t mask) {
+  const int32_t size = static_cast<int32_t>(RayaIntMask::Size(mask)) << 22;
+  const int32_t esize = static_cast<int32_t>(RayaIntMask::Width(mask));
+  const int32_t imm = static_cast<int32_t>(RayaIntMask::Imm(mask));
+  switch (RayaIntMask::Op(mask)) {
+    case RayaIntOp::kAdd:
+      return 0x4E208400 | size;
+    case RayaIntOp::kSub:
+      return 0x6E208400 | size;
+    case RayaIntOp::kMul:
+      return 0x4E209C00 | size;
+    case RayaIntOp::kAnd:
+      return 0x4E201C00;
+    case RayaIntOp::kOr:
+      return 0x4EA01C00;
+    case RayaIntOp::kXor:
+      return 0x6E201C00;
+    case RayaIntOp::kNarrowPair:  // UZP1
+      return 0x4E001800 | size;
+    case RayaIntOp::kUMulLo:  // UMULL
+      return 0x2E20C000 | size;
+    case RayaIntOp::kUMulHi:  // UMULL2
+      return 0x6E20C000 | size;
+    case RayaIntOp::kSMulLo:  // SMULL
+      return 0x0E20C000 | size;
+    case RayaIntOp::kSMulHi:  // SMULL2
+      return 0x4E20C000 | size;
+    case RayaIntOp::kUAddWLo:  // UADDW
+      return 0x2E201000 | size;
+    case RayaIntOp::kUAddWHi:  // UADDW2
+      return 0x6E201000 | size;
+    case RayaIntOp::kSAddWLo:  // SADDW
+      return 0x0E201000 | size;
+    case RayaIntOp::kSAddWHi:  // SADDW2
+      return 0x4E201000 | size;
+    case RayaIntOp::kNeg:
+      return 0x6E20B800 | size;
+    case RayaIntOp::kNot:  // MVN
+      return 0x6E205800;
+    case RayaIntOp::kShl:
+      ASSERT(0 < imm && imm < esize);
+      return 0x4F005400 | ((esize + imm) << 16);
+    case RayaIntOp::kUShr:
+      ASSERT(0 < imm && imm <= esize);
+      return 0x6F000400 | ((2 * esize - imm) << 16);
+    case RayaIntOp::kSShr:
+      ASSERT(0 < imm && imm <= esize);
+      return 0x4F000400 | ((2 * esize - imm) << 16);
+    case RayaIntOp::kUExtLo:  // UXTL = USHLL #0
+      return 0x2F00A400 | (esize << 16);
+    case RayaIntOp::kUExtHi:  // UXTL2
+      return 0x6F00A400 | (esize << 16);
+    case RayaIntOp::kSExtLo:  // SXTL
+      return 0x0F00A400 | (esize << 16);
+    case RayaIntOp::kSExtHi:  // SXTL2
+      return 0x4F00A400 | (esize << 16);
+    case RayaIntOp::kUAddPairs:  // UADDLP
+      return 0x6E202800 | size;
+    case RayaIntOp::kSAddPairs:  // SADDLP
+      return 0x4E202800 | size;
+    case RayaIntOp::kUAccPairs:  // UADALP
+      return 0x6E206800 | size;
+    case RayaIntOp::kSAccPairs:  // SADALP
+      return 0x4E206800 | size;
+    case RayaIntOp::kMla:
+      return 0x4E209400 | size;
+    case RayaIntOp::kUMlalLo:  // UMLAL
+      return 0x2E208000 | size;
+    case RayaIntOp::kUMlalHi:  // UMLAL2
+      return 0x6E208000 | size;
+    case RayaIntOp::kSMlalLo:  // SMLAL
+      return 0x0E208000 | size;
+    case RayaIntOp::kSMlalHi:  // SMLAL2
+      return 0x4E208000 | size;
+    case RayaIntOp::kUDot:
+      return 0x6E809400;
+    case RayaIntOp::kSDot:
+      return 0x4E809400;
+    default:
+      UNREACHABLE();
+      return 0;
+  }
+}
+
+DEFINE_EMIT(RayaIntZero, (VRegister result)) {
+  __ veor(result, result, result);
+}
+
+DEFINE_EMIT(RayaIntUnary, (VRegister result, VRegister a)) {
+  __ EmitRayaNeon(RayaIntNeon(instr->mask()), result, a);
+}
+
+DEFINE_EMIT(RayaIntBinary, (VRegister result, VRegister a, VRegister b)) {
+  __ EmitRayaNeon(RayaIntNeon(instr->mask()), result, a, b);
+}
+
+DEFINE_EMIT(RayaIntAccumulate2, (SameAsFirstInput, VRegister acc, VRegister a)) {
+  __ EmitRayaNeon(RayaIntNeon(instr->mask()), acc, a);
+}
+
+DEFINE_EMIT(RayaIntAccumulate3,
+            (SameAsFirstInput, VRegister acc, VRegister a, VRegister b)) {
+  __ EmitRayaNeon(RayaIntNeon(instr->mask()), acc, a, b);
+}
+
+// DUP Vd.<T>, Wn / Xn.
+DEFINE_EMIT(RayaIntSplat, (VRegister result, Register value)) {
+  const int32_t imm5 = 1 << RayaIntMask::Size(instr->mask());
+  __ EmitRayaNeonGeneral(0x4E000C00 | (imm5 << 16), result, value);
+}
+
+// Lane 0 op lane 1 of a 2 x 64 vector.
+DEFINE_EMIT(RayaIntReduce, (Register out, VRegister a, Temp<Register> temp)) {
+  __ vmovrd(out, a, 0);
+  __ vmovrd(temp, a, 1);
+  switch (RayaIntMask::Op(instr->mask())) {
+    case RayaIntOp::kReduceAdd:
+      __ add(out, out, compiler::Operand(temp));
+      break;
+    case RayaIntOp::kReduceAnd:
+      __ and_(out, out, compiler::Operand(temp));
+      break;
+    case RayaIntOp::kReduceOr:
+      __ orr(out, out, compiler::Operand(temp));
+      break;
+    case RayaIntOp::kReduceXor:
+      __ eor(out, out, compiler::Operand(temp));
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
 DEFINE_EMIT(Int32x4WithFlag,
             (SameAsFirstInput, VRegister mask, Register flag)) {
   const VRegister result = mask;
@@ -4664,7 +4802,21 @@ DEFINE_EMIT(Int32x4WithFlag,
   CASE(Int32x4WithFlagY)                                                       \
   CASE(Int32x4WithFlagZ)                                                       \
   CASE(Int32x4WithFlagW)                                                       \
-  ____(Int32x4WithFlag)
+  ____(Int32x4WithFlag)                                                        \
+  CASE(RayaIntZero)                                                            \
+  ____(RayaIntZero)                                                            \
+  CASE(RayaIntUnary)                                                           \
+  ____(RayaIntUnary)                                                           \
+  CASE(RayaIntBinary)                                                          \
+  ____(RayaIntBinary)                                                          \
+  CASE(RayaIntAccumulate2)                                                     \
+  ____(RayaIntAccumulate2)                                                     \
+  CASE(RayaIntAccumulate3)                                                     \
+  ____(RayaIntAccumulate3)                                                     \
+  CASE(RayaIntSplat)                                                           \
+  ____(RayaIntSplat)                                                           \
+  CASE(RayaIntReduce)                                                          \
+  ____(RayaIntReduce)
 
 LocationSummary* SimdOpInstr::MakeLocationSummary(Zone* zone, bool opt) const {
   switch (kind()) {

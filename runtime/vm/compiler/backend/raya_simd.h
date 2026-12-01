@@ -114,6 +114,58 @@ class StaticCallInstr;
 //    scalar loop finishes the tail from there. Reductions accumulate in
 //    double, in a raya:simd-f32 body too. A diamond `m = a[i] > m ? a[i] : m`
 //    is not a reduction here (its back-edge value is a join phi).
+// 4. Integer loops (Raya (SP-034), raya_simd_int.cc, AOT, arm64 and x64,
+//    --raya-simd-int-vectorize, default on). An innermost counted loop over
+//    Int8/Uint8/Int16/Uint16/Int32/Uint32/Int64/Uint64List elements at
+//    i or i + c (c loop invariant: convolutions, polynomial and matrix
+//    products written as c[i + j] += a[i] * b[j]) gets a vector copy of
+//    16 / (narrowest element bytes) elements per iteration (at least 4) in
+//    front of it; the scalar loop runs the tail. Same legality rules as 3
+//    (internal typed data, one store index per array, no loop-carried value
+//    but i and reductions), and the results are bit-identical to the scalar
+//    loop:
+//      - every body value gets a lane width: the bits its uses need (a store
+//        needs its element's bits; + - * & | ^ << negate and ~ need only the
+//        low w bits of their operands to give the low w bits of the result;
+//        >> and reductions need the exact value), capped by the narrowest
+//        width holding the value exactly, from the element types and loop
+//        invariants' ranges by interval arithmetic. Narrow lanes are exact
+//        for the bits a use reads; a value is widened only where it is
+//        proven exact. A 64-bit multiply is vectorised only when both
+//        operands provably fit 32 bits (UMULL/SMULL); otherwise the loop
+//        stays scalar;
+//      - s = phi(s0, s op x) with op + (and s - x), &, |, ^ on int64:
+//        reductions need no pragma, because int + wraps modulo 2^64 and is
+//        associative there. Each vector iteration adds x into 2 x 64 lanes
+//        with exact widening pairwise adds (UADDLP/UADALP); s + a * b on
+//        bytes is one UDOT/SDOT per 16 pairs (FEAT_DotProd);
+//      - c + a * b is one MLA, or UMLAL/SMLAL when the product widens;
+//      - accesses at i + c: the vector loop runs no iteration when
+//        start + c < 0 or |c| >= 2^61, and stops V - 1 elements before
+//        length - c; a stored array must not share its element type with
+//        an access at another index (they could be the same object).
+// The lane ops are RAYA_SIMD_INT_OP_LIST SimdOps (raya_simd_int_ops.h).
+class RayaLoopTransform : public ZoneObject {
+ public:
+  virtual ~RayaLoopTransform() {}
+  virtual bool IsHeader(JoinEntryInstr* join) const = 0;
+  virtual void Transform() = 0;
+  virtual void FixPhiInputs() = 0;
+};
+
+class LoopInfo;
+
+// Raya (SP-034, raya_simd_int.cc): the integer vectoriser for one loop, or
+// nullptr; then the shared driver (transforms, DiscoverBlocks, phi repair,
+// dominators). RayaVectorizeIntLoops does both for every loop.
+RayaLoopTransform* RayaAnalyzeIntLoop(FlowGraph* flow_graph, LoopInfo* loop);
+bool RayaApplyLoopTransforms(FlowGraph* flow_graph,
+                             const GrowableArray<RayaLoopTransform*>& todo);
+bool RayaVectorizeIntLoops(FlowGraph* flow_graph);
+// Whether byte dot products may use UDOT/SDOT (arm64: --raya-simd-dotprod and
+// FEAT_DotProd; x64: always, as PMADDWD or VNNI).
+bool RayaSimdIntDotUsable();
+
 class RayaSimd : public AllStatic {
  public:
   static bool TryReplaceStaticCall(FlowGraph* flow_graph,
