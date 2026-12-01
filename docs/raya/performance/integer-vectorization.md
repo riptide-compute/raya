@@ -22,12 +22,15 @@ How much faster, as the faster C compiler's time over Raya's (more than 1× is a
 | Polynumber product 64 × 64 → Int64List | 2.03× | 2.50× | 2.93× | 1.62× | 2.58× |
 | Polynumber product 64 × 64 → Int32List | 1.27× | 1.63× | 2.71× | 1.66× | 2.48× |
 | Polynumber product 256 × 256 → Int32List | 3.87× | 4.30× | 5.29× | 2.98× | 3.49× |
+| Polynumber product 256 × 256 → Int64List | 8.06× | 7.80× | 9.87× | 6.25× | 6.21× |
 | Polynumber product 1024 × 1024 → Int32List | 5.75× | 5.55× | 8.69× | 4.63× | 5.03× |
+| Polynumber product 1024 × 1024 → Int64List | 12.2× | 10.5× | 17.6× | 8.79× | 9.32× |
 | Polynumber product 4096 × 4096 → Int32List | 6.38× | 5.76× | 11.0× | 5.26× | 5.83× |
 | Polynumber product 4096 × 4096 → Int64List | 13.8× | 11.0× | 21.4× | 10.3× | 12.5× |
 | Maxel product 64 × 64, dot form | 3.57× | 3.81× | 8.14× | 6.28× | 4.90× |
 | Maxel product 64 × 64, row form | 4.08× | 5.31× | 4.13× | 2.86× | 6.89× |
 | Maxel product 256 × 256, dot form | 4.38× | 5.51× | 26.0× | 11.9× | 5.75× |
+| Maxel product 256 × 256, row form | 7.54× | 7.52× | 15.7× | 7.55× | 6.58× |
 | Maxel product 512 × 512, dot form | 5.17× | 5.77× | 42.5× | 13.5× | 5.81× |
 | Maxel product 512 × 512, row form | 8.21× | 9.31× | 25.1× | 7.97× | 6.12× |
 | FIR filter, 16 taps, 64K samples | 2.84× | 2.97× | 4.26× | 3.10× | 2.71× |
@@ -57,7 +60,7 @@ The results are the loops' results, bit for bit, on every CPU.
 - **Signed and unsigned bytes.** x86's `VPDPBUSD` multiplies unsigned bytes by signed bytes. For unsigned × unsigned one side is moved to signed (`b − 128`) and 128 times the other side's sum is added back. `int16` taps on Arm are split into a low byte (unsigned, `UDOT`) and a high byte (signed, `USDOT`).
 - **Errors and partial writes stay the same.** The call writes nothing unless every index is in range, so an out-of-range index or a destination that shares memory with a source gives the same `RangeError`, after the same writes, as before.
 
-The test `runtime/tests/vm/dart/raya_nest_kernels_test.ray` compares every shape with the same loops compiled without the pass: random data and each type's edge values, every length and start in a range, odd sizes, narrow, 32-bit and 64-bit destinations, reversed loops and offsets, out-of-range bounds and a destination sharing memory with a source. It runs once for each kernel family the CPU has, once with the widest kernels at every size, once with the kernels off and once with the vectoriser off, and checks that the kernels ran. `benchmarks/RayaIntVec/kernels/nest_kernels_test.cc` checks the kernels alone against the scalar nest, for every family, on each CPU.
+The test `raya_nest_kernels_test.ray` compares every shape with the same loops compiled without the pass: random data and each type's edge values, every length and start in a range, odd sizes, narrow, 32-bit and 64-bit destinations, reversed loops and offsets, out-of-range bounds and a destination sharing memory with a source. It runs once for each kernel family the CPU has, once with the widest kernels at every size, once with the kernels off and once with the vectoriser off, and checks that the kernels ran. `nest_kernels_test.cc` (in `benchmarks/RayaIntVec/kernels/`) checks the kernels alone against the scalar nest, for every family, on each CPU.
 
 ## Results per CPU
 
@@ -73,12 +76,15 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 | Polynumber product 64 × 64 → Int64List | 397 ns | 806 ns | 852 ns | 2.03× faster | 1.45 µs | 1.33 µs | NEON UDOT |
 | Polynumber product 64 × 64 → Int32List | 390 ns | 497 ns | 593 ns | 1.27× faster | 1.45 µs | 754 ns | NEON UDOT |
 | Polynumber product 256 × 256 → Int32List | 1.51 µs | 5.86 µs | 6.86 µs | 3.87× faster | 6.94 µs | 9.73 µs | NEON UDOT |
+| Polynumber product 256 × 256 → Int64List | 1.55 µs | 12.5 µs | 13.4 µs | 8.06× faster | 6.94 µs | 19.1 µs | NEON UDOT |
 | Polynumber product 1024 × 1024 → Int32List | 16.1 µs | 92.3 µs | 113 µs | 5.75× faster | 64.1 µs | 147 µs | NEON UDOT |
+| Polynumber product 1024 × 1024 → Int64List | 16.3 µs | 199 µs | 223 µs | 12.2× faster | 64.1 µs | 300 µs | NEON UDOT |
 | Polynumber product 4096 × 4096 → Int32List | 231 µs | 1.47 ms | 1.82 ms | 6.38× faster | 877 µs | 2.34 ms | SVE UDOT |
 | Polynumber product 4096 × 4096 → Int64List | 232 µs | 3.2 ms | 3.58 ms | 13.8× faster | 877 µs | 4.8 ms | SVE UDOT |
 | Maxel product 64 × 64, dot form | 2.78 µs | 9.91 µs | 29 µs | 3.57× faster | 24.2 µs | 35.4 µs | UMMLA |
 | Maxel product 64 × 64, row form | 3.2 µs | 13.1 µs | 14 µs | 4.08× faster | 24.2 µs | 40.4 µs | UMMLA |
 | Maxel product 256 × 256, dot form | 110 µs | 484 µs | 1.52 ms | 4.38× faster | 760 µs | 1.34 ms | UMMLA |
+| Maxel product 256 × 256, row form | 120 µs | 907 µs | 934 µs | 7.54× faster | 760 µs | 1.61 ms | UMMLA |
 | Maxel product 512 × 512, dot form | 792 µs | 4.09 ms | 11.8 ms | 5.17× faster | 5.71 ms | 9.74 ms | UMMLA |
 | Maxel product 512 × 512, row form | 884 µs | 7.26 ms | 7.5 ms | 8.21× faster | 5.71 ms | 11.9 ms | UMMLA |
 | FIR filter, 16 taps, 64K samples | 44 µs | 125 µs | 161 µs | 2.84× faster | – | 169 µs | SVE UDOT + USDOT |
@@ -96,12 +102,15 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 | Polynumber product 64 × 64 → Int64List | 298 ns | 745 ns | 869 ns | 2.50× faster | 1.25 µs | 1.15 µs | NEON UDOT |
 | Polynumber product 64 × 64 → Int32List | 286 ns | 465 ns | 473 ns | 1.63× faster | 1.25 µs | 653 ns | NEON UDOT |
 | Polynumber product 256 × 256 → Int32List | 1.44 µs | 6.21 µs | 7.05 µs | 4.30× faster | 6.25 µs | 10.1 µs | NEON UDOT |
+| Polynumber product 256 × 256 → Int64List | 1.49 µs | 11.6 µs | 13.8 µs | 7.80× faster | 6.25 µs | 15.9 µs | NEON UDOT |
 | Polynumber product 1024 × 1024 → Int32List | 17.5 µs | 97 µs | 115 µs | 5.55× faster | 60 µs | 153 µs | NEON UDOT |
+| Polynumber product 1024 × 1024 → Int64List | 17.6 µs | 185 µs | 223 µs | 10.5× faster | 60 µs | 247 µs | NEON UDOT |
 | Polynumber product 4096 × 4096 → Int32List | 269 µs | 1.55 ms | 1.82 ms | 5.76× faster | 822 µs | 2.46 ms | NEON UDOT |
 | Polynumber product 4096 × 4096 → Int64List | 272 µs | 2.98 ms | 3.55 ms | 11.0× faster | 822 µs | 3.94 ms | NEON UDOT |
 | Maxel product 64 × 64, dot form | 2.4 µs | 9.15 µs | 23.7 µs | 3.81× faster | 17.7 µs | 27.5 µs | UMMLA |
 | Maxel product 64 × 64, row form | 2.71 µs | 14.4 µs | 15.3 µs | 5.31× faster | 17.7 µs | 25.1 µs | UMMLA |
 | Maxel product 256 × 256, dot form | 95.7 µs | 528 µs | 1.4 ms | 5.51× faster | 638 µs | 1.08 ms | UMMLA |
+| Maxel product 256 × 256, row form | 106 µs | 800 µs | 1.04 ms | 7.52× faster | 638 µs | 1.4 ms | UMMLA |
 | Maxel product 512 × 512, dot form | 722 µs | 4.17 ms | 11.7 ms | 5.77× faster | 4.96 ms | 7.88 ms | UMMLA |
 | Maxel product 512 × 512, row form | 773 µs | 7.2 ms | 7.84 ms | 9.31× faster | 4.96 ms | 12.3 ms | UMMLA |
 | FIR filter, 16 taps, 64K samples | 41.6 µs | 139 µs | 124 µs | 2.97× faster | – | 180 µs | NEON UDOT + USDOT |
@@ -119,12 +128,15 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 | Polynumber product 64 × 64 → Int64List | 250 ns | 860 ns | 732 ns | 2.93× faster | 10.4 µs | 1.37 µs | VPDPBUSD |
 | Polynumber product 64 × 64 → Int32List | 231 ns | 669 ns | 626 ns | 2.71× faster | 10.4 µs | 765 ns | VPDPBUSD |
 | Polynumber product 256 × 256 → Int32List | 762 ns | 6.41 µs | 4.03 µs | 5.29× faster | 128 µs | 9.71 µs | VPDPBUSD |
+| Polynumber product 256 × 256 → Int64List | 825 ns | 13.4 µs | 8.15 µs | 9.87× faster | 128 µs | 19 µs | VPDPBUSD |
 | Polynumber product 1024 × 1024 → Int32List | 6.91 µs | 102 µs | 60 µs | 8.69× faster | 1.93 ms | 148 µs | VPDPBUSD |
+| Polynumber product 1024 × 1024 → Int64List | 7.11 µs | 211 µs | 125 µs | 17.6× faster | 1.93 ms | 292 µs | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int32List | 94.6 µs | 1.61 ms | 1.04 ms | 11.0× faster | 28 ms | 2.37 ms | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int64List | 96.9 µs | 3.4 ms | 2.07 ms | 21.4× faster | 28 ms | 4.67 ms | VPDPBUSD |
 | Maxel product 64 × 64, dot form | 2.12 µs | 28.6 µs | 17.2 µs | 8.14× faster | 482 µs | 42.7 µs | AMX TDPBUUD |
 | Maxel product 64 × 64, row form | 2.38 µs | 13.8 µs | 9.83 µs | 4.13× faster | 482 µs | 31 µs | AMX TDPBUUD |
 | Maxel product 256 × 256, dot form | 35.2 µs | 1.78 ms | 917 µs | 26.0× faster | 30.5 ms | 1.92 ms | AMX TDPBUUD |
+| Maxel product 256 × 256, row form | 42.2 µs | 875 µs | 664 µs | 15.7× faster | 30.5 ms | 1.63 ms | AMX TDPBUUD |
 | Maxel product 512 × 512, dot form | 166 µs | 14.1 ms | 7.05 ms | 42.5× faster | 245 ms | 14.4 ms | AMX TDPBUUD |
 | Maxel product 512 × 512, row form | 196 µs | 6.74 ms | 4.94 ms | 25.1× faster | 245 ms | 11.6 ms | AMX TDPBUUD |
 | FIR filter, 16 taps, 64K samples | 22.5 µs | 106 µs | 95.8 µs | 4.26× faster | – | 165 µs | VPDPWSSD |
@@ -142,12 +154,15 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 | Polynumber product 64 × 64 → Int64List | 348 ns | 885 ns | 564 ns | 1.62× faster | 15.8 µs | 1.71 µs | VPDPBUSD |
 | Polynumber product 64 × 64 → Int32List | 333 ns | 583 ns | 553 ns | 1.66× faster | 15.8 µs | 1.01 µs | VPDPBUSD |
 | Polynumber product 256 × 256 → Int32List | 1.17 µs | 6.59 µs | 3.49 µs | 2.98× faster | 199 µs | 12.7 µs | VPDPBUSD |
+| Polynumber product 256 × 256 → Int64List | 1.25 µs | 13.7 µs | 7.8 µs | 6.25× faster | 199 µs | 23.7 µs | VPDPBUSD |
 | Polynumber product 1024 × 1024 → Int32List | 13.8 µs | 104 µs | 63.9 µs | 4.63× faster | 3.03 ms | 192 µs | VPDPBUSD |
+| Polynumber product 1024 × 1024 → Int64List | 14.2 µs | 218 µs | 124 µs | 8.79× faster | 3.03 ms | 381 µs | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int32List | 192 µs | 1.67 ms | 1.01 ms | 5.26× faster | 43.7 ms | 3.06 ms | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int64List | 194 µs | 3.49 ms | 1.99 ms | 10.3× faster | 43.7 ms | 6.22 ms | VPDPBUSD |
 | Maxel product 64 × 64, dot form | 3.38 µs | 29.6 µs | 21.2 µs | 6.28× faster | 744 µs | 56.2 µs | VPDPBUSD |
 | Maxel product 64 × 64, row form | 3.83 µs | 14.5 µs | 11 µs | 2.86× faster | 744 µs | 38.8 µs | VPDPBUSD |
 | Maxel product 256 × 256, dot form | 89.6 µs | 1.83 ms | 1.07 ms | 11.9× faster | 46.9 ms | 2.46 ms | VPDPBUSD |
+| Maxel product 256 × 256, row form | 101 µs | 965 µs | 763 µs | 7.55× faster | 46.9 ms | 2 ms | VPDPBUSD |
 | Maxel product 512 × 512, dot form | 616 µs | 14.6 ms | 8.32 ms | 13.5× faster | 375 ms | 18.3 ms | VPDPBUSD |
 | Maxel product 512 × 512, row form | 661 µs | 7.24 ms | 5.26 ms | 7.97× faster | 375 ms | 14.2 ms | VPDPBUSD |
 | FIR filter, 16 taps, 64K samples | 29.5 µs | 118 µs | 91.5 µs | 3.10× faster | – | 213 µs | VPDPWSSD |
@@ -165,12 +180,15 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 | Polynumber product 64 × 64 → Int64List | 283 ns | 877 ns | 731 ns | 2.58× faster | 10.9 µs | 1.45 µs | VPDPBUSD |
 | Polynumber product 64 × 64 → Int32List | 255 ns | 643 ns | 633 ns | 2.48× faster | 10.9 µs | 804 ns | VPDPBUSD |
 | Polynumber product 256 × 256 → Int32List | 934 ns | 3.71 µs | 3.26 µs | 3.49× faster | 140 µs | 10.2 µs | VPDPBUSD |
+| Polynumber product 256 × 256 → Int64List | 1 µs | 7.44 µs | 6.21 µs | 6.21× faster | 140 µs | 19.9 µs | VPDPBUSD |
 | Polynumber product 1024 × 1024 → Int32List | 9.89 µs | 52.8 µs | 49.8 µs | 5.03× faster | 2.11 ms | 155 µs | VPDPBUSD |
+| Polynumber product 1024 × 1024 → Int64List | 10.3 µs | 120 µs | 96.1 µs | 9.32× faster | 2.11 ms | 308 µs | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int32List | 136 µs | 873 µs | 795 µs | 5.83× faster | 31.2 ms | 2.45 ms | VPDPBUSD |
 | Polynumber product 4096 × 4096 → Int64List | 137 µs | 2.03 ms | 1.72 ms | 12.5× faster | 31.2 ms | 4.98 ms | VPDPBUSD |
 | Maxel product 64 × 64, dot form | 2.72 µs | 18.8 µs | 13.3 µs | 4.90× faster | 503 µs | 45.5 µs | VPDPBUSD |
 | Maxel product 64 × 64, row form | 3 µs | 20.9 µs | 20.7 µs | 6.89× faster | 503 µs | 31.3 µs | VPDPBUSD |
 | Maxel product 256 × 256, dot form | 91.4 µs | 980 µs | 526 µs | 5.75× faster | 32.9 ms | 2.01 ms | VPDPBUSD |
+| Maxel product 256 × 256, row form | 96 µs | 663 µs | 632 µs | 6.58× faster | 32.9 ms | 1.7 ms | VPDPBUSD |
 | Maxel product 512 × 512, dot form | 655 µs | 7.55 ms | 3.81 ms | 5.81× faster | 257 ms | 14.9 ms | VPDPBUSD |
 | Maxel product 512 × 512, row form | 675 µs | 4.34 ms | 4.13 ms | 6.12× faster | 257 ms | 12.1 ms | VPDPBUSD |
 | FIR filter, 16 taps, 64K samples | 23.2 µs | 72.5 µs | 62.8 µs | 2.71× faster | – | 165 µs | VPDPWSSD |
