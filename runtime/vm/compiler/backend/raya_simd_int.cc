@@ -916,10 +916,14 @@ bool IntLoopVectorizer::ComputeWidths() {
       Value* only = mul->input_use_list();
       if (only == nullptr || only->next_use() != nullptr) continue;
       bool u = false;
+#if defined(TARGET_ARCH_ARM64)
       if (in->width <= 32 || CanWidenMul(mul, in->width, &u)) {
         mi->fused = true;
         break;
       }
+#else
+      USE(u);  // x64: a multiply and an add (no fused lane op)
+#endif
     }
   }
   return true;

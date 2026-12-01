@@ -4858,22 +4858,9 @@ class RayaX64Lanes {
                    int t4) {
     const intptr_t w = RayaIntMask::Width(mask);
     const RayaIntOp op = RayaIntMask::Op(mask);
+    USE(w);
+    USE(t4);
     switch (op) {
-      case RayaIntOp::kMla:
-        Mov(t1, x);
-        MulLow(w, t1, y, t2, t3);
-        Add(w, acc, t1);
-        break;
-      case RayaIntOp::kUMlalLo:
-      case RayaIntOp::kUMlalHi:
-      case RayaIntOp::kSMlalLo:
-      case RayaIntOp::kSMlalHi:
-        Mov(t1, x);
-        WideMul(w, op == RayaIntOp::kUMlalLo || op == RayaIntOp::kUMlalHi,
-                op == RayaIntOp::kUMlalHi || op == RayaIntOp::kSMlalHi, t1, y,
-                t2, t3, t4);
-        Add(2 * w, acc, t1);
-        break;
       case RayaIntOp::kUDot:
         Dot(true, acc, x, y, t1, t2, t3);
         break;
@@ -4913,13 +4900,12 @@ DEFINE_EMIT(RayaIntBinary,
              XmmRegister s,
              Temp<XmmRegister> t1,
              Temp<XmmRegister> t2,
-             Temp<XmmRegister> t3,
-             Temp<XmmRegister> t4)) {
+             Temp<XmmRegister> t3)) {
   RayaX64Lanes lanes(compiler->assembler());
   int src = s;
   if (src == d) {  // x op x: keep the second operand
-    lanes.Mov(t4, src);
-    src = t4;
+    lanes.Mov(FpuTMP, src);
+    src = FpuTMP;
   }
   lanes.Binary(instr->mask(), d, src, t1, t2, t3);
 }
@@ -4934,17 +4920,17 @@ DEFINE_EMIT(RayaIntAccumulate2,
   RayaX64Lanes(compiler->assembler()).Accumulate2(instr->mask(), acc, x, t1, t2, t3);
 }
 
+// (The vectoriser fuses only dot products into Accumulate3 on x64: MLA and
+// UMLAL/SMLAL are a multiply and an add here.)
 DEFINE_EMIT(RayaIntAccumulate3,
             (SameAsFirstInput,
              XmmRegister acc,
              XmmRegister x,
              XmmRegister y,
              Temp<XmmRegister> t1,
-             Temp<XmmRegister> t2,
-             Temp<XmmRegister> t3,
-             Temp<XmmRegister> t4)) {
+             Temp<XmmRegister> t2)) {
   RayaX64Lanes(compiler->assembler())
-      .Accumulate3(instr->mask(), acc, x, y, t1, t2, t3, t4);
+      .Accumulate3(instr->mask(), acc, x, y, t1, t2, FpuTMP, kNoFpuRegister);
 }
 
 DEFINE_EMIT(RayaIntSplat, (XmmRegister result, Register value)) {
