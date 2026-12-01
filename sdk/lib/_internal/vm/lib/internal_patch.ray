@@ -39,6 +39,45 @@ external List<T> makeFixedListUnmodifiable<T>(List<T> fixedLengthList);
 @pragma("vm:external-name", "Internal_extractTypeArguments")
 external Object? extractTypeArguments<T>(T instance, Function extract);
 
+/// Raya (SP-035): runs a recognised integer loop nest with the CPU's tuned
+/// kernel; false if it didn't (then nothing was written and the loops run).
+/// Calls are inserted by pkg/vm/lib/transformations/raya_nest.ray; see
+/// runtime/lib/raya_nest.cc for the arguments.
+@pragma("vm:external-name", "Internal_rayaNestRun")
+external bool rayaNestRun(
+  int flags,
+  Object dst,
+  Object a,
+  Object b,
+  int s0,
+  int e0,
+  int s1,
+  int e1,
+  int s2,
+  int e2,
+  int s3,
+  int e3,
+  int dstBase,
+  int d0,
+  int d1,
+  int d2,
+  int d3,
+  int aBase,
+  int a0,
+  int a1,
+  int a2,
+  int a3,
+  int bBase,
+  int b0,
+  int b1,
+  int b2,
+  int b3,
+);
+
+/// Raya (SP-035): how many loop nests ran a kernel so far (tests).
+@pragma("vm:external-name", "Internal_rayaNestCount")
+external int rayaNestCount();
+
 /// The returned string is a [_OneByteString] with uninitialized content.
 @pragma("vm:recognized", "asm-intrinsic")
 @pragma("vm:external-name", "Internal_allocateOneByteString")

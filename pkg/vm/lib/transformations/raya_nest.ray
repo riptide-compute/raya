@@ -1,0 +1,594 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+/// Raya (SP-035): integer loop nests to tuned per-CPU kernels, VM AOT only.
+///
+/// Finds rectangular loop nests, up to four deep, over typed-data lists:
+///
+///     for (var i = s0; i < e0; i++)          // bounds don't change in the
+///       for (var j = s1; j < e1; j++)        // nest
+///         dst[e] += x[e'] * y[e''];          // e, e', e'' linear in i, j
+///
+/// or, for the innermost loop, a sum that is then stored:
+///
+///     var s = 0;
+///     for (var k = s2; k < e2; k++) s += x[e'] * y[e''];
+///     dst[e] = s;
+///
+/// Between the loops there may be `final` locals holding a linear index
+/// (`final row = i * n;`) or one element (`final aik = a[i * n + k];`, used as
+/// a factor), and in the accumulate form `if (aik == 0) continue;` (skipping
+/// a zero factor changes nothing).
+///
+/// The nest becomes `if (!rayaNestRun(...)) <the nest>`: one call that gets
+/// the lists, each loop's bounds and each index as base + coefficients. The
+/// runtime (runtime/lib/raya_nest.cc, vm/raya_nest_kernels.h) runs the whole
+/// nest with the kernel tuned for this CPU when every index is in range, the
+/// destination shares no memory with a source and it has a kernel for the
+/// shape; otherwise it writes nothing and the nest runs as written, with the
+/// same results, errors and partial writes.
+///
+/// Off with `-Draya.nest_kernels=false` (gen_kernel) or per member with
+/// `@pragma('raya:no-nest-kernel')`; the runtime flag `--no-raya-nest-kernels`
+/// makes every call return false.
+library vm.transformations.raya_nest;
+
+import 'package:kernel/ast.ray';
+import 'package:kernel/clone.ray' show CloneVisitorNotMembers;
+import 'package:kernel/core_types.ray' show CoreTypes;
+
+void transformComponent(Component component, CoreTypes coreTypes) {
+  final nests = _RayaNests(coreTypes);
+  for (final library in component.libraries) {
+    // User code only.
+    if (library.importUri.isScheme('raya')) continue;
+    final members = <Member>[
+      ...library.procedures,
+      for (final c in library.classes) ...[...c.procedures, ...c.constructors],
+    ];
+    for (final member in members) {
+      if (_hasPragma(member, 'raya:no-nest-kernel')) continue;
+      nests.transformMember(member);
+    }
+  }
+}
+
+bool _hasPragma(Annotatable node, String name) {
+  for (final a in node.annotations) {
+    if (a is ConstantExpression) {
+      final c = a.constant;
+      if (c is InstanceConstant && c.classNode.name == 'pragma') {
+        for (final v in c.fieldValues.values) {
+          if (v is StringConstant && v.value == name) return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+const int _maxDepth = 4;
+
+const Set<String> _intLists = {
+  'Int8List', 'Uint8List', 'Uint8ClampedList', 'Int16List', 'Uint16List', //
+  'Int32List', 'Uint32List', 'Int64List', 'Uint64List',
+};
+
+/// base + sum of coef[v] * v over loop counters v. Expressions are invariant
+/// in the nest; null means 0.
+class _Lin {
+  Expression? constant;
+  final Map<Variable, Expression> coef = {};
+}
+
+class _Loop {
+  final ForStatement node;
+  final Variable counter;
+  final Expression start;
+  final Expression end;
+  _Loop(this.node, this.counter, this.start, this.end);
+}
+
+class _Access {
+  final Variable list;
+  final _Lin index;
+  _Access(this.list, this.index);
+}
+
+class _Match {
+  final List<_Loop> loops = [];
+  bool reduce = false;
+  _Access? dst;
+  _Access? a;
+  _Access? b;
+}
+
+class _RayaNests {
+  final CoreTypes coreTypes;
+
+  _RayaNests(this.coreTypes);
+
+  late final Procedure _run = coreTypes.index.getTopLevelProcedure(
+    'raya:_internal',
+    'rayaNestRun',
+  );
+  late final Procedure _numPlus = coreTypes.index.getProcedure('raya:core', 'num', '+');
+  late final Procedure _numMinus = coreTypes.index.getProcedure('raya:core', 'num', '-');
+  late final Procedure _numTimes = coreTypes.index.getProcedure('raya:core', 'num', '*');
+  late final Set<Class> _listClasses = {
+    for (final name in _intLists) coreTypes.index.getClass('raya:typed_data', name),
+  };
+
+  // Per nest being matched.
+  final Set<Variable> _counters = {};
+  final Map<Variable, _Lin> _linearLocals = {};
+  final Map<Variable, _Access> _elementLocals = {};
+  final Map<Variable, Expression> _lets = {};
+  Set<Variable> _assigned = {};
+  final Map<Variable, int> _assignCount = {};
+
+  void transformMember(Member member) {
+    final loops = <ForStatement>[];
+    member.accept(_ForCollector(loops));
+    final done = <ForStatement>{};
+    for (final loop in loops) {
+      if (_insideAny(loop, done)) continue;
+      if (_tryNest(loop)) done.add(loop);
+    }
+  }
+
+  static bool _insideAny(TreeNode node, Set<ForStatement> roots) {
+    for (TreeNode? p = node.parent; p != null; p = p.parent) {
+      if (p is ForStatement && roots.contains(p)) return true;
+      if (p is Member) break;
+    }
+    return false;
+  }
+
+  bool _tryNest(ForStatement root) {
+    _counters.clear();
+    _linearLocals.clear();
+    _elementLocals.clear();
+    _lets.clear();
+    _assignCount.clear();
+    final setCollector = _SetCollector(_assignCount);
+    root.accept(setCollector);
+    _assigned = _assignCount.keys.toSet();
+    final m = _Match();
+    if (!_matchLoop(root, m)) return false;
+    if (m.loops.length < 2 || m.dst == null) return false;
+    // Every element read in the nest is a factor of the product, so the
+    // kernel's range checks cover every read the loops would do.
+    for (final e in _elementLocals.values) {
+      if (!identical(e, m.a) && !identical(e, m.b)) return false;
+    }
+    _emit(root, m);
+    return true;
+  }
+
+  // --- matching -------------------------------------------------------------
+
+  bool _isIntType(DartType t) =>
+      t is InterfaceType && t.classNode == coreTypes.intClass && t.nullability == Nullability.nonNullable;
+
+  bool _isIntList(DartType t) =>
+      t is InterfaceType && t.nullability == Nullability.nonNullable && _listClasses.contains(t.classNode);
+
+  /// [v] holds the same value through the whole nest and may be read before
+  /// it.
+  bool _invariantVar(Variable v) =>
+      !_counters.contains(v) &&
+      !_linearLocals.containsKey(v) &&
+      !_elementLocals.containsKey(v) &&
+      !_lets.containsKey(v) &&
+      !_assigned.contains(v) &&
+      v is! LateVariable;
+
+  Variable? _invariantList(Expression e) {
+    e = _resolve(e);
+    if (e is VariableGet) {
+      final v = e.variable;
+      if (_invariantVar(v) && _isIntList(e.promotedType ?? v.type)) return v;
+    }
+    return null;
+  }
+
+  Expression _resolve(Expression e) {
+    while (e is VariableGet && _lets.containsKey(e.variable)) {
+      e = _lets[e.variable]!;
+    }
+    return e;
+  }
+
+  int? _intValue(Expression e) {
+    if (e is IntLiteral) return e.value;
+    if (e is ConstantExpression) {
+      final c = e.constant;
+      if (c is IntConstant) return c.value;
+    }
+    return null;
+  }
+
+  bool _matchLoop(ForStatement f, _Match m) {
+    if (m.loops.length == _maxDepth) return false;
+    if (f.variables.length != 1) return false;
+    final counter = f.variables.single.variable;
+    if (!_isIntType(counter.type) || counter is LateVariable) return false;
+    final init = counter.initializer;
+    if (init == null) return false;
+    final start = _invariantExpression(init);
+    if (start == null) return false;
+    final cond = f.condition;
+    if (cond is! InstanceInvocation || cond.name.text != '<' || cond.arguments.positional.length != 1) return false;
+    final recv = cond.receiver;
+    if (recv is! VariableGet || recv.variable != counter) return false;
+    final end = _invariantExpression(cond.arguments.positional.single);
+    if (end == null) return false;
+    if (f.updates.length != 1) return false;
+    final upd = f.updates.single;
+    if (upd is! VariableSet || upd.variable != counter) return false;
+    final inc = upd.value;
+    if (inc is! InstanceInvocation ||
+        inc.name.text != '+' ||
+        inc.receiver is! VariableGet ||
+        (inc.receiver as VariableGet).variable != counter ||
+        inc.arguments.positional.length != 1 ||
+        _intValue(inc.arguments.positional.single) != 1) {
+      return false;
+    }
+    if ((_assignCount[counter] ?? 0) != 1) return false;
+    _counters.add(counter);
+    m.loops.add(_Loop(f, counter, start, end));
+    return _matchBody(f.body, m);
+  }
+
+  List<Statement>? _statements(Statement s, List<LabeledStatement> labels) {
+    while (s is LabeledStatement) {
+      labels.add(s);
+      s = s.body;
+    }
+    if (s is Block) return s.statements;
+    return [s];
+  }
+
+  bool _matchBody(Statement body, _Match m) {
+    final labels = <LabeledStatement>[];
+    final stmts = _statements(body, labels);
+    if (stmts == null || stmts.isEmpty) return false;
+    final guards = <Variable>[];
+    var i = 0;
+    for (; i < stmts.length; i++) {
+      final s = stmts[i];
+      if (s is VariableStatement) {
+        final v = s.declaration.variable;
+        final init = v.initializer;
+        if (init == null || _assigned.contains(v) || v is LateVariable) break;
+        // `int s = 0;` then the reduction loop and the store.
+        if (!v.isFinal) break;
+        if (_isIntType(v.type)) {
+          final element = _element(init);
+          if (element != null) {
+            _elementLocals[v] = element;
+            continue;
+          }
+          final lin = _linear(init);
+          if (lin != null) {
+            _linearLocals[v] = lin;
+            continue;
+          }
+        }
+        return false;
+      }
+      if (s is IfStatement) {
+        // if (x == 0) continue;  (break out of this body's label)
+        if (s.otherwise != null) return false;
+        var then = s.then;
+        if (then is Block && then.statements.length == 1) then = then.statements.single;
+        if (then is! BreakStatement || !labels.contains(then.target)) return false;
+        final c = s.condition;
+        if (c is! EqualsCall) return false;
+        Expression? x;
+        if (_intValue(c.right) == 0) x = c.left;
+        if (_intValue(c.left) == 0) x = c.right;
+        if (x is! VariableGet || !_elementLocals.containsKey(x.variable)) return false;
+        guards.add(x.variable);
+        continue;
+      }
+      break;
+    }
+    final rest = stmts.sublist(i);
+    if (rest.length == 1 && rest.single is ForStatement) {
+      return _matchLoop(rest.single as ForStatement, m) && _guardsOk(guards, m);
+    }
+    if (rest.length == 1 && rest.single is ExpressionStatement) {
+      return _matchAccumulate((rest.single as ExpressionStatement).expression, m) && _guardsOk(guards, m);
+    }
+    if (rest.length == 3 && guards.isEmpty) return _matchReduce(rest, m);
+    return false;
+  }
+
+  /// A guarded element must be one of the product's factors.
+  bool _guardsOk(List<Variable> guards, _Match m) {
+    if (guards.isEmpty) return true;
+    if (m.reduce) return false;
+    for (final g in guards) {
+      final e = _elementLocals[g]!;
+      if (!identical(e, m.a) && !identical(e, m.b)) return false;
+    }
+    return true;
+  }
+
+  // let #t1 = dst in let #t2 = idx in #t1[#t2] = #t1[#t2] + x * y
+  bool _matchAccumulate(Expression e, _Match m) {
+    while (e is Let) {
+      final v = e.variable;
+      final init = v.initializer;
+      if (init == null || _assigned.contains(v)) return false;
+      _lets[v] = init;
+      e = e.body;
+    }
+    if (e is! InstanceInvocation || e.name.text != '[]=' || e.arguments.positional.length != 2) return false;
+    final list = _invariantList(e.receiver);
+    if (list == null) return false;
+    final idx = e.arguments.positional[0];
+    final value = e.arguments.positional[1];
+    if (value is! InstanceInvocation || value.name.text != '+' || value.arguments.positional.length != 1) {
+      return false;
+    }
+    final old = value.receiver;
+    if (old is! InstanceInvocation || old.name.text != '[]' || old.arguments.positional.length != 1) return false;
+    if (_invariantList(old.receiver) != list) return false;
+    if (!_sameIndex(old.arguments.positional.single, idx)) return false;
+    final index = _linear(idx);
+    if (index == null) return false;
+    if (!_matchProduct(value.arguments.positional.single, m)) return false;
+    m.dst = _Access(list, index);
+    return true;
+  }
+
+  // The same let-bound index (`#t2`) for the read and the write.
+  bool _sameIndex(Expression x, Expression y) =>
+      x is VariableGet && y is VariableGet && x.variable == y.variable && _lets.containsKey(x.variable);
+
+  // int s = 0; for (...) s = s + x * y; dst[idx] = s;
+  bool _matchReduce(List<Statement> rest, _Match m) {
+    final decl = rest[0], loop = rest[1], store = rest[2];
+    if (decl is! VariableStatement || loop is! ForStatement || store is! ExpressionStatement) return false;
+    final s = decl.declaration.variable;
+    if (s.isFinal || !_isIntType(s.type) || s is LateVariable) return false;
+    if (_intValue(s.initializer ?? NullLiteral()) != 0) return false;
+    if ((_assignCount[s] ?? 0) != 1) return false;
+    // The reduction loop: header like any loop, body exactly the sum.
+    if (m.loops.length == _maxDepth) return false;
+    if (loop.variables.length != 1) return false;
+    final k = loop.variables.single.variable;
+    final kInit = k.initializer;
+    if (!_isIntType(k.type) || kInit == null) return false;
+    final start = _invariantExpression(kInit);
+    final cond = loop.condition;
+    if (start == null || cond is! InstanceInvocation || cond.name.text != '<') return false;
+    if (cond.receiver is! VariableGet || (cond.receiver as VariableGet).variable != k) return false;
+    final end = _invariantExpression(cond.arguments.positional.single);
+    if (end == null || loop.updates.length != 1) return false;
+    final upd = loop.updates.single;
+    if (upd is! VariableSet || upd.variable != k || (_assignCount[k] ?? 0) != 1) return false;
+    final inc = upd.value;
+    if (inc is! InstanceInvocation ||
+        inc.name.text != '+' ||
+        inc.receiver is! VariableGet ||
+        (inc.receiver as VariableGet).variable != k ||
+        _intValue(inc.arguments.positional.single) != 1) {
+      return false;
+    }
+    _counters.add(k);
+    m.loops.add(_Loop(loop, k, start, end));
+    final labels = <LabeledStatement>[];
+    final body = _statements(loop.body, labels);
+    if (body == null || body.length != 1) return false;
+    final sum = body.single;
+    if (sum is! ExpressionStatement) return false;
+    final set = sum.expression;
+    if (set is! VariableSet || set.variable != s) return false;
+    final add = set.value;
+    if (add is! InstanceInvocation || add.name.text != '+' || add.arguments.positional.length != 1) return false;
+    if (add.receiver is! VariableGet || (add.receiver as VariableGet).variable != s) return false;
+    if (!_matchProduct(add.arguments.positional.single, m)) return false;
+    // dst[idx] = s
+    final st = store.expression;
+    if (st is! InstanceInvocation || st.name.text != '[]=' || st.arguments.positional.length != 2) return false;
+    final list = _invariantList(st.receiver);
+    if (list == null) return false;
+    final value = st.arguments.positional[1];
+    if (value is! VariableGet || value.variable != s) return false;
+    final index = _linear(st.arguments.positional[0]);
+    if (index == null || index.coef.containsKey(k)) return false;
+    m.dst = _Access(list, index);
+    m.reduce = true;
+    return true;
+  }
+
+  bool _matchProduct(Expression e, _Match m) {
+    if (e is! InstanceInvocation || e.name.text != '*' || e.arguments.positional.length != 1) return false;
+    final x = _factor(e.receiver);
+    final y = _factor(e.arguments.positional.single);
+    if (x == null || y == null) return false;
+    m.a = x;
+    m.b = y;
+    return true;
+  }
+
+  _Access? _factor(Expression e) {
+    e = _resolve(e);
+    if (e is VariableGet && _elementLocals.containsKey(e.variable)) return _elementLocals[e.variable];
+    return _element(e);
+  }
+
+  /// list[index], list invariant, index linear.
+  _Access? _element(Expression e) {
+    e = _resolve(e);
+    if (e is! InstanceInvocation || e.name.text != '[]' || e.arguments.positional.length != 1) return null;
+    final list = _invariantList(e.receiver);
+    if (list == null) return null;
+    final index = _linear(e.arguments.positional.single);
+    if (index == null) return null;
+    return _Access(list, index);
+  }
+
+  /// An invariant int expression (a linear form without counters), cloned.
+  Expression? _invariantExpression(Expression e) {
+    final lin = _linear(e);
+    if (lin == null || lin.coef.isNotEmpty) return null;
+    return lin.constant ?? IntLiteral(0);
+  }
+
+  _Lin? _linear(Expression e) {
+    e = _resolve(e);
+    final value = _intValue(e);
+    if (value != null) return _Lin()..constant = IntLiteral(value);
+    if (e is VariableGet) {
+      final v = e.variable;
+      if (_counters.contains(v)) return _Lin()..coef[v] = IntLiteral(1);
+      final local = _linearLocals[v];
+      if (local != null) return _copy(local);
+      if (_invariantVar(v) && _isIntType(e.promotedType ?? v.type)) {
+        return _Lin()..constant = VariableGet(v);
+      }
+      return null;
+    }
+    if (e is InstanceGet && e.name.text == 'length') {
+      final list = _invariantList(e.receiver);
+      if (list == null) return null;
+      return _Lin()..constant = _clone(e);
+    }
+    if (e is InstanceInvocation && e.arguments.positional.length == 1) {
+      final op = e.name.text;
+      if (op != '+' && op != '-' && op != '*') return null;
+      final x = _linear(e.receiver);
+      final y = _linear(e.arguments.positional.single);
+      if (x == null || y == null) return null;
+      if (op == '+') return _sum(x, y, false);
+      if (op == '-') return _sum(x, y, true);
+      if (x.coef.isEmpty) return _scale(y, x.constant);
+      if (y.coef.isEmpty) return _scale(x, y.constant);
+      return null;
+    }
+    if (e is InstanceInvocation && e.name.text == 'unary-' && e.arguments.positional.isEmpty) {
+      final x = _linear(e.receiver);
+      if (x == null) return null;
+      return _scale(x, IntLiteral(-1));
+    }
+    return null;
+  }
+
+  _Lin _copy(_Lin x) {
+    final r = _Lin()..constant = _cloneOrNull(x.constant);
+    x.coef.forEach((v, c) => r.coef[v] = _clone(c));
+    return r;
+  }
+
+  _Lin _sum(_Lin x, _Lin y, bool minus) {
+    final r = _copy(x);
+    final yc = minus ? _scale(y, IntLiteral(-1)) : _copy(y);
+    r.constant = _add(r.constant, yc.constant);
+    yc.coef.forEach((v, c) {
+      r.coef[v] = _add(r.coef[v], c)!;
+    });
+    return r;
+  }
+
+  _Lin _scale(_Lin x, Expression? k) {
+    final r = _Lin();
+    if (k == null) return r;  // times 0
+    r.constant = x.constant == null ? null : _mul(x.constant!, _clone(k));
+    x.coef.forEach((v, c) => r.coef[v] = _mul(_clone(c), _clone(k)));
+    return r;
+  }
+
+  Expression? _add(Expression? x, Expression? y) {
+    if (x == null) return y;
+    if (y == null) return x;
+    final a = _intValue(x), b = _intValue(y);
+    if (a != null && b != null) return IntLiteral(a + b);
+    if (a == 0) return y;
+    if (b == 0) return x;
+    return _binary(_numPlus, x, y);
+  }
+
+  Expression _mul(Expression x, Expression y) {
+    final a = _intValue(x), b = _intValue(y);
+    if (a != null && b != null) return IntLiteral(a * b);
+    if (a == 1) return y;
+    if (b == 1) return x;
+    return _binary(_numTimes, x, y);
+  }
+
+  Expression _binary(Procedure target, Expression x, Expression y) {
+    final intType = coreTypes.intNonNullableRawType;
+    return InstanceInvocation(
+      InstanceAccessKind.Instance,
+      x,
+      target.name,
+      Arguments([y]),
+      interfaceTarget: target,
+      functionType: FunctionType([coreTypes.numNonNullableRawType], intType, Nullability.nonNullable),
+    );
+  }
+
+  Expression _clone(Expression e) => CloneVisitorNotMembers().clone(e);
+  Expression? _cloneOrNull(Expression? e) => e == null ? null : _clone(e);
+
+  // --- emitting -------------------------------------------------------------
+
+  void _emit(ForStatement root, _Match m) {
+    final depth = m.loops.length;
+    final args = <Expression>[
+      IntLiteral((m.reduce ? 1 : 0) | (depth << 1)),
+      VariableGet(m.dst!.list),
+      VariableGet(m.a!.list),
+      VariableGet(m.b!.list),
+    ];
+    for (var l = 0; l < _maxDepth; l++) {
+      if (l < depth) {
+        args.add(_clone(m.loops[l].start));
+        args.add(_clone(m.loops[l].end));
+      } else {
+        args.add(IntLiteral(0));
+        args.add(IntLiteral(1));
+      }
+    }
+    for (final access in [m.dst!, m.a!, m.b!]) {
+      args.add(_cloneOrNull(access.index.constant) ?? IntLiteral(0));
+      for (var l = 0; l < _maxDepth; l++) {
+        final c = l < depth ? access.index.coef[m.loops[l].counter] : null;
+        args.add(_cloneOrNull(c) ?? IntLiteral(0));
+      }
+    }
+    final call = StaticInvocation(_run, Arguments(args))..fileOffset = root.fileOffset;
+    final guard = IfStatement(Not(call), EmptyStatement(), null)..fileOffset = root.fileOffset;
+    root.replaceWith(guard);
+    guard.then = root..parent = guard;
+  }
+}
+
+class _ForCollector extends RecursiveVisitor {
+  final List<ForStatement> loops;
+  _ForCollector(this.loops);
+
+  @override
+  void visitForStatement(ForStatement node) {
+    loops.add(node);
+    super.visitForStatement(node);
+  }
+}
+
+class _SetCollector extends RecursiveVisitor {
+  final Map<Variable, int> counts;
+  _SetCollector(this.counts);
+
+  @override
+  void visitVariableSet(VariableSet node) {
+    counts[node.variable] = (counts[node.variable] ?? 0) + 1;
+    super.visitVariableSet(node);
+  }
+}

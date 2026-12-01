@@ -68,6 +68,7 @@ import 'transformations/obfuscation_prohibitions_annotator.ray'
     as obfuscationProhibitions;
 import 'transformations/record_use/record_use.ray' as record_use;
 // Raya (SP-005): inline fields of value classes, in C layout.
+import 'transformations/raya_nest.ray' as raya_nest;
 import 'transformations/raya_struct.ray' as raya_struct;
 import 'transformations/to_string_transformer.ray' as to_string_transformer;
 import 'transformations/type_flow/signature_shaking.ray'
@@ -830,6 +831,14 @@ Future runGlobalTransformations(
   // Inline fields need the whole program, so they are AOT only;
   // the StructList rewrite runs in the modular phase (VmTarget).
   raya_struct.transformComponent(component, coreTypes);
+
+  // Raya (SP-035): integer loop nests (matrix products, convolutions,
+  // polynomial products) get one call to the runtime's tuned kernel for the
+  // CPU, in front of the loops (which still run when it can't). Before TFA,
+  // which then sees the call.
+  if (args.environmentDefines['raya.nest_kernels'] != 'false') {
+    raya_nest.transformComponent(component, coreTypes);
+  }
 
   // Perform unreachable code elimination, which should be performed before
   // type flow analysis so TFA won't take unreachable code into account.

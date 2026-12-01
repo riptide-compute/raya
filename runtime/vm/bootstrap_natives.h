@@ -272,6 +272,8 @@ namespace dart {
   V(Internal_unsafeCast, 1)                                                    \
   V(Internal_collectAllGarbage, 0)                                             \
   V(Internal_makeListFixedLength, 1)                                           \
+  V(Internal_rayaNestRun, 27)                                                  \
+  V(Internal_rayaNestCount, 0)                                                 \
   V(Internal_makeFixedListUnmodifiable, 1)                                     \
   V(Internal_extractTypeArguments, 2)                                          \
   V(Internal_prependTypeArguments, 4)                                          \

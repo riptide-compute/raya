@@ -6,4 +6,5 @@
 typed_data_runtime_cc_files = [
   "typed_data.cc",
   "simd128.cc",
+  "raya_nest.cc",
 ]
