@@ -802,7 +802,7 @@ class KernelTarget {
 
       // Raya (SP-004): `data class` members have offsets past the end of the
       // file; clamp them to the end of the file for targets that ask for
-      // locations (dart2js, dart2wasm, DDC) (#1419).
+      // locations (dart2js, dart2wasm, DDC).
       if (backendTarget.rayaClampSyntheticOffsets) {
         _clampRayaDataClassOffsets();
       }

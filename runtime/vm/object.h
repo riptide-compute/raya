@@ -2104,7 +2104,7 @@ class Class : public Object {
   // This class was loaded from bytecode at runtime.
   using IsDeclaredInBytecodeBit =
       BitField<uint32_t, bool, HasDynamicallyExtendableSubtypesBit::kNextBit>;
-  // Raya (SP-002): the class is marked `@pragma('raya:value')` (B1, #1095).
+  // Raya (SP-002): the class is marked `@pragma('raya:value')` (B1).
   using IsRayaValueClassBit =
       BitField<uint32_t, bool, IsDeclaredInBytecodeBit::kNextBit>;
   static_assert(IsRayaValueClassBit::kNextBit <= 32, "state_bits_ is 32 bits");

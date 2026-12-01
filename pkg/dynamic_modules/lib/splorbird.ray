@@ -9,8 +9,7 @@
 /// ...]` triples of static function tear-offs. [applyPatch] loads it and makes
 /// each release function run its replacement in the interpreter. Release call
 /// sites reach the replacement when the release was compiled with
-/// `--splorbird-patchable-calls`. See docs/engine/splorbird-ios.md in the
-/// Riptide's application repository.
+/// `--splorbird-patchable-calls`.
 library;
 
 import 'raya:typed_data' show Uint8List;

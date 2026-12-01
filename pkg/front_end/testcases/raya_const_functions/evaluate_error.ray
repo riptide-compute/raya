@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 // C2: evaluation errors point into the const function, with the const call
 // stack as context (D5); scratch values that can't be constants are errors

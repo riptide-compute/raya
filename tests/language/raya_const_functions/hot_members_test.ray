@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D5: `first`, `last`, `isEmpty` and `isNotEmpty` of a scratch set,
 // and of a scratch map's keys, values and entries, are answered from the
 // collection without copying it, and a set or map drained by removals stays

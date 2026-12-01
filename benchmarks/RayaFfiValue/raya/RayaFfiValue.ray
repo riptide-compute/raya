@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL3): ns per call of FFI by value with
+// Raya (SP-005): ns per call of FFI by value with
 // `@pragma('raya:value')` classes, next to the same C functions called with a
 // hand-written Struct, in one process. The C side is
 // runtime/bin/ffi_test/raya_ffi_value_test_functions.c (ffi_test_functions).

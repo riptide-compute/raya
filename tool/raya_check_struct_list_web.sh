@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# SP-005 web guard (#1099 VL5, VL6): on dart2wasm, dart2js and DDC,
+# SP-005 web guard: on dart2wasm, dart2js and DDC,
 # StructList<C> of a `@pragma('raya:value')` class stores C's fields inline in
 # C layout, the bytes the VM stores; dart2wasm with the VM's _BytesStructList
 # accessors, dart2js and DDC with int64 fields as two Uint32 words, lo/hi
 # (runtime/tests/vm/dart/raya_struct_list_i64_js.ray, picked by the
 # `raya.library.js_util` conditional import). On dart2wasm, value-class fields
-# of ordinary classes are stored inline too (whole-program, #1099 D6). So:
+# of ordinary classes are stored inline too (whole-program). So:
 #  - tests/web/raya_struct_list_test.ray passes on dart2wasm, dart2js, DDC
 #    (node) and on the VM in AOT; the list bytes it dumps with ints up to
 #    +-2^53 (`bytes:`) are the same on all four, and the dump with the int64

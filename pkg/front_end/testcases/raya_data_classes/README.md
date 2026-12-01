@@ -1,4 +1,4 @@
-# Raya SP-004: data classes (#1065)
+# Raya SP-004: data classes
 
 `data class`, enabled with `--enable-experiment=raya-data-classes`. Builds on
 primary constructors (Dart 3.13):
@@ -28,7 +28,7 @@ Synthesized tokens get offsets past the end of the file, unique per class
 (the CFE matches members by name and offset while it builds). Once the
 component is built, the CFE clamps them to the end of the file
 (`pkg/front_end/lib/src/kernel/raya_data_class_offsets.ray`, gated by
-`Target.rayaClampSyntheticOffsets`, #1419), so a diagnostic, stack trace or
+`Target.rayaClampSyntheticOffsets`), so a diagnostic, stack trace or
 source map entry inside a synthesized member points at the end of the file and
 dart2js, dart2wasm and DDC accept every offset. The VM target opts out and
 keeps the unique offsets (its AOT inliner sizes functions by their token

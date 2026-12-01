@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // Numbers and strings in const functions follow the target's semantics: the
 // constant equals the same call at run time (also on the web, where ints are
 // doubles), and the allowlist (D4) covers conversions and formatting.

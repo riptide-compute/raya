@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 // Where `const` isn't allowed on a function (D2): instance methods and
 // getters, setters, operators, external, async, async* and sync* functions,

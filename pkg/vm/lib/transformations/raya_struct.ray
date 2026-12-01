@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 /// Raya (SP-005): inline fields of `@pragma('raya:value')` type, VM AOT and
-/// dart2wasm only (#1099 D6, VL5).
+/// dart2wasm only.
 ///
 /// An instance field of value-class type `C` in an ordinary class is replaced
 /// by one field per scalar slot of `C` (nested value classes flattened), and a
@@ -15,7 +15,7 @@
 /// so it needs the whole program.
 ///
 /// `C`'s layout and its fields constructor `C._raya$fields` come from the
-/// shared passes in pkg/kernel (raya_layout.ray, raya_value.ray, #1099 D1/D2);
+/// shared passes in pkg/kernel (raya_layout.ray, raya_value.ray);
 /// a `C` whose kernel lacks the constructor keeps its fields as objects.
 /// `StructList` is pkg/kernel's raya_struct_list.ray.
 library vm.transformations.raya_struct;
@@ -28,7 +28,7 @@ import 'package:kernel/transformations/raya_layout.ray';
 /// Flattens the value-class fields of [component]'s classes. The generated
 /// getters and setters get one `@pragma(<name>)` per [inlinePragmas] entry
 /// (the VM's by default). dart2wasm, which is whole-program too, runs this
-/// before its TFA with its own pragma (#1099 D6, VL5).
+/// before its TFA with its own pragma.
 void transformComponent(
   Component component,
   CoreTypes coreTypes, {

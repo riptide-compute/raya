@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D4 (card C3): scratch BigInt. A const function computes exactly with BigInt
 // (arithmetic, comparison, gcd, pow, parsing and printing) and rounds once
 // to a double or an int; BigInt itself can't leave. Each constant is compared

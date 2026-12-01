@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (#1099 VL4, D5) guarding test: hot reload of a program whose
+// Raya guarding test: hot reload of a program whose
 // StructList<C> are alive when C's layout changes.
 //
 // - Generation 1 gives both fields of C `@pragma('raya:f32')`: the layout

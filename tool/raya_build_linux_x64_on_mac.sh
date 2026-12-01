@@ -60,7 +60,7 @@ mac_sdk_path = "$sdk"
 EOF
 env="env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin HOME=$HOME"
 $env buildtools/gn gen "$out" --script-executable="$root/tools/riptide-script"
-rm -f "$out/gen/runtime/version.cc"   # the VM takes the SDK hash from version.cc at build time (docs/engine/raya.md)
+rm -f "$out/gen/runtime/version.cc"   # the VM takes the SDK hash from version.cc at build time
 if [[ $# -eq 0 ]]; then
   set -- -j8 dartvm dartaotruntime gen_snapshot dartaotruntime_product gen_snapshot_product libffi_test_functions.so \
     vm_platform.dill vm_outline.dill raya_runtime vm_platform_product.dill \

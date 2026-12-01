@@ -2,12 +2,12 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (#1099 VL1, D2): every value class with a C layout gets its fields
+// Raya: every value class with a C layout gets its fields
 // constructor `C._raya$fields(f0, f1, ...)` in its own library, in the modular
 // phase (so in JIT too, and with dart:ffi in the library), and classes without
 // a layout don't. A class whose kernel lacks the constructor (an outline
 // compiled without the transform) keeps objects: StructList doesn't store it
-// inline and inline fields leave it alone. Since #1099 VL4 the StructList
+// inline and inline fields leave it alone. The StructList
 // rewrite is modular too: the JIT dill holds the generated `_StructList$C$<h>`
 // classes, named after C's layout hash (D5).
 
@@ -191,7 +191,7 @@ Future<void> main() async {
     ]);
     Expect.equals(0, compiled.exitCode, '${compiled.stdout}${compiled.stderr}');
 
-    // Same values as before; JIT StructList stores inline too (#1099 VL4).
+    // Same values as before; JIT StructList stores inline too.
     final run = await Process.run(Platform.executable, [dill]);
     Expect.equals(0, run.exitCode, '${run.stdout}${run.stderr}');
     Expect.equals('ok', (run.stdout as String).trim());
@@ -220,7 +220,7 @@ Future<void> main() async {
     Expect.equals(16, n.align);
     Expect.equals(16, layouts.completeLayoutOf(_class(library, 'P'))!.size);
 
-    // The generated list classes (#1099 D4, D5): compiled in the modular
+    // The generated list classes: compiled in the modular
     // phase, so in this JIT dill, named after C and its layout's FNV-1a 32,
     // in C's library (compiled in the same batch). main has no StructList
     // calls left.

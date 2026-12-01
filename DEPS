@@ -24,8 +24,8 @@ allowed_hosts = [
 ]
 
 vars = {
-  # riptide deps: every git dependency comes from the local store (RiptideCode/git/riptide/deps).
-  'riptide_deps_git': 'file:///Volumes/RiptideCode/git/riptide/deps',
+  # Every git dependency is pinned to its public upstream source. To sync from a local mirror instead, run
+  # `tools/riptide deps mirror --rewrite` (the store is $RIPTIDE_DEPS_STORE, default ~/.cache/riptide-deps).
 
   # The dart_root is the root of our sdk checkout. This is normally
   # simply sdk, but if using special gclient specs it can be different.
@@ -187,7 +187,7 @@ gclient_gn_args = [
 deps = {
   # Stuff needed for GN build.
   Var("dart_root") + "/buildtools/clang_format/script":
-    Var('riptide_deps_git') + '/clang-format.git' + '@' + Var("clang_format_scripts_rev"),
+    'https://chromium.googlesource.com/chromium/llvm-project/cfe/tools/clang-format.git' + '@' + Var("clang_format_scripts_rev"),
 
   Var("dart_root") + "/benchmarks-internal": {
     "url": Var("dart_internal_git") + "/benchmarks-internal.git" +
@@ -258,26 +258,26 @@ deps = {
       "dep_type": "cipd",
   },
   Var("dart_root") + "/third_party/markupsafe":
-      Var('riptide_deps_git') + '/markupsafe.git' + '@' + Var("markupsafe_rev"),
+      'https://chromium.googlesource.com/chromium/src/third_party/markupsafe.git' + '@' + Var("markupsafe_rev"),
   Var("dart_root") + "/third_party/zlib":
-      Var('riptide_deps_git') + '/zlib.git' + '@' + Var("zlib_rev"),
+      'https://chromium.googlesource.com/chromium/src/third_party/zlib.git' + '@' + Var("zlib_rev"),
   Var("dart_root") + "/third_party/cpu_features/src":
-      Var('riptide_deps_git') + '/cpu_features.git' + '@' + Var("cpu_features_rev"),
+      'https://chromium.googlesource.com/external/github.com/google/cpu_features.git' + '@' + Var("cpu_features_rev"),
 
   Var("dart_root") + "/third_party/libcxx":
-      Var('riptide_deps_git') + '/libcxx.git' + '@' + Var("libcxx_rev"),
+      'https://llvm.googlesource.com/llvm-project/libcxx' + '@' + Var("libcxx_rev"),
 
   Var("dart_root") + "/third_party/libcxxabi":
-      Var('riptide_deps_git') + '/libcxxabi.git' + '@' + Var("libcxxabi_rev"),
+      'https://llvm.googlesource.com/llvm-project/libcxxabi' + '@' + Var("libcxxabi_rev"),
 
   Var("dart_root") + "/third_party/libc":
-      Var('riptide_deps_git') + '/libc.git' + '@' + Var("libc_rev"),
+      'https://llvm.googlesource.com/llvm-project/libc' + '@' + Var("libc_rev"),
 
   Var("dart_root") + "/third_party/boringssl/src":
-      Var('riptide_deps_git') + '/boringssl.git' + '@' + Var("boringssl_rev"),
+      'https://boringssl.googlesource.com/boringssl.git' + '@' + Var("boringssl_rev"),
 
   Var("dart_root") + "/third_party/binaryen/src" :
-      Var('riptide_deps_git') + '/binaryen.git' + '@' + Var("binaryen_rev"),
+      'https://chromium.googlesource.com/external/github.com/WebAssembly/binaryen.git' + '@' + Var("binaryen_rev"),
 
   Var("dart_root") + "/third_party/gsutil": {
       "packages": [{
@@ -288,7 +288,7 @@ deps = {
   },
 
   Var("dart_root") + "/third_party/emsdk":
-      Var('riptide_deps_git') + '/emsdk.git' + '@' + Var("emsdk_rev"),
+      'https://dart.googlesource.com/external/github.com/emscripten-core/emsdk.git' + '@' + Var("emsdk_rev"),
 
   Var("dart_root") + "/third_party/flutter": {
       "url": Var("dart_git") + "external/github.com/flutter/flutter.git" +
@@ -297,22 +297,22 @@ deps = {
   },
 
   Var("dart_root") + "/third_party/jinja2":
-      Var('riptide_deps_git') + '/jinja2.git' + '@' + Var("jinja2_rev"),
+      'https://chromium.googlesource.com/chromium/src/third_party/jinja2.git' + '@' + Var("jinja2_rev"),
 
   Var("dart_root") + "/third_party/perfetto/src":
-      Var('riptide_deps_git') + '/perfetto.git' + '@' + Var("perfetto_rev"),
+      'https://chromium.googlesource.com/external/github.com/google/perfetto' + '@' + Var("perfetto_rev"),
 
   Var("dart_root") + "/third_party/ply":
-      Var('riptide_deps_git') + '/ply.git' + '@' + Var("ply_rev"),
+      'https://chromium.googlesource.com/chromium/src/third_party/ply.git' + '@' + Var("ply_rev"),
 
   Var("dart_root") + "/third_party/icu":
-      Var('riptide_deps_git') + '/icu.git' + '@' + Var("icu_rev"),
+      'https://chromium.googlesource.com/chromium/deps/icu.git' + '@' + Var("icu_rev"),
 
   Var("dart_root") + "/third_party/WebCore":
-      Var('riptide_deps_git') + '/webcore.git' + '@' + Var("WebCore_rev"),
+      'https://dart.googlesource.com/webcore.git' + '@' + Var("WebCore_rev"),
 
   Var("dart_root") + "/third_party/mdn/browser-compat-data/src":
-      Var('riptide_deps_git') + '/browser-compat-data.git' + '@' + Var("browser-compat-data_tag"),
+      'https://chromium.googlesource.com/external/github.com/mdn/browser-compat-data' + '@' + Var("browser-compat-data_tag"),
 
   Var("dart_root") + "/third_party/flute": {
     "url": Var("dart_git") + "flute.git" + "@" + Var("flute_rev"),

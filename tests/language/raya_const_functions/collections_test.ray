@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // Scratch collections (D4): a const function builds lists, maps and sets
 // with mutation, and they leave deep-frozen as canonical constants, usable
 // everywhere a constant is.

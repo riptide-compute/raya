@@ -6832,7 +6832,7 @@ static void CreateAppAOTUnitSnapshot(
     GrowableArray<LoadingUnitSerializationData*>* units,
     LoadingUnitSerializationData* unit,
     uint32_t program_hash) {
-  // Raya (#2154): a Mach-O dylib needs a non-empty install name
+  // Raya: a Mach-O dylib needs a non-empty install name
   // (LC_ID_DYLIB); give each loading unit its own.
   const char* identifier = nullptr;
   if (format == Dart_AotBinaryFormat_MachO_Dylib) {
@@ -7019,7 +7019,7 @@ Dart_CreateAppAOTSnapshotAsElfs(Dart_CreateLoadingUnitCallback next_callback,
 #endif
 }
 
-// Raya (#2154): deferred loading units as Mach-O dylibs.
+// Raya: deferred loading units as Mach-O dylibs.
 DART_EXPORT Dart_Handle Dart_CreateAppAOTSnapshotAsMachODylibs(
     Dart_CreateLoadingUnitCallback next_callback,
     void* next_callback_data,

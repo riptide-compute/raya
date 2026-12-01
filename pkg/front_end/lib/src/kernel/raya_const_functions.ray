@@ -1,7 +1,6 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
-// Design: riptide docs/engine/const-functions.md. This file holds the front
-// end's part of card C1:
+// This file holds the front end's part of const functions (design card C1):
 //  - [RayaConstFunctionMarks]: the functions marked `const` in source (D2),
 //    recorded by the outline builder by file and name offset.
 //  - [markRayaConstFunctions]: gives each of their procedures a synthesized

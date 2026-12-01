@@ -1,4 +1,4 @@
-# Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+# Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 # C2: a constant evaluates a const function from a library compiled earlier,
 # whose body the backend has since lowered (List.filled is _List.filled on the

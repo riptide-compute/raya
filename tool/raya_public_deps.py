@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can Raya's DEPS be fetched without the Riptide dependency store? Lists, checks and rewrites to public sources.
+"""Can Raya's DEPS be fetched from public sources? Lists, checks and rewrites to public sources.
 
     python3 tool/raya_public_deps.py list              every git and CIPD dependency, with its public source
     python3 tool/raya_public_deps.py check [-j 8]      fetch each git pin and resolve each CIPD pin from the public
@@ -7,9 +7,9 @@
                                                        (unconditional) dependency is not publicly available
     python3 tool/raya_public_deps.py rewrite OUT       DEPS with the store URLs replaced by the public upstream ones
 
-The store (`riptide_deps_git`, file:///Volumes/RiptideCode/git/riptide/deps) mirrors upstream Dart's dependencies at
-the same revisions (DEPS base: Dart 3.13.7). PUBLIC maps each store repository to the upstream URL Dart's own DEPS
-uses for it.
+DEPS pins every git dependency to its public source. A checkout that `tools/riptide deps mirror --rewrite` pointed at
+a local store (`riptide_deps_git`, under $RIPTIDE_DEPS_STORE) has store URLs instead; `rewrite` turns them back.
+PUBLIC maps each store repository to its upstream URL (DEPS base: upstream 3.13.7).
 """
 import concurrent.futures
 import json

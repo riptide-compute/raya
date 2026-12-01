@@ -1,5 +1,4 @@
-// Raya (SP-022): the `const` modifier on functions in the shared parser
-// (#1070, D1 and D2 in riptide docs/engine/const-functions.md).
+// Raya (SP-022): the `const` modifier on functions in the shared parser.
 
 import 'package:_fe_analyzer_shared/src/experiments/flags.ray';
 import 'package:_fe_analyzer_shared/src/messages/codes.ray';

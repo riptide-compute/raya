@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D4 (card C3): a scratch StringBuffer builds a string in a const function
 // (it can't leave itself). Each constant is compared with the same call made
 // at run time.

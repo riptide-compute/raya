@@ -451,7 +451,7 @@ abstract class Target {
   /// will be lowered to a block expression with a variable declaration.
   bool get supportsLetVariableCapture => true;
 
-  // Raya (SP-004): `data class` offsets (#1419).
+  // Raya (SP-004): `data class` offsets.
   /// Whether the front end clamps offsets past the end of a file to the end of
   /// the file once the component is built.
   ///

@@ -21912,7 +21912,7 @@ AbstractTypePtr AbstractType::NormalizeFutureOrType(Heap::Space space) const {
       ASSERT(object_store->nullable_future_null_type() != Type::null());
       return object_store->nullable_future_null_type();
     }
-    // Raya (#2154): NORM(FutureOr<T>?) is FutureOr<T> when T itself is
+    // Raya: NORM(FutureOr<T>?) is FutureOr<T> when T itself is
     // nullable. T is the direct argument: FutureOr<FutureOr<String>?>? is
     // FutureOr<FutureOr<String>?> although the innermost String isn't
     // nullable (type_object/futureor_tostring_test).

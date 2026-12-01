@@ -2,7 +2,7 @@
 # SP-004 guarding test: every runtime test in tests/language/raya_data_classes
 # (`data class`, `data class const`) compiles, runs (JIT and AOT) and analyzes
 # cleanly with --enable-experiment=raya-data-classes, and is rejected without it.
-# It also compiles with dart2js and dart2wasm (#1419: the synthesized members'
+# It also compiles with dart2js and dart2wasm (the synthesized members'
 # offsets past the end of the file crashed their source maps), and runs the
 # output with node when node is on PATH, for every test in $web_runs: content
 # equality of collection fields and toJson/fromJson (SP-016) come from

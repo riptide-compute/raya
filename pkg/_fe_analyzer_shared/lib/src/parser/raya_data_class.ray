@@ -1,4 +1,4 @@
-// Copyright (c) 2026, Riptide. Raya (SP-004): `data class` (#1065).
+// Copyright (c) 2026, Riptide. Raya (SP-004): `data class`.
 //
 // A `data class` with a primary constructor gets `==`, `hashCode`, `toString`
 // and `copyWith`, unless the class declares them itself. Phase 1 desugars at
@@ -9,7 +9,7 @@
 // looks members up by name and offset while it builds, so they must not
 // collide with real tokens or with another data class's members). Once the
 // component is built, the front end clamps them to the end of the file
-// (pkg/front_end/lib/src/kernel/raya_data_class_offsets.ray, #1419) for every
+// (pkg/front_end/lib/src/kernel/raya_data_class_offsets.ray) for every
 // target but the VM, which keeps them; a diagnostic, stack trace or source map
 // entry inside a synthesized member therefore points at the end of the file.
 //

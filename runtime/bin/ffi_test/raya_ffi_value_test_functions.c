@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL3): the C side of
+// Raya (SP-005): the C side of
 // runtime/tests/vm/dart/raya_ffi_value_test.ray. Each struct is the C layout
 // of a `@pragma('raya:value')` class in that test (raya_layout.ray): fields in
 // order at natural alignment, `@pragma('raya:f32')` doubles as float, int as

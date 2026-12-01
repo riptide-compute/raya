@@ -302,7 +302,7 @@ class FactoryEncoding implements InferredTypeListener {
           target,
           typeArguments,
           _procedure.function,
-          // Raya (#2154).
+          // Raya.
           deferredDependency: _redirectionTarget.deferredDependency,
         ),
       );
@@ -514,7 +514,7 @@ class FactoryEncoding implements InferredTypeListener {
         target,
         typeArguments,
         _procedure.function,
-        // Raya (#2154).
+        // Raya.
         deferredDependency: _redirectionTarget?.deferredDependency,
       ),
     );

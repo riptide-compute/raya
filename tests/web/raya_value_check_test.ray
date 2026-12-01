@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-002, #1099 VL2) guarding test: dart2js, DDC and dart2wasm reject
+// Raya (SP-002) guarding test: dart2js, DDC and dart2wasm reject
 // an `@pragma('raya:value')` class that could have identity or mutable state,
 // as the VM does (runtime/tests/vm/dart/raya_value_check_test.ray), and
 // accept a valid one. tool/raya_check_value_web.sh checks the messages.

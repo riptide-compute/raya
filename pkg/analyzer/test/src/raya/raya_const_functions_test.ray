@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
 // The analyzer's part of card C4: the `const` modifier in the AST, the
 // element flag (built from source and read from a summary), the body checks

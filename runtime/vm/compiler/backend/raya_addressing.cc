@@ -1,4 +1,4 @@
-// Raya (SP-005, #1099 VL8): typed-data element addressing (AOT). Raya is
+// Raya (SP-005): typed-data element addressing (AOT). Raya is
 // SplitClub's fork of the Dart SDK; see RAYA_PATCHES.md and
 // raya_addressing.h.
 

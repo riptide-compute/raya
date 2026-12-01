@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D3: every static error in a const function body. The front end and the
 // analyzer report the same message at the same token.
 // SharedOptions=--enable-experiment=raya-const-functions

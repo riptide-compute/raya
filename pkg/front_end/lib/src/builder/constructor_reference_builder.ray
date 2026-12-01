@@ -25,7 +25,7 @@ class ConstructorReferenceBuilder(
 ) {
   MemberLookupResult? target;
 
-  /// Raya (#2154): the deferred import the reference goes through
+  /// Raya: the deferred import the reference goes through
   /// (`factory C() = lib.D;` with `lib` deferred), or null.
   LibraryDependency? deferredDependency;
 

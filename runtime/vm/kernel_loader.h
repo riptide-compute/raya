@@ -247,7 +247,7 @@ class KernelLoader : public ValueObject {
       BitField<uint32_t,
                bool,
                DynModuleCanBeOverriddenImplicitlyPragma::kNextBit>;
-  // Raya (SP-002): `@pragma('raya:value')` (B1, #1095).
+  // Raya (SP-002): `@pragma('raya:value')` (B1).
   using RayaValuePragma =
       BitField<uint32_t, bool, DynModuleDynamicallyCallablePragma::kNextBit>;
 

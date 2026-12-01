@@ -1,5 +1,5 @@
 // The int64 storage of `StructList` (raya_struct_list_lib.ray) on dart2js and
-// DDC, which have no Int64List and whose ints are JS numbers (Raya #1099 VL6).
+// DDC, which have no Int64List and whose ints are JS numbers.
 // raya_struct_list_lib.ray imports it in place of raya_struct_list_i64.ray
 // when `raya.library.js_util` is defined: dart2js and DDC define it, the VM
 // and dart2wasm don't. Raya's SDK tests and riptide_struct carry identical

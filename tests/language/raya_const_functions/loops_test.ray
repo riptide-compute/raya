@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // Statements in const functions evaluate at compile time to the same values
 // as at run time: loops, for-in, labels, switch, try, recursion, closures.
 // SharedOptions=--enable-experiment=raya-const-functions

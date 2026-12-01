@@ -155,7 +155,7 @@ Future<void> assembleSnapshot(
     ccFlags.add('-g');
   }
 
-  // Raya (#2154): on macOS the dylib must name libSystem: since macOS 27, dyld refuses an
+  // Raya: on macOS the dylib must name libSystem: since macOS 27, dyld refuses an
   // image without an LC_LOAD_DYLIB ("must link with at least
   // libSystem.dylib"). The snapshot uses no libSystem symbols, and
   // //buildtools' lld can't read the macOS 27 SDK's libSystem.tbd, so link a

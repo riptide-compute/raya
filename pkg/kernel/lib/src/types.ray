@@ -21,7 +21,7 @@ class Types with StandardBounds {
 
   new(this.hierarchy);
 
-  /// Raya (#2154): the `X <: T` checks that are expanding `X`'s bound right
+  /// Raya: the `X <: T` checks that are expanding `X`'s bound right
   /// now. With an F-bound such as `X extends FutureOr<X>`, proving `X <: T`
   /// through the bound can need `X <: T` again; no finite derivation exists,
   /// so the re-entered check fails instead of recursing until the stack runs
@@ -967,7 +967,7 @@ class Types with StandardBounds {
                 tFutureOrType,
               ),
             );
-        // Raya (#2154): the steps above compare X with Y and drop the `?` of
+        // Raya: the steps above compare X with Y and drop the `?` of
         // a nullable right side, so `FutureOr<Object?> <: FutureOr<Object>?`
         // failed although both are top types. For `FutureOr<Y>?`, fall back
         // to the Left FutureOr rule: Future<X> <: T and X <: T.

@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Raya (SP-005, #1099 VL1): the C layout of `@pragma('raya:value')` classes,
+/// Raya (SP-005): the C layout of `@pragma('raya:value')` classes,
 /// shared by every target (VM, dart2wasm, dart2js, DDC).
 ///
 /// A value class *has a layout* when it is annotated `@pragma('raya:value')`,

@@ -2085,7 +2085,7 @@ void ProgramReloadContext::ValidateReload() {
   ValidateRayaStructLists();
 }
 
-// Raya (#1099 D5). StructList<C> of a value class C is a generated class
+// Raya. StructList<C> of a value class C is a generated class
 // `_StructList$C$<hash>` (pkg/kernel raya_struct_list.ray) whose name hashes
 // C's layout, including every field path. When a reload changes the layout,
 // the class of lists made before it is removed from its library and those

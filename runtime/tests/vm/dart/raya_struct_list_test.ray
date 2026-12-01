@@ -1,4 +1,4 @@
-// Raya (SP-005, #1099 VL4) guarding test: StructList<C> of a
+// Raya (SP-005) guarding test: StructList<C> of a
 // @pragma('raya:value') class stores the fields inline in C layout, in JIT
 // and AOT alike (the rewrite is modular, D4): the same bytes, sizeOf and
 // fromBytes; reads, writes, nesting, float32 fields, bounds, FFI memory.
@@ -137,8 +137,8 @@ void testLayout() {
   Expect.throws<ArgumentError>(() => StructList<V3>.fromBytes(Uint8List(25)));
   Expect.throws<ArgumentError>(() => StructList<V3>.fromBytes(Uint8List.sublistView(Uint8List(32), 4, 28)));
 
-  // Over unmodifiable bytes the list reads and refuses writes (#1099 VL8:
-  // its views are unmodifiable views of the same buffer).
+  // Over unmodifiable bytes the list reads and refuses writes
+  // (its views are unmodifiable views of the same buffer).
   final src = StructList<V3>.filled(2, const V3(1, 2, 3));
   final ro = StructList<V3>.fromBytes(src.bytes!.asUnmodifiableView());
   Expect.equals(const V3(1, 2, 3), ro[1]);

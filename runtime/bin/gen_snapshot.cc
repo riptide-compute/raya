@@ -640,7 +640,7 @@ static void NextElfCallback(void* callback_data,
                   write_debug_callback_data, elf_filename, "so");
 }
 
-// Raya (#2154): Mach-O loading units, named like the ELF ones so the
+// Raya: Mach-O loading units, named like the ELF ones so the
 // embedder's deferred-load handler finds "<snapshot>-<id>.part.so".
 static void NextMachOCallback(void* callback_data,
                               intptr_t loading_unit_id,

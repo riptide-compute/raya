@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-015, #2033): gen_snapshot's parallel AOT compilation writes the
+// Raya (SP-015): gen_snapshot's parallel AOT compilation writes the
 // same snapshot, byte for byte, for every number of workers, including the
 // sequential compiler (--parallel-aot-workers=1); with
 // --parallel-aot-debug=4 it also compiles every function it took from a

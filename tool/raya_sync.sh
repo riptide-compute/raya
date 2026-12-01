@@ -9,7 +9,8 @@
 #   RAYA_FLUTTER_ROOT  a Flutter checkout used only for gates; its bin/cache/dart-sdk is replaced by the built SDK
 #                        (optional; without it the Flutter suites are skipped and the run is not marked green)
 #   RAYA_MAC_SDK       macOS SDK for the build (default: the 26.5 Command Line Tools SDK, readable by Dart's lld)
-#   RAYA_PUSH=1        push main and the release tag to origin when green (default: local only)
+#   RAYA_PUSH=1        push main and the release tag when green (default: local only)
+#   RAYA_PUSH_REMOTE   the remote (name or URL) RAYA_PUSH=1 pushes to; required with RAYA_PUSH=1
 set -euo pipefail
 
 tag="${1:?usage: $0 <upstream-tag>}"
@@ -67,7 +68,7 @@ while read -r id selector opts; do
   # pattern is a regex, as tools/test.py reads it: `ls a b` fails when either is missing and `find -path`
   # takes a glob, which together skipped every guard.
   suite="${selector%%/*}"
-  # Optional tools/test.py options after the selector pick the configuration (#1099 VL2: `-c dart2js -r d8`).
+  # Optional tools/test.py options after the selector pick the configuration (`-c dart2js -r d8`).
   log="$log_dir/test-$id-$(echo "$selector $opts" | tr -c 'A-Za-z0-9_\n' '_').log"
   if [[ -d tests/$suite || -d runtime/tests/$suite ]] && \
      find tests/"$suite" runtime/tests/"$suite" -name '*_test.ray' 2>/dev/null | grep -Eq -- "${selector#*/}"; then
@@ -117,6 +118,6 @@ n=1; while git rev-parse -q --verify "refs/tags/raya-$tag-$n" >/dev/null; do n=$
 git tag -a "raya-$tag-$n" -m "Raya $tag-$n"
 echo "Tagged raya-$tag-$n"
 if [[ "${RAYA_PUSH:-0}" == 1 ]]; then
-  git remote get-url origin | grep -q 's7vcengineering/raya' || fail "origin is not the private Raya repo"
-  git push origin main "raya-$tag-$n"
+  [[ -n "${RAYA_PUSH_REMOTE:-}" ]] || fail "RAYA_PUSH=1 needs RAYA_PUSH_REMOTE (the remote to push main and the tag to)"
+  git push "$RAYA_PUSH_REMOTE" main "raya-$tag-$n"
 fi

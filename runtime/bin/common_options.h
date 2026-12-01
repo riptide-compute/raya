@@ -16,8 +16,7 @@ namespace dart {
 namespace bin {
 
 // Raya: the version people see, the Riptide SDK's lockstep number (Raya,
-// Evelyn and the Riptide SDK share one version; riptide
-// docs/engine/riptide-sdk.md, "Versioning"). Bump it in the commit a
+// Evelyn and the Riptide SDK share one version). Bump it in the commit a
 // vX.Y.Z tag names (raya-X.Y.Z before 0.4.0). The language version underneath (Dart_VersionString,
 // tools/VERSION) stays as it is: language features and package constraints
 // are keyed to it, so it is never printed here.

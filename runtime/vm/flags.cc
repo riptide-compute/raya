@@ -112,7 +112,7 @@ static bool IsMainOrDevChannel() {
 }
 
 static void EnableExperimentSharedData(bool value) {
-  // Raya (SP-003): shared data is allowed on stable builds too (#1100).
+  // Raya (SP-003): shared data is allowed on stable builds too.
   // Set kRayaAllowSharedDataOnStable to false to restore upstream's check.
   if (value && !kRayaAllowSharedDataOnStable && !IsMainOrDevChannel()) {
     FATAL(

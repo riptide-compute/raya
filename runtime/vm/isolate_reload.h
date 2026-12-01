@@ -367,7 +367,7 @@ class ProgramReloadContext {
   void BuildLibraryMapping();
   void BuildRemovedClassesSet();
   void ValidateReload();
-  // Raya (#1099 D5): rejects a reload that changes a value class C's fields
+  // Raya: rejects a reload that changes a value class C's fields
   // while a StructList<C> made before it may be alive.
   void ValidateRayaStructLists();
 

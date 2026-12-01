@@ -6823,7 +6823,7 @@ mixinApplicationNoConcreteMemberContext:
   problemMessage: "This is the super-access that doesn't have a concrete target."
   severity: CONTEXT
 
-# Raya (#2154): the concrete member a mixin's super-invocation reaches must be a
+# Raya: the concrete member a mixin's super-invocation reaches must be a
 # valid override of the member the mixin invokes.
 mixinApplicationConcreteSuperInvokedMemberType:
   parameters:

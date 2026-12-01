@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-/// Raya (SP-005, #1099 VL1, VL4): `StructList<C>` of a value class stores its
+/// Raya (SP-005): `StructList<C>` of a value class stores its
 /// elements inline, in C layout (raya_layout.ray). Shared by every target.
 ///
 /// A `StructList<C>` (any class annotated `@pragma('raya:struct-list')`, see
@@ -19,12 +19,12 @@
 /// element size. Other element types, generic call sites and classes whose
 /// kernel lacks the fields constructor keep the library's object-backed list.
 ///
-/// Modular (#1099 D4): the rewrite needs only the call site and C's layout, so
+/// Modular: the rewrite needs only the call site and C's layout, so
 /// the VM runs it in its modular phase (VmTarget, right after raya_value), for
 /// JIT, `raya run`, `raya test`, Evelyn debug and AOT alike: the same `bytes`,
 /// `sizeOf` and `fromBytes` everywhere.
 ///
-/// The generated class is `_StructList$C$<layout hash>` (#1099 D5): the hash
+/// The generated class is `_StructList$C$<layout hash>`: the hash
 /// is the FNV-1a 32 of C's identity and flattened layout (size, alignment,
 /// every scalar's field path, kind and offset; see [structListLayoutKey]). It
 /// lives in C's library when that library is compiled in the same batch (a
@@ -38,9 +38,9 @@
 /// isolate_reload.cc).
 ///
 /// The web targets run it in their modular phase too. dart2wasm
-/// (pkg/dart2wasm/lib/target.ray, #1099 VL5) uses the VM's `_BytesStructList`
+/// (pkg/dart2wasm/lib/target.ray) uses the VM's `_BytesStructList`
 /// accessors as they are (Int64List and Float32x4List views work on wasm), so
-/// a list's `bytes` are the VM's. dart2js and DDC (#1099 VL6) get int64
+/// a list's `bytes` are the VM's. dart2js and DDC get int64
 /// storage as two Uint32 words (lo/hi) from the struct-list library's
 /// conditional import, the same bytes for every int JS holds.
 library kernel.transformations.raya_struct_list;
@@ -64,7 +64,7 @@ const String rayaStructListClassPrefix = r'_StructList$';
 /// [layouts] may be shared with other Raya passes. When [hierarchy] is given,
 /// it is told about the generated classes. The generated accessors get one
 /// `@pragma(<name>)` per [inlinePragmas] entry (the VM's by default; the web
-/// targets pass their own, #1099 VL5, VL6). Returns the generated classes.
+/// targets pass their own). Returns the generated classes.
 List<Class> transformLibraries(
   List<Library> libraries,
   CoreTypes coreTypes, {

@@ -1,7 +1,6 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
-// Design: riptide docs/engine/const-functions.md, card C2. The evaluator's
-// part of const functions:
+// The evaluator's part of const functions (design card C2):
 //  - calls to const functions from constant expressions run their bodies
 //    (gated on the `raya-const-functions` flag and the `@pragma('raya:const')`
 //    marker, D1 + D2); upstream's `const-functions` code paths are reused

@@ -1,6 +1,6 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
-// The one allowlist (decision D4 in riptide docs/engine/const-functions.md)
+// The one allowlist (design decision D4)
 // that both the front end and the analyzer read, so they agree on which
 // platform members a const function may use. Besides the members listed here
 // a const function may call const functions, const constructors, local

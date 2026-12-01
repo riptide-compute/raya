@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 // A constant expression may call a const function (C2 evaluates it: `a` is
 // 9). A call to a non-const function is still rejected, with the hint "Try

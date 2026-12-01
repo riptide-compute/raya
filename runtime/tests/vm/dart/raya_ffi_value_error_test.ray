@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL3) guarding test: FFI by value rejects, at compile
+// Raya (SP-005) guarding test: FFI by value rejects, at compile
 // time and at the site, a value class it can't pass as a C struct: one with
 // a Float32x4 field (directly, or in a nested value class), and one without a
 // C layout. Compiles each case with gen_kernel. Passing values is

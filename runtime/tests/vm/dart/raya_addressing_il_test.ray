@@ -1,4 +1,4 @@
-// Raya (SP-005, #1099 VL8) guarding test: typed-data accesses through a view
+// Raya (SP-005) guarding test: typed-data accesses through a view
 // (StructList fields, offset views, Float32x4 views) share one payload load
 // and one element address per record, with constant displacements
 // (raya_addressing.cc), and compute exactly what they did before, including

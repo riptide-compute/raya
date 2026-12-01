@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D5: an exception that leaves a const function is a compile-time error at
 // the constant, with the exception's toString() at the throw and each const
 // function call as a context message.

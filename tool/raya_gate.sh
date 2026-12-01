@@ -5,10 +5,10 @@
 #
 # Usage: tool/raya_gate.sh <release-tag>     e.g. tool/raya_gate.sh 3.13.7-1 (tags raya-3.13.7-1)
 #   RAYA_MONOREPO   optional: an application repository whose pure-Raya packages are also tested
-#   RAYA_PUSH=1     push main and the tag to origin when green
+#   RAYA_PUSH=1     push main and the tag when green, to RAYA_PUSH_REMOTE (a remote name or URL; required with RAYA_PUSH=1)
 #   RAYA_TAG=0      fast-forward main but don't tag (a patch landing between releases; the release flow tags)
 #   RAYA_JOBS       ninja and tools/test.py parallelism (default: half the cores)
-# Every test must pass: Raya keeps no known-failures list (#2154).
+# Every test must pass: Raya keeps no known-failures list.
 set -euo pipefail
 tag="${1:?usage: $0 <release-tag>}"
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root"
@@ -43,7 +43,7 @@ tool/raya_check_const_functions.sh "$sdk" > "$log_dir/guard-SP-022.log" 2>&1 || 
 tool/raya_check_raya2js.sh "$sdk" > "$log_dir/guard-SP-033.log" 2>&1 || fail "SP-033 guard (see $log_dir/guard-SP-033.log)"
 while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
-  # A line with its own tools/test.py options (#1099 VL2: web configurations) runs with those only.
+  # A line with its own tools/test.py options (web configurations) runs with those only.
   if [[ -n "$opts" ]]; then
     c="$(echo "$opts" | tr -c 'A-Za-z0-9_\n' '_')"
     # shellcheck disable=SC2086 # $opts is a list of options
@@ -82,7 +82,7 @@ cat "$log_dir/guard-SP-010.log" >> "$log_dir/guard-SP-009.log"
 sed 's/^/   /' "$log_dir/guard-SP-009.log" | grep 'OK:'
 
 echo "== vm/dart (JIT and AOT), language and standalone (AOT); every test must pass"
-# Raya (#2154): no known-failures list; a failing test stops the gate.
+# Raya: no known-failures list; a failing test stops the gate.
 for run in "dartk vm vm/dart" "dartkp dart_precompiled vm/dart" "dartkp dart_precompiled language" \
            "dartk vm standalone" "dartkp dart_precompiled standalone"; do
   set -- $run
@@ -162,7 +162,7 @@ echo "== green: fast-forward main$([[ "$tagging" == 1 ]] && echo " and tag raya-
 git checkout -q main && git merge -q --ff-only "$branch"
 [[ "$tagging" == 1 ]] && git tag -a "raya-$tag" -m "Raya $tag"
 if [[ "${RAYA_PUSH:-0}" == 1 ]]; then
-  git remote get-url origin | grep -q 's7vcengineering/raya' || fail "origin is not the private Raya repo"
-  git push -q origin main $([[ "$tagging" == 1 ]] && echo "raya-$tag")
+  [[ -n "${RAYA_PUSH_REMOTE:-}" ]] || fail "RAYA_PUSH=1 needs RAYA_PUSH_REMOTE (the remote to push main and the tag to)"
+  git push -q "$RAYA_PUSH_REMOTE" main $([[ "$tagging" == 1 ]] && echo "raya-$tag")
 fi
 echo "OK main = $(git rev-parse --short HEAD)$([[ "$tagging" == 1 ]] && echo ", tag raya-$tag")"

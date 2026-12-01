@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D5: every element or character a host operation creates, copies or scans
 // is a step, so a single call can't take more memory or time than the step
 // budget allows: it's an error before the allocation. D4: a set or map whose

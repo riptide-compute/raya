@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D4: a scratch map's keys, values and entries are live views, and changing
 // a map or set while iterating it throws a ConcurrentModificationError, as
 // at run time. Each function is evaluated at compile time and called at run
