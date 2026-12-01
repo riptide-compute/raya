@@ -280,9 +280,16 @@ static int Test(int iters) {
     for (int i = kIsaArmDot; i <= top; i++) caps.push_back(i);
   }
   caps.push_back(kIsaNone);
-  for (int cap : caps) {
+  // Each family, and the top one again with its widest kernels at every size.
+  std::vector<int> runs;
+  for (int cap : caps) runs.push_back(cap);
+  runs.push_back(1000 + top);
+  caps = runs;
+  for (int c : caps) {
+    const int cap = c >= 1000 ? c - 1000 : c;
+    SetWidest(c >= 1000);
     SetIsaCap(cap);
-    const char* isa = IsaName(ActiveIsa());
+    const char* isa = c >= 1000 ? "widest" : IsaName(ActiveIsa());
     int ran[6] = {0}, tried[6] = {0};
     for (int it = 0; it < iters; it++) {
       for (int shape = 0; shape < 6; shape++) {
@@ -346,10 +353,12 @@ static int Test(int iters) {
     }
   }
   // Every output length and start, 1-D correlation and poly, all types.
-  for (int cap : caps) {
+  for (int c : caps) {
+    const int cap = c >= 1000 ? c - 1000 : c;
     if (cap == kIsaNone) continue;
+    SetWidest(c >= 1000);
     SetIsaCap(cap);
-    const char* isa = IsaName(ActiveIsa());
+    const char* isa = c >= 1000 ? "widest" : IsaName(ActiveIsa());
     int ran = 0;
     for (int64_t len = 1; len <= 300; len++) {
       for (int shape = 2; shape <= 5; shape += 3) {
@@ -373,10 +382,12 @@ static int Test(int iters) {
     printf("%-18s lengths 1..300: %d kernel runs\n", isa, ran);
   }
   // Dot products (RunDot): every length 0..600 and some long ones, edges.
-  for (int cap : caps) {
+  for (int c : caps) {
+    const int cap = c >= 1000 ? c - 1000 : c;
     if (cap == kIsaNone) continue;
+    SetWidest(c >= 1000);
     SetIsaCap(cap);
-    const char* isa = IsaName(ActiveIsa());
+    const char* isa = c >= 1000 ? "widest" : IsaName(ActiveIsa());
     int ran = 0;
     for (int64_t len = 0; len <= 700; len++) {
       const int64_t n = len <= 600 ? len : (len - 600) * 4099 + 77;
@@ -425,6 +436,7 @@ static int Test(int iters) {
     }
   }
   SetIsaCap(-1);
+  SetWidest(false);
   printf(g_fail ? "FAILED %d\n" : "PASS\n", g_fail);
   return g_fail ? 1 : 0;
 }
@@ -478,7 +490,7 @@ static Array Arr(void* d, int64_t len, Elem e, int64_t base, int64_t c0, int64_t
 }
 
 static int Bench() {
-  printf("{\"cpu_kernels\":\"%s\"}\n", IsaName(CpuIsa()));
+  printf("{\"cpu_kernels\":\"%s\",\"active\":\"%s\"}\n", IsaName(CpuIsa()), IsaName(ActiveIsa()));
   std::vector<uint8_t> a(1 << 22), b(1 << 22);
   for (auto& v : a) v = Rnd();
   for (auto& v : b) v = Rnd();
@@ -582,7 +594,10 @@ static int Bench() {
 }
 
 int main(int argc, char** argv) {
-  if (argc >= 2 && strcmp(argv[1], "bench") == 0) return Bench();
+  if (argc >= 2 && strcmp(argv[1], "bench") == 0) {
+    if (argc >= 3) SetIsaCap(atoi(argv[2]));  // bench <family>: that family only
+    return Bench();
+  }
   const int iters = argc >= 3 ? atoi(argv[2]) : 400;
   return Test(iters);
 }

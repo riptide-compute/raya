@@ -36,9 +36,20 @@ DEFINE_FLAG(int,
             raya_nest_isa,
             -1,
             "Raya: highest loop-nest kernel family to use (tests): 0 none; "
-            "arm64 1 dotprod, 2 i8mm; x64 11 AVX-512 VNNI, 12 AMX-INT8.");
+            "arm64 1 dotprod, 2 i8mm, 3 SVE 256-bit; x64 11 AVX-512 VNNI, 12 AMX-INT8.");
+
+DEFINE_FLAG(bool,
+            raya_nest_widest,
+            false,
+            "Raya: use the widest loop-nest kernel of the family at every size "
+            "(tests; normally Graviton3 keeps small nests on NEON).");
 
 static std::atomic<int64_t> raya_nest_runs{0};
+
+static void RayaNestTuning() {
+  raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+  raya_nest::SetWidest(FLAG_raya_nest_widest);
+}
 
 // A typed-data list the kernels can read (and, if `writable`, write).
 static bool RayaNestArray(const Object& obj,
@@ -152,7 +163,7 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestRun, 0, 27) {
     }
     arrays[k]->base = base;
   }
-  raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+  RayaNestTuning();
   const char* what = "";
   bool ran;
   {
@@ -188,7 +199,7 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestDot, 0, 8) {
   n.a.coef[0] = ac;
   n.b.base = WrapAdd(RayaNestInt(arguments, 6), WrapMul(bc, start));
   n.b.coef[0] = bc;
-  raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+  RayaNestTuning();
   const char* what = "";
   int64_t sum = 0;
   bool ran;
@@ -207,7 +218,7 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestDot, 0, 8) {
 DEFINE_NATIVE_ENTRY(Internal_rayaNestCount, 0, 1) {
   if (RayaNestInt(arguments, 0) == 1) {
     if (!FLAG_raya_nest_kernels) return Smi::New(0);
-    raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+    RayaNestTuning();
     return Smi::New(raya_nest::ActiveIsa());
   }
   return Integer::New(raya_nest_runs.load(std::memory_order_relaxed));
