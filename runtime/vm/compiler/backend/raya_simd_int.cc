@@ -229,8 +229,8 @@ class IntLoopVectorizer : public RayaLoopTransform {
 
  private:
   bool Reject(const char* why) {
-    TRACE("RayaSimd: int loop B%" Pd " not vectorised: %s\n",
-          header_->block_id(), why);
+    TRACE("RayaSimd: int loop B%" Pd " of %s not vectorised: %s\n",
+          header_->block_id(), flow_graph_->function().ToCString(), why);
     return false;
   }
   bool InLoop(BlockEntryInstr* block) const { return loop_->Contains(block); }
@@ -1086,11 +1086,12 @@ bool IntLoopVectorizer::Analyze() {
 #endif
   ComputeIntervals();
   if (!ComputeWidths()) return false;
-  TRACE("RayaSimd: vectorising int loop B%" Pd " (%" Pd " blocks, %" Pd
+  TRACE("RayaSimd: vectorising int loop B%" Pd " of %s (%" Pd " blocks, %" Pd
         " accesses, %" Pd " stores, %" Pd " reductions, %" Pd
         " elements per iteration)\n",
-        header_->block_id(), order_.length(), accesses_.length(), stores_,
-        reductions_.length(), vlen_);
+        header_->block_id(), flow_graph_->function().ToCString(),
+        order_.length(), accesses_.length(), stores_, reductions_.length(),
+        vlen_);
   return true;
 }
 
