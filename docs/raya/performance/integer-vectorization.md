@@ -51,6 +51,8 @@ The win comes from the compiler recognising the loop nest and choosing a kernel 
 
 For one-loop element-wise work (`c[i] = a[i] + b[i]`, masks, shifts, sums) the compiler's own integer vectoriser does the job; see [SIMD](simd.md).
 
+Byte dot products and polynomial products of byte lists no longer need the kernel call at all: the compiler now writes their vector code itself, in place (see [The compiler's own vector code](#the-compilers-own-vector-code-no-kernel-call)). The kernels stay behind it for everything else.
+
 ## Exactness
 
 The results are the loops' results, bit for bit, on every CPU.
@@ -63,6 +65,8 @@ The results are the loops' results, bit for bit, on every CPU.
 The test `raya_nest_kernels_test.ray` compares every shape with the same loops compiled without the pass: random data and each type's edge values, every length and start in a range, odd sizes, narrow, 32-bit and 64-bit destinations, reversed loops and offsets, out-of-range bounds and a destination sharing memory with a source. It runs once for each kernel family the CPU has, once with the widest kernels at every size, once with the kernels off and once with the vectoriser off, and checks that the kernels ran. `nest_kernels_test.cc` (in `benchmarks/RayaIntVec/kernels/`) checks the kernels alone against the scalar nest, for every family, on each CPU.
 
 ## Results per CPU
+
+These are the kernel-call measurements of 1 December 2026. For dot products and polynomial products the compiler's own code is faster still; see [its results](#the-compilers-own-vector-code-no-kernel-call).
 
 Time per call, one thread, best of five blocks of at least 60 ms. Every implementation is checked against a scalar reference before it is timed. C is `benchmarks/RayaIntVec/c/intvec_bench.c`, the same loops written plainly, compiled on each machine with gcc 13.3 and with clang 18.1 at `-O3 -march=native`. "Hand intrinsics" are the same operations written by hand with Raya's `raya:simd` intrinsics (their x86 fallback is scalar, which is why they are slow there). "Raya without the kernels" is the same build with `--no-raya-nest-kernels`: the integer vectoriser alone. AWS us-west-2, 2-vCPU instances.
 
@@ -201,7 +205,7 @@ Time per call, one thread, best of five blocks of at least 60 ms. Every implemen
 - **Other shapes run as written.** A nest with an `if` other than the zero-factor `continue`, a bound that changes inside the nest, an index that isn't linear (`a[i * i]`, `a[idx[i]]`), or two products in one body is left to the vectoriser and the scalar loop.
 - **Element types.** The data side must be bytes (`Uint8List`); taps may be `Uint8List`, `Int8List` or `Int16List`; matrix products are byte by byte; dot products are byte by byte (`Int8List` too on Arm). Wider operands, such as `Int64List` counts, use the vectoriser.
 - **CPUs.** Kernels need AVX-512 with VNNI on x86 and the dot-product instructions on Arm (Graviton2 and later, Apple M1 and later). Matrix products and signed taps on Arm also need `I8MM` (Graviton3 and later). On other CPUs the call returns at once and the loops run as written.
-- **Small work.** The call and its checks cost a few tens of nanoseconds, so a nest of a few hundred multiply-adds gains little.
+- **Small work.** The kernel call and its checks cost a few tens of nanoseconds, so a nest of a few hundred multiply-adds gains little from a kernel (byte dot products and polynomial products don't make the call: the compiler writes their code in place).
 - **Ahead-of-time only.** The pass runs in AOT builds (`raya compile exe`, `aot-snapshot`), not in the JIT.
 
 ## Reproduce
@@ -225,4 +229,134 @@ Cases: `dot`, `poly`, `maxel`, `fir`, `conv2d`, each with a size. Each prints on
 
 **Also in this change.** `fillRange` on the VM's integer typed lists now runs in native code (it was a loop that dispatched every store), so the zeroing before an accumulating nest costs what `memset` costs.
 
-**Next: wider vectors in the compiler itself.** The kernels are C++ with intrinsics inside the runtime, chosen at start-up. The follow-on is to give the compiler's own code generator 256-bit and 512-bit AVX registers and SVE on Arm, so loops that are not one of these shapes (element-wise work, reductions, unusual nests) get the full vector width too, without a runtime kernel: today the vectoriser emits 128-bit code on both architectures.
+## The compiler's own vector code (no kernel call)
+
+*Added 1 December 2026.* For two of the shapes, the compiler now writes the vector code itself, in place, with no call into the runtime:
+
+- **byte dot products**, `s += a[i] * b[i]`, with `a` and `b` both `Uint8List` or both `Int8List`;
+- **polynomial products of byte lists**, `c[i + j] += a[i] * b[j]`, into an `Int32List`, `Uint32List`, `Int64List` or `Uint64List`.
+
+The front end puts a marker call in front of the kernel call it already makes for these nests, and the compiler replaces the marker with the whole nest as straight vector loops:
+
+- **Arm:** NEON `UDOT`/`SDOT`. Dot products take 128 bytes and 8 accumulators per step. Polynomial products run as correlations: the shorter list's terms are reversed into a small stack buffer; each block of 16 outputs keeps 4 accumulators, and each 4 terms add one `UDOT` by element per accumulator over sliding 4-byte windows of the other list (made by `TBL` from one 16-byte load, kept in 4 registers that rotate as the terms advance). A block skips the terms that only meet the zero padding. On Graviton3 (256-bit SVE), dot products of 16K to 2M bytes use SVE `UDOT`/`SDOT`, four vectors per step with a predicated last step: there it measured faster than NEON, and slower below and above.
+- **x86:** AVX-512 VNNI `VPDPBUSD`, which multiplies unsigned by signed bytes: one side is moved to the other signedness (an XOR with `0x80`) and 128 times the other side's sum is added back (summed by `VPSADBW`, on another port, for dot products; from prefix sums of the terms for polynomial products). Dot products take 256 bytes per step with masked loads for the tail. Polynomial products build a table of 4-byte windows of the data with masked loads and `VPERMB` (masked loads never read outside the list), then blocks of 128 outputs keep 8 accumulators and skip the terms that only meet padding, with masked stores at the end. CPUs with AVX2 but no AVX-512 VNNI get an AVX2 dot product (`VPMADDWD` on bytes widened to 16 bits); their polynomial products still go to the kernel call.
+
+The code path is picked when the program runs, from the CPU's features, so one executable runs on any CPU of its architecture. When the CPU has no usable path, or a list isn't what the code expects, or an index is out of range, or the destination overlaps a source, the code writes nothing and says so; then the kernel call and, after it, the loops run exactly as before.
+
+**Exactness.** The products are added in 32-bit lanes, and range analysis over the element types bounds every lane before it can overflow. A byte product is at most 65,025 (unsigned) or 16,384 in magnitude (signed), and one dot-product instruction adds four of them to a lane. Dot products move their 32-bit lanes into 64-bit sums at least every 16,384 steps. Polynomial products take at most 256 terms per pass, so a lane holds at most 256 × 65,025 < 2³¹ before it is added (widened, for a 64-bit destination) to the destination. Since integer adds wrap, any order of the same products gives the same bits.
+
+**What it gains.** The kernel call costs a few tens of nanoseconds (argument checks, a native transition, a handle per list), which is most of the time for small nests. The in-place code has none of that: dot products of up to a few thousand bytes run 1.7 to 5.8 times faster than through the kernel, and polynomial products of up to 64 terms 1.4 to 3.5 times faster. For large ones it is level with the kernel (within 2%) or faster (up to 1.7 times on Graviton4); one case is slower, 256 × 256 on Ice Lake (by 5 to 7%). Against C it is faster on every loop and CPU but one: a 16 × 16 product into an `Int64List` on EPYC Zen 4, 0.87× clang, where fixed costs dominate a 256-product nest.
+
+Time per call, one thread, best of five blocks of at least 60 ms, each implementation checked against a scalar reference first. "Kernel call" is the same program with `--no-raya-nest-codegen`. C as above (gcc 13.3 and clang 18.1, `-O3 -march=native`). AWS us-west-2, 2-vCPU instances. Measurements in `benchmarks/RayaIntVec/results/2026-12-01-codegen/`.
+
+### AWS Graviton3 (Neoverse V1)
+
+| Loop | Compiler's own code | Kernel call | gcc 13 | clang 18 | vs the faster C | vs the kernel call |
+|---|---|---|---|---|---|---|
+| Byte dot product, 256 pairs | 14.4 ns | 75.7 ns | 75 ns | 99.9 ns | 5.22× | 5.26× |
+| Byte dot product, 1K pairs | 30.4 ns | 92.4 ns | 372 ns | 401 ns | 12.2× | 3.04× |
+| Byte dot product, 4K pairs | 87 ns | 163 ns | 1.56 µs | 1.59 µs | 17.9× | 1.87× |
+| Byte dot product, 64K pairs | 1.94 µs | 2.12 µs | 25.3 µs | 25.3 µs | 13.1× | 1.10× |
+| Byte dot product, 1M pairs | 38.3 µs | 41.8 µs | 405 µs | 405 µs | 10.6× | 1.09× |
+| Polynumber product 16 × 16 → Int32List | 75 ns | 266 ns | 113 ns | 119 ns | 1.51× | 3.54× |
+| Polynumber product 16 × 16 → Int64List | 78.6 ns | 260 ns | 82 ns | 82.6 ns | 1.04× | 3.30× |
+| Polynumber product 64 × 64 → Int32List | 152 ns | 369 ns | 497 ns | 592 ns | 3.27× | 2.43× |
+| Polynumber product 64 × 64 → Int64List | 166 ns | 369 ns | 805 ns | 856 ns | 4.85× | 2.23× |
+| Polynumber product 256 × 256 → Int32List | 1.1 µs | 1.51 µs | 5.85 µs | 6.86 µs | 5.33× | 1.38× |
+| Polynumber product 256 × 256 → Int64List | 1.13 µs | 1.55 µs | 12.5 µs | 13.4 µs | 11.1× | 1.37× |
+| Polynumber product 1024 × 1024 → Int32List | 15 µs | 16.1 µs | 92.3 µs | 114 µs | 6.15× | 1.07× |
+| Polynumber product 1024 × 1024 → Int64List | 15.3 µs | 16.3 µs | 200 µs | 223 µs | 13.1× | 1.07× |
+| Polynumber product 4096 × 4096 → Int32List | 231 µs | 230 µs | 1.47 ms | 1.81 ms | 6.36× | 1.00× |
+| Polynumber product 4096 × 4096 → Int64List | 235 µs | 232 µs | 3.2 ms | 3.57 ms | 13.6× | 0.99× |
+
+### AWS Graviton4 (Neoverse V2)
+
+| Loop | Compiler's own code | Kernel call | gcc 13 | clang 18 | vs the faster C | vs the kernel call |
+|---|---|---|---|---|---|---|
+| Byte dot product, 256 pairs | 11.5 ns | 62.5 ns | 61.7 ns | 62 ns | 5.36× | 5.44× |
+| Byte dot product, 1K pairs | 27.4 ns | 78.8 ns | 337 ns | 268 ns | 9.80× | 2.88× |
+| Byte dot product, 4K pairs | 81.8 ns | 149 ns | 1.44 µs | 1.09 µs | 13.4× | 1.82× |
+| Byte dot product, 64K pairs | 1.86 µs | 1.92 µs | 23.5 µs | 17.6 µs | 9.50× | 1.04× |
+| Byte dot product, 1M pairs | 39.1 µs | 38.2 µs | 376 µs | 308 µs | 7.88× | 0.98× |
+| Polynumber product 16 × 16 → Int32List | 62 ns | 183 ns | 98.5 ns | 104 ns | 1.59× | 2.95× |
+| Polynumber product 16 × 16 → Int64List | 64.8 ns | 190 ns | 73.5 ns | 91.2 ns | 1.13× | 2.94× |
+| Polynumber product 64 × 64 → Int32List | 124 ns | 291 ns | 466 ns | 484 ns | 3.77× | 2.35× |
+| Polynumber product 64 × 64 → Int64List | 134 ns | 303 ns | 746 ns | 870 ns | 5.58× | 2.26× |
+| Polynumber product 256 × 256 → Int32List | 864 ns | 1.45 µs | 6.21 µs | 7.05 µs | 7.19× | 1.68× |
+| Polynumber product 256 × 256 → Int64List | 898 ns | 1.5 µs | 11.6 µs | 13.8 µs | 12.9× | 1.67× |
+| Polynumber product 1024 × 1024 → Int32List | 12 µs | 17 µs | 97 µs | 115 µs | 8.09× | 1.42× |
+| Polynumber product 1024 × 1024 → Int64List | 12.3 µs | 17.9 µs | 188 µs | 223 µs | 15.3× | 1.46× |
+| Polynumber product 4096 × 4096 → Int32List | 186 µs | 258 µs | 1.55 ms | 1.82 ms | 8.35× | 1.39× |
+| Polynumber product 4096 × 4096 → Int64List | 190 µs | 260 µs | 2.98 ms | 3.55 ms | 15.7× | 1.37× |
+
+### Intel Xeon Sapphire Rapids
+
+| Loop | Compiler's own code | Kernel call | gcc 13 | clang 18 | vs the faster C | vs the kernel call |
+|---|---|---|---|---|---|---|
+| Byte dot product, 256 pairs | 11.3 ns | 58.4 ns | 55.3 ns | 36.9 ns | 3.26× | 5.16× |
+| Byte dot product, 1K pairs | 19.8 ns | 68.3 ns | 222 ns | 148 ns | 7.47× | 3.45× |
+| Byte dot product, 4K pairs | 62.5 ns | 106 ns | 879 ns | 584 ns | 9.35× | 1.70× |
+| Byte dot product, 64K pairs | 1.48 µs | 1.53 µs | 14.1 µs | 9.36 µs | 6.31× | 1.03× |
+| Byte dot product, 1M pairs | 35.6 µs | 34.9 µs | 230 µs | 153 µs | 4.29× | 0.98× |
+| Polynumber product 16 × 16 → Int32List | 83.5 ns | 175 ns | 115 ns | 90.5 ns | 1.08× | 2.09× |
+| Polynumber product 16 × 16 → Int64List | 84.8 ns | 176 ns | 133 ns | 133 ns | 1.56× | 2.08× |
+| Polynumber product 64 × 64 → Int32List | 130 ns | 238 ns | 696 ns | 654 ns | 5.05× | 1.84× |
+| Polynumber product 64 × 64 → Int64List | 152 ns | 254 ns | 882 ns | 769 ns | 5.05× | 1.67× |
+| Polynumber product 256 × 256 → Int32List | 672 ns | 773 ns | 6.57 µs | 4.29 µs | 6.38× | 1.15× |
+| Polynumber product 256 × 256 → Int64List | 718 ns | 850 ns | 13.6 µs | 8.5 µs | 11.8× | 1.18× |
+| Polynumber product 1024 × 1024 → Int32List | 6.76 µs | 7.09 µs | 103 µs | 63.7 µs | 9.42× | 1.05× |
+| Polynumber product 1024 × 1024 → Int64List | 7.06 µs | 7.36 µs | 216 µs | 134 µs | 18.9× | 1.04× |
+| Polynumber product 4096 × 4096 → Int32List | 92 µs | 97 µs | 1.65 ms | 1.08 ms | 11.8× | 1.05× |
+| Polynumber product 4096 × 4096 → Int64List | 98.2 µs | 99 µs | 3.44 ms | 2.17 ms | 22.0× | 1.01× |
+
+### Intel Xeon Ice Lake
+
+| Loop | Compiler's own code | Kernel call | gcc 13 | clang 18 | vs the faster C | vs the kernel call |
+|---|---|---|---|---|---|---|
+| Byte dot product, 256 pairs | 14.2 ns | 79.4 ns | 55.7 ns | 37.2 ns | 2.63× | 5.60× |
+| Byte dot product, 1K pairs | 23.7 ns | 87.3 ns | 222 ns | 148 ns | 6.25× | 3.69× |
+| Byte dot product, 4K pairs | 76 ns | 138 ns | 887 ns | 596 ns | 7.84× | 1.82× |
+| Byte dot product, 64K pairs | 2.16 µs | 2.31 µs | 14.2 µs | 9.47 µs | 4.39× | 1.07× |
+| Byte dot product, 1M pairs | 62 µs | 63.9 µs | 228 µs | 152 µs | 2.46× | 1.03× |
+| Polynumber product 16 × 16 → Int32List | 103 ns | 244 ns | 119 ns | 174 ns | 1.15× | 2.37× |
+| Polynumber product 16 × 16 → Int64List | 116 ns | 244 ns | 135 ns | 131 ns | 1.13× | 2.11× |
+| Polynumber product 64 × 64 → Int32List | 226 ns | 342 ns | 583 ns | 553 ns | 2.44× | 1.51× |
+| Polynumber product 64 × 64 → Int64List | 246 ns | 350 ns | 886 ns | 565 ns | 2.30× | 1.43× |
+| Polynumber product 256 × 256 → Int32List | 1.27 µs | 1.18 µs | 6.59 µs | 3.49 µs | 2.76× | 0.93× |
+| Polynumber product 256 × 256 → Int64List | 1.33 µs | 1.26 µs | 13.7 µs | 7.82 µs | 5.87× | 0.95× |
+| Polynumber product 1024 × 1024 → Int32List | 13.1 µs | 13.8 µs | 105 µs | 64.9 µs | 4.96× | 1.06× |
+| Polynumber product 1024 × 1024 → Int64List | 13.6 µs | 14.2 µs | 224 µs | 129 µs | 9.48× | 1.04× |
+| Polynumber product 4096 × 4096 → Int32List | 183 µs | 192 µs | 1.68 ms | 1.03 ms | 5.63× | 1.05× |
+| Polynumber product 4096 × 4096 → Int64List | 190 µs | 194 µs | 3.49 ms | 2.03 ms | 10.6× | 1.02× |
+
+### AMD EPYC Zen 4
+
+| Loop | Compiler's own code | Kernel call | gcc 13 | clang 18 | vs the faster C | vs the kernel call |
+|---|---|---|---|---|---|---|
+| Byte dot product, 256 pairs | 10.5 ns | 60.8 ns | 28.3 ns | 22.9 ns | 2.18× | 5.79× |
+| Byte dot product, 1K pairs | 18.4 ns | 76.4 ns | 109 ns | 89.7 ns | 4.88× | 4.16× |
+| Byte dot product, 4K pairs | 54.9 ns | 120 ns | 433 ns | 363 ns | 6.60× | 2.18× |
+| Byte dot product, 64K pairs | 1.18 µs | 1.27 µs | 6.86 µs | 5.67 µs | 4.79× | 1.08× |
+| Byte dot product, 1M pairs | 22.8 µs | 22.9 µs | 110 µs | 91.5 µs | 4.01× | 1.00× |
+| Polynumber product 16 × 16 → Int32List | 89.4 ns | 182 ns | 145 ns | 102 ns | 1.15× | 2.04× |
+| Polynumber product 16 × 16 → Int64List | 97 ns | 188 ns | 107 ns | 84.1 ns | 0.87× | 1.94× |
+| Polynumber product 64 × 64 → Int32List | 159 ns | 258 ns | 641 ns | 617 ns | 3.88× | 1.62× |
+| Polynumber product 64 × 64 → Int64List | 179 ns | 282 ns | 874 ns | 717 ns | 4.01× | 1.58× |
+| Polynumber product 256 × 256 → Int32List | 883 ns | 954 ns | 3.7 µs | 3.28 µs | 3.71× | 1.08× |
+| Polynumber product 256 × 256 → Int64List | 916 ns | 1 µs | 7.44 µs | 6.21 µs | 6.79× | 1.09× |
+| Polynumber product 1024 × 1024 → Int32List | 8.87 µs | 10 µs | 52.7 µs | 49.6 µs | 5.58× | 1.13× |
+| Polynumber product 1024 × 1024 → Int64List | 9.23 µs | 10.3 µs | 126 µs | 95.3 µs | 10.3× | 1.12× |
+| Polynumber product 4096 × 4096 → Int32List | 125 µs | 136 µs | 856 µs | 795 µs | 6.36× | 1.09× |
+| Polynumber product 4096 × 4096 → Int64List | 130 µs | 137 µs | 2.03 ms | 1.72 ms | 13.2× | 1.06× |
+
+`raya_nest_codegen_test.ray` checks both shapes against the same loops compiled without the pass: random data and each type's edge values, every length up to 700 and long ones across every step and fold boundary, starts and offsets, both byte types, 32- and 64-bit and unsigned destinations, views, out-of-range bounds (the same error after the same writes) and destinations that share memory with a source. It runs once per code path and with the kernels off, and checks that the generated code ran.
+
+**Flags.** `--no-raya-nest-codegen` (a VM flag) sends these nests to the kernels again. `--raya-nest-codegen-isa=<mask>` limits the code paths (tests: Arm 1 NEON, 2 SVE; x86 256 AVX2, 512 AVX-512 VNNI). `--no-raya-nest-codegen-compile` (gen_snapshot) and `-Draya.nest_codegen=false` (gen_kernel) leave the code out.
+
+## Next
+
+The same approach, one shape at a time, each tested against the scalar loops the same way:
+
+1. **Matrix products** (row form and dot form) in the compiler's own code: Arm `UMMLA`/`SMMLA` register blocks, x86 `VPDPBUSD` register blocks, then AMX-INT8 tiles on Sapphire Rapids.
+2. **FIR filters and 2-D convolutions** with `int8` and `int16` taps (`USDOT`, `VPDPWSSD`), and the AVX2 polynomial product.
+3. **General integer loops**: 256-bit and 512-bit lanes for the compiler's integer vectoriser (today 128-bit), so element-wise work and reductions that are not one of these shapes get the full vector width too.

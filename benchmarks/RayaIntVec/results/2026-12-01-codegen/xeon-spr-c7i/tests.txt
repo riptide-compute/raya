@@ -1,0 +1,9 @@
+codegen-test isa=-1  PASS (raya-nest-codegen: cpu bits 768, dot kernel runs 0, poly kernel runs 0)
+codegen-test isa=-1 --no-raya-nest-kernels PASS (raya-nest-codegen: cpu bits 768, dot kernel runs 0, poly kernel runs 0)
+codegen-test isa=0  PASS (raya-nest-codegen: cpu bits 0, dot kernel runs 794, poly kernel runs 818)
+codegen-test isa=0 --no-raya-nest-kernels PASS (raya-nest-codegen: cpu bits 0, dot kernel runs 0, poly kernel runs 0)
+codegen-test isa=256  PASS (raya-nest-codegen: cpu bits 256, dot kernel runs 0, poly kernel runs 818)
+codegen-test isa=256 --no-raya-nest-kernels PASS (raya-nest-codegen: cpu bits 256, dot kernel runs 0, poly kernel runs 0)
+nest-test  PASS (raya-nest: kernel family 12, 869 kernel runs)
+nest-test --no-raya-nest-codegen PASS (raya-nest: kernel family 12, 1607 kernel runs)
+vectorize-test PASS
