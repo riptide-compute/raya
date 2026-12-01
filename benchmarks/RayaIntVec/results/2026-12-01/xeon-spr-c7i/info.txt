@@ -1,0 +1,6 @@
+host: xeon-spr-c7i
+Model name:                              Intel(R) Xeon(R) Platinum 8488C
+BIOS Model name:                         Intel(R) Xeon(R) Platinum 8488C  CPU @ 2.4GHz
+Flags: avx2 avx512_vnni avx512bw avx512f avx512vl avx_vnni 
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+635388fc SP-034: benchmark: the C dot product runs once per repetition

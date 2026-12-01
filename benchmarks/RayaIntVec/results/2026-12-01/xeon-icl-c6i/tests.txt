@@ -1,0 +1,3 @@
+test novec PASS
+test vec PASS
+test native PASS
