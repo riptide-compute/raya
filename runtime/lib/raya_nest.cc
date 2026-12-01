@@ -88,8 +88,12 @@ static bool RayaNestArray(const Object& obj,
   return true;
 }
 
+// An int argument (Smi or Mint), without a handle: the call is on every
+// nest, so it should cost little.
 static int64_t RayaNestInt(NativeArguments* arguments, int i) {
-  return Integer::Cast(Object::Handle(arguments->NativeArgAt(i))).Value();
+  const ObjectPtr p = arguments->NativeArgAt(i);
+  if (!p.IsHeapObject()) return Smi::Value(static_cast<SmiPtr>(p));
+  return Mint::Value(static_cast<MintPtr>(p));
 }
 
 static int64_t WrapAdd(int64_t a, int64_t b) {

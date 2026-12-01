@@ -107,6 +107,67 @@ DEFINE_NATIVE_ENTRY(TypedDataBase_setClampedRange, 0, 5) {
   return Object::null();
 }
 
+// Raya (SP-035): fillRange of an integer typed-data list in native code (the
+// mixin's element loop dispatched each store). The range is already checked.
+// Returns false (nothing written) for anything else; the Raya loop runs then.
+DEFINE_NATIVE_ENTRY(TypedDataBase_fillInt, 0, 4) {
+  const Object& list = Object::Handle(zone, arguments->NativeArgAt(0));
+  const intptr_t cid = list.GetClassId();
+  if (!IsTypedDataBaseClassId(cid)) return Bool::False().ptr();
+  const intptr_t rem = (cid - kFirstTypedDataCid) % kNumTypedDataCidRemainders;
+  if (rem == kTypedDataCidRemainderUnmodifiable) return Bool::False().ptr();
+  const ObjectPtr s = arguments->NativeArgAt(1);
+  const ObjectPtr e = arguments->NativeArgAt(2);
+  const ObjectPtr v = arguments->NativeArgAt(3);
+  if (s.IsHeapObject() || e.IsHeapObject()) return Bool::False().ptr();
+  const intptr_t start = Smi::Value(static_cast<SmiPtr>(s));
+  const intptr_t end = Smi::Value(static_cast<SmiPtr>(e));
+  int64_t value = !v.IsHeapObject() ? Smi::Value(static_cast<SmiPtr>(v))
+                                    : Mint::Value(static_cast<MintPtr>(v));
+  const TypedDataBase& t = TypedDataBase::Cast(list);
+  if (start < 0 || end > t.Length() || start > end) return Bool::False().ptr();
+  NoSafepointScope no_safepoint;
+  const intptr_t n = end - start;
+  switch (cid - rem) {
+    case kTypedDataUint8ClampedArrayCid:
+      value = value < 0 ? 0 : (value > 255 ? 255 : value);
+      FALL_THROUGH;
+    case kTypedDataInt8ArrayCid:
+    case kTypedDataUint8ArrayCid:
+      memset(t.DataAddr(start), static_cast<uint8_t>(value), n);
+      break;
+    case kTypedDataInt16ArrayCid:
+    case kTypedDataUint16ArrayCid: {
+      uint16_t* p = reinterpret_cast<uint16_t*>(t.DataAddr(start * 2));
+      for (intptr_t i = 0; i < n; i++) p[i] = static_cast<uint16_t>(value);
+      break;
+    }
+    case kTypedDataInt32ArrayCid:
+    case kTypedDataUint32ArrayCid: {
+      uint32_t* p = reinterpret_cast<uint32_t*>(t.DataAddr(start * 4));
+      if (value == 0) {
+        memset(p, 0, n * 4);
+      } else {
+        for (intptr_t i = 0; i < n; i++) p[i] = static_cast<uint32_t>(value);
+      }
+      break;
+    }
+    case kTypedDataInt64ArrayCid:
+    case kTypedDataUint64ArrayCid: {
+      uint64_t* p = reinterpret_cast<uint64_t*>(t.DataAddr(start * 8));
+      if (value == 0) {
+        memset(p, 0, n * 8);
+      } else {
+        for (intptr_t i = 0; i < n; i++) p[i] = static_cast<uint64_t>(value);
+      }
+      break;
+    }
+    default:
+      return Bool::False().ptr();
+  }
+  return Bool::True().ptr();
+}
+
 // The native getter and setter functions defined here are only called if
 // unboxing doubles or SIMD values is not supported by the flow graph compiler,
 // and the provided offsets have already been range checked by the calling code.
