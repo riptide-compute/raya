@@ -36,7 +36,7 @@ DEFINE_FLAG(int,
             raya_nest_isa,
             -1,
             "Raya: highest loop-nest kernel family to use (tests): 0 none; "
-            "arm64 1 dotprod, 2 i8mm; x64 11 AVX-512 VNNI.");
+            "arm64 1 dotprod, 2 i8mm; x64 11 AVX-512 VNNI, 12 AMX-INT8.");
 
 static std::atomic<int64_t> raya_nest_runs{0};
 

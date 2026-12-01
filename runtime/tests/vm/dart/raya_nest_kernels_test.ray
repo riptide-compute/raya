@@ -13,6 +13,7 @@
 // VMOptions=--raya-nest-isa=1
 // VMOptions=--raya-nest-isa=2
 // VMOptions=--raya-nest-isa=11
+// VMOptions=--raya-nest-isa=12
 // VMOptions=--no-raya-nest-kernels
 // VMOptions=--no-raya-simd-int-vectorize
 
