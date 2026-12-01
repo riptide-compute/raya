@@ -1,0 +1,12 @@
+cpu kernels: x64-amx-int8
+x64-avx512-vnni    gemm 249/300 gemm-reduce 272/300 fir 245/300 conv2d 254/300 fir-reduce 298/300 poly 296/300
+x64-amx-int8       gemm 257/300 gemm-reduce 270/300 fir 247/300 conv2d 258/300 fir-reduce 297/300 poly 298/300
+none               gemm 0/300 gemm-reduce 0/300 fir 0/300 conv2d 0/300 fir-reduce 0/300 poly 0/300
+widest             gemm 247/300 gemm-reduce 274/300 fir 238/300 conv2d 256/300 fir-reduce 298/300 poly 296/300
+x64-avx512-vnni    lengths 1..300: 521 kernel runs
+x64-amx-int8       lengths 1..300: 505 kernel runs
+widest             lengths 1..300: 521 kernel runs
+x64-avx512-vnni    dot: 700 kernel runs
+x64-amx-int8       dot: 700 kernel runs
+widest             dot: 700 kernel runs
+PASS

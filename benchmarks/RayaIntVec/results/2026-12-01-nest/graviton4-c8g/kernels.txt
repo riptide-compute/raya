@@ -1,0 +1,5 @@
+ 222358 raya-nest: kernel arm64-ummla-gemm
+ 430667 raya-nest: kernel arm64-udot-dot
+ 861334 raya-nest: kernel arm64-udot-corr
+  13899 raya-nest: kernel arm64-udot-usdot-corr
+  13899 raya-nest: kernel arm64-udot-usdot-corr

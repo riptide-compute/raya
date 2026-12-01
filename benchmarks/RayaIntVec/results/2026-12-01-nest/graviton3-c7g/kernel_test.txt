@@ -1,0 +1,15 @@
+cpu kernels: arm64-sve
+arm64-dotprod      gemm 0/300 gemm-reduce 1/300 fir 82/300 conv2d 81/300 fir-reduce 118/300 poly 205/300
+arm64-i8mm         gemm 257/300 gemm-reduce 270/300 fir 247/300 conv2d 258/300 fir-reduce 297/300 poly 298/300
+arm64-sve          gemm 249/300 gemm-reduce 268/300 fir 241/300 conv2d 247/300 fir-reduce 296/300 poly 294/300
+none               gemm 0/300 gemm-reduce 0/300 fir 0/300 conv2d 0/300 fir-reduce 0/300 poly 0/300
+widest             gemm 260/300 gemm-reduce 267/300 fir 246/300 conv2d 240/300 fir-reduce 293/300 poly 295/300
+arm64-dotprod      lengths 1..300: 277 kernel runs
+arm64-i8mm         lengths 1..300: 520 kernel runs
+arm64-sve          lengths 1..300: 518 kernel runs
+widest             lengths 1..300: 512 kernel runs
+arm64-dotprod      dot: 1400 kernel runs
+arm64-i8mm         dot: 1400 kernel runs
+arm64-sve          dot: 1400 kernel runs
+widest             dot: 1400 kernel runs
+PASS
