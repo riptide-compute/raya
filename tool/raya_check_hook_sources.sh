@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# SP-026 guarding tests: hook-generated sources (monorepo
-# docs/engine/hook-generated-sources.md). A build hook declares generated Raya
+# SP-026 guarding tests: hook-generated sources (RAYA_PATCHES.md, SP-026). A build hook declares generated Raya
 # libraries (package:raya_sources); hooks_runner's sources pass copies them to
 # .raya_tool/raya_generated/<package>/ and lists them in the package's
 # `rayaGenerated` entry in package_config.json; package:<package>/<path>

@@ -22,14 +22,7 @@ sudo apt-get install git python3 curl xz-utils unzip
 
 ### macOS
 
-Install Xcode.
-
-> If you see `xcode-select: error: tool 'xcodebuild' requires Xcode, but active developer directory
-> '/Library/Developer/CommandLineTools' is a command line tools instance`, run:
->
-> ```bash
-> sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-> ```
+Install the Command Line Tools (`xcode-select --install`). A macOS SDK build doesn't need Xcode.
 
 ### Windows
 
@@ -71,9 +64,10 @@ tool/raya_build.sh
 
 This builds a release SDK for the machine you are on (the `create_sdk` and `runtime` targets) and prints its
 path and `raya --version`. Extra arguments are passed on to `tools/build.ray`. The SDK lands in
-`out/<Config>/raya-sdk/` (`xcodebuild/<Config>/raya-sdk/` on macOS), for example
-`out/ReleaseX64/raya-sdk/` on x64 Linux and `xcodebuild/ReleaseARM64/raya-sdk/` on an Apple silicon Mac. Its
-`bin/` holds `raya`, `rayaaotruntime` and `rayavm`.
+`out/<Config>/` (`xcodebuild/<Config>/` on macOS), for example under `out/ReleaseX64/` on x64 Linux and
+`xcodebuild/ReleaseARM64/` on an Apple silicon Mac, in a folder that keeps the build's upstream name, `dart-sdk/`;
+the script prints the exact path. `tool/raya_package_sdk.py` turns that build into a release SDK: one `raya-sdk/`
+folder whose `bin/` holds `raya`, `rayaaotruntime` and `rayavm`.
 
 Under the hood `tool/raya_build.sh` runs `tools/build.ray` with the bootstrap SDK:
 

@@ -7,7 +7,7 @@
 # output with node when node is on PATH, for every test in $web_runs: content
 # equality of collection fields and toJson/fromJson (SP-016) come from
 # pkg/kernel's raya_data_class and raya_data_json transformations, which every
-# target runs (t_1c5cb2b1), so the web gives the same results as the VM.
+# target runs, so the web gives the same results as the VM.
 # The *_error_test.ray files are static-error tests, run by tools/test.py
 # (fasta, dart2analyzer) from tool/raya_gate.sh.
 # Usage: tool/raya_check_data_classes.sh <path-to-dart-sdk>

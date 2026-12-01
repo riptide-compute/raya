@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# SP-022 guarding test, card C6 (t_c8e60366): the formatter prints the `const`
-# modifier of const functions (design: monorepo docs/engine/const-functions.md,
+# SP-022 guarding test, part C6: the formatter prints the `const`
+# modifier of const functions (docs/raya/language/const-functions.md,
 # D10). Runs `raya format` from this tree's source (pkg/dartdev, with the
 # in-tree dart_style fork in third_party/pkg/dart_style) on the language
 # corpus tests/language/raya_const_functions/ (and on any extra directories

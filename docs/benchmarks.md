@@ -6,7 +6,7 @@ This page has every row we measured, the wins and the losses, and how each was m
 ## Setup
 
 - Apple M5 Pro (18 cores, 48 GB), macOS 27.2.1, measured November 23, 2026.
-- Raya: SDK main build of November 22, 2026, every program built with `raya compile exe` (AOT).
+- Raya: a `main` build of November 22, 2026 (before 0.4.0), every program built with `raya compile exe` (AOT).
 - C: Apple clang 21.0.0, `-O3 -mcpu=native`. C++: the same clang++, `-O3 -mcpu=native -std=c++20`.
 - Each program times only its kernel (monotonic clock) and prints a `CHECK` line; start-up is timed separately (mean of
   20 launches per sample). Matrix calls: 1 warm-up, then the mean of 20 calls (1024) or 5 calls (2048) per sample.
@@ -49,7 +49,9 @@ Notes on what each side ran:
 
 ## Matrix multiply
 
-Raya's numbers are its runtime's matrix kernels called from ordinary Raya code; time per multiply.
+Raya's numbers are its runtime's matrix kernels called from ordinary Raya code; time per multiply. The kernels use
+the matrix unit on Apple silicon; on other CPUs the benchmarks compare the plain-loop versions
+([`benchmarks/raya_vs_c`](../benchmarks/raya_vs_c/README.md)).
 
 | case | Raya kernel | C + Accelerate | C loops | C++ loops | Raya vs Accelerate (CI) | Raya vs C loops (CI) | load max |
 |---|---|---|---|---|---|---|---|
@@ -101,4 +103,5 @@ All pairs of 4,000 integer 3D vectors in [-20, 20]³ (8.0 million pairs): how ma
   pairs right that the floating-point version gets wrong. That's the formula, not the compiler: C running the same
   integer test is 1.22× faster than Raya.
 
-We publish every row because you'll run these yourself. Each Raya release re-runs this page.
+We publish every row, the losses included, because you can run every one yourself: the programs and the scripts
+that build, run and analyse them are in [`benchmarks/raya_vs_c`](../benchmarks/raya_vs_c/README.md).

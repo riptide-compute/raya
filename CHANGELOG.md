@@ -45,10 +45,9 @@ Evelyn, Riptorch and the Riptide SDK 0.4.0.
 - Test portability: x64 NaN bits, descriptor caps named in `http_close_stack_overflow_test`, the SP-005 and SP-026
   test fixtures, and the SP-022 guard on macOS 26.
 
-## 0.3.4 (2026-11-28)
+## 0.3.4 (tagged 2026-11-28, not published)
 
-The first downloadable Raya SDK: `raya-0.3.4-macos-arm64.zip` on
-[Releases](https://github.com/riptide-compute/raya/releases), for macOS on Apple silicon.
+Tagged but never published as a download; everything below shipped in 0.4.0.
 
 **New**
 

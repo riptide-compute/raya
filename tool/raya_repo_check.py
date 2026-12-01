@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fast repository checks that need no SDK build. CI runs this on every push and pull request.
+"""Fast repository checks that need no SDK build. Run it before every push and pull request.
 
   1. Relative links and images in the public docs point at files that exist.
   2. AI-assistant files (.claude/, .agents/, AGENTS.md, CLAUDE.md, .cursor/ ...) are not committed.

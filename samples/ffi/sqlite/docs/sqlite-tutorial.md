@@ -1,14 +1,14 @@
 # raya:ffi SQLite mini tutorial
 
-In this mini tutorial we learn how to bind SQLite, a native library, in Dart using Dart's new foreign function interface `raya:ffi`.
-We build a package which provides a Dartlike SQLite API using objects and `Iterator`s.
-Inside the package we write Dart code which directly invokes C functions and manipulates C memory.
+In this mini tutorial we learn how to bind SQLite, a native library, in Raya using Raya's foreign function interface `raya:ffi`.
+We build a package which provides an idiomatic Raya SQLite API using objects and `Iterator`s.
+Inside the package we write Raya code which directly invokes C functions and manipulates C memory.
 
-## Binding C Functions to Dart
+## Binding C Functions to Raya
 
 The first step is to load a Native Library:
 
-```dart
+```raya
 import "raya:ffi";
 
 DynamicLibrary sqlite = dlopenPlatformSpecific("sqlite3");
@@ -28,9 +28,9 @@ SQLITE_API int sqlite3_prepare_v2(
 );
 ```
 
-In order to lookup a function, we need a _C signature_ and a _Dart signature_.
+In order to lookup a function, we need a _C signature_ and a _Raya signature_.
 
-```dart
+```raya
 typedef sqlite3_prepare_v2_native_t = Int32 Function(
     DatabasePointer database,
     CString query,
@@ -46,15 +46,15 @@ typedef Sqlite3_prepare_v2_t = int Function(
     Pointer<CString> tail);
 ```
 
-With these two signatures we can `lookup` the C function and expose it as a Dart function with `asFunction`.
+With these two signatures we can `lookup` the C function and expose it as a Raya function with `asFunction`.
 
-```dart
+```raya
 Sqlite3_prepare_v2_t sqlite3_prepare_v2 = sqlite
     .lookup<NativeFunction<sqlite3_prepare_v2_native_t>>("sqlite3_prepare_v2")
     .asFunction();
 ```
 
-Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.ray), [C signatures](../lib/src/bindings/signatures.ray), [Dart signatures and bindings](../lib/src/bindings/bindings.ray), and [raya:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.ray).
+Browse the code: [platform specific dynamic library loading](../lib/src/ffi/dylib_utils.ray), [C signatures](../lib/src/bindings/signatures.ray), [Raya signatures and bindings](../lib/src/bindings/bindings.ray), and [raya:ffi dynamic library interface](../../../../sdk/lib/ffi/dynamic_library.ray).
 
 ## Managing C Memory
 
@@ -63,34 +63,34 @@ In order to call `sqlite3_prepare_v2` to prepare a SQLite statement before execu
 Database and Statement pointers are opaque pointers in the SQLite C API.
 We specify these as classes extending `Pointer<Void>`.
 
-```dart
+```raya
 class DatabasePointer extends Pointer<Void> {}
 class StatementPointer extends Pointer<Void> {}
 ```
 
 Strings in C are pointers to character arrays.
 
-```dart
+```raya
 class CString extends Pointer<Uint8> {}
 ```
 
 Pointers to C integers, floats, an doubles can be read from and written through to `raya:ffi`.
-However, before we can write to C memory from dart, we need to `allocate` some memory.
+However, before we can write to C memory from Raya, we need to `allocate` some memory.
 
-```dart
+```raya
 Pointer<Uint8> p = allocate(); // Infers type argument allocate<Uint8>(), and allocates 1 byte.
-p.value = 123;                 // Stores a Dart int into this C int8.
+p.value = 123;                 // Stores a Raya int into this C int8.
 int v = p.value;               // Loads a value from C memory.
 ```
 
-Note that you can only load a Dart `int` from a C `Uint8`.
-Trying to load a Dart `double` will result in a runtime exception.
+Note that you can only load a Raya `int` from a C `Uint8`.
+Trying to load a Raya `double` will result in a runtime exception.
 
 We've almost modeled C Strings.
 The last thing we need is to use this `Pointer` as an array.
 We can do this by using `elementAt`.
 
-```dart
+```raya
 CString string = allocate(count: 4).cast(); // Allocates 4 bytes and casts it to a string.
 string.value = 70;                          // Stores 'F' at index 0.
 string[1] = 70;                             // Stores 'F' at index 1.
@@ -102,7 +102,7 @@ We wrap the above logic of allocating strings in the constructor `CString.alloca
 
 Now we have all ingredients to call `sqlite3_prepare_v2`.
 
-```dart
+```raya
 Pointer<StatementPointer> statementOut = allocate();
 CString queryC = CString.allocate(query);
 int resultCode = sqlite3_prepare_v2(
@@ -118,18 +118,18 @@ statementOut.free();
 queryC.free();
 ```
 
-Browse the code: [CString class](../lib/src/ffi/utf8.ray), [code calling sqlite3_prepare_v2](../lib/src/database.dart#57), and [raya:ffi pointer interface](../../../../sdk/lib/ffi/ffi.ray).
+Browse the code: the `Utf8` helpers from `package:ffi`, [code calling sqlite3_prepare_v2](../lib/src/database.ray), and [raya:ffi pointer interface](../../../../sdk/lib/ffi/ffi.ray).
 
-## Dart API
+## Raya API
 
 We would like to present the users of our package with an object oriented API - not exposing any `raya:ffi` objects to them.
 
 The SQLite C API returns a cursor to the first row of a result after executing a query.
 We can read out the columns of this row and move the cursor to the next row.
-The most natural way to expose this in Dart is through an `Iterable`.
+The most natural way to expose this in Raya is through an `Iterable`.
 We provide our package users with the following API.
 
-```dart
+```raya
 class Result implements Iterable<Row> {}
 
 class Row {
@@ -142,7 +142,7 @@ However, this interface does not completely match the semantics of the C API.
 When we start reading the next `Row`, we do no longer have access to the previous `Row`.
 We can model this by letting a `Row` keep track if its current or not.
 
-```dart
+```raya
 class Row {
   bool _isCurrentRow = true;
 
@@ -157,7 +157,7 @@ class Row {
 }
 ```
 
-A second mismatch between Dart and C is that in C we have to manually release resources.
+A second mismatch between Raya and C is that in C we have to manually release resources.
 After executing a query and reading its results we need to call `sqlite3_finalize(statement)`.
 
 We can take two approaches here, either we structure the API in such a way that users of our package (implicitly) release resources, or we use finalizers to release resources.
@@ -167,7 +167,7 @@ If our users iterate over all `Row`s, we can implicitly finalize the statement a
 However, if they decide they do not want to iterate over the whole result, they need to explicitly state this.
 In this tutorial, we use the `ClosableIterator` abstraction for `Iterators` with backing resources that need to be `close`d.
 
-```dart
+```raya
 Result result = d.query("""
   select id, name
   from Cookies
@@ -199,7 +199,7 @@ The following diagram summarized what we have implemented as _package developers
 
 ![architecture](lib/scenario-default.svg)
 
-As the package developers wrapping an existing native library, we have only written Dart code - not any C/C++ code.
+As the package developers wrapping an existing native library, we have only written Raya code - not any C/C++ code.
 We specified bindings to the native library.
 We have provided our package users with an object oriented API without exposing any `raya:ffi` objects.
 And finally, we have implemented the package API by calling the C API.
@@ -213,14 +213,14 @@ In this minitutorial we used these `raya:ffi` features:
 * Manipulating C memory through `Pointer`s with `allocate`, `free`, `load`, `store`, and `elementAt`.
 
 There are many `raya:ffi` features not covered in this tutorial.
-Please refer to the [API documentation](https://api.dart.dev/dart-ffi/dart-ffi-library.html) for more info.
+Please refer to the [`raya:ffi` library source](../../../../sdk/lib/ffi) for more info.
 
 Feature which `raya:ffi` does not support:
 
-* [C++ Exceptions](https://github.com/dart-lang/sdk/issues/39140) (will not be supported)
+* C++ exceptions (will not be supported)
 
 It is possible to work around `raya:ffi` limitations by adding a C/C++ layer.
-For example, we could catch C++ exceptions in a C++ layer, and rethrow them in Dart.
+For example, we could catch C++ exceptions in a C++ layer, and rethrow them in Raya.
 The architecture diagram would change to the following in that case.
 
 ![architecture2](lib/scenario-full.svg)

@@ -20,9 +20,6 @@ change.
 
 - [Experimental flags](Experimental-Flags.md) and [language versions and experiments](process/language-versions-and-experiments.md)
 - [Changes behind experiment flags](process/experimental-flags.md)
-- The compiler's intermediate form: [Kernel documentation](Kernel-Documentation.md),
-  [type system](Kernel-Type-System.md), [operational semantics](Kernel-Operational-Semantics.md) and
-  [developer notes](Kernel-developer-notes.md)
 - The VM: [frequently asked questions](VM-FAQ.md) (inlining) and
   [setting VM flags in standalone executables](Settings-VM-flags-in-standalone-executables.md)
 

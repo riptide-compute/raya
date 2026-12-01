@@ -26,14 +26,15 @@ By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 4. If the change is a new Raya patch, add a row to [RAYA_PATCHES.md](RAYA_PATCHES.md): what it does, the files it
    touches, and its guarding test. Every commit of a patch starts with its id (`SP-031: ...`).
 5. Run the checks:
-   - `tool/raya_gate.sh` runs every guarding test against a fresh build.
+   - `RAYA_TAG=0 tool/raya_gate.sh <release-tag>` runs every guarding test against a fresh build (see
+     [Testing](docs/Testing.md#gate); it runs on an Apple silicon Mac).
    - `tool/raya_docs_check.sh <path-to-raya>` runs every sample in `docs/raya` if you changed docs or behaviour
      they show.
-   - `python3 tool/raya_repo_check.py` runs the fast repository checks that CI also runs (links, branding,
-     no assistant files).
+   - `python3 tool/raya_repo_check.py` runs the fast repository checks (links, branding, no assistant files).
 6. Open a pull request against `main`. Fill in the template: what changed and why, and how you tested it.
 
-A maintainer reviews every pull request. CI must be green, and the gate must pass before a change lands.
+A maintainer reviews every pull request, and the gate must pass before a change lands. Raya doesn't use GitHub
+Actions: maintainers run the gate and the release builds on Riptide's own machines.
 
 ## Code style
 

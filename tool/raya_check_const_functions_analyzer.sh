@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# SP-022 guarding test, card C4 (t_67bb86ca): const functions in the analyzer
-# (design: monorepo docs/engine/const-functions.md, D2, D3, D7, D9 step 1).
+# SP-022 guarding test, part C4: const functions in the analyzer
+# (docs/raya/language/const-functions.md; design decisions D2, D3, D7, D9 step 1).
 #
 #  - pkg/analyzer/test/src/raya/raya_const_functions_test.ray: the `const`
 #    modifier in the AST, the element flag from source and from a summary,
