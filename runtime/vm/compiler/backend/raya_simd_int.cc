@@ -184,6 +184,14 @@ struct Access : public ZoneObject {
   bool is_store = false;
 };
 
+// A bounds check of the loop: length (invariant) or array's length, at
+// i + offset.
+struct Bound : public ZoneObject {
+  Definition* length = nullptr;
+  Definition* array = nullptr;
+  Definition* offset = nullptr;
+};
+
 // s = phi(s0, s op x).
 struct IntReduction : public ZoneObject {
   PhiInstr* phi = nullptr;
@@ -191,6 +199,9 @@ struct IntReduction : public ZoneObject {
   Definition* step = nullptr;
   Definition* operand = nullptr;  // x
   Token::Kind op = Token::kADD;   // kADD, kSUB (s - x), kBIT_AND/OR/XOR
+  // The step's representation: an int32 / uint32 step keeps s in 32 bits
+  // (range analysis narrowed it), so the result is taken modulo 2^32.
+  Representation rep = kUnboxedInt64;
   bool seen = false;
   // A dot product: x = a * b, a and b exact bytes of one signedness.
   bool dot = false;
@@ -264,10 +275,23 @@ class IntLoopVectorizer : public RayaLoopTransform {
   Interval OperandInterval(Definition* def) const;
   // i + off / i - off: an index of the loop's accesses.
   Access* IndexOf(Definition* def) const {
+    def = def->OriginalDefinition();
     if (!def->HasSSATemp() || def->ssa_temp_index() >= index_of_.length()) {
       return nullptr;
     }
     return index_of_[def->ssa_temp_index()];
+  }
+  // A typed list's length read in the loop: LoadField(a.length) of an
+  // invariant array (possibly through CheckWritable), maybe unboxed. Returns
+  // the array, or nullptr.
+  Definition* LengthArray(Definition* def) const {
+    if (auto* unbox = def->AsUnboxInt64()) def = unbox->value()->definition();
+    auto* load = def->AsLoadField();
+    if (load == nullptr || !load->slot().IsIdentical(Slot::TypedDataBase_length())) {
+      return nullptr;
+    }
+    Definition* array = load->instance()->definition()->OriginalDefinition();
+    return IsInvariant(array) ? array : nullptr;
   }
   bool IsIndexExpression(Definition* def, Definition** offset, bool* negate);
   bool CheckAccess(Definition* array,
@@ -385,6 +409,7 @@ class IntLoopVectorizer : public RayaLoopTransform {
   GrowableArray<IInfo*> body_defs_;  // in body order
   GrowableArray<IntReduction*> reductions_;
   GrowableArray<Instruction*> stores_list_;
+  GrowableArray<Bound*> bounds_;
 
   // Transform state.
   Instruction* cursor_ = nullptr;
@@ -464,6 +489,7 @@ bool IntLoopVectorizer::CheckAccess(Definition* array,
   if (!IntElement(cid, &bytes, &is_unsigned)) {
     return Reject("access to something other than an integer typed list");
   }
+  array = array->OriginalDefinition();  // through CheckWritable
   if (array->representation() != kTagged || !IsInvariant(array)) {
     return Reject("array is not a loop-invariant typed-data object");
   }
@@ -501,11 +527,46 @@ bool IntLoopVectorizer::CheckInstruction(Instruction* instr) {
   }
   if (auto* check = instr->AsCheckBoundBase()) {
     Definition* idx = check->index()->definition();
-    if (!(IsIv(idx) || IndexOf(idx) != nullptr) ||
-        !IsInvariant(check->length()->definition())) {
-      return Reject("bounds check that isn't length(invariant) vs an index");
+    Definition* length = check->length()->definition();
+    Definition* array = nullptr;
+    if (!IsInvariant(length)) {
+      array = LengthArray(length);
+      if (array == nullptr) return Reject("bounds check of a length the loop computes");
+      length = nullptr;
+    }
+    if (!(IsIv(idx) || IndexOf(idx) != nullptr)) {
+      return Reject("bounds check that isn't at an index i or i + c");
+    }
+    // The vector loop's limit covers it: length - c for index i + c.
+    auto* b = new (zone_) Bound();
+    b->length = length;
+    b->array = array;
+    b->offset = IsIv(idx) ? nullptr : IndexOf(idx)->offset;
+    bounds_.Add(b);
+    return true;
+  }
+  if (auto* cw = instr->AsCheckWritable()) {
+    // Invariant: it throws on the first iteration or never. The vector body
+    // runs a copy before its stores, so a throw happens before any store as
+    // in the scalar loop.
+    if (!IsInvariant(cw->value()->definition()->OriginalDefinition())) {
+      return Reject("CheckWritable of a value the loop computes");
     }
     return true;
+  }
+  if (auto* def = instr->AsDefinition()) {
+    if (LengthArray(def) != nullptr) {
+      for (Value* use = def->input_use_list(); use != nullptr;
+           use = use->next_use()) {
+        Instruction* u = use->instruction();
+        if (!(u->IsCheckBoundBase() ||
+              (u->AsDefinition() != nullptr &&
+               LengthArray(u->AsDefinition()) != nullptr))) {
+          return Reject("a length used other than by a bounds check");
+        }
+      }
+      return true;  // only bounds checks read it; the limit covers them
+    }
   }
   if (auto* load = instr->AsLoadIndexed()) {
     if (load->IsUntagged()) return Reject("untagged load");
@@ -632,8 +693,12 @@ bool IntLoopVectorizer::AnalyzeReduction(PhiInstr* phi) {
   if (!InLoop(r->step->GetBlock()) || r->step->GetBlock() == header_) {
     return Reject("reduction shape");
   }
-  auto* op = r->step->AsBinaryInt64Op();
-  if (op == nullptr) return Reject("loop-carried int that isn't s op x");
+  auto* op = r->step->AsBinaryIntegerOp();
+  if (op == nullptr || !(op->IsBinaryInt64Op() || op->IsBinaryInt32Op() ||
+                         op->IsBinaryUint32Op())) {
+    return Reject("loop-carried int that isn't s op x");
+  }
+  r->rep = op->representation();
   Definition* l = op->left()->definition();
   Definition* rt = op->right()->definition();
   switch (op->op_kind()) {
@@ -1099,7 +1164,11 @@ bool IntLoopVectorizer::Analyze() {
 // Transform.
 
 Definition* IntLoopVectorizer::AsInt64(Definition* def, bool pre) {
-  if (def->representation() == kUnboxedInt64) return def;
+  // (A tagged value is unboxed by SelectRepresentations_Final.)
+  if (def->representation() == kUnboxedInt64 ||
+      def->representation() == kTagged) {
+    return def;
+  }
   auto* conv = new (zone_) IntConverterInstr(def->representation(),
                                              kUnboxedInt64, new (zone_) Value(def));
   return pre ? InPreheader(conv) : Emit(conv);
@@ -1425,8 +1494,15 @@ void IntLoopVectorizer::EmitInstruction(Instruction* instr) {
       instr == increment_) {
     return;
   }
+  if (auto* cw = instr->AsCheckWritable()) {
+    EmitEffect(new (zone_) CheckWritableInstr(
+        new (zone_) Value(cw->value()->definition()->OriginalDefinition()),
+        cw->deopt_id(), cw->source(), cw->kind()));
+    return;
+  }
   if (auto* def = instr->AsDefinition()) {
     if (IndexOf(def) != nullptr) return;  // made per access by IndexFor
+    if (LengthArray(def) != nullptr) return;  // read by bounds checks only
   }
   if (IntReduction* r = FindReduction(instr)) {
     EmitReductionStep(r);
@@ -1591,31 +1667,57 @@ Definition* IntLoopVectorizer::Limit() {
   Definition* m = bound_;
   if (inclusive_) m = Int64Op(Token::kADD, m, Int(1), /*pre=*/true);
   Definition* bad = Int64Op(Token::kSHR, start_, Int(63), /*pre=*/true);
-  GrowableArray<std::pair<Definition*, Definition*>> seen;
-  for (Access* a : accesses_) {
+  GrowableArray<Definition*> guarded;
+  // An offset c: bad if start + c < 0 or c is outside [-2^61, 2^61).
+  auto guard = [&](Definition* offset) {
+    for (Definition* g : guarded) {
+      if (g == offset) return;
+    }
+    guarded.Add(offset);
+    Definition* off = AsInt64(offset, /*pre=*/true);
+    Definition* first = Int64Op(Token::kADD, start_, off, /*pre=*/true);
+    bad = Int64Op(Token::kBIT_OR, bad,
+                  Int64Op(Token::kSHR, first, Int(63), /*pre=*/true),
+                  /*pre=*/true);
+    // (off + 2^61) >>> 62 is 0 exactly when -2^61 <= off < 2^61.
+    Definition* t =
+        Int64Op(Token::kADD, off, Int(int64_t{1} << 61), /*pre=*/true);
+    t = Int64Op(Token::kUSHR, t, Int(62), /*pre=*/true);
+    t = Int64Op(Token::kSUB, Int(0), t, /*pre=*/true);
+    bad = Int64Op(Token::kBIT_OR, bad,
+                  Int64Op(Token::kSHR, t, Int(63), /*pre=*/true),
+                  /*pre=*/true);
+  };
+  // room = length - c for every (array, c) accessed and every bounds check.
+  struct Room {
+    Definition* array;   // or nullptr: [length] is given
+    Definition* length;  // invariant
+    Definition* offset;
+  };
+  GrowableArray<Room> rooms;
+  for (Access* a : accesses_) rooms.Add({a->array, nullptr, a->offset});
+  for (Bound* b : bounds_) rooms.Add({b->array, b->length, b->offset});
+  for (intptr_t i = 0; i < rooms.length(); i++) {
+    const Room& r = rooms[i];
     bool dup = false;
-    for (auto& s : seen) dup = dup || (s.first == a->array && s.second == a->offset);
+    for (intptr_t j = 0; j < i; j++) {
+      dup = dup || (rooms[j].array == r.array && rooms[j].length == r.length &&
+                    rooms[j].offset == r.offset);
+    }
     if (dup) continue;
-    seen.Add({a->array, a->offset});
-    Definition* length = InPreheader(new (zone_) LoadFieldInstr(
-        new (zone_) Value(a->array), Slot::TypedDataBase_length(),
-        InnerPointerAccess::kNotUntagged, header_->source()));
+    Definition* length = r.length;
+    if (length == nullptr) {
+      length = InPreheader(new (zone_) LoadFieldInstr(
+          new (zone_) Value(r.array), Slot::TypedDataBase_length(),
+          InnerPointerAccess::kNotUntagged, header_->source()));
+    } else {
+      length = AsInt64(length, /*pre=*/true);
+    }
     Definition* room = length;
-    if (a->offset != nullptr) {
-      Definition* off = AsInt64(a->offset, /*pre=*/true);
-      room = Int64Op(Token::kSUB, length, off, /*pre=*/true);
-      Definition* first = Int64Op(Token::kADD, start_, off, /*pre=*/true);
-      bad = Int64Op(Token::kBIT_OR, bad,
-                    Int64Op(Token::kSHR, first, Int(63), /*pre=*/true),
-                    /*pre=*/true);
-      // (off + 2^61) >>> 62 is 0 exactly when -2^61 <= off < 2^61.
-      Definition* t = Int64Op(Token::kADD, off, Int(int64_t{1} << 61),
-                              /*pre=*/true);
-      t = Int64Op(Token::kUSHR, t, Int(62), /*pre=*/true);
-      t = Int64Op(Token::kSUB, Int(0), t, /*pre=*/true);
-      bad = Int64Op(Token::kBIT_OR, bad,
-                    Int64Op(Token::kSHR, t, Int(63), /*pre=*/true),
-                    /*pre=*/true);
+    if (r.offset != nullptr) {
+      guard(r.offset);
+      room = Int64Op(Token::kSUB, length, AsInt64(r.offset, /*pre=*/true),
+                     /*pre=*/true);
     }
     m = InPreheader(new (zone_) MathMinMaxInstr(
         MethodRecognizer::kMathMin, new (zone_) Value(m),
@@ -1714,7 +1816,17 @@ void IntLoopVectorizer::Transform() {
     Definition* total = Lane(red, 64, {r->acc});
     Definition* init = r->init;
     Token::Kind combine = r->op;  // s0 - total for s - x
-    r->result = Int64Op(combine, init, total, /*pre=*/false);
+    r->result = Int64Op(combine, AsInt64(init, false), total, /*pre=*/false);
+    if (r->rep != kUnboxedInt64) {
+      // The scalar step keeps s as an int32 / uint32: wrap the same way.
+      Definition* narrow = Emit(new (zone_) IntConverterInstr(
+          kUnboxedInt64, r->rep, new (zone_) Value(r->result)));
+      r->result = Emit(new (zone_) IntConverterInstr(
+          r->rep, kUnboxedInt64, new (zone_) Value(narrow)));
+      if (r->phi->representation() != kUnboxedInt64) {
+        r->result = narrow;
+      }
+    }
     Value* input = r->phi->InputAt(pre_);
     input->RemoveFromUseList();
     Value* from_vector = new (zone_) Value(r->result);
