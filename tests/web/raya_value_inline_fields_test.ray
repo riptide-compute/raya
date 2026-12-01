@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL5) guarding test: fields of @pragma('raya:value') type
+// Raya (SP-005) guarding test: fields of @pragma('raya:value') type
 // in an ordinary class are stored inline (one slot per scalar field) on
 // dart2wasm, as in VM AOT (runtime/tests/vm/dart/raya_value_inline_fields_test);
 // dart2js and DDC keep objects. Every target sees the same values, through

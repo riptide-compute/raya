@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (#2154): `--packages` naming a file that doesn't exist is a
+// Raya: `--packages` naming a file that doesn't exist is a
 // compile-time error; the VM refuses to run the program. The test used to be
 // run with that option itself (`// Packages=non_existent.packages`), so the
 // error was its outcome and only a status-file entry made it count; it now

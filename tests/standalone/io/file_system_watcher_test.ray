@@ -10,7 +10,7 @@ import "package:expect/async_helper.ray";
 import "package:expect/expect.ray";
 import "package:path/path.ray";
 
-// Raya (#2154): on macOS, FSEvents may report changes made shortly before `watch` was
+// Raya: on macOS, FSEvents may report changes made shortly before `watch` was
 // called (see `FileSystemEntity.watch`). Since macOS 13 the kernel tags new
 // files and directories with the `com.apple.provenance` extended attribute, so
 // the creation of the watched temp directory itself can arrive as a

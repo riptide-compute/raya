@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL5, VL6) guarding test: on dart2wasm, dart2js and DDC,
+// Raya (SP-005) guarding test: on dart2wasm, dart2js and DDC,
 // StructList<C> of a @pragma('raya:value') class stores C's fields inline in
 // C layout, so a list's `bytes` are the bytes the VM (AOT) stores for the
 // same list. dart2wasm uses the VM's _BytesStructList accessors (Int64List and

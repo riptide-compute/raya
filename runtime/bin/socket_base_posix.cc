@@ -322,7 +322,7 @@ bool SocketBase::ReverseLookup(const RawAddr& addr,
 bool SocketBase::ParseAddress(int type, const char* address, RawAddr* addr) {
   int result;
   if (type == SocketAddress::TYPE_IPV4) {
-    // Raya (#2154): Apple's inet_pton reads "0177.0.0.1" as 177.0.0.1.
+    // Raya: Apple's inet_pton reads "0177.0.0.1" as 177.0.0.1.
     if (HasLeadingZeroIPv4Octet(address)) return false;
     result = NO_RETRY_EXPECTED(inet_pton(AF_INET, address, &addr->in.sin_addr));
   } else {

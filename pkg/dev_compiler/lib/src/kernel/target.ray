@@ -18,10 +18,10 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, the same as on the VM (t_1c5cb2b1).
 import 'package:kernel/transformations/raya_data_class.ray' as raya_data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as raya_data_json;
-// Raya (SP-005, #1099 VL6)
+// Raya (SP-005)
 import 'package:kernel/transformations/raya_struct_list.ray'
     as raya_struct_list;
-// Raya (SP-002, #1099 VL2)
+// Raya (SP-002)
 import 'package:kernel/transformations/raya_value.ray' as raya_value;
 import 'package:kernel/transformations/track_widget_constructor_locations.ray';
 import 'package:kernel/type_environment.ray';
@@ -192,7 +192,7 @@ class DevCompilerTarget extends Target {
     _nativeClasses ??= JsInteropChecks.getNativeClasses(component);
     _diagnosticReporter =
         diagnosticReporter as DiagnosticReporter<Message, LocatedMessage>;
-    // Raya (SP-002, #1099 VL2): check @pragma('raya:value') classes, generate
+    // Raya (SP-002): check @pragma('raya:value') classes, generate
     // their field-wise ==/hashCode and C._raya$fields, compile identical() on
     // them as ==, as on the VM.
     raya_value.transformLibraries(
@@ -205,7 +205,7 @@ class DevCompilerTarget extends Target {
     // toJson/fromJson bodies, as on the VM.
     raya_data_class.transformLibraries(libraries, coreTypes);
     raya_data_json.transformLibraries(libraries, coreTypes);
-    // Raya (SP-005, #1099 VL6): StructList<C> of a value class C stores C's
+    // Raya (SP-005): StructList<C> of a value class C stores C's
     // fields inline, in C layout, as on the VM and dart2wasm; the struct-list
     // library's conditional import gives DDC int64 fields as two Uint32
     // words, so `bytes` are the VM's. Needs C._raya$fields (raya_value above).

@@ -4,8 +4,7 @@
 
 // Raya (SP-022): `--enable-experiment=...` (raya-const-functions runs const
 // functions), `--entry-only` (time only the entry library's constants, not
-// the platform's) and "Fastest:" (the best of the runs), for the D8 numbers
-// in docs/engine/const-functions.md.
+// the platform's) and "Fastest:" (the best of the runs).
 
 import 'raya:io' show File;
 import 'raya:typed_data' show Uint8List;

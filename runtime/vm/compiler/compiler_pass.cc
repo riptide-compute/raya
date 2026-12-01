@@ -359,7 +359,7 @@ FlowGraph* CompilerPass::RunPipeline(PipelineMode mode,
   INVOKE_PASS(EliminateWriteBarriers);
   // This must be done after all other possible intra-block code motion.
   INVOKE_PASS(LoweringAfterCodeMotionDisabled);
-  // Raya (SP-005, #1099 VL8): shared payloads and element addresses for
+  // Raya (SP-005): shared payloads and element addresses for
   // typed-data accesses, after the payloads are extracted.
   INVOKE_PASS_AOT(RayaAddressing);
   INVOKE_PASS(FinalizeGraph);
@@ -425,7 +425,7 @@ COMPILER_PASS(RayaValuePhiSplitting, {
   }
 });
 
-// Raya (SP-005, #1099 VL8).
+// Raya (SP-005).
 COMPILER_PASS(RayaAddressing, { RayaAddressing::Optimize(flow_graph); });
 
 // Raya (SP-006).

@@ -1,4 +1,4 @@
-// Raya (SP-004): `data class` guarding test (#1065).
+// Raya (SP-004): `data class` guarding test.
 // SharedOptions=--enable-experiment=raya-data-classes
 
 import 'package:expect/expect.ray';

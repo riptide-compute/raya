@@ -1,4 +1,4 @@
-// Raya (SP-002, B1 #1095) guarding test: the front end rejects an
+// Raya (SP-002, B1) guarding test: the front end rejects an
 // `@pragma('raya:value')` class that could have identity or mutable state, and
 // accepts a valid one. Compiles each case with gen_kernel.
 

@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 // Without --enable-experiment=raya-const-functions every const function is
 // rejected with "This requires the experimental 'raya-const-functions'

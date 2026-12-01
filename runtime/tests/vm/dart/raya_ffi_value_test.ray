@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-005, #1099 VL3) guarding test: `@pragma('raya:value')` classes are
+// Raya (SP-005) guarding test: `@pragma('raya:value')` classes are
 // passed to and returned from C by value, as the struct they lay out to
 // (raya_layout.ray), through @Native, asFunction, lookupFunction,
 // Pointer.fromFunction and NativeCallable.isolateLocal / listener

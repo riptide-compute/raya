@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D5: a loop that never ends is an error at the constant, with context at the
 // running loop, never a hang; calls nested more than 1000 deep are an error.
 // SharedOptions=--enable-experiment=raya-const-functions

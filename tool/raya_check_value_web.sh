@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SP-002 web guard (#1099 VL2): `@pragma('raya:value')` classes have the VM's
+# SP-002 web guard: `@pragma('raya:value')` classes have the VM's
 # semantics on dart2js, DDC and dart2wasm. Every web target runs pkg/kernel's
 # raya_value pass (field-wise ==/hashCode, identical() on values as ==, the B1
 # checks), so:

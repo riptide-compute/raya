@@ -4115,7 +4115,7 @@ Raya_CreateAppAOTSnapshotAsElfs(Raya_CreateLoadingUnitCallback next_callback,
                                 Raya_StreamingCloseCallback close_callback);
 
 /**
- * Raya (#2154): like Raya_CreateAppAOTSnapshotAsElfs, but writes each loading
+ * Raya: like Raya_CreateAppAOTSnapshotAsElfs, but writes each loading
  * unit as a Mach-O dynamic library (deferred loading on macOS and iOS).
  */
 RAYA_EXPORT RAYA_API_WARN_UNUSED_RESULT Raya_Handle

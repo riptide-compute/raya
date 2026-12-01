@@ -60,7 +60,7 @@ import '../kernel/internal_ast.ray';
 import '../kernel/late_lowering.ray' as late_lowering;
 import '../source/check_helper.ray';
 import '../source/redirecting_factory_body.ray'
-    show redirectsThroughDeferredImport; // Raya (#2154)
+    show redirectsThroughDeferredImport; // Raya
 import '../source/source_library_builder.ray';
 import '../util/expression_evaluation_helpers.ray';
 import '../util/helpers.ray';
@@ -2834,7 +2834,7 @@ class InferenceVisitorImpl extends InferenceVisitorBase
 
     RedirectingFactoryTarget? redirectingFactoryTarget =
         resolvedTarget.function?.redirectingFactoryTarget;
-    // Raya (#2154): a factory that redirects through a deferred import is
+    // Raya: a factory that redirects through a deferred import is
     // called itself; its body checks that the library is loaded.
     if (redirectingFactoryTarget != null &&
         !redirectsThroughDeferredImport(resolvedTarget)) {
@@ -3032,7 +3032,7 @@ class InferenceVisitorImpl extends InferenceVisitorBase
           target.function?.redirectingFactoryTarget;
       if (redirectingFactoryTarget == null ||
           redirectingFactoryTarget.isError ||
-          // Raya (#2154).
+          // Raya.
           redirectsThroughDeferredImport(target)) {
         return new _RedirectionTarget(target, typeArguments);
       }

@@ -11,8 +11,8 @@
 //   verify                                    compare each checkout and package on disk with its pin (exit 1 on a
 //                                             difference)
 //   mirror [--rewrite]                        put each dependency on disk into the store (git checkouts into
-//                                             RiptideCode/git/riptide/deps/<name>.git, binary packages into
-//                                             RiptideCode/cipd); --rewrite points the DEPS files at the store
+//                                             <store>/git/<name>.git, binary packages into <store>/cipd);
+//                                             --rewrite points the DEPS files at the store
 //   rewrite                                   point every git dep the store has (deps/INDEX.tsv) at the store, in each
 //                                             DEPS file read (deps from Google not in the store are listed)
 //
@@ -32,16 +32,29 @@
 // deps_os, use_relative_paths, recursedeps, git and cipd deps, hooks with conditions, gclient_gn_args_file and
 // gclient_gn_args. Built-in vars: host_os, host_cpu, checkout_<os>, checkout_<cpu>.
 //
-// Binary (cipd) packages come from the store at RiptideCode/cipd/<package>/<version>.tar plus <version>.json (the
+// The store is $RIPTIDE_DEPS_STORE (default: $XDG_CACHE_HOME/riptide-deps, else ~/.cache/riptide-deps), with git
+// repositories under git/ and binary packages under cipd/.
+// Binary (cipd) packages come from the store at <store>/cipd/<package>/<version>.tar plus <version>.json (the
 // package's file manifest). `mirror` makes them from what CIPD installed (the manifest under .cipd/pkgs), once.
 
 import 'raya:async';
 import 'raya:convert';
 import 'raya:io';
 
-// RIPTIDE_DEPS_STORE_GIT / RIPTIDE_DEPS_STORE_CIPD point at other stores (the tests' scratch ones).
-final storeGit = Platform.environment['RIPTIDE_DEPS_STORE_GIT'] ?? '/Volumes/RiptideCode/git/riptide/deps';
-final storeCipd = Platform.environment['RIPTIDE_DEPS_STORE_CIPD'] ?? '/Volumes/RiptideCode/cipd';
+// RIPTIDE_DEPS_STORE picks the store; RIPTIDE_DEPS_STORE_GIT / RIPTIDE_DEPS_STORE_CIPD point its two halves elsewhere
+// (the tests' scratch stores).
+String _storeRoot() {
+  final env = Platform.environment;
+  final set = env['RIPTIDE_DEPS_STORE'];
+  if (set != null && set.isNotEmpty) return set;
+  final cache = env['XDG_CACHE_HOME'];
+  if (cache != null && cache.isNotEmpty) return '$cache/riptide-deps';
+  final home = env['HOME'] ?? env['USERPROFILE'] ?? '.';
+  return '$home/.cache/riptide-deps';
+}
+
+final storeGit = Platform.environment['RIPTIDE_DEPS_STORE_GIT'] ?? '${_storeRoot()}/git';
+final storeCipd = Platform.environment['RIPTIDE_DEPS_STORE_CIPD'] ?? '${_storeRoot()}/cipd';
 
 late final Options opts;
 
@@ -1221,7 +1234,7 @@ class DepsFile {
       final varsNode = module['vars'] as DictNode;
       final insertAt = out.indexOf('{', varsNode.start) + 1;
       out = out.replaceRange(insertAt, insertAt,
-          "\n  # riptide deps: every git dependency comes from the local store (RiptideCode/git/riptide/deps).\n"
+          "\n  # riptide deps: every git dependency comes from the local store ($storeGit).\n"
           "  'riptide_deps_git': 'file://$storeGit',\n");
     }
     File(path).writeAsStringSync(out);

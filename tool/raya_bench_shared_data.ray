@@ -1,4 +1,4 @@
-// Raya (SP-003, #1100): shared statics across isolates vs. message passing.
+// Raya (SP-003): shared statics across isolates vs. message passing.
 //
 //   dart --experimental-shared-data tool/raya_bench_shared_data.ray
 //

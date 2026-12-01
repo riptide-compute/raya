@@ -1,12 +1,12 @@
 // `StructList`, a fixed-length list of `@pragma('raya:value')` instances
-// (Raya SP-005, docs/engine/raya.md). Raya's SDK tests carry a copy of
+// (Raya SP-005, see RAYA_PATCHES.md). Raya's SDK tests carry a copy of
 // this file (`runtime/tests/vm/dart/raya_struct_list_lib.ray`) and of the two
 // int64 storage files it imports (raya_struct_list_i64.ray,
 // raya_struct_list_i64_js.ray); keep the copies identical: Raya's transformation
 // (pkg/kernel/lib/transformations/raya_struct_list.ray) relies on the shape
 // below, found by its pragmas, not on the library's location.
 //
-// On stock Dart (and Raya before #1099 VL4), for element types that aren't
+// On stock Dart (and earlier Raya), for element types that aren't
 // value classes and in generic code, a StructList is a List of objects. When
 // Raya compiles it, JIT (`raya run`, `raya test`, Evelyn debug) or AOT alike,
 // and `T` is a value class known at the call site, `StructList<T>.filled` and
@@ -16,7 +16,7 @@
 // directly. _BytesStructList and its members are used only by the code Raya
 // generates.
 //
-// The web stores the same bytes (#1099 VL5, VL6): dart2wasm with these
+// The web stores the same bytes: dart2wasm with these
 // accessors as they are, dart2js and DDC with int64 fields as two Uint32
 // words, little-endian lo/hi (`RayaI64List`, chosen by the conditional import
 // below: `raya.library.js_util` is defined on dart2js and DDC only).
@@ -87,9 +87,9 @@ abstract class _BytesStructList<T extends Object> extends StructList<T> {
   // Every view below is a view of `bytes.buffer`, even when the layout never
   // reads it (length 0 then), so the AOT compiler knows each field's exact
   // class: writes then need no unmodifiable-list check, and the field loads
-  // of one element share one payload and one element address (Raya #1099
-  // VL8, raya_addressing.cc). A list over unmodifiable bytes gets
-  // unmodifiable views, so its writes still throw.
+  // of one element share one payload and one element address
+  // (raya_addressing.cc). A list over unmodifiable bytes gets unmodifiable
+  // views, so its writes still throw.
   final Uint8List _u8;
   final Float32List _f32;
   final Float64List _f64;

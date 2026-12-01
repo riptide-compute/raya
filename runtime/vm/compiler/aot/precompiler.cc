@@ -125,7 +125,7 @@ Precompiler* Precompiler::singleton_ = nullptr;
 
 #if defined(DART_PRECOMPILER) && !defined(TARGET_ARCH_IA32)
 
-// Raya (SP-015, #2033): parallel AOT compilation.
+// Raya (SP-015): parallel AOT compilation.
 //
 // gen_snapshot compiles every reachable function one after another, from a
 // worklist that compiling each function fills. With --parallel-aot-workers=N
@@ -626,7 +626,7 @@ static void Jump(const Error& error) {
   Thread::Current()->long_jump_base()->Jump(1, error);
 }
 
-// Raya (SP-015, #2033): the workers and the main thread's side of parallel
+// Raya (SP-015): the workers and the main thread's side of parallel
 // AOT compilation (see AotSpeculation above).
 //
 // The main thread pops the worklist as before. Every function waiting on the
@@ -5769,7 +5769,7 @@ const char** Obfuscator::SerializeMap(Thread* thread) {
 
 #elif defined(DART_PRECOMPILER)
 
-// Raya (SP-015, #2033): no parallel AOT compilation for IA32, so no
+// Raya (SP-015): no parallel AOT compilation for IA32, so no
 // speculation.
 void AotSpeculationAfterAllocate(Thread* thread, ObjectPtr object) {
   UNREACHABLE();

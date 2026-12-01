@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D2, D9: a call to a const function (or a const getter) is a constant
 // wherever a constant is required, with constant arguments, including from
 // another constant, a switch case, a default value, an annotation, a const

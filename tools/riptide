@@ -4,7 +4,7 @@
 # Runs on the bootstrap Raya (tools/sdks/dart-sdk), else the store's bootstrap, else `raya` on PATH.
 here="$(cd "$(dirname "$0")" && pwd)"
 if [ -z "${RAYA:-}" ]; then
-  for candidate in "$here/sdks/dart-sdk/bin/raya" /Volumes/RiptideCode/raya-bootstrap/current/bin/raya; do
+  for candidate in "$here/sdks/dart-sdk/bin/raya" "${RAYA_BOOTSTRAP_STORE:-${XDG_CACHE_HOME:-$HOME/.cache}/raya-bootstrap}/current/bin/raya"; do
     if [ -x "$candidate" ]; then RAYA="$candidate"; break; fi
   done
 fi

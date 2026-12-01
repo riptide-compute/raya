@@ -3619,7 +3619,7 @@ class _CheckSuperAccess extends RecursiveVisitor {
   final TypeBuilder _typeBuilder;
   final Member _enclosingMember;
   final _SuperMemberCache cache;
-  // Raya (#2154).
+  // Raya.
   final TypeEnvironment _typeEnvironment;
 
   new(
@@ -3631,7 +3631,7 @@ class _CheckSuperAccess extends RecursiveVisitor {
     this._typeEnvironment,
   );
 
-  /// Raya (#2154): the concrete [concrete] that `super.name(...)` reaches in
+  /// Raya: the concrete [concrete] that `super.name(...)` reaches in
   /// the mixin application must be a valid override of the mixin's
   /// super-invoked [superInvoked] (as the analyzer checks), both seen from the
   /// mixin application. Covariant parameters are left to the runtime check.
@@ -3714,7 +3714,7 @@ class _CheckSuperAccess extends RecursiveVisitor {
       template: diag.mixinApplicationNoConcreteMethod,
       accessFileOffset: node.fileOffset,
     );
-    // Raya (#2154).
+    // Raya.
     Member superInvoked = node.interfaceTarget;
     if (concrete is Procedure &&
         concrete.kind == ProcedureKind.Method &&

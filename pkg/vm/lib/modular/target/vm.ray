@@ -12,7 +12,7 @@ import 'package:kernel/target/targets.ray';
 // Raya: data class equality and JSON, shared with the web targets.
 import 'package:kernel/transformations/raya_data_class.ray' as data_class;
 import 'package:kernel/transformations/raya_data_json.ray' as data_json;
-// Raya (SP-002; shared with the web targets, #1099 D1).
+// Raya (SP-002; shared with the web targets).
 import 'package:kernel/transformations/raya_struct_list.ray'
     as raya_struct_list;
 import 'package:kernel/transformations/raya_value.ray' as raya_value;
@@ -25,7 +25,7 @@ import '../transformations/raya_loops.ray' as raya_loops;
 // Raya native: numeric code compiled by LLVM (raya compile exe only).
 import '../transformations/raya_native.ray' as raya_native;
 import '../transformations/raya_value_ffi.ray' as raya_value_ffi;
-// Raya (#2154).
+// Raya.
 import '../transformations/raya_async_return.ray' as raya_async_return;
 import '../transformations/raya_string_interpolation.ray'
     as raya_string_interpolation;
@@ -77,7 +77,7 @@ class VmTarget extends Target {
   bool get supportsFileUriExpression => true;
 
   // Raya (SP-004): keep the `data class` members' unique offsets past the end
-  // of the file (#1419); the AOT inliner sizes functions by their token range.
+  // of the file; the AOT inliner sizes functions by their token range.
   @override
   bool get rayaClampSyntheticOffsets => false;
 
@@ -232,7 +232,7 @@ class VmTarget extends Target {
     // Raya (SP-002): check @pragma('raya:value') classes, generate their
     // field-wise ==/hashCode and their fields constructor C._raya$fields,
     // compile identical() on them as ==. After mixins and before the FFI
-    // transforms, which build value classes through C._raya$fields (#1099 D2).
+    // transforms, which build value classes through C._raya$fields.
     raya_value.transformLibraries(
       libraries,
       coreTypes,
@@ -241,7 +241,7 @@ class VmTarget extends Target {
     );
     logger?.call("Transformed raya:value classes");
 
-    // Raya (SP-005, #1099 D4): StructList<C> of a value class stores C's fields
+    // Raya (SP-005): StructList<C> of a value class stores C's fields
     // inline. Modular, so JIT, `raya test`, Evelyn debug (hot reload) and AOT
     // get the same bytes, sizeOf and fromBytes. Needs C._raya$fields above.
     raya_struct_list.transformLibraries(
@@ -257,7 +257,7 @@ class VmTarget extends Target {
     if (transitiveImportingDartFfi == null) {
       logger?.call("Skipped ffi transformation");
     } else {
-      // Raya (SP-005, #1099 VL3): value classes in native signatures go
+      // Raya (SP-005): value classes in native signatures go
       // through generated mirror structs, before the FFI transforms see them.
       raya_value_ffi.transformLibraries(
         component,
@@ -334,12 +334,12 @@ class VmTarget extends Target {
       logger?.call("Transformed sc loops");
     }
 
-    // Raya (#2154): inside `try`, an async `return` awaits a returned future,
+    // Raya: inside `try`, an async `return` awaits a returned future,
     // so the `try` sees its error and a `finally` runs after it.
     raya_async_return.transformLibraries(libraries, coreTypes, hierarchy);
     logger?.call("Transformed raya async returns");
 
-    // Raya (#2154): each interpolated part is converted to a string before
+    // Raya: each interpolated part is converted to a string before
     // the next part is evaluated.
     raya_string_interpolation.transformLibraries(libraries, coreTypes, hierarchy);
     logger?.call("Transformed raya string interpolations");

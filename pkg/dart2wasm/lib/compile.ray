@@ -419,7 +419,7 @@ Future<CompilationResult> _runTfaPhase(
 ) async {
   var CfeResult(:component, :coreTypes) = cfeResult;
 
-  // Raya (SP-005, #1099 D6/VL5): value-class fields of ordinary classes store
+  // Raya (SP-005): value-class fields of ordinary classes store
   // the value's scalar fields inline. It rewrites every reference to a field,
   // so it needs the whole program: here, before the class hierarchy below is
   // built and before TFA, so the generated getters, setters and slots are

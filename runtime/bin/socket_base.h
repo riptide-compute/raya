@@ -313,7 +313,7 @@ class SocketBase : public AllStatic {
 
   static bool IsValidAddress(const char* address);
 
-  // Raya (#2154): true when a dotted-quad IPv4 string has an octet with a
+  // Raya: true when a dotted-quad IPv4 string has an octet with a
   // leading zero ("0177.0.0.1"). glibc's inet_pton rejects these; Apple's
   // accepts them as decimal (177.0.0.1) while inet_aton reads them as octal
   // (127.0.0.1), so they are ambiguous and are rejected on every platform.

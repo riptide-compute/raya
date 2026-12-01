@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 
 // Where `const` is allowed on a function (D2): top-level functions and
 // getters, static methods and getters of classes, mixins, enums, extensions

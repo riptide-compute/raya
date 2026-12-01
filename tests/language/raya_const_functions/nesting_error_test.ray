@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D5: a constant can't nest lists, sets, maps, records and instances more
 // than 256 deep. Components are written and read recursively, so a value
 // built by a few thousand loop steps used to crash the compiler's dill

@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // The tables the design was written for: a CRC-32 table (256 entries, 8
 // steps each), a lookup table built from a list of rows, and a fixed-point
 // table, computed by const functions and equal to the run-time result.

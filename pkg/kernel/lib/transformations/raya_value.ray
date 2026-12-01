@@ -2,7 +2,7 @@
 // Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 //
 // Value classes have no identity. This transformation makes that a property
-// of the program instead of a hope (B1, #1095; B3, #1097):
+// of the program instead of a hope (B1, B3):
 //
 // - Checks (errors at the class or field): a value class is a `final class`
 //   that extends Object, has no type parameters and no subclasses, and whose
@@ -19,13 +19,13 @@
 //   comparisons of values don't depend on where the VM allocated them. With
 //   other static types (`Object`, `dynamic`) `identical` on values stays
 //   unspecified, as for numbers and records.
-// - Fields constructor (#1099 D2): a valid value class with a C layout
+// - Fields constructor: a valid value class with a C layout
 //   (raya_layout.ray) gets `C._raya$fields(f0, f1, ...)`, which sets the
 //   fields and runs nothing else. StructList, inline fields and FFI by value
 //   rebuild a `C` through it, from any library, so it is generated here, in
 //   C's own library. Targets run this pass before their FFI transforms.
 //
-// Shared by every target (pkg/kernel, #1099 D1). The VM reads the pragma into
+// Shared by every target (pkg/kernel). The VM reads the pragma into
 // Class::is_raya_value_class (kernel_loader.cc). Stock Dart ignores the
 // pragma: the code still runs, with identity.
 

@@ -3614,7 +3614,7 @@ void MachOSymbolTable::Initialize(SharedObjectWriter::Type type,
             auto const type = is_text_section ? Type::Function : Type::Section;
             // The "size" of a function symbol created for start of a text
             // portion is up to the first function symbol.
-            // Raya (#2154): a loading unit's text portion can have an empty
+            // Raya: a loading unit's text portion can have an empty
             // symbol list; then the portion's own size applies.
             auto const size = is_text_section && portion.symbols != nullptr &&
                                       !portion.symbols->is_empty()

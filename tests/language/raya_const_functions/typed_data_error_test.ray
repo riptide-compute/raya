@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D4 and D5 (card C3): typed data and BigInt are scratch values. A const
 // function whose return type is or contains them is a static error; one
 // that leaves anyway (as an Object, in a list, through a const constructor)

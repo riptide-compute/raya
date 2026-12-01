@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
 // Checks a static-error test's `// [cfe]` expectations (with their
 // `[context N]` messages) against the front end's output, the way

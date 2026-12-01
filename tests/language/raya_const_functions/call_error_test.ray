@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D2: a constant expression may call only const functions (and const
 // constructors and the allowlist). A call to any other function is the
 // existing "not a constant expression" error, with the hint "Try making 'f'

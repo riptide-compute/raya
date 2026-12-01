@@ -4,7 +4,7 @@
 //
 // Dart test program for testing empty file pathname parameter.
 //
-// Raya (#2154): every operation given an empty path must fail with a
+// Raya: every operation given an empty path must fail with a
 // FileSystemException. The checks used to sit inside `try { ...;
 // Expect.equals(1, 0); } catch (e) {}`, which also caught the Expect failure,
 // so nothing was checked: `Link(p).create('')` succeeded on macOS (an empty

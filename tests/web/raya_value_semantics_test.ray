@@ -2,7 +2,7 @@
 // for details. All rights reserved. Use of this source code is governed by a
 // BSD-style license that can be found in the LICENSE file.
 
-// Raya (SP-002, #1099 VL2) guarding test: `@pragma('raya:value')` classes
+// Raya (SP-002) guarding test: `@pragma('raya:value')` classes
 // have the VM's semantics on dart2js, DDC and dart2wasm. Every target runs
 // pkg/kernel's raya_value pass, so a value class that declares neither `==`
 // nor `hashCode` gets field-wise ones (lane-wise for SIMD fields), a class

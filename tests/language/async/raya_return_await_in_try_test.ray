@@ -1,4 +1,4 @@
-// Copyright (c) 2026, Riptide. Raya (#2154).
+// Copyright (c) 2026, Riptide. Raya.
 // Raya is Riptide's fork of the Dart SDK; see RAYA_PATCHES.md.
 
 // Inside `try`, `return e;` in an async function awaits `e` when it is a

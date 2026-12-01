@@ -1,7 +1,6 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 //
-// Design: riptide docs/engine/const-functions.md. The analyzer's part of card
-// C4:
+// The analyzer's part of const functions (design card C4):
 //  - [RayaConstFunctionVerifier]: the static checks on the bodies of const
 //    functions (D3), with the same messages as the front end's
 //    `pkg/front_end/lib/src/kernel/raya_const_functions.ray`, and the error for

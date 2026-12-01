@@ -1,4 +1,4 @@
-// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions (#1070).
+// Copyright (c) 2026, SplitClub. Raya (SP-022): const functions.
 // D4 (card C3): scratch typed data. A const function can make and use every
 // typed-data list kind; its elements live in a real typed-data list, so a
 // store wraps integers and rounds to float32 exactly as at run time. Each
