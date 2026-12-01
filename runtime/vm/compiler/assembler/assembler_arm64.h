@@ -1502,6 +1502,11 @@ class Assembler : public AssemblerBase {
   void EmitRayaNeon(int32_t base, VRegister vd, VRegister vn) {
     EmitRayaNeon(base, vd, vn, V0);
   }
+  // Raya (SP-034): Vd and a general register Rn (DUP from a register).
+  void EmitRayaNeonGeneral(int32_t base, VRegister vd, Register rn) {
+    Emit(base | (static_cast<int32_t>(rn) << kRnShift) |
+         (static_cast<int32_t>(vd) << kVdShift));
+  }
   // Vd = Vd + Vn * Vm (fused).
   void vfmlas(VRegister vd, VRegister vn, VRegister vm) {
     EmitRayaNeon(0x4E20CC00, vd, vn, vm);

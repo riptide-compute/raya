@@ -9,6 +9,7 @@
 #include "vm/class_id.h"
 #include "vm/compiler/api/print_filter.h"
 #include "vm/compiler/backend/il.h"
+#include "vm/compiler/backend/raya_simd_int_ops.h"  // Raya (SP-034)
 #include "vm/compiler/backend/linearscan.h"
 #include "vm/compiler/backend/range_analysis.h"
 #include "vm/compiler/ffi/native_calling_convention.h"
@@ -1187,7 +1188,16 @@ static const char* const simd_op_kind_string[] = {
 
 void SimdOpInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   f->Printf("%s", simd_op_kind_string[kind()]);
-  if (HasMask()) {
+  // Raya (SP-034): the lane op, its width and immediate.
+  if (kind() == kRayaIntUnary || kind() == kRayaIntBinary ||
+      kind() == kRayaIntAccumulate2 || kind() == kRayaIntAccumulate3 ||
+      kind() == kRayaIntSplat || kind() == kRayaIntReduce) {
+    f->Printf(", %s.%" Pd, RayaIntOpName(RayaIntMask::Op(mask())),
+              RayaIntMask::Width(mask()));
+    if (RayaIntMask::Imm(mask()) != 0) {
+      f->Printf(" #%" Pd, RayaIntMask::Imm(mask()));
+    }
+  } else if (HasMask()) {
     f->Printf(", mask = %" Pd "", mask());
   }
   for (intptr_t i = 0; i < InputCount(); i++) {

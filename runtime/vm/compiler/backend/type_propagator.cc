@@ -1748,6 +1748,8 @@ static const intptr_t simd_op_result_cids[] = {
 // directly using the unboxed representation so the type is correct on all
 // architectures.
 #define kInt32Cid kIllegalCid
+// Raya (SP-034): RayaIntReduce's int64 (ComputeType handles it).
+#define kInt64Cid kIllegalCid
 #define CASE(Arity, Mask, Name, Args, Result) k##Result##Cid,
     SIMD_OP_LIST(CASE, CASE)
 #undef CASE
@@ -1761,6 +1763,8 @@ CompileType SimdOpInstr::ComputeType() const {
     case kInt32x4GetZ:
     case kInt32x4GetW:
       return CompileType::FromUnboxedRepresentation(kUnboxedInt32);
+    case kRayaIntReduce:  // Raya (SP-034)
+      return CompileType::FromUnboxedRepresentation(kUnboxedInt64);
     default:
       return CompileType::FromCid(simd_op_result_cids[kind()]);
   }

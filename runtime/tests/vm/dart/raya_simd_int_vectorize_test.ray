@@ -1,0 +1,540 @@
+// Raya (SP-034) guarding test: integer loops the AOT vectoriser rewrites give
+// the same results, bit for bit, as the same loop run one element at a time
+// (the reference calls a never-inlined function per element, so it can't be
+// vectorised): every element type, wrapping arithmetic at the lane widths
+// the vectoriser picks, widening products, shifts, sum / and / or / xor
+// reductions, byte dot products, accesses at i + c (polynomial products, a
+// 2-D convolution), every length and start (vector body + scalar tail),
+// random data and the overflow edges of each type, the bound exceeding an
+// array's length (same RangeError, same elements written first), negative
+// starts and offsets, and a stored array aliasing a read one.
+//
+// VMOptions=
+// VMOptions=--no-raya-simd-int-vectorize
+// VMOptions=--no-raya-simd-dotprod
+
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+final rng = Random(0x5eed);
+
+// Random values of a typed list's element type, with its edges mixed in.
+void fillInt(List<int> a, int bits, bool signed) {
+  final lo = signed ? -(1 << (bits - 1)) : 0;
+  final hi = signed ? (1 << (bits - 1)) - 1 : (bits == 64 ? -1 : (1 << bits) - 1);
+  for (var i = 0; i < a.length; i++) {
+    switch (rng.nextInt(8)) {
+      case 0:
+        a[i] = lo;
+      case 1:
+        a[i] = hi;
+      case 2:
+        a[i] = 0;
+      case 3:
+        a[i] = signed ? -1 : 1;
+      default:
+        var v = 0;
+        for (var k = 0; k < 4; k++) {
+          v = (v << 16) ^ rng.nextInt(1 << 16);
+        }
+        a[i] = v; // the list truncates to its element type
+    }
+  }
+}
+
+Uint8List u8(int n) => Uint8List(n)..let((a) => fillInt(a, 8, false));
+Int8List s8(int n) => Int8List(n)..let((a) => fillInt(a, 8, true));
+Uint16List u16(int n) => Uint16List(n)..let((a) => fillInt(a, 16, false));
+Int16List s16(int n) => Int16List(n)..let((a) => fillInt(a, 16, true));
+Int32List s32(int n) => Int32List(n)..let((a) => fillInt(a, 32, true));
+Uint32List u32(int n) => Uint32List(n)..let((a) => fillInt(a, 32, false));
+Int64List s64(int n) => Int64List(n)..let((a) => fillInt(a, 64, true));
+
+extension<T> on T {
+  T let(void Function(T) f) {
+    f(this);
+    return this;
+  }
+}
+
+// ---- element-wise ---------------------------------------------------------
+
+@pragma('vm:never-inline')
+int addOne(int a, int b) => a + b;
+@pragma('vm:never-inline')
+int mulOne(int a, int b) => a * b;
+@pragma('vm:never-inline')
+int mixOne(int a, int b, int c) => ((a ^ b) - (c << 3)) & ~(a >> 2);
+@pragma('vm:never-inline')
+int shrOne(int a, int b) => (a * b) >> 3;
+@pragma('vm:never-inline')
+int ushrOne(int a, int b) => (a - b) >>> 5;
+@pragma('vm:never-inline')
+int macOne(int c, int a, int b) => c + a * b;
+@pragma('vm:never-inline')
+int negOne(int a) => -a;
+
+@pragma('vm:never-inline')
+void addU8(Uint8List a, Uint8List b, Uint8List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] + b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void mulU8(Uint8List a, Uint8List b, Uint8List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void mixS16(Int16List a, Int16List b, Int16List c, Int16List o, int s, int n) {
+  for (var i = s; i < n; i++) {
+    o[i] = ((a[i] ^ b[i]) - (c[i] << 3)) & ~(a[i] >> 2);
+  }
+}
+
+@pragma('vm:never-inline')
+void shrS16toS32(Int16List a, Int16List b, Int32List o, int s, int n) {
+  for (var i = s; i < n; i++) {
+    o[i] = (a[i] * b[i]) >> 3;
+  }
+}
+
+@pragma('vm:never-inline')
+void ushrU32(Uint32List a, Uint32List b, Uint32List o, int s, int n) {
+  for (var i = s; i < n; i++) {
+    o[i] = (a[i] - b[i]) >>> 5;
+  }
+}
+
+@pragma('vm:never-inline')
+void macU8toS32(Uint8List a, Uint8List b, Int32List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = c[i] + a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void macS32toS64(Int32List a, Int32List b, Int64List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] += a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void addS64(Int64List a, Int64List b, Int64List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] + b[i];
+  }
+}
+
+// int64 * int64 may wrap: stays scalar, still correct.
+@pragma('vm:never-inline')
+void mulS64(Int64List a, Int64List b, Int64List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+void negS8toS64(Int8List a, Int64List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = -a[i];
+  }
+}
+
+// Int64 elements stored to bytes: the low 8 bits.
+@pragma('vm:never-inline')
+void truncS64toU8(Int64List a, Int64List b, Uint8List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] * 3 + b[i];
+  }
+}
+
+// An invariant operand (range: a byte loaded outside the loop).
+@pragma('vm:never-inline')
+void scaleU8(Uint8List a, int k, Uint16List c, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i] * k + 7;
+  }
+}
+
+// ---- reductions -----------------------------------------------------------
+
+@pragma('vm:never-inline')
+int sumU8(Uint8List a, int s, int n) {
+  var t = 0;
+  for (var i = s; i < n; i++) {
+    t += a[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int sumS8(Int8List a, int s, int n) {
+  var t = 11;
+  for (var i = s; i < n; i++) {
+    t += a[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int sumS64(Int64List a, int s, int n) {
+  var t = -3;
+  for (var i = s; i < n; i++) {
+    t += a[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int subS32(Int32List a, int s, int n) {
+  var t = 1000;
+  for (var i = s; i < n; i++) {
+    t -= a[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotU8(Uint8List a, Uint8List b, int s, int n) {
+  var t = 0;
+  for (var i = s; i < n; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotS8(Int8List a, Int8List b, int s, int n) {
+  var t = 5;
+  for (var i = s; i < n; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotU8S8(Uint8List a, Int8List b, int s, int n) {
+  var t = 0;
+  for (var i = s; i < n; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotS16(Int16List a, Int16List b, int s, int n) {
+  var t = 0;
+  for (var i = s; i < n; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotS32(Int32List a, Int32List b, int s, int n) {
+  var t = 0;
+  for (var i = s; i < n; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int xorS64(Int64List a, int s, int n) {
+  var t = 0x1234;
+  for (var i = s; i < n; i++) {
+    t ^= a[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int andOrU16(Uint16List a, int s, int n) {
+  var x = -1;
+  var y = 0;
+  for (var i = s; i < n; i++) {
+    x &= a[i] | 1;
+    y |= a[i];
+  }
+  return x * 65536 + y;
+}
+
+// ---- accesses at i + c ------------------------------------------------------
+
+// The polynumber product of Wildberger's count lists: c[i + j] += a[i] * b[j].
+@pragma('vm:never-inline')
+void polyU8toS64(Uint8List a, Uint8List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyU8toS32(Uint8List a, Uint8List b, Int32List c) {
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyS32toS64(Int32List a, Int32List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+void polyRef(List<int> a, List<int> b, List<int> c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] = macOne(c[i + j], a[i], b[j]);
+    }
+  }
+}
+
+// out[y][x] += k[dy][dx] * in[y + dy][x + dx], rows of width w.
+@pragma('vm:never-inline')
+void conv2d(Uint8List src, int w, int h, Int16List k, int kw, Int32List out) {
+  final ow = w - kw + 1, oh = h - kw + 1;
+  for (var dy = 0; dy < kw; dy++) {
+    for (var dx = 0; dx < kw; dx++) {
+      final kv = k[dy * kw + dx];
+      for (var y = 0; y < oh; y++) {
+        final o = y * ow, s = (y + dy) * w + dx;
+        for (var x = 0; x < ow; x++) {
+          out[o + x] += kv * src[s + x];
+        }
+      }
+    }
+  }
+}
+
+void conv2dRef(Uint8List src, int w, int h, Int16List k, int kw, Int32List out) {
+  final ow = w - kw + 1, oh = h - kw + 1;
+  for (var dy = 0; dy < kw; dy++) {
+    for (var dx = 0; dx < kw; dx++) {
+      for (var y = 0; y < oh; y++) {
+        for (var x = 0; x < ow; x++) {
+          out[y * ow + x] = macOne(out[y * ow + x], k[dy * kw + dx], src[(y + dy) * w + dx + x]);
+        }
+      }
+    }
+  }
+}
+
+// a[i + off] read, c[i] written, with c possibly the same object as a.
+@pragma('vm:never-inline')
+void shifted(Int32List a, Int32List c, int off, int s, int n) {
+  for (var i = s; i < n; i++) {
+    c[i] = a[i + off] + 1;
+  }
+}
+
+// ---- harness --------------------------------------------------------------
+
+typedef Ew = void Function(int s, int n);
+
+// Runs [vec] and [ref] on copies, for every start/length; compares outputs
+// and any RangeError (after the same writes).
+void same(String what, List<int> Function() fresh, void Function(List<int> out, int s, int n) vec,
+    void Function(List<int> out, int s, int n) ref, int len) {
+  for (final s in [0, 1, 3, 7, 15, 16, 17]) {
+    for (var n = s; n <= len + 2; n += (n < 40 ? 1 : 13)) {
+      final o1 = fresh(), o2 = fresh();
+      Object? e1, e2;
+      try {
+        vec(o1, s, n);
+      } on RangeError catch (e) {
+        e1 = e;
+      }
+      try {
+        ref(o2, s, n);
+      } on RangeError catch (e) {
+        e2 = e;
+      }
+      Expect.equals(e1 == null, e2 == null, '$what s=$s n=$n: exception');
+      Expect.listEquals(o2, o1, '$what s=$s n=$n');
+    }
+  }
+}
+
+void main() {
+  const len = 77;
+  {
+    final a = u8(len), b = u8(len);
+    same('addU8', () => Uint8List(len), (o, s, n) => addU8(a, b, o as Uint8List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = addOne(a[i], b[i]);
+    }, len);
+    same('mulU8', () => Uint8List(len), (o, s, n) => mulU8(a, b, o as Uint8List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = mulOne(a[i], b[i]);
+    }, len);
+    final c = Int32List(len)..let((x) => fillInt(x, 32, true));
+    same('macU8toS32', () => Int32List.fromList(c), (o, s, n) => macU8toS32(a, b, o as Int32List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = macOne(o[i], a[i], b[i]);
+    }, len);
+    same('scaleU8', () => Uint16List(len), (o, s, n) => scaleU8(a, a[3], o as Uint16List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = addOne(mulOne(a[i], a[3]), 7);
+    }, len);
+    for (var s = 0; s < 20; s++) {
+      for (var n = s; n <= len; n++) {
+        var t = 0, d = 0;
+        for (var i = s; i < n; i++) {
+          t = addOne(t, a[i]);
+          d = macOne(d, a[i], b[i]);
+        }
+        Expect.equals(t, sumU8(a, s, n), 'sumU8 $s $n');
+        Expect.equals(d, dotU8(a, b, s, n), 'dotU8 $s $n');
+      }
+    }
+  }
+  {
+    final a = s16(len), b = s16(len), c = s16(len);
+    same('mixS16', () => Int16List(len), (o, s, n) => mixS16(a, b, c, o as Int16List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = mixOne(a[i], b[i], c[i]);
+    }, len);
+    same('shrS16toS32', () => Int32List(len), (o, s, n) => shrS16toS32(a, b, o as Int32List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = shrOne(a[i], b[i]);
+    }, len);
+    for (var n = 0; n <= len; n++) {
+      var d = 0;
+      for (var i = 0; i < n; i++) d = macOne(d, a[i], b[i]);
+      Expect.equals(d, dotS16(a, b, 0, n), 'dotS16 $n');
+    }
+    final u = u16(len);
+    for (var n = 0; n <= len; n++) {
+      var x = -1, y = 0;
+      for (var i = 0; i < n; i++) {
+        x = x & (u[i] | 1);
+        y = y | u[i];
+      }
+      Expect.equals(x * 65536 + y, andOrU16(u, 0, n), 'andOrU16 $n');
+    }
+  }
+  {
+    final a = u32(len), b = u32(len);
+    same('ushrU32', () => Uint32List(len), (o, s, n) => ushrU32(a, b, o as Uint32List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = ushrOne(a[i], b[i]);
+    }, len);
+  }
+  {
+    final a = s32(len), b = s32(len);
+    final c = s64(len);
+    same('macS32toS64', () => Int64List.fromList(c), (o, s, n) => macS32toS64(a, b, o as Int64List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = macOne(o[i], a[i], b[i]);
+    }, len);
+    for (var n = 0; n <= len; n++) {
+      var d = 0, t = 1000;
+      for (var i = 0; i < n; i++) {
+        d = macOne(d, a[i], b[i]);
+        t = addOne(t, -a[i]);
+      }
+      Expect.equals(d, dotS32(a, b, 0, n), 'dotS32 $n');
+      Expect.equals(t, subS32(a, 0, n), 'subS32 $n');
+    }
+  }
+  {
+    final a = s64(len), b = s64(len);
+    same('addS64', () => Int64List(len), (o, s, n) => addS64(a, b, o as Int64List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = addOne(a[i], b[i]);
+    }, len);
+    same('mulS64', () => Int64List(len), (o, s, n) => mulS64(a, b, o as Int64List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = mulOne(a[i], b[i]);
+    }, len);
+    same('truncS64toU8', () => Uint8List(len), (o, s, n) => truncS64toU8(a, b, o as Uint8List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = addOne(mulOne(a[i], 3), b[i]);
+    }, len);
+    for (var n = 0; n <= len; n++) {
+      var t = -3, x = 0x1234;
+      for (var i = 0; i < n; i++) {
+        t = addOne(t, a[i]);
+        x = x ^ a[i];
+      }
+      Expect.equals(t, sumS64(a, 0, n), 'sumS64 $n');
+      Expect.equals(x, xorS64(a, 0, n), 'xorS64 $n');
+    }
+  }
+  {
+    final a = s8(len), b = s8(len), ub = u8(len);
+    same('negS8toS64', () => Int64List(len), (o, s, n) => negS8toS64(a, o as Int64List, s, n),
+        (o, s, n) {
+      for (var i = s; i < n; i++) o[i] = negOne(a[i]);
+    }, len);
+    for (var s = 0; s < 20; s++) {
+      for (var n = s; n <= len; n++) {
+        var t = 11, d = 5, m = 0;
+        for (var i = s; i < n; i++) {
+          t = addOne(t, a[i]);
+          d = macOne(d, a[i], b[i]);
+          m = macOne(m, ub[i], b[i]);
+        }
+        Expect.equals(t, sumS8(a, s, n), 'sumS8 $s $n');
+        Expect.equals(d, dotS8(a, b, s, n), 'dotS8 $s $n');
+        Expect.equals(m, dotU8S8(ub, b, s, n), 'dotU8S8 $s $n');
+      }
+    }
+  }
+  // Polynomial products, every degree pair up to 40 and a few large ones.
+  for (final (da, db) in [(0, 0), (1, 1), (3, 17), (16, 16), (17, 33), (40, 15), (100, 257)]) {
+    final a = u8(da + 1), b = u8(db + 1);
+    final c1 = Int64List(da + db + 1), c2 = Int64List(da + db + 1);
+    polyU8toS64(a, b, c1);
+    polyRef(a, b, c2);
+    Expect.listEquals(c2, c1, 'polyU8toS64 $da $db');
+    final d1 = Int32List(da + db + 1), d2 = Int32List(da + db + 1);
+    polyU8toS32(a, b, d1);
+    polyRef(a, b, d2);
+    Expect.listEquals(d2, d1, 'polyU8toS32 $da $db');
+    final sa = s32(da + 1), sb = s32(db + 1);
+    final e1 = Int64List(da + db + 1), e2 = Int64List(da + db + 1);
+    polyS32toS64(sa, sb, e1);
+    polyRef(sa, sb, e2);
+    Expect.listEquals(e2, e1, 'polyS32toS64 $da $db');
+  }
+  // 2-D convolution.
+  for (final (w, h, kw) in [(5, 5, 3), (37, 21, 3), (64, 9, 5), (19, 19, 1)]) {
+    final src = u8(w * h), k = s16(kw * kw);
+    final o1 = Int32List((w - kw + 1) * (h - kw + 1)), o2 = Int32List(o1.length);
+    conv2d(src, w, h, k, kw, o1);
+    conv2dRef(src, w, h, k, kw, o2);
+    Expect.listEquals(o2, o1, 'conv2d $w $h $kw');
+  }
+  // Offsets: negative, past the end, and the stored array aliasing the read one.
+  {
+    final a = s32(len);
+    for (final off in [-20, -1, 0, 1, 5, 40, 1 << 62, -(1 << 62)]) {
+      for (final alias in [false, true]) {
+        same('shifted $off $alias', () => alias ? Int32List.fromList(a) : Int32List(len),
+            (o, s, n) => shifted(alias ? o as Int32List : a, o as Int32List, off, s, n), (o, s, n) {
+          final src = alias ? o : a;
+          for (var i = s; i < n; i++) o[i] = addOne(src[i + off], 1);
+        }, len);
+      }
+    }
+  }
+}

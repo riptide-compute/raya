@@ -92,6 +92,8 @@ compiler_sources = [
   "backend/raya_checks.h",
   "backend/raya_simd.cc",
   "backend/raya_simd.h",
+  "backend/raya_simd_int.cc",
+  "backend/raya_simd_int_ops.h",
   "backend/raya_value.cc",
   "backend/raya_value.h",
   "backend/slot.cc",
