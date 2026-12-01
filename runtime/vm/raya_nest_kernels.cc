@@ -1,0 +1,1534 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-035): tuned per-CPU kernels for integer loop nests. See
+// raya_nest_kernels.h for what calls this and when.
+//
+// Shapes (after loops of one iteration are dropped and loops are flipped so
+// the unit strides are +1):
+//
+//   GEMM   dst[i, j] (+)= sum_k A[i, k] * B[k, j]         bytes x bytes
+//   CORR   dst[oy, ox] += sum_ty,tx w[ty, tx] * x[oy, ty, ox + tx]
+//                                                           w bytes or int16
+//   POLY   dst[p + q] += a[p] * b[q], turned into CORR with the taps reversed
+//          and the data zero-padded in scratch memory
+//
+// Exactness. Every kernel adds products in 32-bit lanes. For a destination of
+// 32 bits or fewer the stored value is the sum modulo 2^32 (or less), and
+// 32-bit lanes compute exactly that sum modulo 2^32 whatever the order. For a
+// 64-bit destination the work is split so no 32-bit partial sum can leave
+// its range: unsigned x unsigned bytes give at most 65025 per product, so up
+// to 65536 products stay below 2^32 (read back unsigned); signed products are
+// bounded by max|w| * 255 and the split keeps their sums inside int32.
+//
+// x64 VPDPBUSD multiplies unsigned bytes by signed bytes. Byte x byte
+// products go through it with one side moved to signed: s - 128. The sum
+// changes by 128 times the sum of the other side over the same range, which
+// is added back (a precomputed prefix or column sum).
+
+#include "vm/raya_nest_kernels.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+#if defined(__clang__) && (defined(__x86_64__) || defined(_M_X64))
+#define RAYA_NEST_X64 1
+#include <immintrin.h>
+#endif
+
+#if defined(__clang__) && (defined(__aarch64__) || defined(_M_ARM64))
+#define RAYA_NEST_ARM64 1
+#include <arm_neon.h>
+#if defined(__linux__) || defined(__ANDROID__)
+#include <sys/auxv.h>
+#endif
+#if defined(__APPLE__)
+#include <sys/sysctl.h>
+#endif
+#endif
+
+namespace dart {
+namespace raya_nest {
+
+namespace {
+
+// ---------------------------------------------------------------------------
+// Elements, indices, the scalar nest.
+
+inline int ElemShift(Elem e) {
+  return static_cast<int>(e) >> 1;
+}
+
+inline int64_t LoadElem(const void* data, Elem e, int64_t i) {
+  switch (e) {
+    case kU8:
+      return static_cast<const uint8_t*>(data)[i];
+    case kI8:
+      return static_cast<const int8_t*>(data)[i];
+    case kU16:
+      return static_cast<const uint16_t*>(data)[i];
+    case kI16:
+      return static_cast<const int16_t*>(data)[i];
+    case kU32:
+      return static_cast<const uint32_t*>(data)[i];
+    case kI32:
+      return static_cast<const int32_t*>(data)[i];
+    case kU64:
+      return static_cast<int64_t>(static_cast<const uint64_t*>(data)[i]);
+    case kI64:
+      return static_cast<const int64_t*>(data)[i];
+  }
+  return 0;
+}
+
+inline void StoreElem(void* data, Elem e, int64_t i, int64_t v) {
+  switch (e) {
+    case kU8:
+    case kI8:
+      static_cast<uint8_t*>(data)[i] = static_cast<uint8_t>(v);
+      return;
+    case kU16:
+    case kI16:
+      static_cast<uint16_t*>(data)[i] = static_cast<uint16_t>(v);
+      return;
+    case kU32:
+    case kI32:
+      static_cast<uint32_t*>(data)[i] = static_cast<uint32_t>(v);
+      return;
+    case kU64:
+    case kI64:
+      static_cast<uint64_t*>(data)[i] = static_cast<uint64_t>(v);
+      return;
+  }
+}
+
+// Wrapping int64 arithmetic (Raya's int).
+inline int64_t WAdd(int64_t a, int64_t b) {
+  return static_cast<int64_t>(static_cast<uint64_t>(a) +
+                              static_cast<uint64_t>(b));
+}
+inline int64_t WMul(int64_t a, int64_t b) {
+  return static_cast<int64_t>(static_cast<uint64_t>(a) *
+                              static_cast<uint64_t>(b));
+}
+
+inline int64_t IndexOf(const Array& a, const int64_t* c, int depth) {
+  int64_t r = a.base;
+  for (int l = 0; l < depth; l++) r = WAdd(r, WMul(a.coef[l], c[l]));
+  return r;
+}
+
+// Lowest and highest index the access reaches over the box; false if either
+// leaves int64 (then it isn't in range either).
+bool IndexRange(const Array& a, const Nest& n, int64_t* lo, int64_t* hi) {
+  int64_t l = a.base, h = a.base;
+  for (int i = 0; i < n.depth; i++) {
+    int64_t t;
+    if (__builtin_mul_overflow(a.coef[i], n.trip[i] - 1, &t)) return false;
+    if (t < 0) {
+      if (__builtin_add_overflow(l, t, &l)) return false;
+    } else {
+      if (__builtin_add_overflow(h, t, &h)) return false;
+    }
+  }
+  *lo = l;
+  *hi = h;
+  return true;
+}
+
+bool InRange(const Array& a, const Nest& n) {
+  int64_t lo, hi;
+  return IndexRange(a, n, &lo, &hi) && lo >= 0 && hi < a.length;
+}
+
+bool Overlaps(const Array& x, const Array& y) {
+  const uintptr_t x0 = reinterpret_cast<uintptr_t>(x.data);
+  const uintptr_t x1 = x0 + (static_cast<uintptr_t>(x.length) << ElemShift(x.elem));
+  const uintptr_t y0 = reinterpret_cast<uintptr_t>(y.data);
+  const uintptr_t y1 = y0 + (static_cast<uintptr_t>(y.length) << ElemShift(y.elem));
+  return x0 < y1 && y0 < x1;
+}
+
+// ---------------------------------------------------------------------------
+// Scratch memory: one growing block per thread, reset per Run.
+
+class Arena {
+ public:
+  ~Arena() { free(base_); }
+  void Reset() { used_ = 0; }
+  // 64-byte aligned, zeroed if asked; nullptr if out of memory.
+  void* Take(size_t bytes, bool zero) {
+    bytes = (bytes + 63) & ~static_cast<size_t>(63);
+    if (used_ + bytes > cap_) {
+      if (used_ != 0) {
+        // Keep earlier blocks valid: a second block for this Run.
+        void* p = nullptr;
+        if (extra_count_ == kMaxExtra) return nullptr;
+        if (posix_memalign_(&p, bytes) != 0) return nullptr;
+        extra_[extra_count_++] = p;
+        if (zero) memset(p, 0, bytes);
+        return p;
+      }
+      free(base_);
+      base_ = nullptr;
+      cap_ = 0;
+      size_t c = bytes < (1u << 16) ? (1u << 16) : bytes;
+      void* p = nullptr;
+      if (posix_memalign_(&p, c) != 0) return nullptr;
+      base_ = static_cast<uint8_t*>(p);
+      cap_ = c;
+    }
+    void* p = base_ + used_;
+    used_ += bytes;
+    if (zero) memset(p, 0, bytes);
+    return p;
+  }
+  void ReleaseExtra() {
+    for (int i = 0; i < extra_count_; i++) free(extra_[i]);
+    extra_count_ = 0;
+    // Don't keep huge blocks around.
+    if (cap_ > (64u << 20)) {
+      free(base_);
+      base_ = nullptr;
+      cap_ = 0;
+    }
+  }
+
+ private:
+  static int posix_memalign_(void** p, size_t bytes) {
+#if defined(_WIN32)
+    *p = malloc(bytes + 64);
+    return *p == nullptr ? 1 : 0;  // unaligned is fine for the kernels
+#else
+    return posix_memalign(p, 64, bytes);
+#endif
+  }
+  static constexpr int kMaxExtra = 8;
+  uint8_t* base_ = nullptr;
+  size_t cap_ = 0;
+  size_t used_ = 0;
+  void* extra_[kMaxExtra] = {};
+  int extra_count_ = 0;
+};
+
+Arena& ThreadArena() {
+  static thread_local Arena arena;
+  return arena;
+}
+
+struct ArenaScope {
+  ArenaScope() { ThreadArena().Reset(); }
+  ~ArenaScope() { ThreadArena().ReleaseExtra(); }
+  void* Take(size_t bytes, bool zero = false) {
+    return ThreadArena().Take(bytes, zero);
+  }
+};
+
+inline uint32_t Load32(const void* p) {
+  uint32_t v;
+  memcpy(&v, p, 4);
+  return v;
+}
+
+inline int64_t RoundUp(int64_t v, int64_t m) {
+  return (v + m - 1) / m * m;
+}
+
+// ---------------------------------------------------------------------------
+// Writing int32 lane sums into the destination.
+
+struct DstRow {
+  void* data;
+  Elem elem;
+  int64_t index;  // element index of the first output
+};
+
+// dst[k] = (store ? 0 : dst[k]) + v[k], k < n, with v read as signed or
+// unsigned 32-bit (what matters only for 64-bit destinations).
+void WriteRow(const DstRow& d, const int32_t* v, int64_t n, bool store,
+              bool unsigned_sum) {
+  switch (d.elem) {
+    case kU8:
+    case kI8: {
+      uint8_t* p = static_cast<uint8_t*>(d.data) + d.index;
+      if (store) {
+        for (int64_t k = 0; k < n; k++) p[k] = static_cast<uint8_t>(v[k]);
+      } else {
+        for (int64_t k = 0; k < n; k++) p[k] = static_cast<uint8_t>(p[k] + v[k]);
+      }
+      return;
+    }
+    case kU16:
+    case kI16: {
+      uint16_t* p = static_cast<uint16_t*>(d.data) + d.index;
+      if (store) {
+        for (int64_t k = 0; k < n; k++) p[k] = static_cast<uint16_t>(v[k]);
+      } else {
+        for (int64_t k = 0; k < n; k++) {
+          p[k] = static_cast<uint16_t>(p[k] + v[k]);
+        }
+      }
+      return;
+    }
+    case kU32:
+    case kI32: {
+      uint32_t* p = static_cast<uint32_t*>(d.data) + d.index;
+      const uint32_t* u = reinterpret_cast<const uint32_t*>(v);
+      if (store) {
+        memcpy(p, u, n * 4);
+      } else {
+        for (int64_t k = 0; k < n; k++) p[k] += u[k];
+      }
+      return;
+    }
+    case kU64:
+    case kI64: {
+      uint64_t* p = static_cast<uint64_t*>(d.data) + d.index;
+      if (unsigned_sum) {
+        const uint32_t* u = reinterpret_cast<const uint32_t*>(v);
+        if (store) {
+          for (int64_t k = 0; k < n; k++) p[k] = u[k];
+        } else {
+          for (int64_t k = 0; k < n; k++) p[k] += u[k];
+        }
+      } else {
+        if (store) {
+          for (int64_t k = 0; k < n; k++) {
+            p[k] = static_cast<uint64_t>(static_cast<int64_t>(v[k]));
+          }
+        } else {
+          for (int64_t k = 0; k < n; k++) {
+            p[k] += static_cast<uint64_t>(static_cast<int64_t>(v[k]));
+          }
+        }
+      }
+      return;
+    }
+  }
+}
+
+inline void WriteOne(const DstRow& d, int64_t k, int64_t v, bool store) {
+  const int64_t i = d.index + k;
+  StoreElem(d.data, d.elem, i, store ? v : WAdd(LoadElem(d.data, d.elem, i), v));
+}
+
+// ---------------------------------------------------------------------------
+// CORR kernels. A kernel computes int32 sums for `nblocks` blocks of
+// `block` outputs, outputs o_begin + k into acc[k]:
+//
+//   acc[o] = sum_ty sum_u w[ty][u] * x_ty[o + u],  u in the block's range
+//
+// x_ty = xrows[ty]; taps are padded with zeros to txp (a multiple of 4).
+// The block's u range is [u_begin, u_end), cut further (restrict) to the
+// taps that meet x's nonzero indices [vlo, vhi) for some output of the block.
+// A kernel reads x_ty[o0 .. o0 + txp + slack) for a block starting at o0.
+
+struct CorrArgs {
+  const uint8_t* const* xrows;
+  const void* w;          // packed weights (layout per kernel)
+  const int64_t* wprefix;  // VPDPBUSD poly: prefix sums of w (txp + 1)
+  int64_t kh;
+  int64_t txp;
+  int64_t u_begin;
+  int64_t u_end;
+  bool restrict_taps;
+  int64_t vlo;
+  int64_t vhi;
+};
+
+inline void TapRange(const CorrArgs& g, int64_t o0, int64_t block,
+                     int64_t* ulo, int64_t* uhi) {
+  int64_t lo = g.u_begin, hi = g.u_end;
+  if (g.restrict_taps) {
+    const int64_t l2 = g.vlo - (o0 + block - 1);
+    const int64_t h2 = g.vhi - o0;
+    if (l2 > lo) lo = l2 & ~static_cast<int64_t>(3);
+    if (h2 < hi) hi = RoundUp(h2 < 0 ? 0 : h2, 4);
+    if (hi < lo) hi = lo;
+  }
+  *ulo = lo;
+  *uhi = hi;
+}
+
+typedef void (*CorrFn)(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                       const CorrArgs& g);
+
+enum WeightPack {
+  kPackU8,     // uint8 [kh][txp]
+  kPackSplit,  // uint8 low bytes [kh][txp], then int8 high bytes [kh][txp]
+  kPackI16,    // int16 [kh][txp]
+};
+
+struct CorrKernel {
+  CorrFn fn;
+  const char* name;
+  int64_t block;
+  int64_t slack;
+  WeightPack pack;
+  bool x_shifted;  // x is scratch holding x ^ 0x80 (x - 128 as int8)
+};
+
+// ---------------------------------------------------------------------------
+// GEMM kernels. The driver packs B once (per K chunk) and A per block of 8
+// rows; the kernel writes int32 sums for those 8 rows x npad columns into
+// tmp (row stride npad).
+
+struct GemmPack {
+  int64_t kpad;  // K rounded up (to 8 on arm64, 4 on x64)
+  int64_t npad;  // N rounded up to the column block
+};
+
+typedef void (*GemmFn)(int32_t* tmp, const uint8_t* apanel,
+                       const uint8_t* bpack, const int32_t* colsum,
+                       const GemmPack& p);
+
+struct GemmKernel {
+  GemmFn fn;
+  const char* name;
+  int64_t kgroup;  // K padding
+  int64_t nblock;  // column block
+  bool a_shifted;  // A packed as A ^ 0x80, colsum correction
+  // Packing layouts (see the kernels).
+  void (*pack_a)(uint8_t* out, const Array& a, int64_t i0, int64_t rows,
+                 int64_t ai, int64_t ak, int64_t k0, int64_t kn,
+                 const GemmPack& p);
+  void (*pack_b)(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
+                 int64_t bk, int64_t bj, int64_t k0, int64_t kn,
+                 const GemmPack& p);
+};
+
+// ===========================================================================
+// x64: AVX-512 VNNI.
+
+#if defined(RAYA_NEST_X64)
+
+#define RN_AVX512 \
+  __attribute__((target("avx512f,avx512bw,avx512vl,avx512vnni")))
+
+// 4 registers r of 16 int32 lanes m, holding outputs r + 4m, to 64
+// consecutive int32s.
+RN_AVX512 inline void Store4x16(int32_t* out, __m512i r0, __m512i r1,
+                                __m512i r2, __m512i r3) {
+  const __m512i t0 = _mm512_unpacklo_epi32(r0, r1);
+  const __m512i t1 = _mm512_unpackhi_epi32(r0, r1);
+  const __m512i t2 = _mm512_unpacklo_epi32(r2, r3);
+  const __m512i t3 = _mm512_unpackhi_epi32(r2, r3);
+  const __m512i u0 = _mm512_unpacklo_epi64(t0, t2);
+  const __m512i u1 = _mm512_unpackhi_epi64(t0, t2);
+  const __m512i u2 = _mm512_unpacklo_epi64(t1, t3);
+  const __m512i u3 = _mm512_unpackhi_epi64(t1, t3);
+  const __m512i v0 = _mm512_shuffle_i32x4(u0, u1, 0x44);
+  const __m512i v1 = _mm512_shuffle_i32x4(u2, u3, 0x44);
+  const __m512i v2 = _mm512_shuffle_i32x4(u0, u1, 0xEE);
+  const __m512i v3 = _mm512_shuffle_i32x4(u2, u3, 0xEE);
+  _mm512_storeu_si512(out + 0, _mm512_shuffle_i32x4(v0, v1, 0x88));
+  _mm512_storeu_si512(out + 16, _mm512_shuffle_i32x4(v0, v1, 0xDD));
+  _mm512_storeu_si512(out + 32, _mm512_shuffle_i32x4(v2, v3, 0x88));
+  _mm512_storeu_si512(out + 48, _mm512_shuffle_i32x4(v2, v3, 0xDD));
+}
+
+// int16 taps (any of uint8/int8/int16 widened), x widened to int16:
+// VPDPWSSD adds two products per int32 lane. Per 32 outputs, register 0
+// holds the even outputs and register 1 the odd ones.
+template <int NB>
+RN_AVX512 void CorrX64Wssd(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                           const CorrArgs& g) {
+  constexpr int64_t kBlock = 32 * NB;
+  const __m512i ilo = _mm512_setr_epi32(0, 16, 1, 17, 2, 18, 3, 19, 4, 20, 5,
+                                        21, 6, 22, 7, 23);
+  const __m512i ihi = _mm512_setr_epi32(8, 24, 9, 25, 10, 26, 11, 27, 12, 28,
+                                        13, 29, 14, 30, 15, 31);
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    __m512i e[NB], o[NB];
+    for (int s = 0; s < NB; s++) {
+      e[s] = _mm512_setzero_si512();
+      o[s] = _mm512_setzero_si512();
+    }
+    for (int64_t ty = 0; ty < g.kh; ty++) {
+      const uint8_t* xr = g.xrows[ty] + o0;
+      const int16_t* wr = static_cast<const int16_t*>(g.w) + ty * g.txp;
+      for (int64_t u = ulo; u < uhi; u += 2) {
+        const __m512i wb = _mm512_set1_epi32(static_cast<int>(Load32(wr + u)));
+        for (int s = 0; s < NB; s++) {
+          const __m512i x0 = _mm512_cvtepu8_epi16(_mm256_loadu_si256(
+              reinterpret_cast<const __m256i*>(xr + 32 * s + u)));
+          const __m512i x1 = _mm512_cvtepu8_epi16(_mm256_loadu_si256(
+              reinterpret_cast<const __m256i*>(xr + 32 * s + u + 1)));
+          e[s] = _mm512_dpwssd_epi32(e[s], x0, wb);
+          o[s] = _mm512_dpwssd_epi32(o[s], x1, wb);
+        }
+      }
+    }
+    int32_t* out = acc + (o0 - o_begin);
+    for (int s = 0; s < NB; s++) {
+      _mm512_storeu_si512(out + 32 * s, _mm512_permutex2var_epi32(e[s], ilo, o[s]));
+      _mm512_storeu_si512(out + 32 * s + 16,
+                          _mm512_permutex2var_epi32(e[s], ihi, o[s]));
+    }
+  }
+}
+
+// uint8 taps x uint8 data, data shifted to int8 (x - 128): VPDPBUSD adds
+// four products per lane; 128 * (sum of the taps used) is added back.
+// Register r holds outputs r + 4m. One row of taps (poly).
+template <int NB>
+RN_AVX512 void CorrX64Busd(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                           const CorrArgs& g) {
+  constexpr int64_t kBlock = 64 * NB;
+  const uint8_t* wr = static_cast<const uint8_t*>(g.w);
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    __m512i a[NB][4];
+    for (int s = 0; s < NB; s++) {
+      for (int r = 0; r < 4; r++) a[s][r] = _mm512_setzero_si512();
+    }
+    const uint8_t* xr = g.xrows[0] + o0;
+    for (int64_t u = ulo; u < uhi; u += 4) {
+      const __m512i wb = _mm512_set1_epi32(static_cast<int>(Load32(wr + u)));
+      for (int s = 0; s < NB; s++) {
+        for (int r = 0; r < 4; r++) {
+          a[s][r] = _mm512_dpbusd_epi32(
+              a[s][r], wb, _mm512_loadu_si512(xr + 64 * s + u + r));
+        }
+      }
+    }
+    const __m512i fix = _mm512_set1_epi32(
+        static_cast<int>(static_cast<uint32_t>(
+            static_cast<uint64_t>(g.wprefix[uhi] - g.wprefix[ulo]) << 7)));
+    int32_t* out = acc + (o0 - o_begin);
+    for (int s = 0; s < NB; s++) {
+      Store4x16(out + 64 * s, _mm512_add_epi32(a[s][0], fix),
+                _mm512_add_epi32(a[s][1], fix), _mm512_add_epi32(a[s][2], fix),
+                _mm512_add_epi32(a[s][3], fix));
+    }
+  }
+}
+
+// GEMM: 8 rows x 32 columns per step. A panel [k/4][8 rows][4 bytes] holds
+// A ^ 0x80 (signed, broadcast); B pack [n/32][k/4][32 cols][4 bytes]
+// (unsigned). colsum[j] = sum_k B[k][j]; the true sum is acc + 128 colsum.
+constexpr int64_t kX64Mr = 8;
+constexpr int64_t kX64Nr = 32;
+
+RN_AVX512 void GemmX64Busd(int32_t* tmp, const uint8_t* apanel,
+                           const uint8_t* bpack, const int32_t* colsum,
+                           const GemmPack& p) {
+  const int64_t kq = p.kpad / 4;
+  for (int64_t jb = 0; jb < p.npad / kX64Nr; jb++) {
+    const uint8_t* bp = bpack + jb * kq * 128;
+    __m512i c[kX64Mr][2];
+    for (int r = 0; r < kX64Mr; r++) {
+      c[r][0] = _mm512_setzero_si512();
+      c[r][1] = _mm512_setzero_si512();
+    }
+    const uint8_t* ap = apanel;
+    for (int64_t q = 0; q < kq; q++) {
+      const __m512i b0 = _mm512_loadu_si512(bp);
+      const __m512i b1 = _mm512_loadu_si512(bp + 64);
+      for (int r = 0; r < kX64Mr; r++) {
+        const __m512i av = _mm512_set1_epi32(static_cast<int>(Load32(ap + 4 * r)));
+        c[r][0] = _mm512_dpbusd_epi32(c[r][0], b0, av);
+        c[r][1] = _mm512_dpbusd_epi32(c[r][1], b1, av);
+      }
+      bp += 128;
+      ap += 32;
+    }
+    const __m512i f0 =
+        _mm512_slli_epi32(_mm512_loadu_si512(colsum + jb * kX64Nr), 7);
+    const __m512i f1 =
+        _mm512_slli_epi32(_mm512_loadu_si512(colsum + jb * kX64Nr + 16), 7);
+    for (int r = 0; r < kX64Mr; r++) {
+      _mm512_storeu_si512(tmp + r * p.npad + jb * kX64Nr,
+                          _mm512_add_epi32(c[r][0], f0));
+      _mm512_storeu_si512(tmp + r * p.npad + jb * kX64Nr + 16,
+                          _mm512_add_epi32(c[r][1], f1));
+    }
+  }
+}
+
+void PackAX64(uint8_t* out, const Array& a, int64_t i0, int64_t rows,
+              int64_t ai, int64_t ak, int64_t k0, int64_t kn,
+              const GemmPack& p) {
+  const uint8_t* src = static_cast<const uint8_t*>(a.data);
+  memset(out, 0x80, p.kpad * kX64Mr);  // padding: A = 0 -> 0x80 (unused)
+  for (int64_t r = 0; r < rows; r++) {
+    const int64_t row = a.base + ai * (i0 + r) + ak * k0;
+    uint8_t* o = out + 4 * r;
+    if (ak == 1) {
+      const uint8_t* s = src + row;
+      int64_t k = 0;
+      for (; k + 4 <= kn; k += 4) {
+        uint32_t v = Load32(s + k) ^ 0x80808080u;
+        memcpy(o + (k / 4) * 32, &v, 4);
+      }
+      for (; k < kn; k++) o[(k / 4) * 32 + (k & 3)] = s[k] ^ 0x80;
+    } else {
+      for (int64_t k = 0; k < kn; k++) {
+        o[(k / 4) * 32 + (k & 3)] = src[row + ak * k] ^ 0x80;
+      }
+    }
+  }
+}
+
+void PackBX64(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
+              int64_t bk, int64_t bj, int64_t k0, int64_t kn,
+              const GemmPack& p) {
+  const uint8_t* src = static_cast<const uint8_t*>(b.data);
+  const int64_t kq = p.kpad / 4;
+  memset(out, 0, p.npad * p.kpad);
+  memset(colsum, 0, p.npad * 4);
+  for (int64_t j = 0; j < n; j++) {
+    const int64_t col = b.base + bj * j + bk * k0;
+    uint8_t* o = out + (j / kX64Nr) * kq * 128 + (j % kX64Nr) * 4;
+    int32_t sum = 0;
+    if (bk == 1) {
+      const uint8_t* s = src + col;
+      int64_t k = 0;
+      for (; k + 4 <= kn; k += 4) {
+        memcpy(o + (k / 4) * 128, s + k, 4);
+        sum += s[k] + s[k + 1] + s[k + 2] + s[k + 3];
+      }
+      for (; k < kn; k++) {
+        o[(k / 4) * 128 + (k & 3)] = s[k];
+        sum += s[k];
+      }
+    } else {
+      for (int64_t k = 0; k < kn; k++) {
+        const uint8_t v = src[col + bk * k];
+        o[(k / 4) * 128 + (k & 3)] = v;
+        sum += v;
+      }
+    }
+    colsum[j] = sum;
+  }
+}
+
+// B with unit column step (row-major K x N, the row form): pack rows 4 at a
+// time, 32 columns per group.
+#endif  // RAYA_NEST_X64
+
+// ===========================================================================
+// arm64: NEON dot products (FEAT_DotProd), USDOT and UMMLA (FEAT_I8MM).
+
+#if defined(RAYA_NEST_ARM64)
+
+#define RN_DOT __attribute__((target("dotprod")))
+#define RN_I8MM __attribute__((target("dotprod,i8mm")))
+
+// uint8 taps: UDOT by lane. Register r of block s holds outputs
+// 16 s + r + 4 m; ST4 interleaves them back.
+template <int NB>
+RN_DOT void CorrNeonU8(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                       const CorrArgs& g) {
+  constexpr int64_t kBlock = 16 * NB;
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    uint32x4_t a[NB][4];
+    for (int s = 0; s < NB; s++) {
+      for (int r = 0; r < 4; r++) a[s][r] = vdupq_n_u32(0);
+    }
+    for (int64_t ty = 0; ty < g.kh; ty++) {
+      const uint8_t* xr = g.xrows[ty] + o0;
+      const uint8_t* wr = static_cast<const uint8_t*>(g.w) + ty * g.txp;
+      int64_t u = ulo;
+      for (; u + 16 <= uhi; u += 16) {
+        const uint8x16_t w = vld1q_u8(wr + u);
+#define RN_GROUP(G)                                                          \
+  for (int s = 0; s < NB; s++) {                                             \
+    const uint8_t* xs = xr + 16 * s + u + 4 * (G);                           \
+    a[s][0] = vdotq_laneq_u32(a[s][0], vld1q_u8(xs + 0), w, G);              \
+    a[s][1] = vdotq_laneq_u32(a[s][1], vld1q_u8(xs + 1), w, G);              \
+    a[s][2] = vdotq_laneq_u32(a[s][2], vld1q_u8(xs + 2), w, G);              \
+    a[s][3] = vdotq_laneq_u32(a[s][3], vld1q_u8(xs + 3), w, G);              \
+  }
+        RN_GROUP(0)
+        RN_GROUP(1)
+        RN_GROUP(2)
+        RN_GROUP(3)
+#undef RN_GROUP
+      }
+      for (; u < uhi; u += 4) {
+        const uint8x16_t w = vreinterpretq_u8_u32(vdupq_n_u32(Load32(wr + u)));
+        for (int s = 0; s < NB; s++) {
+          const uint8_t* xs = xr + 16 * s + u;
+          a[s][0] = vdotq_u32(a[s][0], vld1q_u8(xs + 0), w);
+          a[s][1] = vdotq_u32(a[s][1], vld1q_u8(xs + 1), w);
+          a[s][2] = vdotq_u32(a[s][2], vld1q_u8(xs + 2), w);
+          a[s][3] = vdotq_u32(a[s][3], vld1q_u8(xs + 3), w);
+        }
+      }
+    }
+    uint32_t* out = reinterpret_cast<uint32_t*>(acc + (o0 - o_begin));
+    for (int s = 0; s < NB; s++) {
+      uint32x4x4_t t = {{a[s][0], a[s][1], a[s][2], a[s][3]}};
+      vst4q_u32(out + 16 * s, t);
+    }
+  }
+}
+
+// Signed taps (int8/int16): w = low byte (unsigned) + 256 * high byte
+// (signed). UDOT for the low bytes, USDOT for the high bytes.
+template <int NB>
+RN_I8MM void CorrNeonSplit(int32_t* acc, int64_t o_begin, int64_t nblocks,
+                           const CorrArgs& g) {
+  constexpr int64_t kBlock = 16 * NB;
+  const uint8_t* wlo = static_cast<const uint8_t*>(g.w);
+  const int8_t* whi = reinterpret_cast<const int8_t*>(wlo + g.kh * g.txp);
+  for (int64_t bi = 0; bi < nblocks; bi++) {
+    const int64_t o0 = o_begin + bi * kBlock;
+    int64_t ulo, uhi;
+    TapRange(g, o0, kBlock, &ulo, &uhi);
+    uint32x4_t l[NB][4];
+    int32x4_t h[NB][4];
+    for (int s = 0; s < NB; s++) {
+      for (int r = 0; r < 4; r++) {
+        l[s][r] = vdupq_n_u32(0);
+        h[s][r] = vdupq_n_s32(0);
+      }
+    }
+    for (int64_t ty = 0; ty < g.kh; ty++) {
+      const uint8_t* xr = g.xrows[ty] + o0;
+      const uint8_t* wl = wlo + ty * g.txp;
+      const int8_t* wh = whi + ty * g.txp;
+      int64_t u = ulo;
+      for (; u + 16 <= uhi; u += 16) {
+        const uint8x16_t vl = vld1q_u8(wl + u);
+        const int8x16_t vh = vld1q_s8(wh + u);
+#define RN_GROUP(G)                                                          \
+  for (int s = 0; s < NB; s++) {                                             \
+    const uint8_t* xs = xr + 16 * s + u + 4 * (G);                           \
+    for (int r = 0; r < 4; r++) {                                            \
+      const uint8x16_t xv = vld1q_u8(xs + r);                                \
+      l[s][r] = vdotq_laneq_u32(l[s][r], xv, vl, G);                         \
+      h[s][r] = vusdotq_laneq_s32(h[s][r], xv, vh, G);                       \
+    }                                                                        \
+  }
+        RN_GROUP(0)
+        RN_GROUP(1)
+        RN_GROUP(2)
+        RN_GROUP(3)
+#undef RN_GROUP
+      }
+      for (; u < uhi; u += 4) {
+        const uint8x16_t vl = vreinterpretq_u8_u32(vdupq_n_u32(Load32(wl + u)));
+        const int8x16_t vh = vreinterpretq_s8_u32(vdupq_n_u32(Load32(wh + u)));
+        for (int s = 0; s < NB; s++) {
+          const uint8_t* xs = xr + 16 * s + u;
+          for (int r = 0; r < 4; r++) {
+            const uint8x16_t xv = vld1q_u8(xs + r);
+            l[s][r] = vdotq_u32(l[s][r], xv, vl);
+            h[s][r] = vusdotq_s32(h[s][r], xv, vh);
+          }
+        }
+      }
+    }
+    int32_t* out = acc + (o0 - o_begin);
+    for (int s = 0; s < NB; s++) {
+      int32x4x4_t t;
+      t.val[0] = vaddq_s32(vreinterpretq_s32_u32(l[s][0]), vshlq_n_s32(h[s][0], 8));
+      t.val[1] = vaddq_s32(vreinterpretq_s32_u32(l[s][1]), vshlq_n_s32(h[s][1], 8));
+      t.val[2] = vaddq_s32(vreinterpretq_s32_u32(l[s][2]), vshlq_n_s32(h[s][2], 8));
+      t.val[3] = vaddq_s32(vreinterpretq_s32_u32(l[s][3]), vshlq_n_s32(h[s][3], 8));
+      vst4q_s32(out + 16 * s, t);
+    }
+  }
+}
+
+// GEMM with UMMLA: 8 x 8 outputs per step, 16 accumulators of 2 x 2.
+// A panel [k/8][4 row pairs][row 2p: 8 bytes, row 2p+1: 8 bytes];
+// B pack [n/8][k/8][4 column pairs][col 2q: 8 bytes, col 2q+1: 8 bytes].
+constexpr int64_t kArmMr = 8;
+constexpr int64_t kArmNr = 8;
+
+RN_I8MM void GemmNeonMmla(int32_t* tmp, const uint8_t* apanel,
+                          const uint8_t* bpack, const int32_t* colsum,
+                          const GemmPack& p) {
+  (void)colsum;
+  const int64_t kb = p.kpad / 8;
+  for (int64_t jb = 0; jb < p.npad / kArmNr; jb++) {
+    const uint8_t* bp = bpack + jb * kb * 64;
+    const uint8_t* ap = apanel;
+    uint32x4_t c[4][4];
+    for (int i = 0; i < 4; i++) {
+      for (int j = 0; j < 4; j++) c[i][j] = vdupq_n_u32(0);
+    }
+    for (int64_t k = 0; k < kb; k++) {
+      const uint8x16_t a0 = vld1q_u8(ap), a1 = vld1q_u8(ap + 16),
+                       a2 = vld1q_u8(ap + 32), a3 = vld1q_u8(ap + 48);
+      const uint8x16_t b0 = vld1q_u8(bp), b1 = vld1q_u8(bp + 16),
+                       b2 = vld1q_u8(bp + 32), b3 = vld1q_u8(bp + 48);
+      c[0][0] = vmmlaq_u32(c[0][0], a0, b0);
+      c[0][1] = vmmlaq_u32(c[0][1], a0, b1);
+      c[0][2] = vmmlaq_u32(c[0][2], a0, b2);
+      c[0][3] = vmmlaq_u32(c[0][3], a0, b3);
+      c[1][0] = vmmlaq_u32(c[1][0], a1, b0);
+      c[1][1] = vmmlaq_u32(c[1][1], a1, b1);
+      c[1][2] = vmmlaq_u32(c[1][2], a1, b2);
+      c[1][3] = vmmlaq_u32(c[1][3], a1, b3);
+      c[2][0] = vmmlaq_u32(c[2][0], a2, b0);
+      c[2][1] = vmmlaq_u32(c[2][1], a2, b1);
+      c[2][2] = vmmlaq_u32(c[2][2], a2, b2);
+      c[2][3] = vmmlaq_u32(c[2][3], a2, b3);
+      c[3][0] = vmmlaq_u32(c[3][0], a3, b0);
+      c[3][1] = vmmlaq_u32(c[3][1], a3, b1);
+      c[3][2] = vmmlaq_u32(c[3][2], a3, b2);
+      c[3][3] = vmmlaq_u32(c[3][3], a3, b3);
+      ap += 64;
+      bp += 64;
+    }
+    for (int i = 0; i < 4; i++) {
+      uint32_t* r0 = reinterpret_cast<uint32_t*>(tmp + (2 * i) * p.npad + jb * kArmNr);
+      uint32_t* r1 = reinterpret_cast<uint32_t*>(tmp + (2 * i + 1) * p.npad + jb * kArmNr);
+      const uint64x2_t q0 = vreinterpretq_u64_u32(c[i][0]);
+      const uint64x2_t q1 = vreinterpretq_u64_u32(c[i][1]);
+      const uint64x2_t q2 = vreinterpretq_u64_u32(c[i][2]);
+      const uint64x2_t q3 = vreinterpretq_u64_u32(c[i][3]);
+      vst1q_u32(r0, vreinterpretq_u32_u64(vzip1q_u64(q0, q1)));
+      vst1q_u32(r0 + 4, vreinterpretq_u32_u64(vzip1q_u64(q2, q3)));
+      vst1q_u32(r1, vreinterpretq_u32_u64(vzip2q_u64(q0, q1)));
+      vst1q_u32(r1 + 4, vreinterpretq_u32_u64(vzip2q_u64(q2, q3)));
+    }
+  }
+}
+
+void PackAArm(uint8_t* out, const Array& a, int64_t i0, int64_t rows,
+              int64_t ai, int64_t ak, int64_t k0, int64_t kn,
+              const GemmPack& p) {
+  const uint8_t* src = static_cast<const uint8_t*>(a.data);
+  memset(out, 0, p.kpad * kArmMr);
+  for (int64_t r = 0; r < rows; r++) {
+    const int64_t row = a.base + ai * (i0 + r) + ak * k0;
+    // Row r: pair r / 2, half r % 2.
+    uint8_t* o = out + (r / 2) * 16 + (r % 2) * 8;
+    if (ak == 1) {
+      const uint8_t* s = src + row;
+      int64_t k = 0;
+      for (; k + 8 <= kn; k += 8) memcpy(o + (k / 8) * 64, s + k, 8);
+      for (; k < kn; k++) o[(k / 8) * 64 + (k & 7)] = s[k];
+    } else {
+      for (int64_t k = 0; k < kn; k++) {
+        o[(k / 8) * 64 + (k & 7)] = src[row + ak * k];
+      }
+    }
+  }
+}
+
+void PackBArm(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
+              int64_t bk, int64_t bj, int64_t k0, int64_t kn,
+              const GemmPack& p) {
+  (void)colsum;
+  const uint8_t* src = static_cast<const uint8_t*>(b.data);
+  const int64_t kb = p.kpad / 8;
+  memset(out, 0, p.npad * p.kpad);
+  if (bj == 1 && bk != 1) {
+    // Row-major K x N: transpose 8 x 8 byte tiles through the 8 columns
+    // of each block.
+    for (int64_t jb = 0; jb * kArmNr < n; jb++) {
+      const int64_t cols = n - jb * kArmNr < kArmNr ? n - jb * kArmNr : kArmNr;
+      uint8_t* o = out + jb * kb * 64;
+      for (int64_t k = 0; k < kn; k++) {
+        const uint8_t* s = src + b.base + bk * (k0 + k) + jb * kArmNr;
+        uint8_t* ok = o + (k / 8) * 64 + (k & 7);
+        for (int64_t c = 0; c < cols; c++) ok[(c / 2) * 16 + (c % 2) * 8] = s[c];
+      }
+    }
+    return;
+  }
+  for (int64_t j = 0; j < n; j++) {
+    const int64_t col = b.base + bj * j + bk * k0;
+    uint8_t* o = out + (j / kArmNr) * kb * 64 + ((j % kArmNr) / 2) * 16 +
+                 (j % 2) * 8;
+    if (bk == 1) {
+      const uint8_t* s = src + col;
+      int64_t k = 0;
+      for (; k + 8 <= kn; k += 8) memcpy(o + (k / 8) * 64, s + k, 8);
+      for (; k < kn; k++) o[(k / 8) * 64 + (k & 7)] = s[k];
+    } else {
+      for (int64_t k = 0; k < kn; k++) {
+        o[(k / 8) * 64 + (k & 7)] = src[col + bk * k];
+      }
+    }
+  }
+}
+
+#endif  // RAYA_NEST_ARM64
+
+#if defined(RAYA_NEST_X64)
+void PackBX64Rows(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
+                  int64_t bk, int64_t bj, int64_t k0, int64_t kn,
+                  const GemmPack& p) {
+  if (!(bj == 1 && bk != 1)) {
+    PackBX64(out, colsum, b, n, bk, bj, k0, kn, p);
+    return;
+  }
+  const uint8_t* src = static_cast<const uint8_t*>(b.data);
+  const int64_t kq = p.kpad / 4;
+  memset(out, 0, p.npad * p.kpad);
+  memset(colsum, 0, p.npad * 4);
+  for (int64_t k = 0; k < kn; k++) {
+    const uint8_t* s = src + b.base + bk * (k0 + k);
+    uint8_t* o = out + (k / 4) * 128 + (k & 3);
+    for (int64_t j = 0; j < n; j++) {
+      o[(j / kX64Nr) * kq * 128 + (j % kX64Nr) * 4] = s[j];
+      colsum[j] += s[j];
+    }
+  }
+}
+#endif
+
+// ===========================================================================
+// CPU features.
+
+int32_t g_isa_cap = -1;
+
+Isa DetectIsa() {
+#if defined(RAYA_NEST_X64)
+  uint32_t a, b, c, d;
+  __asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "a"(0), "c"(0));
+  if (a < 7) return kIsaNone;
+  __asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "a"(1), "c"(0));
+  if ((c & (1u << 27)) == 0) return kIsaNone;  // OSXSAVE
+  uint32_t xlo, xhi;
+  __asm__ volatile("xgetbv" : "=a"(xlo), "=d"(xhi) : "c"(0));
+  if ((xlo & 0xE6) != 0xE6) return kIsaNone;  // XMM, YMM, opmask, ZMM state
+  __asm__ volatile("cpuid" : "=a"(a), "=b"(b), "=c"(c), "=d"(d) : "a"(7), "c"(0));
+  const bool f = (b >> 16) & 1, bw = (b >> 30) & 1, vl = (b >> 31) & 1;
+  const bool vnni = (c >> 11) & 1;
+  if (!(f && bw && vl && vnni)) return kIsaNone;
+  return kIsaX64Vnni;
+#elif defined(RAYA_NEST_ARM64)
+#if defined(__linux__) || defined(__ANDROID__)
+  const unsigned long hw = getauxval(AT_HWCAP);
+  const unsigned long hw2 = getauxval(AT_HWCAP2);
+  const bool dot = (hw & (1ul << 20)) != 0;    // HWCAP_ASIMDDP
+  const bool i8mm = (hw2 & (1ul << 13)) != 0;  // HWCAP2_I8MM
+  if (!dot) return kIsaNone;
+  return i8mm ? kIsaArmI8mm : kIsaArmDot;
+#elif defined(__APPLE__)
+  int v = 0;
+  size_t len = sizeof(v);
+  if (sysctlbyname("hw.optional.arm.FEAT_DotProd", &v, &len, nullptr, 0) != 0 ||
+      v == 0) {
+    return kIsaNone;
+  }
+  v = 0;
+  len = sizeof(v);
+  if (sysctlbyname("hw.optional.arm.FEAT_I8MM", &v, &len, nullptr, 0) == 0 &&
+      v != 0) {
+    return kIsaArmI8mm;
+  }
+  return kIsaArmDot;
+#else
+  return kIsaNone;
+#endif
+#else
+  return kIsaNone;
+#endif
+}
+
+// ===========================================================================
+// Shapes.
+
+const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly) {
+#if defined(RAYA_NEST_X64)
+  static const CorrKernel kWssd = {CorrX64Wssd<4>, "x64-vnni-corr-vpdpwssd",
+                                   128, 128, kPackI16, false};
+  static const CorrKernel kBusd = {CorrX64Busd<2>, "x64-vnni-poly-vpdpbusd",
+                                   128, 128, kPackU8, true};
+  if (isa >= kIsaX64Vnni) {
+    if (poly && welem == kU8) return &kBusd;
+    return &kWssd;
+  }
+#endif
+#if defined(RAYA_NEST_ARM64)
+  static const CorrKernel kU8Dot = {CorrNeonU8<2>, "arm64-udot-corr", 32, 32,
+                                    kPackU8, false};
+  static const CorrKernel kSplit = {CorrNeonSplit<2>, "arm64-udot-usdot-corr",
+                                    32, 32, kPackSplit, false};
+  if (welem == kU8 && isa >= kIsaArmDot && isa < kIsaX64Vnni) return &kU8Dot;
+  if (welem != kU8 && isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return &kSplit;
+#endif
+  (void)isa;
+  (void)welem;
+  (void)poly;
+  return nullptr;
+}
+
+const GemmKernel* PickGemm(Isa isa) {
+#if defined(RAYA_NEST_X64)
+  static const GemmKernel kX64 = {GemmX64Busd, "x64-vnni-gemm-vpdpbusd", 4,
+                                  kX64Nr, true, PackAX64, PackBX64Rows};
+  if (isa >= kIsaX64Vnni) return &kX64;
+#endif
+#if defined(RAYA_NEST_ARM64)
+  static const GemmKernel kArm = {GemmNeonMmla, "arm64-ummla-gemm", 8, kArmNr,
+                                  false, PackAArm, PackBArm};
+  if (isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return &kArm;
+#endif
+  (void)isa;
+  return nullptr;
+}
+
+// Max |product| for weights of this type times uint8 data, and whether all
+// products are >= 0.
+int64_t MaxProduct(Elem welem, bool* nonneg) {
+  *nonneg = welem == kU8;
+  switch (welem) {
+    case kU8:
+      return 255 * 255;
+    case kI8:
+      return 128 * 255;
+    case kI16:
+      return 32768 * 255;
+    default:
+      return 0;
+  }
+}
+
+bool Is64(Elem e) {
+  return e == kU64 || e == kI64;
+}
+
+// Loop l reversed: counter c -> trip - 1 - c.
+void FlipLoop(Nest* n, int l) {
+  Array* arrs[3] = {&n->dst, &n->a, &n->b};
+  for (Array* a : arrs) {
+    a->base = WAdd(a->base, WMul(a->coef[l], n->trip[l] - 1));
+    a->coef[l] = -a->coef[l];
+  }
+}
+
+// --- CORR ------------------------------------------------------------------
+
+struct CorrShape {
+  const Array* w;
+  const Array* x;
+  int ox, oy, tx, ty;  // loop numbers, -1 if absent
+};
+
+bool RunCorr(const Nest& n, const CorrShape& s, Isa isa, const char** what) {
+  const Array& w = *s.w;
+  const Array& x = *s.x;
+  const Elem welem = w.elem;
+  if (x.elem != kU8 || !(welem == kU8 || welem == kI8 || welem == kI16)) {
+    *what = "corr: element types";
+    return false;
+  }
+  const CorrKernel* k = PickCorr(isa, welem, false);
+  if (k == nullptr) {
+    *what = "corr: no kernel for this CPU";
+    return false;
+  }
+  const int64_t OX = n.trip[s.ox];
+  const int64_t OY = s.oy >= 0 ? n.trip[s.oy] : 1;
+  const int64_t TX = n.trip[s.tx];
+  const int64_t KH = s.ty >= 0 ? n.trip[s.ty] : 1;
+  const int64_t d_oy = s.oy >= 0 ? n.dst.coef[s.oy] : 0;
+  const int64_t x_oy = s.oy >= 0 ? x.coef[s.oy] : 0;
+  const int64_t x_ty = s.ty >= 0 ? x.coef[s.ty] : 0;
+  const int64_t w_ty = s.ty >= 0 ? w.coef[s.ty] : 0;
+  const int64_t w_tx = w.coef[s.tx];  // +1 or -1
+  if (OY > 1 && (d_oy < 0 ? -d_oy : d_oy) < OX) {
+    *what = "corr: output rows overlap";
+    return false;
+  }
+  bool nonneg;
+  const int64_t maxp = MaxProduct(welem, &nonneg);
+  const int64_t txp = RoundUp(TX, 4);
+  // 64-bit destinations: taps per pass so the int32 sums stay exact.
+  int64_t chunk = txp;
+  if (Is64(n.dst.elem)) {
+    const int64_t limit = (nonneg ? 0xFFFFFFFFll : 0x7FFFFFFFll) / maxp;
+    chunk = (limit / KH) & ~static_cast<int64_t>(3);
+    if (chunk < 4) {
+      *what = "corr: too many taps for exact 32-bit partial sums";
+      return false;
+    }
+    if (chunk > txp) chunk = txp;
+  }
+  ArenaScope arena;
+  // Weights: packed, and their values for the scalar tails.
+  int32_t* wv = static_cast<int32_t*>(arena.Take(KH * TX * 4));
+  size_t wbytes = k->pack == kPackI16 ? KH * txp * 2 : KH * txp * (k->pack == kPackSplit ? 2 : 1);
+  void* wp = arena.Take(wbytes, /*zero=*/true);
+  const uint8_t** xrows =
+      static_cast<const uint8_t**>(arena.Take(KH * sizeof(uint8_t*)));
+  constexpr int64_t kChunk = 4096;
+  int32_t* acc = static_cast<int32_t*>(arena.Take((kChunk + 256) * 4));
+  if (wv == nullptr || wp == nullptr || xrows == nullptr || acc == nullptr) {
+    *what = "corr: out of memory";
+    return false;
+  }
+  for (int64_t ty = 0; ty < KH; ty++) {
+    for (int64_t tx = 0; tx < TX; tx++) {
+      const int64_t ix = w.base + w_ty * ty + w_tx * tx;
+      const int32_t v = static_cast<int32_t>(LoadElem(w.data, welem, ix));
+      wv[ty * TX + tx] = v;
+      switch (k->pack) {
+        case kPackU8:
+          static_cast<uint8_t*>(wp)[ty * txp + tx] = static_cast<uint8_t>(v);
+          break;
+        case kPackSplit:
+          static_cast<uint8_t*>(wp)[ty * txp + tx] = static_cast<uint8_t>(v & 0xFF);
+          static_cast<int8_t*>(wp)[KH * txp + ty * txp + tx] =
+              static_cast<int8_t>(v >> 8);
+          break;
+        case kPackI16:
+          static_cast<int16_t*>(wp)[ty * txp + tx] = static_cast<int16_t>(v);
+          break;
+      }
+    }
+  }
+  const uint8_t* xdata = static_cast<const uint8_t*>(x.data);
+  const int64_t xlen = x.length;
+  CorrArgs g;
+  g.xrows = xrows;
+  g.w = wp;
+  g.wprefix = nullptr;
+  g.kh = KH;
+  g.txp = txp;
+  g.restrict_taps = false;
+  g.vlo = g.vhi = 0;
+  const bool store = n.reduce;
+  const bool unsigned_sum = nonneg;
+  for (int64_t oy = 0; oy < OY; oy++) {
+    int64_t max_off = 0;
+    for (int64_t ty = 0; ty < KH; ty++) {
+      const int64_t off = x.base + x_oy * oy + x_ty * ty;
+      xrows[ty] = xdata + off;
+      if (off > max_off) max_off = off;
+    }
+    // Blocks whose reads stay inside x.
+    int64_t safe = xlen - max_off - txp - k->slack;
+    int64_t nfull = safe < 0 ? 0 : safe / k->block + 1;
+    if (nfull > OX / k->block) nfull = OX / k->block;
+    const int64_t covered = nfull * k->block;
+    DstRow d = {n.dst.data, n.dst.elem, n.dst.base + d_oy * oy};
+    for (int64_t c0 = 0; c0 < covered; c0 += kChunk) {
+      const int64_t cn = covered - c0 < kChunk ? covered - c0 : kChunk;
+      for (int64_t u0 = 0; u0 < txp; u0 += chunk) {
+        g.u_begin = u0;
+        g.u_end = u0 + chunk < txp ? u0 + chunk : txp;
+        k->fn(acc, c0, cn / k->block, g);
+        DstRow dc = d;
+        dc.index += c0;
+        WriteRow(dc, acc, cn, store && u0 == 0, unsigned_sum);
+      }
+    }
+    // Tail outputs, exactly.
+    for (int64_t o = covered; o < OX; o++) {
+      int64_t sum = 0;
+      for (int64_t ty = 0; ty < KH; ty++) {
+        const uint8_t* xr = xrows[ty] + o;
+        const int32_t* wr = wv + ty * TX;
+        for (int64_t tx = 0; tx < TX; tx++) sum += static_cast<int64_t>(wr[tx]) * xr[tx];
+      }
+      WriteOne(d, o, sum, store);
+    }
+  }
+  *what = k->name;
+  return true;
+}
+
+// --- POLY ------------------------------------------------------------------
+
+// dst[d0 + p + q] += taps(p) * data(q): taps reversed, data zero-padded.
+bool RunPoly(const Nest& n, const Array& tap, int lp, const Array& dat, int lq,
+             Isa isa, const char** what) {
+  if (dat.elem != kU8 || !(tap.elem == kU8 || tap.elem == kI8 || tap.elem == kI16)) {
+    *what = "poly: element types";
+    return false;
+  }
+  const CorrKernel* k = PickCorr(isa, tap.elem, true);
+  if (k == nullptr) {
+    *what = "poly: no kernel for this CPU";
+    return false;
+  }
+  const int64_t P = n.trip[lp], Q = n.trip[lq];
+  const int64_t OX = P + Q - 1;
+  const int64_t txp = RoundUp(P, 4);
+  bool nonneg;
+  const int64_t maxp = MaxProduct(tap.elem, &nonneg);
+  int64_t chunk = txp;
+  if (Is64(n.dst.elem)) {
+    const int64_t limit = (nonneg ? 0xFFFFFFFFll : 0x7FFFFFFFll) / maxp;
+    chunk = limit & ~static_cast<int64_t>(3);
+    if (chunk < 4) {
+      *what = "poly: too many taps";
+      return false;
+    }
+    if (chunk > txp) chunk = txp;
+  }
+  ArenaScope arena;
+  const int64_t nblocks = (OX + k->block - 1) / k->block;
+  const int64_t xplen = nblocks * k->block + txp + k->slack + 64;
+  uint8_t* xp = static_cast<uint8_t*>(arena.Take(xplen));
+  size_t wbytes = k->pack == kPackI16 ? txp * 2 : txp * (k->pack == kPackSplit ? 2 : 1);
+  void* wp = arena.Take(wbytes, /*zero=*/true);
+  int64_t* wprefix = static_cast<int64_t*>(arena.Take((txp + 1) * 8));
+  constexpr int64_t kChunk = 4096;
+  int32_t* acc = static_cast<int32_t*>(arena.Take((kChunk + 256) * 4));
+  if (xp == nullptr || wp == nullptr || wprefix == nullptr || acc == nullptr) {
+    *what = "poly: out of memory";
+    return false;
+  }
+  const uint8_t fill = k->x_shifted ? 0x80 : 0;
+  memset(xp, fill, xplen);
+  const uint8_t* ds = static_cast<const uint8_t*>(dat.data);
+  for (int64_t q = 0; q < Q; q++) {
+    xp[P - 1 + q] = ds[dat.base + dat.coef[lq] * q] ^ fill;
+  }
+  wprefix[0] = 0;
+  for (int64_t u = 0; u < txp; u++) {
+    int32_t v = 0;
+    if (u < P) {
+      v = static_cast<int32_t>(
+          LoadElem(tap.data, tap.elem, tap.base + tap.coef[lp] * (P - 1 - u)));
+    }
+    switch (k->pack) {
+      case kPackU8:
+        static_cast<uint8_t*>(wp)[u] = static_cast<uint8_t>(v);
+        break;
+      case kPackSplit:
+        static_cast<uint8_t*>(wp)[u] = static_cast<uint8_t>(v & 0xFF);
+        static_cast<int8_t*>(wp)[txp + u] = static_cast<int8_t>(v >> 8);
+        break;
+      case kPackI16:
+        static_cast<int16_t*>(wp)[u] = static_cast<int16_t>(v);
+        break;
+    }
+    wprefix[u + 1] = wprefix[u] + v;
+  }
+  const uint8_t* xrow = xp;
+  CorrArgs g;
+  g.xrows = &xrow;
+  g.w = wp;
+  g.wprefix = wprefix;
+  g.kh = 1;
+  g.txp = txp;
+  g.restrict_taps = true;
+  g.vlo = P - 1;
+  g.vhi = P - 1 + Q;
+  DstRow d = {n.dst.data, n.dst.elem, n.dst.base};
+  for (int64_t c0 = 0; c0 < OX; c0 += kChunk) {
+    const int64_t cn = OX - c0 < kChunk ? OX - c0 : kChunk;
+    const int64_t nb = (cn + k->block - 1) / k->block;
+    for (int64_t u0 = 0; u0 < txp; u0 += chunk) {
+      g.u_begin = u0;
+      g.u_end = u0 + chunk < txp ? u0 + chunk : txp;
+      k->fn(acc, c0, nb, g);
+      DstRow dc = d;
+      dc.index += c0;
+      WriteRow(dc, acc, cn, false, nonneg);
+    }
+  }
+  *what = k->name;
+  return true;
+}
+
+// --- GEMM ------------------------------------------------------------------
+
+bool RunGemm(const Nest& n, const Array& A, const Array& B, int li, int lj,
+             int lk, Isa isa, const char** what) {
+  if (A.elem != kU8 || B.elem != kU8) {
+    *what = "gemm: element types";
+    return false;
+  }
+  const GemmKernel* k = PickGemm(isa);
+  if (k == nullptr) {
+    *what = "gemm: no kernel for this CPU";
+    return false;
+  }
+  const int64_t M = n.trip[li], N = n.trip[lj], K = n.trip[lk];
+  const int64_t ci = n.dst.coef[li];
+  const int64_t ai = A.coef[li], ak = A.coef[lk];
+  const int64_t bk = B.coef[lk], bj = B.coef[lj];
+  const int64_t kc_max = Is64(n.dst.elem) ? 65536 : K;
+  const int64_t kc = K < kc_max ? K : kc_max;
+  GemmPack p;
+  p.kpad = RoundUp(kc, k->kgroup);
+  p.npad = RoundUp(N, k->nblock);
+  ArenaScope arena;
+  uint8_t* bpack = static_cast<uint8_t*>(arena.Take(p.npad * p.kpad));
+  int32_t* colsum = static_cast<int32_t*>(arena.Take(p.npad * 4));
+  uint8_t* apanel = static_cast<uint8_t*>(arena.Take(p.kpad * 8));
+  int32_t* tmp = static_cast<int32_t*>(arena.Take(8 * p.npad * 4));
+  if (bpack == nullptr || colsum == nullptr || apanel == nullptr || tmp == nullptr) {
+    *what = "gemm: out of memory";
+    return false;
+  }
+  const bool store = n.reduce;
+  for (int64_t k0 = 0; k0 < K; k0 += kc) {
+    const int64_t kn = K - k0 < kc ? K - k0 : kc;
+    GemmPack pc = p;
+    pc.kpad = RoundUp(kn, k->kgroup);
+    k->pack_b(bpack, colsum, B, N, bk, bj, k0, kn, pc);
+    for (int64_t i0 = 0; i0 < M; i0 += 8) {
+      const int64_t rows = M - i0 < 8 ? M - i0 : 8;
+      k->pack_a(apanel, A, i0, rows, ai, ak, k0, kn, pc);
+      k->fn(tmp, apanel, bpack, colsum, pc);
+      for (int64_t r = 0; r < rows; r++) {
+        DstRow d = {n.dst.data, n.dst.elem, n.dst.base + ci * (i0 + r)};
+        WriteRow(d, tmp + r * p.npad, N, store && k0 == 0, /*unsigned_sum=*/true);
+      }
+    }
+  }
+  *what = k->name;
+  return true;
+}
+
+}  // namespace
+
+// ===========================================================================
+
+Isa CpuIsa() {
+  static const Isa isa = DetectIsa();
+  return isa;
+}
+
+Isa ActiveIsa() {
+  const Isa isa = CpuIsa();
+  if (g_isa_cap >= 0 && g_isa_cap < static_cast<int32_t>(isa)) {
+    // A cap below this architecture's families means none.
+    if (isa >= kIsaX64Vnni && g_isa_cap < kIsaX64Vnni) return kIsaNone;
+    return static_cast<Isa>(g_isa_cap);
+  }
+  return isa;
+}
+
+void SetIsaCap(int32_t cap) {
+  g_isa_cap = cap;
+}
+
+const char* IsaName(Isa isa) {
+  switch (isa) {
+    case kIsaNone:
+      return "none";
+    case kIsaArmDot:
+      return "arm64-dotprod";
+    case kIsaArmI8mm:
+      return "arm64-i8mm";
+    case kIsaArmSve:
+      return "arm64-sve";
+    case kIsaX64Vnni:
+      return "x64-avx512-vnni";
+    case kIsaX64Amx:
+      return "x64-amx-int8";
+  }
+  return "?";
+}
+
+void RunScalar(const Nest& n) {
+  const int d = n.depth;
+  for (int l = 0; l < d; l++) {
+    if (n.trip[l] <= 0) return;
+  }
+  int64_t c[kMaxDepth] = {0, 0, 0, 0};
+  if (n.reduce) {
+    const int64_t inner = n.trip[d - 1];
+    while (true) {
+      int64_t s = 0;
+      for (c[d - 1] = 0; c[d - 1] < inner; c[d - 1]++) {
+        s = WAdd(s, WMul(LoadElem(n.a.data, n.a.elem, IndexOf(n.a, c, d)),
+                         LoadElem(n.b.data, n.b.elem, IndexOf(n.b, c, d))));
+      }
+      c[d - 1] = 0;
+      StoreElem(n.dst.data, n.dst.elem, IndexOf(n.dst, c, d), s);
+      int l = d - 2;
+      while (l >= 0 && ++c[l] == n.trip[l]) c[l--] = 0;
+      if (l < 0) return;
+    }
+  }
+  while (true) {
+    const int64_t i = IndexOf(n.dst, c, d);
+    const int64_t p = WMul(LoadElem(n.a.data, n.a.elem, IndexOf(n.a, c, d)),
+                           LoadElem(n.b.data, n.b.elem, IndexOf(n.b, c, d)));
+    StoreElem(n.dst.data, n.dst.elem, i,
+              WAdd(LoadElem(n.dst.data, n.dst.elem, i), p));
+    int l = d - 1;
+    while (l >= 0 && ++c[l] == n.trip[l]) c[l--] = 0;
+    if (l < 0) return;
+  }
+}
+
+bool Run(const Nest& in, const char** what) {
+  const char* dummy;
+  if (what == nullptr) what = &dummy;
+  const Isa isa = ActiveIsa();
+  if (isa == kIsaNone) {
+    *what = "no kernels on this CPU";
+    return false;
+  }
+  if (in.depth < 1 || in.depth > kMaxDepth) {
+    *what = "depth";
+    return false;
+  }
+  for (int l = 0; l < in.depth; l++) {
+    if (in.trip[l] <= 0) {
+      *what = "empty loop";
+      return false;
+    }
+  }
+  if (!InRange(in.dst, in) || !InRange(in.a, in) || !InRange(in.b, in)) {
+    *what = "index out of range";
+    return false;
+  }
+  if (Overlaps(in.dst, in.a) || Overlaps(in.dst, in.b)) {
+    *what = "destination shares memory with a source";
+    return false;
+  }
+  if (in.reduce && in.dst.coef[in.depth - 1] != 0) {
+    *what = "reduce: destination moves in the inner loop";
+    return false;
+  }
+  // Drop loops of one iteration (their counter is always 0).
+  Nest n;
+  n.reduce = in.reduce;
+  n.dst = in.dst;
+  n.a = in.a;
+  n.b = in.b;
+  int d = 0;
+  int inner = -1;  // the reduction loop, renumbered
+  for (int l = 0; l < in.depth; l++) {
+    if (in.trip[l] == 1 && !(in.reduce && l == in.depth - 1)) continue;
+    n.trip[d] = in.trip[l];
+    n.dst.coef[d] = in.dst.coef[l];
+    n.a.coef[d] = in.a.coef[l];
+    n.b.coef[d] = in.b.coef[l];
+    if (l == in.depth - 1) inner = d;
+    d++;
+  }
+  n.depth = d;
+  for (int l = d; l < kMaxDepth; l++) {
+    n.trip[l] = 1;
+    n.dst.coef[l] = n.a.coef[l] = n.b.coef[l] = 0;
+  }
+  if (n.reduce && inner != d - 1) {
+    *what = "reduce: inner loop";
+    return false;
+  }
+  // Which arrays each loop moves.
+  int mask[kMaxDepth];
+  for (int l = 0; l < d; l++) {
+    mask[l] = (n.dst.coef[l] != 0 ? 1 : 0) | (n.a.coef[l] != 0 ? 2 : 0) |
+              (n.b.coef[l] != 0 ? 4 : 0);
+  }
+  // GEMM: one loop each in (dst, a), (dst, b), (a, b).
+  if (d == 3) {
+    int li = -1, lj = -1, lk = -1, nfound = 0;
+    bool swap = false;
+    for (int l = 0; l < 3; l++) {
+      if (mask[l] == 3) li = l, nfound++;
+      if (mask[l] == 5) lj = l, nfound++;
+      if (mask[l] == 6) lk = l, nfound++;
+    }
+    if (nfound == 3 && li >= 0 && lj >= 0 && lk >= 0) {
+      if (n.reduce && lk != d - 1) {
+        *what = "gemm: reduce over the wrong loop";
+        return false;
+      }
+      const Array* A = &n.a;
+      const Array* B = &n.b;
+      // Make dst's unit step the column loop j.
+      if (n.dst.coef[lj] == -1) FlipLoop(&n, lj);
+      if (n.dst.coef[li] == -1) FlipLoop(&n, li);
+      if (n.dst.coef[lj] != 1 && n.dst.coef[li] == 1) {
+        // C^T = B^T A^T.
+        int t = li;
+        li = lj;
+        lj = t;
+        swap = true;
+      }
+      if (swap) {
+        A = &n.b;
+        B = &n.a;
+      }
+      const int64_t ci = n.dst.coef[li];
+      if (n.dst.coef[lj] != 1 || (ci < 0 ? -ci : ci) < n.trip[lj]) {
+        *what = "gemm: destination layout";
+        return false;
+      }
+      return RunGemm(n, *A, *B, li, lj, lk, isa, what);
+    }
+  }
+  // POLY: dst moves with both loops, each source with one.
+  if (d == 2 && !n.reduce) {
+    for (int sw = 0; sw < 2; sw++) {
+      const int ma = sw == 0 ? 3 : 5, mb = sw == 0 ? 5 : 3;
+      if (mask[0] == ma && mask[1] == mb) {
+        // a moves with loop 0 (sw 0) or 1.
+        const int la = sw == 0 ? 0 : 1, lb = 1 - la;
+        if (n.dst.coef[la] == -1) FlipLoop(&n, la);
+        if (n.dst.coef[lb] == -1) FlipLoop(&n, lb);
+        if (n.dst.coef[la] != 1 || n.dst.coef[lb] != 1) {
+          *what = "poly: destination steps";
+          return false;
+        }
+        // Taps: a non-byte source if there is one, else the shorter.
+        bool a_taps = n.trip[la] <= n.trip[lb];
+        if (n.b.elem != kU8) a_taps = false;
+        if (n.a.elem != kU8) a_taps = true;
+        if (a_taps) return RunPoly(n, n.a, la, n.b, lb, isa, what);
+        return RunPoly(n, n.b, lb, n.a, la, isa, what);
+      }
+    }
+  }
+  // CORR: output loops move dst and x, tap loops move w and x.
+  if (d >= 2) {
+    for (int sw = 0; sw < 2; sw++) {
+      const int wbit = sw == 0 ? 2 : 4, xbit = sw == 0 ? 4 : 2;
+      Nest m = n;
+      const Array* w = sw == 0 ? &m.a : &m.b;
+      const Array* x = sw == 0 ? &m.b : &m.a;
+      int outs[kMaxDepth], taps[kMaxDepth], no = 0, nt = 0;
+      bool ok = true;
+      for (int l = 0; l < d; l++) {
+        if (mask[l] == (1 | xbit)) {
+          outs[no++] = l;
+        } else if (mask[l] == (wbit | xbit)) {
+          taps[nt++] = l;
+        } else {
+          ok = false;
+        }
+      }
+      if (!ok || no < 1 || no > 2 || nt < 1 || nt > 2) continue;
+      CorrShape s = {w, x, -1, -1, -1, -1};
+      // ox: dst step 1 and x step 1 (after flipping).
+      for (int i = 0; i < no && s.ox < 0; i++) {
+        const int l = outs[i];
+        if (m.dst.coef[l] == -1 && x->coef[l] == -1) FlipLoop(&m, l);
+        if (m.dst.coef[l] == 1 && x->coef[l] == 1) {
+          s.ox = l;
+          if (no == 2) s.oy = outs[1 - i];
+        }
+      }
+      for (int i = 0; i < nt && s.tx < 0; i++) {
+        const int l = taps[i];
+        if (x->coef[l] == -1) FlipLoop(&m, l);
+        if (x->coef[l] == 1 && (w->coef[l] == 1 || w->coef[l] == -1)) {
+          s.tx = l;
+          if (nt == 2) s.ty = taps[1 - i];
+        }
+      }
+      if (s.ox < 0 || s.tx < 0) continue;
+      if (m.reduce && (s.ty >= 0 || s.tx != d - 1)) {
+        *what = "corr: reduce over more than the inner taps";
+        return false;
+      }
+      return RunCorr(m, s, isa, what);
+    }
+  }
+  *what = "no kernel for this loop shape";
+  return false;
+}
+
+}  // namespace raya_nest
+}  // namespace dart
