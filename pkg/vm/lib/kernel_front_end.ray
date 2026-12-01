@@ -836,8 +836,15 @@ Future runGlobalTransformations(
   // polynomial products) get one call to the runtime's tuned kernel for the
   // CPU, in front of the loops (which still run when it can't). Before TFA,
   // which then sees the call.
+  // Raya (SP-036): byte dot products and polynomial products also get, in
+  // front of that call, vector code the compiler emits in place
+  // (-Draya.nest_codegen=false leaves it out).
   if (args.environmentDefines['raya.nest_kernels'] != 'false') {
-    raya_nest.transformComponent(component, coreTypes);
+    raya_nest.transformComponent(
+      component,
+      coreTypes,
+      codegen: args.environmentDefines['raya.nest_codegen'] != 'false',
+    );
   }
 
   // Perform unreachable code elimination, which should be performed before
