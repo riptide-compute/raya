@@ -26,7 +26,7 @@ at a fixed width, which keeps memory small and lets the hardware work on many
 of them at once (see [SIMD](performance/simd.md) and
 [matrix maths](performance/matrix.md)).
 
-## The 45° test without square roots
+## The 45° test, exact in quadrances and spreads
 
 Two non-zero vectors `u` and `v` are at most 45° apart when the cosine of the
 angle between them is at least cos 45° = 1/√2:
@@ -45,9 +45,11 @@ The exact way removes every irrational number first:
    `(u·v)² / (|u|² |v|²) >= 1/2`.
 3. Multiply out the fractions: `2·(u·v)² >= |u|²·|v|²`.
 
-`u·v`, `|u|²` (which is `u·u`) and `|v|²` are sums of products of the
-coordinates, so with integer coordinates every value in step 3 is an integer.
-No square root, no division, no rounding.
+`u·v`, `|u|²` (which is `u·u`, the quadrance of `u`) and `|v|²` are sums of
+products of the coordinates, so with integer coordinates every value in step 3
+is an integer. Step 2 is the rational-trigonometry statement that the cross
+`(u·v)² / (Q(u) Q(v))` is at least 1/2, that is, the spread is at most 1/2.
+Exact: integers only, no rounding.
 
 Check the sizes before trusting it. With coordinates in [-20, 20], `|u|²` is at
 most 3 · 20² = 1,200, `u·v` is at most 1,200, and `2·(u·v)²` is at most
@@ -236,7 +238,7 @@ below 4.5, median and bootstrap 95% confidence interval:
 
 | variant | median (95% CI) | result |
 |---|---|---|
-| Raya, exact integers (squared lengths, no sqrt) | 36.0 ms (35.9–36.2) | 1,179,183 |
+| Raya, exact integers (quadrances) | 36.0 ms (35.9–36.2) | 1,179,183 |
 | C, sqrt + acos | 59.9 ms (59.6–60.1) | 1,179,023 (misses 160) |
 | C++, std::sqrt + std::acos | 60.4 ms (60.3–60.6) | 1,179,023 (misses 160) |
 | C, same exact integer test | 29.5 ms (29.4–29.7) | 1,179,183 |
@@ -254,7 +256,7 @@ Most geometric predicates on integer coordinates have an exact form. A few
 common ones:
 
 ```raya-fragment
-// Is p closer to a than to b? Compare squared distances; no sqrt.
+// Is p closer to a than to b? Compare quadrances (squared distances), exactly.
 bool closerToA(int px, int py, int ax, int ay, int bx, int by) {
   final da = (px - ax) * (px - ax) + (py - ay) * (py - ay);
   final db = (px - bx) * (px - bx) + (py - by) * (py - by);

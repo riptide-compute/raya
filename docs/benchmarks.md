@@ -81,7 +81,7 @@ All pairs of 4,000 integer 3D vectors in [-20, 20]³ (8.0 million pairs): how ma
 
 | variant | median (95% CI) | result | vs Raya exact | load max |
 |---|---|---|---|---|
-| Raya, exact integers (squared lengths, no sqrt) | 36.0 ms (35.9–36.2) | 1,179,183 (exact) | – | 4.46 |
+| Raya, exact integers (quadrances) | 36.0 ms (35.9–36.2) | 1,179,183 (exact) | – | 4.46 |
 | C, sqrt + acos | 59.9 ms (59.6–60.1) | 1,179,023: **misses 160** pairs at exactly 45° | Raya **1.66×** faster (1.65–1.67) | 4.46 |
 | C++, std::sqrt + std::acos | 60.4 ms (60.3–60.6) | 1,179,023 (misses 160) | Raya **1.68×** faster (1.67–1.69) | 4.46 |
 | C, same exact integer test | 29.5 ms (29.4–29.7) | 1,179,183 | C **1.22×** faster than Raya (loss) | 4.46 |
