@@ -172,6 +172,7 @@ We write everything we can in Raya, and these are real, measured programs:
 | [Allocation-free loops](performance/allocation-free-loops.md) | One loop three ways, measured, and how to keep loops allocation-free |
 | [SIMD on arm64](performance/simd.md) | NEON instructions, `@pragma('raya:simd')` intrinsics, the auto-vectoriser |
 | [Matrix maths](performance/matrix.md) | Matrix multiply on the CPU's matrix unit from Raya code |
+| [Integer loops, faster than C](performance/integer-vectorization.md) | Plain integer loop nests on per-CPU kernels, against gcc and clang on five CPUs |
 | [Parallel compilation](performance/parallel-compilation.md) | Multi-threaded `raya compile exe`, measured, and when to turn it down |
 | [Raya vs C and C++](../benchmarks.md) | Every benchmark, wins and losses, with confidence intervals |
 

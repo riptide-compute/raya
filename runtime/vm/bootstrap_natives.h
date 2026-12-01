@@ -155,7 +155,7 @@ namespace dart {
   V(MicrotaskMirrorQueue_onAsyncCallbackComplete, 2)                           \
   V(TypedDataBase_length, 1)                                                   \
   V(TypedDataBase_setClampedRange, 5)                                          \
-  V(TypedDataBase_fillInt, 4)                                                  \
+  V(TypedDataBase_fillInt, 4) /* Raya (SP-035) */                              \
   V(TypedData_GetFloat32, 2)                                                   \
   V(TypedData_SetFloat32, 3)                                                   \
   V(TypedData_GetFloat64, 2)                                                   \
@@ -273,9 +273,9 @@ namespace dart {
   V(Internal_unsafeCast, 1)                                                    \
   V(Internal_collectAllGarbage, 0)                                             \
   V(Internal_makeListFixedLength, 1)                                           \
-  V(Internal_rayaNestRun, 27)                                                  \
-  V(Internal_rayaNestDot, 8)                                                   \
-  V(Internal_rayaNestCount, 1)                                                 \
+  V(Internal_rayaNestRun, 27) /* Raya (SP-035) */                              \
+  V(Internal_rayaNestDot, 8) /* Raya (SP-035) */                               \
+  V(Internal_rayaNestCount, 1) /* Raya (SP-035) */                             \
   V(Internal_makeFixedListUnmodifiable, 1)                                     \
   V(Internal_extractTypeArguments, 2)                                          \
   V(Internal_prependTypeArguments, 4)                                          \

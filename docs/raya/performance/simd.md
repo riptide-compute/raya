@@ -380,12 +380,23 @@ sum = 251250.5
 Built with `--extra-gen-snapshot-options=--no-raya-simd-vectorize`, the
 executable prints the same `sum = 251250.5`.
 
+### Integer loops
+
+Integer loops are vectorised too, in AOT builds on arm64 and x64: loops over
+`Int8List` … `Uint64List` at `i` or `i + c`, with element-wise arithmetic at
+the narrowest lane width that is proved exact, sums and other reductions, byte
+dot products and multiply-accumulates. Whole loop nests that are matrix
+products, polynomial products, FIR filters or 2-D convolutions go further: the
+compiler hands each one to a kernel tuned for the CPU it runs on, and they run
+faster than the same loops in C. → [Integer loops, faster than C](integer-vectorization.md)
+
 ## Flags
 
 | flag | default | effect |
 |---|---|---|
 | `--raya-simd` | on | intrinsics and shuffle fusion on arm64; `--no-raya-simd` runs every method body instead |
 | `--raya-simd-vectorize` | on | the AOT loop vectoriser |
+| `--raya-simd-int-vectorize` | on | the AOT integer loop vectoriser (arm64 and x64) |
 | `--raya-simd-dotprod` | on | SDOT/UDOT for `i32x4.sdot` / `udot` |
 | `--raya-simd-i8mm` | off | SMMLA/UMMLA/USMMLA for `i32x4.smmla` / `ummla` / `usmmla` (M2/A15 and later) |
 | `--trace-raya-simd` | off | print every replacement, every skipped call, and every loop the vectoriser considers |
