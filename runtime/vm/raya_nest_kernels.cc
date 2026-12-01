@@ -1408,9 +1408,15 @@ const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly, int64_t outputs) {
                                    128, 128, kPackI16, false};
   static const CorrKernel kBusd = {CorrX64Busd<2>, "x64-vnni-poly-vpdpbusd",
                                    128, 128, kPackU8, true};
+  // Short rows: smaller blocks waste fewer lanes on taps that meet padding.
+  static const CorrKernel kWssd1 = {CorrX64Wssd<1>, "x64-vnni-corr-vpdpwssd",
+                                    32, 32, kPackI16, false};
+  static const CorrKernel kBusd1 = {CorrX64Busd<1>, "x64-vnni-poly-vpdpbusd",
+                                    64, 64, kPackU8, true};
   if (isa >= kIsaX64Vnni) {
-    if (poly && welem == kU8) return &kBusd;
-    return &kWssd;
+    const bool small = outputs < 512 && !g_widest;
+    if (poly && welem == kU8) return small ? &kBusd1 : &kBusd;
+    return small ? &kWssd1 : &kWssd;
   }
 #endif
 #if defined(RAYA_NEST_ARM64)
@@ -1425,8 +1431,13 @@ const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly, int64_t outputs) {
                                        64, 64, kPackSplit, false};
   if (isa == kIsaArmSve && (outputs >= 2048 || g_widest)) return welem == kU8 ? &kSveU8 : &kSveSplit;
 #endif
-  if (welem == kU8 && isa >= kIsaArmDot && isa < kIsaX64Vnni) return &kU8Dot;
-  if (welem != kU8 && isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return &kSplit;
+  static const CorrKernel kU8Dot1 = {CorrNeonU8<1>, "arm64-udot-corr", 16, 16,
+                                     kPackU8, false};
+  static const CorrKernel kSplit1 = {CorrNeonSplit<1>, "arm64-udot-usdot-corr",
+                                     16, 16, kPackSplit, false};
+  const bool small = outputs < 512 && !g_widest;
+  if (welem == kU8 && isa >= kIsaArmDot && isa < kIsaX64Vnni) return small ? &kU8Dot1 : &kU8Dot;
+  if (welem != kU8 && isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return small ? &kSplit1 : &kSplit;
 #endif
   (void)isa;
   (void)welem;
@@ -1677,12 +1688,33 @@ bool RunPoly(const Nest& n, const Array& tap, int lp, const Array& dat, int lq,
     return false;
   }
   const uint8_t fill = k->x_shifted ? 0x80 : 0;
-  memset(xp, fill, xplen);
-  const uint8_t* ds = static_cast<const uint8_t*>(dat.data);
-  for (int64_t q = 0; q < Q; q++) {
-    xp[P - 1 + q] = ds[dat.base + dat.coef[lq] * q] ^ fill;
+  memset(xp, fill, P - 1);
+  memset(xp + P - 1 + Q, fill, xplen - (P - 1 + Q));
+  const uint8_t* ds = static_cast<const uint8_t*>(dat.data) + dat.base;
+  const int64_t dq = dat.coef[lq];
+  uint8_t* xq = xp + P - 1;
+  if (dq == 1 && fill == 0) {
+    memcpy(xq, ds, Q);
+  } else if (dq == 1) {
+    for (int64_t q = 0; q < Q; q++) xq[q] = ds[q] ^ 0x80;
+  } else {
+    for (int64_t q = 0; q < Q; q++) xq[q] = ds[dq * q] ^ fill;
   }
   wprefix[0] = 0;
+  const int64_t tc = tap.coef[lp];
+  if (tap.elem == kU8 && k->pack == kPackU8 && (tc == 1 || tc == -1)) {
+    // Byte taps, reversed: w[u] = taps(P - 1 - u).
+    const uint8_t* ts = static_cast<const uint8_t*>(tap.data) + tap.base;
+    uint8_t* w8 = static_cast<uint8_t*>(wp);
+    if (tc == -1) {
+      memcpy(w8, ts - (P - 1), P);
+    } else {
+      for (int64_t u = 0; u < P; u++) w8[u] = ts[P - 1 - u];
+    }
+    if (k->x_shifted) {
+      for (int64_t u = 0; u < txp; u++) wprefix[u + 1] = wprefix[u] + w8[u];
+    }
+  } else {
   for (int64_t u = 0; u < txp; u++) {
     int32_t v = 0;
     if (u < P) {
@@ -1702,6 +1734,7 @@ bool RunPoly(const Nest& n, const Array& tap, int lp, const Array& dat, int lq,
         break;
     }
     wprefix[u + 1] = wprefix[u] + v;
+  }
   }
   const uint8_t* xrow = xp;
   CorrArgs g;

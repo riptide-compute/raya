@@ -15,9 +15,10 @@ same integer results.
 
 ## Why not write the loops yourself
 
-Plain triple loops are the slowest way to multiply matrices in any language,
-and Raya does not auto-vectorise them (its vectoriser handles element-wise
-loops only; see [SIMD](simd.md)). The benchmark notes for Raya versus C
+Plain triple loops are the slowest way to multiply matrices in any language.
+Raya's AOT compiler hands plain byte-matrix triple loops to a kernel tuned for
+the CPU ([Integer loops, faster than C](integer-vectorization.md)), but not
+float32, float64 or int16 ones (see [SIMD](simd.md)). The benchmark notes for Raya versus C
 (Apple M5 Pro, 18 cores, 48 GB, macOS 27.2.1; every program built with
 `raya compile exe`; C with Apple clang 21.0.0 `-O3 -mcpu=native`; 15
 interleaved runs, median, 1-minute load below 4.5) measured, for 1024³:

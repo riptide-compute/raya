@@ -55,7 +55,7 @@ Source files are `.ray`. The core libraries are `raya:` (`raya:core`, `raya:type
 ## Documentation
 
 **[docs/raya](docs/raya/README.md)**: getting started, the language (value classes, data
-classes, shared data), performance (SIMD, the matrix unit, allocation-free loops), exact maths, the `raya`
+classes, shared data), performance (SIMD, the matrix unit, [integer loops faster than C](docs/raya/performance/integer-vectorization.md), allocation-free loops), exact maths, the `raya`
 tool, packages, experiments and an FAQ. Every runnable sample in the docs is run by
 `tool/raya_docs_check.sh`, so the docs can't drift from the language.
 
@@ -153,6 +153,10 @@ a guarding test isn't accepted, and `main` only moves when every test passes.
 - **Native SIMD on arm64**: `Float32x4`, `Int32x4` and `Float64x2` operations become single NEON
   instructions, with int8 dot products, multiply-accumulate, byte table lookups and a float32 loop vectoriser.
 - **The CPU's matrix unit**: float32, exact int8 → int32 and int16 → int64 matrix multiply in the runtime.
+- **Plain integer loops faster than C**: integer loops are vectorised on arm64 and x64, and loop nests that
+  are dot products, polynomial or matrix products, FIR filters or 2-D convolutions go to a kernel tuned for
+  the CPU, beating gcc and clang `-O3 -march=native` on Graviton3/4, Sapphire Rapids, Ice Lake and Zen 4
+  ([Integer loops, faster than C](docs/raya/performance/integer-vectorization.md)).
 - **LLVM for numeric code**: `raya compile exe` can compile numeric loops with LLVM (`@pragma('raya:native')`).
 - **Code push for iOS**: patch a released app's functions with verified bytecode, no new App Store build.
 - **Shared data between isolates** (`raya:concurrent`) on stable builds.
