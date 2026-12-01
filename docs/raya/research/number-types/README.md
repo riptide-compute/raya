@@ -1,12 +1,14 @@
-# Number types from Wildberger's foundations, in Raya
+# Exact number types built from msets, in Raya
 
 Also on the web: [riptidecompute.com/raya/number-types](https://riptidecompute.com/raya/number-types).
 
 *Research note, 30 November 2026. Samario Torres, Riptide. A prototype, not a shipped Raya library.*
 
-N J Wildberger builds arithmetic from the ground up in his *Math Foundations* lectures: a natural number is an mset (an unordered list with repetition) of marks or of empty boxes, a polynomial is an mset of naturals, a matrix is an mset of pixels. This note asks a machine question about that theory: **what happens if Raya allocates bytes for msets and his other types directly, and builds exact arithmetic on them?**
+These types follow N J Wildberger's construction of arithmetic from msets in his *Math Foundations* series ([Insights into Mathematics](https://www.youtube.com/@njwildberger)); the lectures used are listed under Sources.
 
-**Short answer.** It works, and it pays off where an mset's counts are small numbers that fit in a byte, so the CPU's SIMD units can work on many of them at once.
+An mset is an unordered list with repetition. Store an mset as its counts and three familiar objects become arrays of small integers: a polynomial is an mset of naturals, a matrix is an mset of pixels, a natural number is an mset of one mark. This note builds those types in Raya, with exact arithmetic on the counts, and measures what they buy.
+
+**Short answer.** It pays off where the counts are small numbers that fit in a byte, so the CPU's SIMD units can work on many of them at once.
 
 - **Polynumbers (msets of naturals).** Exact polynomial products on Graviton3 run faster than C's scalar loop and than GMP for degrees from about 256 to 1,024, and about 5,000 times faster than a one-object-per-element version.
 - **Maxels and bipolynumbers.** 760 to 2,300 times faster than the object versions, all exact.
@@ -14,34 +16,166 @@ N J Wildberger builds arithmetic from the ground up in his *Math Foundations* le
 
 111 property tests pass on Arm and x86. Every timed result was first checked against a second implementation.
 
-## The types, from his lectures
+## What you can do with these types
 
-We pulled 44 of his lectures with their transcripts and catalogued every definition, rule and law with a timestamp. His definitions changed over three eras: strings of ones and pairs (2009 to 2012), msets of marks with vexels and maxels (2015 to 2017), and nested empty boxes (2022 to 2023). Each citation below links to the moment in the video; MF227 is *Math Foundations 227*.
+- **Multiply polynomials exactly, as counts, at SIMD speed** (`PolyMset`): degree 1,024 in 87 µs on Graviton3, against 97 µs for GMP and 252 µs for C.
+- **Build matrices that compose exactly** (`DenseMaxel`): 0/1 maxels of 512 × 512 multiply in 10.3 ms, with counts that widen instead of overflowing.
+- **Convolve 2-D arrays exactly** (`BipolyMset`): 32 × 32 in 0.47 ms.
+- **Do algebra in many variables** (`Multinumber`): products of 2,048 × 2,048 terms in 0.61 s.
+- **Count divisors and invert the divisibility order** with the caret and the Möbius maxel.
+- **Keep small rationals in two registers** (`Rat64`): a + b in 100 ns, 8 times faster than a BigInt rational.
 
-**Table 1.** Wildberger's number types, with the lecture and moment each definition comes from.
+Every operation is exact or raises `ExactOverflow`; nothing wraps. Counts widen from `int` (64-bit) to `BigInt` automatically, the way `int` and `BigInt` relate.
 
-| Type | His definition | Operations he defines | Laws he states |
-|---|---|---|---|
-| Mset | an unordered list with repetition, [a a b] = [a b a] ([MF152 01:16](https://youtu.be/oW_285UcITw?t=76)) | sum = "dump both boxes into a third box" ([MF154 06:15](https://youtu.be/alMiaIbxNV4?t=375)); union = max, intersection = min of multiplicities ([09:14](https://youtu.be/alMiaIbxNV4?t=554), [09:30](https://youtu.be/alMiaIbxNV4?t=570)) | +, union, intersection commutative and associative; + distributes over union and intersection; absorption; cancellation ([MF156 17:37](https://youtu.be/L_EwOl9YPD0?t=1057)) |
-| Natural number | 2009: a string of ones ([MF1 05:03](https://youtu.be/91c5Ti6Ddio?t=303)); 2016: an mset of marks ([MF187 01:18](https://youtu.be/vZ5ItJkfLy4?t=78)); 2022: an mset of zeros, 0 = [ ] ([MF227 07:07](https://youtu.be/4xoF2SRp194?t=427)) | sum = pool; product = for every pair, unit × unit = unit ([MF187 18:09](https://youtu.be/vZ5ItJkfLy4?t=1089)) | commutative, associative, distributive |
-| Integer | 2009: a pair "m less n" ([MF12 02:24](https://youtu.be/YDBLXCFrihc?t=144)); 2016: marks and anti-marks that cancel ([MF205 11:22](https://youtu.be/mDTsu_PNyIE?t=682)); 2022 to 2023: anti-zero and red anti-boxes ([MF231](https://youtu.be/KQ1o_NYhQNA), [MF238](https://youtu.be/QsoIqf_wo3g)) | anti × anti = mark "is a definition that we make" ([MF206 09:08](https://youtu.be/SZmlo49D1NY?t=548)) | with anti-zero, distributivity **fails** at level zero: (0+0)×0ᵃ = 0ᵃ but 0×0ᵃ + 0×0ᵃ = 0 ([MF232 02:40](https://youtu.be/5Rr-ZT6A7cw?t=160)); it holds for black boxes ([MF238 27:04](https://youtu.be/QsoIqf_wo3g?t=1624)) |
-| Rational | a pair a/b of integers, b ≠ 0, with a/b = c/d when ad = bc ([MF13 01:29](https://youtu.be/MDMG9Ljb8l0?t=89), [02:07](https://youtu.be/MDMG9Ljb8l0?t=127)) | (ad + bc)/bd and ac/bd ([04:41](https://youtu.be/MDMG9Ljb8l0?t=281)) | field laws ([06:05](https://youtu.be/MDMG9Ljb8l0?t=365)) |
-| Polynumber | 2010: a vertical list of numbers ([MF57 06:07](https://youtu.be/-Ad6pYjCAmg?t=367)); 2022: "an mset of natural numbers", the list is its multiplicity list ([MF227 10:13](https://youtu.be/4xoF2SRp194?t=613), [35:46](https://youtu.be/4xoF2SRp194?t=2146)) | product [a + b : a ∈ A, b ∈ B], e.g. [2 3] × [1 1 0] = [3 3 2 4 4 3] ([MF227 26:44](https://youtu.be/4xoF2SRp194?t=1604)) | + and × commutative, associative, distributive ([MF227 31:01](https://youtu.be/4xoF2SRp194?t=1861)) |
-| Caret | A ^ B = [a × b : a ∈ A, b ∈ B]: "to define multiplication, we added them. To define exponentiation, we're going to multiply them" ([MF229 21:23](https://youtu.be/TqKacqHS-fA?t=1283)); named caret in [MF230 27:44](https://youtu.be/62mY0kRQgsg?t=1664) | | commutative, associative; (A+B)^C = A^C + B^C; 1 ^ A counts A, "exponentiating with one is just basically counting"; α₀ = [1] is the identity ([MF229 30:19](https://youtu.be/TqKacqHS-fA?t=1819)) |
-| Multinumber | "an mset of polynumbers" ([MF227 11:58](https://youtu.be/4xoF2SRp194?t=718)); variables αₙ = [[n]], "just ordinary algebra, but with lots of different variables" ([MF228 29:37](https://youtu.be/CScJqApRPZg?t=1777)) | the same +, × and ^ | (1 + α₀ + α₁) ^ (1 + α₀²) = 4 + α₀² + α₁² ([MF230 22:22](https://youtu.be/62mY0kRQgsg?t=1342)) |
-| Vexel | an mset of singletons [n] ([MF171 09:32](https://youtu.be/BzMT1m8b-QM?t=572)); [n]·[m] = [n + m], so vexels multiply like polynumbers ([MF190 12:39](https://youtu.be/OFzl37nX58A?t=759)) | base-2 vexels add the exchange rule "[n] together with [n] equals [n+1]" ([MF191 13:21](https://youtu.be/gl-9c-Fy6Ao?t=801)) | equality = reachable by exchanges |
-| Maxel | an mset of pixels [m, n] ([MF166 00:38](https://youtu.be/rL2GKPmTO5Y?t=38)); [k, l]·[m, n] = [k, n] if l = m, else "nothing" ([18:03](https://youtu.be/rL2GKPmTO5Y?t=1083)); any two maxels multiply ([31:41](https://youtu.be/rL2GKPmTO5Y?t=1901)) | | associative ([23:54](https://youtu.be/rL2GKPmTO5Y?t=1434)); (ab)ᵀ = bᵀaᵀ ([20:02](https://youtu.be/rL2GKPmTO5Y?t=1202)); partial identities e_J ([MF169 24:46](https://youtu.be/F3jknkKAIv4?t=1486)) |
-| Bipolynumber | a finite 2-D array of numbers ([MF65 32:08](https://youtu.be/_9FvrO1JTTI?t=1928)) | c(i, j) = Σ a(k, l)·b(m, n) over k + m = i, l + n = j ([37:20](https://youtu.be/_9FvrO1JTTI?t=2240)) | |
+## Msets: sum, union and intersection
 
-Not found in his lectures (up to MF238): a box-arithmetic version of the rationals, and "hypernatural" numbers. The 2009 star-k operations ([MF17](https://youtu.be/wPEYoW0Mj1U)) are hyperoperations, not types.
+**What it does.** `CountMset` stores an mset over an alphabet as one count per letter. Pooling two msets is one pass of additions: over an alphabet of 65,536 letters it takes 116 µs, against 205 µs for Raya's scalar loop and 3.1 ms for a `Map<int, int>`.
+
+**Example.** With A = [a a b] and B = [a c]:
+
+- A + B = [a a a b c] (pool both),
+- A ∪ B = [a a b c] (the larger count of each letter),
+- A ∩ B = [a] (the smaller count).
+
+**The mathematics.** An mset over a set $X$ is a function $m : X \to \mathbb{N}$ that is zero outside a finite set; $m(x)$ is the multiplicity of $x$, and order does not matter, so [a a b] = [a b a]. The three operations act on multiplicities:
+
+$$(A + B)(x) = A(x) + B(x), \quad (A \cup B)(x) = \max(A(x), B(x)), \quad (A \cap B)(x) = \min(A(x), B(x)).$$
+
+All three are commutative and associative. Sum distributes over union and over intersection, $A + (B \cup C) = (A + B) \cup (A + C)$ and $A + (B \cap C) = (A + B) \cap (A + C)$; union and intersection absorb each other, $A \cup (A \cap B) = A$; and sum cancels, $A + C = B + C \Rightarrow A = B$.
+
+**Measured.** The win above is against Raya's own loop and maps. C's auto-vectorised int32 add is 4 to 11 times faster than our count layout, and at alphabet 16 our vector path is slower than a plain loop.
+
+## Natural numbers and integers as msets
+
+**What it shows.** A natural number is the simplest mset, and writing it out is the clearest way to see why `int` exists.
+
+**The mathematics.** The natural $n$ is the mset of $n$ copies of one mark (or, in the box form, $n$ empty boxes, with $0 = [\,]$). Sum pools the two msets; product takes every pair, one element from each, with mark × mark = mark, so $|A \times B| = |A| \cdot |B|$. Both are commutative and associative, and product distributes over sum.
+
+Integers add anti-elements: an anti-mark cancels a mark, and anti × anti = mark is a definition chosen so the laws survive. Stored as a signed count per element, every law above still holds. In a variant with an anti-zero, distributivity fails at level zero, $(0 + 0) \times 0^a = 0^a$ but $0 \times 0^a + 0 \times 0^a = 0$; that variant is kept only in the one-object-per-element reference.
+
+**Example.** 3 + 2 = [| | |] + [| |] = [| | | | |] = 5, and 3 × 2 has 3 · 2 = 6 pairs.
+
+**Measured.** The tally costs $n$ bytes, and a $b$-bit number needs $2^b$ bytes: 10⁷ + 10⁷ takes 6.1 ms against about 1 ns for `int`. Compressed to its count, the mset is `int` (and `BigInt` beyond 64 bits).
+
+![The natural 6 as a tally, as a count and as a base-2 vexel](images/layout-tally.png)
+
+*Figure 1. The natural 6 as a tally (6 bytes), as one count (an `int`), and as a base-2 vexel (binary 110).*
+
+## Polynumbers: multiply polynomials exactly as counts
+
+**What it does.** `PolyMset` holds a polynomial with natural coefficients as its list of counts and multiplies it exactly. With counts 0 … 255 at degree 256 the product takes 12.3 µs on Graviton3, against 16.0 µs for C's int64 loop, 18.9 µs for GMP and 63.8 ms for the object version (5,200×). Counts widen to int64 and then to `BigInt` when they grow.
+
+**Example.** [2 3] × [1 1 0] = [3 3 2 4 4 3]. Read as polynomials, [2 3] = $\alpha^2 + \alpha^3$ and [1 1 0] = $1 + 2\alpha$, and the product [2 3 3 3 4 4] is $\alpha^2 + 3\alpha^3 + 2\alpha^4$. Likewise [0 0 1 1 1 2 3 3 3 3] = $2 + 3\alpha + \alpha^2 + 4\alpha^3$.
+
+**The mathematics.** A polynumber is an mset of naturals. Its multiplicity list $(a_0, a_1, a_2, \ldots)$, with $a_k$ the number of copies of $k$, is a coefficient list, and the polynumber is $\sum_k a_k \alpha^k$. Sum pools the msets, so coefficients add. Product adds every pair:
+
+$$A \times B = [\,a + b : a \in A,\ b \in B\,], \qquad c_k = \sum_{i + j = k} a_i\, b_j,$$
+
+which is exactly polynomial multiplication. Sum and product are commutative and associative, and product distributes over sum.
+
+**Measured.** At degree 1,024: ours 87 µs, GMP 97 µs, C 252 µs. Below degree about 128 C's scalar loop is faster (degree 64: C 1.1 µs, ours 2.9 µs). Past degree about 2,000 GMP's subquadratic multiplication wins (degree 4,096: GMP 0.54 ms, ours 0.96 ms), and with 40-bit counts we are 15 to 30 times behind GMP because Raya's `BigInt` is the bottleneck.
+
+![PolyMset: a polynumber as counts](images/layout-polymset.png)
+
+*Figure 2. `PolyMset`: a polynumber as its multiplicity list, int64 counts or a packed byte layout for small counts.*
+
+## The caret: exponentiation of msets
+
+**What it does.** The caret multiplies elements where the product adds them. On polynumbers of degree 256 it takes 0.66 ms, against 5.6 ms with Raya's `BigInt`.
+
+**Example.** [1 2 … n] ^ [1 2 … n] contains every product $i \cdot j$, so the multiplicity of each $k \le n$ is the number of divisors of $k$. The caret product of the polynumbers [1, p, p², …] over the primes $p \le n$, cut at $n$, is [1, 2, …, n]: that is unique factorisation (Euler's product).
+
+**The mathematics.**
+
+$$A \mathbin{\hat{}} B = [\,a \times b : a \in A,\ b \in B\,].$$
+
+The caret is commutative and associative and distributes over sum, $(A + B) \mathbin{\hat{}} C = A \mathbin{\hat{}} C + B \mathbin{\hat{}} C$. The polynumber [1] is its identity, and $1 \mathbin{\hat{}} A$ (with $1 = [0]$) counts $A$: it is $|A|$ copies of 0, the natural $|A|$.
+
+![PackedPoly: a small polynumber in one 64-bit word](images/layout-packedpoly.png)
+
+*Figure 3. `PackedPoly`: a small polynumber in one 64-bit word, the monomial of a multinumber.*
+
+## Multinumbers: polynomials in many variables
+
+**What it does.** `Multinumber` multiplies polynomials in many variables with integer coefficients: 15 terms in 20.6 µs against 253 µs for the object version (12×), the caret in 6.0 µs against 54 µs (9×), and 2,048 × 2,048 terms (4.2 M term pairs, 676 k result terms) in 0.61 s, where the object version is not feasible.
+
+**The mathematics.** A multinumber is an mset of polynumbers. The variables are $\alpha_n = [[n]]$, the mset holding the single polynumber [n], and sum, product and caret are defined exactly as before, one level up. The result is ordinary algebra in the variables $\alpha_0, \alpha_1, \ldots$.
+
+**Example.** $(1 + \alpha_0 + \alpha_1) \mathbin{\hat{}} (1 + \alpha_0^2) = 4 + \alpha_0^2 + \alpha_1^2$. The tests also check the nested caret [[1 2] 4] ^ [0 [0 3]].
+
+## Maxels: matrices that compose exactly
+
+**What it does.** `DenseMaxel` stores a matrix as counts and multiplies it exactly. With 0/1 counts at 512 × 512 the product takes 10.3 ms, against 22 ms for C's int64 loop (C's byte loop, 4.6 ms, is faster); at 64 × 64 the object version takes 32.7 ms against our 43 µs (760×).
+
+**Example.** [1, 2] · [2, 3] = [1, 3], and [1, 2] · [3, 1] = 0, because the inner indices 2 and 3 differ.
+
+**The mathematics.** A pixel is a pair $[k, l]$ and a maxel is an mset of pixels. Pixels multiply by
+
+$$[k, l] \cdot [m, n] = \begin{cases} [k, n] & l = m \\ 0 & l \ne m \end{cases}$$
+
+and the product extends to any two maxels by taking every pair, so the count at $[i, j]$ is $\sum_m a(i, m)\, b(m, j)$: an integer matrix product over the shared middle index. The product is associative and reverses under transpose, $(ab)^T = b^T a^T$ with $[k, l]^T = [l, k]$. For a set $J$, the partial identity $e_J = \sum_{j \in J} [j, j]$ keeps the rows (on the left) or columns (on the right) in $J$.
+
+**The Möbius maxel.** The divisibility maxel $D = \sum_{i \mid j} [i, j]$ on 1 … n has the inverse $\sum_{i \mid j} \mu(j/i)\,[i, j]$, so inverting $D$ gives the Möbius function. For $n = 64$ that takes 82 µs, against 748 µs for the object version.
+
+![Maxels and bipolynumbers share one count array](images/layout-maxel.png)
+
+*Figure 4. Maxels and bipolynumbers share the array and differ only in the product.*
+
+## Bipolynumbers: exact 2-D convolution
+
+**What it does.** `BipolyMset` multiplies polynomials in two variables, which is a 2-D convolution: 32 × 32 in 0.47 ms, against 1.10 s for the object version (2,300×).
+
+**The mathematics.** A bipolynumber is a finite 2-D array of numbers $a(k, l)$, the polynomial $\sum a(k, l)\, \alpha^k \beta^l$. The product is
+
+$$c(i, j) = \sum_{k + m = i,\ l + n = j} a(k, l)\, b(m, n).$$
+
+**Example.** $(1 + \alpha)(1 + \beta) = 1 + \alpha + \beta + \alpha\beta$: a 2 × 1 array of ones times a 1 × 2 array of ones is the 2 × 2 array of ones.
+
+## Vexels: where `BigInt` is already the answer
+
+**What it shows.** A vexel is the mset picture of positional notation. The measurement says the existing `BigInt` is that picture, already normalised.
+
+**The mathematics.** A vexel is an mset of singletons $[n]$, with $[n] \cdot [m] = [n + m]$, so vexels multiply like polynumbers. A base-2 vexel adds the exchange rule $[n] + [n] = [n + 1]$, and two vexels are equal when one can be reached from the other by exchanges. The normalised base-2 vexel, with every count 0 or 1, is the binary expansion.
+
+**Example.** 6 = [1] + [2] = binary 110, and [1] + [1] + [2] = [2] + [2] = [3] = 8.
+
+**Measured.** Deferring carries (base $2^k$, $k$ = 8 or 16) does not pay: the product is 8 to 48 times slower than Raya's `BigInt` (4,096 bits: 43 µs against 5.4 µs; GMP 2.1 µs), and summing many 1,024-bit numbers costs 65 ns per term against 37 ns.
+
+## Boxes: nested boxes at real sizes
+
+**What it does.** `BoxPool` makes nested-box arithmetic usable at real sizes by storing every distinct box once. The natural 10⁹ is one (child, multiplicity) pair, and the product of boxes of naturals up to $n = 1{,}000$ takes 42 µs, flat in $n$, against 4.2 ms and growing for the object version (100×).
+
+**The mathematics.** In box arithmetic every number is a box, an mset of boxes: $0 = [\,]$, the natural $n$ is a box of $n$ zeros, and a polynumber is a box of naturals, so the same sum, product and caret apply at every level of nesting.
+
+**Measured.** On small random boxes (depth 3, tiny naturals) the pool is 2 to 8 times slower than the object version; it wins only when elements repeat or naturals are large.
+
+![BoxPool: every distinct box stored once](images/layout-boxpool.png)
+
+*Figure 5. `BoxPool`: every distinct box is stored once; the natural 10⁹ is one pair.*
+
+## Rationals: Rat64
+
+**What it does.** `Rat64` keeps a rational as two int64 in lowest terms and adds two rationals with 8-bit parts in 100 ns, against 835 ns for Raya's BigInt rational (8×). It falls back to the BigInt rational when a result does not fit.
+
+**The mathematics.** A rational is a pair $a/b$ of integers with $b \ne 0$, and $a/b = c/d$ when $ad = bc$. Then
+
+$$\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}, \qquad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd},$$
+
+and the field laws hold. In lowest terms with $b > 0$ each rational has one representation, so Raya's generated value-class equality is rational equality.
+
+**Example.** $\tfrac{1}{6} + \tfrac{1}{10} = \tfrac{16}{60} = \tfrac{4}{15}$.
+
+**Measured.** `Rat64` is 1.3 to 3.5 times behind GMP's mpq (8-bit parts: 100 ns against 78 ns; 30-bit parts: 365 ns against 103 ns).
+
+![Rat64: an exact rational in two registers](images/layout-rat64.png)
+
+*Figure 6. `Rat64`: an exact rational in two registers.*
 
 ## The Raya types and how each one sits in memory
 
-Every operation is exact or raises `ExactOverflow`; nothing wraps. Counts widen from `int` (64-bit) to `BigInt` automatically, the way `int` and `BigInt` relate. Anti-elements are negative counts (Wildberger's 2016 anti-mark model, which keeps every law); his 2023 coloured anti-box model, where distributivity fails, is left to the one-object-per-element reference.
+**Table 1.** The prototype's types: each one is a layout of counts, measured against a one-object-per-element version of the same type.
 
-**Table 2.** The prototype's types: each one is a layout of counts, measured against a one-object-per-element version of the same type.
-
-| Raya type | What it stores | Wildberger's type | Relation to int and BigInt |
+| Raya type | What it stores | Mathematical type | Relation to int and BigInt |
 |---|---|---|---|
 | `ByteMset` | one byte per element: the natural n is n zero bytes (a tally) | natural number as an mset of zeros | the uncompressed box; a b-bit number needs 2ᵇ bytes |
 | `CountMset` | one int32 count per letter, in a packed layout for the CPU's SIMD units | mset over an alphabet | union and intersection are max and min of counts |
@@ -51,44 +185,20 @@ Every operation is exact or raises `ExactOverflow`; nothing wraps. Counts widen 
 | `DenseMaxel` | rows × columns of counts | maxel | the product is an integer matrix product over the shared middle index |
 | `BipolyMset` | the same array as a maxel | bipolynumber | the product is a 2-D convolution |
 | `VexelNat` | one count per position, base 2ᵏ (k = 8 or 16), carries deferred | vexel | the normalised vexel is BigInt's binary digits |
-| `BoxPool` | hash-consed boxes: every distinct box stored once, as (child id, multiplicity) pairs | nested boxes (2022 box arithmetic) | the natural 10⁹ is one pair; equality is id equality |
+| `BoxPool` | hash-consed boxes: every distinct box stored once, as (child id, multiplicity) pairs | nested boxes | the natural 10⁹ is one pair; equality is id equality |
 | `Rat64` | two int64 in lowest terms, denominator > 0 (a value class, kept in registers) | rational number | falls back to a BigInt rational |
-
-![The natural 6 as a tally, as a count and as a base-2 vexel](images/layout-tally.png)
-
-*Figure 1. The natural 6 as a tally (6 bytes), as one count (an `int`), and as a base-2 vexel (binary 110).*
 
 ![CountMset: one int32 count per letter](images/layout-countmset.png)
 
-*Figure 2. `CountMset`: one int32 count per letter, packed for the CPU's SIMD units.*
-
-![PolyMset: a polynumber as counts](images/layout-polymset.png)
-
-*Figure 3. `PolyMset`: a polynumber as its multiplicity list, int64 counts or a packed byte layout for small counts.*
-
-![PackedPoly: a small polynumber in one 64-bit word](images/layout-packedpoly.png)
-
-*Figure 4. `PackedPoly`: a small polynumber in one 64-bit word, the monomial of a multinumber.*
-
-![Maxels and bipolynumbers share one count array](images/layout-maxel.png)
-
-*Figure 5. Maxels and bipolynumbers share the array and differ only in the product.*
-
-![BoxPool: every distinct box stored once](images/layout-boxpool.png)
-
-*Figure 6. `BoxPool`: every distinct box is stored once; the natural 10⁹ is one pair.*
-
-![Rat64: an exact rational in two registers](images/layout-rat64.png)
-
-*Figure 7. `Rat64`: an exact rational in two registers.*
+*Figure 7. `CountMset`: one int32 count per letter, packed for the CPU's SIMD units.*
 
 ## Laws and how they are tested
 
-`raya test` runs 111 tests, and all pass on linux-arm64 (Graviton3) and linux-x64 (Xeon Platinum 8175M) with Raya 0.4.0.
+`raya test` runs 111 tests, and all pass on Arm (Graviton3) and x86 (Xeon) with Raya 0.4.0.
 
-- **Every law in the first table is a seeded property test**: 40 to 300 random cases each, for sum, union, intersection, product and caret on every type (commutativity, associativity, distributivity, identities, absorption, cancellation, (A+B)^C = A^C + B^C, 1 ^ A = the count of A, transpose of a product).
+- **Every law above is a seeded property test**: 40 to 300 random cases each, for sum, union, intersection, product and caret on every type (commutativity, associativity, distributivity, identities, absorption, cancellation, (A+B)^C = A^C + B^C, 1 ^ A = the count of A, transpose of a product).
 - **Every type is cross-checked** against a straightforward one-object-per-element implementation (boxes, msets as sorted lists, polynumbers and bipolynumbers over the rationals, maxels as maps of pixels) or against `BigInt` and the BigInt rational.
-- **His worked examples are tests**: [2 3] × [1 1 0] = [3 3 2 4 4 3]; [0 3] × [1 4] × [2 7]; (4, 1)·(3, 7); [0 0 1 1 1 2 3 3 3 3] = 2 + 3α + α² + 4α³; the maxel product of MF166; the caret [[1 2] 4] ^ [0 [0 3]] of MF229; the multinumber caret of MF230; Euler's product ∏^[1, p, p², …] = [1, 2, …, n]; [1 … n] ^ [1 … n] = the divisor counts; and the Möbius function from the divisibility maxel.
+- **The worked examples are tests**: [2 3] × [1 1 0] = [3 3 2 4 4 3]; [0 3] × [1 4] × [2 7]; (4, 1)·(3, 7); [0 0 1 1 1 2 3 3 3 3] = 2 + 3α + α² + 4α³; a maxel product of pixels; the caret [[1 2] 4] ^ [0 [0 3]]; the multinumber caret (1 + α₀ + α₁) ^ (1 + α₀²); Euler's product ∏^[1, p, p², …] = [1, 2, …, n]; [1 … n] ^ [1 … n] = the divisor counts; and the Möbius function from the divisibility maxel.
 - **Every product implementation of a type is tested equal** to the others on random inputs.
 - **Every benchmark row is checked against a second implementation before it is timed.**
 
@@ -96,11 +206,11 @@ Testing found three bugs in the prototype's own tests, all fixed before the meas
 
 ## Results
 
-Setup: AWS Fargate, us-west-2, one 2-vCPU task per type and size (53 per architecture, plus reruns; 134 tasks, 3.4 task-hours in all). arm64 is Graviton3 (Neoverse-V1); one point (boxes of naturals, n = 1,000) landed on Graviton2. x64 is Xeon Platinum 8259CL and 8175M. Raya 0.4.0 AOT (`raya compile exe`), single thread, best of 5 blocks of at least 60 ms. Baselines: C with gcc -O3 -march=native, and GMP 6.3 (Ubuntu 24.04). Times are per operation on arm64 unless stated.
+Measured on AWS Graviton3 (Arm) and Intel Xeon (x86), one thread, against C (gcc -O3) and GMP; times are per operation on Arm unless stated. Full setup under Method details at the end.
 
 ### Where the mset layouts win
 
-**Table 3.** Wins, arm64 single thread. "Object version" is the one-object-per-element implementation of the same type.
+**Table 2.** Wins, arm64 single thread. "Object version" is the one-object-per-element implementation of the same type.
 
 | What | Ours | Others |
 |---|---|---|
@@ -197,7 +307,7 @@ Each chart shows arm64 on the left and x64 on the right, log scales, nanoseconds
 
 ### Memory
 
-**Table 4.** Payload bytes per value. For the object versions, measured RSS growth per value.
+**Table 3.** Payload bytes per value. For the object versions, measured RSS growth per value.
 
 | Value | Ours | Object version |
 |---|---|---|
@@ -508,59 +618,69 @@ Each chart shows arm64 on the left and x64 on the right, log scales, nanoseconds
 2. **Small exact rationals (`Rat64`).** 8 times faster than the BigInt rational, and the generated value-class equality is rational equality. Making it first-class needs compiler support for a small/large split (a value class cannot hold a `BigInt` today, the way `int` and `BigInt` are split), plus one more integer intrinsic.
 3. **Checked count arrays for msets and maxels (`CountMset`, `DenseMaxel`).** Counts that widen instead of overflowing, with SIMD products for small counts. The measured gap to C says two compiler items would pay off more than the types themselves: an integer auto-vectoriser (today it vectorises float loops only), and SIMD lowering on x86.
 4. **Packed monomial words (`PackedPoly`, `Multinumber`).** The standard fast layout for polynomials in many variables; it belongs in a computer-algebra library.
-5. **Hash-consed boxes (`BoxPool`)** stay a library: they make Wildberger's nested boxes usable at real sizes, but they are slower for tiny boxes.
+5. **Hash-consed boxes (`BoxPool`)** stay a library: they make nested boxes usable at real sizes, but they are slower for tiny boxes.
 
 **Not worth it:** tallies (unary naturals) and base-2ᵏ vexels as number types. In both cases `int` and `BigInt` are already the compressed, faster form.
 
 ## Sources
 
-- N J Wildberger, *Math Foundations* lectures 1 to 238 and *Algebraic Calculus One*, YouTube. The 44 lectures used are listed below; each citation above links to the moment in the video.
-- Measurements: AWS Fargate, 30 November 2026, Raya 0.4.0, C (gcc -O3 -march=native) and GMP 6.3 on Ubuntu 24.04.
+- N J Wildberger, *Math Foundations* lectures 1 to 238 and *Algebraic Calculus One*, YouTube. The 44 lectures used, in date order:
 
-1. 2009-01-29 · [What is a number? · Arithmetic and Geometry Math Foundations 1 · N J Wildberger](https://youtu.be/91c5Ti6Ddio)
-2. 2009-01-30 · [Arithmetic with numbers · Arithmetic and Geometry Math Foundations 2 · N J Wildberger](https://youtu.be/-96tlu_sShM)
-3. 2009-02-03 · [Laws of Arithmetic · Arithmetic and Geometry Math Foundations 3 · N J Wildberger](https://youtu.be/ScTJRrg8ZfU)
-4. 2009-02-16 · [Fractions · Arithmetic and Geometry Math Foundations 9 · N J Wildberger](https://youtu.be/50-GsMX7pjQ)
-5. 2009-02-16 · [Arithmetic with fractions · Arithmetic and Geometry Math Foundations 10 · N J Wildberger](https://youtu.be/5PxUNiHaOLA)
-6. 2009-03-10 · [Introducing the integers · Arithmetic and Geometry Math Foundations 12 · N J Wildberger](https://youtu.be/YDBLXCFrihc)
-7. 2009-03-10 · [Rational numbers · Arithmetic and Geometry Math Foundations 13 · N J Wildberger](https://youtu.be/MDMG9Ljb8l0)
-8. 2009-03-18 · [Extremely big numbers · Arithmetic and Geometry Math Foundations 17 · N J Wildberger](https://youtu.be/wPEYoW0Mj1U)
-9. 2010-05-03 · [Polynomials and polynumbers · Arithmetic and Geometry Math Foundations 57 · N J Wildberger](https://youtu.be/-Ad6pYjCAmg)
-10. 2010-05-06 · [Arithmetic with positive polynumbers · Arithmetic and Geometry Math Foundations 58 · N J Wildberger](https://youtu.be/UMWbb-WAPsk)
-11. 2010-05-17 · [What exactly is a polynomial? · Arithmetic and Geometry Math Foundations 60 · N J Wildberger](https://youtu.be/Sbet5GhqmyI)
-12. 2010-11-16 · [Arithmetic with integral polynumbers · Arithmetic and Geometry Math Foundations 62 · N J Wildberger](https://youtu.be/1gsdsxMpdvo)
-13. 2011-12-29 · [Row and column polynumbers · Arithmetic and Geometry Math Foundations 65 · N J Wildberger](https://youtu.be/_9FvrO1JTTI)
-14. 2012-01-01 · [Laurent polynumbers (the New Years Day lecture) · Arithmetic and Geometry Math Foundations 68](https://youtu.be/S5E5Hcp7BjE)
-15. 2015-08-09 · [Fun with lists, ordered sets, multisets I Data Structures in Mathematics Math Foundations 152](https://youtu.be/oW_285UcITw)
-16. 2015-08-16 · [Fun with lists, multisets + sets II · Data structures in Mathematics Math Foundations 153](https://youtu.be/76BGcegdj_g)
-17. 2015-08-23 · [Fun with lists, multisets and sets III · Data Structures in Mathematics Math Foundations 154](https://youtu.be/alMiaIbxNV4)
-18. 2015-09-07 · [The realm of natural number multisets · Data structures in Mathematics Math Foundations 156](https://youtu.be/L_EwOl9YPD0)
-19. 2015-09-13 · [The algebra of natural number multisets · Data structures in Mathematics Math Foundation 157](https://youtu.be/WoWGfjYv-cQ)
-20. 2015-12-29 · [Fun with lists, multisets and sets IV · Data structures in Mathematics Math Foundations 161](https://youtu.be/wyp3ooNUlEQ)
-21. 2016-02-07 · [Maxel theory: new thinking about matrices I Data Structures in Mathematics Math Foundations 166](https://youtu.be/rL2GKPmTO5Y)
-22. 2016-02-21 · [Maxel algebra! I · Data structures in Mathematics Math Foundations 169 · NJ Wildberger](https://youtu.be/F3jknkKAIv4)
-23. 2016-03-05 · [Singletons, vexels, and the rank of a maxel I Data structures in Mathematics Math Foundations 171](https://youtu.be/BzMT1m8b-QM)
-24. 2016-03-19 · [A disruptive view of big number arithmetic · Data structures in Mathematics Math Foundations 173](https://youtu.be/B57eecnwMGY)
-25. 2016-06-18 · [Multisets and a new framework for arithmetic · Data Structures Math Foundations 187](https://youtu.be/vZ5ItJkfLy4)
-26. 2016-07-09 · [Numbers, polynumbers and arithmetic with vexels I · Data Structures Math Foundations 190](https://youtu.be/OFzl37nX58A)
-27. 2016-07-16 · [Numbers, polynumbers, and arithmetic with vexels II · Data Structures in Math Foundations 191](https://youtu.be/gl-9c-Fy6Ao)
-28. 2016-07-24 · [Arithmetic with base 2 vexels · Data Structures in Mathematics Math Foundations 192](https://youtu.be/1pmOunT4zi8)
-29. 2016-10-22 · [Negative numbers, msets, and modern physics · Data Structures in Mathematics Math Foundations 205](https://youtu.be/mDTsu_PNyIE)
-30. 2016-10-29 · [A new trichotomy to set up integers · Data structures in Mathematics Math Foundations 206](https://youtu.be/SZmlo49D1NY)
-31. 2016-11-05 · [Integral vectors and matrices via vexels and maxels I · Data structures Math Foundations 207](https://youtu.be/rP6WqkXm8k8)
-32. 2016-11-26 · [A broad canvas: algebra with maxels from integers · Data Structures Math Foundations 209](https://youtu.be/k0UWbzz-vWU)
-33. 2016-12-18 · [The anti operation in mathematics · Data structures in Mathematics Math Foundations 212](https://youtu.be/3oxOHu_QwEc)
-34. 2017-12-09 · [Vexels and Polynumbers via Multisets · Algebraic Calculus One · Wild Egg](https://youtu.be/E80wXXy09S4)
-35. 2018-02-17 · [Bi Polynumbers and Tangents to Algebraic Curves · Algebraic Calculus One · Wild Egg](https://youtu.be/GkXd6VXQM-I)
-36. 2022-12-17 · [A multiset approach to arithmetic · Math Foundations 227 · N J Wildberger](https://youtu.be/4xoF2SRp194)
-37. 2022-12-25 · [The big step from polynumbers to multinumbers!! · Math Foundations 228 · N J Wildberger](https://youtu.be/CScJqApRPZg)
-38. 2022-12-31 · [The operation of caret / exponentiation (new!) via multisets · Math Foundations 229 · N J Wildberger](https://youtu.be/TqKacqHS-fA)
-39. 2023-01-08 · [Multiset arithmetic via trees · Math Foundations 230 · N J Wildberger](https://youtu.be/62mY0kRQgsg)
-40. 2023-01-30 · [Negatives numbers from anti msets · Math Foundations 231 · N J Wildberger](https://youtu.be/KQ1o_NYhQNA)
-41. 2023-03-14 · [More arithmetic with negative msets · Math Foundations 232 · N J Wildberger](https://youtu.be/5Rr-ZT6A7cw)
-42. 2023-08-13 · [Towards a New Arithmetic !!! with msets / boxes · Box Arithmetic 1 MF226 · N J Wildberger](https://youtu.be/JIgwMLiU6VE)
-43. 2023-09-03 · [Introducing (finally!) Box Arithmetic · Math Foundations 237 · N J Wildberger](https://youtu.be/Im7nYgvZ9Q0)
-44. 2023-10-15 · [Box Arithmetic with Polynumbers · Math Foundations 238 · N J Wildberger](https://youtu.be/QsoIqf_wo3g)
+1. 29 January 2009 · [What is a number?](https://youtu.be/91c5Ti6Ddio) · Math Foundations 1
+2. 30 January 2009 · [Arithmetic with numbers](https://youtu.be/-96tlu_sShM) · Math Foundations 2
+3. 3 February 2009 · [Laws of Arithmetic](https://youtu.be/ScTJRrg8ZfU) · Math Foundations 3
+4. 16 February 2009 · [Fractions](https://youtu.be/50-GsMX7pjQ) · Math Foundations 9
+5. 16 February 2009 · [Arithmetic with fractions](https://youtu.be/5PxUNiHaOLA) · Math Foundations 10
+6. 10 March 2009 · [Introducing the integers](https://youtu.be/YDBLXCFrihc) · Math Foundations 12
+7. 10 March 2009 · [Rational numbers](https://youtu.be/MDMG9Ljb8l0) · Math Foundations 13
+8. 18 March 2009 · [Extremely big numbers](https://youtu.be/wPEYoW0Mj1U) · Math Foundations 17
+9. 3 May 2010 · [Polynomials and polynumbers](https://youtu.be/-Ad6pYjCAmg) · Math Foundations 57
+10. 6 May 2010 · [Arithmetic with positive polynumbers](https://youtu.be/UMWbb-WAPsk) · Math Foundations 58
+11. 17 May 2010 · [What exactly is a polynomial?](https://youtu.be/Sbet5GhqmyI) · Math Foundations 60
+12. 16 November 2010 · [Arithmetic with integral polynumbers](https://youtu.be/1gsdsxMpdvo) · Math Foundations 62
+13. 29 December 2011 · [Row and column polynumbers](https://youtu.be/_9FvrO1JTTI) · Math Foundations 65
+14. 1 January 2012 · [Laurent polynumbers (the New Years Day lecture)](https://youtu.be/S5E5Hcp7BjE) · Math Foundations 68
+15. 9 August 2015 · [Fun with lists, ordered sets, multisets I](https://youtu.be/oW_285UcITw) · Math Foundations 152
+16. 16 August 2015 · [Fun with lists, multisets + sets II](https://youtu.be/76BGcegdj_g) · Math Foundations 153
+17. 23 August 2015 · [Fun with lists, multisets and sets III](https://youtu.be/alMiaIbxNV4) · Math Foundations 154
+18. 7 September 2015 · [The realm of natural number multisets](https://youtu.be/L_EwOl9YPD0) · Math Foundations 156
+19. 13 September 2015 · [The algebra of natural number multisets](https://youtu.be/WoWGfjYv-cQ) · Math Foundations 157
+20. 29 December 2015 · [Fun with lists, multisets and sets IV](https://youtu.be/wyp3ooNUlEQ) · Math Foundations 161
+21. 7 February 2016 · [Maxel theory: new thinking about matrices I](https://youtu.be/rL2GKPmTO5Y) · Math Foundations 166
+22. 21 February 2016 · [Maxel algebra! I](https://youtu.be/F3jknkKAIv4) · Math Foundations 169
+23. 5 March 2016 · [Singletons, vexels, and the rank of a maxel I](https://youtu.be/BzMT1m8b-QM) · Math Foundations 171
+24. 19 March 2016 · [A disruptive view of big number arithmetic](https://youtu.be/B57eecnwMGY) · Math Foundations 173
+25. 18 June 2016 · [Multisets and a new framework for arithmetic](https://youtu.be/vZ5ItJkfLy4) · Math Foundations 187
+26. 9 July 2016 · [Numbers, polynumbers and arithmetic with vexels I](https://youtu.be/OFzl37nX58A) · Math Foundations 190
+27. 16 July 2016 · [Numbers, polynumbers, and arithmetic with vexels II](https://youtu.be/gl-9c-Fy6Ao) · Math Foundations 191
+28. 24 July 2016 · [Arithmetic with base 2 vexels](https://youtu.be/1pmOunT4zi8) · Math Foundations 192
+29. 22 October 2016 · [Negative numbers, msets, and modern physics](https://youtu.be/mDTsu_PNyIE) · Math Foundations 205
+30. 29 October 2016 · [A new trichotomy to set up integers](https://youtu.be/SZmlo49D1NY) · Math Foundations 206
+31. 5 November 2016 · [Integral vectors and matrices via vexels and maxels I](https://youtu.be/rP6WqkXm8k8) · Math Foundations 207
+32. 26 November 2016 · [A broad canvas: algebra with maxels from integers](https://youtu.be/k0UWbzz-vWU) · Math Foundations 209
+33. 18 December 2016 · [The anti operation in mathematics](https://youtu.be/3oxOHu_QwEc) · Math Foundations 212
+34. 9 December 2017 · [Vexels and Polynumbers via Multisets](https://youtu.be/E80wXXy09S4) · Algebraic Calculus One
+35. 17 February 2018 · [Bi Polynumbers and Tangents to Algebraic Curves](https://youtu.be/GkXd6VXQM-I) · Algebraic Calculus One
+36. 17 December 2022 · [A multiset approach to arithmetic](https://youtu.be/4xoF2SRp194) · Math Foundations 227
+37. 25 December 2022 · [The big step from polynumbers to multinumbers!!](https://youtu.be/CScJqApRPZg) · Math Foundations 228
+38. 31 December 2022 · [The operation of caret / exponentiation (new!) via multisets](https://youtu.be/TqKacqHS-fA) · Math Foundations 229
+39. 8 January 2023 · [Multiset arithmetic via trees](https://youtu.be/62mY0kRQgsg) · Math Foundations 230
+40. 30 January 2023 · [Negatives numbers from anti msets](https://youtu.be/KQ1o_NYhQNA) · Math Foundations 231
+41. 14 March 2023 · [More arithmetic with negative msets](https://youtu.be/5Rr-ZT6A7cw) · Math Foundations 232
+42. 13 August 2023 · [Towards a New Arithmetic !!! with msets / boxes](https://youtu.be/JIgwMLiU6VE) · Math Foundations 226
+43. 3 September 2023 · [Introducing (finally!) Box Arithmetic](https://youtu.be/Im7nYgvZ9Q0) · Math Foundations 237
+44. 15 October 2023 · [Box Arithmetic with Polynumbers](https://youtu.be/QsoIqf_wo3g) · Math Foundations 238
+
+- Measurements: 30 November 2026, Raya 0.4.0, C (gcc -O3 -march=native) and GMP 6.3 on Ubuntu 24.04.
+
+<details><summary><b>Method details</b></summary>
+
+- **Hardware.** Arm: AWS Graviton3 (Neoverse-V1); one point (boxes of naturals, n = 1,000) ran on a Graviton2. x86: Intel Xeon Platinum 8259CL and 8175M. Linux.
+- **Software.** Raya 0.4.0, compiled ahead of time (`raya compile exe`). Baselines: C compiled with gcc -O3 -march=native, and GMP 6.3, on Ubuntu 24.04.
+- **Timing.** Single thread. Each time is the best of 5 blocks of at least 60 ms, reported per operation. Every row is checked against a second implementation before it is timed.
+- **Runs.** Each type and size ran in its own fresh 2-vCPU container on both architectures, plus reruns; 593 rows in all.
+
+</details>
 
 ---
 

@@ -188,7 +188,7 @@ We write everything we can in Raya, and these are real, measured programs:
 
 | Page | What it covers |
 |---|---|
-| [Number types from Wildberger's foundations](research/number-types/README.md) | Msets, polynumbers, multinumbers, maxels, vexels, boxes and exact rationals from N J Wildberger's lectures as Raya types, measured against C, GMP and `BigInt`: wins and losses |
+| [Exact number types built from msets](research/number-types/README.md) | Multiply polynomials exactly as counts, compose matrices exactly, keep small rationals in two registers: msets, polynumbers, multinumbers, maxels, vexels, boxes and `Rat64` as Raya types, with definitions, laws and measurements against C, GMP and `BigInt`: wins and losses |
 
 ### Reference
 
