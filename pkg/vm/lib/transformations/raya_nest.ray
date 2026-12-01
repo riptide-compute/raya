@@ -35,7 +35,6 @@
 library vm.transformations.raya_nest;
 
 import 'package:kernel/ast.ray';
-import 'package:kernel/clone.ray' show CloneVisitorNotMembers;
 import 'package:kernel/core_types.ray' show CoreTypes;
 
 void transformComponent(Component component, CoreTypes coreTypes) {
@@ -459,7 +458,14 @@ class _RayaNests {
     if (e is InstanceGet && e.name.text == 'length') {
       final list = _invariantList(e.receiver);
       if (list == null) return null;
-      return _Lin()..constant = _clone(e);
+      return _Lin()
+        ..constant = InstanceGet.byReference(
+          e.kind,
+          VariableGet(list),
+          e.name,
+          interfaceTargetReference: e.interfaceTargetReference,
+          resultType: e.resultType,
+        );
     }
     if (e is InstanceInvocation && e.arguments.positional.length == 1) {
       final op = e.name.text;
@@ -535,7 +541,32 @@ class _RayaNests {
     );
   }
 
-  Expression _clone(Expression e) => CloneVisitorNotMembers().clone(e);
+  /// A copy of an invariant expression built by [_linear]: int literals,
+  /// reads of variables declared outside the nest, `list.length`, + - *.
+  Expression _clone(Expression e) {
+    if (e is IntLiteral) return IntLiteral(e.value);
+    if (e is VariableGet) return VariableGet(e.variable, e.promotedType);
+    if (e is InstanceGet) {
+      return InstanceGet.byReference(
+        e.kind,
+        _clone(e.receiver),
+        e.name,
+        interfaceTargetReference: e.interfaceTargetReference,
+        resultType: e.resultType,
+      );
+    }
+    if (e is InstanceInvocation) {
+      return InstanceInvocation.byReference(
+        e.kind,
+        _clone(e.receiver),
+        e.name,
+        Arguments([for (final a in e.arguments.positional) _clone(a)]),
+        interfaceTargetReference: e.interfaceTargetReference,
+        functionType: e.functionType,
+      );
+    }
+    throw StateError('raya_nest: unexpected ${e.runtimeType}');
+  }
   Expression? _cloneOrNull(Expression? e) => e == null ? null : _clone(e);
 
   // --- emitting -------------------------------------------------------------
