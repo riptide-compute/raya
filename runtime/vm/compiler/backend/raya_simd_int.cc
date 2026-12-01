@@ -1391,6 +1391,12 @@ IVec* IntLoopVectorizer::EmitBinary(BinaryIntegerOpInstr* op, IInfo* in) {
                          {a->p[i]}, k);
         }
       }
+      // Raya (SP-037 fix): back to the lane width the plan gave this value
+      // (WidthFor: its exact width, or fewer bits when its uses need fewer).
+      // Its uses were checked at that width: a multiply of x >>> 32 is a
+      // widening multiply of 32-bit lanes, not a 64-bit lane multiply. The
+      // low bits are exact, which is all a narrower use reads.
+      while (r->width > w && r->width > min_width_) r = Narrow(r);
       return r;
     }
     case Token::kMUL: {
