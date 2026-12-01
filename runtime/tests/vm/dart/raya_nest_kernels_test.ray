@@ -1,0 +1,459 @@
+// Raya (SP-035) guarding test: integer loop nests that the AOT front end
+// hands to a per-CPU kernel (matrix products, FIR filters, 2-D
+// convolutions, polynomial products, dot products) give the same results,
+// bit for bit, as the same loops with the pass off for that function
+// (@pragma('raya:no-nest-kernel')). Random data and each type's edges,
+// every length and start in a range, odd sizes, 32- and 64-bit and narrow
+// destinations (wrapping), reversed loops, offsets; a bound past the end
+// gives the same RangeError after the same writes; a destination that
+// shares memory with a source runs as written. It also checks that the
+// kernels ran when this CPU has them.
+//
+// VMOptions=
+// VMOptions=--raya-nest-isa=1
+// VMOptions=--raya-nest-isa=2
+// VMOptions=--raya-nest-isa=11
+// VMOptions=--no-raya-nest-kernels
+// VMOptions=--no-raya-simd-int-vectorize
+
+import 'raya:_internal' show rayaNestCount;
+import 'raya:io' show Platform;
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+final rng = Random(0x35eed);
+
+void fillInt(List<int> a, int bits, bool signed, [int mode = 0]) {
+  final lo = signed ? -(1 << (bits - 1)) : 0;
+  final hi = signed ? (1 << (bits - 1)) - 1 : (bits == 64 ? -1 : (1 << bits) - 1);
+  for (var i = 0; i < a.length; i++) {
+    final pick = mode == 1 ? 1 : (mode == 2 ? 0 : rng.nextInt(8));
+    switch (pick) {
+      case 0:
+        a[i] = lo;
+      case 1:
+        a[i] = hi;
+      case 2:
+        a[i] = 0;
+      default:
+        var v = 0;
+        for (var k = 0; k < 4; k++) {
+          v = (v << 16) ^ rng.nextInt(1 << 16);
+        }
+        a[i] = v;
+    }
+  }
+}
+
+Uint8List u8(int n, [int mode = 0]) => Uint8List(n)..let((a) => fillInt(a, 8, false, mode));
+Int8List s8(int n, [int mode = 0]) => Int8List(n)..let((a) => fillInt(a, 8, true, mode));
+Int16List s16(int n, [int mode = 0]) => Int16List(n)..let((a) => fillInt(a, 16, true, mode));
+Int32List s32(int n) => Int32List(n)..let((a) => fillInt(a, 32, true));
+Int64List s64(int n) => Int64List(n)..let((a) => fillInt(a, 64, true));
+Uint16List u16(int n) => Uint16List(n)..let((a) => fillInt(a, 16, false));
+
+extension<T> on T {
+  T let(void Function(T) f) {
+    f(this);
+    return this;
+  }
+}
+
+int rnd(int lo, int hi) => lo + rng.nextInt(hi - lo + 1);
+
+// ---- polynomial products: c[i + j + off] += a[i] * b[j] -----------------
+
+@pragma('vm:never-inline')
+void poly32(Uint8List a, Uint8List b, Int32List c, int sa, int ea, int sb, int eb, int off) {
+  for (var i = sa; i < ea; i++) {
+    final ai = a[i];
+    for (var j = sb; j < eb; j++) {
+      c[i + j + off] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void poly32Ref(Uint8List a, Uint8List b, Int32List c, int sa, int ea, int sb, int eb, int off) {
+  for (var i = sa; i < ea; i++) {
+    final ai = a[i];
+    for (var j = sb; j < eb; j++) {
+      c[i + j + off] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void poly64(Uint8List a, Uint8List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void poly64Ref(Uint8List a, Uint8List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+// int16 taps, reversed data order.
+@pragma('vm:never-inline')
+void polyS16(Int16List h, Uint8List x, Int64List c) {
+  final m = x.length;
+  for (var i = 0; i < h.length; i++) {
+    final hi = h[i];
+    for (var j = 0; j < m; j++) {
+      c[i + j] += hi * x[m - 1 - j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyS16Ref(Int16List h, Uint8List x, Int64List c) {
+  final m = x.length;
+  for (var i = 0; i < h.length; i++) {
+    final hi = h[i];
+    for (var j = 0; j < m; j++) {
+      c[i + j] += hi * x[m - 1 - j];
+    }
+  }
+}
+
+// ---- FIR: y[i] += h[k] * x[i + k] ------------------------------------------
+
+@pragma('vm:never-inline')
+void fir(Uint8List x, Int16List h, Int32List y, int n) {
+  for (var k = 0; k < h.length; k++) {
+    final hk = h[k];
+    for (var i = 0; i < n; i++) {
+      y[i] += hk * x[i + k];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void firRef(Uint8List x, Int16List h, Int32List y, int n) {
+  for (var k = 0; k < h.length; k++) {
+    final hk = h[k];
+    for (var i = 0; i < n; i++) {
+      y[i] += hk * x[i + k];
+    }
+  }
+}
+
+// int8 taps reversed, narrow destination (wraps to 16 bits), dot form.
+@pragma('vm:never-inline')
+void firDot(Uint8List x, Int8List h, Uint16List y, int n) {
+  final t = h.length;
+  for (var i = 0; i < n; i++) {
+    var s = 0;
+    for (var k = 0; k < t; k++) {
+      s += x[i + k] * h[t - 1 - k];
+    }
+    y[i] = s;
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void firDotRef(Uint8List x, Int8List h, Uint16List y, int n) {
+  final t = h.length;
+  for (var i = 0; i < n; i++) {
+    var s = 0;
+    for (var k = 0; k < t; k++) {
+      s += x[i + k] * h[t - 1 - k];
+    }
+    y[i] = s;
+  }
+}
+
+// ---- 2-D convolution, kh x kw taps ------------------------------------------
+
+@pragma('vm:never-inline')
+void conv(Uint8List src, int w, Int16List k, int kh, int kw, Int32List out, int oh, int ow) {
+  for (var dy = 0; dy < kh; dy++) {
+    for (var dx = 0; dx < kw; dx++) {
+      final kv = k[dy * kw + dx];
+      for (var y = 0; y < oh; y++) {
+        final o = y * ow, s = (y + dy) * w + dx;
+        for (var x = 0; x < ow; x++) {
+          out[o + x] += kv * src[s + x];
+        }
+      }
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void convRef(Uint8List src, int w, Int16List k, int kh, int kw, Int32List out, int oh, int ow) {
+  for (var dy = 0; dy < kh; dy++) {
+    for (var dx = 0; dx < kw; dx++) {
+      final kv = k[dy * kw + dx];
+      for (var y = 0; y < oh; y++) {
+        final o = y * ow, s = (y + dy) * w + dx;
+        for (var x = 0; x < ow; x++) {
+          out[o + x] += kv * src[s + x];
+        }
+      }
+    }
+  }
+}
+
+// ---- matrix products ---------------------------------------------------------
+
+@pragma('vm:never-inline')
+void gemmRows(Uint8List a, Uint8List b, Int32List c, int m, int n, int k) {
+  for (var i = 0; i < m; i++) {
+    for (var p = 0; p < k; p++) {
+      final aip = a[i * k + p];
+      if (aip == 0) continue;
+      for (var j = 0; j < n; j++) {
+        c[i * n + j] += aip * b[p * n + j];
+      }
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void gemmRowsRef(Uint8List a, Uint8List b, Int32List c, int m, int n, int k) {
+  for (var i = 0; i < m; i++) {
+    for (var p = 0; p < k; p++) {
+      final aip = a[i * k + p];
+      if (aip == 0) continue;
+      for (var j = 0; j < n; j++) {
+        c[i * n + j] += aip * b[p * n + j];
+      }
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void gemmDot(Uint8List a, Uint8List bt, Int64List c, int m, int n, int k) {
+  for (var i = 0; i < m; i++) {
+    for (var j = 0; j < n; j++) {
+      var s = 0;
+      for (var p = 0; p < k; p++) {
+        s += a[i * k + p] * bt[j * k + p];
+      }
+      c[i * n + j] = s;
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void gemmDotRef(Uint8List a, Uint8List bt, Int64List c, int m, int n, int k) {
+  for (var i = 0; i < m; i++) {
+    for (var j = 0; j < n; j++) {
+      var s = 0;
+      for (var p = 0; p < k; p++) {
+        s += a[i * k + p] * bt[j * k + p];
+      }
+      c[i * n + j] = s;
+    }
+  }
+}
+
+// ---- dot products --------------------------------------------------------------
+
+@pragma('vm:never-inline')
+int dotU8(Uint8List a, Uint8List b, int s, int e) {
+  var t = 0;
+  for (var i = s; i < e; i++) {
+    t += a[i] * b[i + 1];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+int dotU8Ref(Uint8List a, Uint8List b, int s, int e) {
+  var t = 0;
+  for (var i = s; i < e; i++) {
+    t += a[i] * b[i + 1];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+int dotS8(Int8List a, Int8List b) {
+  var t = 7;
+  for (var i = 0; i < a.length; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+int dotS8Ref(Int8List a, Int8List b) {
+  var t = 7;
+  for (var i = 0; i < a.length; i++) {
+    t += a[i] * b[i];
+  }
+  return t;
+}
+
+// ---------------------------------------------------------------------------
+
+/// Runs [f] and [ref] on copies of [dst]; same contents and same error.
+void same<T extends List<int>>(String what, T dst, T Function(T) copy, void Function(T) f, void Function(T) ref) {
+  final d1 = copy(dst), d2 = copy(dst);
+  Object? e1, e2;
+  try {
+    f(d1);
+  } catch (e) {
+    e1 = e;
+  }
+  try {
+    ref(d2);
+  } catch (e) {
+    e2 = e;
+  }
+  Expect.equals(e2?.runtimeType, e1?.runtimeType, '$what: error');
+  Expect.listEquals(d2, d1, what);
+}
+
+Int32List c32(Int32List x) => Int32List.fromList(x);
+Int64List c64(Int64List x) => Int64List.fromList(x);
+Uint16List c16(Uint16List x) => Uint16List.fromList(x);
+
+void main() {
+  final args = Platform.executableArguments.join(' ');
+  final off = args.contains('--no-raya-nest-kernels') || args.contains('--raya-nest-isa=0');
+  final isa = rayaNestCount(1);
+  final runs0 = rayaNestCount(0);
+  if (off) Expect.equals(0, isa);
+
+  // Polynomial products: every length 1..70 against 1..70, starts, offsets,
+  // edge values.
+  for (var n = 1; n <= 70; n++) {
+    final m = rnd(1, 70);
+    final mode = n % 9 == 0 ? 1 : 0;
+    final a = u8(n + 3, mode), b = u8(m + 2, mode);
+    final sa = n % 3, sb = m % 2;
+    final c = s32(n + m + 8);
+    same('poly32 $n $m', c, c32, (d) => poly32(a, b, d, sa, n, sb, m, 4),
+        (d) => poly32Ref(a, b, d, sa, n, sb, m, 4));
+    final c2 = s64(n + m + 4);
+    same('poly64 $n $m', c2, c64, (d) => poly64(a, b, d), (d) => poly64Ref(a, b, d));
+    final h = s16(n, n % 7 == 0 ? 2 : 0);
+    same('polyS16 $n $m', c2, c64, (d) => polyS16(h, b, d), (d) => polyS16Ref(h, b, d));
+  }
+  // Long ones.
+  for (final (n, m) in [(4096, 4096), (1000, 3), (3, 5000), (300, 700)]) {
+    final a = u8(n), b = u8(m), c = s64(n + m - 1);
+    same('poly64 $n $m', c, c64, (d) => poly64(a, b, d), (d) => poly64Ref(a, b, d));
+  }
+  // A bound past the end of c: the same RangeError after the same writes.
+  {
+    final a = u8(40), b = u8(50), c = s32(60);
+    same('poly32 out of range', c, c32, (d) => poly32(a, b, d, 0, 40, 0, 50, 0),
+        (d) => poly32Ref(a, b, d, 0, 40, 0, 50, 0));
+  }
+
+  // FIR filters: every length 1..300, taps 1..40.
+  for (var n = 1; n <= 300; n++) {
+    final t = 1 + n % 40;
+    final x = u8(n + t + 1, n % 11 == 0 ? 1 : 0), h = s16(t, n % 13 == 0 ? 2 : 0);
+    final y = s32(n);
+    same('fir $n $t', y, c32, (d) => fir(x, h, d, n), (d) => firRef(x, h, d, n));
+    final h8 = s8(t), y16 = u16(n);
+    same('firDot $n $t', y16, c16, (d) => firDot(x, h8, d, n), (d) => firDotRef(x, h8, d, n));
+  }
+  {
+    // x too short by one: RangeError, same partial writes.
+    final x = u8(100), h = s16(16), y = s32(90);
+    same('fir out of range', y, c32, (d) => fir(x, h, d, 90), (d) => firRef(x, h, d, 90));
+  }
+  {
+    // y as a view of x's bytes: shares memory, runs as written.
+    final x = u8(4096), h = s16(8);
+    final y = Int32List.view(x.buffer, 0, 512);
+    final y2 = Int32List.fromList(y);
+    final xr = Uint8List.fromList(x);
+    fir(x, h, y, 400);
+    final yr = Int32List.view(xr.buffer, 0, 512);
+    firRef(xr, h, yr, 400);
+    Expect.listEquals(yr, y, 'fir aliased');
+    Expect.listEquals(xr, x, 'fir aliased bytes');
+    Expect.isNotNull(y2);
+  }
+
+  // 2-D convolutions: odd image and kernel sizes.
+  for (var it = 0; it < 60; it++) {
+    final kh = rnd(1, 5), kw = rnd(1, 6), oh = rnd(1, 40), ow = rnd(1, 300);
+    final w = ow + kw - 1 + rnd(0, 3);
+    final src = u8(w * (oh + kh - 1), it % 10 == 0 ? 1 : 0), k = s16(kh * kw, it % 7 == 0 ? 2 : 0);
+    final out = s32(oh * ow);
+    same('conv $kh x $kw on $oh x $ow', out, c32, (d) => conv(src, w, k, kh, kw, d, oh, ow),
+        (d) => convRef(src, w, k, kh, kw, d, oh, ow));
+  }
+
+  // Matrix products, row form and dot form, odd sizes.
+  for (var it = 0; it < 80; it++) {
+    final m = rnd(1, 70), n = rnd(1, 70), k = rnd(1, 90);
+    final a = u8(m * k, it % 9 == 0 ? 1 : 0), b = u8(k * n), bt = u8(n * k);
+    for (var i = 0; i < a.length; i++) {
+      if (rng.nextInt(4) == 0) a[i] = 0;
+    }
+    final c = s32(m * n);
+    same('gemmRows $m $n $k', c, c32, (d) => gemmRows(a, b, d, m, n, k), (d) => gemmRowsRef(a, b, d, m, n, k));
+    final c2 = s64(m * n);
+    same('gemmDot $m $n $k', c2, c64, (d) => gemmDot(a, bt, d, m, n, k), (d) => gemmDotRef(a, bt, d, m, n, k));
+  }
+  for (final s in [64, 256, 512]) {
+    final a = u8(s * s), b = u8(s * s), c = s32(s * s);
+    same('gemmRows $s', c, c32, (d) => gemmRows(a, b, d, s, s, s), (d) => gemmRowsRef(a, b, d, s, s, s));
+  }
+  {
+    final a = u8(30 * 30), b = u8(30 * 30), c = s32(30 * 29);
+    same('gemmRows out of range', c, c32, (d) => gemmRows(a, b, d, 30, 30, 30),
+        (d) => gemmRowsRef(a, b, d, 30, 30, 30));
+  }
+
+  // Dot products: every length and start, both byte types.
+  for (var n = 0; n <= 600; n++) {
+    final a = u8(n + 2, n % 5 == 0 ? 1 : 0), b = u8(n + 3, n % 5 == 0 ? 1 : 0);
+    Expect.equals(dotU8Ref(a, b, n % 4, n), dotU8(a, b, n % 4, n), 'dotU8 $n');
+    final p = s8(n, n % 6), q = s8(n, n % 6);
+    Expect.equals(dotS8Ref(p, q), dotS8(p, q), 'dotS8 $n');
+  }
+  {
+    final a = u8(1 << 20, 1), b = u8((1 << 20) + 1, 1);
+    Expect.equals(dotU8Ref(a, b, 0, 1 << 20), dotU8(a, b, 0, 1 << 20), 'dotU8 1M');
+    Object? e1, e2;
+    try {
+      dotU8(a, b, 0, (1 << 20) + 1);
+    } catch (e) {
+      e1 = e;
+    }
+    try {
+      dotU8Ref(a, b, 0, (1 << 20) + 1);
+    } catch (e) {
+      e2 = e;
+    }
+    Expect.isTrue(e1 is RangeError && e2 is RangeError, 'dot out of range');
+  }
+
+  final runs = rayaNestCount(0) - runs0;
+  print('raya-nest: kernel family $isa, $runs kernel runs');
+  if (off) {
+    Expect.equals(0, runs);
+  } else if (isa != 0) {
+    Expect.isTrue(runs > 1000, 'the kernels ran');
+  }
+}

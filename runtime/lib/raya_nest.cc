@@ -204,7 +204,12 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestDot, 0, 8) {
   return Integer::New(sum);
 }
 
-DEFINE_NATIVE_ENTRY(Internal_rayaNestCount, 0, 0) {
+DEFINE_NATIVE_ENTRY(Internal_rayaNestCount, 0, 1) {
+  if (RayaNestInt(arguments, 0) == 1) {
+    if (!FLAG_raya_nest_kernels) return Smi::New(0);
+    raya_nest::SetIsaCap(FLAG_raya_nest_isa);
+    return Smi::New(raya_nest::ActiveIsa());
+  }
   return Integer::New(raya_nest_runs.load(std::memory_order_relaxed));
 }
 
