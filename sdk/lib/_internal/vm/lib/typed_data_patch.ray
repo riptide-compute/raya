@@ -498,6 +498,8 @@ base mixin _IntListMixin on _TypedListBase implements TypedDataList<int> {
     if (fillValue == null) {
       throw ArgumentError.notNull("fillValue");
     }
+    // Raya (SP-035): memset-speed for the VM's integer lists.
+    if (_fillInt(this, start, end, fillValue)) return;
     for (var i = start; i < end; ++i) {
       this[i] = fillValue;
     }
@@ -507,6 +509,11 @@ base mixin _IntListMixin on _TypedListBase implements TypedDataList<int> {
   void setRange(int start, int end, Iterable<int> from, [int skipCount = 0]) =>
       _setRange(start, end, from, skipCount);
 }
+
+// Raya (SP-035): runtime/lib/typed_data.cc. False if [list] isn't a
+// writable VM integer typed list (then nothing was written).
+@pragma("vm:external-name", "TypedDataBase_fillInt")
+external bool _fillInt(Object list, int start, int end, int value);
 
 base mixin _TypedIntListMixin<SpawnedType extends List<int>> on _IntListMixin
     implements List<int> {
