@@ -1,0 +1,429 @@
+// Raya (SP-036) guarding test: byte dot products and polynomial products
+// that the AOT compiler runs with its own vector code (no runtime kernel)
+// give the same results, bit for bit, as the same loops with the nest pass
+// off for that function (@pragma('raya:no-nest-kernel')). Random data and
+// each type's edges, every length up to a few hundred and long ones (across
+// every block and fold boundary of the generated code), starts and offsets,
+// both byte types, 32- and 64-bit and unsigned destinations, views; a bound
+// past the end gives the same RangeError after the same writes; a
+// destination sharing memory with a source runs as written. It also checks
+// that the generated code ran (the kernels then never run for these nests).
+//
+// VMOptions=
+// VMOptions=--raya-nest-codegen-isa=1
+// VMOptions=--raya-nest-codegen-isa=256
+// VMOptions=--raya-nest-codegen-isa=0
+// VMOptions=--no-raya-nest-codegen
+// VMOptions=--no-raya-nest-kernels
+// VMOptions=--no-raya-nest-kernels --no-raya-nest-codegen
+
+import 'raya:_internal' show rayaNestCount, rayaNestCodegenCpu;
+import 'raya:io' show Platform;
+import 'raya:math';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+
+final rng = Random(0x36c0de);
+
+// mode 0 random, 1 all the type's max, 2 all its min, 3 mixed edges.
+void fillBytes(List<int> a, bool signed, int mode) {
+  final lo = signed ? -128 : 0, hi = signed ? 127 : 255;
+  for (var i = 0; i < a.length; i++) {
+    switch (mode) {
+      case 1:
+        a[i] = hi;
+      case 2:
+        a[i] = lo;
+      case 3:
+        a[i] = rng.nextBool() ? lo : hi;
+      default:
+        a[i] = lo + rng.nextInt(256);
+    }
+  }
+}
+
+Uint8List u8(int n, [int mode = 0]) {
+  final a = Uint8List(n);
+  fillBytes(a, false, mode);
+  return a;
+}
+
+Int8List s8(int n, [int mode = 0]) {
+  final a = Int8List(n);
+  fillBytes(a, true, mode);
+  return a;
+}
+
+Int32List s32(int n) {
+  final a = Int32List(n);
+  for (var i = 0; i < n; i++) {
+    a[i] = rng.nextInt(1 << 32) - (1 << 31);
+  }
+  return a;
+}
+
+Int64List s64(int n) {
+  final a = Int64List(n);
+  for (var i = 0; i < n; i++) {
+    a[i] = (rng.nextInt(1 << 32) << 32) ^ rng.nextInt(1 << 32);
+  }
+  return a;
+}
+
+// --- dot products ------------------------------------------------------------
+
+@pragma('vm:never-inline')
+int dotU8(Uint8List a, Uint8List b, int sa, int sb, int n) {
+  var s = 0;
+  for (var i = 0; i < n; i++) {
+    s += a[sa + i] * b[sb + i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+int dotU8Ref(Uint8List a, Uint8List b, int sa, int sb, int n) {
+  var s = 0;
+  for (var i = 0; i < n; i++) {
+    s += a[sa + i] * b[sb + i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+int dotS8(Int8List a, Int8List b, int start, int end) {
+  var s = 7;  // a start value the sum adds to
+  for (var i = start; i < end; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+int dotS8Ref(Int8List a, Int8List b, int start, int end) {
+  var s = 7;
+  for (var i = start; i < end; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+// --- polynomial products ----------------------------------------------------
+
+@pragma('vm:never-inline')
+void polyU32(Uint8List a, Uint8List b, Int32List c, int n, int m, int off) {
+  for (var i = 0; i < n; i++) {
+    for (var j = 0; j < m; j++) {
+      c[i + j + off] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyU32Ref(Uint8List a, Uint8List b, Int32List c, int n, int m, int off) {
+  for (var i = 0; i < n; i++) {
+    for (var j = 0; j < m; j++) {
+      c[i + j + off] += a[i] * b[j];
+    }
+  }
+}
+
+// Starts, a factor local and its zero guard, b before a in the product.
+@pragma('vm:never-inline')
+void polyU64(Uint8List a, Uint8List b, Int64List c, int sa, int ea, int sb, int eb) {
+  for (var i = sa; i < ea; i++) {
+    final ai = a[i];
+    if (ai == 0) continue;
+    for (var j = sb; j < eb; j++) {
+      c[i + j] += b[j] * ai;
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyU64Ref(Uint8List a, Uint8List b, Int64List c, int sa, int ea, int sb, int eb) {
+  for (var i = sa; i < ea; i++) {
+    final ai = a[i];
+    if (ai == 0) continue;
+    for (var j = sb; j < eb; j++) {
+      c[i + j] += b[j] * ai;
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyS32(Int8List a, Int8List b, Int32List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyS32Ref(Int8List a, Int8List b, Int32List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyS64(Int8List a, Int8List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyS64Ref(Int8List a, Int8List b, Int64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyUu32(Uint8List a, Uint8List b, Uint32List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyUu32Ref(Uint8List a, Uint8List b, Uint32List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyUu64(Uint8List a, Uint8List b, Uint64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('raya:no-nest-kernel')
+void polyUu64Ref(Uint8List a, Uint8List b, Uint64List c) {
+  for (var i = 0; i < a.length; i++) {
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += a[i] * b[j];
+    }
+  }
+}
+
+void same<T extends List<int>>(String what, T dst, T Function(T) copy, void Function(T) f, void Function(T) ref) {
+  final d1 = copy(dst), d2 = copy(dst);
+  Object? e1, e2;
+  try {
+    f(d1);
+  } catch (e) {
+    e1 = e;
+  }
+  try {
+    ref(d2);
+  } catch (e) {
+    e2 = e;
+  }
+  Expect.equals(e2?.runtimeType, e1?.runtimeType, '$what: error');
+  Expect.listEquals(d2, d1, what);
+}
+
+Int32List c32(Int32List x) => Int32List.fromList(x);
+Int64List c64(Int64List x) => Int64List.fromList(x);
+Uint32List cu32(Uint32List x) => Uint32List.fromList(x);
+Uint64List cu64(Uint64List x) => Uint64List.fromList(x);
+
+int rnd(int lo, int hi) => lo + rng.nextInt(hi - lo + 1);
+
+// Lengths across the generated code's step and block boundaries.
+const dotLongs = [
+  1023, 1024, 1025, 4095, 4096, 4097, 8191, 8192, 8193, 8255, 16383, 16384, //
+  16385, 16511, 65535, 65536, 65599, 1 << 20, (1 << 20) + 37, (1 << 21) - 1, //
+  1 << 21, (1 << 22) + 63, (1 << 22) + 300,
+];
+
+void main() {
+  final args = Platform.executableArguments.join(' ');
+  final exe = Platform.executable, script = Platform.script.path;
+  final aot = exe.contains('aotruntime') ||
+      exe.contains('precompiled') ||
+      script.endsWith('.so') ||
+      script.endsWith('.aotsnapshot') ||
+      script.endsWith('.snapshot');
+  final cpu = rayaNestCodegenCpu;
+  if (args.contains('--no-raya-nest-codegen') || args.contains('--raya-nest-codegen-isa=0')) {
+    Expect.equals(0, cpu);
+  }
+  // Which shapes the generated code runs here: dot products on any bit,
+  // polynomial products on NEON (bit 0) or AVX-512 VNNI (bit 9).
+  final dotCg = aot && cpu != 0;
+  final polyCg = aot && (cpu & 0x201) != 0;
+  final kernels = !args.contains('--no-raya-nest-kernels') && rayaNestCount(1) != 0;
+
+  // Dot products: every length 0..700, starts, every edge mode; long ones.
+  var k0 = rayaNestCount(0);
+  for (var n = 0; n <= 700; n++) {
+    final mode = n % 4;
+    final a = u8(n + 5, mode), b = u8(n + 9, mode);
+    final sa = n % 5, sb = (n * 7) % 9;
+    Expect.equals(dotU8Ref(a, b, sa, sb, n), dotU8(a, b, sa, sb, n), 'dotU8 $n');
+    final p = s8(n + 3, mode), q = s8(n + 3, (mode + 1) % 4);
+    Expect.equals(dotS8Ref(p, q, 3, n + 3), dotS8(p, q, 3, n + 3), 'dotS8 $n');
+  }
+  for (final n in dotLongs) {
+    for (var mode = 0; mode < 4; mode++) {
+      final a = u8(n + 1, mode), b = u8(n + 2, mode == 3 ? 3 : mode);
+      Expect.equals(dotU8Ref(a, b, 1, 2, n), dotU8(a, b, 1, 2, n), 'dotU8 $n mode $mode');
+      final p = s8(n, mode), q = s8(n, mode);
+      Expect.equals(dotS8Ref(p, q, 0, n), dotS8(p, q, 0, n), 'dotS8 $n mode $mode');
+    }
+  }
+  // Views.
+  {
+    final buf = u8(5000, 0);
+    final a = Uint8List.view(buf.buffer, 13, 4000), b = Uint8List.sublistView(buf, 999, 4999);
+    Expect.equals(dotU8Ref(a, b, 0, 0, 4000), dotU8(a, b, 0, 0, 4000), 'dotU8 views');
+    final c = Uint8List.fromList(a).asUnmodifiableView();
+    Expect.equals(dotU8Ref(c, b, 1, 2, 3990), dotU8(c, b, 1, 2, 3990), 'dotU8 unmodifiable');
+  }
+  // Out of range: the same RangeError.
+  for (final (n, la, lb) in [(100, 99, 200), (100, 200, 99), (5000, 5000, 4999)]) {
+    final a = u8(la), b = u8(lb);
+    Object? e1, e2;
+    try {
+      dotU8(a, b, 0, 0, n);
+    } catch (e) {
+      e1 = e;
+    }
+    try {
+      dotU8Ref(a, b, 0, 0, n);
+    } catch (e) {
+      e2 = e;
+    }
+    Expect.isTrue(e1 is RangeError && e2 is RangeError, 'dot out of range $n $la $lb');
+  }
+  {
+    final a = u8(10), b = u8(10);
+    Expect.throws<RangeError>(() => dotU8(a, b, -1, 0, 5));
+    Expect.throws<RangeError>(() => dotU8Ref(a, b, -1, 0, 5));
+  }
+  final dotKernelRuns = rayaNestCount(0) - k0;
+
+  // Polynomial products.
+  k0 = rayaNestCount(0);
+  for (var it = 0; it < 400; it++) {
+    final n = it < 100 ? 1 + it % 70 : rnd(1, 90), m = it < 100 ? rnd(1, 70) : rnd(1, 300);
+    final mode = it % 4;
+    final a = u8(n, mode), b = u8(m, mode);
+    final off = it % 3;
+    same('polyU32 $n $m', s32(n + m + 2), c32, (d) => polyU32(a, b, d, n, m, off),
+        (d) => polyU32Ref(a, b, d, n, m, off));
+    final sa = it % 2, sb = (it ~/ 2) % 3;
+    final a2 = u8(n + sa, it % 7 == 0 ? 0 : mode);
+    for (var i = 0; i < a2.length; i++) {
+      if (rng.nextInt(5) == 0) a2[i] = 0;
+    }
+    final b2 = u8(m + sb, mode);
+    same('polyU64 $n $m', s64(n + m + sa + sb), c64, (d) => polyU64(a2, b2, d, sa, n + sa, sb, m + sb),
+        (d) => polyU64Ref(a2, b2, d, sa, n + sa, sb, m + sb));
+    final p = s8(n, mode), q = s8(m, (mode + it) % 4);
+    same('polyS32 $n $m', s32(n + m - 1), c32, (d) => polyS32(p, q, d), (d) => polyS32Ref(p, q, d));
+    same('polyS64 $n $m', s64(n + m + 5), c64, (d) => polyS64(p, q, d), (d) => polyS64Ref(p, q, d));
+  }
+  // Long ones: several 256-tap passes and 256-output segments.
+  for (final (n, m) in [
+    (255, 256), (256, 256), (257, 300), (300, 700), (1000, 3), (3, 1000), (513, 1), (1, 777), //
+    (700, 1500), (4096, 4096),
+  ]) {
+    for (var mode = 0; mode < 4; mode += 3) {
+      final a = u8(n, mode), b = u8(m, mode);
+      same('polyU32 $n $m', s32(n + m - 1), c32, (d) => polyU32(a, b, d, n, m, 0),
+          (d) => polyU32Ref(a, b, d, n, m, 0));
+      same('polyU64 $n $m', s64(n + m - 1), c64, (d) => polyU64(a, b, d, 0, n, 0, m),
+          (d) => polyU64Ref(a, b, d, 0, n, 0, m));
+      final p = s8(n, mode == 3 ? 2 : 0), q = s8(m, mode == 3 ? 2 : 0);
+      same('polyS64 $n $m', s64(n + m - 1), c64, (d) => polyS64(p, q, d), (d) => polyS64Ref(p, q, d));
+    }
+  }
+  {
+    final a = u8(300), b = u8(301);
+    final c = Uint32List(600);
+    same('polyUu32', c, cu32, (d) => polyUu32(a, b, d), (d) => polyUu32Ref(a, b, d));
+    final c2 = Uint64List(600);
+    for (var i = 0; i < 600; i++) {
+      c2[i] = -1 - i;
+    }
+    same('polyUu64', c2, cu64, (d) => polyUu64(a, b, d), (d) => polyUu64Ref(a, b, d));
+  }
+  // A destination that's a view; one past the end (the same RangeError
+  // after the same writes); one sharing memory with a source.
+  {
+    final a = u8(40), b = u8(50);
+    final big = s32(200);
+    final view = Int32List.view(big.buffer, 16, 100);
+    final big2 = Int32List.fromList(big);
+    final view2 = Int32List.view(big2.buffer, 16, 100);
+    polyU32(a, b, view, 40, 50, 3);
+    polyU32Ref(a, b, view2, 40, 50, 3);
+    Expect.listEquals(big2, big, 'poly into a view');
+    same('poly out of range', s32(88), c32, (d) => polyU32(a, b, d, 40, 50, 0),
+        (d) => polyU32Ref(a, b, d, 40, 50, 0));
+    same('poly negative offset', s32(100), c32, (d) => polyU32(a, b, d, 40, 50, -1),
+        (d) => polyU32Ref(a, b, d, 40, 50, -1));
+  }
+  {
+    final bytes = u8(4096);
+    final x = Uint8List.view(bytes.buffer, 0, 64), y = Uint8List.view(bytes.buffer, 64, 64);
+    final c = Int32List.view(bytes.buffer, 1024, 127);
+    final ref = Uint8List.fromList(bytes);
+    polyU32(x, y, c, 64, 64, 0);
+    final xr = Uint8List.view(ref.buffer, 0, 64), yr = Uint8List.view(ref.buffer, 64, 64);
+    polyU32Ref(xr, yr, Int32List.view(ref.buffer, 1024, 127), 64, 64, 0);
+    Expect.listEquals(ref, bytes, 'poly, c apart from x and y in one buffer');
+    // c over y's bytes: shares memory, runs as written.
+    final bytes2 = u8(4096);
+    final ref2 = Uint8List.fromList(bytes2);
+    polyU32(Uint8List.view(bytes2.buffer, 0, 64), Uint8List.view(bytes2.buffer, 64, 64),
+        Int32List.view(bytes2.buffer, 64, 127), 64, 64, 0);
+    polyU32Ref(Uint8List.view(ref2.buffer, 0, 64), Uint8List.view(ref2.buffer, 64, 64),
+        Int32List.view(ref2.buffer, 64, 127), 64, 64, 0);
+    Expect.listEquals(ref2, bytes2, 'poly, c over y');
+  }
+  final polyKernelRuns = rayaNestCount(0) - k0;
+
+  print('raya-nest-codegen: cpu bits $cpu, dot kernel runs $dotKernelRuns, '
+      'poly kernel runs $polyKernelRuns${aot ? '' : ' (JIT)'}');
+  // Where the generated code runs, the kernels never do; where it doesn't
+  // and there are kernels, they do.
+  if (dotCg) {
+    Expect.equals(0, dotKernelRuns, 'the generated dot code ran');
+  } else if (aot && kernels) {
+    Expect.isTrue(dotKernelRuns > 100, 'the dot kernels ran');
+  }
+  if (polyCg) {
+    Expect.equals(0, polyKernelRuns, 'the generated polynomial code ran');
+  } else if (aot && kernels) {
+    Expect.isTrue(polyKernelRuns > 100, 'the polynomial kernels ran');
+  }
+}

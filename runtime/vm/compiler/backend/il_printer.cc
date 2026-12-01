@@ -1598,6 +1598,15 @@ void StoreIndexedInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   }
 }
 
+// Raya (SP-036).
+void RayaNestInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  f->Printf("%s, code %" Pd, kind() == kDot ? "dot" : "poly", code());
+  for (intptr_t i = 0; i < InputCount(); i++) {
+    f->AddString(", ");
+    InputAt(i)->PrintTo(f);
+  }
+}
+
 void MemoryCopyInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   Instruction::PrintOperandsTo(f);
   auto& cls =

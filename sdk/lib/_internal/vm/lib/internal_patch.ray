@@ -93,6 +93,51 @@ external int? rayaNestDot(
 @pragma("vm:external-name", "Internal_rayaNestCount")
 external int rayaNestCount(int what);
 
+/// Raya (SP-036): the compiler's own vector code for loop nests. The AOT
+/// front end (pkg/vm/lib/transformations/raya_nest.ray) calls these in front
+/// of rayaNestDot / rayaNestRun; the AOT compiler replaces each call with
+/// vector code it emits in place (runtime/vm/compiler/backend/
+/// raya_nest_codegen*.cc). These bodies run only where it doesn't (the JIT,
+/// other CPUs) and say "not run", so the kernel call and the loops run.
+
+/// What that code may use on this CPU (bits, runtime/lib/raya_nest.cc); 0
+/// turns it off (--no-raya-nest-codegen).
+final int rayaNestCodegenCpu = rayaNestCount(2);
+
+/// sum(a[aOff + i] * b[bOff + i]) for 0 <= i < n over byte lists ([kind]
+/// bit 0: signed bytes), or min int64 if the nest must run another way.
+@pragma("vm:never-inline")
+@pragma("raya:nest-codegen", "dot")
+@pragma("vm:external-name", "Internal_rayaNestDotCodegen")
+external int rayaNestDotCodegen(
+  Object a,
+  Object b,
+  int n,
+  int aOff,
+  int bOff,
+  int cpu,
+  int kind,
+);
+
+/// dst[dOff + i + j] += x[xOff + i] * y[yOff + j] for 0 <= i < n,
+/// 0 <= j < m over byte lists ([kind] bit 0: signed bytes; bit 1: 64-bit
+/// dst, else 32-bit): 1 if done, 0 (nothing written) if not.
+@pragma("vm:never-inline")
+@pragma("raya:nest-codegen", "poly")
+@pragma("vm:external-name", "Internal_rayaNestPolyCodegen")
+external int rayaNestPolyCodegen(
+  Object dst,
+  Object x,
+  Object y,
+  int n,
+  int m,
+  int dOff,
+  int xOff,
+  int yOff,
+  int cpu,
+  int kind,
+);
+
 /// The returned string is a [_OneByteString] with uninitialized content.
 @pragma("vm:recognized", "asm-intrinsic")
 @pragma("vm:external-name", "Internal_allocateOneByteString")

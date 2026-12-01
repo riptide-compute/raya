@@ -543,6 +543,7 @@ struct InstrAttrs {
   M(LoadThread, kNoGC)                                                         \
   M(Deoptimize, kNoGC)                                                         \
   M(SimdOp, kNoGC)                                                             \
+  M(RayaNest, kNoGC) /* Raya (SP-036) */                                       \
   M(Suspend, _)
 
 #define FOR_EACH_STEM_INSTRUCTION(M)                                           \
@@ -11433,6 +11434,60 @@ class SimdOpInstr : public Definition {
   Value* inputs_[4];
 
   DISALLOW_COPY_AND_ASSIGN(SimdOpInstr);
+};
+
+// Raya (SP-036): a whole loop nest, a byte dot product or a polynomial
+// product, as vector code the compiler emits in place
+// (raya_nest_codegen*.cc). It replaces a call to rayaNestDotCodegen or
+// rayaNestPolyCodegen (raya:_internal): the inputs are that call's
+// arguments, the typed-data lists first (tagged), then int64 values; the
+// last argument, a constant, is code(). The code checks the lists' classes,
+// every index range, overlap and the CPU bits it is given, and does the
+// nest only if all pass; its int64 result says whether it did (see
+// internal_patch.ray). It can't throw or call; it uses every register.
+class RayaNestInstr : public VariadicDefinition {
+ public:
+  enum Kind { kDot = 0, kPoly = 1 };
+  // code() bits.
+  static constexpr intptr_t kSignedBytes = 1;
+  static constexpr intptr_t kWideDst = 2;
+
+  RayaNestInstr(InputsArray&& inputs, intptr_t kind, intptr_t code)
+      : VariadicDefinition(std::move(inputs)), kind_(kind), code_(code) {}
+
+  DECLARE_INSTRUCTION(RayaNest)
+
+  intptr_t kind() const { return kind_; }
+  intptr_t code() const { return code_; }
+  static intptr_t ListCount(intptr_t kind) { return kind == kDot ? 2 : 3; }
+  static intptr_t ArgCount(intptr_t kind) { return kind == kDot ? 6 : 9; }
+
+  virtual Representation representation() const { return kUnboxedInt64; }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return idx < ListCount(kind_) ? kTagged : kUnboxedInt64;
+  }
+  virtual CompileType ComputeType() const {
+    return CompileType::FromUnboxedRepresentation(kUnboxedInt64);
+  }
+
+  virtual bool MayThrow() const { return false; }
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool HasUnknownSideEffects() const { return true; }
+  virtual bool CanCallDart() const { return false; }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const intptr_t, kind_)                                                     \
+  F(const intptr_t, code_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaNestInstr,
+                                          VariadicDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaNestInstr);
 };
 
 // Generic instruction to call 1-argument stubs specified using [StubId].

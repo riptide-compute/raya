@@ -32,13 +32,22 @@
 /// Off with `-Draya.nest_kernels=false` (gen_kernel) or per member with
 /// `@pragma('raya:no-nest-kernel')`; the runtime flag `--no-raya-nest-kernels`
 /// makes every call return false.
+///
+/// Raya (SP-036): byte dot products (`s += a[i] * b[i]`) and polynomial
+/// products of byte lists (`c[i + j] += a[i] * b[j]`, Int32List or Int64List
+/// `c`) also get a call to `rayaNestDotCodegen` / `rayaNestPolyCodegen` in
+/// front of the kernel call. The AOT compiler replaces it with vector code it
+/// emits in place (runtime/vm/compiler/backend/raya_nest_codegen*.cc): no
+/// native call. When that code can't run the nest (CPU, types, ranges,
+/// overlap), it says so and the kernel call, then the loops, run as before.
+/// Off with `-Draya.nest_codegen=false`.
 library vm.transformations.raya_nest;
 
 import 'package:kernel/ast.ray';
 import 'package:kernel/core_types.ray' show CoreTypes;
 
-void transformComponent(Component component, CoreTypes coreTypes) {
-  final nests = _RayaNests(coreTypes);
+void transformComponent(Component component, CoreTypes coreTypes, {bool codegen = true}) {
+  final nests = _RayaNests(coreTypes, codegen);
   for (final library in component.libraries) {
     // User code only.
     if (library.importUri.isScheme('raya')) continue;
@@ -105,8 +114,9 @@ class _Match {
 
 class _RayaNests {
   final CoreTypes coreTypes;
+  final bool codegen;
 
-  _RayaNests(this.coreTypes);
+  _RayaNests(this.coreTypes, this.codegen);
 
   late final Procedure _run = coreTypes.index.getTopLevelProcedure(
     'raya:_internal',
@@ -116,6 +126,21 @@ class _RayaNests {
     'raya:_internal',
     'rayaNestDot',
   );
+  // Raya (SP-036): the calls the compiler replaces with its own vector code.
+  late final Procedure _dotCodegen = coreTypes.index.getTopLevelProcedure(
+    'raya:_internal',
+    'rayaNestDotCodegen',
+  );
+  late final Procedure _polyCodegen = coreTypes.index.getTopLevelProcedure(
+    'raya:_internal',
+    'rayaNestPolyCodegen',
+  );
+  late final Field _codegenCpu = coreTypes.index.getTopLevelField(
+    'raya:_internal',
+    'rayaNestCodegenCpu',
+  );
+  late final Procedure _numLess = coreTypes.index.getProcedure('raya:core', 'num', '<');
+  late final Procedure _numGreater = coreTypes.index.getProcedure('raya:core', 'num', '>');
   late final Procedure _numPlus = coreTypes.index.getProcedure('raya:core', 'num', '+');
   late final Procedure _numMinus = coreTypes.index.getProcedure('raya:core', 'num', '-');
   late final Procedure _numTimes = coreTypes.index.getProcedure('raya:core', 'num', '*');
@@ -130,6 +155,9 @@ class _RayaNests {
   final Map<Variable, Expression> _lets = {};
   Set<Variable> _assigned = {};
   final Map<Variable, int> _assignCount = {};
+  // The typed-data class of each list variable matched (its promoted type
+  // where it was promoted).
+  final Map<Variable, Class> _listClass = {};
 
   void transformMember(Member member) {
     final loops = <ForStatement>[];
@@ -155,6 +183,7 @@ class _RayaNests {
     _elementLocals.clear();
     _lets.clear();
     _assignCount.clear();
+    _listClass.clear();
     root.accept(_SetCollector(_assignCount));
     _assigned = _assignCount.keys.toSet();
   }
@@ -193,9 +222,28 @@ class _RayaNests {
       args.add(_cloneOrNull(access.index.constant) ?? IntLiteral(0));
       args.add(_cloneOrNull(access.index.coef[loop.counter]) ?? IntLiteral(0));
     }
+    Expression call = StaticInvocation(_dot, Arguments(args))..fileOffset = root.fileOffset;
+    final dotCodegen = _dotCodegenCall(loop, m);
+    final cg = dotCodegen == null
+        ? null
+        : (SyntheticVariable(
+            cosmeticName: ':raya-dot-codegen',
+            initializer: dotCodegen,
+            type: intType,
+            isFinal: true,
+          )..fileOffset = root.fileOffset);
+    if (cg != null) {
+      // cg > notRun ? cg : rayaNestDot(...)
+      call = ConditionalExpression(
+        _compare(_numGreater, VariableGet(cg), IntLiteral(_notRun)),
+        VariableGet(cg),
+        call,
+        coreTypes.intNullableRawType,
+      )..fileOffset = root.fileOffset;
+    }
     final r = SyntheticVariable(
       cosmeticName: ':raya-dot',
-      initializer: StaticInvocation(_dot, Arguments(args))..fileOffset = root.fileOffset,
+      initializer: call,
       type: coreTypes.intNullableRawType,
       isFinal: true,
     )..fileOffset = root.fileOffset;
@@ -205,6 +253,7 @@ class _RayaNests {
       ExpressionStatement(VariableSet(sum, _binary(_numPlus, VariableGet(sum), VariableGet(r, intType)))),
     )..fileOffset = root.fileOffset;
     final block = Block([
+      if (cg != null) VariableStatement(VariableDeclaration(cg)..fileOffset = root.fileOffset),
       VariableStatement(VariableDeclaration(r)..fileOffset = root.fileOffset),
       guard,
     ])..fileOffset = root.fileOffset;
@@ -249,7 +298,11 @@ class _RayaNests {
     e = _resolve(e);
     if (e is VariableGet) {
       final v = e.variable;
-      if (_invariantVar(v) && _isIntList(e.promotedType ?? v.type)) return v;
+      final t = e.promotedType ?? v.type;
+      if (_invariantVar(v) && _isIntList(t)) {
+        _listClass[v] = (t as InterfaceType).classNode;
+        return v;
+      }
     }
     return null;
   }
@@ -647,10 +700,133 @@ class _RayaNests {
         args.add(_cloneOrNull(c) ?? IntLiteral(0));
       }
     }
-    final call = StaticInvocation(_run, Arguments(args))..fileOffset = root.fileOffset;
+    Expression call = StaticInvocation(_run, Arguments(args))..fileOffset = root.fileOffset;
+    final polyCodegen = _polyCodegenCall(m);
+    if (polyCodegen != null) {
+      call = LogicalExpression(polyCodegen, LogicalExpressionOperator.OR, call)..fileOffset = root.fileOffset;
+    }
     final guard = IfStatement(Not(call), EmptyStatement(), null)..fileOffset = root.fileOffset;
     root.replaceWith(guard);
     guard.then = root..parent = guard;
+  }
+}
+
+// Raya (SP-036): the compiler's own vector code for two shapes.
+const int _notRun = -0x7fffffffffffffff - 1;  // rayaNestNotRun: min int64
+
+extension on _RayaNests {
+  // 1 unsigned bytes, -1 signed bytes, 0 neither.
+  int _byteSign(Variable list) {
+    final name = _listClass[list]?.name;
+    if (name == 'Uint8List' || name == 'Uint8ClampedList') return 1;
+    if (name == 'Int8List') return -1;
+    return 0;
+  }
+
+  bool _isOne(Expression? e) => e != null && _intValue(e) == 1;
+  bool _isZero(Expression? e) => e == null || _intValue(e) == 0;
+
+  Expression _compare(Procedure target, Expression x, Expression y) {
+    return InstanceInvocation(
+      InstanceAccessKind.Instance,
+      x,
+      target.name,
+      Arguments([y]),
+      interfaceTarget: target,
+      functionType: FunctionType(
+        [coreTypes.numNonNullableRawType],
+        coreTypes.boolNonNullableRawType,
+        Nullability.nonNullable,
+      ),
+    );
+  }
+
+  /// `s0 < e0 ? rayaNestDotCodegen(a, b, e0 - s0, aBase + s0, bBase + s0,
+  /// cpu, kind) : notRun` for a byte dot product with unit strides, or null.
+  Expression? _dotCodegenCall(_Loop loop, _Match m) {
+    if (!codegen) return null;
+    final a = m.a!, b = m.b!;
+    final sa = _byteSign(a.list), sb = _byteSign(b.list);
+    if (sa == 0 || sa != sb) return null;
+    if (!_isOne(a.index.coef[loop.counter]) || !_isOne(b.index.coef[loop.counter])) return null;
+    final s0 = loop.start, e0 = loop.end;
+    Expression off(_Access x) => _add(_cloneOrNull(x.index.constant), _clone(s0)) ?? IntLiteral(0);
+    final call = StaticInvocation(
+      _dotCodegen,
+      Arguments([
+        VariableGet(a.list),
+        VariableGet(b.list),
+        _binary(_numMinus, _clone(e0), _clone(s0)),
+        off(a),
+        off(b),
+        StaticGet(_codegenCpu),
+        IntLiteral(sa < 0 ? 1 : 0),
+      ]),
+    );
+    return ConditionalExpression(
+      _compare(_numLess, _clone(s0), _clone(e0)),
+      call,
+      IntLiteral(_notRun),
+      coreTypes.intNonNullableRawType,
+    );
+  }
+
+  /// `s0 < e0 && s1 < e1 && rayaNestPolyCodegen(dst, x, y, e0 - s0,
+  /// e1 - s1, dBase + s0 + s1, xBase + s0, yBase + s1, cpu, kind) > 0` for
+  /// `dst[i + j + c] += x[i + c'] * y[j + c'']` over byte lists with an
+  /// Int32List, Uint32List, Int64List or Uint64List `dst`, or null.
+  Expression? _polyCodegenCall(_Match m) {
+    if (!codegen || m.reduce || m.loops.length != 2) return null;
+    final l0 = m.loops[0], l1 = m.loops[1];
+    final d = m.dst!;
+    if (!_isOne(d.index.coef[l0.counter]) || !_isOne(d.index.coef[l1.counter])) return null;
+    _Access? x, y;
+    for (final f in [m.a!, m.b!]) {
+      final c0 = f.index.coef[l0.counter], c1 = f.index.coef[l1.counter];
+      if (_isOne(c0) && _isZero(c1)) {
+        x = f;
+      } else if (_isZero(c0) && _isOne(c1)) {
+        y = f;
+      }
+    }
+    if (x == null || y == null) return null;
+    final sx = _byteSign(x.list), sy = _byteSign(y.list);
+    if (sx == 0 || sx != sy) return null;
+    final dName = _listClass[d.list]?.name;
+    final int wide;
+    if (dName == 'Int32List' || dName == 'Uint32List') {
+      wide = 0;
+    } else if (dName == 'Int64List' || dName == 'Uint64List') {
+      wide = 2;
+    } else {
+      return null;
+    }
+    final s0 = l0.start, e0 = l0.end, s1 = l1.start, e1 = l1.end;
+    Expression plus(Expression? base, Expression v) => _add(_cloneOrNull(base), v) ?? IntLiteral(0);
+    final call = StaticInvocation(
+      _polyCodegen,
+      Arguments([
+        VariableGet(d.list),
+        VariableGet(x.list),
+        VariableGet(y.list),
+        _binary(_numMinus, _clone(e0), _clone(s0)),
+        _binary(_numMinus, _clone(e1), _clone(s1)),
+        plus(d.index.constant, _binary(_numPlus, _clone(s0), _clone(s1))),
+        plus(x.index.constant, _clone(s0)),
+        plus(y.index.constant, _clone(s1)),
+        StaticGet(_codegenCpu),
+        IntLiteral((sx < 0 ? 1 : 0) | wide),
+      ]),
+    );
+    return LogicalExpression(
+      LogicalExpression(
+        _compare(_numLess, _clone(s0), _clone(e0)),
+        LogicalExpressionOperator.AND,
+        _compare(_numLess, _clone(s1), _clone(e1)),
+      ),
+      LogicalExpressionOperator.AND,
+      _compare(_numGreater, call, IntLiteral(0)),
+    );
   }
 }
 

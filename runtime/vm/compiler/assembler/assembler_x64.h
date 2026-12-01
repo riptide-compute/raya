@@ -507,6 +507,14 @@ class Assembler : public AssemblerBase {
     EmitUint8(0xC0 | ((reg & 7) << 3) | (rm & 7));
     if (imm >= 0) EmitUint8(imm);
   }
+  // Raya (SP-036): raw instruction bytes (the loop-nest code's AVX2 and
+  // AVX-512 encodings, raya_nest_codegen_x64.cc).
+  void RayaEmitBytes(const uint8_t* bytes, intptr_t length) {
+    for (intptr_t i = 0; i < length; i += 16) {
+      AssemblerBuffer::EnsureCapacity ensured(&buffer_);
+      for (intptr_t j = i; j < length && j < i + 16; j++) EmitUint8(bytes[j]);
+    }
+  }
   // Raya (SP-034): VEX.128.66.0F38.W0 opcode reg, vvvv, rm (AVX-VNNI).
   void EmitRayaVex66_0F38(int opcode, int reg, int vvvv, int rm) {
     AssemblerBuffer::EnsureCapacity ensured(&buffer_);

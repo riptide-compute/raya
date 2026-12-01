@@ -19,6 +19,18 @@
 #include "vm/os.h"
 #include "vm/raya_nest_kernels.h"
 
+#if defined(__linux__) || defined(__ANDROID__)
+#include <sys/auxv.h>
+#include <sys/prctl.h>
+#endif
+#if defined(__APPLE__)
+#include <sys/sysctl.h>
+#endif
+#if defined(_WIN32) && (defined(_M_X64) || defined(__x86_64__))
+#include <immintrin.h>  // _xgetbv
+#include <intrin.h>     // __cpuidex
+#endif
+
 namespace dart {
 
 DEFINE_FLAG(bool,
@@ -44,7 +56,88 @@ DEFINE_FLAG(bool,
             "Raya: use the widest loop-nest kernel of the family at every size "
             "(tests; normally Graviton3 keeps small nests on NEON).");
 
+DEFINE_FLAG(bool,
+            raya_nest_codegen,
+            true,
+            "Raya: let the vector code the AOT compiler emits in place run "
+            "byte dot products and polynomial products. Off: they go to the "
+            "kernels (or run as written).");
+DEFINE_FLAG(int,
+            raya_nest_codegen_isa,
+            -1,
+            "Raya: the compiler's loop-nest code paths allowed (tests), as a "
+            "mask of bits: arm64 1 NEON dot product, 2 SVE 256-bit; x64 256 "
+            "AVX2, 512 AVX-512 VNNI. -1: all this CPU has.");
+
 static std::atomic<int64_t> raya_nest_runs{0};
+
+// Raya (SP-036): the CPU features the compiler's inline loop-nest code
+// (vm/compiler/backend/raya_nest_codegen*.cc) may use. The code tests these
+// bits at run time, so one snapshot runs on any CPU of its architecture.
+// The bit values are RayaNestCodegen's (raya_nest_codegen.h).
+static int64_t RayaNestCodegenCpuBits() {
+  int64_t bits = 0;
+#if defined(__aarch64__) || defined(_M_ARM64)
+#if defined(__linux__) || defined(__ANDROID__)
+  const unsigned long hw = getauxval(AT_HWCAP);
+  if ((hw & (1ul << 20)) != 0) bits |= 1;  // HWCAP_ASIMDDP
+  // SVE with 256-bit vectors (PR_SVE_GET_VL, bytes in the low 16 bits).
+  if ((hw & (1ul << 22)) != 0 && (prctl(51, 0, 0, 0, 0) & 0xFFFF) == 32) {
+    bits |= 2;
+  }
+#elif defined(__APPLE__)
+  int v = 0;
+  size_t len = sizeof(v);
+  if (sysctlbyname("hw.optional.arm.FEAT_DotProd", &v, &len, nullptr, 0) ==
+          0 &&
+      v != 0) {
+    bits |= 1;
+  }
+#elif defined(_WIN32)
+  if (IsProcessorFeaturePresent(43)) bits |= 1;  // PF_ARM_V82_DP_...
+#endif
+#elif defined(__x86_64__) || defined(_M_X64)
+  uint32_t r[4] = {0, 0, 0, 0};
+  auto cpuid = [&](uint32_t leaf, uint32_t sub) {
+#if defined(_WIN32)
+    int info[4];
+    __cpuidex(info, static_cast<int>(leaf), static_cast<int>(sub));
+    for (int i = 0; i < 4; i++) r[i] = static_cast<uint32_t>(info[i]);
+#else
+    __asm__ volatile("cpuid"
+                     : "=a"(r[0]), "=b"(r[1]), "=c"(r[2]), "=d"(r[3])
+                     : "a"(leaf), "c"(sub));
+#endif
+  };
+  cpuid(0, 0);
+  if (r[0] < 7) return 0;
+  cpuid(1, 0);
+  const uint32_t ecx1 = r[2];
+  if ((ecx1 & (1u << 27)) == 0 || (ecx1 & (1u << 28)) == 0) return 0;
+  uint64_t xcr0 = 0;
+#if defined(_WIN32)
+  xcr0 = _xgetbv(0);
+#else
+  uint32_t lo = 0, hi = 0;
+  __asm__ volatile("xgetbv" : "=a"(lo), "=d"(hi) : "c"(0));
+  xcr0 = (static_cast<uint64_t>(hi) << 32) | lo;
+#endif
+  if ((xcr0 & 0x6) != 0x6) return 0;  // XMM and YMM state
+  cpuid(7, 0);
+  const uint32_t ebx7 = r[1], ecx7 = r[2];
+  const bool avx2 = (ebx7 & (1u << 5)) != 0;
+  const bool bmi2 = (ebx7 & (1u << 8)) != 0;
+  if (avx2 && bmi2) bits |= 256;
+  // AVX-512 F, BW, VL, VNNI and VBMI (VPERMB), with the opmask and ZMM state.
+  const bool zmm = (xcr0 & 0xE0) == 0xE0;
+  if (avx2 && bmi2 && zmm && (ebx7 & (1u << 16)) != 0 &&
+      (ebx7 & (1u << 30)) != 0 && (ebx7 & (1u << 31)) != 0 &&
+      (ecx7 & (1u << 11)) != 0 && (ecx7 & (1u << 1)) != 0) {
+    bits |= 512;
+  }
+#endif
+  return bits;
+}
 
 static void RayaNestTuning() {
   raya_nest::SetIsaCap(FLAG_raya_nest_isa);
@@ -216,12 +309,31 @@ DEFINE_NATIVE_ENTRY(Internal_rayaNestDot, 0, 8) {
 }
 
 DEFINE_NATIVE_ENTRY(Internal_rayaNestCount, 0, 1) {
+  if (RayaNestInt(arguments, 0) == 2) {
+    // Raya (SP-036): rayaNestCodegenCpu, read once per isolate group.
+    if (!FLAG_raya_nest_codegen) return Smi::New(0);
+    int64_t bits = RayaNestCodegenCpuBits();
+    if (FLAG_raya_nest_codegen_isa >= 0) bits &= FLAG_raya_nest_codegen_isa;
+    return Smi::New(bits);
+  }
   if (RayaNestInt(arguments, 0) == 1) {
     if (!FLAG_raya_nest_kernels) return Smi::New(0);
     RayaNestTuning();
     return Smi::New(raya_nest::ActiveIsa());
   }
   return Integer::New(raya_nest_runs.load(std::memory_order_relaxed));
+}
+
+
+// Raya (SP-036): the bodies of rayaNestDotCodegen / rayaNestPolyCodegen, which
+// run only where the AOT compiler didn't put its own code in their place:
+// "not run", so the kernel call and then the loops do the nest.
+DEFINE_NATIVE_ENTRY(Internal_rayaNestDotCodegen, 0, 7) {
+  return Integer::New(kMinInt64);
+}
+
+DEFINE_NATIVE_ENTRY(Internal_rayaNestPolyCodegen, 0, 10) {
+  return Smi::New(0);
 }
 
 }  // namespace dart

@@ -18,7 +18,7 @@
 // VMOptions=--no-raya-nest-kernels
 // VMOptions=--no-raya-simd-int-vectorize
 
-import 'raya:_internal' show rayaNestCount;
+import 'raya:_internal' show rayaNestCount, rayaNestCodegenCpu;
 import 'raya:io' show Platform;
 import 'raya:math';
 import 'raya:typed_data';
@@ -463,6 +463,13 @@ void main() {
   if (off || !aot) {
     Expect.equals(0, runs);
   } else if (isa != 0) {
-    Expect.isTrue(runs > 1000, 'the kernels ran');
+    // Raya (SP-036): with the compiler's own code on, the byte dot and
+    // polynomial products don't reach the kernels; on Arm's dot-product family
+    // (1) those are all the kernels there are.
+    if (rayaNestCodegenCpu == 0) {
+      Expect.isTrue(runs > 1000, 'the kernels ran');
+    } else if (isa != 1) {
+      Expect.isTrue(runs > 100, 'the kernels ran');
+    }
   }
 }

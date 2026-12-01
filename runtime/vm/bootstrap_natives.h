@@ -276,6 +276,8 @@ namespace dart {
   V(Internal_rayaNestRun, 27) /* Raya (SP-035) */                              \
   V(Internal_rayaNestDot, 8) /* Raya (SP-035) */                               \
   V(Internal_rayaNestCount, 1) /* Raya (SP-035) */                             \
+  V(Internal_rayaNestDotCodegen, 7) /* Raya (SP-036) */                        \
+  V(Internal_rayaNestPolyCodegen, 10) /* Raya (SP-036) */                      \
   V(Internal_makeFixedListUnmodifiable, 1)                                     \
   V(Internal_extractTypeArguments, 2)                                          \
   V(Internal_prependTypeArguments, 4)                                          \
