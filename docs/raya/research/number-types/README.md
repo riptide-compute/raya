@@ -97,7 +97,7 @@ The caret is commutative and associative and distributes over sum, $(A + B) \mat
 
 ## Multinumbers: polynomials in many variables
 
-**What it does.** `Multinumber` multiplies polynomials in many variables with integer coefficients: 15 terms in 20.6 µs against 253 µs for the object version (12×), the caret in 6.0 µs against 54 µs (9×), and 2,048 × 2,048 terms (4.2 M term pairs, 676 k result terms) in 0.61 s, where the object version is not feasible.
+**What it does.** `Multinumber` multiplies polynomials in many variables with integer coefficients: 15 terms in 20.6 µs against 253 µs for the object version (12×), the caret in 6.0 µs against 54 µs (9×), and 2,048 × 2,048 terms (4.2 M term pairs, 676 k result terms) in 0.61 s. The one-object-per-element version did not finish in 30 minutes; it takes 41 minutes at 512 terms and grows as n^4.0 (about 6 days at 2,048, extrapolated). For comparison, FLINT's `fmpz_mpoly` does the same product in about 9 ms, so for large sparse products FLINT remains the faster tool.
 
 **The mathematics.** A multinumber is an mset of polynumbers. The variables are $\alpha_n = [[n]]$, the mset holding the single polynumber [n], and sum, product and caret are defined exactly as before, one level up. The result is ordinary algebra in the variables $\alpha_0, \alpha_1, \ldots$.
 
@@ -221,7 +221,7 @@ Measured on AWS Graviton3 (Arm) and Intel Xeon (x86), one thread, against C (gcc
 | Möbius maxel, n = 64 | 82 µs | object version 748 µs |
 | Bipolynumber product, 32 × 32 | 0.47 ms | object version 1.10 s (2,300×) |
 | Multinumber product, 15 terms | 20.6 µs | object version 253 µs (12×); caret 6.0 µs against 54 µs (9×) |
-| Multinumber product, 2,048 × 2,048 terms | 0.61 s (4.2 M term pairs, 676 k result terms) | object version not feasible |
+| Multinumber product, 2,048 × 2,048 terms | 0.61 s (4.2 M term pairs, 676 k result terms) | object version did not finish in 30 min (41 min at 512 terms); FLINT fmpz_mpoly ≈ 9 ms |
 | Boxes of naturals up to n = 1,000: product | 42 µs, flat in n | object version 4.2 ms, growing with n (100×) |
 | Rationals with 8-bit parts: a + b | 100 ns | Raya BigInt rational 835 ns (8×); GMP mpq 78 ns |
 | Mset sum, alphabet 65,536 | 116 µs | Raya scalar loop 205 µs, `Map<int, int>` 3.1 ms |
