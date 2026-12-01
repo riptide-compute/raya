@@ -66,10 +66,12 @@ Raya 0.4.0 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Wi
 | | |
 |---|---|
 | **macOS and Linux** | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
-| **Windows (PowerShell)** | `irm https://riptidecompute.com/raya/install.ps1 \| iex` |
+| **Windows (PowerShell)** | `irm https://riptidecompute.com/install.ps1 \| iex` |
 | **Homebrew (macOS, Linux)** | `brew install riptide-compute/tap/raya` |
+| **APT (Ubuntu, Debian)** | `sudo apt install raya` from Riptide's signed APT repository: setup on [riptidecompute.com/install](https://riptidecompute.com/install) |
+| **Scoop (Windows)** | `scoop bucket add riptide https://github.com/riptide-compute/scoop-bucket` then `scoop install riptide/raya` |
 | **mise** | `mise use -g github:riptide-compute/raya` |
-| **Download** | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases): `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64`, `windows-x64`, checked against `SHA256SUMS`; each zip holds one `raya-sdk/` folder |
+| **Download** | from [Releases](https://github.com/riptide-compute/raya/releases): `raya-0.4.0-<os>-<arch>.zip` for `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64` and `windows-x64` (each zip holds one `raya-sdk/` folder), the macOS disk images `Raya-0.4.0-macos-arm64.dmg` / `Raya-0.4.0-macos-x64.dmg`, and the Windows installer `RayaSetup-0.4.0.exe`; checksums in `SHA256SUMS` |
 | **From source** | see [Build from source](#build-from-source) |
 
 The installers put the SDK in `~/.raya` (Windows: `%LOCALAPPDATA%\Raya`) and add its `bin` to your PATH;
@@ -82,14 +84,14 @@ Libraries come through Raya's package manager:
 ```sh
 raya create my_app      # a new project
 cd my_app
-raya pub add <package>  # add a dependency to pubspec.yaml
+raya add <package>      # add a dependency to pubspec.yaml
 raya run
 raya compile exe bin/my_app.ray   # one native executable
 ```
 
 ## Raya vs C and C++
 
-Apple M5 Pro, macOS 27.2.1, Apple clang 21.0.0 `-O3` (C++ `-std=c++20`). 15 runs of every variant in
+Apple M5 Pro, macOS 27.2.1, Apple clang 21.0.0 `-O3 -mcpu=native` (C++ `-std=c++20`), measured November 23, 2026. 15 runs of every variant in
 shuffled order, each started with the machine's load under 4.5; medians with 95% confidence intervals.
 Every result was checked: each language printed the same answer. Ratio = their time ÷ Raya's time
 (above 1 means Raya is faster).
@@ -185,8 +187,10 @@ Raya's own tools are written in Raya, so building Raya needs a Raya SDK first (t
 git clone https://github.com/riptide-compute/raya.git && cd raya
 tool/raya_bootstrap.sh --download            # a released Raya SDK to build with
 tool/raya_build.sh                            # builds the SDK and prints its path and version
-tool/raya_gate.sh                             # every guarding test
 ```
+
+Before a change lands, `tool/raya_gate.sh` builds the SDK again and runs every guarding test; see
+[Testing](docs/Testing.md#gate).
 
 The third-party packages are in the repository, so there is no dependency sync step. See
 [docs/Building.md](docs/Building.md) for each platform's toolchain.

@@ -1,5 +1,4 @@
-# The release gate's segments, in the order a host runs them (longest first). Same names as the GitHub workflow's
-# matrix (.github/workflows/release-gate.yml on ci/release-gate); segment.sh runs each one.
+# The release gate's segments, in the order a host runs them (longest first); segment.sh runs each one.
 # <segment>	<platforms: m = macos-arm64 + macos-x64, l = linux-x64 + linux-arm64, w = windows-x64>
 guards	mlw
 guards-release	mlw

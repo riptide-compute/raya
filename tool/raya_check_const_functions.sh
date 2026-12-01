@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# SP-022 guarding test: const functions (#1070; design in the monorepo,
-# docs/engine/const-functions.md).
+# SP-022 guarding test: const functions (docs/raya/language/const-functions.md).
 #
 # Card C1 (syntax, marker, body checks) runs the front end from source:
 #  - the shared parser's unit test and the parser suite's raya_const_functions

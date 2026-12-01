@@ -65,7 +65,7 @@ while read -r id selector opts; do
   [[ -z "$id" || "$id" == \#* ]] && continue
   # A suite lives in tests/<suite> or runtime/tests/<suite> (one of them, not both), and the selector's
   # pattern is a regex, as tools/test.py reads it: `ls a b` fails when either is missing and `find -path`
-  # takes a glob, which together skipped every guard (t_53121bfa).
+  # takes a glob, which together skipped every guard.
   suite="${selector%%/*}"
   # Optional tools/test.py options after the selector pick the configuration (#1099 VL2: `-c dart2js -r d8`).
   log="$log_dir/test-$id-$(echo "$selector $opts" | tr -c 'A-Za-z0-9_\n' '_').log"

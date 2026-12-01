@@ -19,10 +19,12 @@ Pick one. They all install the same SDK, which gives you one command: `raya`.
 | Method | Command |
 |---|---|
 | Install script (macOS, Linux) | `curl -fsSL https://riptidecompute.com/raya/install.sh \| sh` |
-| Install script (Windows PowerShell) | `irm https://riptidecompute.com/raya/install.ps1 \| iex` |
+| Install script (Windows PowerShell) | `irm https://riptidecompute.com/install.ps1 \| iex` |
 | Homebrew (macOS, Linux) | `brew install riptide-compute/tap/raya` |
+| APT (Ubuntu, Debian) | `sudo apt install raya`, after adding Riptide's APT repository ([riptidecompute.com/install](https://riptidecompute.com/install)) |
+| Scoop (Windows) | `scoop bucket add riptide https://github.com/riptide-compute/scoop-bucket`, then `scoop install riptide/raya` |
 | mise | `mise use -g github:riptide-compute/raya` |
-| Download | `raya-0.4.0-<os>-<arch>.zip` from [Releases](https://github.com/riptide-compute/raya/releases) |
+| Download | `raya-0.4.0-<os>-<arch>.zip`, the macOS `.dmg` or the Windows `RayaSetup-0.4.0.exe` from [Releases](https://github.com/riptide-compute/raya/releases) |
 
 > **Platforms:** macOS on Apple silicon (`macos-arm64`) and Intel (`macos-x64`), Linux x64 (`linux-x64`) and
 > arm64 (`linux-arm64`), and Windows x64 (`windows-x64`). A zip holds one folder, `raya-sdk/`; put its `bin`

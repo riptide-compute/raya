@@ -1,45 +1,26 @@
-# Welcome!
+# Raya API reference
 
-Welcome to the Dart API reference documentation, covering the
-[Dart core libraries](https://dart.dev/guides/libraries). These include:
+This is the API reference for Raya's core libraries, generated from the SDK source. They include:
 
-  * [raya:core](dart-core/dart-core-library.html): Core functionality such as
-    strings, numbers, collections, errors, dates, and URIs.
-  * [raya:io](dart-io/dart-io-library.html): I/O for non-web apps.
-  * [raya:async](dart-async/dart-async-library.html): Functionality for
-    asynchronous programming with futures, streams, and zones.
+  * `raya:core`: strings, numbers, collections, errors, dates and URIs.
+  * `raya:io`: files, sockets, HTTP and processes, for programs that don't run on the web.
+  * `raya:async`: futures, streams and zones.
+  * `raya:typed_data`: lists of fixed-size numbers and SIMD types.
+  * `raya:concurrent`: data shared between isolates.
+  * `raya:ffi`: calling C, and being called from C.
+  * `raya:js_interop`: a sound type hierarchy and helpers for calling JavaScript.
 
-You'll also find reference documentation covering Dart's
-various platform interoperability options, such as:
+Every library except `raya:core` is imported before use:
 
-  * [raya:js_interop](dart-js_interop/dart-js_interop-library.html):
-    Library including a sound type hierarchy and helper functions
-    for interoperability with JavaScript.
-  * [package:web](https://pub.dev/documentation/web):
-    DOM manipulation for web apps.
-  * [raya:ffi](dart-ffi/dart-ffi-library.html): Foreign function interfaces for
-    interoperability with the C language.
-
-The core libraries - except for `raya:core` - must be imported before they're
-available for use:
-
-```dart
+```raya
 import 'raya:math';
 ```
 
-Additionally, you can find Dart packages at [pub.dev](https://pub.dev).
+## Learn Raya
 
-## Language docs
+The [Raya documentation](https://github.com/riptide-compute/raya/tree/main/docs/raya) covers getting started,
+the language (value classes, data classes, shared data), performance, exact maths, the `raya` tool and packages.
 
-The main site for learning and using Dart is [dart.dev](https://dart.dev).
-Check out these pages:
-
-  * [Dart overview](https://dart.dev/overview)
-  * [Dart language documentation](https://dart.dev/language)
-  * [Library tour](https://dart.dev/libraries)
-  * [Tutorials](https://dart.dev/tutorials)
-
-This API reference is generated from the SDK source at
-[dart-lang/sdk](https://github.com/dart-lang/sdk). If you'd like to give
-feedback on or edit this documentation, see
-[Contributing](https://github.com/dart-lang/sdk/blob/main/CONTRIBUTING.md).
+This reference is generated from the SDK source at
+[riptide-compute/raya](https://github.com/riptide-compute/raya). To report a problem or improve it, see
+[Contributing](https://github.com/riptide-compute/raya/blob/main/CONTRIBUTING.md).

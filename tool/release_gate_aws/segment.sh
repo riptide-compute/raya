@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # One release-gate segment on this machine (macOS arm64, Linux x64/arm64, or Windows x64 under Git Bash), from the
-# root of a checkout whose SDK is already built (host.sh build). The same checks as the GitHub workflow's segments
-# (tool/raya_gate_ci.sh on ci/release-gate): every check in the segment runs, one line per check goes to
+# root of a checkout whose SDK is already built (host.sh build). Every check in the segment runs, one line per check goes to
 # $RAYA_CI_RESULTS (<status>\t<check>\t<detail>), and the exit status is 1 if any check failed.
 #
 # A check a platform can't run by design is recorded as SKIP with the reason (rec SKIP <check> <reason>).
