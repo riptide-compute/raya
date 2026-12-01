@@ -865,12 +865,6 @@ bool IntLoopVectorizer::ComputeWidths() {
     if (in->width == 64 && !CanWidenMul(op, 64, &u)) {
       return Reject("64-bit multiply whose operands aren't proven to fit 32 bits");
     }
-#if defined(TARGET_ARCH_X64)
-    // SSE has no byte multiply: compute it in 16-bit lanes.
-    if (in->width == 8) {
-      return Reject("byte multiply (x64)");
-    }
-#endif
   }
   // Dot products: s + a * b with a, b exact bytes.
   for (IntReduction* r : reductions_) {
@@ -879,10 +873,19 @@ bool IntLoopVectorizer::ComputeWidths() {
     if (mul == nullptr || mul->op_kind() != Token::kMUL) continue;
     Value* only = mul->input_use_list();
     if (only == nullptr || only->next_use() != nullptr) continue;
-    if (min_width_ != 8 || !RayaSimdIntDotUsable()) continue;
+    if (vlen_ != 16 || !RayaSimdIntDotUsable()) continue;
     Definition* a = mul->left()->definition();
     Definition* b = mul->right()->definition();
-    if (WidthOf(a) > 8 || WidthOf(b) > 8) continue;
+    // Each operand must come as bytes: a byte load or an invariant.
+    auto bytes = [&](Definition* d) {
+      if (Info(d) == nullptr) return true;
+      auto* load = d->AsLoadIndexed();
+      intptr_t size = 0;
+      bool u = false;
+      return load != nullptr && IntElement(load->class_id(), &size, &u) &&
+             size == 1;
+    };
+    if (!bytes(a) || !bytes(b)) continue;
     const Interval ia = OperandInterval(a), ib = OperandInterval(b);
     const bool ua = ia.lo >= 0 && ia.hi <= 255, ub = ib.lo >= 0 && ib.hi <= 255;
     const bool sa = ia.lo >= -128 && ia.hi <= 127,
@@ -1072,6 +1075,11 @@ bool IntLoopVectorizer::Analyze() {
   vlen_ = 16 / min_bytes;
   if (vlen_ < 4) vlen_ = 4;
   min_width_ = 128 / vlen_;
+#if defined(TARGET_ARCH_X64)
+  // SSE has no byte multiply or byte shifts: compute bytes in 16-bit lanes
+  // (loads, stores and dot products still move bytes).
+  if (min_width_ < 16) min_width_ = 16;
+#endif
   ComputeIntervals();
   if (!ComputeWidths()) return false;
   TRACE("RayaSimd: vectorising int loop B%" Pd " (%" Pd " blocks, %" Pd

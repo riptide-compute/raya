@@ -17,6 +17,7 @@
 #include "vm/compiler/backend/locations.h"
 #include "vm/compiler/backend/locations_helpers.h"
 #include "vm/compiler/backend/range_analysis.h"
+#include "vm/compiler/backend/raya_simd_int_ops.h"  // Raya (SP-034)
 #include "vm/compiler/ffi/native_calling_convention.h"
 #include "vm/compiler/jit/compiler.h"
 #include "vm/compiler/runtime_api.h"
@@ -4536,6 +4537,463 @@ DEFINE_EMIT(Int32x4Select,
   __ orps(mask, temp);
 }
 
+// Raya (SP-034): the integer vectoriser's lane ops on x64. The default is
+// SSE2 only (AOT code runs on any x86-64: gen_snapshot targets an unknown
+// CPU). --raya-simd-x64-native lets AOT code use what the build machine has:
+// SSE4.1 (PMULLD, PMULDQ) and the VNNI dot products (VPDPWSSD, VEX with
+// AVX-VNNI or EVEX with AVX512-VNNI + VL); the snapshot then needs a CPU
+// like it, as with -march=native. Every sequence is exact modulo 2^width
+// per lane, as the arm64 instruction it stands for.
+DEFINE_FLAG(bool,
+            raya_simd_x64_native,
+            false,
+            "Raya: in AOT code, let the integer vectoriser use this machine's "
+            "SSE4.1 and AVX-VNNI / AVX512-VNNI (like -march=native: the "
+            "snapshot then needs a CPU with them). Off: SSE2 only.");
+
+namespace {
+
+class RayaX64Lanes {
+ public:
+  explicit RayaX64Lanes(compiler::Assembler* assembler)
+      : a_(assembler),
+        native_(FLAG_raya_simd_x64_native),
+        sse41_(native_ && HostCPUFeatures::raya_sse41()),
+        avx_vnni_(native_ && HostCPUFeatures::raya_avx_vnni()),
+        avx512_vnni_(native_ && HostCPUFeatures::raya_avx512_vnni()) {}
+
+  static int Idx(intptr_t width) {
+    return width == 8 ? 0 : width == 16 ? 1 : width == 32 ? 2 : 3;
+  }
+  void Op66(int opcode, int reg, int rm, int imm = -1) {
+    a_->EmitRayaSse(0x66, -1, opcode, reg, rm, imm);
+  }
+  void Op66_38(int opcode, int reg, int rm) {
+    a_->EmitRayaSse(0x66, 0x38, opcode, reg, rm);
+  }
+  void Mov(int d, int s) {
+    if (d != s) Op66(0x6F, d, s);  // MOVDQA
+  }
+  void Zero(int d) { Op66(0xEF, d, d); }  // PXOR
+  void Ones(int d) { Op66(0x76, d, d); }  // PCMPEQD
+  void Add(intptr_t w, int d, int s) {
+    static const int k[] = {0xFC, 0xFD, 0xFE, 0xD4};
+    Op66(k[Idx(w)], d, s);
+  }
+  void Sub(intptr_t w, int d, int s) {
+    static const int k[] = {0xF8, 0xF9, 0xFA, 0xFB};
+    Op66(k[Idx(w)], d, s);
+  }
+  void UnpackLo(intptr_t w, int d, int s) {
+    static const int k[] = {0x60, 0x61, 0x62, 0x6C};
+    Op66(k[Idx(w)], d, s);
+  }
+  void UnpackHi(intptr_t w, int d, int s) {
+    static const int k[] = {0x68, 0x69, 0x6A, 0x6D};
+    Op66(k[Idx(w)], d, s);
+  }
+  // Shift by an immediate: ext 2 = logical right, 4 = arithmetic right,
+  // 6 = left (w 16, 32, 64; no arithmetic 64).
+  void Shift(intptr_t w, int ext, int d, intptr_t k) {
+    const int group = w == 16 ? 0x71 : w == 32 ? 0x72 : 0x73;
+    Op66(group, ext, d, static_cast<int>(k));
+  }
+  void Pshufd(int d, int s, int imm) { Op66(0x70, d, s, imm); }
+  // d (in place): the low / high half of its [w] lanes, extended to 2w.
+  void Extend(intptr_t w, bool is_unsigned, bool hi, int d, int t) {
+    Zero(t);
+    if (!is_unsigned) {
+      static const int k[] = {0x64, 0x65, 0x66};  // PCMPGTB/W/D: t = 0 > d
+      Op66(k[Idx(w)], t, d);
+    }
+    if (hi) {
+      UnpackHi(w, d, t);
+    } else {
+      UnpackLo(w, d, t);
+    }
+  }
+  // d = d * s, low [w] bits per lane (w 16, 32).
+  void MulLow(intptr_t w, int d, int s, int t1, int t2) {
+    if (w == 16) {
+      Op66(0xD5, d, s);  // PMULLW
+      return;
+    }
+    ASSERT(w == 32);
+    if (sse41_) {
+      Op66_38(0x40, d, s);  // PMULLD
+      return;
+    }
+    Mov(t1, d);
+    Op66(0xF4, d, s);  // PMULUDQ: lanes 0, 2
+    Shift(64, 2, t1, 32);
+    Mov(t2, s);
+    Shift(64, 2, t2, 32);
+    Op66(0xF4, t1, t2);  // lanes 1, 3
+    Pshufd(d, d, 0x08);
+    Pshufd(t1, t1, 0x08);
+    UnpackLo(32, d, t1);
+  }
+  // d = half of d times half of s, at 2w lanes.
+  void WideMul(intptr_t w,
+               bool is_unsigned,
+               bool hi,
+               int d,
+               int s,
+               int t1,
+               int t2,
+               int t3) {
+    if (w == 8) {
+      Extend(8, is_unsigned, hi, d, t3);
+      Mov(t1, s);
+      Extend(8, is_unsigned, hi, t1, t3);
+      Op66(0xD5, d, t1);  // PMULLW
+      return;
+    }
+    if (w == 16) {
+      Mov(t1, d);
+      Op66(0xD5, d, s);                      // PMULLW: low 16
+      Op66(is_unsigned ? 0xE4 : 0xE5, t1, s);  // PMULHUW / PMULHW
+      if (hi) {
+        UnpackHi(16, d, t1);
+      } else {
+        UnpackLo(16, d, t1);
+      }
+      return;
+    }
+    ASSERT(w == 32);
+    const int sel = hi ? 0xFA : 0x50;  // [2 2 3 3] / [0 0 1 1]
+    Pshufd(d, d, sel);
+    Pshufd(t1, s, sel);
+    if (is_unsigned) {
+      Op66(0xF4, d, t1);  // PMULUDQ
+    } else if (sse41_) {
+      Op66_38(0x28, d, t1);  // PMULDQ
+    } else {
+      // Signed from unsigned: a * b = ua * ub - 2^32 ((a < 0) b + (b < 0) a).
+      Mov(t2, d);
+      Shift(32, 4, t2, 31);
+      Op66(0xDB, t2, t1);  // PAND: b where a < 0
+      Mov(t3, t1);
+      Shift(32, 4, t3, 31);
+      Op66(0xDB, t3, d);  // a where b < 0
+      Add(32, t2, t3);
+      Shift(64, 6, t2, 32);
+      Op66(0xF4, d, t1);
+      Sub(64, d, t2);
+    }
+  }
+  // d (in place) = pairwise sums of its [w] lanes, at 2w.
+  void AddPairs(intptr_t w, bool is_unsigned, int d, int t1, int t2) {
+    const intptr_t w2 = 2 * w;
+    if (w == 32 && !is_unsigned) {
+      Pshufd(d, d, 0xD8);  // [0 2 1 3]
+      Mov(t1, d);
+      Extend(32, false, true, t1, t2);
+      Extend(32, false, false, d, t2);
+      Add(64, d, t1);
+      return;
+    }
+    Mov(t1, d);
+    Shift(w2, is_unsigned ? 2 : 4, t1, w);  // odd lanes
+    Shift(w2, 6, d, w);
+    Shift(w2, is_unsigned ? 2 : 4, d, w);  // even lanes
+    Add(w2, d, t1);
+  }
+  void Narrow(intptr_t w, int d, int s, int t1, int t2) {
+    if (w == 8) {
+      Ones(t1);
+      Shift(16, 2, t1, 8);  // 0x00FF
+      Op66(0xDB, d, t1);
+      Mov(t2, s);
+      Op66(0xDB, t2, t1);
+      Op66(0x67, d, t2);  // PACKUSWB
+    } else if (w == 16) {
+      Shift(32, 6, d, 16);
+      Shift(32, 4, d, 16);
+      Mov(t1, s);
+      Shift(32, 6, t1, 16);
+      Shift(32, 4, t1, 16);
+      Op66(0x6B, d, t1);  // PACKSSDW
+    } else {
+      a_->EmitRayaSse(-1, -1, 0xC6, d, s, 0x88);  // SHUFPS [d0 d2 s0 s2]
+    }
+  }
+  void Dot(bool is_unsigned, int acc, int x, int y, int t1, int t2, int t3) {
+    for (int half = 0; half < 2; half++) {
+      Mov(t1, x);
+      Extend(8, is_unsigned, half == 1, t1, t3);
+      Mov(t2, y);
+      Extend(8, is_unsigned, half == 1, t2, t3);
+      if (avx_vnni_) {
+        a_->EmitRayaVex66_0F38(0x52, acc, t1, t2);  // VPDPWSSD
+      } else if (avx512_vnni_) {
+        a_->EmitRayaEvex66_0F38(0x52, acc, t1, t2);
+      } else {
+        Op66(0xF5, t1, t2);  // PMADDWD
+        Add(32, acc, t1);
+      }
+    }
+  }
+  void Unary(intptr_t mask, int d, int t1, int t2) {
+    const intptr_t w = RayaIntMask::Width(mask);
+    const intptr_t k = RayaIntMask::Imm(mask);
+    switch (RayaIntMask::Op(mask)) {
+      case RayaIntOp::kNeg:
+        Mov(t1, d);
+        Zero(d);
+        Sub(w, d, t1);
+        break;
+      case RayaIntOp::kNot:
+        Ones(t1);
+        Op66(0xEF, d, t1);
+        break;
+      case RayaIntOp::kShl:
+        Shift(w, 6, d, k);
+        break;
+      case RayaIntOp::kUShr:
+        Shift(w, 2, d, k);
+        break;
+      case RayaIntOp::kSShr:
+        if (w < 64) {
+          Shift(w, 4, d, k);
+        } else {
+          Mov(t1, d);
+          Pshufd(t1, t1, 0xF5);
+          Shift(32, 4, t1, 31);  // the sign, as 64-bit lanes
+          if (k < 64) {
+            Shift(64, 2, d, k);
+            Shift(64, 6, t1, 64 - k);
+            Op66(0xEB, d, t1);  // POR
+          } else {
+            Mov(d, t1);
+          }
+        }
+        break;
+      case RayaIntOp::kUExtLo:
+        Extend(w, true, false, d, t1);
+        break;
+      case RayaIntOp::kUExtHi:
+        Extend(w, true, true, d, t1);
+        break;
+      case RayaIntOp::kSExtLo:
+        Extend(w, false, false, d, t1);
+        break;
+      case RayaIntOp::kSExtHi:
+        Extend(w, false, true, d, t1);
+        break;
+      case RayaIntOp::kUAddPairs:
+        AddPairs(w, true, d, t1, t2);
+        break;
+      case RayaIntOp::kSAddPairs:
+        AddPairs(w, false, d, t1, t2);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+  void Binary(intptr_t mask, int d, int s, int t1, int t2, int t3) {
+    const intptr_t w = RayaIntMask::Width(mask);
+    switch (RayaIntMask::Op(mask)) {
+      case RayaIntOp::kAdd:
+        Add(w, d, s);
+        break;
+      case RayaIntOp::kSub:
+        Sub(w, d, s);
+        break;
+      case RayaIntOp::kMul:
+        MulLow(w, d, s, t1, t2);
+        break;
+      case RayaIntOp::kAnd:
+        Op66(0xDB, d, s);
+        break;
+      case RayaIntOp::kOr:
+        Op66(0xEB, d, s);
+        break;
+      case RayaIntOp::kXor:
+        Op66(0xEF, d, s);
+        break;
+      case RayaIntOp::kNarrowPair:
+        Narrow(w, d, s, t1, t2);
+        break;
+      case RayaIntOp::kUMulLo:
+        WideMul(w, true, false, d, s, t1, t2, t3);
+        break;
+      case RayaIntOp::kUMulHi:
+        WideMul(w, true, true, d, s, t1, t2, t3);
+        break;
+      case RayaIntOp::kSMulLo:
+        WideMul(w, false, false, d, s, t1, t2, t3);
+        break;
+      case RayaIntOp::kSMulHi:
+        WideMul(w, false, true, d, s, t1, t2, t3);
+        break;
+      case RayaIntOp::kUAddWLo:
+      case RayaIntOp::kUAddWHi:
+      case RayaIntOp::kSAddWLo:
+      case RayaIntOp::kSAddWHi: {
+        const RayaIntOp op = RayaIntMask::Op(mask);
+        Mov(t1, s);
+        Extend(w, op == RayaIntOp::kUAddWLo || op == RayaIntOp::kUAddWHi,
+               op == RayaIntOp::kUAddWHi || op == RayaIntOp::kSAddWHi, t1, t2);
+        Add(2 * w, d, t1);
+        break;
+      }
+      default:
+        UNREACHABLE();
+    }
+  }
+  void Accumulate2(intptr_t mask, int acc, int x, int t1, int t2, int t3) {
+    const intptr_t w = RayaIntMask::Width(mask);
+    Mov(t1, x);
+    AddPairs(w, RayaIntMask::Op(mask) == RayaIntOp::kUAccPairs, t1, t2, t3);
+    Add(2 * w, acc, t1);
+  }
+  void Accumulate3(intptr_t mask,
+                   int acc,
+                   int x,
+                   int y,
+                   int t1,
+                   int t2,
+                   int t3,
+                   int t4) {
+    const intptr_t w = RayaIntMask::Width(mask);
+    const RayaIntOp op = RayaIntMask::Op(mask);
+    switch (op) {
+      case RayaIntOp::kMla:
+        Mov(t1, x);
+        MulLow(w, t1, y, t2, t3);
+        Add(w, acc, t1);
+        break;
+      case RayaIntOp::kUMlalLo:
+      case RayaIntOp::kUMlalHi:
+      case RayaIntOp::kSMlalLo:
+      case RayaIntOp::kSMlalHi:
+        Mov(t1, x);
+        WideMul(w, op == RayaIntOp::kUMlalLo || op == RayaIntOp::kUMlalHi,
+                op == RayaIntOp::kUMlalHi || op == RayaIntOp::kSMlalHi, t1, y,
+                t2, t3, t4);
+        Add(2 * w, acc, t1);
+        break;
+      case RayaIntOp::kUDot:
+        Dot(true, acc, x, y, t1, t2, t3);
+        break;
+      case RayaIntOp::kSDot:
+        Dot(false, acc, x, y, t1, t2, t3);
+        break;
+      default:
+        UNREACHABLE();
+    }
+  }
+
+ private:
+  compiler::Assembler* a_;
+  const bool native_;
+  const bool sse41_;
+  const bool avx_vnni_;
+  const bool avx512_vnni_;
+};
+
+}  // namespace
+
+DEFINE_EMIT(RayaIntZero, (XmmRegister result)) {
+  RayaX64Lanes(compiler->assembler()).Zero(result);
+}
+
+DEFINE_EMIT(RayaIntUnary,
+            (SameAsFirstInput,
+             XmmRegister d,
+             Temp<XmmRegister> t1,
+             Temp<XmmRegister> t2)) {
+  RayaX64Lanes(compiler->assembler()).Unary(instr->mask(), d, t1, t2);
+}
+
+DEFINE_EMIT(RayaIntBinary,
+            (SameAsFirstInput,
+             XmmRegister d,
+             XmmRegister s,
+             Temp<XmmRegister> t1,
+             Temp<XmmRegister> t2,
+             Temp<XmmRegister> t3,
+             Temp<XmmRegister> t4)) {
+  RayaX64Lanes lanes(compiler->assembler());
+  int src = s;
+  if (src == d) {  // x op x: keep the second operand
+    lanes.Mov(t4, src);
+    src = t4;
+  }
+  lanes.Binary(instr->mask(), d, src, t1, t2, t3);
+}
+
+DEFINE_EMIT(RayaIntAccumulate2,
+            (SameAsFirstInput,
+             XmmRegister acc,
+             XmmRegister x,
+             Temp<XmmRegister> t1,
+             Temp<XmmRegister> t2,
+             Temp<XmmRegister> t3)) {
+  RayaX64Lanes(compiler->assembler()).Accumulate2(instr->mask(), acc, x, t1, t2, t3);
+}
+
+DEFINE_EMIT(RayaIntAccumulate3,
+            (SameAsFirstInput,
+             XmmRegister acc,
+             XmmRegister x,
+             XmmRegister y,
+             Temp<XmmRegister> t1,
+             Temp<XmmRegister> t2,
+             Temp<XmmRegister> t3,
+             Temp<XmmRegister> t4)) {
+  RayaX64Lanes(compiler->assembler())
+      .Accumulate3(instr->mask(), acc, x, y, t1, t2, t3, t4);
+}
+
+DEFINE_EMIT(RayaIntSplat, (XmmRegister result, Register value)) {
+  RayaX64Lanes lanes(compiler->assembler());
+  __ movq(result, value);
+  switch (RayaIntMask::Width(instr->mask())) {
+    case 8:
+      lanes.UnpackLo(8, result, result);
+      FALL_THROUGH;
+    case 16:
+      __ EmitRayaSse(0xF2, -1, 0x70, result, result, 0);  // PSHUFLW
+      lanes.Pshufd(result, result, 0);
+      break;
+    case 32:
+      lanes.Pshufd(result, result, 0);
+      break;
+    default:
+      lanes.UnpackLo(64, result, result);
+      break;
+  }
+}
+
+DEFINE_EMIT(RayaIntReduce,
+            (Register out,
+             XmmRegister a,
+             Temp<Register> temp,
+             Temp<XmmRegister> high)) {
+  RayaX64Lanes lanes(compiler->assembler());
+  __ movq(out, a);
+  lanes.Pshufd(high, a, 0xEE);
+  __ movq(temp, high);
+  switch (RayaIntMask::Op(instr->mask())) {
+    case RayaIntOp::kReduceAdd:
+      __ addq(out, temp);
+      break;
+    case RayaIntOp::kReduceAnd:
+      __ andq(out, temp);
+      break;
+    case RayaIntOp::kReduceOr:
+      __ orq(out, temp);
+      break;
+    case RayaIntOp::kReduceXor:
+      __ xorq(out, temp);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
 // Map SimdOpInstr::Kind-s to corresponding emit functions. Uses the following
 // format:
 //
@@ -4598,7 +5056,14 @@ DEFINE_EMIT(Int32x4Select,
   CASE(Int32x4WithFlagZ)                                                       \
   CASE(Int32x4WithFlagW)                                                       \
   ____(Int32x4WithFlag)                                                        \
-  SIMPLE(Int32x4Select)
+  SIMPLE(Int32x4Select)                                                        \
+  SIMPLE(RayaIntZero)                                                          \
+  SIMPLE(RayaIntUnary)                                                         \
+  SIMPLE(RayaIntBinary)                                                        \
+  SIMPLE(RayaIntAccumulate2)                                                   \
+  SIMPLE(RayaIntAccumulate3)                                                   \
+  SIMPLE(RayaIntSplat)                                                         \
+  SIMPLE(RayaIntReduce)
 
 LocationSummary* SimdOpInstr::MakeLocationSummary(Zone* zone, bool opt) const {
   switch (kind()) {
