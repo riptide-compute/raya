@@ -492,6 +492,43 @@ class Assembler : public AssemblerBase {
   void movq(const Address& dst, const Immediate& imm);
 
   // Destination and source are reversed for some reason.
+  // Raya (SP-034): one register-register SSE instruction,
+  // [prefix] [REX] 0F [38 | 3A] opcode ModRM(11, reg, rm) [imm8] (map and
+  // imm -1: none). The integer vectoriser's lowerings (il_x64.cc) use it.
+  void EmitRayaSse(int prefix, int map, int opcode, int reg, int rm,
+                   int imm = -1, bool rex_w = false) {
+    AssemblerBuffer::EnsureCapacity ensured(&buffer_);
+    if (prefix >= 0) EmitUint8(prefix);
+    const int rex = (rex_w ? 8 : 0) | ((reg & 8) ? 4 : 0) | ((rm & 8) ? 1 : 0);
+    if (rex != 0) EmitUint8(0x40 | rex);
+    EmitUint8(0x0F);
+    if (map >= 0) EmitUint8(map);
+    EmitUint8(opcode);
+    EmitUint8(0xC0 | ((reg & 7) << 3) | (rm & 7));
+    if (imm >= 0) EmitUint8(imm);
+  }
+  // Raya (SP-034): VEX.128.66.0F38.W0 opcode reg, vvvv, rm (AVX-VNNI).
+  void EmitRayaVex66_0F38(int opcode, int reg, int vvvv, int rm) {
+    AssemblerBuffer::EnsureCapacity ensured(&buffer_);
+    EmitUint8(0xC4);
+    EmitUint8(((reg & 8) ? 0 : 0x80) | 0x40 | ((rm & 8) ? 0 : 0x20) | 0x02);
+    EmitUint8(((~vvvv & 0xF) << 3) | 0x01);
+    EmitUint8(opcode);
+    EmitUint8(0xC0 | ((reg & 7) << 3) | (rm & 7));
+  }
+  // Raya (SP-034): EVEX.128.66.0F38.W0 opcode reg, vvvv, rm (AVX512-VNNI
+  // with AVX512VL), registers 0-15, no masking.
+  void EmitRayaEvex66_0F38(int opcode, int reg, int vvvv, int rm) {
+    AssemblerBuffer::EnsureCapacity ensured(&buffer_);
+    EmitUint8(0x62);
+    EmitUint8(((reg & 8) ? 0 : 0x80) | 0x40 | ((rm & 8) ? 0 : 0x20) | 0x10 |
+              0x02);
+    EmitUint8(((~vvvv & 0xF) << 3) | 0x04 | 0x01);
+    EmitUint8(0x08);
+    EmitUint8(opcode);
+    EmitUint8(0xC0 | ((reg & 7) << 3) | (rm & 7));
+  }
+
   void movq(Register dst, XmmRegister src) {
     EmitQ(src, dst, 0x7E, 0x0F, 0x66);
   }

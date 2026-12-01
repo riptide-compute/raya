@@ -40,6 +40,16 @@ class HostCPUFeatures : public AllStatic {
     DEBUG_ASSERT(initialized_);
     return abm_supported_ && !FLAG_target_unknown_cpu;
   }
+  // Raya (SP-034): what this host CPU and OS support, read with CPUID and
+  // XGETBV, whatever --target-unknown-cpu says. AOT code uses them only
+  // under --raya-simd-x64-native (the snapshot then needs a CPU like this
+  // one); JIT code could use them directly.
+  static bool raya_ssse3() { return raya_ssse3_; }
+  static bool raya_sse41() { return raya_sse41_; }
+  static bool raya_avx2() { return raya_avx2_; }
+  static bool raya_avx512() { return raya_avx512_; }  // F + BW + VL
+  static bool raya_avx512_vnni() { return raya_avx512_vnni_; }
+  static bool raya_avx_vnni() { return raya_avx_vnni_; }
 
  private:
   static const char* hardware_;
@@ -47,6 +57,13 @@ class HostCPUFeatures : public AllStatic {
   static bool sse4_1_supported_;
   static bool popcnt_supported_;
   static bool abm_supported_;
+  static bool raya_ssse3_;
+  static bool raya_sse41_;
+  static bool raya_avx2_;
+  static bool raya_avx512_;
+  static bool raya_avx512_vnni_;
+  static bool raya_avx_vnni_;
+  static void RayaProbe();
 #if defined(DEBUG)
   static bool initialized_;
 #endif
