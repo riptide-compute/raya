@@ -35,6 +35,10 @@
 #if defined(__clang__) && (defined(__x86_64__) || defined(_M_X64))
 #define RAYA_NEST_X64 1
 #include <immintrin.h>
+#if defined(__linux__)
+#include <sys/syscall.h>
+#include <unistd.h>
+#endif
 #endif
 
 #if defined(__clang__) && (defined(__aarch64__) || defined(_M_ARM64))
@@ -382,6 +386,7 @@ typedef void (*GemmFn)(int32_t* tmp, const uint8_t* apanel,
 struct GemmKernel {
   GemmFn fn;
   const char* name;
+  int64_t mr;      // rows per A panel
   int64_t kgroup;  // K padding
   int64_t nblock;  // column block
   bool a_shifted;  // A packed as A ^ 0x80, colsum correction
@@ -926,12 +931,39 @@ void PackBArm(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
   const int64_t kb = p.kpad / 8;
   memset(out, 0, p.npad * p.kpad);
   if (bj == 1 && bk != 1) {
-    // Row-major K x N: transpose 8 x 8 byte tiles through the 8 columns
-    // of each block.
+    // Row-major K x N: a block of 8 columns x 8 k is the 8 x 8 byte
+    // transpose of 8 rows (column c's 8 k at c * 8).
     for (int64_t jb = 0; jb * kArmNr < n; jb++) {
       const int64_t cols = n - jb * kArmNr < kArmNr ? n - jb * kArmNr : kArmNr;
       uint8_t* o = out + jb * kb * 64;
-      for (int64_t k = 0; k < kn; k++) {
+      int64_t k = 0;
+      if (cols == kArmNr) {
+        for (; k + 8 <= kn; k += 8) {
+          const uint8_t* s = src + b.base + bk * (k0 + k) + jb * kArmNr;
+          uint8x8_t r[8];
+          for (int q = 0; q < 8; q++) r[q] = vld1_u8(s + bk * q);
+          const uint8x8x2_t t01 = vtrn_u8(r[0], r[1]), t23 = vtrn_u8(r[2], r[3]);
+          const uint8x8x2_t t45 = vtrn_u8(r[4], r[5]), t67 = vtrn_u8(r[6], r[7]);
+          const uint16x4x2_t u02 = vtrn_u16(vreinterpret_u16_u8(t01.val[0]), vreinterpret_u16_u8(t23.val[0]));
+          const uint16x4x2_t u13 = vtrn_u16(vreinterpret_u16_u8(t01.val[1]), vreinterpret_u16_u8(t23.val[1]));
+          const uint16x4x2_t u46 = vtrn_u16(vreinterpret_u16_u8(t45.val[0]), vreinterpret_u16_u8(t67.val[0]));
+          const uint16x4x2_t u57 = vtrn_u16(vreinterpret_u16_u8(t45.val[1]), vreinterpret_u16_u8(t67.val[1]));
+          const uint32x2x2_t v04 = vtrn_u32(vreinterpret_u32_u16(u02.val[0]), vreinterpret_u32_u16(u46.val[0]));
+          const uint32x2x2_t v15 = vtrn_u32(vreinterpret_u32_u16(u13.val[0]), vreinterpret_u32_u16(u57.val[0]));
+          const uint32x2x2_t v26 = vtrn_u32(vreinterpret_u32_u16(u02.val[1]), vreinterpret_u32_u16(u46.val[1]));
+          const uint32x2x2_t v37 = vtrn_u32(vreinterpret_u32_u16(u13.val[1]), vreinterpret_u32_u16(u57.val[1]));
+          uint8_t* ok = o + (k / 8) * 64;
+          vst1_u8(ok + 0, vreinterpret_u8_u32(v04.val[0]));
+          vst1_u8(ok + 8, vreinterpret_u8_u32(v15.val[0]));
+          vst1_u8(ok + 16, vreinterpret_u8_u32(v26.val[0]));
+          vst1_u8(ok + 24, vreinterpret_u8_u32(v37.val[0]));
+          vst1_u8(ok + 32, vreinterpret_u8_u32(v04.val[1]));
+          vst1_u8(ok + 40, vreinterpret_u8_u32(v15.val[1]));
+          vst1_u8(ok + 48, vreinterpret_u8_u32(v26.val[1]));
+          vst1_u8(ok + 56, vreinterpret_u8_u32(v37.val[1]));
+        }
+      }
+      for (; k < kn; k++) {
         const uint8_t* s = src + b.base + bk * (k0 + k) + jb * kArmNr;
         uint8_t* ok = o + (k / 8) * 64 + (k & 7);
         for (int64_t c = 0; c < cols; c++) ok[(c / 2) * 16 + (c % 2) * 8] = s[c];
@@ -972,10 +1004,104 @@ void PackBX64Rows(uint8_t* out, int32_t* colsum, const Array& b, int64_t n,
   memset(colsum, 0, p.npad * 4);
   for (int64_t k = 0; k < kn; k++) {
     const uint8_t* s = src + b.base + bk * (k0 + k);
-    uint8_t* o = out + (k / 4) * 128 + (k & 3);
-    for (int64_t j = 0; j < n; j++) {
-      o[(j / kX64Nr) * kq * 128 + (j % kX64Nr) * 4] = s[j];
-      colsum[j] += s[j];
+    for (int64_t j = 0; j < n; j++) colsum[j] += s[j];
+  }
+  // Four rows at a time: 16 columns of 4 bytes from four 16-byte loads.
+  static const uint8_t kZero[16] = {};
+  for (int64_t k = 0; k < kn; k += 4) {
+    const uint8_t* r[4];
+    for (int q = 0; q < 4; q++) {
+      r[q] = k + q < kn ? src + b.base + bk * (k0 + k + q) : nullptr;
+    }
+    uint8_t* o = out + (k / 4) * 128;
+    int64_t j = 0;
+    for (; j + 16 <= n; j += 16) {
+      __m128i v[4];
+      for (int q = 0; q < 4; q++) {
+        v[q] = _mm_loadu_si128(reinterpret_cast<const __m128i*>(r[q] != nullptr ? r[q] + j : kZero));
+      }
+      const __m128i ab0 = _mm_unpacklo_epi8(v[0], v[1]), ab1 = _mm_unpackhi_epi8(v[0], v[1]);
+      const __m128i cd0 = _mm_unpacklo_epi8(v[2], v[3]), cd1 = _mm_unpackhi_epi8(v[2], v[3]);
+      uint8_t* dst = o + (j / kX64Nr) * kq * 128 + (j % kX64Nr) * 4;
+      _mm_storeu_si128(reinterpret_cast<__m128i*>(dst), _mm_unpacklo_epi16(ab0, cd0));
+      _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + 16), _mm_unpackhi_epi16(ab0, cd0));
+      _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + 32), _mm_unpacklo_epi16(ab1, cd1));
+      _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + 48), _mm_unpackhi_epi16(ab1, cd1));
+    }
+    for (; j < n; j++) {
+      uint8_t* dst = o + (j / kX64Nr) * kq * 128 + (j % kX64Nr) * 4;
+      for (int q = 0; q < 4; q++) dst[q] = r[q] != nullptr ? r[q][j] : 0;
+    }
+  }
+}
+
+// AMX-INT8 (Sapphire Rapids): TDPBUUD multiplies unsigned bytes by unsigned
+// bytes, 16 x 16 int32 outputs per tile from 16 x 64 bytes of A and 16 x 64
+// bytes of B (four k per column). 32 x 32 outputs per step in four tiles.
+// A panel: 32 rows x kpad bytes (kpad a multiple of 64); B: the x64 pack
+// above, whose 128-byte rows hold 32 columns x 4 k (a tile is half a row).
+constexpr int64_t kAmxMr = 32;
+
+struct alignas(64) AmxTileConfig {
+  uint8_t palette;
+  uint8_t start_row;
+  uint8_t reserved[14];
+  uint16_t colsb[16];
+  uint8_t rows[16];
+};
+
+__attribute__((target("amx-tile,amx-int8"))) void GemmX64Amx(
+    int32_t* tmp, const uint8_t* apanel, const uint8_t* bpack,
+    const int32_t* colsum, const GemmPack& p) {
+  (void)colsum;
+  AmxTileConfig cfg;
+  memset(&cfg, 0, sizeof(cfg));
+  cfg.palette = 1;
+  for (int t = 0; t < 8; t++) {
+    cfg.colsb[t] = 64;
+    cfg.rows[t] = 16;
+  }
+  _tile_loadconfig(&cfg);
+  const int64_t kb = p.kpad / 64;
+  const int64_t kq = p.kpad / 4;
+  const int64_t ld = p.npad * 4;
+  for (int64_t jb = 0; jb < p.npad / kX64Nr; jb++) {
+    const uint8_t* bp = bpack + jb * kq * 128;
+    _tile_zero(0);
+    _tile_zero(1);
+    _tile_zero(2);
+    _tile_zero(3);
+    for (int64_t k = 0; k < kb; k++) {
+      _tile_loadd(4, apanel + k * 64, p.kpad);
+      _tile_loadd(5, apanel + 16 * p.kpad + k * 64, p.kpad);
+      _tile_loadd(6, bp + k * 16 * 128, 128);
+      _tile_loadd(7, bp + k * 16 * 128 + 64, 128);
+      _tile_dpbuud(0, 4, 6);
+      _tile_dpbuud(1, 4, 7);
+      _tile_dpbuud(2, 5, 6);
+      _tile_dpbuud(3, 5, 7);
+    }
+    int32_t* t = tmp + jb * kX64Nr;
+    _tile_stored(0, t, ld);
+    _tile_stored(1, t + 16, ld);
+    _tile_stored(2, t + 16 * p.npad, ld);
+    _tile_stored(3, t + 16 * p.npad + 16, ld);
+  }
+  _tile_release();
+}
+
+void PackAAmx(uint8_t* out, const Array& a, int64_t i0, int64_t rows,
+              int64_t ai, int64_t ak, int64_t k0, int64_t kn,
+              const GemmPack& p) {
+  const uint8_t* src = static_cast<const uint8_t*>(a.data);
+  memset(out, 0, p.kpad * kAmxMr);
+  for (int64_t r = 0; r < rows; r++) {
+    const int64_t row = a.base + ai * (i0 + r) + ak * k0;
+    uint8_t* o = out + r * p.kpad;
+    if (ak == 1) {
+      memcpy(o, src + row, kn);
+    } else {
+      for (int64_t k = 0; k < kn; k++) o[k] = src[row + ak * k];
     }
   }
 }
@@ -1000,6 +1126,17 @@ Isa DetectIsa() {
   const bool f = (b >> 16) & 1, bw = (b >> 30) & 1, vl = (b >> 31) & 1;
   const bool vnni = (c >> 11) & 1;
   if (!(f && bw && vl && vnni)) return kIsaNone;
+  const bool amx = ((d >> 24) & 1) && ((d >> 25) & 1);  // AMX-TILE, AMX-INT8
+#if defined(__linux__)
+  // Linux hands out the tile data state on request (ARCH_REQ_XCOMP_PERM,
+  // XFEATURE_XTILEDATA).
+  if (amx && (xlo & (3u << 17)) == (3u << 17) &&
+      syscall(SYS_arch_prctl, 0x1023, 18) == 0) {
+    return kIsaX64Amx;
+  }
+#else
+  (void)amx;
+#endif
   return kIsaX64Vnni;
 #elif defined(RAYA_NEST_ARM64)
 #if defined(__linux__) || defined(__ANDROID__)
@@ -1061,12 +1198,15 @@ const CorrKernel* PickCorr(Isa isa, Elem welem, bool poly) {
 
 const GemmKernel* PickGemm(Isa isa) {
 #if defined(RAYA_NEST_X64)
-  static const GemmKernel kX64 = {GemmX64Busd, "x64-vnni-gemm-vpdpbusd", 4,
+  static const GemmKernel kX64 = {GemmX64Busd, "x64-vnni-gemm-vpdpbusd", 8, 4,
                                   kX64Nr, true, PackAX64, PackBX64Rows};
+  static const GemmKernel kAmx = {GemmX64Amx, "x64-amx-gemm-tdpbuud", kAmxMr, 64,
+                                  kX64Nr, false, PackAAmx, PackBX64Rows};
+  if (isa >= kIsaX64Amx) return &kAmx;
   if (isa >= kIsaX64Vnni) return &kX64;
 #endif
 #if defined(RAYA_NEST_ARM64)
-  static const GemmKernel kArm = {GemmNeonMmla, "arm64-ummla-gemm", 8, kArmNr,
+  static const GemmKernel kArm = {GemmNeonMmla, "arm64-ummla-gemm", 8, 8, kArmNr,
                                   false, PackAArm, PackBArm};
   if (isa >= kIsaArmI8mm && isa < kIsaX64Vnni) return &kArm;
 #endif
@@ -1375,8 +1515,9 @@ bool RunGemm(const Nest& n, const Array& A, const Array& B, int li, int lj,
   ArenaScope arena;
   uint8_t* bpack = static_cast<uint8_t*>(arena.Take(p.npad * p.kpad));
   int32_t* colsum = static_cast<int32_t*>(arena.Take(p.npad * 4));
-  uint8_t* apanel = static_cast<uint8_t*>(arena.Take(p.kpad * 8));
-  int32_t* tmp = static_cast<int32_t*>(arena.Take(8 * p.npad * 4));
+  const int64_t mr = k->mr;
+  uint8_t* apanel = static_cast<uint8_t*>(arena.Take(p.kpad * mr));
+  int32_t* tmp = static_cast<int32_t*>(arena.Take(mr * p.npad * 4));
   if (bpack == nullptr || colsum == nullptr || apanel == nullptr || tmp == nullptr) {
     *what = "gemm: out of memory";
     return false;
@@ -1387,8 +1528,8 @@ bool RunGemm(const Nest& n, const Array& A, const Array& B, int li, int lj,
     GemmPack pc = p;
     pc.kpad = RoundUp(kn, k->kgroup);
     k->pack_b(bpack, colsum, B, N, bk, bj, k0, kn, pc);
-    for (int64_t i0 = 0; i0 < M; i0 += 8) {
-      const int64_t rows = M - i0 < 8 ? M - i0 : 8;
+    for (int64_t i0 = 0; i0 < M; i0 += mr) {
+      const int64_t rows = M - i0 < mr ? M - i0 : mr;
       k->pack_a(apanel, A, i0, rows, ai, ak, k0, kn, pc);
       k->fn(tmp, apanel, bpack, colsum, pc);
       for (int64_t r = 0; r < rows; r++) {
