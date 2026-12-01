@@ -11396,7 +11396,9 @@ class SimdOpInstr : public Definition {
   PRINT_OPERANDS_TO_SUPPORT
   // Raya (SP-008): the kind's name, for IL tests (il_matchers).
   const char* KindName() const;
-  DECLARE_ATTRIBUTE(KindName())
+  // Raya (SP-034): "op.width" of a RayaInt* kind (else ""), for IL tests.
+  const char* LaneOpName() const;
+  DECLARE_ATTRIBUTES_NAMED(("kind", "lane_op"), (KindName(), LaneOpName()))
 
 #define FIELD_LIST(F)                                                          \
   F(const Kind, kind_)                                                         \

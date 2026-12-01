@@ -1,0 +1,162 @@
+// Raya (SP-034) guarding test: the arm64 AOT graphs of integer loops hold the
+// lane ops the integer vectoriser is meant to pick:
+//  - a byte dot product s += a[i] * b[i] is UDOT (signed bytes: SDOT) into
+//    a zeroed 4 x 32 vector, then UADALP into the 2 x 64 accumulator;
+//  - the polynumber product c[i + j] += a_i * b[j] (bytes into Int32List) is
+//    UMULL / UMULL2 (8 -> 16 bits) and UADDW / UADDW2 (16 -> 32) per
+//    16 elements, with the invariant a_i splatted (DUP);
+//  - c[i] = c[i] + a[i] * b[i] on Int16List is one MLA;
+//  - an int32 x int32 product summed into an int is SMULL / SMULL2;
+//  - bytes added into bytes stay byte lanes (wrapping: the store reads the low
+//    8 bits);
+//  - an int64 x int64 product is not vectorised (no 64-bit lane multiply, and
+//    the operands aren't proven to fit 32 bits).
+// On other targets the graphs are not checked (x64 lowers the same SimdOps).
+
+import 'raya:ffi';
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+import 'package:vm/testing/il_matchers.ray';
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+int dotU8(Uint8List a, Uint8List b) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+int dotS8(Int8List a, Int8List b) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void poly(Uint8List a, Uint8List b, Int32List c) {
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void mla16(Int16List a, Int16List b, Int16List c) {
+  for (var i = 0; i < c.length; i++) {
+    c[i] = c[i] + a[i] * b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+int dot32(Int32List a, Int32List b) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void addBytes(Uint8List a, Uint8List b, Uint8List c) {
+  for (var i = 0; i < c.length; i++) {
+    c[i] = a[i] + b[i];
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void mul64(Int64List a, Int64List b, Int64List c) {
+  for (var i = 0; i < c.length; i++) {
+    c[i] = a[i] * b[i];
+  }
+}
+
+bool get _arm64 => Abi.current() == Abi.macosArm64 || Abi.current() == Abi.iosArm64 ||
+    Abi.current() == Abi.androidArm64 || Abi.current() == Abi.linuxArm64 || Abi.current() == Abi.fuchsiaArm64;
+
+Map<String, int> _ops(FlowGraph graph) {
+  final ops = <String, int>{};
+  for (final block in graph.blocks()) {
+    for (final instr in [...?block['d'], ...?block['is']]) {
+      final o = instr['o'] as String;
+      var name = o;
+      if (o == 'SimdOp') {
+        final d = instr['d'] as List;
+        name = d.length > 1 && (d[1] as String).isNotEmpty ? 'Lane:${d[1]}' : 'SimdOp:${d[0]}';
+      }
+      ops[name] = (ops[name] ?? 0) + 1;
+    }
+  }
+  return ops;
+}
+
+void _expectOps(FlowGraph graph, Map<String, int> atLeast, {List<String> none = const []}) {
+  if (!_arm64) return;
+  final ops = _ops(graph);
+  atLeast.forEach((op, n) {
+    if ((ops[op] ?? 0) < n) throw 'Expected at least $n $op, got ${ops[op] ?? 0}: $ops';
+  });
+  for (final op in none) {
+    if (ops.containsKey(op)) throw 'Expected no $op: $ops';
+  }
+}
+
+void matchIL$dotU8(FlowGraph graph) => _expectOps(graph, {'Lane:udot.8': 1, 'Lane:uaccp.32': 1});
+void matchIL$dotS8(FlowGraph graph) => _expectOps(graph, {'Lane:sdot.8': 1, 'Lane:saccp.32': 1});
+void matchIL$poly(FlowGraph graph) => _expectOps(graph, {
+      'Lane:umullo.8': 1,
+      'Lane:umulhi.8': 1,
+      'Lane:uaddwlo.16': 2,
+      'Lane:uaddwhi.16': 2,
+    });
+void matchIL$mla16(FlowGraph graph) => _expectOps(graph, {'Lane:mla.16': 1}, none: ['Lane:mul.16']);
+void matchIL$dot32(FlowGraph graph) => _expectOps(graph, {'Lane:smullo.32': 1, 'Lane:smulhi.32': 1, 'Lane:add.64': 2});
+void matchIL$addBytes(FlowGraph graph) => _expectOps(graph, {'Lane:add.8': 1}, none: ['Lane:add.16']);
+void matchIL$mul64(FlowGraph graph) => _expectOps(graph, {}, none: ['Lane:add.64', 'Lane:smullo.32']);
+
+void main() {
+  final a = Uint8List(100), b = Uint8List(100);
+  for (var i = 0; i < 100; i++) {
+    a[i] = i * 7;
+    b[i] = 255 - i;
+  }
+  var want = 0;
+  for (var i = 0; i < 100; i++) want += a[i] * b[i];
+  Expect.equals(want, dotU8(a, b));
+  final sa = Int8List.fromList(a), sb = Int8List.fromList(b);
+  want = 0;
+  for (var i = 0; i < 100; i++) want += sa[i] * sb[i];
+  Expect.equals(want, dotS8(sa, sb));
+  final c = Int32List(199);
+  poly(a, b, c);
+  Expect.equals(a[0] * b[0], c[0]);
+  final x = Int16List.fromList([for (var i = 0; i < 40; i++) i * 1000 - 20000]);
+  final y = Int16List.fromList([for (var i = 0; i < 40; i++) 300 - i * 17]);
+  final z = Int16List(40);
+  mla16(x, y, z);
+  Expect.equals((x[3] * y[3]).toSigned(16), z[3]);
+  final p = Int32List.fromList([for (var i = 0; i < 40; i++) i * 100000007]);
+  want = 0;
+  for (var i = 0; i < 40; i++) want += p[i] * p[i];
+  Expect.equals(want, dot32(p, p));
+  final o = Uint8List(100);
+  addBytes(a, b, o);
+  Expect.equals((a[5] + b[5]) & 255, o[5]);
+  final q = Int64List.fromList([for (var i = 0; i < 40; i++) i << 40]);
+  final r = Int64List(40);
+  mul64(q, q, r);
+  Expect.equals(q[3] * q[3], r[3]);
+}

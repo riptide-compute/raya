@@ -3,6 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 #include "vm/compiler/backend/il.h"
+#include "vm/compiler/backend/raya_simd_int_ops.h"  // Raya (SP-034)
 
 #include "platform/assert.h"
 #include "platform/globals.h"
@@ -8901,6 +8902,23 @@ const char* SimdOpInstr::KindName() const {
 #undef CASE
   };
   return kNames[kind()];
+}
+
+// Raya (SP-034).
+const char* SimdOpInstr::LaneOpName() const {
+  switch (kind()) {
+    case kRayaIntUnary:
+    case kRayaIntBinary:
+    case kRayaIntAccumulate2:
+    case kRayaIntAccumulate3:
+    case kRayaIntSplat:
+    case kRayaIntReduce:
+      return Thread::Current()->zone()->PrintToString(
+          "%s.%" Pd, RayaIntOpName(RayaIntMask::Op(mask())),
+          RayaIntMask::Width(mask()));
+    default:
+      return "";
+  }
 }
 
 Definition* SimdOpInstr::Canonicalize(FlowGraph* flow_graph) {
