@@ -93,6 +93,12 @@ const char* IsaName(Isa isa);
 // written nothing. *what (if not null) is the kernel's name, or why not.
 bool Run(const Nest& nest, const char** what);
 
+// A one-loop sum returned rather than stored (s += a[..] * b[..]): the sum
+// of the products as Raya's int (modulo 2^64) in *sum, or false having read
+// nothing it would act on. Only nest.a, nest.b, trip[0] and depth (1) are
+// used.
+bool RunDot(const Nest& nest, int64_t* sum, const char** what);
+
 // The nest exactly as the loops would run it, in loop order (tests).
 void RunScalar(const Nest& nest);
 

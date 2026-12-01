@@ -372,6 +372,58 @@ static int Test(int iters) {
     }
     printf("%-18s lengths 1..300: %d kernel runs\n", isa, ran);
   }
+  // Dot products (RunDot): every length 0..600 and some long ones, edges.
+  for (int cap : caps) {
+    if (cap == kIsaNone) continue;
+    SetIsaCap(cap);
+    const char* isa = IsaName(ActiveIsa());
+    int ran = 0;
+    for (int64_t len = 0; len <= 700; len++) {
+      const int64_t n = len <= 600 ? len : (len - 600) * 4099 + 77;
+      for (int es = 0; es < 2; es++) {
+        const Elem e = es == 0 ? kU8 : kI8;
+        Buf a = MakeBuf(e, n + 5), b = MakeBuf(e, n + 3);
+        Fill(&a, len % 5 == 0 ? 1 : (len % 5 == 1 ? 2 : 0));
+        Fill(&b, len % 7 == 0 ? 1 : (len % 7 == 1 ? 2 : 0));
+        Nest d;
+        memset(&d, 0, sizeof(d));
+        d.depth = 1;
+        d.trip[0] = n;
+        const bool rev = (len % 3) == 2;
+        d.a = {a.bytes.data(), a.length, e, rev ? n + 1 : len % 4, {rev ? -1 : 1}};
+        d.b = {b.bytes.data(), b.length, e, rev ? n - 1 + (len % 2) : len % 3, {rev ? -1 : 1}};
+        int64_t got = 0;
+        const char* what = "";
+        if (!RunDot(d, &got, &what)) continue;
+        ran++;
+        uint64_t want = 0;
+        for (int64_t i = 0; i < n; i++) {
+          const int64_t x = e == kU8 ? a.bytes[d.a.base + d.a.coef[0] * i]
+                                     : static_cast<int8_t>(a.bytes[d.a.base + d.a.coef[0] * i]);
+          const int64_t y = e == kU8 ? b.bytes[d.b.base + d.b.coef[0] * i]
+                                     : static_cast<int8_t>(b.bytes[d.b.base + d.b.coef[0] * i]);
+          want += static_cast<uint64_t>(x * y);
+        }
+        if (static_cast<uint64_t>(got) != want) {
+          printf("FAIL %s dot (%s) n %lld elem %d: %lld != %lld\n", isa, what, (long long)n, e,
+                 (long long)got, (long long)want);
+          g_fail++;
+        }
+        // One past the end: refused.
+        Nest r = d;
+        r.a.length = rev ? n : d.a.base + n - 1;
+        if (n > 0 && RunDot(r, &got, nullptr)) {
+          printf("FAIL %s dot: out of range ran\n", isa);
+          g_fail++;
+        }
+      }
+    }
+    printf("%-18s dot: %d kernel runs\n", isa, ran);
+    if (ran == 0) {
+      printf("FAIL %s: dot never ran\n", isa);
+      g_fail++;
+    }
+  }
   SetIsaCap(-1);
   printf(g_fail ? "FAILED %d\n" : "PASS\n", g_fail);
   return g_fail ? 1 : 0;
@@ -438,6 +490,20 @@ static int Bench() {
   std::vector<int16_t> h(16);
   for (auto& v : h) v = static_cast<int16_t>(Rnd());
   const char* what = "";
+  for (int64_t n : {4096, 65536, 1048576}) {
+    Nest d;
+    memset(&d, 0, sizeof(d));
+    d.depth = 1;
+    d.trip[0] = n;
+    d.a = Arr(a.data(), n, kU8, 0, 1, 0);
+    d.b = Arr(b.data(), n, kU8, 0, 1, 0);
+    int64_t s = 0;
+    volatile int64_t sink = 0;
+    Emit("dot", n, "kernel", (RunDot(d, &s, &what), what), Measure([&] {
+      RunDot(d, &s, nullptr);
+      sink = sink + s;
+    }));
+  }
   for (int64_t n : {64, 256, 1024, 4096}) {
     Nest p;
     memset(&p, 0, sizeof(p));
