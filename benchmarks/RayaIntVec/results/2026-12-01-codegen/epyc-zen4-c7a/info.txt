@@ -1,0 +1,7 @@
+host: epyc-zen4-c7a
+Model name:                              AMD EPYC 9R14
+BIOS Model name:                         AMD EPYC 9R14  CPU @ 2.6GHz
+features: avx2 avx512_vnni avx512bw avx512f avx512vl 
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Ubuntu clang version 18.1.3 (1ubuntu1)
+build: the SP-036 code (raya-private 60f70529685)
