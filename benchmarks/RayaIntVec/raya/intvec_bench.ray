@@ -1,0 +1,403 @@
+// Raya (SP-034) benchmark: integer count loops written as plain Raya (the
+// integer vectoriser's job) against the same loops written by hand with
+// raya:simd intrinsics (riptorch maths/riptide_number_types), and against C
+// (benchmarks/RayaIntVec/c/intvec_bench.c, gcc -O3 -march=native). Each row
+// is checked against a scalar reference before it is timed.
+//
+//   AOT-compile, then: intvec_bench <case> <size> <label>
+//   cases: dot (u8 . u8), poly (u8 counts, int64 and int32 products),
+//          maxel (0/1 n x n, row form and dot form), fir (u8 signal, int16
+//          taps), conv2d (3 x 3 on n x n bytes)
+// One JSON line per implementation: ns per operation, best of 5 blocks of at
+// least 60 ms.
+
+import 'raya:convert';
+import 'raya:io';
+import 'raya:math' as math;
+import 'raya:typed_data';
+
+int sink = 0;
+late String caseName, label;
+late int size;
+
+void emit(String impl, double ns) {
+  print(jsonEncode({
+    'case': caseName,
+    'size': size,
+    'impl': impl,
+    'label': label,
+    'ns': double.parse(ns.toStringAsPrecision(5)),
+  }));
+}
+
+double measure(int Function(int reps) body) {
+  sink ^= body(1);
+  var reps = 1;
+  while (true) {
+    final sw = Stopwatch()..start();
+    sink ^= body(reps);
+    if (sw.elapsedMilliseconds >= 60 || reps > (1 << 40)) break;
+    reps *= sw.elapsedMilliseconds < 8 ? 8 : 2;
+  }
+  var best = double.infinity;
+  for (var b = 0; b < 5; b++) {
+    final sw = Stopwatch()..start();
+    sink ^= body(reps);
+    final ns = sw.elapsedMicroseconds * 1000.0 / reps;
+    if (ns < best) best = ns;
+  }
+  return best;
+}
+
+void check(bool ok, String what) {
+  if (!ok) {
+    stderr.writeln('MISMATCH $caseName $size: $what');
+    exit(3);
+  }
+}
+
+final rng = math.Random(20261201);
+Uint8List bytes(int n, int max) {
+  final a = Uint8List(n);
+  for (var i = 0; i < n; i++) a[i] = rng.nextInt(max + 1);
+  return a;
+}
+
+@pragma('vm:never-inline')
+int ref(int a, int b) => a * b;
+
+// ---- the intrinsics (riptide_number_types simd.ray) ------------------------
+
+int _u8(int lane, int k) => (lane >> (8 * k)) & 0xff;
+
+extension NumberTypesInt32x4 on Int32x4 {
+  @pragma('raya:simd', 'i32x4.udot')
+  Int32x4 udot(Int32x4 a, Int32x4 b) {
+    int lane(int acc, int p, int q) =>
+        acc + _u8(p, 0) * _u8(q, 0) + _u8(p, 1) * _u8(q, 1) + _u8(p, 2) * _u8(q, 2) + _u8(p, 3) * _u8(q, 3);
+    return Int32x4(lane(x, a.x, b.x), lane(y, a.y, b.y), lane(z, a.z, b.z), lane(w, a.w, b.w));
+  }
+
+  int get laneSum => x + y + z + w;
+}
+
+int roundUp(int n, int m) => (n + m - 1) ~/ m * m;
+
+// ---- plain Raya ------------------------------------------------------------
+
+@pragma('vm:never-inline')
+int dotPlain(Uint8List a, Uint8List b) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+@pragma('vm:never-inline')
+int dotIntrinsic(Int32x4List a, Int32x4List b) {
+  var acc = Int32x4(0, 0, 0, 0);
+  var s = 0;
+  for (var i = 0; i < a.length; i++) {
+    acc = acc.udot(a[i], b[i]);
+    if ((i & 1023) == 1023) {
+      s += acc.laneSum;
+      acc = Int32x4(0, 0, 0, 0);
+    }
+  }
+  return s + acc.laneSum;
+}
+
+// The polynumber product, as Wildberger defines it: every pair of counts.
+@pragma('vm:never-inline')
+void polyPlain64(Uint8List a, Uint8List b, Int64List c) {
+  c.fillRange(0, c.length, 0);
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void polyPlain32(Uint8List a, Uint8List b, Int32List c) {
+  c.fillRange(0, c.length, 0);
+  for (var i = 0; i < a.length; i++) {
+    final ai = a[i];
+    for (var j = 0; j < b.length; j++) {
+      c[i + j] += ai * b[j];
+    }
+  }
+}
+
+// riptide_number_types convolveU8Dot: reversed b in 16 shifted copies, four
+// outputs per pass, one UDOT per 16 count pairs (setup timed too).
+@pragma('vm:never-inline')
+Int64List polyIntrinsic(Uint8List a, Uint8List b) {
+  final n = a.length, m = b.length;
+  final na = roundUp(n, 16);
+  final a8 = Uint8List(na)..setRange(0, n, a);
+  final p = na;
+  final len = roundUp(p + m + na + 16, 16);
+  final rev = Uint8List(len + 16);
+  for (var j = 0; j < m; j++) {
+    rev[p + m - 1 - j] = b[j];
+  }
+  final copies = List<Int32x4List>.generate(16, (r) {
+    final s = Uint8List(len);
+    s.setRange(0, len, rev, r);
+    return Int32x4List.view(s.buffer, 0, len >> 4);
+  });
+  final va = Int32x4List.view(a8.buffer, 0, na >> 4);
+  final c = Int64List(n + m - 1);
+  final zero = Int32x4(0, 0, 0, 0);
+  final total = n + m - 1;
+  var k = 0;
+  for (; k + 4 <= total; k += 4) {
+    final s0 = p + m - 1 - k;
+    final c0 = copies[s0 & 15], c1 = copies[(s0 - 1) & 15], c2 = copies[(s0 - 2) & 15], c3 = copies[(s0 - 3) & 15];
+    final q0 = s0 >> 4, q1 = (s0 - 1) >> 4, q2 = (s0 - 2) >> 4, q3 = (s0 - 3) >> 4;
+    final lo = k - m + 1 > 0 ? k - m + 1 : 0;
+    final hi = k + 3 < n - 1 ? k + 3 : n - 1;
+    var a0 = zero, a1 = zero, a2 = zero, a3 = zero;
+    for (var beta = lo >> 4; beta <= hi >> 4; beta++) {
+      final x = va[beta];
+      a0 = a0.udot(x, c0[q0 + beta]);
+      a1 = a1.udot(x, c1[q1 + beta]);
+      a2 = a2.udot(x, c2[q2 + beta]);
+      a3 = a3.udot(x, c3[q3 + beta]);
+    }
+    c[k] = a0.laneSum;
+    c[k + 1] = a1.laneSum;
+    c[k + 2] = a2.laneSum;
+    c[k + 3] = a3.laneSum;
+  }
+  for (; k < total; k++) {
+    final s = p + m - 1 - k;
+    final cr = copies[s & 15];
+    final q = s >> 4;
+    final lo = k - m + 1 > 0 ? k - m + 1 : 0;
+    final hi = k < n - 1 ? k : n - 1;
+    var acc = zero;
+    for (var beta = lo >> 4; beta <= hi >> 4; beta++) {
+      acc = acc.udot(va[beta], cr[q + beta]);
+    }
+    c[k] = acc.laneSum;
+  }
+  return c;
+}
+
+// Maxel product C = A B of n x n count matrices: row form (C row += a_ik B
+// row k) and dot form (C_ij = row i of A . column j of B, B transposed).
+@pragma('vm:never-inline')
+void maxelRows(Uint8List a, Uint8List b, Int32List c, int n) {
+  c.fillRange(0, c.length, 0);
+  for (var i = 0; i < n; i++) {
+    for (var k = 0; k < n; k++) {
+      final aik = a[i * n + k];
+      if (aik == 0) continue;
+      final rc = i * n, rb = k * n;
+      for (var j = 0; j < n; j++) {
+        c[rc + j] += aik * b[rb + j];
+      }
+    }
+  }
+}
+
+@pragma('vm:never-inline')
+void maxelDot(Uint8List a, Uint8List bt, Int32List c, int n) {
+  for (var i = 0; i < n; i++) {
+    for (var j = 0; j < n; j++) {
+      final ra = i * n, rb = j * n;
+      var s = 0;
+      for (var k = 0; k < n; k++) {
+        s += a[ra + k] * bt[rb + k];
+      }
+      c[i * n + j] = s;
+    }
+  }
+}
+
+// riptide_number_types DenseMaxel._u8dot: four columns per pass (inputs
+// already packed: n a multiple of 16).
+@pragma('vm:never-inline')
+void maxelIntrinsic(Int32x4List va, Int32x4List vb, Int32List c, int n) {
+  final blocks = n >> 4;
+  final zero = Int32x4(0, 0, 0, 0);
+  for (var k = 0; k < n; k++) {
+    final ra = k * blocks;
+    for (var j = 0; j + 4 <= n; j += 4) {
+      var c0 = zero, c1 = zero, c2 = zero, c3 = zero;
+      final r0 = j * blocks, r1 = r0 + blocks, r2 = r1 + blocks, r3 = r2 + blocks;
+      for (var beta = 0; beta < blocks; beta++) {
+        final x = va[ra + beta];
+        c0 = c0.udot(x, vb[r0 + beta]);
+        c1 = c1.udot(x, vb[r1 + beta]);
+        c2 = c2.udot(x, vb[r2 + beta]);
+        c3 = c3.udot(x, vb[r3 + beta]);
+      }
+      c[k * n + j] = c0.laneSum;
+      c[k * n + j + 1] = c1.laneSum;
+      c[k * n + j + 2] = c2.laneSum;
+      c[k * n + j + 3] = c3.laneSum;
+    }
+  }
+}
+
+// FIR: y[i] = sum over k of h[k] x[i + k] (bytes, int16 taps, int32 out),
+// written tap by tap so the inner loop runs over the signal.
+@pragma('vm:never-inline')
+void firPlain(Uint8List x, Int16List h, Int32List y) {
+  y.fillRange(0, y.length, 0);
+  final n = y.length;
+  for (var k = 0; k < h.length; k++) {
+    final hk = h[k];
+    for (var i = 0; i < n; i++) {
+      y[i] += hk * x[i + k];
+    }
+  }
+}
+
+// 3 x 3 convolution of an n x n byte image (valid region), int16 kernel.
+@pragma('vm:never-inline')
+void conv2dPlain(Uint8List src, int n, Int16List k, Int32List out) {
+  out.fillRange(0, out.length, 0);
+  final ow = n - 2;
+  for (var dy = 0; dy < 3; dy++) {
+    for (var dx = 0; dx < 3; dx++) {
+      final kv = k[dy * 3 + dx];
+      for (var y = 0; y < ow; y++) {
+        final o = y * ow, s = (y + dy) * n + dx;
+        for (var x = 0; x < ow; x++) {
+          out[o + x] += kv * src[s + x];
+        }
+      }
+    }
+  }
+}
+
+void main(List<String> args) {
+  caseName = args[0];
+  size = int.parse(args[1]);
+  label = args.length > 2 ? args[2] : '';
+  final n = size;
+  switch (caseName) {
+    case 'dot':
+      final a = bytes(n, 255), b = bytes(n, 255);
+      var want = 0;
+      for (var i = 0; i < n; i++) want += ref(a[i], b[i]);
+      check(dotPlain(a, b) == want, 'dot plain');
+      emit('plain', measure((reps) {
+        var s = 0;
+        for (var r = 0; r < reps; r++) s += dotPlain(a, b);
+        return s;
+      }));
+      final va = Int32x4List.view(a.buffer), vb = Int32x4List.view(b.buffer);
+      check(dotIntrinsic(va, vb) == want, 'dot intrinsic');
+      emit('intrinsic', measure((reps) {
+        var s = 0;
+        for (var r = 0; r < reps; r++) s += dotIntrinsic(va, vb);
+        return s;
+      }));
+    case 'poly':
+      final a = bytes(n, 255), b = bytes(n, 255);
+      final want = Int64List(2 * n - 1);
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) want[i + j] += ref(a[i], b[j]);
+      }
+      final c64 = Int64List(2 * n - 1), c32 = Int32List(2 * n - 1);
+      polyPlain64(a, b, c64);
+      polyPlain32(a, b, c32);
+      for (var k = 0; k < 2 * n - 1; k++) {
+        check(c64[k] == want[k] && c32[k] == want[k], 'poly plain $k');
+      }
+      final ci = polyIntrinsic(a, b);
+      for (var k = 0; k < 2 * n - 1; k++) check(ci[k] == want[k], 'poly intrinsic $k');
+      emit('plain_i64', measure((reps) {
+        for (var r = 0; r < reps; r++) polyPlain64(a, b, c64);
+        return c64[n];
+      }));
+      emit('plain_i32', measure((reps) {
+        for (var r = 0; r < reps; r++) polyPlain32(a, b, c32);
+        return c32[n];
+      }));
+      emit('intrinsic', measure((reps) {
+        var s = 0;
+        for (var r = 0; r < reps; r++) s += polyIntrinsic(a, b)[n];
+        return s;
+      }));
+    case 'maxel':
+      final a = bytes(n * n, 1), b = bytes(n * n, 1);
+      final bt = Uint8List(n * n);
+      for (var i = 0; i < n; i++) {
+        for (var j = 0; j < n; j++) bt[j * n + i] = b[i * n + j];
+      }
+      final want = Int32List(n * n);
+      for (var i = 0; i < n; i++) {
+        for (var k = 0; k < n; k++) {
+          for (var j = 0; j < n; j++) want[i * n + j] += ref(a[i * n + k], b[k * n + j]);
+        }
+      }
+      final c1 = Int32List(n * n), c2 = Int32List(n * n), c3 = Int32List(n * n);
+      maxelRows(a, b, c1, n);
+      maxelDot(a, bt, c2, n);
+      final va = Int32x4List.view(a.buffer), vb = Int32x4List.view(bt.buffer);
+      maxelIntrinsic(va, vb, c3, n);
+      for (var k = 0; k < n * n; k++) {
+        check(c1[k] == want[k] && c2[k] == want[k] && c3[k] == want[k], 'maxel $k');
+      }
+      emit('plain_rows', measure((reps) {
+        for (var r = 0; r < reps; r++) maxelRows(a, b, c1, n);
+        return c1[1];
+      }));
+      emit('plain_dot', measure((reps) {
+        for (var r = 0; r < reps; r++) maxelDot(a, bt, c2, n);
+        return c2[1];
+      }));
+      emit('intrinsic', measure((reps) {
+        for (var r = 0; r < reps; r++) maxelIntrinsic(va, vb, c3, n);
+        return c3[1];
+      }));
+    case 'fir':
+      const taps = 16;
+      final x = bytes(n + taps, 255);
+      final h = Int16List(taps);
+      for (var k = 0; k < taps; k++) h[k] = rng.nextInt(65536) - 32768;
+      final y = Int32List(n);
+      firPlain(x, h, y);
+      for (var i = 0; i < n; i++) {
+        var s = 0;
+        for (var k = 0; k < taps; k++) s += ref(h[k], x[i + k]);
+        check(y[i] == s.toSigned(32), 'fir $i');
+      }
+      emit('plain', measure((reps) {
+        for (var r = 0; r < reps; r++) firPlain(x, h, y);
+        return y[1];
+      }));
+    case 'conv2d':
+      final src = bytes(n * n, 255);
+      final k = Int16List(9);
+      for (var i = 0; i < 9; i++) k[i] = rng.nextInt(512) - 256;
+      final out = Int32List((n - 2) * (n - 2));
+      conv2dPlain(src, n, k, out);
+      final ow = n - 2;
+      for (var y = 0; y < ow; y++) {
+        for (var x = 0; x < ow; x++) {
+          var s = 0;
+          for (var dy = 0; dy < 3; dy++) {
+            for (var dx = 0; dx < 3; dx++) s += ref(k[dy * 3 + dx], src[(y + dy) * n + x + dx]);
+          }
+          check(out[y * ow + x] == s, 'conv2d $x $y');
+        }
+      }
+      emit('plain', measure((reps) {
+        for (var r = 0; r < reps; r++) conv2dPlain(src, n, k, out);
+        return out[1];
+      }));
+    default:
+      stderr.writeln('unknown case $caseName');
+      exit(2);
+  }
+  if (sink == 42) print('');
+}
