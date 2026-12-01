@@ -336,6 +336,13 @@ Uint16List c16(Uint16List x) => Uint16List.fromList(x);
 void main() {
   final args = Platform.executableArguments.join(' ');
   final off = args.contains('--no-raya-nest-kernels') || args.contains('--raya-nest-isa=0');
+  // The pass is AOT only: under the JIT the nests run as written.
+  final exe = Platform.executable, script = Platform.script.path;
+  final aot = exe.contains('aotruntime') ||
+      exe.contains('precompiled') ||
+      script.endsWith('.so') ||
+      script.endsWith('.aotsnapshot') ||
+      script.endsWith('.snapshot');
   final isa = rayaNestCount(1);
   final runs0 = rayaNestCount(0);
   if (off) Expect.equals(0, isa);
@@ -452,8 +459,8 @@ void main() {
   }
 
   final runs = rayaNestCount(0) - runs0;
-  print('raya-nest: kernel family $isa, $runs kernel runs');
-  if (off) {
+  print('raya-nest: kernel family $isa, $runs kernel runs${aot ? '' : ' (JIT: none expected)'}');
+  if (off || !aot) {
     Expect.equals(0, runs);
   } else if (isa != 0) {
     Expect.isTrue(runs > 1000, 'the kernels ran');
