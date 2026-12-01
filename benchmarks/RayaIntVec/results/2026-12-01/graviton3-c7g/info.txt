@@ -1,0 +1,6 @@
+host: graviton3-c7g
+Model name:                              Neoverse-V1
+BIOS Model name:                         AWS Graviton3 AWS Graviton3 CPU @ 2.6GHz
+Flags: asimddp i8mm sve 
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+635388fc SP-034: benchmark: the C dot product runs once per repetition

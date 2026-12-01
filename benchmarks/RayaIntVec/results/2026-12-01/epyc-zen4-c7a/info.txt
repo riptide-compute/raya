@@ -1,0 +1,6 @@
+host: epyc-zen4-c7a
+Model name:                              AMD EPYC 9R14
+BIOS Model name:                         AMD EPYC 9R14  CPU @ 2.6GHz
+Flags: avx2 avx512_vnni avx512bw avx512f avx512vl 
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+635388fc SP-034: benchmark: the C dot product runs once per repetition
