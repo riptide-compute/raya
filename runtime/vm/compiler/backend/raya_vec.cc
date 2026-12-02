@@ -320,6 +320,7 @@ bool ParamMatches(Zone* zone,
                   P p,
                   const VecClass& self,
                   const VecClass& other) {
+  if (p == P::kVoid) return true;  // a void result: anything
   if (type.IsNull() || type.IsNullable()) return false;
   VecClass v;
   switch (p) {
@@ -343,7 +344,7 @@ bool ParamMatches(Zone* zone,
              strcmp(String::Handle(zone, cls.Name()).ToCString(), want) == 0;
     }
     case P::kVoid:
-      return type.IsVoidType();
+      return true;  // the result isn't used
   }
   return false;
 }
