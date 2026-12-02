@@ -551,6 +551,7 @@ struct InstrAttrs {
   M(RayaVecLoad, kNoGC) /* Raya (SP-040) */                                    \
   M(RayaVecStore, kNoGC) /* Raya (SP-040) */                                   \
   M(RayaVecGather, kNoGC) /* Raya (SP-040) */                                  \
+  M(RayaVecCheck, kNoGC) /* Raya (SP-040) */                                   \
   M(Suspend, _)
 
 #define FOR_EACH_STEM_INSTRUCTION(M)                                           \
@@ -11580,8 +11581,9 @@ class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
   V(FAdd, 2) V(FSub, 2) V(FMul, 2) V(FDiv, 2) V(FMin, 2) V(FMax, 2)            \
   V(FNeg, 1) V(FAbs, 1) V(FSqrt, 1) V(FFloor, 1) V(FCeil, 1) V(FTrunc, 1)      \
   V(FRint, 1) V(FFma, 3) V(FCmpEq, 2) V(FCmpNe, 2) V(FCmpLt, 2)                 \
-  /* a * b + c fused with negations (raya_vec.cc folds them): -(a * b) + c, */ \
-  /* a * b - c, -(a * b) - c. */                                               \
+  /* FFma's inputs are (c, a, b): c + a * b, the accumulator first, so */     \
+  /* VFMADD231 / FMLA write it in place. With negations folded in */           \
+  /* (raya_vec.cc): c - a * b, a * b - c, -(a * b) - c. */                     \
   V(FNmadd, 3) V(FMsub, 3) V(FNmsub, 3)                                         \
   V(FCmpLe, 2) V(FToInt, 1) V(IToFloat, 1) V(IAdd, 2) V(ISub, 2) V(IMul, 2)    \
   V(IAnd, 2) V(IOr, 2) V(IXor, 2) V(INot, 1) V(INeg, 1) V(IShl, 1)             \
@@ -11844,6 +11846,55 @@ class RayaVecStoreInstr : public TemplateInstruction<3, NoThrow> {
 
  private:
   DISALLOW_COPY_AND_ASSIGN(RayaVecStoreInstr);
+};
+
+// Raya (SP-040): index .. index + n() - 1 are indices of a typed data object
+// (internal, external or a view), else a RangeError; one compare of the index
+// (unsigned) and one of length - index against n, with no fixed registers.
+// Its value is the index, so the access that uses it can't move above it.
+class RayaVecCheckInstr : public TemplateDefinition<2, Throws, Pure> {
+ public:
+  RayaVecCheckInstr(Value* index,
+                    Value* array,
+                    intptr_t n,
+                    intptr_t deopt_id,
+                    const InstructionSource& source)
+      : TemplateDefinition(source, deopt_id), n_(n) {
+    SetInputAt(0, index);
+    SetInputAt(1, array);
+  }
+
+  DECLARE_INSTRUCTION(RayaVecCheck)
+
+  Value* index() const { return inputs_[0]; }
+  Value* array() const { return inputs_[1]; }
+  intptr_t n() const { return n_; }
+
+  virtual Representation representation() const { return kUnboxedInt64; }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return idx == 0 ? kUnboxedInt64 : kTagged;
+  }
+  virtual CompileType ComputeType() const { return CompileType::Int(); }
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool ComputeCanDeoptimizeAfterCall() const { return false; }
+  virtual bool UseSharedSlowPathStub(bool is_optimizing) const {
+    return false;
+  }
+  virtual bool AttributesEqual(const Instruction& other) const {
+    return n_ == other.AsRayaVecCheck()->n_;
+  }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F) F(const intptr_t, n_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecCheckInstr,
+                                          TemplateDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecCheckInstr);
 };
 
 // Raya (SP-040): lane k = table[index[k] + offset] (wrapping int64 add) for

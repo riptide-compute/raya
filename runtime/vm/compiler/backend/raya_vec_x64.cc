@@ -333,7 +333,7 @@ bool RayaVec::ConstOperandSupported(RayaVecOpInstr::Op op,
     case RayaVecOpInstr::kFNmadd:
     case RayaVecOpInstr::kFMsub:
     case RayaVecOpInstr::kFNmsub:
-      return pos == 1 || pos == 2;
+      return pos == 0 || pos == 2;  // (c, a, b): the addend or a factor
     default:
       return false;
   }
@@ -627,21 +627,28 @@ void MovqOut(compiler::Assembler* a, Register r, int x) {
   }
 }
 
-// The FMA opcodes (66 0F38, W1): 213 (d = b * d + c) and 132 (d = d * c + b).
-int FmaOpcode(RayaVecOpInstr::Op op, bool form132) {
+// The FMA opcodes (66 0F38, W1): 213 (d = b * d + c, the 132 opcode - 0x10)
+// and 231 (d = a * b + d, + 0x10).
+int FmaOpcode(RayaVecOpInstr::Op op, bool form231) {
+  int base;
   switch (op) {
     case RayaVecOpInstr::kFFma:
-      return form132 ? 0x98 : 0xA8;
+      base = 0xA8;
+      break;
     case RayaVecOpInstr::kFMsub:
-      return form132 ? 0x9A : 0xAA;
+      base = 0xAA;
+      break;
     case RayaVecOpInstr::kFNmadd:
-      return form132 ? 0x9C : 0xAC;
+      base = 0xAC;
+      break;
     case RayaVecOpInstr::kFNmsub:
-      return form132 ? 0x9E : 0xAE;
+      base = 0xAE;
+      break;
     default:
       UNREACHABLE();
       return 0;
   }
+  return form231 ? base + 0x10 : base;
 }
 
 // An op whose operand cpos() is the constant imm() (AVX-512, EVEX with an
@@ -713,11 +720,11 @@ void EmitWithConstant(FlowGraphCompiler* compiler, RayaVecOpInstr* instr) {
     case O::kFNmadd:
     case O::kFMsub:
     case O::kFNmsub: {
-      // d is a. Constant c: 213, d = b * d + [c]; constant b: 132,
-      // d = d * [b] + c.
+      // Inputs (c, a, b), d the first one left. Constant b (2): 231,
+      // d (= c) = a * [b] + d. Constant c (0): 213, d (= a) = b * d + [c].
       ASSERT(d == in(0));
-      const bool form132 = instr->cpos() == 1;
-      v.Put(Evex(k0F38, kPp66, 1, ll, FmaOpcode(instr->op(), form132), d,
+      const bool form231 = instr->cpos() == 2;
+      v.Put(Evex(k0F38, kPp66, 1, ll, FmaOpcode(instr->op(), form231), d,
                  in(1), 0, &m, -1, 0, false, true));
       break;
     }
@@ -919,14 +926,14 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case kFNmadd:
     case kFMsub:
     case kFNmsub:
-      // VFMADD213PD (VFNMADD / VFMSUB / VFNMSUB) d, b, c: d = b * d + c, d is
-      // a.
+      // VFMADD231PD (VFNMADD / VFMSUB / VFNMSUB) d, a, b: d = a * b + d, d
+      // is c (inputs (c, a, b)).
       ASSERT(d == in(0));
       if (v.evex()) {
-        v.Put(Evex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), false), d, in(1),
+        v.Put(Evex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), true), d, in(1),
                    in(2), nullptr));
       } else {
-        v.Put(Vex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), false), d, in(1),
+        v.Put(Vex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), true), d, in(1),
                   in(2), nullptr));
       }
       break;
@@ -1266,12 +1273,14 @@ void RayaVecBoxInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   }
 }
 
+// (Loads and stores use a temp, not TMP, which may hold the wide spill base.)
 LocationSummary* RayaVecLoadInstr::MakeLocationSummary(Zone* zone,
                                                        bool opt) const {
   LocationSummary* locs =
-      new (zone) LocationSummary(zone, 2, 0, LocationSummary::kNoCall);
+      new (zone) LocationSummary(zone, 2, 1, LocationSummary::kNoCall);
   locs->set_in(0, Location::RequiresRegister());
   locs->set_in(1, Location::RequiresRegister());
+  locs->set_temp(0, Location::RequiresRegister());
   locs->set_out(0, Location::RequiresFpuRegister());
   return locs;
 }
@@ -1279,30 +1288,33 @@ LocationSummary* RayaVecLoadInstr::MakeLocationSummary(Zone* zone,
 void RayaVecLoadInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   const Register array = locs()->in(0).reg();
   const Register index = locs()->in(1).reg();
-  __ movq(TMP, compiler::FieldAddress(
-                   array, compiler::target::PointerBase::data_offset()));
+  const Register data = locs()->temp(0).reg();
+  __ movq(data, compiler::FieldAddress(
+                    array, compiler::target::PointerBase::data_offset()));
   VX v(compiler->assembler(), width());
   v.Load(F(locs()->out(0)),
-         MI(TMP, index, 3, static_cast<int32_t>(8 * lane_offset())));
+         MI(data, index, 3, static_cast<int32_t>(8 * lane_offset())));
 }
 
 LocationSummary* RayaVecStoreInstr::MakeLocationSummary(Zone* zone,
                                                         bool opt) const {
   LocationSummary* locs =
-      new (zone) LocationSummary(zone, 3, 0, LocationSummary::kNoCall);
+      new (zone) LocationSummary(zone, 3, 1, LocationSummary::kNoCall);
   locs->set_in(0, Location::RequiresRegister());
   locs->set_in(1, Location::RequiresRegister());
   locs->set_in(2, Location::RequiresFpuRegister());
+  locs->set_temp(0, Location::RequiresRegister());
   return locs;
 }
 
 void RayaVecStoreInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   const Register array = locs()->in(0).reg();
   const Register index = locs()->in(1).reg();
-  __ movq(TMP, compiler::FieldAddress(
-                   array, compiler::target::PointerBase::data_offset()));
+  const Register data = locs()->temp(0).reg();
+  __ movq(data, compiler::FieldAddress(
+                    array, compiler::target::PointerBase::data_offset()));
   VX v(compiler->assembler(), width());
-  v.Store(MI(TMP, index, 3, static_cast<int32_t>(8 * lane_offset())),
+  v.Store(MI(data, index, 3, static_cast<int32_t>(8 * lane_offset())),
           F(locs()->in(2)));
 }
 
@@ -1358,6 +1370,78 @@ class RayaGatherErrorSlowPath : public ThrowErrorSlowPathCode {
 };
 
 }  // namespace
+
+namespace {
+
+// The RangeError of a RayaVecCheck: index (or the last lane's, index + n - 1,
+// when index itself is in range).
+class RayaCheckErrorSlowPath : public ThrowErrorSlowPathCode {
+ public:
+  RayaCheckErrorSlowPath(RayaVecCheckInstr* instr,
+                         Register length,
+                         Register index,
+                         Register report)
+      : ThrowErrorSlowPathCode(instr, kRangeErrorUnboxedInt64RuntimeEntry),
+        length_(length),
+        index_(index),
+        report_(report),
+        n_(instr->n()) {}
+  virtual const char* name() { return "raya check"; }
+  virtual intptr_t GetNumberOfArgumentsForRuntimeCall() { return 0; }
+  virtual void EmitCodeAtSlowPathEntry(FlowGraphCompiler* compiler) {
+    compiler::Label done;
+    __ movq(report_, index_);
+    __ cmpq(index_, length_);
+    __ j(ABOVE_EQUAL, &done, compiler::Assembler::kNearJump);
+    __ addq(report_, compiler::Immediate(n_ - 1));
+    __ Bind(&done);
+  }
+  virtual void PushArgumentsForRuntimeCall(FlowGraphCompiler* compiler) {
+    __ StoreToOffset(length_, THR,
+                     compiler::target::Thread::unboxed_runtime_arg_offset());
+    __ StoreToOffset(
+        report_, THR,
+        compiler::target::Thread::unboxed_runtime_arg_offset() + kInt64Size);
+  }
+
+ private:
+  const Register length_, index_, report_;
+  const intptr_t n_;
+};
+
+}  // namespace
+
+LocationSummary* RayaVecCheckInstr::MakeLocationSummary(Zone* zone,
+                                                        bool opt) const {
+  LocationSummary* locs = new (zone)
+      LocationSummary(zone, 2, 2, LocationSummary::kCallOnSlowPath);
+  locs->set_in(0, Location::RequiresRegister());
+  locs->set_in(1, Location::RequiresRegister());
+  locs->set_temp(0, Location::RequiresRegister());
+  locs->set_temp(1, Location::RequiresRegister());
+  locs->set_out(0, Location::SameAsFirstInput());
+  return locs;
+}
+
+void RayaVecCheckInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
+  const Register index = locs()->in(0).reg();
+  const Register array = locs()->in(1).reg();
+  const Register length = locs()->temp(0).reg();
+  const Register t = locs()->temp(1).reg();
+  auto* slow = new RayaCheckErrorSlowPath(this, length, index, t);
+  compiler->AddSlowPathCode(slow);
+  __ LoadCompressedSmi(
+      length, compiler::FieldAddress(
+                  array, compiler::target::TypedDataBase::length_offset()));
+  __ SmiUntag(length);
+  // index <u length (a negative index is huge), then length - index >= n.
+  __ cmpq(index, length);
+  __ j(ABOVE_EQUAL, slow->entry_label());
+  __ movq(t, length);
+  __ subq(t, index);
+  __ cmpq(t, compiler::Immediate(n()));
+  __ j(LESS, slow->entry_label());
+}
 
 LocationSummary* RayaVecGatherInstr::MakeLocationSummary(Zone* zone,
                                                          bool opt) const {

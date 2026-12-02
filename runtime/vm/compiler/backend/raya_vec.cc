@@ -443,27 +443,17 @@ class Builder : public ValueObject {
     flow_graph_->InsertBefore(call_, instr, nullptr, FlowGraph::kEffect);
   }
 
-  // index and index + n - 1 are indices of `list`; returns the checked index.
+  // index .. index + n - 1 are indices of `list`; returns the checked index.
+  // (@pragma('vm:unsafe:no-bounds-checks') on the function: no check.)
   Definition* CheckRange(Definition* list, Definition* index, intptr_t n) {
-    const bool phantom = flow_graph_->ShouldOmitCheckBoundsIn(
-        call_->env() != nullptr ? call_->env()->function()
-                                : flow_graph_->function());
-    const auto mode = phantom ? GenericCheckBoundInstr::Mode::kPhantom
-                              : GenericCheckBoundInstr::Mode::kReal;
-    auto* length = EmitChecked(new (zone_) LoadFieldInstr(
-        new (zone_) Value(list), Slot::TypedDataBase_length(), call_->source()));
-    auto* last = Emit(new (zone_) BinaryInt64OpInstr(
-        Token::kADD, new (zone_) Value(index),
-        new (zone_) Value(flow_graph_->GetConstant(
-            Integer::ZoneHandle(zone_, Integer::New(n - 1, Heap::kOld)),
-            kUnboxedInt64)),
-        DeoptId::kNone));
-    EmitChecked(new (zone_) GenericCheckBoundInstr(
-        new (zone_) Value(length), new (zone_) Value(last), DeoptId::kNone,
-        mode));
-    return EmitChecked(new (zone_) GenericCheckBoundInstr(
-        new (zone_) Value(length), new (zone_) Value(index), DeoptId::kNone,
-        mode));
+    if (flow_graph_->ShouldOmitCheckBoundsIn(call_->env() != nullptr
+                                                 ? call_->env()->function()
+                                                 : flow_graph_->function())) {
+      return index;
+    }
+    return EmitChecked(new (zone_) RayaVecCheckInstr(
+        new (zone_) Value(index), new (zone_) Value(list), n,
+        call_->deopt_id(), call_->source()));
   }
 
   Zone* zone() const { return zone_; }
@@ -793,7 +783,12 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
           out.Add(swap ? b.Op(eop, {y[j], x[j]}) : b.Op(eop, {x[j], y[j]}));
           break;
         default:
-          out.Add(b.Op(eop, {x[j], y[j], z[j]}));
+          // fma: (c, a, b), the accumulator first; select: (mask, t, f).
+          if (eop == RayaVecOpInstr::kFFma) {
+            out.Add(b.Op(eop, {z[j], x[j], y[j]}));
+          } else {
+            out.Add(b.Op(eop, {x[j], y[j], z[j]}));
+          }
           break;
       }
     }
@@ -975,12 +970,12 @@ RayaVecOpInstr* FoldNegation(Zone* zone, RayaVecOpInstr* op) {
     case O::kFNmadd:
     case O::kFMsub:
     case O::kFNmsub: {
-      // Signs: product (neg_p) and addend (neg_c).
+      // Signs: product (neg_p) and addend (neg_c). Inputs (c, a, b).
       bool neg_p = op->op() == O::kFNmadd || op->op() == O::kFNmsub;
       bool neg_c = op->op() == O::kFMsub || op->op() == O::kFNmsub;
-      Definition* a = in(0);
-      Definition* b = in(1);
-      Definition* c = in(2);
+      Definition* c = in(0);
+      Definition* a = in(1);
+      Definition* b = in(2);
       bool changed = false;
       if (Definition* x = Negated(a)) {
         a = x;
@@ -1001,7 +996,7 @@ RayaVecOpInstr* FoldNegation(Zone* zone, RayaVecOpInstr* op) {
       const O::Op kind = neg_p ? (neg_c ? O::kFNmsub : O::kFNmadd)
                                : (neg_c ? O::kFMsub : O::kFFma);
       if (!RayaVec::Supported(kind, w)) return nullptr;
-      return NewOp(zone, kind, {a, b, c}, w);
+      return NewOp(zone, kind, {c, a, b}, w);
     }
     default:
       return nullptr;
@@ -1052,8 +1047,8 @@ RayaVecOpInstr* FoldConstant(Zone* zone, RayaVecOpInstr* op) {
     }
     // A commutative binary op takes its constant second.
     if (n == 2 && pos == 0 && Commutes(op->op())) pos = 1;
-    // a * b + c: either factor can be the constant one.
-    if (fused && pos == 0) pos = 1;
+    // c + a * b, inputs (c, a, b): either factor can be the constant one (2).
+    if (fused && pos == 1) pos = 2;
     if (!RayaVec::ConstOperandSupported(op->op(), pos, op->width())) continue;
     InputsArray inputs(zone, rest.length());
     for (Definition* d : rest) inputs.Add(new (zone) Value(d));

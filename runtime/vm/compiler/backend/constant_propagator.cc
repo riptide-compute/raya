@@ -325,6 +325,9 @@ void ConstantPropagator::VisitRayaVecLoad(RayaVecLoadInstr* instr) {
   SetValue(instr, non_constant_);
 }
 void ConstantPropagator::VisitRayaVecStore(RayaVecStoreInstr* instr) {}
+void ConstantPropagator::VisitRayaVecCheck(RayaVecCheckInstr* instr) {
+  SetValue(instr, non_constant_);
+}
 void ConstantPropagator::VisitRayaVecGather(RayaVecGatherInstr* instr) {
   SetValue(instr, non_constant_);
 }

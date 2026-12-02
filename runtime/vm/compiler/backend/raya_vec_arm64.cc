@@ -104,8 +104,10 @@ LocationSummary* RayaVecOpInstr::MakeLocationSummary(Zone* zone,
   }
   if (representation() == kUnboxedInt64) {
     locs->set_out(0, Location::RequiresRegister());
-  } else if (op() == kSelect) {
-    locs->set_out(0, Location::SameAsFirstInput());  // BSL: the mask
+  } else if (op() == kSelect || op() == kFFma || op() == kFNmadd ||
+             op() == kFMsub || op() == kFNmsub) {
+    // BSL: the mask; FMLA: the accumulator.
+    locs->set_out(0, Location::SameAsFirstInput());
   } else {
     locs->set_out(0, Location::RequiresFpuRegister());
   }
@@ -182,22 +184,16 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case kFNmadd:
     case kFMsub:
     case kFNmsub: {
-      // FMLA acc, a, b: acc += a * b (FMLS: acc -= a * b). acc is c (or -c),
-      // built in VTMP when d is a or b.
-      const VRegister x = in(0), y = in(1), c = in(2);
-      const VRegister acc = (d != x && d != y) ? d : VTMP;
-      if (op() == kFMsub) {
-        __ vnegd(acc, c);  // -c + a * b
-      } else {
-        __ vmov(acc, c);
-      }
+      // Inputs (c, a, b), d is c: FMLA d, a, b (d += a * b; FMLS d -= a * b).
+      ASSERT(d == in(0));
+      const VRegister x = in(1), y = in(2);
+      if (op() == kFMsub) __ vnegd(d, d);  // -c + a * b
       if (op() == kFNmadd) {
-        Neon(a, kFmls2d, acc, x, y);  // c - a * b
+        Neon(a, kFmls2d, d, x, y);  // c - a * b
       } else {
-        __ vfmlad(acc, x, y);
+        __ vfmlad(d, x, y);
       }
-      if (op() == kFNmsub) __ vnegd(acc, acc);  // -(a * b + c)
-      if (acc != d) __ vmov(d, acc);
+      if (op() == kFNmsub) __ vnegd(d, d);  // -(a * b + c)
       break;
     }
     case kFCmpEq:
@@ -449,6 +445,73 @@ class RayaGatherErrorSlowPath : public ThrowErrorSlowPathCode {
 };
 
 }  // namespace
+
+namespace {
+
+class RayaCheckErrorSlowPath : public ThrowErrorSlowPathCode {
+ public:
+  RayaCheckErrorSlowPath(RayaVecCheckInstr* instr,
+                         Register length,
+                         Register index,
+                         Register report)
+      : ThrowErrorSlowPathCode(instr, kRangeErrorUnboxedInt64RuntimeEntry),
+        length_(length),
+        index_(index),
+        report_(report),
+        n_(instr->n()) {}
+  virtual const char* name() { return "raya check"; }
+  virtual intptr_t GetNumberOfArgumentsForRuntimeCall() { return 0; }
+  virtual void EmitCodeAtSlowPathEntry(FlowGraphCompiler* compiler) {
+    // index, or index + n - 1 when index itself is in range.
+    __ AddImmediate(report_, index_, n_ - 1);
+    __ cmp(index_, compiler::Operand(length_));
+    __ csel(report_, index_, report_, CS);
+  }
+  virtual void PushArgumentsForRuntimeCall(FlowGraphCompiler* compiler) {
+    __ StoreToOffset(length_, THR,
+                     compiler::target::Thread::unboxed_runtime_arg_offset());
+    __ StoreToOffset(
+        report_, THR,
+        compiler::target::Thread::unboxed_runtime_arg_offset() + kInt64Size);
+  }
+
+ private:
+  const Register length_, index_, report_;
+  const intptr_t n_;
+};
+
+}  // namespace
+
+LocationSummary* RayaVecCheckInstr::MakeLocationSummary(Zone* zone,
+                                                        bool opt) const {
+  LocationSummary* locs = new (zone)
+      LocationSummary(zone, 2, 2, LocationSummary::kCallOnSlowPath);
+  locs->set_in(0, Location::RequiresRegister());
+  locs->set_in(1, Location::RequiresRegister());
+  locs->set_temp(0, Location::RequiresRegister());
+  locs->set_temp(1, Location::RequiresRegister());
+  locs->set_out(0, Location::SameAsFirstInput());
+  return locs;
+}
+
+void RayaVecCheckInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
+  const Register index = locs()->in(0).reg();
+  const Register array = locs()->in(1).reg();
+  const Register length = locs()->temp(0).reg();
+  const Register t = locs()->temp(1).reg();
+  auto* slow = new RayaCheckErrorSlowPath(this, length, index, t);
+  compiler->AddSlowPathCode(slow);
+  __ LoadCompressedSmi(
+      length, compiler::FieldAddress(
+                  array, compiler::target::TypedDataBase::length_offset()));
+  __ SmiUntag(length);
+  // index <u length (a negative index is huge), then length - index >= n.
+  __ cmp(index, compiler::Operand(length));
+  __ b(slow->entry_label(), CS);
+  __ sub(t, length, compiler::Operand(index));
+  __ CompareImmediate(t, n());
+  __ b(slow->entry_label(), LT);
+}
 
 LocationSummary* RayaVecGatherInstr::MakeLocationSummary(Zone* zone,
                                                          bool opt) const {

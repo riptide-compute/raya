@@ -522,6 +522,30 @@ static intptr_t RayaFpuSaveSize() {
 // (raya_wide_base_valid: TMP on x64, TMP2 on arm64).
 static bool RayaKeepsTmp(Instruction* instr) {
   if (instr->IsParallelMove()) return true;  // per move, see EmitMove
+  if (instr->IsRayaVecCheck() || instr->IsRayaVecLoad() ||
+      instr->IsRayaVecStore() || instr->IsRayaVecUnbox()) {
+    return true;  // their temps are registers of their own
+  }
+#if defined(TARGET_ARCH_ARM64)
+  // The VM's own Float64x2 arithmetic (NEON, no TMP2).
+  if (auto* simd = instr->AsSimdOp()) {
+    switch (simd->kind()) {
+      case SimdOpInstr::kFloat64x2Add:
+      case SimdOpInstr::kFloat64x2Sub:
+      case SimdOpInstr::kFloat64x2Mul:
+      case SimdOpInstr::kFloat64x2Div:
+      case SimdOpInstr::kFloat64x2Negate:
+      case SimdOpInstr::kFloat64x2Abs:
+      case SimdOpInstr::kFloat64x2Sqrt:
+      case SimdOpInstr::kFloat64x2Splat:
+      case SimdOpInstr::kFloat64x2Min:
+      case SimdOpInstr::kFloat64x2Max:
+        return true;
+      default:
+        return false;
+    }
+  }
+#endif
   auto* op = instr->AsRayaVecOp();
   if (op == nullptr) return false;
 #if defined(TARGET_ARCH_ARM64)

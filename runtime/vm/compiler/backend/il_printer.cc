@@ -1660,6 +1660,12 @@ void RayaVecStoreInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   f->Printf(", /%" Pd, width());
 }
 
+void RayaVecCheckInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  index()->PrintTo(f);
+  f->Printf(" .. + %" Pd ", ", n() - 1);
+  array()->PrintTo(f);
+}
+
 void RayaVecGatherInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   table()->PrintTo(f);
   f->AddString(", ");
