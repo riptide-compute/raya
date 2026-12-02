@@ -51,8 +51,9 @@ double _simdFloat(int bits) {
 // int range are its end points.
 int _simdTrunc(double x) {
   if (x.isNaN) return 0;
-  if (x >= 9223372036854775807.0) return 0x7FFFFFFFFFFFFFFF;
-  if (x <= -9223372036854775808.0) return -0x8000000000000000;
+  // (Written so raya2js, whose ints are JavaScript numbers, compiles it.)
+  if (x >= 9223372036854775807.0) return -1 >>> 1;
+  if (x <= -9223372036854775808.0) return -(-1 >>> 1) - 1;
   return x.toInt();
 }
 
