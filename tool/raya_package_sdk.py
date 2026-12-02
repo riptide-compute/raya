@@ -5,9 +5,13 @@
 
     tool/raya_package_sdk.py <built sdk dir> <stage dir> [--runtime-lib <libraya_runtime>]
     tool/raya_package_sdk.py --restore-build-names <sdk>    (a release SDK as the build's bootstrap)
+    tool/raya_package_sdk.py --add-release-names <sdk> [--stamp <file>]   (sdk/BUILD.gn: a build's SDK)
 
 The build (GN) keeps its upstream output names, out/<cfg>/dart-sdk with bin/dart, dartvm and dartaotruntime, because
-embedders (Evelyn's engine) build Raya from source and expect them. This step gives the release its own names:
+embedders (Evelyn's engine) build Raya from source and expect them. The build also gives bin/'s runtimes and
+snapshots their release names next to the upstream ones (--add-release-names: symlinks, hard links or copies on
+Windows), because `raya pub` rewrites downloaded packages to look up the release names (pkg/raya_convert,
+sdkFileNameFor). This step gives the release its own names only:
 
     raya-sdk/                      (was dart-sdk/)
       bin/raya[.exe]               the raya CLI (native; replaces the shell alias and bin/dart)
@@ -101,6 +105,46 @@ def restore_build_names(sdk):
             os.symlink(_MAPPER[1], os.path.join(mapper, _MAPPER[0]))
 
 
+def _release_named_files(sdk):
+    """(dir, upstream name) for every file in the build SDK's bin/ and bin/snapshots/ whose release name differs:
+    the runtimes (dartvm, dartaotruntime, dartaotruntime_<sanitizer>, with .exe) and the snapshots."""
+    b = os.path.join(sdk, 'bin')
+    for f in sorted(os.listdir(b)) if os.path.isdir(b) else []:
+        stem = f[:-4] if f.endswith('.exe') else f
+        if (stem in ('dartvm', 'dartaotruntime') or (stem.startswith('dartaotruntime_') and '.' not in stem)) \
+                and os.path.isfile(os.path.join(b, f)):
+            yield b, f
+    snaps = os.path.join(b, 'snapshots')
+    for f in sorted(os.listdir(snaps)) if os.path.isdir(snaps) else []:
+        if raya_release_name(f) != f and os.path.isfile(os.path.join(snaps, f)):
+            yield snaps, f
+
+
+def add_release_names(sdk):
+    """Gives a build's SDK (out/<cfg>/dart-sdk) the release names of its runtimes and snapshots too, next to the
+    upstream names: a relative symlink, or on Windows a hard link (a copy where that fails). Idempotent; a regular
+    file already under a release name is kept on POSIX."""
+    win = os.name == 'nt'
+    for d, up in _release_named_files(sdk):
+        rel = raya_release_name(up)
+        o, n = os.path.join(d, up), os.path.join(d, rel)
+        if os.path.islink(n):
+            if os.readlink(n) == up:
+                continue
+            os.remove(n)
+        elif os.path.lexists(n):
+            if not win or os.path.samefile(o, n):
+                continue
+            os.remove(n)  # a stale hard link or copy of an older build's file
+        if not win:
+            os.symlink(up, n)
+            continue
+        try:
+            os.link(o, n)
+        except OSError:
+            shutil.copy2(o, n)
+
+
 def _legacy_release_name(name):
     """The JavaScript compiler's snapshot name in Raya 0.4.0 and earlier (raya_to_js_aot.snapshot)."""
     r = raya_release_name(name)
@@ -131,6 +175,16 @@ _UPSTREAM_SNAPSHOTS = [
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--restore-build-names':
         restore_build_names(os.path.abspath(sys.argv[2]))
+        return
+    if len(sys.argv) >= 3 and sys.argv[1] == '--add-release-names':
+        ap = argparse.ArgumentParser()
+        ap.add_argument('--add-release-names', dest='sdk', required=True)
+        ap.add_argument('--stamp', default=None)
+        a = ap.parse_args()
+        add_release_names(os.path.abspath(a.sdk))
+        if a.stamp:
+            with open(a.stamp, 'w') as f:
+                f.write('')
         return
     ap = argparse.ArgumentParser()
     ap.add_argument('sdk')
@@ -198,7 +252,7 @@ def main():
         for f in sorted(os.listdir(snaps)):
             n = raya_release_name(f)
             if n != f:
-                os.rename(os.path.join(snaps, f), os.path.join(snaps, n))
+                os.replace(os.path.join(snaps, f), os.path.join(snaps, n))  # over the build's link of that name
     # lib/_internal: the web compilers' platform files (dart2js_platform.dill -> raya2js_platform.dill, ...)
     internal = os.path.join(dst, 'lib', '_internal')
     if os.path.isdir(internal):

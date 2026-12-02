@@ -211,10 +211,29 @@ String sdkReleaseName(String name) {
   return n;
 }
 
-/// In the strings of Raya source, the SDK's upstream file names become the release names.
-String convertSdkFileNames(String text) => transformSource(
+/// The name a package should look up for the SDK file [name] (an upstream name [sdkFileName] matches) in the SDK
+/// at [sdkDir]: the release name, unless that SDK has only the upstream name. Snapshots are looked for in
+/// `bin/snapshots/`, the runtimes in `bin/` (with or without `.exe`). Without [sdkDir], the release name.
+///
+/// Raya's build writes both names (sdk/BUILD.gn, `raya_release_names`), and a release SDK has the release names, so
+/// either SDK finds the release name; an SDK put together from an older build keeps working with its upstream names.
+String sdkFileNameFor(String name, {String? sdkDir}) {
+  final release = sdkReleaseName(name);
+  if (sdkDir == null || release == name) return release;
+  final dir = name.contains('.snapshot') ? '$sdkDir/bin/snapshots' : '$sdkDir/bin';
+  bool has(String n) {
+    final stem = n.endsWith('.exe') ? n.substring(0, n.length - 4) : n;
+    return [stem, '$stem.exe'].any((f) => FileSystemEntity.typeSync('$dir/$f') != FileSystemEntityType.notFound);
+  }
+
+  return has(release) || !has(name) ? release : name;
+}
+
+/// In the strings of Raya source, the SDK's upstream file names become the names [sdkFileNameFor] picks.
+String convertSdkFileNames(String text, {String? sdkDir}) => transformSource(
   text,
-  (part, run) => part == Part.string ? run.replaceAllMapped(sdkFileName, (m) => sdkReleaseName(m[0]!)) : run,
+  (part, run) =>
+      part == Part.string ? run.replaceAllMapped(sdkFileName, (m) => sdkFileNameFor(m[0]!, sdkDir: sdkDir)) : run,
 );
 
 /// Converts the files [relativePaths] under [root] in place. Returns (rewritten, renamed).
@@ -226,6 +245,7 @@ String convertSdkFileNames(String text) => transformSource(
   bool identifiers = true,
   bool commands = false,
   bool sdkFiles = false,
+  String? sdkDir,
   bool jsCompiler = false,
 }) {
   var renamed = 0;
@@ -245,7 +265,7 @@ String convertSdkFileNames(String text) => transformSource(
       if (identifiers && isCode(rel)) updated = updated.replaceAll(libraryNameString, 'ray.');
       if (files) updated = convertFileRefs(rel, updated);
       if (commands) updated = convertCommands(updated);
-      if (sdkFiles && isCode(rel)) updated = convertSdkFileNames(updated);
+      if (sdkFiles && isCode(rel)) updated = convertSdkFileNames(updated, sdkDir: sdkDir);
       if (jsCompiler) {
         updated = isCode(rel) ? convertJsCompilerName(updated) : updated.replaceAll(jsCompilerWord, 'raya2js');
       }
@@ -274,13 +294,14 @@ final RegExp jsCompilerWord = RegExp(r'(?<![A-Za-z0-9_$./:\-])[Dd]art2(?:js|JS)(
 String convertJsCompilerName(String text) =>
     transformSource(text, (part, run) => part == Part.comment ? run.replaceAll(jsCompilerWord, 'raya2js') : run);
 
-/// Converts every file under [directory] (a downloaded package), including the SDK file names it looks up.
-void convertDirectory(String directory) {
+/// Converts every file under [directory] (a downloaded package), including the SDK file names it looks up (the
+/// names the SDK at [sdkDir] has, see [sdkFileNameFor]).
+void convertDirectory(String directory, {String? sdkDir}) {
   final root = Directory(directory).absolute.path;
   convertFiles(root, [
     for (final e in Directory(root).listSync(recursive: true, followLinks: false))
       if (e is File) e.path.substring(root.length + 1),
-  ], commands: true, sdkFiles: true);
+  ], commands: true, sdkFiles: true, sdkDir: sdkDir);
 }
 
 /// The old command in front of one of its subcommands: `dart run ...`, `dart test`, `dart pub get` -> `raya ...`.

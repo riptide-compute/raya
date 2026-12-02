@@ -1266,8 +1266,18 @@ Future<void> extractTarGz(Stream<List<int>> stream, String destination) async {
 /// it, so packages from a registry work on Raya, which only knows `raya:`
 /// libraries: `dart:x` imports become `raya:x`, and the `dart.library.*`,
 /// `dart.vm.*`, `dart.tool.*`, `dart.developer.*` and `dart.isVM`
-/// environment names become `raya.*`.
-void convertPackageToRaya(String directory) => convertDirectory(directory);
+/// environment names become `raya.*`. The SDK file names a package looks up
+/// (`frontend_server_aot.dart.snapshot`, `dartaotruntime`) become the names
+/// the running SDK has (sdkFileNameFor).
+void convertPackageToRaya(String directory) =>
+    convertDirectory(directory, sdkDir: _runningSdkDir);
+
+/// The SDK this program runs from (`<sdk>/bin/raya`), or null when that is not
+/// an SDK layout.
+String? get _runningSdkDir {
+  final sdk = p.dirname(p.dirname(platform.resolvedExecutable));
+  return dirExists(p.join(sdk, 'bin')) ? sdk : null;
+}
 
 /// Create a .tar.gz archive from a list of entries.
 ///

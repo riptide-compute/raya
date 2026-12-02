@@ -63,7 +63,7 @@ guards() {  # guards <sdk>
   local gsdk="$1"
   for g in "SP-001 raya_check_alias" "SP-004 raya_check_data_classes" "SP-026 raya_check_hook_sources" \
            "SP-002-web raya_check_value_web" "SP-005-web raya_check_struct_list_web" "SP-022 raya_check_const_functions" \
-           "SP-033 raya_check_raya2js"; do
+           "SP-033 raya_check_raya2js" "SP-039 raya_check_sdk_release_names"; do
     set -- $g
     # SP-022 runs the front end's test suites from source; they load the platform from the SDK's parent folder. A
     # release zip has it only in <sdk>/lib/_internal, so for that guard the zip's own dills are staged next to it.
