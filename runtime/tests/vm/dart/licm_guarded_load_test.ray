@@ -1,0 +1,104 @@
+// Loop-invariant code motion must not move a field load above the null test
+// or type test that guards it.
+//
+// `booking` below is a final local captured by a closure, so it lives in a
+// context. Every read of it is a load from the context, which load forwarding
+// replaces with the value stored before the loop. The `booking != null` test then narrows
+// only its own read: nothing ties the `booking.strings` read to the test, and
+// LICM moved `booking.strings` and `.about` into the loop's preheader, where
+// they ran with booking == null (or with no iteration at all) and crashed in
+// AOT code. JIT and unoptimized code were fine.
+
+import 'package:expect/expect.ray';
+
+class Words {
+  final String about;
+  final String offerings;
+  Words(this.about, this.offerings);
+}
+
+class Booking {
+  final Words strings;
+  final List<String> classes;
+  Booking(this.strings, this.classes);
+}
+
+class Venue {
+  final String name;
+  Venue(this.name);
+}
+
+class Club extends Venue {
+  final Words words;
+  Club(super.name, this.words);
+}
+
+class Page {
+  final Booking? booking;
+  final Venue venue;
+  Page(this.booking, this.venue);
+}
+
+final closures = <Object? Function()>[];
+
+@pragma('vm:never-inline')
+List<String> nullGuard(Page page, List<String> sections) {
+  final booking = page.booking;
+  closures.add(() => booking); // booking lives in a context
+  final out = <String>[];
+  for (final sec in sections) {
+    if (sec == 'about' && booking != null) out.add(booking.strings.about);
+    out.add(sec);
+  }
+  return out;
+}
+
+@pragma('vm:never-inline')
+List<String> patternGuard(Page page, List<String> sections) {
+  final booking = page.booking;
+  closures.add(() => booking);
+  return <String>[
+    for (final sec in sections)
+      ...switch (sec) {
+        'offerings' => [
+            if ((booking, booking?.classes) case (final b?, final c?) when c.isNotEmpty) b.strings.offerings,
+          ],
+        'about' => [if (booking != null) booking.strings.about],
+        _ => [sec],
+      },
+  ];
+}
+
+@pragma('vm:never-inline')
+List<String> typeGuard(Page page, List<String> sections) {
+  final venue = page.venue;
+  closures.add(() => venue);
+  final out = <String>[];
+  for (final sec in sections) {
+    if (venue is Club) out.add(venue.words.about);
+    out.add(sec);
+  }
+  return out;
+}
+
+void main(List<String> args) {
+  // Strings made at run time, so the compiler can't fold the fields away.
+  String s(String v) => '$v${args.length}';
+  final words = Words(s('about'), s('offerings'));
+  final full = Page(Booking(words, [s('class')]), Club(s('club'), words));
+  final empty = Page(null, Venue(s('bar')));
+  final sections = ['day', 'about', 'offerings'];
+  for (var i = 0; i < 2000; i++) {
+    Expect.listEquals(['day', s('about'), 'about', 'offerings'], nullGuard(full, sections));
+    Expect.listEquals(['day', s('about'), s('offerings')], patternGuard(full, sections));
+    Expect.listEquals([s('about'), 'day', s('about'), 'about'], typeGuard(full, ['day', 'about']));
+    closures.clear();
+  }
+  Expect.listEquals(['day', 'about', 'offerings'], nullGuard(empty, sections));
+  Expect.listEquals(['day'], patternGuard(empty, sections));
+  Expect.listEquals(['day', 'about'], typeGuard(empty, ['day', 'about']));
+  // No iteration at all: the guarded loads don't run either.
+  Expect.listEquals([], nullGuard(empty, []));
+  Expect.listEquals([], patternGuard(empty, []));
+  Expect.listEquals([], typeGuard(empty, []));
+}
