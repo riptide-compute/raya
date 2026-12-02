@@ -332,9 +332,10 @@ int mulHighUnsigned(int a, int b) {
 /// infinite [c]; an infinite [c] is the result when `a * b` is finite (even
 /// where `a * b` alone would overflow).
 ///
-/// In AOT and optimized code this is one FMADD on arm64 and one VFMADD231SD
-/// on x64 CPUs with FMA (the C library's `fma` on x64 CPUs without it);
-/// elsewhere it is computed in Raya, exactly.
+/// In AOT code this is one FMADD on arm64, and one VFMADD231SD on x64 when
+/// the snapshot's target has FMA (`--raya-simd-x64-isa=avx2`, `avx512` or
+/// `native` on such a CPU); elsewhere it is computed in Raya, exactly, with
+/// the same result.
 @pragma('raya:intrinsic', 'fma.f64')
 double fma(double a, double b, double c) {
   if (!a.isFinite || !b.isFinite) return a * b + c;

@@ -16,6 +16,16 @@ Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable b
   `bin/snapshots/raya2js_aot.snapshot` and DDC's `lib/dev_compiler/web/raya_stack_trace_mapper.js`: no path under
   the SDK's `lib/` names the upstream any more. `@pragma('raya2js:noInline')` and the other `raya2js:` pragmas work
   like their upstream spelling, and `bool.fromEnvironment('raya.tool.raya2js')` is `true` under raya2js (SP-033).
+- **Float64 vectors on arm64 and x64**: `raya:typed_data` has `Float64x4`, `Float64x8`, `Int64x2`, `Int64x4` and
+  `Int64x8`, and `Float64x2Ops` gives the core `Float64x2` the same operations: `load` / `store` / `gather` on
+  `Float64List` and `Int64List`, `+ - * /`, `sqrt`, `abs`, `floor` / `ceil` / `truncate` / `roundToEven`, `min` /
+  `max`, compares to `Int64xN` masks and `select`, `toBits` / `truncateToInt` / `toDouble`, `sum` / `minLane` /
+  `maxLane`, and integer lane arithmetic, shifts and logic. `raya:math` has `fma(a, b, c)`, and every vector has
+  `fma`. In AOT code each operation is one instruction per register: ZMM with AVX-512, YMM with AVX2, XMM or NEON
+  Q otherwise, picked for x64 with `--raya-simd-x64-isa=sse2|sse4|avx2|avx512|native` (default `sse2`). Results
+  are the same bits on every CPU and under `raya run` and the web, where the operations run as Raya code: nothing
+  is fused unless the program calls `fma`, and only a NaN's payload can differ. Plain float64 loops over
+  `Float64List` are now auto-vectorised on x64 too, under the same rule (SP-040).
 - Integers on the web: on Raya to wasm (`raya compile wasm`) an `int` is an exact 64-bit integer, as on the VM; on
   raya2js an `int` is a JavaScript number, exact up to 2^53 (`9007199254740992 + 1 == 9007199254740992`, and
   integer literals beyond 2^53 are compile errors).
