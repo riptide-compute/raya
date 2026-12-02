@@ -518,8 +518,17 @@ static intptr_t RayaFpuSaveSize() {
 #endif
 }
 
+// Raya (SP-040): whether instr keeps TMP (raya_wide_base_valid).
+static bool RayaKeepsTmp(Instruction* instr) {
+  if (instr->IsParallelMove()) return true;  // per move, see EmitMove
+  auto* op = instr->AsRayaVecOp();
+  return op != nullptr && op->op() != RayaVecOpInstr::kFToInt &&
+         op->op() != RayaVecOpInstr::kIToFloat;
+}
+
 void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
 #if defined(TARGET_ARCH_X64)
+  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;
   // Raya (SP-040): the callees of code with YMM / ZMM values run SSE code;
   // VZEROUPPER first (every FPU value is spilled around a call).
   if (is_optimizing() && CompilerState::Current().raya_fpu_width() > 16) {
@@ -547,6 +556,7 @@ void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
 #define __ assembler()->
 
 void FlowGraphCompiler::EmitInstructionEpilogue(Instruction* instr) {
+  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;  // Raya (SP-040)
   if (is_optimizing()) {
     return;
   }
@@ -769,6 +779,7 @@ void FlowGraphCompiler::VisitBlocks() {
     pending_deoptimization_env_ = entry->env();
     set_current_instruction(entry);
     StatsBegin(entry);
+    raya_wide_base_valid_ = false;  // Raya (SP-040): reached from elsewhere
     entry->EmitNativeCode(this);
     StatsEnd(entry);
     set_current_instruction(nullptr);

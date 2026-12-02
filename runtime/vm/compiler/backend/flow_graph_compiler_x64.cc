@@ -759,6 +759,8 @@ static intptr_t RayaSlotWidth(const Location& loc) {
 // TMP = the 64-byte-aligned base of the wide spill area
 // (GraphEntryInstr::raya_wide_slot); cell k is at TMP + 64 * k.
 static void RayaWideBase(FlowGraphCompiler* compiler) {
+  if (compiler->raya_wide_base_valid()) return;
+  compiler->set_raya_wide_base_valid(true);
   const intptr_t slot = compiler->flow_graph().graph_entry()->raya_wide_slot();
   compiler->assembler()->leaq(
       TMP, compiler::Address(RBP, static_cast<int32_t>(slot * kWordSize + 63)));
@@ -878,6 +880,11 @@ void FlowGraphCompiler::EmitMove(Location destination,
                                  Location source,
                                  TemporaryRegisterAllocator* tmp) {
   if (destination.Equals(source)) return;
+  // Raya (SP-040): a move that isn't a wide spill may use TMP.
+  if (!source.IsWideStackSlot() && !destination.IsWideStackSlot() &&
+      !(source.IsFpuRegister() && destination.IsFpuRegister())) {
+    raya_wide_base_valid_ = false;
+  }
 
   if (source.IsRegister()) {
     if (destination.IsRegister()) {
@@ -1263,6 +1270,11 @@ void FlowGraphCompiler::EmitNativeLoad(Register dst,
 void ParallelMoveEmitter::EmitSwap(const MoveOperands& move) {
   const Location source = move.src();
   const Location destination = move.dest();
+  // Raya (SP-040): a swap that isn't a wide spill may use TMP.
+  if (!source.IsWideStackSlot() && !destination.IsWideStackSlot() &&
+      !(source.IsFpuRegister() && destination.IsFpuRegister())) {
+    compiler_->set_raya_wide_base_valid(false);
+  }
 
   if (source.IsRegister() && destination.IsRegister()) {
     __ xchgq(destination.reg(), source.reg());
