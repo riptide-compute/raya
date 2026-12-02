@@ -20,6 +20,13 @@ Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable b
   raya2js an `int` is a JavaScript number, exact up to 2^53 (`9007199254740992 + 1 == 9007199254740992`, and
   integer literals beyond 2^53 are compile errors).
 
+**Fixes**
+
+- **AOT crash on a null test inside a loop** (0.4.0): loop-invariant code motion could move a field load above the
+  `x != null` or `x is C` test that guarded it, when `x` was a final local also captured by a closure, so the load
+  ran with `x == null` (or before a loop that runs zero times) and the program crashed with SIGSEGV in AOT code
+  only; `raya run` was fine. A load now leaves a loop only when its object is safe there by its own type (SP-038).
+
 ## 0.4.0 (2026-11-30)
 
 Raya on every desktop platform: `raya-0.4.0-<os>-<arch>.zip` for macOS (Apple silicon and Intel), Linux (x64 and
