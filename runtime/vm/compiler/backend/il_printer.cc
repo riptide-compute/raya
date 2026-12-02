@@ -1614,6 +1614,57 @@ void RayaNestInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   }
 }
 
+// Raya (SP-040).
+void RayaVecOpInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  f->Printf("%s/%" Pd, OpName(op()), width());
+  if (op() == kIShl || op() == kISar || op() == kIShr || op() == kFLane ||
+      op() == kILane) {
+    f->Printf(" #%" Pd64, imm());
+  }
+  for (intptr_t i = 0; i < InputCount(); i++) {
+    f->AddString(", ");
+    InputAt(i)->PrintTo(f);
+  }
+}
+
+void RayaVecUnboxInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  value()->PrintTo(f);
+  f->Printf(", piece %" Pd "/%" Pd " @%" Pd, piece(), width(), offset());
+}
+
+void RayaVecBoxInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  f->Printf("%s/%" Pd, cls().ScrubbedNameCString(), width());
+  for (intptr_t i = 0; i < InputCount(); i++) {
+    f->AddString(", ");
+    InputAt(i)->PrintTo(f);
+  }
+}
+
+void RayaVecLoadInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  array()->PrintTo(f);
+  f->AddString(", ");
+  index()->PrintTo(f);
+  f->Printf(" + %" Pd ", /%" Pd, lane_offset(), width());
+}
+
+void RayaVecStoreInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  array()->PrintTo(f);
+  f->AddString(", ");
+  index()->PrintTo(f);
+  f->Printf(" + %" Pd ", ", lane_offset());
+  value()->PrintTo(f);
+  f->Printf(", /%" Pd, width());
+}
+
+void RayaVecGatherInstr::PrintOperandsTo(BaseTextBuffer* f) const {
+  table()->PrintTo(f);
+  f->AddString(", ");
+  index()->PrintTo(f);
+  f->AddString(" + ");
+  offset()->PrintTo(f);
+  f->Printf(", /%" Pd, width());
+}
+
 void MemoryCopyInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   Instruction::PrintOperandsTo(f);
   auto& cls =

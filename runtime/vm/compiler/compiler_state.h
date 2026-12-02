@@ -95,6 +95,15 @@ class CompilerState : public ThreadStackResource {
 
   bool is_aot() const { return is_aot_; }
 
+  // Raya (SP-040): the widest vector register (bytes: 16, 32 YMM or 64 ZMM)
+  // the code of this compilation may keep values in. Wider than 16 turns off
+  // shared slow-path stubs (they save 128 bits per register) and makes
+  // register saves, moves and swaps full width (FlowGraphCompiler).
+  intptr_t raya_fpu_width() const { return raya_fpu_width_; }
+  void raya_note_fpu_width(intptr_t bytes) {
+    if (bytes > raya_fpu_width_) raya_fpu_width_ = bytes;
+  }
+
   bool is_optimizing() const { return is_optimizing_; }
   bool should_clone_fields() {
     return !is_aot() && (is_optimizing() || FLAG_force_clone_compiler_objects);
@@ -160,6 +169,7 @@ class CompilerState : public ThreadStackResource {
   ZoneGrowableArray<LocalVariable*>* dummy_captured_vars_ = nullptr;
 
   const bool is_aot_;
+  intptr_t raya_fpu_width_ = 16;  // Raya (SP-040)
   const bool is_optimizing_;
 
   const CompilerTracing tracing_;

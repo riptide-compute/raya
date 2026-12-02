@@ -2222,10 +2222,26 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   // Special care is taken to never allocate the same index to both
   // double and quad spill slots as it complicates disambiguation during
   // parallel move resolution.
-  const bool need_quad = (register_kind_ == Location::kFpuRegister) &&
-                         ((range->representation() == kUnboxedFloat32x4) ||
-                          (range->representation() == kUnboxedInt32x4) ||
-                          (range->representation() == kUnboxedFloat64x2));
+  // Raya (SP-040): vec_words double slots per vector slot (0: scalar).
+  intptr_t vec_words = 0;
+  if (register_kind_ == Location::kFpuRegister) {
+    switch (range->representation()) {
+      case kUnboxedFloat32x4:
+      case kUnboxedInt32x4:
+      case kUnboxedFloat64x2:
+        vec_words = 2;
+        break;
+      case kUnboxedFloat64x4:
+        vec_words = 4;
+        break;
+      case kUnboxedFloat64x8:
+        vec_words = 8;
+        break;
+      default:
+        break;
+    }
+  }
+  const bool need_quad = vec_words != 0;
   const bool need_untagged = (register_kind_ == Location::kRegister) &&
                              ((range->representation() == kUntagged));
 
@@ -2237,12 +2253,15 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   intptr_t idx = register_kind_ == Location::kRegister
                      ? flow_graph_.graph_entry()->fixed_slot_count()
                      : 0;
-  for (; idx < spill_slots_.length(); idx++) {
-    if ((need_quad == quad_spill_slots_[idx]) &&
+  while (idx < spill_slots_.length()) {
+    if ((vec_words == quad_spill_slots_[idx]) &&
         (need_untagged == untagged_spill_slots_[idx]) &&
         (spill_slots_[idx] <= start)) {
       break;
     }
+    // Raya (SP-040): step over a whole vector slot, so idx stays at the start
+    // of one.
+    idx += quad_spill_slots_[idx] != 0 ? quad_spill_slots_[idx] : 1;
   }
 
   while (idx > spill_slots_.length()) {
@@ -2254,13 +2273,11 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   if (idx == spill_slots_.length()) {
     idx = spill_slots_.length();
 
-    // No free spill slot found. Allocate a new one.
-    spill_slots_.Add(0);
-    quad_spill_slots_.Add(need_quad);
-    untagged_spill_slots_.Add(need_untagged);
-    if (need_quad) {  // Allocate two double stack slots if we need quad slot.
+    // No free spill slot found. Allocate a new one: vec_words double slots
+    // for a vector (two for a quad).
+    for (intptr_t i = 0; i < (need_quad ? vec_words : 1); i++) {
       spill_slots_.Add(0);
-      quad_spill_slots_.Add(need_quad);
+      quad_spill_slots_.Add(vec_words);
       untagged_spill_slots_.Add(need_untagged);
     }
   }
@@ -2268,9 +2285,12 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   // Set spill slot expiration boundary to the live range's end.
   spill_slots_[idx] = end;
   if (need_quad) {
-    ASSERT(quad_spill_slots_[idx] && quad_spill_slots_[idx + 1]);
-    idx++;  // Use the higher index it corresponds to the lower stack address.
-    spill_slots_[idx] = end;
+    for (intptr_t i = 1; i < vec_words; i++) {
+      ASSERT(quad_spill_slots_[idx + i] == vec_words);
+      spill_slots_[idx + i] = end;
+    }
+    // Use the highest index: it corresponds to the lowest stack address.
+    idx += vec_words - 1;
   } else {
     ASSERT(!quad_spill_slots_[idx]);
   }
@@ -2298,6 +2318,10 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
         (range->representation() == kUnboxedFloat64x2)) {
       ASSERT(need_quad);
       location = Location::QuadStackSlot(slot_idx, FPREG);
+    } else if (range->representation() == kUnboxedFloat64x4) {
+      location = Location::StackSlot256(slot_idx, FPREG);  // Raya (SP-040)
+    } else if (range->representation() == kUnboxedFloat64x8) {
+      location = Location::StackSlot512(slot_idx, FPREG);  // Raya (SP-040)
     } else {
       ASSERT(range->representation() == kUnboxedFloat ||
              range->representation() == kUnboxedDouble);

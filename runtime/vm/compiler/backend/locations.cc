@@ -394,6 +394,10 @@ const char* Location::Name() const {
       return "DS";
     case kQuadStackSlot:
       return "QS";
+    case kStackSlot256:  // Raya (SP-040)
+      return "YS";
+    case kStackSlot512:  // Raya (SP-040)
+      return "ZS";
     case kUnallocated:
       switch (policy()) {
         case kAny:
@@ -432,12 +436,16 @@ void Location::PrintTo(BaseTextBuffer* f) const {
     return;
   }
   if (kind() == kStackSlot || kind() == kDoubleStackSlot ||
-      kind() == kQuadStackSlot) {
+      kind() == kQuadStackSlot || IsWideStackSlot()) {
     const char* suffix = "";
     if (kind() == kDoubleStackSlot) {
       suffix = " f64";
     } else if (kind() == kQuadStackSlot) {
       suffix = " f128";
+    } else if (kind() == kStackSlot256) {  // Raya (SP-040)
+      suffix = " v256";
+    } else if (kind() == kStackSlot512) {
+      suffix = " v512";
     }
     f->Printf("%s[%" Pd "]%s", base_reg() == FPREG ? "fp" : "sp", stack_index(),
               suffix);
@@ -461,12 +469,16 @@ const char* Location::ToCString() const {
 
 void Location::Print() const {
   if (kind() == kStackSlot || kind() == kDoubleStackSlot ||
-      kind() == kQuadStackSlot) {
+      kind() == kQuadStackSlot || IsWideStackSlot()) {
     const char* suffix = "";
     if (kind() == kDoubleStackSlot) {
       suffix = " f64";
     } else if (kind() == kQuadStackSlot) {
       suffix = " f128";
+    } else if (kind() == kStackSlot256) {  // Raya (SP-040)
+      suffix = " v256";
+    } else if (kind() == kStackSlot512) {
+      suffix = " v512";
     }
     THR_Print("%s[%" Pd "] %s", base_reg() == FPREG ? "fp" : "sp",
               stack_index(), suffix);
@@ -523,6 +535,16 @@ Location LocationRemapForSlowPath(Location loc,
       case kUnboxedInt32x4:
       case kUnboxedFloat64x2:
         return Location::QuadStackSlot(
+            compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
+            FPREG);
+
+      // Raya (SP-040): saved at full width (FlowGraphCompiler::FpuSaveSize).
+      case kUnboxedFloat64x4:
+        return Location::StackSlot256(
+            compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
+            FPREG);
+      case kUnboxedFloat64x8:
+        return Location::StackSlot512(
             compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
             FPREG);
 

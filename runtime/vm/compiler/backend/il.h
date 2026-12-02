@@ -545,6 +545,12 @@ struct InstrAttrs {
   M(SimdOp, kNoGC)                                                             \
   M(RayaNest, kNoGC) /* Raya (SP-036) */                                       \
   M(RayaMulHigh, kNoGC) /* Raya (SP-037) */                                    \
+  M(RayaVecOp, kNoGC) /* Raya (SP-040) */                                      \
+  M(RayaVecUnbox, kNoGC) /* Raya (SP-040) */                                   \
+  M(RayaVecBox, _) /* Raya (SP-040) */                                         \
+  M(RayaVecLoad, kNoGC) /* Raya (SP-040) */                                    \
+  M(RayaVecStore, kNoGC) /* Raya (SP-040) */                                   \
+  M(RayaVecGather, kNoGC) /* Raya (SP-040) */                                  \
   M(Suspend, _)
 
 #define FOR_EACH_STEM_INSTRUCTION(M)                                           \
@@ -1374,7 +1380,9 @@ class Instruction : public ZoneObject {
     return false;
 #else
     return FLAG_enable_slow_path_sharing && FLAG_precompiled_mode &&
-           is_optimizing;
+           is_optimizing &&
+           // Raya (SP-040): shared stubs save 128 bits per FPU register.
+           CompilerState::Current().raya_fpu_width() <= 16;
 #endif
   }
 
@@ -1389,7 +1397,9 @@ class Instruction : public ZoneObject {
     const Representation rep = representation();
     if ((rep == kUnboxedFloat) || (rep == kUnboxedDouble) ||
         (rep == kUnboxedFloat32x4) || (rep == kUnboxedInt32x4) ||
-        (rep == kUnboxedFloat64x2)) {
+        (rep == kUnboxedFloat64x2) ||
+        // Raya (SP-040): YMM / ZMM values.
+        (rep == kUnboxedFloat64x4) || (rep == kUnboxedFloat64x8)) {
       return Location::kFpuRegister;
     }
     return Location::kRegister;
@@ -11543,6 +11553,317 @@ class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
 
  private:
   DISALLOW_COPY_AND_ASSIGN(RayaMulHighInstr);
+};
+
+// Raya (SP-040): the float64 / int64 vector ops of raya:typed_data
+// (Float64x2Ops, Float64x4, Float64x8, Int64x2/x4/x8; raya_vec.h). Each
+// works on one vector register of width() bytes: 16 (XMM / Q, rep
+// kUnboxedFloat64x2), 32 (YMM, kUnboxedFloat64x4) or 64 (ZMM,
+// kUnboxedFloat64x8); a Float64x8 is one, two or four of them by the
+// target. Lanes are 64 bits, read as doubles or ints by the op. Width 8 is a
+// scalar double (kScalarFma).
+#define RAYA_VEC_OP_LIST(V)                                                    \
+  /* V(name, inputs) ; v: vector, d: double, i: int64 */                       \
+  V(FAdd, 2) V(FSub, 2) V(FMul, 2) V(FDiv, 2) V(FMin, 2) V(FMax, 2)            \
+  V(FNeg, 1) V(FAbs, 1) V(FSqrt, 1) V(FFloor, 1) V(FCeil, 1) V(FTrunc, 1)      \
+  V(FRint, 1) V(FFma, 3) V(FCmpEq, 2) V(FCmpNe, 2) V(FCmpLt, 2)                 \
+  V(FCmpLe, 2) V(FToInt, 1) V(IToFloat, 1) V(IAdd, 2) V(ISub, 2) V(IMul, 2)    \
+  V(IAnd, 2) V(IOr, 2) V(IXor, 2) V(INot, 1) V(INeg, 1) V(IShl, 1)             \
+  V(ISar, 1) V(IShr, 1) V(ICmpEq, 2) V(ICmpGt, 2) V(Select, 3)                 \
+  V(FSplat, 1) V(ISplat, 1) V(Zero, 0) V(FMake, -1) V(IMake, -1)               \
+  V(FLane, 1) V(ILane, 1) V(FSum, 1) V(FMinLane, 1) V(FMaxLane, 1)             \
+  V(ISum, 1) V(ScalarFma, 3)
+
+class RayaVecOpInstr : public VariadicDefinition {
+ public:
+  enum Op {
+#define RAYA_VEC_OP_ENUM(name, n) k##name,
+    RAYA_VEC_OP_LIST(RAYA_VEC_OP_ENUM)
+#undef RAYA_VEC_OP_ENUM
+        kNumOps
+  };
+
+  RayaVecOpInstr(InputsArray&& inputs, Op op, intptr_t width, int64_t imm)
+      : VariadicDefinition(std::move(inputs)),
+        op_(op),
+        width_(width),
+        imm_(imm) {}
+
+  DECLARE_INSTRUCTION(RayaVecOp)
+
+  Op op() const { return static_cast<Op>(op_); }
+  intptr_t width() const { return width_; }
+  // The shift count (IShl / ISar / IShr) or the lane (FLane / ILane).
+  int64_t imm() const { return imm_; }
+
+  static const char* OpName(Op op);
+  // The representation of a vector register of `width` bytes.
+  static Representation VecRep(intptr_t width) {
+    return width == 64   ? kUnboxedFloat64x8
+           : width == 32 ? kUnboxedFloat64x4
+                         : kUnboxedFloat64x2;
+  }
+
+  virtual Representation representation() const;
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const;
+  virtual CompileType ComputeType() const;
+
+  virtual bool AllowsCSE() const { return true; }
+  virtual bool HasUnknownSideEffects() const { return false; }
+  virtual bool MayThrow() const { return false; }
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool AttributesEqual(const Instruction& other) const {
+    auto* o = other.AsRayaVecOp();
+    return op_ == o->op_ && width_ == o->width_ && imm_ == o->imm_;
+  }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const intptr_t, op_)                                                       \
+  F(const intptr_t, width_)                                                    \
+  F(const int64_t, imm_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecOpInstr,
+                                          VariadicDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecOpInstr);
+};
+
+// Raya (SP-040): the vector register of width() bytes at byte offset()
+// of a Float64x4 / Float64x8 / Int64xN object (its unboxed lane fields,
+// laid out in order). Pure: the fields are final.
+class RayaVecUnboxInstr : public TemplateDefinition<1, NoThrow, Pure> {
+ public:
+  RayaVecUnboxInstr(Value* value, intptr_t piece, intptr_t width,
+                    intptr_t offset)
+      : piece_(piece), width_(width), offset_(offset) {
+    SetInputAt(0, value);
+  }
+
+  DECLARE_INSTRUCTION(RayaVecUnbox)
+
+  Value* value() const { return inputs_[0]; }
+  intptr_t piece() const { return piece_; }
+  intptr_t width() const { return width_; }
+  intptr_t offset() const { return offset_; }
+
+  virtual Representation representation() const {
+    return RayaVecOpInstr::VecRep(width_);
+  }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return kTagged;
+  }
+  virtual CompileType ComputeType() const;
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool AttributesEqual(const Instruction& other) const {
+    auto* o = other.AsRayaVecUnbox();
+    return piece_ == o->piece_ && width_ == o->width_ && offset_ == o->offset_;
+  }
+  virtual Definition* Canonicalize(FlowGraph* flow_graph);
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const intptr_t, piece_)                                                    \
+  F(const intptr_t, width_)                                                    \
+  F(const intptr_t, offset_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecUnboxInstr,
+                                          TemplateDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecUnboxInstr);
+};
+
+// Raya (SP-040): a new Float64x4 / Float64x8 / Int64xN object (cls()) whose
+// lane fields, from byte offset(), are the inputs: vector registers of
+// width() bytes, lowest lanes first.
+class RayaVecBoxInstr : public VariadicDefinition {
+ public:
+  RayaVecBoxInstr(InputsArray&& inputs,
+                  const Class& cls,
+                  intptr_t width,
+                  intptr_t offset)
+      : VariadicDefinition(std::move(inputs)),
+        cls_(cls),
+        width_(width),
+        offset_(offset) {}
+
+  DECLARE_INSTRUCTION(RayaVecBox)
+
+  const Class& cls() const { return cls_; }
+  intptr_t width() const { return width_; }
+  intptr_t offset() const { return offset_; }
+
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return RayaVecOpInstr::VecRep(width_);
+  }
+  virtual CompileType ComputeType() const;
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool HasUnknownSideEffects() const { return false; }
+  virtual bool MayThrow() const { return false; }
+  virtual bool WillAllocateNewOrRemembered() const { return true; }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const Class&, cls_)                                                        \
+  F(const intptr_t, width_)                                                    \
+  F(const intptr_t, offset_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecBoxInstr,
+                                          VariadicDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecBoxInstr);
+};
+
+// Raya (SP-040): width() bytes of a Float64List / Int64List (any typed data
+// with 8-byte elements: internal, external or a view), from element
+// index() + lane_offset(). The index is bounds-checked before it (two
+// GenericCheckBounds: index and the last element).
+class RayaVecLoadInstr : public TemplateDefinition<2, NoThrow> {
+ public:
+  RayaVecLoadInstr(Value* array, Value* index, intptr_t lane_offset,
+                   intptr_t width)
+      : lane_offset_(lane_offset), width_(width) {
+    SetInputAt(0, array);
+    SetInputAt(1, index);
+  }
+
+  DECLARE_INSTRUCTION(RayaVecLoad)
+
+  Value* array() const { return inputs_[0]; }
+  Value* index() const { return inputs_[1]; }
+  intptr_t lane_offset() const { return lane_offset_; }
+  intptr_t width() const { return width_; }
+
+  virtual Representation representation() const {
+    return RayaVecOpInstr::VecRep(width_);
+  }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return idx == 0 ? kTagged : kUnboxedInt64;
+  }
+  virtual CompileType ComputeType() const;
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool HasUnknownSideEffects() const { return false; }
+  virtual bool AllowsCSE() const { return false; }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const intptr_t, lane_offset_)                                              \
+  F(const intptr_t, width_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecLoadInstr,
+                                          TemplateDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecLoadInstr);
+};
+
+// Raya (SP-040): stores a vector register into a Float64List / Int64List at
+// element index() + lane_offset() (checked before, as RayaVecLoad; the list
+// is CheckWritable first).
+class RayaVecStoreInstr : public TemplateInstruction<3, NoThrow> {
+ public:
+  RayaVecStoreInstr(Value* array, Value* index, Value* value,
+                    intptr_t lane_offset, intptr_t width)
+      : lane_offset_(lane_offset), width_(width) {
+    SetInputAt(0, array);
+    SetInputAt(1, index);
+    SetInputAt(2, value);
+  }
+
+  DECLARE_INSTRUCTION(RayaVecStore)
+
+  Value* array() const { return inputs_[0]; }
+  Value* index() const { return inputs_[1]; }
+  Value* value() const { return inputs_[2]; }
+  intptr_t lane_offset() const { return lane_offset_; }
+  intptr_t width() const { return width_; }
+
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return idx == 0   ? kTagged
+           : idx == 1 ? kUnboxedInt64
+                      : RayaVecOpInstr::VecRep(width_);
+  }
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool HasUnknownSideEffects() const { return true; }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F)                                                          \
+  F(const intptr_t, lane_offset_)                                              \
+  F(const intptr_t, width_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecStoreInstr,
+                                          TemplateInstruction,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecStoreInstr);
+};
+
+// Raya (SP-040): lane k = table[index[k] + offset] (wrapping int64 add) for
+// a Float64List table; throws a RangeError (the first bad lane) unless every
+// one is an index of it.
+class RayaVecGatherInstr : public TemplateDefinition<3, Throws> {
+ public:
+  RayaVecGatherInstr(Value* table, Value* index, Value* offset, intptr_t width,
+                     intptr_t deopt_id, const InstructionSource& source)
+      : TemplateDefinition(source, deopt_id), width_(width) {
+    SetInputAt(0, table);
+    SetInputAt(1, index);
+    SetInputAt(2, offset);
+  }
+
+  DECLARE_INSTRUCTION(RayaVecGather)
+
+  Value* table() const { return inputs_[0]; }
+  Value* index() const { return inputs_[1]; }
+  Value* offset() const { return inputs_[2]; }
+  intptr_t width() const { return width_; }
+
+  virtual Representation representation() const {
+    return RayaVecOpInstr::VecRep(width_);
+  }
+  virtual Representation RequiredInputRepresentation(intptr_t idx) const {
+    return idx == 0   ? kTagged
+           : idx == 1 ? RayaVecOpInstr::VecRep(width_)
+                      : kUnboxedInt64;
+  }
+  virtual CompileType ComputeType() const;
+  virtual bool ComputeCanDeoptimize() const { return false; }
+  virtual bool ComputeCanDeoptimizeAfterCall() const { return false; }
+  virtual bool HasUnknownSideEffects() const { return false; }
+  virtual bool AllowsCSE() const { return false; }
+  virtual bool UseSharedSlowPathStub(bool is_optimizing) const {
+    return false;
+  }
+
+  PRINT_OPERANDS_TO_SUPPORT
+
+#define FIELD_LIST(F) F(const intptr_t, width_)
+
+  DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecGatherInstr,
+                                          TemplateDefinition,
+                                          FIELD_LIST)
+#undef FIELD_LIST
+
+ private:
+  DISALLOW_COPY_AND_ASSIGN(RayaVecGatherInstr);
 };
 
 // Generic instruction to call 1-argument stubs specified using [StubId].

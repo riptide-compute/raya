@@ -311,6 +311,24 @@ void ConstantPropagator::VisitRayaNest(RayaNestInstr* instr) {
   SetValue(instr, non_constant_);
 }
 
+// Raya (SP-040).
+void ConstantPropagator::VisitRayaVecOp(RayaVecOpInstr* instr) {
+  SetValue(instr, non_constant_);
+}
+void ConstantPropagator::VisitRayaVecUnbox(RayaVecUnboxInstr* instr) {
+  SetValue(instr, non_constant_);
+}
+void ConstantPropagator::VisitRayaVecBox(RayaVecBoxInstr* instr) {
+  SetValue(instr, non_constant_);
+}
+void ConstantPropagator::VisitRayaVecLoad(RayaVecLoadInstr* instr) {
+  SetValue(instr, non_constant_);
+}
+void ConstantPropagator::VisitRayaVecStore(RayaVecStoreInstr* instr) {}
+void ConstantPropagator::VisitRayaVecGather(RayaVecGatherInstr* instr) {
+  SetValue(instr, non_constant_);
+}
+
 // Raya (SP-037).
 void ConstantPropagator::VisitRayaMulHigh(RayaMulHighInstr* instr) {
   const Object& left = instr->left()->definition()->constant_value();

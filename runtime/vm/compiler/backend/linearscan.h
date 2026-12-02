@@ -382,7 +382,10 @@ class FlowGraphAllocator : public ValueObject {
   // For every used spill slot contains a flag determines whether it is
   // QuadSpillSlot to ensure that indexes of quad and double spill slots
   // are disjoint.
-  GrowableArray<bool> quad_spill_slots_;
+  // Raya (SP-040): the number of double slots of the vector slot it is part
+  // of: 0 (a double or word slot), 2 (128-bit), 4 (256-bit) or 8 (512-bit),
+  // so slots of different widths stay disjoint too.
+  GrowableArray<intptr_t> quad_spill_slots_;
 
   // Track whether a spill slot is expected to hold a tagged or untagged value.
   // This is used to keep tagged and untagged spill slots disjoint. See bug

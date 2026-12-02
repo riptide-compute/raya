@@ -8,6 +8,8 @@
 #include "vm/compiler/backend/flow_graph_compiler.h"
 
 #include "vm/compiler/api/type_check_mode.h"
+#include "vm/compiler/assembler/raya_vec_x64_enc.h"  // Raya (SP-040)
+#include "vm/compiler/compiler_state.h"
 #include "vm/compiler/backend/il_printer.h"
 #include "vm/compiler/backend/locations.h"
 #include "vm/compiler/backend/parallel_move_resolver.h"
@@ -685,6 +687,58 @@ Condition FlowGraphCompiler::EmitBoolTest(Register value,
 
 // This function must be in sync with FlowGraphCompiler::RecordSafepoint and
 // FlowGraphCompiler::SlowPathEnvironmentFor.
+// Raya (SP-040): code with YMM / ZMM values (raya_vec.h) moves, saves and
+// swaps FPU registers at full width; stack slots of 256 / 512 bits.
+static intptr_t RayaFpuWidth() {
+  return CompilerState::Current().raya_fpu_width();
+}
+
+static void RayaPut(compiler::Assembler* a, const raya_x64::Bytes& b) {
+  a->RayaEmitBytes(b.b, b.n);
+}
+
+// VMOVAPD d, s (YMM: VEX; ZMM: EVEX).
+static void RayaVMov(compiler::Assembler* a, intptr_t w, int d, int s) {
+  using namespace raya_x64;  // NOLINT
+  if (w == 64) {
+    RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x28, d, 0, s, nullptr));
+  } else {
+    RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x28, d, 0, s, nullptr));
+  }
+}
+
+// VMOVUPD d, [base + disp] / [base + disp], s.
+static void RayaVLoad(compiler::Assembler* a, intptr_t w, int d, Register base,
+                      intptr_t disp) {
+  using namespace raya_x64;  // NOLINT
+  const Mem m = M(base, static_cast<int32_t>(disp));
+  if (w == 64) {
+    RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x10, d, 0, 0, &m));
+  } else {
+    RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x10, d, 0, 0, &m));
+  }
+}
+
+static void RayaVStore(compiler::Assembler* a, intptr_t w, Register base,
+                       intptr_t disp, int s) {
+  using namespace raya_x64;  // NOLINT
+  const Mem m = M(base, static_cast<int32_t>(disp));
+  if (w == 64) {
+    RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x11, s, 0, 0, &m));
+  } else {
+    RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x11, s, 0, 0, &m));
+  }
+}
+
+static intptr_t RayaSlotWidth(const Location& loc) {
+  return loc.IsStackSlot512() ? 64 : 32;
+}
+
+void RayaVzeroupper(compiler::Assembler* a) {
+  static const uint8_t kVzeroupper[] = {0xC5, 0xF8, 0x77};
+  a->RayaEmitBytes(kVzeroupper, 3);
+}
+
 void FlowGraphCompiler::SaveLiveRegisters(LocationSummary* locs) {
 #if defined(DEBUG)
   locs->CheckWritableInputs();
@@ -692,11 +746,57 @@ void FlowGraphCompiler::SaveLiveRegisters(LocationSummary* locs) {
 #endif
 
   // TODO(vegorov): avoid saving non-volatile registers.
-  __ PushRegisters(*locs->live_registers());
+  const intptr_t w = RayaFpuWidth();
+  if (w <= 16) {
+    __ PushRegisters(*locs->live_registers());
+    return;
+  }
+  // Raya (SP-040): every live FPU register at full width (lowest number at
+  // the lowest address, as PushRegisters), then the CPU registers; the
+  // runtime and stubs this slow path calls are SSE code, so VZEROUPPER.
+  const RegisterSet& set = *locs->live_registers();
+  const intptr_t n = set.FpuRegisterCount();
+  if (n > 0) {
+    __ AddImmediate(RSP, compiler::Immediate(-n * w));
+    intptr_t offset = 0;
+    for (intptr_t i = 0; i < kNumberOfXmmRegisters; ++i) {
+      if (set.ContainsFpuRegister(static_cast<XmmRegister>(i))) {
+        RayaVStore(assembler(), w, RSP, offset, static_cast<int>(i));
+        offset += w;
+      }
+    }
+  }
+  for (intptr_t i = kNumberOfCpuRegisters - 1; i >= 0; --i) {
+    if (set.ContainsRegister(static_cast<Register>(i))) {
+      __ pushq(static_cast<Register>(i));
+    }
+  }
+  RayaVzeroupper(assembler());
 }
 
 void FlowGraphCompiler::RestoreLiveRegisters(LocationSummary* locs) {
-  __ PopRegisters(*locs->live_registers());
+  const intptr_t w = RayaFpuWidth();
+  if (w <= 16) {
+    __ PopRegisters(*locs->live_registers());
+    return;
+  }
+  const RegisterSet& set = *locs->live_registers();
+  for (intptr_t i = 0; i < kNumberOfCpuRegisters; ++i) {
+    if (set.ContainsRegister(static_cast<Register>(i))) {
+      __ popq(static_cast<Register>(i));
+    }
+  }
+  const intptr_t n = set.FpuRegisterCount();
+  if (n > 0) {
+    intptr_t offset = 0;
+    for (intptr_t i = 0; i < kNumberOfXmmRegisters; ++i) {
+      if (set.ContainsFpuRegister(static_cast<XmmRegister>(i))) {
+        RayaVLoad(assembler(), w, static_cast<int>(i), RSP, offset);
+        offset += w;
+      }
+    }
+    __ AddImmediate(RSP, compiler::Immediate(n * w));
+  }
 }
 
 #if defined(DEBUG)
@@ -765,16 +865,38 @@ void FlowGraphCompiler::EmitMove(Location destination,
     }
   } else if (source.IsFpuRegister()) {
     if (destination.IsFpuRegister()) {
+      if (RayaFpuWidth() > 16) {
+        // Raya (SP-040): the whole YMM / ZMM register.
+        RayaVMov(assembler(), RayaFpuWidth(), destination.fpu_reg(),
+                 source.fpu_reg());
+        return;
+      }
       // Optimization manual recommends using MOVAPS for register
       // to register moves.
       __ movaps(destination.fpu_reg(), source.fpu_reg());
     } else {
       if (destination.IsDoubleStackSlot()) {
         __ movsd(LocationToStackSlotAddress(destination), source.fpu_reg());
+      } else if (destination.IsWideStackSlot()) {  // Raya (SP-040)
+        RayaVStore(assembler(), RayaSlotWidth(destination),
+                   destination.base_reg(), destination.ToStackSlotOffset(),
+                   source.fpu_reg());
       } else {
         ASSERT(destination.IsQuadStackSlot());
         __ movups(LocationToStackSlotAddress(destination), source.fpu_reg());
       }
+    }
+  } else if (source.IsWideStackSlot()) {  // Raya (SP-040)
+    const intptr_t w = RayaSlotWidth(source);
+    if (destination.IsFpuRegister()) {
+      RayaVLoad(assembler(), w, destination.fpu_reg(), source.base_reg(),
+                source.ToStackSlotOffset());
+    } else {
+      ASSERT(destination.IsWideStackSlot());
+      RayaVLoad(assembler(), w, FpuTMP, source.base_reg(),
+                source.ToStackSlotOffset());
+      RayaVStore(assembler(), w, destination.base_reg(),
+                 destination.ToStackSlotOffset(), FpuTMP);
     }
   } else if (source.IsDoubleStackSlot()) {
     if (destination.IsFpuRegister()) {
@@ -1085,9 +1207,40 @@ void ParallelMoveEmitter::EmitSwap(const MoveOperands& move) {
     Exchange(LocationToStackSlotAddress(destination),
              LocationToStackSlotAddress(source));
   } else if (source.IsFpuRegister() && destination.IsFpuRegister()) {
+    if (RayaFpuWidth() > 16) {  // Raya (SP-040)
+      const intptr_t w = RayaFpuWidth();
+      RayaVMov(compiler_->assembler(), w, FpuTMP, source.fpu_reg());
+      RayaVMov(compiler_->assembler(), w, source.fpu_reg(),
+               destination.fpu_reg());
+      RayaVMov(compiler_->assembler(), w, destination.fpu_reg(), FpuTMP);
+      return;
+    }
     __ movaps(FpuTMP, source.fpu_reg());
     __ movaps(source.fpu_reg(), destination.fpu_reg());
     __ movaps(destination.fpu_reg(), FpuTMP);
+  } else if ((source.IsFpuRegister() && destination.IsWideStackSlot()) ||
+             (source.IsWideStackSlot() && destination.IsFpuRegister())) {
+    // Raya (SP-040).
+    const Location slot = source.IsFpuRegister() ? destination : source;
+    const FpuRegister reg =
+        source.IsFpuRegister() ? source.fpu_reg() : destination.fpu_reg();
+    const intptr_t w = RayaSlotWidth(slot);
+    RayaVLoad(compiler_->assembler(), w, FpuTMP, slot.base_reg(),
+              slot.ToStackSlotOffset());
+    RayaVStore(compiler_->assembler(), w, slot.base_reg(),
+               slot.ToStackSlotOffset(), reg);
+    RayaVMov(compiler_->assembler(), RayaFpuWidth(), reg, FpuTMP);
+  } else if (source.IsWideStackSlot() && destination.IsWideStackSlot()) {
+    const intptr_t w = RayaSlotWidth(source);
+    ScratchFpuRegisterScope ensure_scratch(this, FpuTMP);
+    RayaVLoad(compiler_->assembler(), w, FpuTMP, source.base_reg(),
+              source.ToStackSlotOffset());
+    RayaVLoad(compiler_->assembler(), w, ensure_scratch.reg(),
+              destination.base_reg(), destination.ToStackSlotOffset());
+    RayaVStore(compiler_->assembler(), w, destination.base_reg(),
+               destination.ToStackSlotOffset(), FpuTMP);
+    RayaVStore(compiler_->assembler(), w, source.base_reg(),
+               source.ToStackSlotOffset(), ensure_scratch.reg());
   } else if (source.IsFpuRegister() || destination.IsFpuRegister()) {
     ASSERT(destination.IsDoubleStackSlot() || destination.IsQuadStackSlot() ||
            source.IsDoubleStackSlot() || source.IsQuadStackSlot());
@@ -1170,13 +1323,23 @@ void ParallelMoveEmitter::RestoreScratch(Register reg) {
 }
 
 void ParallelMoveEmitter::SpillFpuScratch(FpuRegister reg) {
-  __ AddImmediate(RSP, compiler::Immediate(-kFpuRegisterSize));
+  const intptr_t w = RayaFpuWidth();  // Raya (SP-040): full width
+  __ AddImmediate(RSP, compiler::Immediate(-w));
+  if (w > 16) {
+    RayaVStore(compiler_->assembler(), w, RSP, 0, reg);
+    return;
+  }
   __ movups(compiler::Address(RSP, 0), reg);
 }
 
 void ParallelMoveEmitter::RestoreFpuScratch(FpuRegister reg) {
-  __ movups(reg, compiler::Address(RSP, 0));
-  __ AddImmediate(RSP, compiler::Immediate(kFpuRegisterSize));
+  const intptr_t w = RayaFpuWidth();
+  if (w > 16) {
+    RayaVLoad(compiler_->assembler(), w, reg, RSP, 0);
+  } else {
+    __ movups(reg, compiler::Address(RSP, 0));
+  }
+  __ AddImmediate(RSP, compiler::Immediate(w));
 }
 
 #undef __

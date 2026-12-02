@@ -502,7 +502,36 @@ void FlowGraphCompiler::EmitYieldPositionMetadata(
                 DeoptId::kNone, source, CurrentTryIndex(), yield_index);
 }
 
+#if defined(TARGET_ARCH_X64)
+void RayaVzeroupper(compiler::Assembler* a);  // flow_graph_compiler_x64.cc
+#endif
+
+// Raya (SP-040): the bytes a slow path saves per live FPU register (YMM /
+// ZMM in code with such values, see raya_vec.h).
+static intptr_t RayaFpuSaveSize() {
+#if defined(TARGET_ARCH_X64)
+  return CompilerState::Current().raya_fpu_width() > 16
+             ? CompilerState::Current().raya_fpu_width()
+             : kFpuRegisterSize;
+#else
+  return kFpuRegisterSize;
+#endif
+}
+
 void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
+#if defined(TARGET_ARCH_X64)
+  // Raya (SP-040): the callees of code with YMM / ZMM values run SSE code;
+  // VZEROUPPER first (every FPU value is spilled around a call).
+  if (is_optimizing() && CompilerState::Current().raya_fpu_width() > 16) {
+    LocationSummary* locs = instr->locs();
+    if ((locs != nullptr &&
+         (locs->always_calls() || locs->native_leaf_call())) ||
+        instr->IsDartReturn() || instr->IsTailCall() ||
+        instr->IsNativeReturn()) {
+      RayaVzeroupper(assembler());
+    }
+  }
+#endif
   if (!is_optimizing()) {
     if (instr->CanBecomeDeoptimizationTarget() && !instr->IsGoto()) {
       // Instructions that can be deoptimization targets need to record kDeopt
@@ -1053,7 +1082,7 @@ void FlowGraphCompiler::RecordSafepoint(LocationSummary* locs,
     RegisterSet* registers = locs->live_registers();
     ASSERT(registers != nullptr);
     const intptr_t kFpuRegisterSpillFactor =
-        kFpuRegisterSize / compiler::target::kWordSize;
+        RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
     const bool using_shared_stub = locs->call_on_shared_slow_path();
 
     BitmapBuilder bitmap(locs->stack_bitmap());
@@ -1204,7 +1233,7 @@ Environment* FlowGraphCompiler::SlowPathEnvironmentFor(
   intptr_t fpu_reg_slots[kNumberOfFpuRegisters];
   intptr_t cpu_reg_slots[kNumberOfCpuRegisters];
   const intptr_t kFpuRegisterSpillFactor =
-      kFpuRegisterSize / compiler::target::kWordSize;
+      RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
   // FPU registers are spilled first from highest to lowest register number.
   for (intptr_t i = kNumberOfFpuRegisters - 1; i >= 0; --i) {
     FpuRegister reg = static_cast<FpuRegister>(i);

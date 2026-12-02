@@ -17,6 +17,7 @@
 #include "vm/compiler/backend/raya_addressing.h"  // Raya (SP-005 VL8)
 #include "vm/compiler/backend/raya_checks.h"
 #include "vm/compiler/backend/raya_simd.h"  // Raya (SP-008)
+#include "vm/compiler/backend/raya_vec.h"   // Raya (SP-040)
 #include "vm/compiler/backend/raya_value.h"
 #include "vm/compiler/backend/type_propagator.h"
 #include "vm/compiler/call_specializer.h"
@@ -416,7 +417,10 @@ COMPILER_PASS(Canonicalize, {
 });
 
 // Raya (SP-008).
-COMPILER_PASS(RayaSimd, { RayaSimd::Optimize(flow_graph); });
+COMPILER_PASS(RayaSimd, {
+  RayaSimd::Optimize(flow_graph);
+  RayaVec::UnboxPhis(flow_graph);  // Raya (SP-040)
+});
 
 // Raya (SP-002).
 COMPILER_PASS(RayaValuePhiSplitting, {

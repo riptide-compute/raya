@@ -45,7 +45,10 @@ class Value;
   FOR_EACH_INTEGER_REPRESENTATION_KIND(M)                                      \
   M(UnboxedFloat32x4, float32x4, _, simd128_value_t)                           \
   M(UnboxedInt32x4, int32x4, _, simd128_value_t)                               \
-  M(UnboxedFloat64x2, float64x2, _, simd128_value_t)
+  M(UnboxedFloat64x2, float64x2, _, simd128_value_t)                           \
+  /* Raya (SP-040): YMM / ZMM values (x64 AOT, raya_vec.h); never boxed. */  \
+  M(UnboxedFloat64x4, float64x4, _, simd256_value_t)                           \
+  M(UnboxedFloat64x8, float64x8, _, simd512_value_t)
 
 // All representations that represent a single boxed or unboxed value.
 // (Note that packed SIMD values are considered a single value here.)
@@ -248,6 +251,10 @@ class Location : public ValueObject {
     // its code.
     kFpuRegister = 6 << 2,
 
+    // Raya (SP-040): 256-bit and 512-bit stack slots (YMM / ZMM spills).
+    kStackSlot256 = 7 << 2,
+    kStackSlot512 = 8 << 2,
+
     // Update KindField below if more kinds are added.
   };
 
@@ -274,6 +281,11 @@ class Location : public ValueObject {
 
     COMPILE_ASSERT((kFpuRegister & kLocationTagMask) != kConstantTag);
     COMPILE_ASSERT((kFpuRegister & kLocationTagMask) != kPairLocationTag);
+
+    COMPILE_ASSERT((kStackSlot256 & kLocationTagMask) != kConstantTag);
+    COMPILE_ASSERT((kStackSlot256 & kLocationTagMask) != kPairLocationTag);
+    COMPILE_ASSERT((kStackSlot512 & kLocationTagMask) != kConstantTag);
+    COMPILE_ASSERT((kStackSlot512 & kLocationTagMask) != kPairLocationTag);
 
     // Verify tags and tagmask.
     COMPILE_ASSERT((kConstantTag & kLocationTagMask) == kConstantTag);
@@ -493,6 +505,27 @@ class Location : public ValueObject {
 
   bool IsQuadStackSlot() const { return kind() == kQuadStackSlot; }
 
+  // Raya (SP-040): a YMM (256-bit) or ZMM (512-bit) spill slot.
+  static Location StackSlot256(intptr_t stack_index, Register base) {
+    uword payload =
+        StackSlotBaseField::encode(base) | StackIndexField::encode(stack_index);
+    Location loc(kStackSlot256, payload);
+    ASSERT_EQUAL(loc.stack_index(), stack_index);
+    return loc;
+  }
+  static Location StackSlot512(intptr_t stack_index, Register base) {
+    uword payload =
+        StackSlotBaseField::encode(base) | StackIndexField::encode(stack_index);
+    Location loc(kStackSlot512, payload);
+    ASSERT_EQUAL(loc.stack_index(), stack_index);
+    return loc;
+  }
+  bool IsStackSlot256() const { return kind() == kStackSlot256; }
+  bool IsStackSlot512() const { return kind() == kStackSlot512; }
+  bool IsWideStackSlot() const {
+    return kind() == kStackSlot256 || kind() == kStackSlot512;
+  }
+
   Register base_reg() const {
     ASSERT(HasStackIndex());
     return StackSlotBaseField::decode(payload());
@@ -504,7 +537,8 @@ class Location : public ValueObject {
   }
 
   bool HasStackIndex() const {
-    return IsStackSlot() || IsDoubleStackSlot() || IsQuadStackSlot();
+    return IsStackSlot() || IsDoubleStackSlot() || IsQuadStackSlot() ||
+           IsWideStackSlot();  // Raya (SP-040)
   }
 
   // Returns the offset from the frame pointer for stack slot locations.
@@ -562,7 +596,7 @@ class Location : public ValueObject {
 
   uword payload() const { return PayloadField::decode(value_); }
 
-  using KindField = BitField<uword, Kind, 0, Utils::BitLength(kFpuRegister)>;
+  using KindField = BitField<uword, Kind, 0, Utils::BitLength(kStackSlot512)>;
   using PayloadField = BitField<uword, uword, KindField::kNextBit>;
 
   // Layout for kUnallocated locations payload.
