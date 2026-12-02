@@ -1620,6 +1620,8 @@ void RayaVecOpInstr::PrintOperandsTo(BaseTextBuffer* f) const {
   if (op() == kIShl || op() == kISar || op() == kIShr || op() == kFLane ||
       op() == kILane) {
     f->Printf(" #%" Pd64, imm());
+  } else if (op() == kSplatConst) {
+    f->Printf(" #0x%" Px64, static_cast<uint64_t>(imm()));
   }
   for (intptr_t i = 0; i < InputCount(); i++) {
     f->AddString(", ");

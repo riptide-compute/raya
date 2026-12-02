@@ -263,6 +263,10 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case kZero:
       __ veor(d, d, d);
       break;
+    case kSplatConst:
+      __ LoadImmediate(TMP, imm());
+      __ vdupx(d, TMP);
+      break;
     case kFMake: {
       const VRegister s0 = in(0), s1 = in(1);
       const VRegister t = (d == s1) ? VTMP : d;

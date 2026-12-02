@@ -11571,6 +11571,7 @@ class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
   V(IAnd, 2) V(IOr, 2) V(IXor, 2) V(INot, 1) V(INeg, 1) V(IShl, 1)             \
   V(ISar, 1) V(IShr, 1) V(ICmpEq, 2) V(ICmpGt, 2) V(Select, 3)                 \
   V(FSplat, 1) V(ISplat, 1) V(Zero, 0) V(FMake, -1) V(IMake, -1)               \
+  V(SplatConst, 0) /* imm: the 64 bits of every lane */                        \
   V(FLane, 1) V(ILane, 1) V(FSum, 1) V(FMinLane, 1) V(FMaxLane, 1)             \
   V(ISum, 1) V(ScalarFma, 3)
 
@@ -11593,7 +11594,8 @@ class RayaVecOpInstr : public VariadicDefinition {
 
   Op op() const { return static_cast<Op>(op_); }
   intptr_t width() const { return width_; }
-  // The shift count (IShl / ISar / IShr) or the lane (FLane / ILane).
+  // The shift count (IShl / ISar / IShr), the lane (FLane / ILane) or the
+  // lane bits (SplatConst).
   int64_t imm() const { return imm_; }
 
   static const char* OpName(Op op);

@@ -730,6 +730,23 @@ static void RayaVStore(compiler::Assembler* a, intptr_t w, Register base,
   }
 }
 
+// VMOVSD d, [base + disp] / [base + disp], s: a double moved without a legacy
+// SSE instruction (which costs a microcode assist while YMM / ZMM upper halves
+// are in use).
+static void RayaVMovsdLoad(compiler::Assembler* a, int d, Register base,
+                           intptr_t disp) {
+  using namespace raya_x64;  // NOLINT
+  const Mem m = M(base, static_cast<int32_t>(disp));
+  RayaPut(a, Vex(k0F, kPpF2, 0, 0, 0x10, d, 0, 0, &m));
+}
+
+static void RayaVMovsdStore(compiler::Assembler* a, Register base,
+                            intptr_t disp, int s) {
+  using namespace raya_x64;  // NOLINT
+  const Mem m = M(base, static_cast<int32_t>(disp));
+  RayaPut(a, Vex(k0F, kPpF2, 0, 0, 0x11, s, 0, 0, &m));
+}
+
 static intptr_t RayaSlotWidth(const Location& loc) {
   return loc.IsStackSlot512() ? 64 : 32;
 }
@@ -876,6 +893,11 @@ void FlowGraphCompiler::EmitMove(Location destination,
       __ movaps(destination.fpu_reg(), source.fpu_reg());
     } else {
       if (destination.IsDoubleStackSlot()) {
+        if (RayaFpuWidth() > 16) {  // Raya (SP-040)
+          RayaVMovsdStore(assembler(), destination.base_reg(),
+                          destination.ToStackSlotOffset(), source.fpu_reg());
+          return;
+        }
         __ movsd(LocationToStackSlotAddress(destination), source.fpu_reg());
       } else if (destination.IsWideStackSlot()) {  // Raya (SP-040)
         RayaVStore(assembler(), RayaSlotWidth(destination),
@@ -899,6 +921,16 @@ void FlowGraphCompiler::EmitMove(Location destination,
                  destination.ToStackSlotOffset(), FpuTMP);
     }
   } else if (source.IsDoubleStackSlot()) {
+    if (RayaFpuWidth() > 16) {  // Raya (SP-040)
+      const int r = destination.IsFpuRegister() ? destination.fpu_reg() : FpuTMP;
+      RayaVMovsdLoad(assembler(), r, source.base_reg(),
+                     source.ToStackSlotOffset());
+      if (!destination.IsFpuRegister()) {
+        RayaVMovsdStore(assembler(), destination.base_reg(),
+                        destination.ToStackSlotOffset(), FpuTMP);
+      }
+      return;
+    }
     if (destination.IsFpuRegister()) {
       __ movsd(destination.fpu_reg(), LocationToStackSlotAddress(source));
     } else {
@@ -918,6 +950,25 @@ void FlowGraphCompiler::EmitMove(Location destination,
   } else {
     ASSERT(!source.IsInvalid());
     ASSERT(source.IsConstant());
+    if (RayaFpuWidth() > 16 && destination.IsFpuRegister() &&
+        source.constant_instruction()->representation() == kUnboxedDouble &&
+        source.constant().IsDouble()) {
+      // Raya (SP-040): VMOVSD from the pool, or VXORPS.
+      using namespace raya_x64;  // NOLINT
+      const int64_t bits =
+          bit_cast<int64_t>(Double::Cast(source.constant()).value());
+      const int d = destination.fpu_reg();
+      if (bits == 0) {
+        RayaPut(assembler(), Vex(k0F, kPpNone, 0, 0, 0x57, d, d, d, nullptr));
+      } else {
+        const intptr_t index =
+            assembler()->object_pool_builder().FindImmediate64(bits);
+        RayaVMovsdLoad(assembler(), d, PP,
+                       compiler::target::ObjectPool::element_offset(index) -
+                           kHeapObjectTag);
+      }
+      return;
+    }
     source.constant_instruction()->EmitMoveToLocation(this, destination);
   }
 }

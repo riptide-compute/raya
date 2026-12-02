@@ -371,6 +371,7 @@ OpNeeds Needs(RayaVecOpInstr::Op op, intptr_t width) {
     case RayaVecOpInstr::kFSplat:
     case RayaVecOpInstr::kISplat:
     case RayaVecOpInstr::kZero:
+    case RayaVecOpInstr::kSplatConst:
       n.same_as_first = false;
       break;
     default:
@@ -928,6 +929,29 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case kZero:
       v.Zero(d);
       break;
+    case kSplatConst: {
+      // From the object pool: VBROADCASTSD / VPBROADCASTQ / VMOVDDUP m64.
+      const intptr_t index =
+          compiler->assembler()->object_pool_builder().FindImmediate64(imm());
+      const Mem m =
+          M(PP, static_cast<int32_t>(
+                    compiler::target::ObjectPool::element_offset(index) -
+                    kHeapObjectTag));
+      if (imm() == 0) {
+        v.Zero(d);
+      } else if (w == 64) {
+        v.Put(Evex(k0F38, kPp66, 1, 2, 0x19, d, 0, 0, &m));  // VBROADCASTSD
+      } else if (w == 32) {
+        v.Put(Vex(k0F38, kPp66, 0, 1, 0x19, d, 0, 0, &m));
+      } else if (v.sse()) {
+        // MOVSD d, m64 (the upper lane zeroed), UNPCKLPD d, d.
+        v.Put(Sse(0xF2, k0F, false, 0x10, d, 0, &m));
+        v.Put(Sse(0x66, k0F, false, 0x14, d, d, nullptr));
+      } else {
+        v.Put(Vex(k0F, kPpF2, 0, 0, 0x12, d, 0, 0, &m));  // VMOVDDUP
+      }
+      break;
+    }
     case kFMake:
     case kIMake: {
       // Pairs into 16-byte registers, then halves into the wider ones.

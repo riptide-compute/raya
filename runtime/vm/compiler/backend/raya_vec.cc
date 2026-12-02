@@ -718,7 +718,8 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
                       width);
   } else if (strcmp(opname, "splat") == 0) {
     ok = OpsSupported({lane == Lane::kFloat ? RayaVecOpInstr::kFSplat
-                                            : RayaVecOpInstr::kISplat},
+                                            : RayaVecOpInstr::kISplat,
+                       RayaVecOpInstr::kSplatConst},
                       width);
   } else if (strcmp(opname, "zero") == 0) {
     ok = OpsSupported({RayaVecOpInstr::kZero}, width);
@@ -808,12 +809,27 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
     }
     result = b.Box(out, self);
   } else if (strcmp(opname, "splat") == 0 || strcmp(opname, "zero") == 0) {
+    // A constant is splatted from memory (no scalar register: on x64 a
+    // scalar double load is an SSE instruction, slow among YMM / ZMM code).
+    Definition* c = opname[0] == 's' ? arg(0)->OriginalDefinition() : nullptr;
+    int64_t bits = 0;
+    bool constant = false;
+    if (c != nullptr && c->IsConstant()) {
+      const Object& v = c->AsConstant()->value();
+      if (v.IsDouble()) {
+        bits = bit_cast<int64_t>(Double::Cast(v).value());
+        constant = true;
+      } else if (v.IsInteger()) {
+        bits = Integer::Cast(v).Value();
+        constant = true;
+      }
+    }
     Definition* v =
-        opname[0] == 'z'
-            ? b.Op(RayaVecOpInstr::kZero, {})
-            : b.Op(lane == Lane::kFloat ? RayaVecOpInstr::kFSplat
-                                        : RayaVecOpInstr::kISplat,
-                   {arg(0)});
+        opname[0] == 'z' ? b.Op(RayaVecOpInstr::kZero, {})
+        : constant       ? b.Op(RayaVecOpInstr::kSplatConst, {}, bits)
+                         : b.Op(lane == Lane::kFloat ? RayaVecOpInstr::kFSplat
+                                                     : RayaVecOpInstr::kISplat,
+                                {arg(0)});
     for (intptr_t j = 0; j < k; j++) out.Add(v);
     result = b.Box(out, self);
   } else if (strcmp(opname, "lane") == 0) {
