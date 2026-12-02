@@ -300,14 +300,11 @@ bool OtherClass(Zone* zone, const VecClass& self, VecClass* out) {
     return true;
   }
   const Library& lib = Library::Handle(zone, Library::TypedDataLibrary());
-  const Array& classes = Array::Handle(zone, lib.dictionary());
-  Object& entry = Object::Handle(zone);
   Class& cls = Class::Handle(zone);
   const Lane want = self.lane == Lane::kFloat ? Lane::kInt : Lane::kFloat;
-  for (intptr_t i = 0; i < classes.Length(); i++) {
-    entry = classes.At(i);
-    if (!entry.IsClass()) continue;
-    cls ^= entry.ptr();
+  ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
+  while (it.HasNext()) {
+    cls = it.GetNextClass();
     VecClass v;
     if (ClassLayout(zone, cls, &v) && v.lane == want && v.lanes == self.lanes) {
       *out = v;
@@ -530,7 +527,7 @@ bool ConstInt(Definition* def, int64_t* out) {
   if (!def->IsConstant()) return false;
   const Object& v = def->AsConstant()->value();
   if (!v.IsInteger()) return false;
-  *out = Integer::Cast(v).AsInt64Value();
+  *out = Integer::Cast(v).Value();
   return true;
 }
 
@@ -882,7 +879,7 @@ bool RayaVec::UnboxPhis(FlowGraph* flow_graph) {
   Zone* zone = flow_graph->zone();
   // Candidates: phis every input of which is a box of one layout or another
   // candidate. Shrink to a fixed point.
-  struct Cand {
+  struct Cand : public ZoneObject {
     PhiInstr* phi;
     intptr_t width;
     intptr_t count;
@@ -1013,7 +1010,7 @@ bool RayaVec::UnboxPhis(FlowGraph* flow_graph) {
       }
       use->BindTo(rebox);
     }
-    if (c->phi->HasEnvUses() && rebox == nullptr) {
+    if (c->phi->env_use_list() != nullptr && rebox == nullptr) {
       InputsArray inputs(zone, c->count);
       for (PhiInstr* p : c->pieces) inputs.Add(new (zone) Value(p));
       rebox = new (zone) RayaVecBoxInstr(std::move(inputs), *c->cls, c->width,

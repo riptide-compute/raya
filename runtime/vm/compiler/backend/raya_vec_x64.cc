@@ -100,7 +100,7 @@ class VX {
 
   // A packed op `d = a op b` with map / prefix / opcode, EVEX.W ew.
   // AVX-512 targets use EVEX for any register 16 or above.
-  void Op3(Map map, Pp pp, int opcode, int ew, int d, int a, int b,
+  void Op3(OpMap map, OpPp pp, int opcode, int ew, int d, int a, int b,
            int imm = -1, int vw = 0) {
     if (evex() || d >= 16 || a >= 16 || b >= 16) {
       Put(Evex(map, pp, ew, L(width_), opcode, d, a, b, nullptr, imm));
@@ -115,7 +115,7 @@ class VX {
     }
   }
   // A packed op `d = op a` (no vvvv).
-  void Op2(Map map, Pp pp, int opcode, int ew, int d, int a, int imm = -1,
+  void Op2(OpMap map, OpPp pp, int opcode, int ew, int d, int a, int imm = -1,
            int vw = 0) {
     if (evex() || d >= 16 || a >= 16) {
       Put(Evex(map, pp, ew, L(width_), opcode, d, 0, a, nullptr, imm));
@@ -138,7 +138,7 @@ class VX {
     }
   }
 
-  static int Prefix(Pp pp) {
+  static int Prefix(OpPp pp) {
     return pp == kPp66 ? 0x66 : pp == kPpF3 ? 0xF3 : pp == kPpF2 ? 0xF2 : -1;
   }
 

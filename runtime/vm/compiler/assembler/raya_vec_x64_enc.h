@@ -19,8 +19,8 @@
 namespace dart {
 namespace raya_x64 {
 
-enum Map { k0F = 1, k0F38 = 2, k0F3A = 3 };
-enum Pp { kPpNone = 0, kPp66 = 1, kPpF3 = 2, kPpF2 = 3 };
+enum OpMap { k0F = 1, k0F38 = 2, k0F3A = 3 };
+enum OpPp { kPpNone = 0, kPp66 = 1, kPpF3 = 2, kPpF2 = 3 };
 
 // A memory operand: [base + index * 2^scale + disp]. With vsib, index is a
 // vector register (VSIB, gathers).
@@ -96,8 +96,8 @@ inline void ModRM(Bytes* out, int reg, int rm, const Mem* m, bool evex) {
 
 // EVEX. ll: 0 (128), 1 (256), 2 (512). aaa: opmask register (0: none),
 // z: zeroing-masking, bcst: embedded broadcast.
-inline Bytes Evex(Map map,
-                  Pp pp,
+inline Bytes Evex(OpMap map,
+                  OpPp pp,
                   int w,
                   int ll,
                   int opcode,
@@ -133,8 +133,8 @@ inline Bytes Evex(Map map,
 }
 
 // 3-byte VEX (C4). l: 0 (128) or 1 (256).
-inline Bytes Vex(Map map,
-                 Pp pp,
+inline Bytes Vex(OpMap map,
+                 OpPp pp,
                  int w,
                  int l,
                  int opcode,
@@ -163,7 +163,7 @@ inline Bytes Vex(Map map,
 // Legacy SSE: [prefix] [REX] 0F [38 | 3A] opcode ModRM [imm8]. prefix: 0x66,
 // 0xF2, 0xF3 or -1.
 inline Bytes Sse(int prefix,
-                 Map map,
+                 OpMap map,
                  bool rex_w,
                  int opcode,
                  int reg,
