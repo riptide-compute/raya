@@ -383,7 +383,7 @@ OpNeeds Needs(RayaVecOpInstr::Op op, intptr_t width) {
       break;
     case RayaVecOpInstr::kSelect:
       n.fpu = z ? 0 : 1;
-      n.same_as_first = sse || z;  // the mask's register (VPTERNLOGQ, PANDN)
+      n.same_as_first = sse || z;  // f's register (VPTERNLOGQ, the XORs)
       break;
     case RayaVecOpInstr::kFToInt:
       n.gpr = true;
@@ -1089,22 +1089,25 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       }
       break;
     case kSelect: {
-      const int m = in(0), t = in(1), f = in(2);
+      // Inputs (f, t, mask): t where the mask's bits are set, else f.
+      const int f = in(0), t = in(1), m = in(2);
       if (z) {
-        ASSERT(d == m);
-        v.Put(Evex(k0F3A, kPp66, 1, L(w), 0x25, d, t, f, nullptr, 0xCA));
+        // VPTERNLOGQ d (= f), t, m: m ? t : f, table 0xD8 (A f, B t, C m).
+        ASSERT(d == f);
+        v.Put(Evex(k0F3A, kPp66, 1, L(w), 0x25, d, t, m, nullptr, 0xD8));
       } else if (v.sse()) {
-        ASSERT(d == m);
+        // d is f: d = (d & ~m) | (t & m) = ((t ^ d) & m) ^ d.
+        ASSERT(d == f);
         const int u = temp(0);
         v.Movaps(u, t);
-        v.And(u, u, m);       // t & m
-        v.AndNot(d, d, f);    // ~m & f
-        v.Or(d, d, u);
+        v.Xor(u, u, d);
+        v.And(u, u, m);
+        v.Xor(d, d, u);
       } else {
         const int u = temp(0);
-        v.And(u, t, m);
-        v.AndNot(d, m, f);
-        v.Or(d, d, u);
+        v.Xor(u, t, f);
+        v.And(u, u, m);
+        v.Xor(d, f, u);
       }
       break;
     }

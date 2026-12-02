@@ -51,6 +51,7 @@ namespace {
 enum : int32_t {
   kFmin2d = 0x4EE0F400,
   kFmls2d = 0x4EE0CC00,
+  kBit = 0x6EA01C00,      // BIT Vd.16B, Vn.16B, Vm.16B
   kFmax2d = 0x4E60F400,
   kFrintn2d = 0x4E618800,
   kFcvtzs2d = 0x4EE1B800,
@@ -106,7 +107,7 @@ LocationSummary* RayaVecOpInstr::MakeLocationSummary(Zone* zone,
     locs->set_out(0, Location::RequiresRegister());
   } else if (op() == kSelect || op() == kFFma || op() == kFNmadd ||
              op() == kFMsub || op() == kFNmsub) {
-    // BSL: the mask; FMLA: the accumulator.
+    // BIT: f (the false lanes); FMLA: the accumulator.
     locs->set_out(0, Location::SameAsFirstInput());
   } else {
     locs->set_out(0, Location::RequiresFpuRegister());
@@ -266,9 +267,10 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       Neon(a, kCmgt2d, d, in(0), in(1));
       break;
     case kSelect:
-      // BSL d, t, f: d is the mask.
+      // Inputs (f, t, mask): BIT d (= f), t, mask inserts t's bits where the
+      // mask's are set.
       ASSERT(d == in(0));
-      __ vbsl(d, in(1), in(2));
+      Neon(a, kBit, d, in(1), in(2));
       break;
     case kFSplat:
       __ vdupd(d, in(0), 0);
@@ -513,15 +515,24 @@ void RayaVecCheckInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   __ b(slow->entry_label(), LT);
 }
 
+namespace {
+// LDR Dt, [Xn, Xm, LSL #3].
+void a_ld_d(compiler::Assembler* a, VRegister t, Register n, Register m) {
+  a->EmitRayaNeonGeneral(0xFC607800 | (static_cast<int32_t>(m) << 16), t, n);
+}
+}  // namespace
+
 LocationSummary* RayaVecGatherInstr::MakeLocationSummary(Zone* zone,
                                                          bool opt) const {
   LocationSummary* locs = new (zone)
-      LocationSummary(zone, 3, 2, LocationSummary::kCallOnSlowPath);
+      LocationSummary(zone, 3, 4, LocationSummary::kCallOnSlowPath);
   locs->set_in(0, Location::RequiresRegister());
   locs->set_in(1, Location::RequiresFpuRegister());
   locs->set_in(2, Location::RequiresRegister());
   locs->set_temp(0, Location::RequiresRegister());  // length
   locs->set_temp(1, Location::RequiresRegister());  // data
+  locs->set_temp(2, Location::RequiresRegister());  // lane 0's index
+  locs->set_temp(3, Location::RequiresRegister());  // lane 1's index
   locs->set_out(0, Location::RequiresFpuRegister());
   return locs;
 }
@@ -532,6 +543,7 @@ void RayaVecGatherInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   const Register offset = locs()->in(2).reg();
   const Register length = locs()->temp(0).reg();
   const Register data = locs()->temp(1).reg();
+  const Register i0 = locs()->temp(2).reg(), i1 = locs()->temp(3).reg();
   const VRegister d = locs()->out(0).fpu_reg();
   // The slow path finds the bad lane in data's register (it throws).
   auto* slow = new RayaGatherErrorSlowPath(this, length, data, idx, offset);
@@ -540,19 +552,24 @@ void RayaVecGatherInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       length, compiler::FieldAddress(
                   table, compiler::target::TypedDataBase::length_offset()));
   __ SmiUntag(length);
+  // Both indices first (d may be idx), each checked, then LDR d (lane 0,
+  // the other cleared) and LD1 {d.d}[1] (lane 1).
+  __ vmovrd(i0, idx, 0);
+  __ vmovrd(i1, idx, 1);
+  __ add(i0, i0, compiler::Operand(offset));
+  __ add(i1, i1, compiler::Operand(offset));
+  __ cmp(i0, compiler::Operand(length));
+  __ b(slow->entry_label(), CS);
+  __ cmp(i1, compiler::Operand(length));
+  __ b(slow->entry_label(), CS);
   __ ldr(data, compiler::FieldAddress(
                    table, compiler::target::PointerBase::data_offset()));
-  // Both lanes into VTMP (d may be idx), then d.
-  for (int i = 0; i < 2; i++) {
-    __ vmovrd(TMP, idx, i);
-    __ add(TMP, TMP, compiler::Operand(offset));
-    __ cmp(TMP, compiler::Operand(length));
-    __ b(slow->entry_label(), CS);
-    __ add(TMP, data, compiler::Operand(TMP, LSL, 3));
-    __ ldr(TMP, compiler::Address(TMP));
-    __ vinsx(VTMP, i, TMP);
-  }
-  __ vmov(d, VTMP);
+  __ add(i1, data, compiler::Operand(i1, LSL, 3));
+  // LDR Dd, [data, i0, LSL #3].
+  a_ld_d(compiler->assembler(), d, data, i0);
+  // LD1 {Vd.D}[1], [i1].
+  compiler->assembler()->EmitRayaNeonGeneral(
+      0x4D408400, d, i1);
 }
 
 }  // namespace dart

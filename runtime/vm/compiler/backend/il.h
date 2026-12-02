@@ -11587,6 +11587,8 @@ class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
   V(FNmadd, 3) V(FMsub, 3) V(FNmsub, 3)                                         \
   V(FCmpLe, 2) V(FToInt, 1) V(IToFloat, 1) V(IAdd, 2) V(ISub, 2) V(IMul, 2)    \
   V(IAnd, 2) V(IOr, 2) V(IXor, 2) V(INot, 1) V(INeg, 1) V(IShl, 1)             \
+  /* Select's inputs are (f, t, mask): f is written in place (BIT, */         \
+  /* VPTERNLOGQ). */                                                           \
   V(ISar, 1) V(IShr, 1) V(ICmpEq, 2) V(ICmpGt, 2) V(Select, 3)                 \
   V(FSplat, 1) V(ISplat, 1) V(Zero, 0) V(FMake, -1) V(IMake, -1)               \
   V(SplatConst, 0) /* imm: the 64 bits of every lane */                        \

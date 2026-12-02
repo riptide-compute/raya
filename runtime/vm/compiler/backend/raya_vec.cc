@@ -783,11 +783,12 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
           out.Add(swap ? b.Op(eop, {y[j], x[j]}) : b.Op(eop, {x[j], y[j]}));
           break;
         default:
-          // fma: (c, a, b), the accumulator first; select: (mask, t, f).
+          // fma: (c, a, b), the accumulator first; select: (f, t, mask),
+          // the false lanes first (BIT / VPTERNLOGQ write them in place).
           if (eop == RayaVecOpInstr::kFFma) {
             out.Add(b.Op(eop, {z[j], x[j], y[j]}));
           } else {
-            out.Add(b.Op(eop, {x[j], y[j], z[j]}));
+            out.Add(b.Op(eop, {z[j], y[j], x[j]}));
           }
           break;
       }

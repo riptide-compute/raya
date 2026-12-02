@@ -527,6 +527,9 @@ static bool RayaKeepsTmp(Instruction* instr) {
     return true;  // their temps are registers of their own
   }
 #if defined(TARGET_ARCH_ARM64)
+  if (instr->IsRayaVecGather()) return true;
+#endif
+#if defined(TARGET_ARCH_ARM64)
   // The VM's own Float64x2 arithmetic (NEON, no TMP2).
   if (auto* simd = instr->AsSimdOp()) {
     switch (simd->kind()) {

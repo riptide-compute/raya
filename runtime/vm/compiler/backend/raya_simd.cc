@@ -1099,7 +1099,7 @@ Definition* LoopVectorizer::MakeOp(SimdOpInstr::Kind kind,
   // Raya (SP-040): the same lanes in a RayaVec register; nothing fuses or
   // reassociates (each scalar op is one vector op).
   RayaVecOpInstr::Op op;
-  bool swap = false;
+  bool swap = false, swap3 = false;
   switch (kind) {
     case SimdOpInstr::kFloat64x2Add:
       op = RayaVecOpInstr::kFAdd;
@@ -1129,7 +1129,9 @@ Definition* LoopVectorizer::MakeOp(SimdOpInstr::Kind kind,
       op = RayaVecOpInstr::kFSplat;
       break;
     case SimdOpInstr::kRayaFloat64x2Select:
+      // (mask, t, f) -> RayaVecOp's (f, t, mask).
       op = RayaVecOpInstr::kSelect;
+      swap3 = true;
       break;
     case SimdOpInstr::kRayaFloat64x2Sum:
       op = RayaVecOpInstr::kFSum;
@@ -1163,6 +1165,11 @@ Definition* LoopVectorizer::MakeOp(SimdOpInstr::Kind kind,
     Value* t = inputs[0];
     inputs[0] = inputs[1];
     inputs[1] = t;
+  }
+  if (swap3) {
+    Value* t = inputs[0];
+    inputs[0] = inputs[2];
+    inputs[2] = t;
   }
   return new (zone_) RayaVecOpInstr(std::move(inputs), op, width_, 0);
 #else

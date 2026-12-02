@@ -79,7 +79,7 @@ int main(int argc, char** argv) {
   F("vfmadd213pd %zmm3,%zmm2,%zmm1", Evex(k0F38, kPp66, 1, 2, 0xA8, 1, 2, 3, nullptr));
   F("vcmpge_oqpd %zmm16,%zmm4,%k1", Evex(k0F, kPp66, 1, 2, 0xC2, 1, 4, 16, nullptr, 0x1D));
   F("vpmovm2q %k1,%zmm6", Evex(k0F38, kPpF3, 1, 2, 0x38, 6, 0, 1, nullptr));
-  F("vpternlogq $0xca,%zmm3,%zmm2,%zmm1", Evex(k0F3A, kPp66, 1, 2, 0x25, 1, 2, 3, nullptr, 0xCA));
+  F("vpternlogq $0xd8,%zmm3,%zmm2,%zmm1", Evex(k0F3A, kPp66, 1, 2, 0x25, 1, 2, 3, nullptr, 0xD8));
   F("vpternlogq $0xff,%zmm1,%zmm1,%zmm1{%k1}", Evex(k0F3A, kPp66, 1, 2, 0x25, 1, 1, 1, nullptr, 0xFF, 1));
   F("vpsrlq $0x1,%zmm17,%zmm4{%k1}", Evex(k0F, kPp66, 1, 2, 0x73, 2, 4, 17, nullptr, 1, 1));
   F("vpsllq $0x3f,%zmm16,%zmm16", Evex(k0F, kPp66, 1, 2, 0x73, 6, 16, 16, nullptr, 63));
