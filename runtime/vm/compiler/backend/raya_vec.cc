@@ -28,8 +28,9 @@ DEFINE_FLAG(charp,
             "sse2",
             "Raya: the x64 CPUs AOT vector code is for: sse2 (any x86-64), "
             "sse4 (SSE4.2), avx2 (AVX2 and FMA), avx512 (AVX-512 F, DQ, VL) "
-            "or native (this machine), like -march. Code for avx2 or avx512 "
-            "needs a CPU with them.");
+            "or native (this machine), like -march; native:<isa> is this "
+            "machine's best up to <isa>. Code for avx2 or avx512 needs a CPU "
+            "with them.");
 DECLARE_FLAG(bool, trace_raya_simd);
 
 #define TRACE(...)                                                             \

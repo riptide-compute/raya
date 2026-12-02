@@ -66,6 +66,17 @@ Isa TargetIsa() {
     if (FLAG_raya_simd_x64_native || (f != nullptr && strcmp(f, "native") == 0)) {
       return NativeIsa();
     }
+    // native:<isa>: this machine's best, at most <isa> (tests use it to
+    // cover each level where the machine has it).
+    if (f != nullptr && strncmp(f, "native:", 7) == 0) {
+      const Isa native = NativeIsa();
+      const char* cap = f + 7;
+      const Isa limit = strcmp(cap, "sse2") == 0   ? Isa::kSse2
+                        : strcmp(cap, "sse4") == 0 ? Isa::kSse4
+                        : strcmp(cap, "avx2") == 0 ? Isa::kAvx2
+                                                   : Isa::kAvx512;
+      return native < limit ? native : limit;
+    }
     if (f == nullptr || strcmp(f, "sse2") == 0) return Isa::kSse2;
     if (strcmp(f, "sse4") == 0) return Isa::kSse4;
     if (strcmp(f, "avx2") == 0) return Isa::kAvx2;
@@ -83,7 +94,7 @@ int L(intptr_t width) {
 }
 
 // The scratch registers of the AVX-512 sequences.
-constexpr int kZ0 = 16, kZ1 = 17, kZ2 = 18, kZ3 = 19, kZ4 = 20, kZ5 = 21;
+constexpr int kZ0 = 16, kZ1 = 17, kZ2 = 18, kZ3 = 19;
 constexpr int kK1 = 1, kK2 = 2;
 
 class VX {
