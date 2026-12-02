@@ -6,8 +6,9 @@
 //
 // One RayaVecOp is a register of 16 bytes (XMM: SSE encodings, or VEX when
 // the target has AVX2), 32 (YMM: VEX) or 64 (ZMM: EVEX, AVX-512 F + DQ). The
-// allocator gives XMM0-14 (XMM15 is FpuTMP); with AVX-512 the sequences use
-// XMM16-31 and k1 / k2 as scratch, which nothing else holds. Exactness, as
+// allocator gives XMM0-14 (XMM15 is FpuTMP), and with AVX-512 XMM16-27 to YMM
+// / ZMM values; the AVX-512 sequences use XMM28-31 and k1 / k2 as scratch,
+// which nothing else holds. Exactness, as
 // raya_vec.h promises it:
 //   min / max: MINPD / MAXPD return their second operand when either is NaN
 //     or both are zeros, so min is MINPD(a, b) | MINPD(b, a) (bitwise: a
@@ -93,8 +94,9 @@ int L(intptr_t width) {
   return width == 64 ? 2 : width == 32 ? 1 : 0;
 }
 
-// The scratch registers of the AVX-512 sequences.
-constexpr int kZ0 = 16, kZ1 = 17, kZ2 = 18, kZ3 = 19;
+// The scratch registers of the AVX-512 sequences, which the allocator never
+// gives out (it has XMM16-27, see ExtraFpuRegisters).
+constexpr int kZ0 = 28, kZ1 = 29, kZ2 = 30, kZ3 = 31;
 constexpr int kK1 = 1, kK2 = 2;
 
 class VX {
@@ -260,10 +262,11 @@ DEFINE_FLAG(bool,
             true,
             "Raya: AVX-512 code keeps YMM / ZMM values in XMM16-31 too.");
 
+// XMM16-27 (XMM28-31 are the AVX-512 sequences' scratch, kZ0-kZ3).
 intptr_t RayaVec::ExtraFpuRegisters() {
   return FLAG_raya_vec_zmm16 && TargetIsa() == Isa::kAvx512 &&
                  CompilerState::Current().raya_fpu_width() > 16
-             ? 16
+             ? 12
              : 0;
 }
 

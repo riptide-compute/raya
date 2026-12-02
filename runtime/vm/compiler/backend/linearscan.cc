@@ -499,7 +499,7 @@ void FlowGraphAllocator::BlockFpuRegisters(intptr_t fpu_registers,
   if (RayaVec::ExtraFpuRegisters() > 0 &&
       (fpu_registers == kAllFpuRegistersList ||
        fpu_registers == kAbiVolatileFpuRegs)) {
-    fpu_registers |= static_cast<intptr_t>(0xFFFF0000);
+    fpu_registers |= static_cast<intptr_t>(0xFFFF0000);  // (16-31)
   }
   for (intptr_t r = 0; r < kRayaMaxFpuRegisters; r++) {
     if ((fpu_registers & (static_cast<intptr_t>(1) << r)) != 0) {
