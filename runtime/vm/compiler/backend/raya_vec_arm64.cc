@@ -35,11 +35,18 @@ bool RayaVec::GatherSupported(intptr_t width) {
   return width == 16;
 }
 
+bool RayaVec::ConstOperandSupported(RayaVecOpInstr::Op op,
+                                    intptr_t pos,
+                                    intptr_t width) {
+  return false;  // NEON has no memory operands; constants stay in registers
+}
+
 namespace {
 
 // Raw NEON encodings (Vd bits 0-4, Vn 5-9, Vm 16-20).
 enum : int32_t {
   kFmin2d = 0x4EE0F400,
+  kFmls2d = 0x4EE0CC00,
   kFmax2d = 0x4E60F400,
   kFrintn2d = 0x4E618800,
   kFcvtzs2d = 0x4EE1B800,
@@ -167,17 +174,26 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case kFRint:
       Neon(a, kFrintn2d, d, in(0));
       break;
-    case kFFma: {
-      // FMLA acc, a, b: acc += a * b. acc is c, copied unless d is free.
+    case kFFma:
+    case kFNmadd:
+    case kFMsub:
+    case kFNmsub: {
+      // FMLA acc, a, b: acc += a * b (FMLS: acc -= a * b). acc is c (or -c),
+      // built in VTMP when d is a or b.
       const VRegister x = in(0), y = in(1), c = in(2);
-      if (d != x && d != y) {
-        __ vmov(d, c);
-        __ vfmlad(d, x, y);
+      const VRegister acc = (d != x && d != y) ? d : VTMP;
+      if (op() == kFMsub) {
+        __ vnegd(acc, c);  // -c + a * b
       } else {
-        __ vmov(VTMP, c);
-        __ vfmlad(VTMP, x, y);
-        __ vmov(d, VTMP);
+        __ vmov(acc, c);
       }
+      if (op() == kFNmadd) {
+        Neon(a, kFmls2d, acc, x, y);  // c - a * b
+      } else {
+        __ vfmlad(acc, x, y);
+      }
+      if (op() == kFNmsub) __ vnegd(acc, acc);  // -(a * b + c)
+      if (acc != d) __ vmov(d, acc);
       break;
     }
     case kFCmpEq:

@@ -270,6 +270,9 @@ bool RayaVec::Supported(RayaVecOpInstr::Op op, intptr_t width) {
   switch (op) {
     case RayaVecOpInstr::kScalarFma:
     case RayaVecOpInstr::kFFma:
+    case RayaVecOpInstr::kFNmadd:
+    case RayaVecOpInstr::kFMsub:
+    case RayaVecOpInstr::kFNmsub:
       return isa >= Isa::kAvx2;
     case RayaVecOpInstr::kFFloor:
     case RayaVecOpInstr::kFCeil:
@@ -284,6 +287,39 @@ bool RayaVec::Supported(RayaVecOpInstr::Op op, intptr_t width) {
 
 bool RayaVec::GatherSupported(intptr_t width) {
   return width <= MaxWidth();
+}
+
+// AVX-512: a constant operand is a 64-bit pool entry broadcast to every lane
+// ({1to8} / {1to4} / {1to2}), in the position the instruction reads memory.
+bool RayaVec::ConstOperandSupported(RayaVecOpInstr::Op op,
+                                    intptr_t pos,
+                                    intptr_t width) {
+  if (TargetIsa() != Isa::kAvx512 || width > MaxWidth()) return false;
+  switch (op) {
+    case RayaVecOpInstr::kFAdd:
+    case RayaVecOpInstr::kFSub:
+    case RayaVecOpInstr::kFMul:
+    case RayaVecOpInstr::kFDiv:
+    case RayaVecOpInstr::kIAdd:
+    case RayaVecOpInstr::kISub:
+    case RayaVecOpInstr::kIAnd:
+    case RayaVecOpInstr::kIOr:
+    case RayaVecOpInstr::kIXor:
+    case RayaVecOpInstr::kICmpEq:
+    case RayaVecOpInstr::kFCmpEq:
+    case RayaVecOpInstr::kFCmpNe:
+      return pos == 1;
+    case RayaVecOpInstr::kFCmpLt:
+    case RayaVecOpInstr::kFCmpLe:
+      return pos == 0 || pos == 1;  // the other side: the swapped predicate
+    case RayaVecOpInstr::kFFma:
+    case RayaVecOpInstr::kFNmadd:
+    case RayaVecOpInstr::kFMsub:
+    case RayaVecOpInstr::kFNmsub:
+      return pos == 1 || pos == 2;
+    default:
+      return false;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -322,6 +358,9 @@ OpNeeds Needs(RayaVecOpInstr::Op op, intptr_t width) {
       n.same_as_first = false;
       break;
     case RayaVecOpInstr::kFFma:
+    case RayaVecOpInstr::kFNmadd:
+    case RayaVecOpInstr::kFMsub:
+    case RayaVecOpInstr::kFNmsub:
     case RayaVecOpInstr::kScalarFma:
       n.same_as_first = true;  // VFMADD213: d = b * d + c
       break;
@@ -547,8 +586,124 @@ void ConvertLanes(compiler::Assembler* assembler, intptr_t w, int d, int s,
 
 }  // namespace
 
+namespace {
+
+// [PP + offset] of a 64-bit pool entry.
+Mem PoolConst(FlowGraphCompiler* compiler, int64_t bits) {
+  const intptr_t index =
+      compiler->assembler()->object_pool_builder().FindImmediate64(bits);
+  return M(PP, static_cast<int32_t>(
+                   compiler::target::ObjectPool::element_offset(index) -
+                   kHeapObjectTag));
+}
+
+// The FMA opcodes (66 0F38, W1): 213 (d = b * d + c) and 132 (d = d * c + b).
+int FmaOpcode(RayaVecOpInstr::Op op, bool form132) {
+  switch (op) {
+    case RayaVecOpInstr::kFFma:
+      return form132 ? 0x98 : 0xA8;
+    case RayaVecOpInstr::kFMsub:
+      return form132 ? 0x9A : 0xAA;
+    case RayaVecOpInstr::kFNmadd:
+      return form132 ? 0x9C : 0xAC;
+    case RayaVecOpInstr::kFNmsub:
+      return form132 ? 0x9E : 0xAE;
+    default:
+      UNREACHABLE();
+      return 0;
+  }
+}
+
+// An op whose operand cpos() is the constant imm() (AVX-512, EVEX with an
+// embedded broadcast).
+void EmitWithConstant(FlowGraphCompiler* compiler, RayaVecOpInstr* instr) {
+  using O = RayaVecOpInstr;
+  LocationSummary* locs = instr->locs();
+  const intptr_t w = instr->width();
+  const int ll = L(w);
+  const Mem m = PoolConst(compiler, instr->imm());
+  auto in = [&](intptr_t i) { return F(locs->in(i)); };
+  const int d = F(locs->out(0));
+  VX v(compiler->assembler(), w);
+  auto bin = [&](OpMap map, int opcode) {
+    v.Put(Evex(map, kPp66, 1, ll, opcode, d, in(0), 0, &m, -1, 0, false, true));
+  };
+  switch (instr->op()) {
+    case O::kFAdd:
+      bin(k0F, 0x58);
+      break;
+    case O::kFSub:
+      bin(k0F, 0x5C);
+      break;
+    case O::kFMul:
+      bin(k0F, 0x59);
+      break;
+    case O::kFDiv:
+      bin(k0F, 0x5E);
+      break;
+    case O::kIAdd:
+      bin(k0F, 0xD4);
+      break;
+    case O::kISub:
+      bin(k0F, 0xFB);
+      break;
+    case O::kIAnd:
+      bin(k0F, 0xDB);
+      break;
+    case O::kIOr:
+      bin(k0F, 0xEB);
+      break;
+    case O::kIXor:
+      bin(k0F, 0xEF);
+      break;
+    case O::kICmpEq:
+      v.Put(Evex(k0F38, kPp66, 1, ll, 0x29, kK1, in(0), 0, &m, -1, 0, false,
+                 true));
+      v.Put(Evex(k0F38, kPpF3, 1, ll, 0x38, d, 0, kK1, nullptr));  // VPMOVM2Q
+      break;
+    case O::kFCmpEq:
+    case O::kFCmpNe:
+    case O::kFCmpLt:
+    case O::kFCmpLe: {
+      int pred = instr->op() == O::kFCmpEq   ? 0x00
+                 : instr->op() == O::kFCmpNe ? 0x04
+                 : instr->op() == O::kFCmpLt ? 0x11
+                                             : 0x12;
+      if (instr->cpos() == 0) {
+        // c < a is a > c (GT_OQ), c <= a is a >= c (GE_OQ).
+        if (instr->op() == O::kFCmpLt) pred = 0x1E;
+        if (instr->op() == O::kFCmpLe) pred = 0x1D;
+      }
+      v.Put(Evex(k0F, kPp66, 1, ll, 0xC2, kK1, in(0), 0, &m, pred, 0, false,
+                 true));
+      v.Put(Evex(k0F38, kPpF3, 1, ll, 0x38, d, 0, kK1, nullptr));
+      break;
+    }
+    case O::kFFma:
+    case O::kFNmadd:
+    case O::kFMsub:
+    case O::kFNmsub: {
+      // d is a. Constant c: 213, d = b * d + [c]; constant b: 132,
+      // d = d * [b] + c.
+      ASSERT(d == in(0));
+      const bool form132 = instr->cpos() == 1;
+      v.Put(Evex(k0F38, kPp66, 1, ll, FmaOpcode(instr->op(), form132), d,
+                 in(1), 0, &m, -1, 0, false, true));
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+}
+
+}  // namespace
+
 void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   LocationSummary* locs = this->locs();
+  if (cpos() >= 0) {
+    EmitWithConstant(compiler, this);
+    return;
+  }
   const intptr_t w = width();
   VX v(compiler->assembler(), w);
   const OpNeeds n = Needs(op(), w);
@@ -704,7 +859,18 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       break;
     case kFNeg:
     case kFAbs: {
-      const int t = z ? kZ0 : temp(0);
+      if (z) {
+        // VPXORQ / VPANDQ d, a, [mask]{1to8}.
+        const Mem m = PoolConst(compiler, op() == kFNeg
+                                              ? static_cast<int64_t>(
+                                                    uint64_t{1} << 63)
+                                              : static_cast<int64_t>(
+                                                    ~(uint64_t{1} << 63)));
+        v.Put(Evex(k0F, kPp66, 1, L(w), op() == kFNeg ? 0xEF : 0xDB, d, in(0),
+                   0, &m, -1, 0, false, true));
+        break;
+      }
+      const int t = temp(0);
       v.Ones(t);
       if (op() == kFNeg) {
         v.ShiftImm(0x73, 6, 1, t, t, 63);  // PSLLQ: the sign bit
@@ -731,12 +897,18 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       break;
     }
     case kFFma:
-      // VFMADD213PD d, b, c: d = b * d + c, d is a.
+    case kFNmadd:
+    case kFMsub:
+    case kFNmsub:
+      // VFMADD213PD (VFNMADD / VFMSUB / VFNMSUB) d, b, c: d = b * d + c, d is
+      // a.
       ASSERT(d == in(0));
-      if (v.evex()) {
-        v.Put(Evex(k0F38, kPp66, 1, L(w), 0xA8, d, in(1), in(2), nullptr));
+      if (v.evex() || in(1) >= 16 || in(2) >= 16) {
+        v.Put(Evex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), false), d, in(1),
+                   in(2), nullptr));
       } else {
-        v.Put(Vex(k0F38, kPp66, 1, L(w), 0xA8, d, in(1), in(2), nullptr));
+        v.Put(Vex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), false), d, in(1),
+                  in(2), nullptr));
       }
       break;
     case kFCmpEq:

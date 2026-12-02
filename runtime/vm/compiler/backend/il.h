@@ -11567,6 +11567,9 @@ class RayaMulHighInstr : public TemplateDefinition<2, NoThrow, Pure> {
   V(FAdd, 2) V(FSub, 2) V(FMul, 2) V(FDiv, 2) V(FMin, 2) V(FMax, 2)            \
   V(FNeg, 1) V(FAbs, 1) V(FSqrt, 1) V(FFloor, 1) V(FCeil, 1) V(FTrunc, 1)      \
   V(FRint, 1) V(FFma, 3) V(FCmpEq, 2) V(FCmpNe, 2) V(FCmpLt, 2)                 \
+  /* a * b + c fused with negations (raya_vec.cc folds them): -(a * b) + c, */ \
+  /* a * b - c, -(a * b) - c. */                                               \
+  V(FNmadd, 3) V(FMsub, 3) V(FNmsub, 3)                                         \
   V(FCmpLe, 2) V(FToInt, 1) V(IToFloat, 1) V(IAdd, 2) V(ISub, 2) V(IMul, 2)    \
   V(IAnd, 2) V(IOr, 2) V(IXor, 2) V(INot, 1) V(INeg, 1) V(IShl, 1)             \
   V(ISar, 1) V(IShr, 1) V(ICmpEq, 2) V(ICmpGt, 2) V(Select, 3)                 \
@@ -11584,19 +11587,29 @@ class RayaVecOpInstr : public VariadicDefinition {
         kNumOps
   };
 
-  RayaVecOpInstr(InputsArray&& inputs, Op op, intptr_t width, int64_t imm)
+  RayaVecOpInstr(InputsArray&& inputs,
+                 Op op,
+                 intptr_t width,
+                 int64_t imm,
+                 intptr_t cpos = -1)
       : VariadicDefinition(std::move(inputs)),
         op_(op),
         width_(width),
-        imm_(imm) {}
+        imm_(imm),
+        cpos_(cpos) {}
 
   DECLARE_INSTRUCTION(RayaVecOp)
 
   Op op() const { return static_cast<Op>(op_); }
   intptr_t width() const { return width_; }
   // The shift count (IShl / ISar / IShr), the lane (FLane / ILane) or the
-  // lane bits (SplatConst).
+  // lane bits (SplatConst, and the constant operand of cpos()).
   int64_t imm() const { return imm_; }
+  // Raya (SP-040): which operand is the constant imm() in every lane (a
+  // memory broadcast, AVX-512), -1 if none; it isn't an input then.
+  intptr_t cpos() const { return cpos_; }
+  // The logical operand count (inputs, plus the constant one).
+  intptr_t OperandCount() const { return InputCount() + (cpos_ >= 0 ? 1 : 0); }
 
   static const char* OpName(Op op);
   // The representation of a vector register of `width` bytes.
@@ -11616,7 +11629,8 @@ class RayaVecOpInstr : public VariadicDefinition {
   virtual bool ComputeCanDeoptimize() const { return false; }
   virtual bool AttributesEqual(const Instruction& other) const {
     auto* o = other.AsRayaVecOp();
-    return op_ == o->op_ && width_ == o->width_ && imm_ == o->imm_;
+    return op_ == o->op_ && width_ == o->width_ && imm_ == o->imm_ &&
+           cpos_ == o->cpos_;
   }
 
   PRINT_OPERANDS_TO_SUPPORT
@@ -11624,7 +11638,8 @@ class RayaVecOpInstr : public VariadicDefinition {
 #define FIELD_LIST(F)                                                          \
   F(const intptr_t, op_)                                                       \
   F(const intptr_t, width_)                                                    \
-  F(const int64_t, imm_)
+  F(const int64_t, imm_)                                                       \
+  F(const intptr_t, cpos_)
 
   DECLARE_INSTRUCTION_SERIALIZABLE_FIELDS(RayaVecOpInstr,
                                           VariadicDefinition,

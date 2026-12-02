@@ -63,6 +63,18 @@ class RayaVec : public AllStatic {
   // the graph.
   static bool UnboxPhis(FlowGraph* flow_graph);
 
+  // The RayaSimd pass's part: UnboxPhis, then negations folded into the ops
+  // that use them (a + -b is a - b, fma(-a, b, c) one FNMADD: the same bits,
+  // as IEEE 754 defines subtraction and negation), then (AVX-512) constant
+  // operands folded into their instruction as memory broadcasts.
+  static bool Optimize(FlowGraph* flow_graph);
+
+  // Whether the target can take operand `pos` of `op` as a constant from
+  // memory (RayaVecOpInstr::cpos).
+  static bool ConstOperandSupported(RayaVecOpInstr::Op op,
+                                    intptr_t pos,
+                                    intptr_t width);
+
   // The widest register the target's vector code uses: 16, 32 or 64.
   static intptr_t MaxWidth();
 

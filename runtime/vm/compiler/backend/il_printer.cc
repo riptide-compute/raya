@@ -1622,6 +1622,8 @@ void RayaVecOpInstr::PrintOperandsTo(BaseTextBuffer* f) const {
     f->Printf(" #%" Pd64, imm());
   } else if (op() == kSplatConst) {
     f->Printf(" #0x%" Px64, static_cast<uint64_t>(imm()));
+  } else if (cpos() >= 0) {
+    f->Printf(" [%" Pd "]=0x%" Px64, cpos(), static_cast<uint64_t>(imm()));
   }
   for (intptr_t i = 0; i < InputCount(); i++) {
     f->AddString(", ");

@@ -924,6 +924,171 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
 }
 
 // ---------------------------------------------------------------------------
+// Negations and constants.
+
+namespace {
+
+// x if def is FNeg(x).
+Definition* Negated(Definition* def) {
+  auto* op = def->AsRayaVecOp();
+  if (op == nullptr || op->op() != RayaVecOpInstr::kFNeg || op->cpos() >= 0) {
+    return nullptr;
+  }
+  return op->InputAt(0)->definition();
+}
+
+RayaVecOpInstr* NewOp(Zone* zone,
+                      RayaVecOpInstr::Op op,
+                      std::initializer_list<Definition*> in,
+                      intptr_t width,
+                      int64_t imm = 0,
+                      intptr_t cpos = -1) {
+  InputsArray inputs(zone, in.size());
+  for (Definition* d : in) inputs.Add(new (zone) Value(d));
+  return new (zone) RayaVecOpInstr(std::move(inputs), op, width, imm, cpos);
+}
+
+// The same lanes without a separate negation, or nullptr. IEEE 754: x - y is
+// x + (-y); -(a * b) is RN(-(ab)) = -RN(ab) (round to nearest is symmetric),
+// so a negated operand of a product, or of a fused product, moves into the
+// op exactly.
+RayaVecOpInstr* FoldNegation(Zone* zone, RayaVecOpInstr* op) {
+  if (op->cpos() >= 0) return nullptr;
+  using O = RayaVecOpInstr;
+  const intptr_t w = op->width();
+  auto in = [&](intptr_t i) { return op->InputAt(i)->definition(); };
+  switch (op->op()) {
+    case O::kFAdd:
+      if (Definition* b = Negated(in(1))) return NewOp(zone, O::kFSub, {in(0), b}, w);
+      if (Definition* a = Negated(in(0))) return NewOp(zone, O::kFSub, {in(1), a}, w);
+      return nullptr;
+    case O::kFSub:
+      if (Definition* b = Negated(in(1))) return NewOp(zone, O::kFAdd, {in(0), b}, w);
+      return nullptr;
+    case O::kFMul: {
+      Definition* a = Negated(in(0));
+      Definition* b = Negated(in(1));
+      if (a != nullptr && b != nullptr) return NewOp(zone, O::kFMul, {a, b}, w);
+      return nullptr;
+    }
+    case O::kFFma:
+    case O::kFNmadd:
+    case O::kFMsub:
+    case O::kFNmsub: {
+      // Signs: product (neg_p) and addend (neg_c).
+      bool neg_p = op->op() == O::kFNmadd || op->op() == O::kFNmsub;
+      bool neg_c = op->op() == O::kFMsub || op->op() == O::kFNmsub;
+      Definition* a = in(0);
+      Definition* b = in(1);
+      Definition* c = in(2);
+      bool changed = false;
+      if (Definition* x = Negated(a)) {
+        a = x;
+        neg_p = !neg_p;
+        changed = true;
+      }
+      if (Definition* x = Negated(b)) {
+        b = x;
+        neg_p = !neg_p;
+        changed = true;
+      }
+      if (Definition* x = Negated(c)) {
+        c = x;
+        neg_c = !neg_c;
+        changed = true;
+      }
+      if (!changed) return nullptr;
+      const O::Op kind = neg_p ? (neg_c ? O::kFNmsub : O::kFNmadd)
+                               : (neg_c ? O::kFMsub : O::kFFma);
+      if (!RayaVec::Supported(kind, w)) return nullptr;
+      return NewOp(zone, kind, {a, b, c}, w);
+    }
+    default:
+      return nullptr;
+  }
+}
+
+// The constant operand's bits, if input i is a SplatConst.
+bool SplatBits(Definition* def, int64_t* bits) {
+  auto* op = def->AsRayaVecOp();
+  if (op == nullptr || op->op() != RayaVecOpInstr::kSplatConst) return false;
+  *bits = op->imm();
+  return true;
+}
+
+bool Commutes(RayaVecOpInstr::Op op) {
+  using O = RayaVecOpInstr;
+  switch (op) {
+    case O::kFAdd:
+    case O::kFMul:
+    case O::kIAdd:
+    case O::kIAnd:
+    case O::kIOr:
+    case O::kIXor:
+    case O::kFCmpEq:
+    case O::kFCmpNe:
+    case O::kICmpEq:
+      return true;
+    default:
+      return false;
+  }
+}
+
+// The op with one SplatConst operand taken from memory, or nullptr.
+RayaVecOpInstr* FoldConstant(Zone* zone, RayaVecOpInstr* op) {
+  using O = RayaVecOpInstr;
+  if (op->cpos() >= 0) return nullptr;
+  const intptr_t n = op->InputCount();
+  const bool fused = op->op() == O::kFFma || op->op() == O::kFNmadd ||
+                     op->op() == O::kFMsub || op->op() == O::kFNmsub;
+  if (n != 2 && !fused) return nullptr;
+  for (intptr_t i = n - 1; i >= 0; i--) {
+    int64_t bits;
+    if (!SplatBits(op->InputAt(i)->definition(), &bits)) continue;
+    intptr_t pos = i;
+    GrowableArray<Definition*> rest;
+    for (intptr_t j = 0; j < n; j++) {
+      if (j != i) rest.Add(op->InputAt(j)->definition());
+    }
+    // A commutative binary op takes its constant second.
+    if (n == 2 && pos == 0 && Commutes(op->op())) pos = 1;
+    // a * b + c: either factor can be the constant one.
+    if (fused && pos == 0) pos = 1;
+    if (!RayaVec::ConstOperandSupported(op->op(), pos, op->width())) continue;
+    InputsArray inputs(zone, rest.length());
+    for (Definition* d : rest) inputs.Add(new (zone) Value(d));
+    return new (zone) RayaVecOpInstr(std::move(inputs), op->op(), op->width(),
+                                     bits, pos);
+  }
+  return nullptr;
+}
+
+}  // namespace
+
+bool RayaVec::Optimize(FlowGraph* flow_graph) {
+  bool changed = UnboxPhis(flow_graph);
+  if (!CompilerState::Current().is_aot()) return changed;
+  Zone* zone = flow_graph->zone();
+  for (intptr_t round = 0; round < 2; round++) {
+    for (BlockIterator b = flow_graph->reverse_postorder_iterator(); !b.Done();
+         b.Advance()) {
+      for (ForwardInstructionIterator it(b.Current()); !it.Done();
+           it.Advance()) {
+        auto* op = it.Current()->AsRayaVecOp();
+        if (op == nullptr) continue;
+        RayaVecOpInstr* folded =
+            round == 0 ? FoldNegation(zone, op) : FoldConstant(zone, op);
+        if (folded != nullptr) {
+          op->ReplaceWith(folded, &it);
+          changed = true;
+        }
+      }
+    }
+  }
+  return changed;
+}
+
+// ---------------------------------------------------------------------------
 // Phis of boxes.
 
 bool RayaVec::UnboxPhis(FlowGraph* flow_graph) {

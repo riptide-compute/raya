@@ -419,7 +419,7 @@ COMPILER_PASS(Canonicalize, {
 // Raya (SP-008).
 COMPILER_PASS(RayaSimd, {
   RayaSimd::Optimize(flow_graph);
-  RayaVec::UnboxPhis(flow_graph);  // Raya (SP-040)
+  RayaVec::Optimize(flow_graph);  // Raya (SP-040)
 });
 
 // Raya (SP-002).
