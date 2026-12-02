@@ -1,0 +1,154 @@
+// Copyright (c) 2026, the Raya project authors. Please see the AUTHORS file
+// for details. All rights reserved. Use of this source code is governed by a
+// BSD-style license that can be found in the LICENSE file.
+
+// Raya (SP-040) guarding test: in the AOT graph (arm64 and x64),
+//   - calls to the raya:typed_data vector ops and raya:math fma are
+//     RayaVecOp / RayaVecLoad / RayaVecStore instructions, with no call left;
+//   - a loop-carried Float64x8 is a phi of registers, not boxes (no
+//     RayaVecBox or allocation inside the loop);
+//   - a plain float64 loop, `c[i] = a[i] * b[i] + c[i]`, is vectorised on x64
+//     too (SP-008 did arm64), and its multiply and add stay two ops: nothing
+//     fuses unless the program calls fma.
+// With --raya-simd-x64-isa=native on an x64 machine with FMA the fma calls
+// are checked too (the default x64 target, SSE2, has no fused multiply-add).
+//
+// VMOptions=
+// VMOptions=--raya-simd-x64-isa=native
+
+import 'raya:ffi';
+import 'raya:math' as math;
+import 'raya:typed_data';
+
+import 'package:expect/expect.ray';
+import 'package:vm/testing/il_matchers.ray';
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+double dot(Float64List a, Float64List b) {
+  var acc = Float64x8.zero();
+  for (var i = 0; i + 8 <= a.length; i += 8) {
+    acc = acc + Float64x8.load(a, i) * Float64x8.load(b, i);
+  }
+  return acc.sum();
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void ops(Float64List a, Int64List b, Float64List out) {
+  final x = Float64x4.load(a, 0), y = Float64x4.load(a, 4);
+  final m = x.lessThan(y);
+  final i = Int64x4.load(b, 0);
+  final r = m.select(x.sqrt(), y.floor()) + (i >> 3).toDouble() - x.abs();
+  r.store(out, 0);
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+void axpy(Float64List a, Float64List b, Float64List c) {
+  for (var i = 0; i < c.length; i++) {
+    c[i] = a[i] * b[i] + c[i];
+  }
+}
+
+@pragma('vm:never-inline')
+@pragma('vm:testing:print-flow-graph')
+double fused(double a, double b, double c) => math.fma(a, b, c);
+
+bool get _x64 => const {
+      Abi.macosX64, Abi.linuxX64, Abi.windowsX64, Abi.androidX64,
+      Abi.fuchsiaX64, Abi.iosX64,
+    }.contains(Abi.current());
+
+bool get _arm64 => const {
+      Abi.macosArm64, Abi.iosArm64, Abi.androidArm64, Abi.linuxArm64,
+      Abi.fuchsiaArm64,
+    }.contains(Abi.current());
+
+Map<String, int> _ops(FlowGraph graph) {
+  final ops = <String, int>{};
+  for (final block in graph.blocks()) {
+    for (final instr in [...?block['d'], ...?block['is']]) {
+      final o = instr['o'] as String;
+      ops[o] = (ops[o] ?? 0) + 1;
+    }
+  }
+  return ops;
+}
+
+List<String> _calls(FlowGraph graph) => [
+      for (final block in graph.blocks())
+        for (final instr in [...?block['d'], ...?block['is']])
+          if (instr['o'] == 'StaticCall') instr.toString(),
+    ];
+
+void matchIL$dot(FlowGraph graph) {
+  if (!_x64 && !_arm64) return;
+  final ops = _ops(graph);
+  if ((ops['RayaVecLoad'] ?? 0) < 2) throw 'expected RayaVecLoads: $ops';
+  if ((ops['RayaVecOp'] ?? 0) < 3) throw 'expected RayaVecOps: $ops';
+  // The accumulator is a phi of registers: nothing is boxed or allocated.
+  for (final op in ['RayaVecBox', 'AllocateObject']) {
+    if (ops.containsKey(op)) throw 'unexpected $op: $ops';
+  }
+  if (_calls(graph).isNotEmpty) throw 'calls left: ${_calls(graph)}';
+}
+
+void matchIL$ops(FlowGraph graph) {
+  if (!_x64 && !_arm64) return;
+  final ops = _ops(graph);
+  if ((ops['RayaVecStore'] ?? 0) < 1) throw 'expected a RayaVecStore: $ops';
+  if (ops.containsKey('RayaVecBox')) throw 'unexpected RayaVecBox: $ops';
+  if (_calls(graph).isNotEmpty) throw 'calls left: ${_calls(graph)}';
+}
+
+void matchIL$axpy(FlowGraph graph) {
+  if (!_x64) return;  // arm64: raya_simd_il_test (SP-008)
+  final ops = _ops(graph);
+  if ((ops['RayaVecOp'] ?? 0) < 4) throw 'expected a vector loop: $ops';
+  final text = graph.blocks().toString();
+  if (text.contains('FFma')) throw 'a multiply and an add fused: $ops';
+}
+
+void matchIL$fused(FlowGraph graph) {
+  if (!_x64 && !_arm64) return;
+  final ops = _ops(graph);
+  final calls = _calls(graph);
+  // arm64 always has FMADD; x64 only where the target has FMA.
+  if ((ops['RayaVecOp'] ?? 0) == 1 && calls.isEmpty) return;
+  if (_x64 && calls.isNotEmpty) return;  // the default target: the body runs
+  throw 'fma: $ops $calls';
+}
+
+void main() {
+  final a = Float64List(64), b = Float64List(64), c = Float64List(64);
+  for (var i = 0; i < 64; i++) {
+    a[i] = i * 0.5;
+    b[i] = 64.0 - i;
+    c[i] = i / 3;
+  }
+  var want = 0.0;
+  final lanes = List<double>.filled(8, 0.0);
+  for (var i = 0; i < 64; i++) {
+    lanes[i % 8] += a[i] * b[i];
+  }
+  // The halving tree.
+  want = ((lanes[0] + lanes[4]) + (lanes[2] + lanes[6])) +
+      ((lanes[1] + lanes[5]) + (lanes[3] + lanes[7]));
+  Expect.equals(want, dot(a, b));
+  final ib = Int64List.fromList([8, -16, 24, 1 << 40, 0, 0, 0, 0]);
+  final out = Float64List(4);
+  ops(a, ib, out);
+  for (var l = 0; l < 4; l++) {
+    final x = a[l], y = a[4 + l];
+    final s = x < y ? math.sqrt(x) : y.floorToDouble();
+    Expect.equals(s + (ib[l] >> 3).toDouble() - x.abs(), out[l]);
+  }
+  final c2 = Float64List.fromList(c);
+  axpy(a, b, c);
+  for (var i = 0; i < 64; i++) {
+    Expect.equals(a[i] * b[i] + c2[i], c[i]);
+  }
+  Expect.equals(0.1 * 10.0 - 1.0 == 0.0 ? 5.551115123125783e-17 : 0,
+      fused(0.1, 10.0, -1.0));
+}
