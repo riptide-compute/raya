@@ -12,6 +12,7 @@
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/backend/il_printer.h"
 #include "vm/compiler/backend/loops.h"
+#include "vm/compiler/cha.h"
 #include "vm/hash_map.h"
 #include "vm/object_store.h"
 
@@ -1478,6 +1479,35 @@ static bool IsLoopInvariantLoad(ZoneGrowableArray<BitVector*>* sets,
          (*sets)[loop_header_index]->Contains(GetPlaceId(instr));
 }
 
+// Whether every object of [type] is an instance of [owner] (has its fields).
+// In AOT the whole program is known: a field load whose receiver is typed as a
+// superclass of the field's class (devirtualised by the global type flow
+// analysis, such as a StructList's storage) is safe when every concrete class
+// below that type is a subclass of [owner] and nothing else implements it.
+static bool HasFieldsOf(CompileType* type, const Class& owner) {
+  if (type->IsSubtypeOf(AbstractType::Handle(owner.RareType()))) return true;
+  if (!CompilerState::Current().is_aot()) return false;
+  const AbstractType* abstract_type = type->ToAbstractType();
+  if (!abstract_type->IsType() || abstract_type->IsFutureOrType() ||
+      abstract_type->type_class_id() == kIllegalCid) {
+    return false;
+  }
+  const Class& cls = Class::Handle(abstract_type->type_class());
+  if (CHA::IsImplemented(cls)) return false;
+  GrowableArray<intptr_t> cids;
+  if (!CHA::ConcreteSubclasses(cls, &cids)) return false;
+  ClassTable* table = IsolateGroup::Current()->class_table();
+  Class& c = Class::Handle();
+  for (intptr_t i = 0; i < cids.length(); i++) {
+    c = table->At(cids[i]);
+    while (!c.IsNull() && c.ptr() != owner.ptr()) {
+      c = c.SuperClass();
+    }
+    if (c.IsNull()) return false;
+  }
+  return true;
+}
+
 // Raya: whether a load may run in the loop's preheader, that is before the
 // tests in the loop that made it safe, and even when the loop runs zero times.
 // A test on `x != null` or `x is C` narrows `x` only through a Redefinition
@@ -1511,8 +1541,7 @@ static bool IsSafeToHoistLoad(Instruction* instr) {
     return false;
   }
   if (slot != nullptr && slot->IsDartField()) {
-    const Class& owner = Class::Handle(slot->field().Owner());
-    return type->IsSubtypeOf(AbstractType::Handle(owner.RareType()));
+    return HasFieldsOf(type, Class::Handle(slot->field().Owner()));
   }
   return true;
 }
