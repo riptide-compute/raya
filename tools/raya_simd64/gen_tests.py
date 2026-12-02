@@ -562,10 +562,15 @@ void testFma() {
 
 void main() {
   testFma();
+  print('fma: ok');
   testx2();
+  print('x2: ok');
   testx4();
+  print('x4: ok');
   testx8();
+  print('x8: ok');
   testLoops();
+  print('loops: ok');
 }
 '''
 
