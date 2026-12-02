@@ -552,6 +552,35 @@ group("copy_sdk_snapshots") {
   }
 }
 
+# Raya: the runtimes and snapshots in bin/ under their release names too
+# (rayaaotruntime, rayavm, snapshots/frontend_server_aot.snapshot, ...), as
+# links next to the upstream names. `raya pub` rewrites downloaded packages to
+# look up the release names (pkg/raya_convert, sdkFileNameFor), so `raya test`
+# (frontend_server_client) needs them in a build's SDK as much as in a release
+# (tool/raya_package_sdk.py, which renames the files themselves).
+action("raya_release_names") {
+  visibility = [ ":*" ]
+  deps = [
+    ":copy_dartvm",
+    ":copy_sdk_snapshots",
+  ]
+  if (dart_target_arch != "ia32" && dart_target_arch != "x86") {
+    deps += [
+      ":copy_dart2wasm_snapshot",
+      ":group_dart2native",
+    ]
+  }
+  script = "../tool/raya_package_sdk.py"
+  _stamp = "$target_gen_dir/raya_release_names.stamp"
+  outputs = [ _stamp ]
+  args = [
+    "--add-release-names",
+    rebase_path("$root_out_dir/$dart_sdk_output", root_build_dir),
+    "--stamp",
+    rebase_path(_stamp, root_build_dir),
+  ]
+}
+
 # This rule copies dill files to lib/_internal.
 copy("copy_vm_platform") {
   visibility = [ ":*" ]
@@ -864,6 +893,7 @@ group("create_most_sdk") {
     ":copy_sdk_packages_yaml",
     ":copy_raya_sources",  # Raya (SP-026)
     ":copy_sdk_snapshots",
+    ":raya_release_names",  # Raya: bin/'s release names too
     ":copy_raya_alias",
     ":copy_vm_platform",
     ":copy_vm_platform_strong",

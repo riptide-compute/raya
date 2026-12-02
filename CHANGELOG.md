@@ -22,6 +22,11 @@ Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable b
 
 **Fixes**
 
+- **`raya test` on an SDK from a build** (0.4.0): `raya pub` points downloaded packages at a release SDK's file
+  names (`bin/snapshots/frontend_server_aot.snapshot`, `bin/rayaaotruntime`), which an SDK built from source (an
+  embedder's engine build) did not have, so `raya test` failed to load every test there. A build's SDK now has the
+  release names too, as links next to the build's own names, and `raya pub` uses the names the running SDK has
+  (SP-039).
 - **iOS builds of the runtime** (0.4.0): `runtime/vm/raya_matrix_kernels_apple_arm64.S` failed to assemble for
   iOS (`instruction requires: dotprod`), because the iOS target's baseline CPU lacks the Apple M1 / A14 features the
   macOS target turns on by default. The file (and `tools/raya_matrix_gen/matrix_gen.ray`, which writes it) now
