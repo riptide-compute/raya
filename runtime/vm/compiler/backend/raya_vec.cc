@@ -657,7 +657,7 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
              : AbstractType::null();
   if (sig->result != P::kSelf && !(sig->nparams > 0 &&
                                    sig->params[0] == P::kSelf)) {
-    return false;
+    UNREACHABLE();  // every op names its own type first or returns it
   }
   if (!TypeLayout(zone, type, &self) || self.lane != lane ||
       self.lanes != lanes) {
@@ -665,7 +665,18 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
           function.ToCString(), name, lanes);
     return false;
   }
-  if (!OtherClass(zone, self, &other)) return false;
+  // The other lane kind's class, only for the ops that take or return it (a
+  // program that never uses Int64x8 has none: TFA shook it).
+  bool needs_other = sig->result == P::kOther;
+  for (intptr_t i = 0; i < sig->nparams; i++) {
+    needs_other = needs_other || sig->params[i] == P::kOther;
+  }
+  if (needs_other && !OtherClass(zone, self, &other)) {
+    TRACE("RayaVec: %s: '%s' has no %s class with %" Pd " lanes\n",
+          function.ToCString(), name,
+          lane == Lane::kFloat ? "Int64" : "Float64", lanes);
+    return false;
+  }
   for (intptr_t i = 0; i < nparams; i++) {
     type = function.ParameterTypeAt(first + i);
     const P p = sig->nparams < 0 ? (lane == Lane::kFloat ? P::kDouble : P::kInt)
