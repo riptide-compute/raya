@@ -27,6 +27,10 @@ intptr_t RayaVec::MaxWidth() {
   return 16;
 }
 
+intptr_t RayaVec::ExtraFpuRegisters() {
+  return 0;
+}
+
 bool RayaVec::Supported(RayaVecOpInstr::Op op, intptr_t width) {
   return width <= 16;
 }

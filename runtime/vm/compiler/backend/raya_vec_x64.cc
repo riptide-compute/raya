@@ -103,7 +103,9 @@ class VX {
       : a_(a), isa_(TargetIsa()), width_(width) {}
 
   bool sse() const { return width_ <= 16 && isa_ < Isa::kAvx2; }
-  bool evex() const { return width_ == 64; }
+  // AVX-512 targets encode every width with EVEX (registers 16-31 too, and
+  // compares into mask registers).
+  bool evex() const { return width_ == 64 || isa_ == Isa::kAvx512; }
   bool avx512() const { return isa_ == Isa::kAvx512; }
   intptr_t width() const { return width_; }
 
@@ -252,6 +254,18 @@ int F(const Location& loc) {
 }
 
 }  // namespace
+
+DEFINE_FLAG(bool,
+            raya_vec_zmm16,
+            true,
+            "Raya: AVX-512 code keeps YMM / ZMM values in XMM16-31 too.");
+
+intptr_t RayaVec::ExtraFpuRegisters() {
+  return FLAG_raya_vec_zmm16 && TargetIsa() == Isa::kAvx512 &&
+                 CompilerState::Current().raya_fpu_width() > 16
+             ? 16
+             : 0;
+}
 
 intptr_t RayaVec::MaxWidth() {
   switch (TargetIsa()) {
@@ -506,7 +520,7 @@ void UpperHalf(compiler::Assembler* a, intptr_t w, int d, int s) {
   if (w == 64) {
     v.Put(Evex(k0F3A, kPp66, 1, 2, 0x1B, s, 0, d, nullptr, 1));
   } else if (w == 32) {
-    if (d >= 16 || s >= 16) {
+    if (v.evex()) {
       v.Put(Evex(k0F3A, kPp66, 1, 1, 0x19, s, 0, d, nullptr, 1));  // 64x2
     } else {
       v.Put(Vex(k0F3A, kPp66, 0, 1, 0x19, s, 0, d, nullptr, 1));
@@ -595,6 +609,19 @@ Mem PoolConst(FlowGraphCompiler* compiler, int64_t bits) {
   return M(PP, static_cast<int32_t>(
                    compiler::target::ObjectPool::element_offset(index) -
                    kHeapObjectTag));
+}
+
+// MOVQ r, xmm: VEX / EVEX where the target has AVX (a legacy SSE instruction
+// costs an assist in code with YMM / ZMM values), EVEX for XMM16-31.
+void MovqOut(compiler::Assembler* a, Register r, int x) {
+  VX v(a, 16);
+  if (v.evex()) {
+    v.Put(Evex(k0F, kPp66, 1, 0, 0x7E, x, 0, r, nullptr));
+  } else if (!v.sse()) {
+    v.Put(Vex(k0F, kPp66, 1, 0, 0x7E, x, 0, r, nullptr));
+  } else {
+    a->movq(r, static_cast<XmmRegister>(x));
+  }
 }
 
 // The FMA opcodes (66 0F38, W1): 213 (d = b * d + c) and 132 (d = d * c + b).
@@ -765,12 +792,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
         UpperHalf(compiler->assembler(), 16, t, src);
         src = t;
       }
-      // MOVQ out, src.
-      if (src >= 16) {
-        v.Put(Evex(k0F, kPp66, 1, 0, 0x7E, src, 0, out, nullptr));
-      } else {
-        __ movq(out, static_cast<XmmRegister>(src));
-      }
+      MovqOut(compiler->assembler(), out, src);
       return;
     }
     case kFSum:
@@ -807,13 +829,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       if (is_int) {
         const Register out = locs->out(0).reg();
         for (int i = 0; i < 2; i++) {
-          const int src = i == 0 ? cur : A;
-          const Register dst = i == 0 ? out : gpr;
-          if (src >= 16) {
-            v.Put(Evex(k0F, kPp66, 1, 0, 0x7E, src, 0, dst, nullptr));
-          } else {
-            __ movq(dst, static_cast<XmmRegister>(src));
-          }
+          MovqOut(compiler->assembler(), i == 0 ? out : gpr, i == 0 ? cur : A);
         }
         __ addq(out, gpr);
         return;
@@ -822,7 +838,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       if (is_sum) {
         // d = cur + A in lane 0 (ADDSD).
         if (z) {
-          x.Put(Evex(k0F, kPpF2, 1, 0, 0x58, d, cur, A, nullptr));
+          x.Put(Evex(k0F, kPpF2, 1, 0, 0x58, d, cur, A, nullptr));  // VADDSD
         } else if (!x.sse()) {
           x.Put(Vex(k0F, kPpF2, 0, 0, 0x58, d, cur, A, nullptr));
         } else {
@@ -903,7 +919,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       // VFMADD213PD (VFNMADD / VFMSUB / VFNMSUB) d, b, c: d = b * d + c, d is
       // a.
       ASSERT(d == in(0));
-      if (v.evex() || in(1) >= 16 || in(2) >= 16) {
+      if (v.evex()) {
         v.Put(Evex(k0F38, kPp66, 1, L(w), FmaOpcode(op(), false), d, in(1),
                    in(2), nullptr));
       } else {
@@ -920,8 +936,9 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
                        : op() == kFCmpLt ? 0x11   // LT_OQ
                                          : 0x12;  // LE_OQ
       if (v.evex()) {
-        v.Put(Evex(k0F, kPp66, 1, 2, 0xC2, kK1, in(0), in(1), nullptr, pred));
-        v.Put(Evex(k0F38, kPpF3, 1, 2, 0x38, d, 0, kK1, nullptr));  // VPMOVM2Q
+        v.Put(Evex(k0F, kPp66, 1, L(w), 0xC2, kK1, in(0), in(1), nullptr,
+                   pred));
+        v.Put(Evex(k0F38, kPpF3, 1, L(w), 0x38, d, 0, kK1, nullptr));  // VPMOVM2Q
       } else {
         // SSE has only the predicates 0-7; LT_OS / LE_OS (1, 2) are the same
         // comparison (exceptions are masked).
@@ -1041,8 +1058,8 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     }
     case kICmpEq:
       if (v.evex()) {
-        v.Put(Evex(k0F38, kPp66, 1, 2, 0x29, kK1, in(0), in(1), nullptr));
-        v.Put(Evex(k0F38, kPpF3, 1, 2, 0x38, d, 0, kK1, nullptr));
+        v.Put(Evex(k0F38, kPp66, 1, L(w), 0x29, kK1, in(0), in(1), nullptr));
+        v.Put(Evex(k0F38, kPpF3, 1, L(w), 0x38, d, 0, kK1, nullptr));
       } else if (v.sse() && TargetIsa() < Isa::kSse4) {
         // PCMPEQD, then both halves of each qword: & its dword-swapped self.
         const int t = temp(0);
@@ -1055,8 +1072,8 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       break;
     case kICmpGt:
       if (v.evex()) {
-        v.Put(Evex(k0F38, kPp66, 1, 2, 0x37, kK1, in(0), in(1), nullptr));
-        v.Put(Evex(k0F38, kPpF3, 1, 2, 0x38, d, 0, kK1, nullptr));
+        v.Put(Evex(k0F38, kPp66, 1, L(w), 0x37, kK1, in(0), in(1), nullptr));
+        v.Put(Evex(k0F38, kPpF3, 1, L(w), 0x38, d, 0, kK1, nullptr));
       } else {
         v.Op3(k0F38, kPp66, 0x37, 1, d, in(0), in(1));  // PCMPGTQ
       }
@@ -1083,8 +1100,10 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     }
     case kFSplat: {
       const int s = in(0);
-      if (w == 64) {
-        v.Put(Evex(k0F38, kPp66, 1, 2, 0x19, d, 0, s, nullptr));  // VBROADCASTSD
+      if (v.evex() && w >= 32) {
+        v.Put(Evex(k0F38, kPp66, 1, L(w), 0x19, d, 0, s, nullptr));  // VBROADCASTSD
+      } else if (v.evex()) {
+        v.Put(Evex(k0F, kPpF2, 1, 0, 0x12, d, 0, s, nullptr));  // VMOVDDUP
       } else if (w == 32) {
         v.Put(Vex(k0F38, kPp66, 0, 1, 0x19, d, 0, s, nullptr));
       } else if (v.sse()) {
@@ -1111,8 +1130,10 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
                     kHeapObjectTag));
       if (imm() == 0) {
         v.Zero(d);
-      } else if (w == 64) {
-        v.Put(Evex(k0F38, kPp66, 1, 2, 0x19, d, 0, 0, &m));  // VBROADCASTSD
+      } else if (v.evex() && w >= 32) {
+        v.Put(Evex(k0F38, kPp66, 1, L(w), 0x19, d, 0, 0, &m));  // VBROADCASTSD
+      } else if (v.evex()) {
+        v.Put(Evex(k0F, kPpF2, 1, 0, 0x12, d, 0, 0, &m));  // VMOVDDUP
       } else if (w == 32) {
         v.Put(Vex(k0F38, kPp66, 0, 1, 0x19, d, 0, 0, &m));
       } else if (v.sse()) {
@@ -1133,7 +1154,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       auto pair = [&](int dst, intptr_t i) {
         if (is_int) {
           const Register r0 = locs->in(i).reg(), r1 = locs->in(i + 1).reg();
-          if (dst >= 16) {
+          if (x.evex()) {
             x.Put(Evex(k0F, kPp66, 1, 0, 0x6E, dst, 0, r0, nullptr));
             x.Put(Evex(k0F3A, kPp66, 1, 0, 0x22, dst, dst, r1, nullptr, 1));
           } else if (x.sse()) {
@@ -1167,7 +1188,7 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
         pair(t, 2);
         pair(d, 0);
         // VINSERTF128 d, d, t, 1 (or the EVEX VINSERTF64X2).
-        if (t >= 16) {
+        if (v.evex()) {
           v.Put(Evex(k0F3A, kPp66, 1, 1, 0x18, d, d, t, nullptr, 1));
         } else {
           v.Put(Vex(k0F3A, kPp66, 0, 1, 0x18, d, d, t, nullptr, 1));

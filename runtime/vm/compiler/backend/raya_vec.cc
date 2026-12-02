@@ -1065,6 +1065,27 @@ RayaVecOpInstr* FoldConstant(Zone* zone, RayaVecOpInstr* op) {
 
 }  // namespace
 
+#if !defined(TARGET_ARCH_X64) && !defined(TARGET_ARCH_ARM64)
+// No vector code on the other targets: every op's Raya body runs.
+intptr_t RayaVec::MaxWidth() {
+  return 0;
+}
+intptr_t RayaVec::ExtraFpuRegisters() {
+  return 0;
+}
+bool RayaVec::Supported(RayaVecOpInstr::Op op, intptr_t width) {
+  return false;
+}
+bool RayaVec::GatherSupported(intptr_t width) {
+  return false;
+}
+bool RayaVec::ConstOperandSupported(RayaVecOpInstr::Op op,
+                                    intptr_t pos,
+                                    intptr_t width) {
+  return false;
+}
+#endif
+
 bool RayaVec::Optimize(FlowGraph* flow_graph) {
   bool changed = UnboxPhis(flow_graph);
   if (!CompilerState::Current().is_aot()) return changed;

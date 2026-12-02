@@ -75,6 +75,15 @@ enum Representation {
 
 static constexpr intptr_t kMaxLocationCount = 2;
 
+// Raya (SP-040): the FPU register numbers code may use. x64 adds XMM16-31,
+// which only YMM / ZMM values of AVX-512 code are given (raya_vec.h): the
+// register allocator, register saves and stack maps cover them.
+#if defined(TARGET_ARCH_X64)
+static constexpr intptr_t kRayaMaxFpuRegisters = 32;
+#else
+static constexpr intptr_t kRayaMaxFpuRegisters = kNumberOfFpuRegisters;
+#endif
+
 inline intptr_t LocationCount(Representation rep) {
   switch (rep) {
     case kPairOfTagged:

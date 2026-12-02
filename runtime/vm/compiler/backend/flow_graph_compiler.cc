@@ -1147,7 +1147,7 @@ void FlowGraphCompiler::RecordSafepoint(LocationSummary* locs,
         //
         // FPU registers have the highest register number at the highest
         // address (i.e., first in the stackmap).
-        for (intptr_t i = kNumberOfFpuRegisters - 1; i >= 0; --i) {
+        for (intptr_t i = kRayaMaxFpuRegisters - 1; i >= 0; --i) {
           FpuRegister reg = static_cast<FpuRegister>(i);
           if (regs->ContainsFpuRegister(reg)) {
             for (intptr_t j = 0; j < kFpuRegisterSpillFactor; ++j) {
@@ -1230,12 +1230,12 @@ Environment* FlowGraphCompiler::SlowPathEnvironmentFor(
     next_slot++;
   }
   RegisterSet* regs = locs->live_registers();
-  intptr_t fpu_reg_slots[kNumberOfFpuRegisters];
+  intptr_t fpu_reg_slots[kRayaMaxFpuRegisters];  // Raya (SP-040)
   intptr_t cpu_reg_slots[kNumberOfCpuRegisters];
   const intptr_t kFpuRegisterSpillFactor =
       RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
   // FPU registers are spilled first from highest to lowest register number.
-  for (intptr_t i = kNumberOfFpuRegisters - 1; i >= 0; --i) {
+  for (intptr_t i = kRayaMaxFpuRegisters - 1; i >= 0; --i) {
     FpuRegister reg = static_cast<FpuRegister>(i);
     if (regs->ContainsFpuRegister(reg)) {
       // We use the lowest address (thus highest index) to identify a

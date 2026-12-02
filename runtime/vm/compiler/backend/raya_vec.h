@@ -78,6 +78,14 @@ class RayaVec : public AllStatic {
   // The widest register the target's vector code uses: 16, 32 or 64.
   static intptr_t MaxWidth();
 
+  // Raya (SP-040): FPU registers past kNumberOfFpuRegisters the register
+  // allocator may give this compilation's YMM / ZMM values (x64 AVX-512:
+  // XMM16-31, 16), and whether a value of rep may get one.
+  static intptr_t ExtraFpuRegisters();
+  static bool MayUseExtraFpu(Representation rep) {
+    return rep == kUnboxedFloat64x4 || rep == kUnboxedFloat64x8;
+  }
+
   // Whether the target lowers this op at this register width (the
   // architecture's raya_vec_<arch>.cc).
   static bool Supported(RayaVecOpInstr::Op op, intptr_t width);

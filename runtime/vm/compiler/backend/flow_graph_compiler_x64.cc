@@ -697,10 +697,13 @@ static void RayaPut(compiler::Assembler* a, const raya_x64::Bytes& b) {
   a->RayaEmitBytes(b.b, b.n);
 }
 
-// VMOVAPD d, s (YMM: VEX; ZMM: EVEX).
+// VMOVAPD d, s (YMM: VEX; ZMM, or XMM16-31: EVEX).
 static void RayaVMov(compiler::Assembler* a, intptr_t w, int d, int s) {
   using namespace raya_x64;  // NOLINT
-  if (w == 64) {
+  if (w == 64 || d >= 16 || s >= 16) {
+    RayaPut(a, Evex(k0F, kPp66, 1, w == 64 ? 2 : w == 32 ? 1 : 0, 0x28, d, 0,
+                    s, nullptr));
+  } else if (w == 64) {
     RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x28, d, 0, s, nullptr));
   } else {
     RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x28, d, 0, s, nullptr));
@@ -712,8 +715,9 @@ static void RayaVLoad(compiler::Assembler* a, intptr_t w, int d, Register base,
                       intptr_t disp) {
   using namespace raya_x64;  // NOLINT
   const Mem m = M(base, static_cast<int32_t>(disp));
-  if (w == 64) {
-    RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x10, d, 0, 0, &m));
+  if (w == 64 || d >= 16) {
+    RayaPut(a, Evex(k0F, kPp66, 1, w == 64 ? 2 : w == 32 ? 1 : 0, 0x10, d, 0,
+                    0, &m));
   } else {
     RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x10, d, 0, 0, &m));
   }
@@ -723,8 +727,9 @@ static void RayaVStore(compiler::Assembler* a, intptr_t w, Register base,
                        intptr_t disp, int s) {
   using namespace raya_x64;  // NOLINT
   const Mem m = M(base, static_cast<int32_t>(disp));
-  if (w == 64) {
-    RayaPut(a, Evex(k0F, kPp66, 1, 2, 0x11, s, 0, 0, &m));
+  if (w == 64 || s >= 16) {
+    RayaPut(a, Evex(k0F, kPp66, 1, w == 64 ? 2 : w == 32 ? 1 : 0, 0x11, s, 0,
+                    0, &m));
   } else {
     RayaPut(a, Vex(k0F, kPp66, 0, w == 32 ? 1 : 0, 0x11, s, 0, 0, &m));
   }
@@ -776,7 +781,7 @@ void FlowGraphCompiler::SaveLiveRegisters(LocationSummary* locs) {
   if (n > 0) {
     __ AddImmediate(RSP, compiler::Immediate(-n * w));
     intptr_t offset = 0;
-    for (intptr_t i = 0; i < kNumberOfXmmRegisters; ++i) {
+    for (intptr_t i = 0; i < kRayaMaxFpuRegisters; ++i) {
       if (set.ContainsFpuRegister(static_cast<XmmRegister>(i))) {
         RayaVStore(assembler(), w, RSP, offset, static_cast<int>(i));
         offset += w;
@@ -806,7 +811,7 @@ void FlowGraphCompiler::RestoreLiveRegisters(LocationSummary* locs) {
   const intptr_t n = set.FpuRegisterCount();
   if (n > 0) {
     intptr_t offset = 0;
-    for (intptr_t i = 0; i < kNumberOfXmmRegisters; ++i) {
+    for (intptr_t i = 0; i < kRayaMaxFpuRegisters; ++i) {
       if (set.ContainsFpuRegister(static_cast<XmmRegister>(i))) {
         RayaVLoad(assembler(), w, static_cast<int>(i), RSP, offset);
         offset += w;

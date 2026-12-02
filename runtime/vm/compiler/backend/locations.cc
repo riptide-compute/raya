@@ -387,6 +387,15 @@ const char* Location::Name() const {
     case kRegister:
       return RegisterNames::RegisterName(reg());
     case kFpuRegister:
+#if defined(TARGET_ARCH_X64)
+      if (fpu_reg() >= kNumberOfFpuRegisters) {  // Raya (SP-040)
+        static const char* const kHigh[] = {
+            "xmm16", "xmm17", "xmm18", "xmm19", "xmm20", "xmm21",
+            "xmm22", "xmm23", "xmm24", "xmm25", "xmm26", "xmm27",
+            "xmm28", "xmm29", "xmm30", "xmm31"};
+        return kHigh[fpu_reg() - kNumberOfFpuRegisters];
+      }
+#endif
       return RegisterNames::FpuRegisterName(fpu_reg());
     case kStackSlot:
       return "S";

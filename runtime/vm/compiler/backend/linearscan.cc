@@ -12,6 +12,7 @@
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/backend/il_printer.h"
 #include "vm/compiler/backend/loops.h"
+#include "vm/compiler/backend/raya_vec.h"  // Raya (SP-040)
 #include "vm/compiler/backend/parallel_move_resolver.h"
 #include "vm/log.h"
 #include "vm/parser.h"
@@ -494,8 +495,14 @@ void FlowGraphAllocator::BlockCpuRegisters(intptr_t registers,
 void FlowGraphAllocator::BlockFpuRegisters(intptr_t fpu_registers,
                                            intptr_t from,
                                            intptr_t to) {
-  for (intptr_t r = 0; r < kNumberOfFpuRegisters; r++) {
-    if ((fpu_registers & (1 << r)) != 0) {
+  // Raya (SP-040): XMM16-31 are volatile in every ABI: a call blocks them.
+  if (RayaVec::ExtraFpuRegisters() > 0 &&
+      (fpu_registers == kAllFpuRegistersList ||
+       fpu_registers == kAbiVolatileFpuRegs)) {
+    fpu_registers |= static_cast<intptr_t>(0xFFFF0000);
+  }
+  for (intptr_t r = 0; r < kRayaMaxFpuRegisters; r++) {
+    if ((fpu_registers & (static_cast<intptr_t>(1) << r)) != 0) {
       BlockLocation(Location::FpuRegisterLocation(static_cast<FpuRegister>(r)),
                     from, to);
     }
@@ -2467,6 +2474,12 @@ BitVector* ReachingDefs::Get(PhiInstr* phi) {
   return phi->reaching_defs();
 }
 
+bool FlowGraphAllocator::RegisterAllowed(intptr_t reg, LiveRange* range) const {
+  return register_kind_ != Location::kFpuRegister ||
+         reg < kNumberOfFpuRegisters ||
+         RayaVec::MayUseExtraFpu(range->representation());
+}
+
 bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   intptr_t candidate = kNoRegister;
   intptr_t free_until = 0;
@@ -2490,7 +2503,8 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   }
 
   if (hint.IsMachineRegister()) {
-    if (!blocked_registers_[hint.register_code()]) {
+    if (!blocked_registers_[hint.register_code()] &&
+        RegisterAllowed(hint.register_code(), unallocated)) {
       free_until =
           FirstIntersectionWithAllocated(hint.register_code(), unallocated);
       candidate = hint.register_code();
@@ -2501,7 +2515,8 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   } else {
     for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
       intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-      if (!blocked_registers_[reg] && (registers_[reg]->length() == 0)) {
+      if (!blocked_registers_[reg] && (registers_[reg]->length() == 0) &&
+          RegisterAllowed(reg, unallocated)) {
         candidate = reg;
         free_until = kMaxPosition;
         break;
@@ -2513,7 +2528,10 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   if (free_until != kMaxPosition) {
     for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
       intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-      if (blocked_registers_[reg] || (reg == candidate)) continue;
+      if (blocked_registers_[reg] || (reg == candidate) ||
+          !RegisterAllowed(reg, unallocated)) {
+        continue;
+      }
       const intptr_t intersection =
           FirstIntersectionWithAllocated(reg, unallocated);
       if (intersection > free_until) {
@@ -2577,7 +2595,7 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
       for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
         intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
         if (blocked_registers_[reg] || (reg == candidate) ||
-            used_on_backedge[reg]) {
+            used_on_backedge[reg] || !RegisterAllowed(reg, unallocated)) {
           continue;
         }
 
@@ -2690,7 +2708,7 @@ void FlowGraphAllocator::AllocateAnyRegister(LiveRange* unallocated) {
 
   for (int i = 0; i < NumberOfRegisters(); ++i) {
     int reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-    if (blocked_registers_[reg]) continue;
+    if (blocked_registers_[reg] || !RegisterAllowed(reg, unallocated)) continue;
     if (UpdateFreeUntil(reg, unallocated, &free_until, &blocked_at)) {
       candidate = reg;
     }
@@ -3696,7 +3714,8 @@ void FlowGraphAllocator::AllocateRegisters() {
   quad_spill_slots_.Clear();
   untagged_spill_slots_.Clear();
 
-  PrepareForAllocation(Location::kFpuRegister, kNumberOfFpuRegisters,
+  PrepareForAllocation(Location::kFpuRegister,
+                       kNumberOfFpuRegisters + RayaVec::ExtraFpuRegisters(),
                        unallocated_fpu_, fpu_regs_, blocked_fpu_registers_);
   AllocateUnallocatedRanges();
 

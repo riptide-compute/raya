@@ -173,6 +173,9 @@ class FlowGraphAllocator : public ValueObject {
   void BlockFpuRegisters(intptr_t fpu_registers, intptr_t from, intptr_t to);
 
   intptr_t NumberOfRegisters() const { return number_of_registers_; }
+  // Raya (SP-040): whether range may be given register reg (XMM16-31 only
+  // hold YMM / ZMM values).
+  bool RegisterAllowed(intptr_t reg, LiveRange* range) const;
 
   // Add safepoint at position |pos| with location summary |locs| to
   // live ranges in |alive_vregs| set.
@@ -346,10 +349,10 @@ class FlowGraphAllocator : public ValueObject {
   GrowableArray<LiveRange*> unallocated_fpu_;
 
   LiveRange* cpu_regs_[kNumberOfCpuRegisters];
-  LiveRange* fpu_regs_[kNumberOfFpuRegisters];
+  LiveRange* fpu_regs_[kRayaMaxFpuRegisters];  // Raya (SP-040)
 
   bool blocked_cpu_registers_[kNumberOfCpuRegisters];
-  bool blocked_fpu_registers_[kNumberOfFpuRegisters];
+  bool blocked_fpu_registers_[kRayaMaxFpuRegisters];  // Raya (SP-040)
 
 #if defined(DEBUG)
   GrowableArray<LiveRange*> temporaries_;
