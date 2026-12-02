@@ -326,7 +326,8 @@ void RayaVecBoxInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   // The words after the lanes (alignment padding) must be valid for the GC:
   // the inline allocation doesn't initialize them.
   for (intptr_t off = offset() + InputCount() * width();
-       off < compiler::target::Class::GetInstanceSize(cls());
+       off < static_cast<intptr_t>(
+                 compiler::target::Class::GetInstanceSize(cls()));
        off += compiler::target::kWordSize) {
     __ str(ZR, compiler::FieldAddress(out, off));
   }
