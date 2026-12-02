@@ -1478,6 +1478,45 @@ static bool IsLoopInvariantLoad(ZoneGrowableArray<BitVector*>* sets,
          (*sets)[loop_header_index]->Contains(GetPlaceId(instr));
 }
 
+// Raya: whether a load may run in the loop's preheader, that is before the
+// tests in the loop that made it safe, and even when the loop runs zero times.
+// A test on `x != null` or `x is C` narrows `x` only through a Redefinition
+// of the value it tested, and a use of `x` can reach the load without it:
+// a final local captured by a closure is read from its context at every use,
+// load forwarding replaces each read with the value stored before the loop,
+// and the read the test narrowed is not the read the load uses. LICM then
+// moved `x.f` (and `x.f.g`) above the test and the code read through null.
+// So the object a load reads from must be safe by the type of its own
+// definition, which dominates the preheader, not by a narrowed type of the
+// use inside the loop: not null, not a Smi, and for a field of a class, an
+// instance of that class.
+static bool IsSafeToHoistLoad(Instruction* instr) {
+  Value* object = nullptr;
+  const Slot* slot = nullptr;
+  if (auto* load = instr->AsLoadField()) {
+    object = load->instance();
+    slot = &load->slot();
+  } else if (auto* load = instr->AsLoadIndexed()) {
+    object = load->array();
+  } else if (auto* load = instr->AsLoadUntagged()) {
+    object = load->object();
+  } else {
+    return true;
+  }
+  Definition* def = object->definition();
+  // An untagged payload or address: the load that produced it was checked.
+  if (def->representation() != kTagged) return true;
+  CompileType* type = def->Type();
+  if (type->IsNone() || type->is_nullable() || type->CanBeSmi()) {
+    return false;
+  }
+  if (slot != nullptr && slot->IsDartField()) {
+    const Class& owner = Class::Handle(slot->field().Owner());
+    return type->IsSubtypeOf(AbstractType::Handle(owner.RareType()));
+  }
+  return true;
+}
+
 static bool IsInitializingStore(Instruction* instr) {
   if (auto store = instr->AsStoreField()) {
     return store->is_initialization();
@@ -1665,6 +1704,9 @@ void LICM::Optimize() {
               is_loop_invariant = false;
               break;
             }
+          }
+          if (is_loop_invariant && !IsSafeToHoistLoad(current)) {
+            is_loop_invariant = false;
           }
         }
 
