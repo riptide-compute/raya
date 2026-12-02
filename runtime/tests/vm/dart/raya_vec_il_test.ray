@@ -93,10 +93,6 @@ final class Float64x4 {
   @pragma('raya:simd', 'f64x4.abs')
   Float64x4 abs() => Float64x4._(_l0.abs(), _l1.abs(), _l2.abs(), _l3.abs());
 
-  @pragma('raya:simd', 'f64x4.floor')
-  Float64x4 floor() => Float64x4._(_l0.floorToDouble(), _l1.floorToDouble(),
-      _l2.floorToDouble(), _l3.floorToDouble());
-
   @pragma('raya:simd', 'f64x4.cmplt')
   Int64x4 lessThan(Float64x4 o) => Int64x4._(_l0 < o._l0 ? -1 : 0,
       _l1 < o._l1 ? -1 : 0, _l2 < o._l2 ? -1 : 0, _l3 < o._l3 ? -1 : 0);
@@ -158,7 +154,7 @@ void ops(Float64List a, Int64List b, Float64List out) {
   final x = Float64x4.load(a, 0), y = Float64x4.load(a, 4);
   final m = x.lessThan(y);
   final i = Int64x4.load(b, 0);
-  final r = m.select(x.sqrt(), y.floor()) + (i >> 3).toDouble() - x.abs();
+  final r = m.select(x.sqrt(), y - x) + (i >> 3).toDouble() - x.abs();
   r.store(out, 0);
 }
 
@@ -260,7 +256,7 @@ void main() {
   ops(a, ib, out);
   for (var l = 0; l < 4; l++) {
     final x = a[l], y = a[4 + l];
-    final s = x < y ? math.sqrt(x) : y.floorToDouble();
+    final s = x < y ? math.sqrt(x) : y - x;
     Expect.equals(s + (ib[l] >> 3).toDouble() - x.abs(), out[l]);
   }
   final c2 = Float64List.fromList(c);
