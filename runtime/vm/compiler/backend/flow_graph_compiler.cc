@@ -518,17 +518,24 @@ static intptr_t RayaFpuSaveSize() {
 #endif
 }
 
-// Raya (SP-040): whether instr keeps TMP (raya_wide_base_valid).
+// Raya (SP-040): whether instr keeps the register holding the spill base
+// (raya_wide_base_valid: TMP on x64, TMP2 on arm64).
 static bool RayaKeepsTmp(Instruction* instr) {
   if (instr->IsParallelMove()) return true;  // per move, see EmitMove
   auto* op = instr->AsRayaVecOp();
-  return op != nullptr && op->op() != RayaVecOpInstr::kFToInt &&
+  if (op == nullptr) return false;
+#if defined(TARGET_ARCH_ARM64)
+  return op->op() != RayaVecOpInstr::kIMul &&
+         op->op() != RayaVecOpInstr::kSplatConst;
+#else
+  return op->op() != RayaVecOpInstr::kFToInt &&
          op->op() != RayaVecOpInstr::kIToFloat;
+#endif
 }
 
 void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
+  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;  // Raya (SP-040)
 #if defined(TARGET_ARCH_X64)
-  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;
   // Raya (SP-040): the callees of code with YMM / ZMM values run SSE code;
   // VZEROUPPER first (every FPU value is spilled around a call).
   if (is_optimizing() && CompilerState::Current().raya_fpu_width() > 16) {

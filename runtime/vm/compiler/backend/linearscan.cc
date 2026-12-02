@@ -2303,6 +2303,21 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
 
   if (idx == spill_slots_.length()) {
     idx = spill_slots_.length();
+#if defined(TARGET_ARCH_ARM64)
+    // Raya (SP-040): a quad slot 16-byte aligned to FP, so one scaled LDR /
+    // STR Q reaches it from an aligned base (FlowGraphCompiler::EmitMove).
+    // Its lowest-address word is index idx + 1: FP offset
+    // 8 * (first_local_from_fp - cpu_spill_slot_count_ - (idx + 1)).
+    if (vec_words == 2 &&
+        ((compiler::target::frame_layout.first_local_from_fp -
+          cpu_spill_slot_count_ - (idx + 1)) &
+         1) != 0) {
+      spill_slots_.Add(0);  // a free double slot in between
+      quad_spill_slots_.Add(0);
+      untagged_spill_slots_.Add(false);
+      idx++;
+    }
+#endif
 
     // No free spill slot found. Allocate a new one: vec_words double slots
     // for a vector (two for a quad).

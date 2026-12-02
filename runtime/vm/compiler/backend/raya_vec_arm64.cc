@@ -284,8 +284,9 @@ void RayaVecOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       __ veor(d, d, d);
       break;
     case kSplatConst:
-      __ LoadImmediate(TMP, imm());
-      __ vdupx(d, TMP);
+      // LDR d from the pool (LoadDImmediate), DUP: two instructions.
+      __ LoadDImmediate(d, bit_cast<double>(imm()));
+      __ vdupd(d, d, 0);
       break;
     case kFMake: {
       const VRegister s0 = in(0), s1 = in(1);
