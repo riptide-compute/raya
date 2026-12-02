@@ -231,7 +231,8 @@ void matchIL$fused(FlowGraph graph) {
   final calls = _calls(graph);
   // arm64 always has FMADD; x64 only where the target has FMA.
   if ((ops['RayaVecOp'] ?? 0) == 1 && calls.isEmpty) return;
-  if (_x64 && calls.isNotEmpty) return;  // the default target: the body runs
+  // The default x64 target (SSE2): the body runs, called or inlined.
+  if (_x64 && !ops.containsKey('RayaVecOp')) return;
   throw 'fma: $ops $calls';
 }
 
@@ -264,5 +265,7 @@ void main() {
   for (var i = 0; i < 64; i++) {
     Expect.equals(a[i] * b[i] + c2[i], c[i]);
   }
-  Expect.equals(7.0, fused(2.0, 3.0, 1.0));
+  final f = [2.0, 3.0, 1.0, double.nan];
+  Expect.equals(7.0, fused(f[0], f[1], f[2]));
+  Expect.isTrue(fused(f[0], f[1], f[3]).isNaN);
 }
