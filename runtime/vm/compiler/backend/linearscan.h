@@ -395,6 +395,10 @@ class FlowGraphAllocator : public ValueObject {
   // #18955 for details.
   GrowableArray<bool> untagged_spill_slots_;
 
+  // Raya (SP-040): the end of the last live range in each 64-byte cell of the
+  // wide spill area (x64 YMM / ZMM values).
+  GrowableArray<intptr_t> raya_wide_cells_;
+
   intptr_t cpu_spill_slot_count_;
 
   intptr_t suspend_var_stack_index_ = -1;

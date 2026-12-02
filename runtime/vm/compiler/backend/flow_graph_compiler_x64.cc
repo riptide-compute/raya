@@ -756,6 +756,19 @@ static intptr_t RayaSlotWidth(const Location& loc) {
   return loc.IsStackSlot512() ? 64 : 32;
 }
 
+// TMP = the 64-byte-aligned base of the wide spill area
+// (GraphEntryInstr::raya_wide_slot); cell k is at TMP + 64 * k.
+static void RayaWideBase(FlowGraphCompiler* compiler) {
+  const intptr_t slot = compiler->flow_graph().graph_entry()->raya_wide_slot();
+  compiler->assembler()->leaq(
+      TMP, compiler::Address(RBP, static_cast<int32_t>(slot * kWordSize + 63)));
+  compiler->assembler()->andq(TMP, compiler::Immediate(-64));
+}
+
+static intptr_t RayaCell(const Location& loc) {
+  return 64 * loc.stack_index();
+}
+
 void RayaVzeroupper(compiler::Assembler* a) {
   static const uint8_t kVzeroupper[] = {0xC5, 0xF8, 0x77};
   a->RayaEmitBytes(kVzeroupper, 3);
@@ -905,9 +918,9 @@ void FlowGraphCompiler::EmitMove(Location destination,
         }
         __ movsd(LocationToStackSlotAddress(destination), source.fpu_reg());
       } else if (destination.IsWideStackSlot()) {  // Raya (SP-040)
-        RayaVStore(assembler(), RayaSlotWidth(destination),
-                   destination.base_reg(), destination.ToStackSlotOffset(),
-                   source.fpu_reg());
+        RayaWideBase(this);
+        RayaVStore(assembler(), RayaSlotWidth(destination), TMP,
+                   RayaCell(destination), source.fpu_reg());
       } else {
         ASSERT(destination.IsQuadStackSlot());
         __ movups(LocationToStackSlotAddress(destination), source.fpu_reg());
@@ -915,15 +928,13 @@ void FlowGraphCompiler::EmitMove(Location destination,
     }
   } else if (source.IsWideStackSlot()) {  // Raya (SP-040)
     const intptr_t w = RayaSlotWidth(source);
+    RayaWideBase(this);
     if (destination.IsFpuRegister()) {
-      RayaVLoad(assembler(), w, destination.fpu_reg(), source.base_reg(),
-                source.ToStackSlotOffset());
+      RayaVLoad(assembler(), w, destination.fpu_reg(), TMP, RayaCell(source));
     } else {
       ASSERT(destination.IsWideStackSlot());
-      RayaVLoad(assembler(), w, FpuTMP, source.base_reg(),
-                source.ToStackSlotOffset());
-      RayaVStore(assembler(), w, destination.base_reg(),
-                 destination.ToStackSlotOffset(), FpuTMP);
+      RayaVLoad(assembler(), w, FpuTMP, TMP, RayaCell(source));
+      RayaVStore(assembler(), w, TMP, RayaCell(destination), FpuTMP);
     }
   } else if (source.IsDoubleStackSlot()) {
     if (RayaFpuWidth() > 16) {  // Raya (SP-040)
@@ -1281,22 +1292,20 @@ void ParallelMoveEmitter::EmitSwap(const MoveOperands& move) {
     const FpuRegister reg =
         source.IsFpuRegister() ? source.fpu_reg() : destination.fpu_reg();
     const intptr_t w = RayaSlotWidth(slot);
-    RayaVLoad(compiler_->assembler(), w, FpuTMP, slot.base_reg(),
-              slot.ToStackSlotOffset());
-    RayaVStore(compiler_->assembler(), w, slot.base_reg(),
-               slot.ToStackSlotOffset(), reg);
+    RayaWideBase(compiler_);
+    RayaVLoad(compiler_->assembler(), w, FpuTMP, TMP, RayaCell(slot));
+    RayaVStore(compiler_->assembler(), w, TMP, RayaCell(slot), reg);
     RayaVMov(compiler_->assembler(), RayaFpuWidth(), reg, FpuTMP);
   } else if (source.IsWideStackSlot() && destination.IsWideStackSlot()) {
     const intptr_t w = RayaSlotWidth(source);
     ScratchFpuRegisterScope ensure_scratch(this, FpuTMP);
-    RayaVLoad(compiler_->assembler(), w, FpuTMP, source.base_reg(),
-              source.ToStackSlotOffset());
-    RayaVLoad(compiler_->assembler(), w, ensure_scratch.reg(),
-              destination.base_reg(), destination.ToStackSlotOffset());
-    RayaVStore(compiler_->assembler(), w, destination.base_reg(),
-               destination.ToStackSlotOffset(), FpuTMP);
-    RayaVStore(compiler_->assembler(), w, source.base_reg(),
-               source.ToStackSlotOffset(), ensure_scratch.reg());
+    RayaWideBase(compiler_);
+    RayaVLoad(compiler_->assembler(), w, FpuTMP, TMP, RayaCell(source));
+    RayaVLoad(compiler_->assembler(), w, ensure_scratch.reg(), TMP,
+              RayaCell(destination));
+    RayaVStore(compiler_->assembler(), w, TMP, RayaCell(destination), FpuTMP);
+    RayaVStore(compiler_->assembler(), w, TMP, RayaCell(source),
+               ensure_scratch.reg());
   } else if (source.IsFpuRegister() || destination.IsFpuRegister()) {
     ASSERT(destination.IsDoubleStackSlot() || destination.IsQuadStackSlot() ||
            source.IsDoubleStackSlot() || source.IsQuadStackSlot());

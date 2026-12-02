@@ -116,6 +116,7 @@ FlowGraphAllocator::FlowGraphAllocator(const FlowGraph& flow_graph,
       spill_slots_(),
       quad_spill_slots_(),
       untagged_spill_slots_(),
+      raya_wide_cells_(),
       cpu_spill_slot_count_(0),
       intrinsic_mode_(intrinsic_mode) {
   for (intptr_t i = 0; i < vreg_count_; i++) {
@@ -2213,6 +2214,29 @@ void FlowGraphAllocator::SpillAfter(LiveRange* range, intptr_t from) {
 
 void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   ASSERT(range->spill_slot().IsInvalid());
+#if defined(TARGET_ARCH_X64)
+  // Raya (SP-040): a YMM / ZMM value gets a 64-byte-aligned cell of the wide
+  // spill area (GraphEntryInstr::raya_wide_slot): an unaligned 64-byte
+  // access splits a cache line, every time.
+  if (register_kind_ == Location::kFpuRegister &&
+      (range->representation() == kUnboxedFloat64x4 ||
+       range->representation() == kUnboxedFloat64x8)) {
+    LiveRange* last = range;
+    while (last->next_sibling() != nullptr) last = last->next_sibling();
+    const intptr_t start = range->Start(), end = last->End();
+    intptr_t cell = 0;
+    while (cell < raya_wide_cells_.length() && raya_wide_cells_[cell] > start) {
+      cell++;
+    }
+    if (cell == raya_wide_cells_.length()) raya_wide_cells_.Add(0);
+    raya_wide_cells_[cell] = end;
+    range->set_spill_slot(range->representation() == kUnboxedFloat64x8
+                              ? Location::StackSlot512(cell, FPREG)
+                              : Location::StackSlot256(cell, FPREG));
+    spilled_.Add(range);
+    return;
+  }
+#endif
 
   // Compute range start and end.
   LiveRange* last_sibling = range;
@@ -3722,7 +3746,19 @@ void FlowGraphAllocator::AllocateRegisters() {
   GraphEntryInstr* entry = block_order_[0]->AsGraphEntry();
   ASSERT(entry != nullptr);
   intptr_t double_spill_slot_count = spill_slots_.length() * kDoubleSpillFactor;
+  // Raya (SP-040): the wide spill area, below the double slots: 8 words per
+  // cell, and 7 more to reach a 64-byte boundary.
+  intptr_t wide_words = 0;
+  if (!raya_wide_cells_.is_empty()) {
+    wide_words = 8 * raya_wide_cells_.length() + 7;
+    entry->set_raya_wide_area(
+        compiler::target::frame_layout.FrameSlotForVariableIndex(
+            -(cpu_spill_slot_count_ + double_spill_slot_count + wide_words -
+              1)),
+        raya_wide_cells_.length());
+  }
   entry->set_spill_slot_count(cpu_spill_slot_count_ + double_spill_slot_count +
+                              wide_words +
                               flow_graph_.max_argument_slot_count());
 
   RemoveFrameIfNotNeeded();

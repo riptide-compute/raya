@@ -547,15 +547,8 @@ Location LocationRemapForSlowPath(Location loc,
             compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
             FPREG);
 
-      // Raya (SP-040): saved at full width (FlowGraphCompiler::FpuSaveSize).
-      case kUnboxedFloat64x4:
-        return Location::StackSlot256(
-            compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
-            FPREG);
-      case kUnboxedFloat64x8:
-        return Location::StackSlot512(
-            compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
-            FPREG);
+      // Raya (SP-040): YMM / ZMM values are never in environments (only
+      // their boxes are), so a slow path never remaps one.
 
       default:
         UNREACHABLE();

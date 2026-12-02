@@ -2026,6 +2026,17 @@ class GraphEntryInstr : public BlockEntryWithInitialDefs {
     spill_slot_count_ = count;
   }
 
+  // Raya (SP-040): the spill area of YMM / ZMM values (x64): raya_wide_cells
+  // 64-byte cells at the first 64-byte boundary at or above frame slot
+  // raya_wide_slot (FP-relative words; 8 * cells + 7 words are reserved,
+  // untagged). A StackSlot256 / StackSlot512 location's index is its cell.
+  intptr_t raya_wide_slot() const { return raya_wide_slot_; }
+  intptr_t raya_wide_cells() const { return raya_wide_cells_; }
+  void set_raya_wide_area(intptr_t slot, intptr_t cells) {
+    raya_wide_slot_ = slot;
+    raya_wide_cells_ = cells;
+  }
+
   // Returns true if this flow graph needs a stack frame.
   bool NeedsFrame() const { return needs_frame_; }
   void MarkFrameless() { needs_frame_ = false; }
@@ -2077,6 +2088,8 @@ class GraphEntryInstr : public BlockEntryWithInitialDefs {
   intptr_t entry_count_;
   intptr_t spill_slot_count_;
   intptr_t fixed_slot_count_;  // For try-catch in optimized code.
+  intptr_t raya_wide_slot_ = 0;   // Raya (SP-040)
+  intptr_t raya_wide_cells_ = 0;
   bool needs_frame_ = true;
 
   DISALLOW_COPY_AND_ASSIGN(GraphEntryInstr);
