@@ -22,6 +22,10 @@ Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable b
 
 **Fixes**
 
+- **iOS builds of the runtime** (0.4.0): `runtime/vm/raya_matrix_kernels_apple_arm64.S` failed to assemble for
+  iOS (`instruction requires: dotprod`), because the iOS target's baseline CPU lacks the Apple M1 / A14 features the
+  macOS target turns on by default. The file (and `tools/raya_matrix_gen/matrix_gen.ray`, which writes it) now
+  enables them with `.arch_extension` lines, so it assembles the same for iOS and macOS.
 - **AOT crash on a null test inside a loop** (0.4.0): loop-invariant code motion could move a field load above the
   `x != null` or `x is C` test that guarded it, when `x` was a final local also captured by a closure, so the load
   ran with `x == null` (or before a loop that runs zero times) and the program crashed with SIGSEGV in AOT code
