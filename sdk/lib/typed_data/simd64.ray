@@ -52,9 +52,9 @@ void _simdLane(int lane, int n) {
   if (lane < 0 || lane >= n) throw RangeError.range(lane, 0, n - 1, 'lane');
 }
 
-/// 4 float64 lanes, computed with one vector instruction per op where the
-/// CPU has 4-lane registers (AVX-512: one YMM (AVX2), half a ZMM), else in pieces of the widest
-/// registers it has (AVX2 YMM, SSE and NEON XMM / Q), by the AOT compiler.
+/// 4 float64 lanes. In AOT code each op is one instruction on a YMM register
+/// (AVX2 and AVX-512), and the same op in two pieces on narrower registers
+/// (SSE or NEON XMM / Q); elsewhere the op runs its body.
 ///
 /// Every op rounds exactly as IEEE 754 binary64 does, one lane at a time,
 /// so results are bit-identical on every CPU and in every compiler (the
@@ -258,9 +258,9 @@ final class Float64x4 {
   String toString() => '[${_l0}, ${_l1}, ${_l2}, ${_l3}]';
 }
 
-/// 8 float64 lanes, computed with one vector instruction per op where the
-/// CPU has 8-lane registers (AVX-512: one ZMM), else in pieces of the widest
-/// registers it has (AVX2 YMM, SSE and NEON XMM / Q), by the AOT compiler.
+/// 8 float64 lanes. In AOT code each op is one instruction on a ZMM register
+/// (AVX-512), and the same op in pieces on narrower registers
+/// (AVX2 YMM, SSE or NEON XMM / Q); elsewhere the op runs its body.
 ///
 /// Every op rounds exactly as IEEE 754 binary64 does, one lane at a time,
 /// so results are bit-identical on every CPU and in every compiler (the

@@ -2255,4 +2255,151 @@ void main() {
   print('x8: ok');
   testLoops();
   print('loops: ok');
+  testScratch();
+  print('scratch: ok');
+}
+
+// ---------------------------------------------------------------- scratch under pressure
+
+@pragma('vm:never-inline')
+Float64List scratch(Float64List s, Float64List table) {
+  final v0 = Float64x8.load(s, 0);
+  final v1 = Float64x8.load(s, 3);
+  final v2 = Float64x8.load(s, 6);
+  final v3 = Float64x8.load(s, 9);
+  final v4 = Float64x8.load(s, 12);
+  final v5 = Float64x8.load(s, 15);
+  final v6 = Float64x8.load(s, 18);
+  final v7 = Float64x8.load(s, 21);
+  final v8 = Float64x8.load(s, 24);
+  final v9 = Float64x8.load(s, 27);
+  final v10 = Float64x8.load(s, 30);
+  final v11 = Float64x8.load(s, 33);
+  final v12 = Float64x8.load(s, 36);
+  final v13 = Float64x8.load(s, 39);
+  final v14 = Float64x8.load(s, 42);
+  final v15 = Float64x8.load(s, 45);
+  final mask = Int64x8.splat(63), ten = Float64x8.splat(10.0);
+  var acc = Float64x8.zero();
+  {
+    final g = Float64x8.gather(table, (v0.abs() * ten).truncateToInt() & mask, 0);
+    final w = v0.min(g).max(v5 - g);
+    acc = w.lessThan(v1).select(acc + w, acc - v0);
+  }
+  {
+    final g = Float64x8.gather(table, (v1.abs() * ten).truncateToInt() & mask, 0);
+    final w = v1.min(g).max(v6 - g);
+    acc = w.lessThan(v2).select(acc + w, acc - v1);
+  }
+  {
+    final g = Float64x8.gather(table, (v2.abs() * ten).truncateToInt() & mask, 0);
+    final w = v2.min(g).max(v7 - g);
+    acc = w.lessThan(v3).select(acc + w, acc - v2);
+  }
+  {
+    final g = Float64x8.gather(table, (v3.abs() * ten).truncateToInt() & mask, 0);
+    final w = v3.min(g).max(v8 - g);
+    acc = w.lessThan(v4).select(acc + w, acc - v3);
+  }
+  {
+    final g = Float64x8.gather(table, (v4.abs() * ten).truncateToInt() & mask, 0);
+    final w = v4.min(g).max(v9 - g);
+    acc = w.lessThan(v5).select(acc + w, acc - v4);
+  }
+  {
+    final g = Float64x8.gather(table, (v5.abs() * ten).truncateToInt() & mask, 0);
+    final w = v5.min(g).max(v10 - g);
+    acc = w.lessThan(v6).select(acc + w, acc - v5);
+  }
+  {
+    final g = Float64x8.gather(table, (v6.abs() * ten).truncateToInt() & mask, 0);
+    final w = v6.min(g).max(v11 - g);
+    acc = w.lessThan(v7).select(acc + w, acc - v6);
+  }
+  {
+    final g = Float64x8.gather(table, (v7.abs() * ten).truncateToInt() & mask, 0);
+    final w = v7.min(g).max(v12 - g);
+    acc = w.lessThan(v8).select(acc + w, acc - v7);
+  }
+  {
+    final g = Float64x8.gather(table, (v8.abs() * ten).truncateToInt() & mask, 0);
+    final w = v8.min(g).max(v13 - g);
+    acc = w.lessThan(v9).select(acc + w, acc - v8);
+  }
+  {
+    final g = Float64x8.gather(table, (v9.abs() * ten).truncateToInt() & mask, 0);
+    final w = v9.min(g).max(v14 - g);
+    acc = w.lessThan(v10).select(acc + w, acc - v9);
+  }
+  {
+    final g = Float64x8.gather(table, (v10.abs() * ten).truncateToInt() & mask, 0);
+    final w = v10.min(g).max(v15 - g);
+    acc = w.lessThan(v11).select(acc + w, acc - v10);
+  }
+  {
+    final g = Float64x8.gather(table, (v11.abs() * ten).truncateToInt() & mask, 0);
+    final w = v11.min(g).max(v0 - g);
+    acc = w.lessThan(v12).select(acc + w, acc - v11);
+  }
+  {
+    final g = Float64x8.gather(table, (v12.abs() * ten).truncateToInt() & mask, 0);
+    final w = v12.min(g).max(v1 - g);
+    acc = w.lessThan(v13).select(acc + w, acc - v12);
+  }
+  {
+    final g = Float64x8.gather(table, (v13.abs() * ten).truncateToInt() & mask, 0);
+    final w = v13.min(g).max(v2 - g);
+    acc = w.lessThan(v14).select(acc + w, acc - v13);
+  }
+  {
+    final g = Float64x8.gather(table, (v14.abs() * ten).truncateToInt() & mask, 0);
+    final w = v14.min(g).max(v3 - g);
+    acc = w.lessThan(v15).select(acc + w, acc - v14);
+  }
+  {
+    final g = Float64x8.gather(table, (v15.abs() * ten).truncateToInt() & mask, 0);
+    final w = v15.min(g).max(v4 - g);
+    acc = w.lessThan(v0).select(acc + w, acc - v15);
+  }
+  final out = Float64List(16);
+  acc.store(out, 0);
+  (v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15).store(out, 8);
+  return out;
+}
+
+List<double> scratchRef(Float64List s, Float64List table) {
+  final out = List<double>.filled(16, 0.0);
+  for (var l = 0; l < 8; l++) {
+    final v = [for (var k = 0; k < 16; k++) s[3 * k + l]];
+    var acc = 0.0;
+    for (var k = 0; k < 16; k++) {
+      final g = table[cvttRef(v[k].abs() * 10.0) & 63];
+      final w = maxRef(minRef(v[k], g), v[(k + 5) % 16] - g);
+      acc = w < v[(k + 1) % 16] ? acc + w : acc - v[k];
+    }
+    out[l] = acc;
+    var t = v[0];
+    for (var k = 1; k < 16; k++) {
+      t = t + v[k];
+    }
+    out[8 + l] = t;
+  }
+  return out;
+}
+
+void testScratch() {
+  final table = Float64List(64);
+  for (var i = 0; i < 64; i++) {
+    table[i] = i * 0.25 - 4.0;
+  }
+  for (var c = 0; c < 200; c++) {
+    final s = Float64List(53);
+    for (var i = 0; i < s.length; i++) {
+      s[i] = c < 100 ? rd() : (ri() % 2000) / 100.0;
+    }
+    final got = scratch(s, table), want = scratchRef(s, table);
+    for (var i = 0; i < 16; i++) {
+      expectSame(want[i], got[i], 'scratch $c $i');
+    }
+  }
 }

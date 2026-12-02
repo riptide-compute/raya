@@ -41,7 +41,7 @@ timing a whole tiny program mostly measures start-up.
 
 - [Allocation-free loops](allocation-free-loops.md): the same loop with an ordinary class, a value class
   and a record, 7 to 16 times apart, and the rules that keep a loop in the fast shape.
-- [SIMD on arm64](simd.md): single NEON instructions for `Float32x4` and friends, `@pragma('raya:simd')`
+- [SIMD on arm64](simd.md): single NEON instructions for `Float32x4` and friends, `@pragma('raya:simd')`; `Float64x4` / `Float64x8` and `fma` on arm64 and x64
   intrinsics (fused multiply-add, dot products, int8 dot products, byte table lookup), and the AOT
   auto-vectoriser.
 - [Matrix maths on the CPU's matrix unit](matrix.md): f32, f64 and exact int8/int16 matrix multiply from

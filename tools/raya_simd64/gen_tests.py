@@ -11,7 +11,8 @@ and math.fma against a scalar reference written here (not the library's
 bodies), bit for bit (a NaN only has to be a NaN), on edge values (signed
 zeros, subnormals, infinities, NaN, ties, the int range ends) and random
 bits; plus bounds, views, unmodifiable lists, gathers, phis, many live
-vectors across allocations and calls. The VMOptions run it with the vector
+vectors across allocations and calls, and more live vectors than registers
+while ops that use scratch registers run. The VMOptions run it with the vector
 code off, at each x64 level the machine has, and on arm64.
 """
 import os
@@ -571,12 +572,80 @@ void main() {
   print('x8: ok');
   testLoops();
   print('loops: ok');
+  testScratch();
+  print('scratch: ok');
 }
 '''
 
 
+def gen_scratch():
+    """16 Float64x8 values live at once (more than the registers: spills of
+    whole registers) while gathers, truncations, min / max and selects, whose
+    lowerings use scratch registers, run between them."""
+    n = 16
+    w = []
+    a = w.append
+    a('// ---------------------------------------------------------------- scratch under pressure')
+    a('')
+    a('@pragma(\'vm:never-inline\')')
+    a('Float64List scratch(Float64List s, Float64List table) {')
+    for k in range(n):
+        a('  final v%d = Float64x8.load(s, %d);' % (k, 3 * k))
+    a('  final mask = Int64x8.splat(63), ten = Float64x8.splat(10.0);')
+    a('  var acc = Float64x8.zero();')
+    for k in range(n):
+        a('  {')
+        a('    final g = Float64x8.gather(table, (v%d.abs() * ten).truncateToInt() & mask, 0);' % k)
+        a('    final w = v%d.min(g).max(v%d - g);' % (k, (k + 5) % n))
+        a('    acc = w.lessThan(v%d).select(acc + w, acc - v%d);' % ((k + 1) % n, k))
+        a('  }')
+    a('  final out = Float64List(16);')
+    a('  acc.store(out, 0);')
+    a('  (%s).store(out, 8);' % ' + '.join('v%d' % k for k in range(n)))
+    a('  return out;')
+    a('}')
+    a('')
+    a('List<double> scratchRef(Float64List s, Float64List table) {')
+    a('  final out = List<double>.filled(16, 0.0);')
+    a('  for (var l = 0; l < 8; l++) {')
+    a('    final v = [for (var k = 0; k < %d; k++) s[3 * k + l]];' % n)
+    a('    var acc = 0.0;')
+    a('    for (var k = 0; k < %d; k++) {' % n)
+    a('      final g = table[cvttRef(v[k].abs() * 10.0) & 63];')
+    a('      final w = maxRef(minRef(v[k], g), v[(k + 5) %% %d] - g);' % n)
+    a('      acc = w < v[(k + 1) %% %d] ? acc + w : acc - v[k];' % n)
+    a('    }')
+    a('    out[l] = acc;')
+    a('    var t = v[0];')
+    a('    for (var k = 1; k < %d; k++) {' % n)
+    a('      t = t + v[k];')
+    a('    }')
+    a('    out[8 + l] = t;')
+    a('  }')
+    a('  return out;')
+    a('}')
+    a('')
+    a('void testScratch() {')
+    a('  final table = Float64List(64);')
+    a('  for (var i = 0; i < 64; i++) {')
+    a('    table[i] = i * 0.25 - 4.0;')
+    a('  }')
+    a('  for (var c = 0; c < 200; c++) {')
+    a('    final s = Float64List(%d);' % (3 * (n - 1) + 8))
+    a('    for (var i = 0; i < s.length; i++) {')
+    a('      s[i] = c < 100 ? rd() : (ri() % 2000) / 100.0;')
+    a('    }')
+    a('    final got = scratch(s, table), want = scratchRef(s, table);')
+    a('    for (var i = 0; i < 16; i++) {')
+    a("      expectSame(want[i], got[i], 'scratch $c $i');")
+    a('    }')
+    a('  }')
+    a('}')
+    return '\n'.join(w) + '\n'
+
+
 def generate():
-    return HEADER + '\n' + ''.join(gen_type(n) for n in (2, 4, 8)) + LOOPS
+    return HEADER + '\n' + ''.join(gen_type(n) for n in (2, 4, 8)) + LOOPS + '\n' + gen_scratch()
 
 
 def main():

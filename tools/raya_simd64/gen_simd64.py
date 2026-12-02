@@ -106,9 +106,9 @@ def float_class(n):
     out = []
     w = out.append
     w(doc([
-        '%d float64 lanes, computed with one vector instruction per op where the' % n,
-        'CPU has %d-lane registers (AVX-512: %s), else in pieces of the widest' % (n, 'one ZMM' if n == 8 else 'one YMM (AVX2), half a ZMM'),
-        'registers it has (AVX2 YMM, SSE and NEON XMM / Q), by the AOT compiler.',
+        '%d float64 lanes. In AOT code each op is %s' % (n, 'one instruction on a ZMM register' if n == 8 else 'one instruction on a YMM register'),
+        '(%s), and %s pieces on narrower registers' % ('AVX-512' if n == 8 else 'AVX2 and AVX-512', 'the same op in' if n == 8 else 'the same op in two'),
+        '(%sSSE or NEON XMM / Q); elsewhere the op runs its body.' % ('AVX2 YMM, ' if n == 8 else ''),
         '',
         'Every op rounds exactly as IEEE 754 binary64 does, one lane at a time,',
         'so results are bit-identical on every CPU and in every compiler (the',
