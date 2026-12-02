@@ -615,9 +615,10 @@ bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
   const Sig* sig = LookupSig(lane, opname);
   if (sig == nullptr) return false;
 
-  // The arguments: a factory has its type arguments first.
-  const intptr_t first = function.IsFactory() ? 1 : 0;
+  // The arguments: a factory may have its type arguments first.
   const intptr_t nparams = sig->nparams < 0 ? lanes : sig->nparams;
+  const intptr_t first =
+      function.IsFactory() && function.NumParameters() == nparams + 1 ? 1 : 0;
   if (function.NumParameters() != first + nparams ||
       call->ArgumentCount() != first + nparams) {
     TRACE("RayaVec: %s: '%s' doesn't take %" Pd " arguments\n",

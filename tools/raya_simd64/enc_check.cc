@@ -46,13 +46,13 @@ int main(int argc, char** argv) {
   F("vaddpd %ymm2,%ymm1,%ymm0", Vex(k0F, kPp66, 0, 1, 0x58, 0, 1, 2, nullptr));
   F("vminpd %xmm14,%xmm9,%xmm3", Vex(k0F, kPp66, 0, 0, 0x5D, 3, 9, 14, nullptr));
   F("vmovupd 0x40(%r11),%ymm12", Vex(k0F, kPp66, 0, 1, 0x10, 12, 0, 0, &m1));
-  F("vmovupd %ymm3,(%rbp)", Vex(k0F, kPp66, 0, 1, 0x11, 3, 0, 0, &m4));
+  F("vmovupd %ymm3,0x0(%rbp)", Vex(k0F, kPp66, 0, 1, 0x11, 3, 0, 0, &m4));
   F("vmovupd %ymm3,(%r9,%r12,8)", Vex(k0F, kPp66, 0, 1, 0x11, 3, 0, 0, &m5));
   F("vfmadd213pd %ymm3,%ymm2,%ymm1", Vex(k0F38, kPp66, 1, 1, 0xA8, 1, 2, 3, nullptr));
   F("vfmadd213sd %xmm3,%xmm2,%xmm1", Vex(k0F38, kPp66, 1, 0, 0xA9, 1, 2, 3, nullptr));
   F("vpsllq $0x20,%ymm4,%ymm5", Vex(k0F, kPp66, 0, 1, 0x73, 6, 5, 4, nullptr, 32));
   F("vpsrlq $0x1,%ymm4,%ymm5", Vex(k0F, kPp66, 0, 1, 0x73, 2, 5, 4, nullptr, 1));
-  F("vcmppd $0x11,%ymm2,%ymm1,%ymm0", Vex(k0F, kPp66, 0, 1, 0xC2, 0, 1, 2, nullptr, 0x11));
+  F("vcmplt_oqpd %ymm2,%ymm1,%ymm0", Vex(k0F, kPp66, 0, 1, 0xC2, 0, 1, 2, nullptr, 0x11));
   F("vbroadcastsd %xmm7,%ymm8", Vex(k0F38, kPp66, 0, 1, 0x19, 8, 0, 7, nullptr));
   F("vpbroadcastq %xmm7,%ymm8", Vex(k0F38, kPp66, 0, 1, 0x59, 8, 0, 7, nullptr));
   F("vextractf128 $0x1,%ymm3,%xmm9", Vex(k0F3A, kPp66, 0, 1, 0x19, 3, 0, 9, nullptr, 1));
@@ -74,10 +74,10 @@ int main(int argc, char** argv) {
   F("vmulpd %zmm19,%zmm14,%zmm9", Evex(k0F, kPp66, 1, 2, 0x59, 9, 14, 19, nullptr));
   F("vmovupd 0x40(%r11),%zmm12", Evex(k0F, kPp66, 1, 2, 0x10, 12, 0, 0, &m1));
   F("vmovupd %zmm3,0x8(%rsp)", Evex(k0F, kPp66, 1, 2, 0x11, 3, 0, 0, &m3));
-  F("vmovupd %zmm3,(%rbp)", Evex(k0F, kPp66, 1, 2, 0x11, 3, 0, 0, &m4));
+  F("vmovupd %zmm3,0x0(%rbp)", Evex(k0F, kPp66, 1, 2, 0x11, 3, 0, 0, &m4));
   F("vmovapd %zmm16,%zmm5", Evex(k0F, kPp66, 1, 2, 0x28, 5, 0, 16, nullptr));
   F("vfmadd213pd %zmm3,%zmm2,%zmm1", Evex(k0F38, kPp66, 1, 2, 0xA8, 1, 2, 3, nullptr));
-  F("vcmppd $0x1d,%zmm16,%zmm4,%k1", Evex(k0F, kPp66, 1, 2, 0xC2, 1, 4, 16, nullptr, 0x1D));
+  F("vcmpge_oqpd %zmm16,%zmm4,%k1", Evex(k0F, kPp66, 1, 2, 0xC2, 1, 4, 16, nullptr, 0x1D));
   F("vpmovm2q %k1,%zmm6", Evex(k0F38, kPpF3, 1, 2, 0x38, 6, 0, 1, nullptr));
   F("vpternlogq $0xca,%zmm3,%zmm2,%zmm1", Evex(k0F3A, kPp66, 1, 2, 0x25, 1, 2, 3, nullptr, 0xCA));
   F("vpternlogq $0xff,%zmm1,%zmm1,%zmm1{%k1}", Evex(k0F3A, kPp66, 1, 2, 0x25, 1, 1, 1, nullptr, 0xFF, 1));
@@ -96,7 +96,7 @@ int main(int argc, char** argv) {
   F("vextractf64x2 $0x1,%ymm19,%xmm20", Evex(k0F3A, kPp66, 1, 1, 0x19, 19, 0, 20, nullptr, 1));
   F("vinsertf64x4 $0x1,%ymm18,%zmm16,%zmm7", Evex(k0F3A, kPp66, 1, 2, 0x1A, 7, 16, 18, nullptr, 1));
   F("vinsertf64x2 $0x1,%xmm17,%ymm16,%ymm16", Evex(k0F3A, kPp66, 1, 1, 0x18, 16, 16, 17, nullptr, 1));
-  F("vpcmpuq $0x5,%zmm16,%zmm17,%k1", Evex(k0F3A, kPp66, 1, 2, 0x1E, 1, 17, 16, nullptr, 5));
+  F("vpcmpnltuq %zmm16,%zmm17,%k1", Evex(k0F3A, kPp66, 1, 2, 0x1E, 1, 17, 16, nullptr, 5));
   F("vpcmpeqq %zmm3,%zmm2,%k1", Evex(k0F38, kPp66, 1, 2, 0x29, 1, 2, 3, nullptr));
   F("vpcmpgtq %zmm3,%zmm2,%k1", Evex(k0F38, kPp66, 1, 2, 0x37, 1, 2, 3, nullptr));
   F("vgatherqpd (%rdx,%zmm17,8),%zmm6{%k2}", Evex(k0F38, kPp66, 1, 2, 0x93, 6, 0, 0, &v1, -1, 2));
