@@ -140,12 +140,13 @@ struct VecClass {
   const Class* cls = nullptr;
 };
 
-// A vector class of raya:typed_data: `lanes` unboxed fields of one type, in
-// order and adjacent. Identified by its layout, not by name (an obfuscated
-// snapshot renames names).
+// A vector class: `lanes` (2, 4 or 8) unboxed fields of one type (double or
+// int), in order and adjacent, as raya:typed_data's Float64x4 ... Int64x8.
+// Identified by its layout, not by name (an obfuscated snapshot renames
+// names); a class elsewhere with that layout whose methods carry the
+// raya:simd pragmas is one too (the pragma says what each method computes).
 bool ClassLayout(Zone* zone, const Class& cls, VecClass* out) {
-  if (cls.IsNull() || cls.is_abstract() ||
-      cls.library() != Library::TypedDataLibrary()) {
+  if (cls.IsNull() || cls.is_abstract()) {
     return false;
   }
   const Array& fields = Array::Handle(zone, cls.fields());
@@ -291,6 +292,21 @@ const Sig* LookupSig(Lane lane, const char* op) {
 // The other lane kind's class with the same lane count (Int64x8 for
 // Float64x8 ...), found in raya:typed_data by its layout.
 bool OtherClass(Zone* zone, const VecClass& self, VecClass* out) {
+  if (self.core) {
+    // Float64x2's companion: Int64x2, in raya:typed_data.
+    const Library& lib = Library::Handle(zone, Library::TypedDataLibrary());
+    Class& cls = Class::Handle(zone);
+    ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
+    while (it.HasNext()) {
+      cls = it.GetNextClass();
+      VecClass v;
+      if (ClassLayout(zone, cls, &v) && v.lane == Lane::kInt && v.lanes == 2) {
+        *out = v;
+        return true;
+      }
+    }
+    return false;
+  }
   if (self.lane == Lane::kInt && self.lanes == 2) {
     // Float64x2: the VM's class.
     out->lane = Lane::kFloat;
@@ -300,16 +316,21 @@ bool OtherClass(Zone* zone, const VecClass& self, VecClass* out) {
     out->cls = nullptr;
     return true;
   }
-  const Library& lib = Library::Handle(zone, Library::TypedDataLibrary());
+  // In the class's own library first, then raya:typed_data.
   Class& cls = Class::Handle(zone);
   const Lane want = self.lane == Lane::kFloat ? Lane::kInt : Lane::kFloat;
-  ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
-  while (it.HasNext()) {
-    cls = it.GetNextClass();
-    VecClass v;
-    if (ClassLayout(zone, cls, &v) && v.lane == want && v.lanes == self.lanes) {
-      *out = v;
-      return true;
+  Library& lib = Library::Handle(zone, self.cls->library());
+  for (intptr_t pass = 0; pass < 2; pass++) {
+    if (pass == 1) lib = Library::TypedDataLibrary();
+    ClassDictionaryIterator it(lib, ClassDictionaryIterator::kIteratePrivate);
+    while (it.HasNext()) {
+      cls = it.GetNextClass();
+      VecClass v;
+      if (ClassLayout(zone, cls, &v) && v.lane == want &&
+          v.lanes == self.lanes) {
+        *out = v;
+        return true;
+      }
     }
   }
   return false;

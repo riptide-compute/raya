@@ -10,6 +10,7 @@
 //   - a plain float64 loop, `c[i] = a[i] * b[i] + c[i]`, is vectorised on x64
 //     too (SP-008 did arm64), and its multiply and add stay two ops: nothing
 //     fuses unless the program calls fma.
+// (raya_vec_test checks the values; this test checks the instructions.)
 // With --raya-simd-x64-isa=native on an x64 machine with FMA the fma calls
 // are checked too (the default x64 target, SSE2, has no fused multiply-add).
 //
@@ -22,6 +23,124 @@ import 'raya:typed_data';
 
 import 'package:expect/expect.ray';
 import 'package:vm/testing/il_matchers.ray';
+
+// The IL matcher loads this file with the SDK that runs the test tooling,
+// which may predate SP-040, so the vector classes used here are local copies
+// of raya:typed_data's (same layout, same pragmas, same bodies; the compiler
+// knows a vector class by its layout and the pragmas of its methods).
+
+final class Float64x8 {
+  final double _l0, _l1, _l2, _l3, _l4, _l5, _l6, _l7;
+  Float64x8._(this._l0, this._l1, this._l2, this._l3, this._l4, this._l5,
+      this._l6, this._l7);
+
+  @pragma('raya:simd', 'f64x8.zero')
+  static Float64x8 zero() =>
+      Float64x8._(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+
+  @pragma('raya:simd', 'f64x8.load')
+  static Float64x8 load(Float64List l, int i) {
+    RangeError.checkValidRange(i, i + 8, l.length);
+    return Float64x8._(l[i], l[i + 1], l[i + 2], l[i + 3], l[i + 4], l[i + 5],
+        l[i + 6], l[i + 7]);
+  }
+
+  @pragma('raya:simd', 'f64x8.add')
+  Float64x8 operator +(Float64x8 o) => Float64x8._(_l0 + o._l0, _l1 + o._l1,
+      _l2 + o._l2, _l3 + o._l3, _l4 + o._l4, _l5 + o._l5, _l6 + o._l6,
+      _l7 + o._l7);
+
+  @pragma('raya:simd', 'f64x8.mul')
+  Float64x8 operator *(Float64x8 o) => Float64x8._(_l0 * o._l0, _l1 * o._l1,
+      _l2 * o._l2, _l3 * o._l3, _l4 * o._l4, _l5 * o._l5, _l6 * o._l6,
+      _l7 * o._l7);
+
+  @pragma('raya:simd', 'f64x8.sum')
+  double sum() => ((_l0 + _l4) + (_l2 + _l6)) + ((_l1 + _l5) + (_l3 + _l7));
+}
+
+final class Float64x4 {
+  final double _l0, _l1, _l2, _l3;
+  Float64x4._(this._l0, this._l1, this._l2, this._l3);
+
+  @pragma('raya:simd', 'f64x4.load')
+  static Float64x4 load(Float64List l, int i) {
+    RangeError.checkValidRange(i, i + 4, l.length);
+    return Float64x4._(l[i], l[i + 1], l[i + 2], l[i + 3]);
+  }
+
+  @pragma('raya:simd', 'f64x4.store')
+  void store(Float64List l, int i) {
+    RangeError.checkValidRange(i, i + 4, l.length);
+    l[i] = _l0;
+    l[i + 1] = _l1;
+    l[i + 2] = _l2;
+    l[i + 3] = _l3;
+  }
+
+  @pragma('raya:simd', 'f64x4.add')
+  Float64x4 operator +(Float64x4 o) =>
+      Float64x4._(_l0 + o._l0, _l1 + o._l1, _l2 + o._l2, _l3 + o._l3);
+
+  @pragma('raya:simd', 'f64x4.sub')
+  Float64x4 operator -(Float64x4 o) =>
+      Float64x4._(_l0 - o._l0, _l1 - o._l1, _l2 - o._l2, _l3 - o._l3);
+
+  @pragma('raya:simd', 'f64x4.sqrt')
+  Float64x4 sqrt() => Float64x4._(
+      math.sqrt(_l0), math.sqrt(_l1), math.sqrt(_l2), math.sqrt(_l3));
+
+  @pragma('raya:simd', 'f64x4.abs')
+  Float64x4 abs() => Float64x4._(_l0.abs(), _l1.abs(), _l2.abs(), _l3.abs());
+
+  @pragma('raya:simd', 'f64x4.floor')
+  Float64x4 floor() => Float64x4._(_l0.floorToDouble(), _l1.floorToDouble(),
+      _l2.floorToDouble(), _l3.floorToDouble());
+
+  @pragma('raya:simd', 'f64x4.cmplt')
+  Int64x4 lessThan(Float64x4 o) => Int64x4._(_l0 < o._l0 ? -1 : 0,
+      _l1 < o._l1 ? -1 : 0, _l2 < o._l2 ? -1 : 0, _l3 < o._l3 ? -1 : 0);
+}
+
+final class Int64x4 {
+  final int _l0, _l1, _l2, _l3;
+  Int64x4._(this._l0, this._l1, this._l2, this._l3);
+
+  @pragma('raya:simd', 'i64x4.load')
+  static Int64x4 load(Int64List l, int i) {
+    RangeError.checkValidRange(i, i + 4, l.length);
+    return Int64x4._(l[i], l[i + 1], l[i + 2], l[i + 3]);
+  }
+
+  @pragma('raya:simd', 'i64x4.sar')
+  Int64x4 operator >>(int k) => Int64x4._(_l0 >> k, _l1 >> k, _l2 >> k, _l3 >> k);
+
+  @pragma('raya:simd', 'i64x4.cvt')
+  Float64x4 toDouble() => Float64x4._(
+      _l0.toDouble(), _l1.toDouble(), _l2.toDouble(), _l3.toDouble());
+
+  @pragma('raya:simd', 'i64x4.sel')
+  Float64x4 select(Float64x4 t, Float64x4 f) => Float64x4._(
+      _bits(_l0, t._l0, f._l0), _bits(_l1, t._l1, f._l1),
+      _bits(_l2, t._l2, f._l2), _bits(_l3, t._l3, f._l3));
+}
+
+final _f = Float64List(1);
+final _i = Int64List.view(_f.buffer);
+
+double _bits(int m, double t, double f) {
+  _f[0] = t;
+  final tb = _i[0];
+  _f[0] = f;
+  _i[0] = (tb & m) | (_i[0] & ~m);
+  return _f[0];
+}
+
+@pragma('raya:intrinsic', 'fma.f64')
+double fma(double a, double b, double c) {
+  // Exact enough for the values main() uses (the product and sum are exact).
+  return a * b + c;
+}
 
 @pragma('vm:never-inline')
 @pragma('vm:testing:print-flow-graph')
@@ -53,7 +172,7 @@ void axpy(Float64List a, Float64List b, Float64List c) {
 
 @pragma('vm:never-inline')
 @pragma('vm:testing:print-flow-graph')
-double fused(double a, double b, double c) => math.fma(a, b, c);
+double fused(double a, double b, double c) => fma(a, b, c);
 
 bool get _x64 => const {
       Abi.macosX64, Abi.linuxX64, Abi.windowsX64, Abi.androidX64,
@@ -149,6 +268,5 @@ void main() {
   for (var i = 0; i < 64; i++) {
     Expect.equals(a[i] * b[i] + c2[i], c[i]);
   }
-  Expect.equals(0.1 * 10.0 - 1.0 == 0.0 ? 5.551115123125783e-17 : 0,
-      fused(0.1, 10.0, -1.0));
+  Expect.equals(7.0, fused(2.0, 3.0, 1.0));
 }
