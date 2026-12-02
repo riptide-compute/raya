@@ -323,6 +323,13 @@ void RayaVecBoxInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   const Register out = locs()->out(0).reg();
   const Register temp = locs()->temp(0).reg();
   BoxAllocationSlowPath::Allocate(compiler, this, cls(), out, temp);
+  // The words after the lanes (alignment padding) must be valid for the GC:
+  // the inline allocation doesn't initialize them.
+  for (intptr_t off = offset() + InputCount() * width();
+       off < compiler::target::Class::GetInstanceSize(cls());
+       off += compiler::target::kWordSize) {
+    __ str(ZR, compiler::FieldAddress(out, off));
+  }
   for (intptr_t i = 0; i < InputCount(); i++) {
     __ StoreQToOffset(
         locs()->in(i).fpu_reg(), out,
