@@ -1279,8 +1279,15 @@ Environment* FlowGraphCompiler::SlowPathEnvironmentFor(
   intptr_t cpu_reg_slots[kNumberOfCpuRegisters];
   const intptr_t kFpuRegisterSpillFactor =
       RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
+  // Raya (SP-040): a shared stub saves the architecture's
+  // kNumberOfFpuRegisters (shared stubs are off in code using XMM16-31).
+  const intptr_t fpu_count =
+      using_shared_stub ? kNumberOfFpuRegisters : kRayaMaxFpuRegisters;
+  for (intptr_t i = fpu_count; i < kRayaMaxFpuRegisters; ++i) {
+    fpu_reg_slots[i] = -1;
+  }
   // FPU registers are spilled first from highest to lowest register number.
-  for (intptr_t i = kRayaMaxFpuRegisters - 1; i >= 0; --i) {
+  for (intptr_t i = fpu_count - 1; i >= 0; --i) {
     FpuRegister reg = static_cast<FpuRegister>(i);
     if (regs->ContainsFpuRegister(reg)) {
       // We use the lowest address (thus highest index) to identify a
