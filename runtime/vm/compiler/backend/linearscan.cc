@@ -12,6 +12,7 @@
 #include "vm/compiler/backend/il.h"
 #include "vm/compiler/backend/il_printer.h"
 #include "vm/compiler/backend/loops.h"
+#include "vm/compiler/backend/raya_vec.h"  // Raya (SP-040)
 #include "vm/compiler/backend/parallel_move_resolver.h"
 #include "vm/log.h"
 #include "vm/parser.h"
@@ -115,6 +116,7 @@ FlowGraphAllocator::FlowGraphAllocator(const FlowGraph& flow_graph,
       spill_slots_(),
       quad_spill_slots_(),
       untagged_spill_slots_(),
+      raya_wide_cells_(),
       cpu_spill_slot_count_(0),
       intrinsic_mode_(intrinsic_mode) {
   for (intptr_t i = 0; i < vreg_count_; i++) {
@@ -494,8 +496,14 @@ void FlowGraphAllocator::BlockCpuRegisters(intptr_t registers,
 void FlowGraphAllocator::BlockFpuRegisters(intptr_t fpu_registers,
                                            intptr_t from,
                                            intptr_t to) {
-  for (intptr_t r = 0; r < kNumberOfFpuRegisters; r++) {
-    if ((fpu_registers & (1 << r)) != 0) {
+  // Raya (SP-040): XMM16-31 are volatile in every ABI: a call blocks them.
+  if (RayaVec::ExtraFpuRegisters() > 0 &&
+      (fpu_registers == kAllFpuRegistersList ||
+       fpu_registers == kAbiVolatileFpuRegs)) {
+    fpu_registers |= static_cast<intptr_t>(0xFFFF0000);  // (16-31)
+  }
+  for (intptr_t r = 0; r < kRayaMaxFpuRegisters; r++) {
+    if ((fpu_registers & (static_cast<intptr_t>(1) << r)) != 0) {
       BlockLocation(Location::FpuRegisterLocation(static_cast<FpuRegister>(r)),
                     from, to);
     }
@@ -2206,6 +2214,29 @@ void FlowGraphAllocator::SpillAfter(LiveRange* range, intptr_t from) {
 
 void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   ASSERT(range->spill_slot().IsInvalid());
+#if defined(TARGET_ARCH_X64)
+  // Raya (SP-040): a YMM / ZMM value gets a 64-byte-aligned cell of the wide
+  // spill area (GraphEntryInstr::raya_wide_slot): an unaligned 64-byte
+  // access splits a cache line, every time.
+  if (register_kind_ == Location::kFpuRegister &&
+      (range->representation() == kUnboxedFloat64x4 ||
+       range->representation() == kUnboxedFloat64x8)) {
+    LiveRange* last = range;
+    while (last->next_sibling() != nullptr) last = last->next_sibling();
+    const intptr_t start = range->Start(), end = last->End();
+    intptr_t cell = 0;
+    while (cell < raya_wide_cells_.length() && raya_wide_cells_[cell] > start) {
+      cell++;
+    }
+    if (cell == raya_wide_cells_.length()) raya_wide_cells_.Add(0);
+    raya_wide_cells_[cell] = end;
+    range->set_spill_slot(range->representation() == kUnboxedFloat64x8
+                              ? Location::StackSlot512(cell, FPREG)
+                              : Location::StackSlot256(cell, FPREG));
+    spilled_.Add(range);
+    return;
+  }
+#endif
 
   // Compute range start and end.
   LiveRange* last_sibling = range;
@@ -2222,10 +2253,26 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   // Special care is taken to never allocate the same index to both
   // double and quad spill slots as it complicates disambiguation during
   // parallel move resolution.
-  const bool need_quad = (register_kind_ == Location::kFpuRegister) &&
-                         ((range->representation() == kUnboxedFloat32x4) ||
-                          (range->representation() == kUnboxedInt32x4) ||
-                          (range->representation() == kUnboxedFloat64x2));
+  // Raya (SP-040): vec_words double slots per vector slot (0: scalar).
+  intptr_t vec_words = 0;
+  if (register_kind_ == Location::kFpuRegister) {
+    switch (range->representation()) {
+      case kUnboxedFloat32x4:
+      case kUnboxedInt32x4:
+      case kUnboxedFloat64x2:
+        vec_words = 2;
+        break;
+      case kUnboxedFloat64x4:
+        vec_words = 4;
+        break;
+      case kUnboxedFloat64x8:
+        vec_words = 8;
+        break;
+      default:
+        break;
+    }
+  }
+  const bool need_quad = vec_words != 0;
   const bool need_untagged = (register_kind_ == Location::kRegister) &&
                              ((range->representation() == kUntagged));
 
@@ -2237,12 +2284,15 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   intptr_t idx = register_kind_ == Location::kRegister
                      ? flow_graph_.graph_entry()->fixed_slot_count()
                      : 0;
-  for (; idx < spill_slots_.length(); idx++) {
-    if ((need_quad == quad_spill_slots_[idx]) &&
+  while (idx < spill_slots_.length()) {
+    if ((vec_words == quad_spill_slots_[idx]) &&
         (need_untagged == untagged_spill_slots_[idx]) &&
         (spill_slots_[idx] <= start)) {
       break;
     }
+    // Raya (SP-040): step over a whole vector slot, so idx stays at the start
+    // of one.
+    idx += quad_spill_slots_[idx] != 0 ? quad_spill_slots_[idx] : 1;
   }
 
   while (idx > spill_slots_.length()) {
@@ -2253,14 +2303,27 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
 
   if (idx == spill_slots_.length()) {
     idx = spill_slots_.length();
+#if defined(TARGET_ARCH_ARM64)
+    // Raya (SP-040): a quad slot 16-byte aligned to FP, so one scaled LDR /
+    // STR Q reaches it from an aligned base (FlowGraphCompiler::EmitMove).
+    // Its lowest-address word is index idx + 1: FP offset
+    // 8 * (first_local_from_fp - cpu_spill_slot_count_ - (idx + 1)).
+    if (vec_words == 2 &&
+        ((compiler::target::frame_layout.first_local_from_fp -
+          cpu_spill_slot_count_ - (idx + 1)) &
+         1) != 0) {
+      spill_slots_.Add(0);  // a free double slot in between
+      quad_spill_slots_.Add(0);
+      untagged_spill_slots_.Add(false);
+      idx++;
+    }
+#endif
 
-    // No free spill slot found. Allocate a new one.
-    spill_slots_.Add(0);
-    quad_spill_slots_.Add(need_quad);
-    untagged_spill_slots_.Add(need_untagged);
-    if (need_quad) {  // Allocate two double stack slots if we need quad slot.
+    // No free spill slot found. Allocate a new one: vec_words double slots
+    // for a vector (two for a quad).
+    for (intptr_t i = 0; i < (need_quad ? vec_words : 1); i++) {
       spill_slots_.Add(0);
-      quad_spill_slots_.Add(need_quad);
+      quad_spill_slots_.Add(vec_words);
       untagged_spill_slots_.Add(need_untagged);
     }
   }
@@ -2268,9 +2331,12 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
   // Set spill slot expiration boundary to the live range's end.
   spill_slots_[idx] = end;
   if (need_quad) {
-    ASSERT(quad_spill_slots_[idx] && quad_spill_slots_[idx + 1]);
-    idx++;  // Use the higher index it corresponds to the lower stack address.
-    spill_slots_[idx] = end;
+    for (intptr_t i = 1; i < vec_words; i++) {
+      ASSERT(quad_spill_slots_[idx + i] == vec_words);
+      spill_slots_[idx + i] = end;
+    }
+    // Use the highest index: it corresponds to the lowest stack address.
+    idx += vec_words - 1;
   } else {
     ASSERT(!quad_spill_slots_[idx]);
   }
@@ -2298,6 +2364,10 @@ void FlowGraphAllocator::AllocateSpillSlotFor(LiveRange* range) {
         (range->representation() == kUnboxedFloat64x2)) {
       ASSERT(need_quad);
       location = Location::QuadStackSlot(slot_idx, FPREG);
+    } else if (range->representation() == kUnboxedFloat64x4) {
+      location = Location::StackSlot256(slot_idx, FPREG);  // Raya (SP-040)
+    } else if (range->representation() == kUnboxedFloat64x8) {
+      location = Location::StackSlot512(slot_idx, FPREG);  // Raya (SP-040)
     } else {
       ASSERT(range->representation() == kUnboxedFloat ||
              range->representation() == kUnboxedDouble);
@@ -2443,6 +2513,12 @@ BitVector* ReachingDefs::Get(PhiInstr* phi) {
   return phi->reaching_defs();
 }
 
+bool FlowGraphAllocator::RegisterAllowed(intptr_t reg, LiveRange* range) const {
+  return register_kind_ != Location::kFpuRegister ||
+         reg < kNumberOfFpuRegisters ||
+         RayaVec::MayUseExtraFpu(range->representation());
+}
+
 bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   intptr_t candidate = kNoRegister;
   intptr_t free_until = 0;
@@ -2466,7 +2542,8 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   }
 
   if (hint.IsMachineRegister()) {
-    if (!blocked_registers_[hint.register_code()]) {
+    if (!blocked_registers_[hint.register_code()] &&
+        RegisterAllowed(hint.register_code(), unallocated)) {
       free_until =
           FirstIntersectionWithAllocated(hint.register_code(), unallocated);
       candidate = hint.register_code();
@@ -2477,7 +2554,8 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   } else {
     for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
       intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-      if (!blocked_registers_[reg] && (registers_[reg]->length() == 0)) {
+      if (!blocked_registers_[reg] && (registers_[reg]->length() == 0) &&
+          RegisterAllowed(reg, unallocated)) {
         candidate = reg;
         free_until = kMaxPosition;
         break;
@@ -2489,7 +2567,10 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
   if (free_until != kMaxPosition) {
     for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
       intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-      if (blocked_registers_[reg] || (reg == candidate)) continue;
+      if (blocked_registers_[reg] || (reg == candidate) ||
+          !RegisterAllowed(reg, unallocated)) {
+        continue;
+      }
       const intptr_t intersection =
           FirstIntersectionWithAllocated(reg, unallocated);
       if (intersection > free_until) {
@@ -2553,7 +2634,7 @@ bool FlowGraphAllocator::AllocateFreeRegister(LiveRange* unallocated) {
       for (intptr_t i = 0; i < NumberOfRegisters(); ++i) {
         intptr_t reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
         if (blocked_registers_[reg] || (reg == candidate) ||
-            used_on_backedge[reg]) {
+            used_on_backedge[reg] || !RegisterAllowed(reg, unallocated)) {
           continue;
         }
 
@@ -2666,7 +2747,7 @@ void FlowGraphAllocator::AllocateAnyRegister(LiveRange* unallocated) {
 
   for (int i = 0; i < NumberOfRegisters(); ++i) {
     int reg = (i + kRegisterAllocationBias) % NumberOfRegisters();
-    if (blocked_registers_[reg]) continue;
+    if (blocked_registers_[reg] || !RegisterAllowed(reg, unallocated)) continue;
     if (UpdateFreeUntil(reg, unallocated, &free_until, &blocked_at)) {
       candidate = reg;
     }
@@ -3672,14 +3753,27 @@ void FlowGraphAllocator::AllocateRegisters() {
   quad_spill_slots_.Clear();
   untagged_spill_slots_.Clear();
 
-  PrepareForAllocation(Location::kFpuRegister, kNumberOfFpuRegisters,
+  PrepareForAllocation(Location::kFpuRegister,
+                       kNumberOfFpuRegisters + RayaVec::ExtraFpuRegisters(),
                        unallocated_fpu_, fpu_regs_, blocked_fpu_registers_);
   AllocateUnallocatedRanges();
 
   GraphEntryInstr* entry = block_order_[0]->AsGraphEntry();
   ASSERT(entry != nullptr);
   intptr_t double_spill_slot_count = spill_slots_.length() * kDoubleSpillFactor;
+  // Raya (SP-040): the wide spill area, below the double slots: 8 words per
+  // cell, and 7 more to reach a 64-byte boundary.
+  intptr_t wide_words = 0;
+  if (!raya_wide_cells_.is_empty()) {
+    wide_words = 8 * raya_wide_cells_.length() + 7;
+    entry->set_raya_wide_area(
+        compiler::target::frame_layout.FrameSlotForVariableIndex(
+            -(cpu_spill_slot_count_ + double_spill_slot_count + wide_words -
+              1)),
+        raya_wide_cells_.length());
+  }
   entry->set_spill_slot_count(cpu_spill_slot_count_ + double_spill_slot_count +
+                              wide_words +
                               flow_graph_.max_argument_slot_count());
 
   RemoveFrameIfNotNeeded();

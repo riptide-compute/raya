@@ -790,10 +790,73 @@ void FlowGraphCompiler::EmitTestAndCallLoadCid(Register class_id_reg) {
   __ LoadClassId(class_id_reg, R0);
 }
 
+// Raya (SP-040): a quad spill slot (16-byte aligned to FP, see
+// FlowGraphAllocator::AllocateSpillSlotFor) addressed from TMP2 = FP - K, so
+// one scaled LDR / STR Q reaches it: from FP a negative offset beyond 256 takes
+// a MOV of the offset first. TMP2 keeps the base across RayaVecOps
+// (raya_wide_base_valid).
+static bool RayaQuadAddress(FlowGraphCompiler* compiler,
+                            const Location& slot,
+                            Register* base,
+                            int32_t* offset) {
+  if (!compiler->is_optimizing() || slot.base_reg() != FPREG) return false;
+  const intptr_t fp_offset = slot.ToStackSlotOffset();
+  if ((fp_offset & 15) != 0 || (fp_offset >= -256 && fp_offset < 256)) {
+    return false;  // unaligned, or one LDUR / STUR already
+  }
+  const intptr_t k = Utils::RoundUp(
+      (compiler->StackSize() -
+       compiler::target::frame_layout.first_local_from_fp + 2) *
+          compiler::target::kWordSize,
+      16);
+  const intptr_t off = fp_offset + k;
+  if (off < 0 || off > 65520) return false;
+  if (!compiler->raya_wide_base_valid()) {
+    compiler->assembler()->AddImmediate(TMP2, FPREG, -k);
+    compiler->set_raya_wide_base_valid(true);
+  }
+  *base = TMP2;
+  *offset = static_cast<int32_t>(off);
+  return true;
+}
+
+static void RayaLoadQ(FlowGraphCompiler* compiler,
+                      VRegister dst,
+                      const Location& slot) {
+  Register base;
+  int32_t off;
+  if (RayaQuadAddress(compiler, slot, &base, &off)) {
+    compiler->assembler()->fldrq(dst, compiler::Address(base, off));
+  } else {
+    compiler->set_raya_wide_base_valid(false);  // TMP2 may be used
+    compiler->assembler()->LoadQFromOffset(dst, slot.base_reg(),
+                                           slot.ToStackSlotOffset());
+  }
+}
+
+static void RayaStoreQ(FlowGraphCompiler* compiler,
+                       VRegister src,
+                       const Location& slot) {
+  Register base;
+  int32_t off;
+  if (RayaQuadAddress(compiler, slot, &base, &off)) {
+    compiler->assembler()->fstrq(src, compiler::Address(base, off));
+  } else {
+    compiler->set_raya_wide_base_valid(false);
+    compiler->assembler()->StoreQToOffset(src, slot.base_reg(),
+                                          slot.ToStackSlotOffset());
+  }
+}
+
 void FlowGraphCompiler::EmitMove(Location destination,
                                  Location source,
                                  TemporaryRegisterAllocator* allocator) {
   if (destination.Equals(source)) return;
+  // Raya (SP-040): only quad moves (and register moves) keep TMP2.
+  if (!source.IsQuadStackSlot() && !destination.IsQuadStackSlot() &&
+      !(source.IsFpuRegister() && destination.IsFpuRegister())) {
+    raya_wide_base_valid_ = false;
+  }
 
   if (source.IsRegister()) {
     if (destination.IsRegister()) {
@@ -831,9 +894,7 @@ void FlowGraphCompiler::EmitMove(Location destination,
         __ StoreDToOffset(src, destination.base_reg(), dest_offset);
       } else {
         ASSERT(destination.IsQuadStackSlot());
-        const intptr_t dest_offset = destination.ToStackSlotOffset();
-        __ StoreQToOffset(source.fpu_reg(), destination.base_reg(),
-                          dest_offset);
+        RayaStoreQ(this, source.fpu_reg(), destination);  // Raya (SP-040)
       }
     }
   } else if (source.IsDoubleStackSlot()) {
@@ -850,16 +911,13 @@ void FlowGraphCompiler::EmitMove(Location destination,
       __ StoreDToOffset(VTMP, destination.base_reg(), dest_offset);
     }
   } else if (source.IsQuadStackSlot()) {
+    // Raya (SP-040): through RayaLoadQ / RayaStoreQ.
     if (destination.IsFpuRegister()) {
-      const intptr_t source_offset = source.ToStackSlotOffset();
-      __ LoadQFromOffset(destination.fpu_reg(), source.base_reg(),
-                         source_offset);
+      RayaLoadQ(this, destination.fpu_reg(), source);
     } else {
       ASSERT(destination.IsQuadStackSlot());
-      const intptr_t source_offset = source.ToStackSlotOffset();
-      const intptr_t dest_offset = destination.ToStackSlotOffset();
-      __ LoadQFromOffset(VTMP, source.base_reg(), source_offset);
-      __ StoreQToOffset(VTMP, destination.base_reg(), dest_offset);
+      RayaLoadQ(this, VTMP, source);
+      RayaStoreQ(this, VTMP, destination);
     }
   } else {
     ASSERT(source.IsConstant());
@@ -1087,6 +1145,7 @@ void FlowGraphCompiler::EmitNativeLoad(Register dst,
 void ParallelMoveEmitter::EmitSwap(const MoveOperands& move) {
   const Location source = move.src();
   const Location destination = move.dest();
+  compiler_->set_raya_wide_base_valid(false);  // Raya (SP-040): may use TMP2
 
   if (source.IsRegister() && destination.IsRegister()) {
     ASSERT(source.reg() != TMP);

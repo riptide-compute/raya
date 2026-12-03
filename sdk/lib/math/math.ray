@@ -317,6 +317,122 @@ int mulHighUnsigned(int a, int b) {
   return p11 + (p01 >>> 32) + (p10 >>> 32) + (middle >>> 32);
 }
 
+/// The fused multiply-add `a * b + c`: the exact value of `a * b + c`,
+/// rounded once to the nearest double (ties to even), as IEEE 754
+/// fusedMultiplyAdd and C `fma`.
+///
+/// Written out, `a * b + c` rounds twice (the product, then the sum); Raya
+/// never fuses it on its own, on any CPU, so programs choose where the single
+/// rounding happens. [fma] is how a program asks for it: double-double and
+/// compensated algorithms use it to get a product's exact error,
+/// `fma(a, b, -(a * b))`.
+///
+/// Special values follow IEEE 754: NaN if any argument is NaN or if `a * b`
+/// is an infinity times zero or an infinity of the opposite sign to an
+/// infinite [c]; an infinite [c] is the result when `a * b` is finite (even
+/// where `a * b` alone would overflow).
+///
+/// In AOT code this is one FMADD on arm64, and one VFMADD231SD on x64 when
+/// the snapshot's target has FMA (`--raya-simd-x64-isa=avx2`, `avx512` or
+/// `native` on such a CPU); elsewhere it is computed in Raya, exactly, with
+/// the same result.
+@pragma('raya:intrinsic', 'fma.f64')
+double fma(double a, double b, double c) {
+  if (!a.isFinite || !b.isFinite) return a * b + c;
+  if (!c.isFinite) return c;
+  // An exact zero product: the sum rounds once, as written.
+  if (a == 0.0 || b == 0.0) return a * b + c;
+  // RN(a * b + 0) is RN(a * b), with a * b's sign when it rounds to zero.
+  if (c == 0.0) return a * b;
+  final (ma, ea) = _fmaSplit(a);
+  final (mb, eb) = _fmaSplit(b);
+  final (mc, ec) = _fmaSplit(c);
+  final ep = ea + eb;
+  final e0 = ep < ec ? ep : ec;
+  final n = ((BigInt.from(ma) * BigInt.from(mb)) << (ep - e0)) +
+      (BigInt.from(mc) << (ec - e0));
+  if (n == BigInt.zero) return 0.0;
+  return _fmaRound(n, e0);
+}
+
+/// x == m * 2^e exactly, |m| < 2^53, for a finite nonzero x.
+(int, int) _fmaSplit(double x) {
+  const two52 = 4503599627370496.0, two53 = 9007199254740992.0;
+  final pow2 = _fmaPow2;
+  var y = x.abs();
+  var e = 0;
+  // A binary search on the exponent: after step s, y is in
+  // [2^(53 - s), 2^(52 + s)). Powers of two scale exactly, and y stays normal
+  // while it moves toward [2^52, 2^53).
+  for (var i = 0, s = 512; s >= 1; i++, s >>= 1) {
+    while (y >= two52 * pow2[2 * i]) {
+      y *= pow2[2 * i + 1];
+      e += s;
+    }
+    while (y < two53 * pow2[2 * i + 1]) {
+      y *= pow2[2 * i];
+      e -= s;
+    }
+  }
+  // y is in [2^52, 2^53), an integer.
+  final m = y.toInt();
+  return (x < 0 ? -m : m, e);
+}
+
+/// RN(n * 2^e) for n != 0: 53 significant bits, none below 2^-1074.
+double _fmaRound(BigInt n, int e) {
+  final negative = n.isNegative;
+  var m = n.abs();
+  var shift = m.bitLength - 53;
+  if (shift < -1074 - e) shift = -1074 - e;
+  var k = e;
+  if (shift > 0) {
+    var q = m >> shift;
+    final rest = m - (q << shift);
+    final half = BigInt.one << (shift - 1);
+    if (rest > half || (rest == half && q.isOdd)) q += BigInt.one;
+    m = q;
+    k = e + shift;
+  }
+  // m <= 2^53: exact as a double; scaling by powers of two is exact for
+  // every representable result and overflows to infinity otherwise.
+  var r = m.toDouble();
+  final pow2 = _fmaPow2;
+  while (k >= 512 && r.isFinite) {
+    r *= pow2[0];
+    k -= 512;
+  }
+  while (k <= -512) {
+    r *= pow2[1];
+    k += 512;
+  }
+  for (var i = 1, s = 256; s >= 1; i++, s >>= 1) {
+    if (k >= s) {
+      r *= pow2[2 * i];
+      k -= s;
+    } else if (k <= -s) {
+      r *= pow2[2 * i + 1];
+      k += s;
+    }
+  }
+  return negative ? -r : r;
+}
+
+/// 2^512, 2^-512, 2^256, 2^-256, ..., 2^1, 2^-1.
+final List<double> _fmaPow2 = () {
+  final up = <double>[2.0], down = <double>[0.5];
+  for (var i = 0; i < 9; i++) {
+    up.add(up.last * up.last);
+    down.add(down.last * down.last);
+  }
+  final r = <double>[];
+  for (var i = 9; i >= 0; i--) {
+    r.add(up[i]);
+    r.add(down[i]);
+  }
+  return r;
+}();
+
 /// True where an [int] is a JavaScript number (raya2js), so 64-bit
 /// bit operations aren't available.
 const bool _intsAreDoubles = identical(1, 1.0);

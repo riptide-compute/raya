@@ -84,7 +84,31 @@ class SignatureShaker {
         !member.enclosingLibrary.importUri.isScheme('raya')) {
       info.eligible = false;
     }
+    // Raya (SP-040): the VM matches the calls of raya:simd / raya:intrinsic
+    // functions by their declared parameters and replaces them with
+    // instructions, so those stay as declared (a constant argument too).
+    if (_isRayaIntrinsic(member)) {
+      info.eligible = false;
+    }
     return info;
+  }
+
+  static bool _isRayaIntrinsic(Member member) {
+    for (final annotation in member.annotations) {
+      if (annotation is! ConstantExpression) continue;
+      final constant = annotation.constant;
+      if (constant is! InstanceConstant ||
+          constant.classNode.name != 'pragma') {
+        continue;
+      }
+      for (final value in constant.fieldValues.values) {
+        if (value is StringConstant &&
+            (value.value == 'raya:simd' || value.value == 'raya:intrinsic')) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 
   void transformComponent(Component component) {

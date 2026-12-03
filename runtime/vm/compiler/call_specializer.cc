@@ -6,7 +6,8 @@
 
 #include "vm/compiler/backend/flow_graph_compiler.h"
 #include "vm/compiler/backend/inliner.h"
-#include "vm/compiler/backend/raya_int_wide.h"  // Raya (SP-037)
+#include "vm/compiler/backend/raya_int_wide.h"
+#include "vm/compiler/backend/raya_vec.h"  // Raya (SP-040)
 #include "vm/compiler/backend/raya_nest_codegen.h"  // Raya (SP-036)
 #include "vm/compiler/backend/raya_simd.h"  // Raya (SP-008)
 #include "vm/compiler/cha.h"
@@ -1294,6 +1295,10 @@ void CallSpecializer::VisitStaticCall(StaticCallInstr* call) {
   // Raya (SP-036): loop nests as the compiler's own vector code.
   if (RayaNestCodegen::TryReplaceStaticCall(flow_graph_, current_iterator(),
                                             call)) {
+    return;
+  }
+  // Raya (SP-040): float64 / int64 vectors (raya:typed_data) and fma.
+  if (RayaVec::TryReplaceStaticCall(flow_graph_, current_iterator(), call)) {
     return;
   }
   // Raya (SP-037): @pragma('raya:intrinsic') wide integer intrinsics.

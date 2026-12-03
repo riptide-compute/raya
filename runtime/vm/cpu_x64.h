@@ -50,6 +50,10 @@ class HostCPUFeatures : public AllStatic {
   static bool raya_avx512() { return raya_avx512_; }  // F + BW + VL
   static bool raya_avx512_vnni() { return raya_avx512_vnni_; }
   static bool raya_avx_vnni() { return raya_avx_vnni_; }
+  // Raya (SP-040): FMA3, SSE4.2 and AVX-512 DQ.
+  static bool raya_fma() { return raya_fma_; }
+  static bool raya_sse42() { return raya_sse42_; }
+  static bool raya_avx512dq() { return raya_avx512dq_; }
 
  private:
   static const char* hardware_;
@@ -63,6 +67,9 @@ class HostCPUFeatures : public AllStatic {
   static bool raya_avx512_;
   static bool raya_avx512_vnni_;
   static bool raya_avx_vnni_;
+  static bool raya_fma_;
+  static bool raya_sse42_;
+  static bool raya_avx512dq_;
   static void RayaProbe();
 #if defined(DEBUG)
   static bool initialized_;

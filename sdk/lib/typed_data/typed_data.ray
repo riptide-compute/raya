@@ -14,8 +14,12 @@
 library ray.typed_data;
 
 import "raya:_internal" show Since, UnmodifiableListBase;
+import "raya:math" as math;
 
 export "raya:_internal" show BytesBuilder;
+
+// Raya (SP-040): Float64x4, Float64x8, Int64x2/x4/x8 and Float64x2Ops.
+part "simd64.ray";
 
 /// A sequence of bytes underlying a typed data object.
 ///

@@ -6330,6 +6330,13 @@ void DebugStepCheckInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
 // Raya (SP-036): arm64 and x64 only (raya_nest_codegen.cc creates it).
 DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaNestInstr)
 DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaMulHighInstr)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecOpInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecUnboxInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecBoxInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecLoadInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecStoreInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecGatherInstr)  // Raya (SP-040)
+DEFINE_UNIMPLEMENTED_INSTRUCTION(RayaVecCheckInstr)  // Raya (SP-040)
 
 }  // namespace dart
 

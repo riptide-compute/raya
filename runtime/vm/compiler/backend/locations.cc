@@ -387,6 +387,15 @@ const char* Location::Name() const {
     case kRegister:
       return RegisterNames::RegisterName(reg());
     case kFpuRegister:
+#if defined(TARGET_ARCH_X64)
+      if (fpu_reg() >= kNumberOfFpuRegisters) {  // Raya (SP-040)
+        static const char* const kHigh[] = {
+            "xmm16", "xmm17", "xmm18", "xmm19", "xmm20", "xmm21",
+            "xmm22", "xmm23", "xmm24", "xmm25", "xmm26", "xmm27",
+            "xmm28", "xmm29", "xmm30", "xmm31"};
+        return kHigh[fpu_reg() - kNumberOfFpuRegisters];
+      }
+#endif
       return RegisterNames::FpuRegisterName(fpu_reg());
     case kStackSlot:
       return "S";
@@ -394,6 +403,10 @@ const char* Location::Name() const {
       return "DS";
     case kQuadStackSlot:
       return "QS";
+    case kStackSlot256:  // Raya (SP-040)
+      return "YS";
+    case kStackSlot512:  // Raya (SP-040)
+      return "ZS";
     case kUnallocated:
       switch (policy()) {
         case kAny:
@@ -432,12 +445,16 @@ void Location::PrintTo(BaseTextBuffer* f) const {
     return;
   }
   if (kind() == kStackSlot || kind() == kDoubleStackSlot ||
-      kind() == kQuadStackSlot) {
+      kind() == kQuadStackSlot || IsWideStackSlot()) {
     const char* suffix = "";
     if (kind() == kDoubleStackSlot) {
       suffix = " f64";
     } else if (kind() == kQuadStackSlot) {
       suffix = " f128";
+    } else if (kind() == kStackSlot256) {  // Raya (SP-040)
+      suffix = " v256";
+    } else if (kind() == kStackSlot512) {
+      suffix = " v512";
     }
     f->Printf("%s[%" Pd "]%s", base_reg() == FPREG ? "fp" : "sp", stack_index(),
               suffix);
@@ -461,12 +478,16 @@ const char* Location::ToCString() const {
 
 void Location::Print() const {
   if (kind() == kStackSlot || kind() == kDoubleStackSlot ||
-      kind() == kQuadStackSlot) {
+      kind() == kQuadStackSlot || IsWideStackSlot()) {
     const char* suffix = "";
     if (kind() == kDoubleStackSlot) {
       suffix = " f64";
     } else if (kind() == kQuadStackSlot) {
       suffix = " f128";
+    } else if (kind() == kStackSlot256) {  // Raya (SP-040)
+      suffix = " v256";
+    } else if (kind() == kStackSlot512) {
+      suffix = " v512";
     }
     THR_Print("%s[%" Pd "] %s", base_reg() == FPREG ? "fp" : "sp",
               stack_index(), suffix);
@@ -525,6 +546,9 @@ Location LocationRemapForSlowPath(Location loc,
         return Location::QuadStackSlot(
             compiler::target::frame_layout.FrameSlotForVariableIndex(-index),
             FPREG);
+
+      // Raya (SP-040): YMM / ZMM values are never in environments (only
+      // their boxes are), so a slow path never remaps one.
 
       default:
         UNREACHABLE();
