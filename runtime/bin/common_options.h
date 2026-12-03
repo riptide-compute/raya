@@ -20,7 +20,7 @@ namespace bin {
 // vX.Y.Z tag names (raya-X.Y.Z before 0.4.0). The language version underneath (Dart_VersionString,
 // tools/VERSION) stays as it is: language features and package constraints
 // are keyed to it, so it is never printed here.
-#define RAYA_SDK_VERSION "0.4.0"
+#define RAYA_SDK_VERSION "0.4.1"
 
 static void _PrintVersion() {
   // Dart_VersionString() is "<lang> (<channel>) (<date>) on "<os_arch>"";
