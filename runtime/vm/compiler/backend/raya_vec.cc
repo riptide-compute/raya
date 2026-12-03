@@ -123,6 +123,10 @@ Definition* RayaVecUnboxInstr::Canonicalize(FlowGraph* flow_graph) {
   return this;
 }
 
+// The matcher and builder are only compiled where the vectors are lowered
+// (on other targets TryReplaceStaticCall keeps every call).
+#if defined(TARGET_ARCH_X64) || defined(TARGET_ARCH_ARM64)
+
 namespace {
 
 // ---------------------------------------------------------------------------
@@ -578,6 +582,8 @@ bool TryReplaceFma(FlowGraph* flow_graph,
 }
 
 }  // namespace
+
+#endif  // defined(TARGET_ARCH_X64) || defined(TARGET_ARCH_ARM64)
 
 bool RayaVec::TryReplaceStaticCall(FlowGraph* flow_graph,
                                    ForwardInstructionIterator* iterator,
