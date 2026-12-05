@@ -3,7 +3,7 @@
 // BSD-style license that can be found in the LICENSE file.
 
 final jsRuntimeBlobTemplate = Template(r'''
-// Compiles a dart2wasm-generated main module from `source` which can then
+// Compiles a Raya-generated main module from `source` which can then
 // be instantiated via the `instantiate` method.
 //
 // `source` needs to be a `Response` object (or promise thereof) e.g. created
@@ -14,7 +14,7 @@ export async function compileStreaming(source) {
       await WebAssembly.compileStreaming(source, builtins), builtins);
 }
 
-// Compiles a dart2wasm-generated wasm module from `bytes` which is then
+// Compiles a Raya-generated wasm module from `bytes` which is then
 // instantiable via the `instantiate` method.
 export async function compile(bytes) {
   const builtins = {<<BUILTINS_MAP_BODY>>};
@@ -29,7 +29,7 @@ class CompiledApp {
 
   // The second argument is an options object containing:
   // `loadDeferredModules` is a JS function that takes an array of module names
-  //   matching wasm files produced by the dart2wasm compiler. It also takes a
+  //   matching wasm files produced by the Raya to wasm compiler. It also takes a
   //   callback that should be invoked for each loaded module with 2 arguments:
   //   (1) the module name, (2) the loaded module in a format supported by
   //   `WebAssembly.compile` or `WebAssembly.compileStreaming`. The callback
@@ -77,12 +77,12 @@ class CompiledApp {
     }
 
     // Imports
-    const dart2wasm = {
+    const raya2wasm = {
       <<JS_METHODS>>
     };
 
     const baseImports = {
-      <<INTERNAL_IMPORTS_MODULE_NAME>>: dart2wasm,
+      <<INTERNAL_IMPORTS_MODULE_NAME>>: raya2wasm,
       Math: Math,
       Date: Date,
       Object: Object,
