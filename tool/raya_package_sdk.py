@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026, Samario Torres / Riptide. All rights reserved.
+# Copyright (c) 2026, Riptide Compute. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 """Stages a built SDK as a Raya release SDK: the folder users get in raya-<version>-<os>-<arch>.zip.
 

@@ -1,6 +1,6 @@
 # Plain Raya integer loops, faster than C
 
-*1 December 2026. Samario Torres, Riptide.*
+*1 December 2026. Riptide Compute.*
 
 ## What you can do
 

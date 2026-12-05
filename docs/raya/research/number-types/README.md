@@ -2,7 +2,7 @@
 
 Also on the web: [riptidecompute.com/raya/number-types](https://riptidecompute.com/raya/number-types).
 
-*Research note, 30 November 2026. Samario Torres, Riptide. A prototype, not a shipped Raya library.*
+*Research note, 30 November 2026. Riptide Compute. A prototype, not a shipped Raya library.*
 
 These types follow N J Wildberger's construction of arithmetic from msets in his *Math Foundations* series ([Insights into Mathematics](https://www.youtube.com/@njwildberger)); the lectures used are listed under Sources.
 
@@ -684,4 +684,4 @@ Each chart shows arm64 on the left and x64 on the right, log scales, nanoseconds
 
 ---
 
-Figures © 2026 Samario Torres, Riptide, licensed under CC BY 4.0. Raya is open source; see [riptidecompute.com/support](https://riptidecompute.com/support).
+Figures © 2026 Riptide Compute, licensed under CC BY 4.0. Raya is open source; see [riptidecompute.com/support](https://riptidecompute.com/support).
