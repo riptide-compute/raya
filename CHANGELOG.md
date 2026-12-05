@@ -5,7 +5,19 @@ link each change to its row in [RAYA_PATCHES.md](RAYA_PATCHES.md), which names t
 Releases are tagged `v<version>` (`raya-<version>` before 0.4.0); downloadable builds are published on
 [Releases](https://github.com/riptide-compute/raya/releases).
 
-## 0.4.1 (unreleased)
+## 0.4.2
+
+Part of the unified Riptide 0.4.2 release (Raya, Evelyn, Riptorch and the Riptide SDK).
+
+**Fixes**
+
+- **Raya to wasm names itself raya2wasm** (#67): the `.mjs` runtime Raya writes next to a wasm module and the
+  unminified import module say `raya2wasm`, not the upstream compiler's name, so a web page or a stack trace never
+  shows `dart2wasm`.
+
+No other changes to the compiler or the runtime: the 0.4.1 integer loop kernels, `mulHigh` and raya2js are as in 0.4.1.
+
+## 0.4.1
 
 **New**
 

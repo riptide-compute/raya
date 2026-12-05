@@ -23,8 +23,8 @@ Pick one. They all install the same SDK, which gives you one command: `raya`.
 | Homebrew (macOS, Linux) | `brew install riptide-compute/tap/raya` |
 | APT (Ubuntu, Debian) | `sudo apt install raya`, after adding Riptide's APT repository ([riptidecompute.com/install](https://riptidecompute.com/install)) |
 | Scoop (Windows) | `scoop bucket add riptide https://github.com/riptide-compute/scoop-bucket`, then `scoop install riptide/raya` |
-| mise | `mise use -g github:riptide-compute/raya@0.4.1` |
-| Download | `raya-0.4.1-<os>-<arch>.zip`, the macOS `.dmg` or the Windows `RayaSetup-0.4.1.exe` from [Releases](https://github.com/riptide-compute/raya/releases) |
+| mise | `mise use -g github:riptide-compute/raya@0.4.2` |
+| Download | `raya-0.4.2-<os>-<arch>.zip`, the macOS `.dmg` or the Windows `RayaSetup-0.4.2.exe` from [Releases](https://github.com/riptide-compute/raya/releases) |
 
 > **Platforms:** macOS on Apple silicon (`macos-arm64`) and Intel (`macos-x64`), Linux x64 (`linux-x64`) and
 > arm64 (`linux-arm64`), and Windows x64 (`windows-x64`). A zip holds one folder, `raya-sdk/`; put its `bin`
@@ -37,7 +37,7 @@ raya --version
 ```
 
 ```text
-Raya 0.4.1 (Riptide SDK 0.4.1) (...) on "macos_arm64"
+Raya 0.4.2 (Riptide SDK 0.4.2) (...) on "macos_arm64"
 ```
 
 ## Your first program

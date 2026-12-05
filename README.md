@@ -61,7 +61,7 @@ tool, packages, experiments and an FAQ. Every runnable sample in the docs is run
 
 ## Install
 
-Raya 0.4.1 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Windows x64.
+Raya 0.4.2 runs on macOS (Apple silicon and Intel), Linux (x64 and arm64) and Windows x64.
 
 | | |
 |---|---|
