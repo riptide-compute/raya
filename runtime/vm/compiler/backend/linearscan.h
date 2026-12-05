@@ -173,6 +173,9 @@ class FlowGraphAllocator : public ValueObject {
   void BlockFpuRegisters(intptr_t fpu_registers, intptr_t from, intptr_t to);
 
   intptr_t NumberOfRegisters() const { return number_of_registers_; }
+  // Raya (SP-040): whether range may be given register reg (XMM16-31 only
+  // hold YMM / ZMM values).
+  bool RegisterAllowed(intptr_t reg, LiveRange* range) const;
 
   // Add safepoint at position |pos| with location summary |locs| to
   // live ranges in |alive_vregs| set.
@@ -346,10 +349,10 @@ class FlowGraphAllocator : public ValueObject {
   GrowableArray<LiveRange*> unallocated_fpu_;
 
   LiveRange* cpu_regs_[kNumberOfCpuRegisters];
-  LiveRange* fpu_regs_[kNumberOfFpuRegisters];
+  LiveRange* fpu_regs_[kRayaMaxFpuRegisters];  // Raya (SP-040)
 
   bool blocked_cpu_registers_[kNumberOfCpuRegisters];
-  bool blocked_fpu_registers_[kNumberOfFpuRegisters];
+  bool blocked_fpu_registers_[kRayaMaxFpuRegisters];  // Raya (SP-040)
 
 #if defined(DEBUG)
   GrowableArray<LiveRange*> temporaries_;
@@ -382,12 +385,19 @@ class FlowGraphAllocator : public ValueObject {
   // For every used spill slot contains a flag determines whether it is
   // QuadSpillSlot to ensure that indexes of quad and double spill slots
   // are disjoint.
-  GrowableArray<bool> quad_spill_slots_;
+  // Raya (SP-040): the number of double slots of the vector slot it is part
+  // of: 0 (a double or word slot), 2 (128-bit), 4 (256-bit) or 8 (512-bit),
+  // so slots of different widths stay disjoint too.
+  GrowableArray<intptr_t> quad_spill_slots_;
 
   // Track whether a spill slot is expected to hold a tagged or untagged value.
   // This is used to keep tagged and untagged spill slots disjoint. See bug
   // #18955 for details.
   GrowableArray<bool> untagged_spill_slots_;
+
+  // Raya (SP-040): the end of the last live range in each 64-byte cell of the
+  // wide spill area (x64 YMM / ZMM values).
+  GrowableArray<intptr_t> raya_wide_cells_;
 
   intptr_t cpu_spill_slot_count_;
 

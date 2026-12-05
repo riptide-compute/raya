@@ -199,6 +199,21 @@ struct simd128_value_t {
   void writeTo(simd128_value_t* v) { *v = *this; }
 };
 
+// Raya (SP-040): the 256- and 512-bit vector registers' values (YMM / ZMM),
+// the pieces of Float64x4 / Float64x8 / Int64x4 / Int64x8 in AOT code.
+struct simd256_value_t {
+  union {
+    int64_t int64_storage[4];
+    double double_storage[4];
+  };
+};
+struct simd512_value_t {
+  union {
+    int64_t int64_storage[8];
+    double double_storage[8];
+  };
+};
+
 // Processor architecture detection.  For more info on what's defined, see:
 //   http://msdn.microsoft.com/en-us/library/b0084kay.aspx
 //   http://www.agner.org/optimize/calling_conventions.pdf

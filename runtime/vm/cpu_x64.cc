@@ -43,6 +43,9 @@ bool HostCPUFeatures::raya_avx2_ = false;
 bool HostCPUFeatures::raya_avx512_ = false;
 bool HostCPUFeatures::raya_avx512_vnni_ = false;
 bool HostCPUFeatures::raya_avx_vnni_ = false;
+bool HostCPUFeatures::raya_fma_ = false;
+bool HostCPUFeatures::raya_sse42_ = false;
+bool HostCPUFeatures::raya_avx512dq_ = false;
 
 #if defined(DEBUG)
 bool HostCPUFeatures::initialized_ = false;
@@ -85,6 +88,8 @@ void HostCPUFeatures::RayaProbe() {
   }
   const bool os_avx = avx && (xcr0 & 0x6) == 0x6;
   const bool os_avx512 = os_avx && (xcr0 & 0xE0) == 0xE0;
+  raya_sse42_ = (ecx1 & (1u << 20)) != 0;  // Raya (SP-040)
+  raya_fma_ = os_avx && (ecx1 & (1u << 12)) != 0;
   if (max_leaf >= 7) {
     cpuid(7, 0);
     const uint32_t ebx7 = r[1], ecx7 = r[2], eax7 = r[0];
@@ -92,6 +97,7 @@ void HostCPUFeatures::RayaProbe() {
     raya_avx512_ = os_avx512 && (ebx7 & (1u << 16)) != 0 &&
                    (ebx7 & (1u << 30)) != 0 && (ebx7 & (1u << 31)) != 0;
     raya_avx512_vnni_ = raya_avx512_ && (ecx7 & (1u << 11)) != 0;
+    raya_avx512dq_ = raya_avx512_ && (ebx7 & (1u << 17)) != 0;  // SP-040
     if (eax7 >= 1) {
       cpuid(7, 1);
       raya_avx_vnni_ = os_avx && (r[0] & (1u << 4)) != 0;

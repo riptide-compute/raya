@@ -502,7 +502,79 @@ void FlowGraphCompiler::EmitYieldPositionMetadata(
                 DeoptId::kNone, source, CurrentTryIndex(), yield_index);
 }
 
+#if defined(TARGET_ARCH_X64)
+void RayaVzeroupper(compiler::Assembler* a);  // flow_graph_compiler_x64.cc
+#endif
+
+// Raya (SP-040): the bytes a slow path saves per live FPU register (YMM /
+// ZMM in code with such values, see raya_vec.h).
+static intptr_t RayaFpuSaveSize() {
+#if defined(TARGET_ARCH_X64)
+  return CompilerState::Current().raya_fpu_width() > 16
+             ? CompilerState::Current().raya_fpu_width()
+             : kFpuRegisterSize;
+#else
+  return kFpuRegisterSize;
+#endif
+}
+
+// Raya (SP-040): whether instr keeps the register holding the spill base
+// (raya_wide_base_valid: TMP on x64, TMP2 on arm64).
+static bool RayaKeepsTmp(Instruction* instr) {
+  if (instr->IsParallelMove()) return true;  // per move, see EmitMove
+  if (instr->IsRayaVecCheck() || instr->IsRayaVecLoad() ||
+      instr->IsRayaVecStore() || instr->IsRayaVecUnbox()) {
+    return true;  // their temps are registers of their own
+  }
+#if defined(TARGET_ARCH_ARM64)
+  if (instr->IsRayaVecGather()) return true;
+#endif
+#if defined(TARGET_ARCH_ARM64)
+  // The VM's own Float64x2 arithmetic (NEON, no TMP2).
+  if (auto* simd = instr->AsSimdOp()) {
+    switch (simd->kind()) {
+      case SimdOpInstr::kFloat64x2Add:
+      case SimdOpInstr::kFloat64x2Sub:
+      case SimdOpInstr::kFloat64x2Mul:
+      case SimdOpInstr::kFloat64x2Div:
+      case SimdOpInstr::kFloat64x2Negate:
+      case SimdOpInstr::kFloat64x2Abs:
+      case SimdOpInstr::kFloat64x2Sqrt:
+      case SimdOpInstr::kFloat64x2Splat:
+      case SimdOpInstr::kFloat64x2Min:
+      case SimdOpInstr::kFloat64x2Max:
+        return true;
+      default:
+        return false;
+    }
+  }
+#endif
+  auto* op = instr->AsRayaVecOp();
+  if (op == nullptr) return false;
+#if defined(TARGET_ARCH_ARM64)
+  return op->op() != RayaVecOpInstr::kIMul &&
+         op->op() != RayaVecOpInstr::kSplatConst;
+#else
+  return op->op() != RayaVecOpInstr::kFToInt &&
+         op->op() != RayaVecOpInstr::kIToFloat;
+#endif
+}
+
 void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
+  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;  // Raya (SP-040)
+#if defined(TARGET_ARCH_X64)
+  // Raya (SP-040): the callees of code with YMM / ZMM values run SSE code;
+  // VZEROUPPER first (every FPU value is spilled around a call).
+  if (is_optimizing() && CompilerState::Current().raya_fpu_width() > 16) {
+    LocationSummary* locs = instr->locs();
+    if ((locs != nullptr &&
+         (locs->always_calls() || locs->native_leaf_call())) ||
+        instr->IsDartReturn() || instr->IsTailCall() ||
+        instr->IsNativeReturn()) {
+      RayaVzeroupper(assembler());
+    }
+  }
+#endif
   if (!is_optimizing()) {
     if (instr->CanBecomeDeoptimizationTarget() && !instr->IsGoto()) {
       // Instructions that can be deoptimization targets need to record kDeopt
@@ -518,6 +590,7 @@ void FlowGraphCompiler::EmitInstructionPrologue(Instruction* instr) {
 #define __ assembler()->
 
 void FlowGraphCompiler::EmitInstructionEpilogue(Instruction* instr) {
+  if (!RayaKeepsTmp(instr)) raya_wide_base_valid_ = false;  // Raya (SP-040)
   if (is_optimizing()) {
     return;
   }
@@ -740,6 +813,7 @@ void FlowGraphCompiler::VisitBlocks() {
     pending_deoptimization_env_ = entry->env();
     set_current_instruction(entry);
     StatsBegin(entry);
+    raya_wide_base_valid_ = false;  // Raya (SP-040): reached from elsewhere
     entry->EmitNativeCode(this);
     StatsEnd(entry);
     set_current_instruction(nullptr);
@@ -1053,7 +1127,7 @@ void FlowGraphCompiler::RecordSafepoint(LocationSummary* locs,
     RegisterSet* registers = locs->live_registers();
     ASSERT(registers != nullptr);
     const intptr_t kFpuRegisterSpillFactor =
-        kFpuRegisterSize / compiler::target::kWordSize;
+        RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
     const bool using_shared_stub = locs->call_on_shared_slow_path();
 
     BitmapBuilder bitmap(locs->stack_bitmap());
@@ -1118,7 +1192,7 @@ void FlowGraphCompiler::RecordSafepoint(LocationSummary* locs,
         //
         // FPU registers have the highest register number at the highest
         // address (i.e., first in the stackmap).
-        for (intptr_t i = kNumberOfFpuRegisters - 1; i >= 0; --i) {
+        for (intptr_t i = kRayaMaxFpuRegisters - 1; i >= 0; --i) {
           FpuRegister reg = static_cast<FpuRegister>(i);
           if (regs->ContainsFpuRegister(reg)) {
             for (intptr_t j = 0; j < kFpuRegisterSpillFactor; ++j) {
@@ -1201,12 +1275,19 @@ Environment* FlowGraphCompiler::SlowPathEnvironmentFor(
     next_slot++;
   }
   RegisterSet* regs = locs->live_registers();
-  intptr_t fpu_reg_slots[kNumberOfFpuRegisters];
+  intptr_t fpu_reg_slots[kRayaMaxFpuRegisters];  // Raya (SP-040)
   intptr_t cpu_reg_slots[kNumberOfCpuRegisters];
   const intptr_t kFpuRegisterSpillFactor =
-      kFpuRegisterSize / compiler::target::kWordSize;
+      RayaFpuSaveSize() / compiler::target::kWordSize;  // Raya (SP-040)
+  // Raya (SP-040): a shared stub saves the architecture's
+  // kNumberOfFpuRegisters (shared stubs are off in code using XMM16-31).
+  const intptr_t fpu_count =
+      using_shared_stub ? kNumberOfFpuRegisters : kRayaMaxFpuRegisters;
+  for (intptr_t i = fpu_count; i < kRayaMaxFpuRegisters; ++i) {
+    fpu_reg_slots[i] = -1;
+  }
   // FPU registers are spilled first from highest to lowest register number.
-  for (intptr_t i = kNumberOfFpuRegisters - 1; i >= 0; --i) {
+  for (intptr_t i = fpu_count - 1; i >= 0; --i) {
     FpuRegister reg = static_cast<FpuRegister>(i);
     if (regs->ContainsFpuRegister(reg)) {
       // We use the lowest address (thus highest index) to identify a

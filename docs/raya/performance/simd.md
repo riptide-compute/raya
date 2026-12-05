@@ -1,4 +1,4 @@
-# SIMD on arm64
+# SIMD on arm64 (and float64 vectors on x64)
 
 A SIMD ("single instruction, multiple data") instruction does the same
 operation on several numbers at once. An arm64 NEON register is 128 bits wide:
@@ -20,6 +20,10 @@ Raya exposes these registers as values: `Float32x4`, `Int32x4` and
 
 On other CPU architectures Raya keeps the upstream code, and an intrinsic
 falls back to the method's own body, so the same source runs everywhere.
+
+For float64 work there are also wider vectors, on arm64 **and x64**:
+`Float64x4`, `Float64x8` and `Int64x2` / `Int64x4` / `Int64x8`, with an
+explicit fused multiply-add. → [Float64 vectors](#float64-vectors-float64x4-float64x8-and-fma)
 
 ## Single instructions for the built-in operations
 
@@ -315,6 +319,116 @@ instruction didn't, the trace tells you why ("no intrinsic", "parameter N
 doesn't match", "result doesn't match", or "is off for this target" when the
 flag for that instruction is off).
 
+## Float64 vectors: `Float64x4`, `Float64x8` and `fma`
+
+`raya:typed_data` has float64 vectors of 4 and 8 lanes, `Float64x4` and
+`Float64x8`, integer vectors of the same shapes, `Int64x2`, `Int64x4` and
+`Int64x8` (masks, indices and bit patterns), and, through `Float64x2Ops`, the
+same operations on the core `Float64x2`. `raya:math` has `fma(a, b, c)`.
+In AOT code each operation is one instruction, or one per register-sized
+piece:
+
+| target | registers | a `Float64x8` op is |
+|---|---|---|
+| x64 AVX-512 (`--raya-simd-x64-isa=avx512`) | ZMM, 32 of them | 1 instruction |
+| x64 AVX2 + FMA (`avx2`) | YMM | 2 instructions |
+| x64 SSE2 / SSE4.2 (default, `sse4`) | XMM | 4 instructions (no `fma`, see below) |
+| arm64 NEON | Q | 4 instructions |
+
+An operation the target can't do in one instruction, such as `fma` on plain
+SSE2, keeps its call, and its Raya body (an exact reference) runs instead.
+Under `raya run`, on the web and on other architectures every operation is
+its body, so the same program gives the same results everywhere.
+
+**Same bits everywhere.** Every float operation rounds as IEEE 754 binary64
+does, lane by lane: `+ - * /`, `sqrt` and `fma` are correctly rounded, and the
+compiler never fuses or reorders anything the program didn't write: a
+multiply followed by an add stays two roundings, and `fma` is the only fused
+operation. `sum`, `minLane` and `maxLane` combine the lanes in one fixed
+order (a halving tree: `(l0 + l4) + (l2 + l6)` ...). `min` and `max` are
+`math.min` / `math.max` (a NaN wins, `-0.0 < 0.0`), on x64 too, where the
+MINPD instruction differs. `truncateToInt` saturates and gives 0 for NaN.
+The only difference a program can see between targets is the payload of a
+NaN result.
+
+| | operations |
+|---|---|
+| make | `Float64x8(l0, ...)`, `splat`, `zero`, `load(list, i)`, `gather(table, index, offset)`, `store(list, i)`, `[lane]` |
+| arithmetic | `+ - * /`, unary `-`, `abs`, `sqrt`, `fma(b, c)` (`this * b + c`, one rounding), `min`, `max` |
+| rounding | `floor`, `ceil`, `truncate`, `roundToEven` (SSE4.2, AVX2, AVX-512 and NEON) |
+| compare | `equal`, `notEqual`, `lessThan`, `lessThanOrEqual`, `greaterThan`, `greaterThanOrEqual`: an `Int64xN` mask, -1 where it holds |
+| select | `mask.select(t, f)`: `t`'s bits where the mask's are set, `f`'s elsewhere; `selectInt` for integer lanes |
+| convert | `toBits`, `truncateToInt`, `Int64xN.toDouble`, `Int64xN.bitsToFloat` |
+| across lanes | `sum`, `minLane`, `maxLane`; `Int64xN.sum` |
+| integer | `+ - *`, `& \| ^ ~`, unary `-`, `<< >> >>>` by an `int`, `equal`, `greaterThan`, `lessThan` |
+
+`load`, `store` and `gather` check their indices like `list[i]` does (a
+`RangeError`, before anything is written). Values stay in registers: a
+vector only becomes an object where it escapes (stored in a field, passed to
+a function that isn't inlined), and a vector carried around a loop is a
+register.
+
+<!-- run: raya run -->
+```raya
+import 'raya:typed_data';
+
+/// The dot product of a and b, 8 lanes at a time with fused multiply-adds.
+double dot(Float64List a, Float64List b) {
+  var acc = Float64x8.zero();
+  var i = 0;
+  for (; i + 8 <= a.length; i += 8) {
+    acc = Float64x8.load(a, i).fma(Float64x8.load(b, i), acc);
+  }
+  var s = acc.sum();
+  for (; i < a.length; i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+/// out[i] = max(x[i] - k, 0), with a compare and a select.
+void payoff(Float64List x, double k, Float64List out) {
+  final strike = Float64x4.splat(k), zero = Float64x4.zero();
+  for (var i = 0; i + 4 <= x.length; i += 4) {
+    final d = Float64x4.load(x, i) - strike;
+    d.greaterThan(zero).select(d, zero).store(out, i);
+  }
+}
+
+void main() {
+  final a = Float64List(1003), b = Float64List(1003);
+  for (var i = 0; i < a.length; i++) {
+    a[i] = i * 0.5;
+    b[i] = 2.0;
+  }
+  print('dot = ${dot(a, b)}');
+  final x = Float64List.fromList([90.0, 100.0, 110.0, 120.0]);
+  final out = Float64List(4);
+  payoff(x, 100.0, out);
+  print(out);
+}
+```
+
+Output:
+
+```
+dot = 502503.0
+[0.0, 0.0, 10.0, 20.0]
+```
+
+**x64 targets.** An x64 snapshot is compiled for one instruction set, like
+C's `-march`: `--raya-simd-x64-isa=sse2` (the default: any x86-64), `sse4`,
+`avx2` (AVX2 + FMA), `avx512` (AVX-512 F/DQ/VL) or `native` (the compiling
+machine's best). Pass it to the AOT compiler:
+
+```sh
+raya compile exe --extra-gen-snapshot-options=--raya-simd-x64-isa=avx512 -o app app.ray
+```
+
+A snapshot for `avx2` or `avx512` needs a CPU that has it. arm64 needs no
+flag. Code written with these vectors runs about as fast as the same code in
+C with intrinsics, and gives the same bits.
+
 ## The auto-vectoriser (AOT)
 
 You don't always need `Float32x4` by hand. In AOT builds, Raya vectorises
@@ -322,7 +436,8 @@ element-wise loops over `Float32List` and `Float64List`: loops like
 `y[i] = a * x[i] + y[i]`, including `if`/`else` inside the loop (turned into
 compare + select), with a scalar tail for the last few elements. It processes 4
 elements per iteration in `Float64x2` lanes, so the results are bit-identical
-to the scalar loop: no reassociation, no fused multiply-add.
+to the scalar loop: no reassociation, no fused multiply-add. Float64 loops are
+vectorised on x64 too (in XMM, YMM or ZMM registers, with the same guarantee).
 
 It only takes loops it can prove safe. The trace lists every loop it looks at
 and why it skipped the others; reasons you'll see include "induction step is
@@ -397,6 +512,8 @@ faster than the same loops in C. → [Integer loops, faster than C](integer-vect
 | `--raya-simd` | on | intrinsics and shuffle fusion on arm64; `--no-raya-simd` runs every method body instead |
 | `--raya-simd-vectorize` | on | the AOT loop vectoriser |
 | `--raya-simd-int-vectorize` | on | the AOT integer loop vectoriser (arm64 and x64) |
+| `--raya-vec` | on | `Float64x4` / `Float64x8` / `Int64xN` and `fma` in vector registers (arm64, x64); `--no-raya-vec` runs their bodies |
+| `--raya-simd-x64-isa=<isa>` | `sse2` | the x64 instruction set: `sse2`, `sse4`, `avx2`, `avx512`, `native` |
 | `--raya-simd-dotprod` | on | SDOT/UDOT for `i32x4.sdot` / `udot` |
 | `--raya-simd-i8mm` | off | SMMLA/UMMLA/USMMLA for `i32x4.smmla` / `ummla` / `usmmla` (M2/A15 and later) |
 | `--trace-raya-simd` | off | print every replacement, every skipped call, and every loop the vectoriser considers |

@@ -478,6 +478,12 @@ class FlowGraphCompiler : public ValueObject {
   bool CanOSRFunction() const;
   bool is_optimizing() const { return is_optimizing_; }
 
+  // Raya (SP-040, x64): whether TMP holds the aligned base of the wide spill
+  // area (GraphEntryInstr::raya_wide_slot), so the next wide spill needn't
+  // compute it again. RayaVecOps keep TMP; anything else may not.
+  bool raya_wide_base_valid() const { return raya_wide_base_valid_; }
+  void set_raya_wide_base_valid(bool valid) { raya_wide_base_valid_ = valid; }
+
   // The function was fully intrinsified, so the body is unreachable.
   //
   // We still need to compile the body in unoptimized mode because the
@@ -1226,6 +1232,7 @@ class FlowGraphCompiler : public ValueObject {
   compiler::Assembler* assembler_;
   const ParsedFunction& parsed_function_;
   const FlowGraph& flow_graph_;
+  bool raya_wide_base_valid_ = false;  // Raya (SP-040)
   const FlowGraph* intrinsic_flow_graph_ = nullptr;
   const GrowableArray<BlockEntryInstr*>& block_order_;
 

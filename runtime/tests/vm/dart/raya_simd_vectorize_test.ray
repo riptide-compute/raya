@@ -5,6 +5,13 @@
 // arrays alias, through views (not vectorised, still correct), when the bound
 // exceeds an array's length (same RangeError, same elements written first),
 // and with NaN, infinities and -0.0 in if/else diamonds.
+// Raya (SP-040): on x64 the float64 loops are vectorised too, in RayaVec
+// registers of the target's width (the VMOptions cover each level the
+// machine has; arm64 ignores the flag).
+//
+// VMOptions=
+// VMOptions=--raya-simd-x64-isa=native:avx2
+// VMOptions=--raya-simd-x64-isa=native
 
 import 'raya:math' as math;
 import 'raya:typed_data';

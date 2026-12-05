@@ -22,6 +22,7 @@
 //
 // VMOptions=
 // VMOptions=--no-raya-simd-f32-exact --no-raya-simd-reductions
+// VMOptions=--raya-simd-x64-isa=native
 
 import 'raya:ffi';
 import 'raya:math' as math;
