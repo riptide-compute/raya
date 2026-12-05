@@ -109,7 +109,7 @@ class _InteropHelperMemberNamer {
   final Map<Member, String> interopMemberNames = {};
 
   _InteropHelperMemberNamer(this.coreTypes, TranslatorOptions options)
-    : interopModuleName = options.minify ? '_' : 'dart2wasm',
+    : interopModuleName = options.minify ? '_' : 'raya2wasm',
       _interopHelperNamer = Namer(
         minify: options.minify || options.minifyInteropNames,
       );
